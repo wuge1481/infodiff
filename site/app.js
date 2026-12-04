@@ -237,8 +237,7 @@
       const cnt = c === "all" ? d.items.length : d.items.filter((it) => catOf(it) === c).length;
       return `<span class="chip ${state.digestCat === c ? "active" : ""}" data-dcat="${esc(c)}">${esc(label)} ${cnt}</span>`;
     }).join("");
-    const filtered = state.digestCat === "all" ? d.items : d.items.filter((it) => catOf(it) === state.digestCat);
-    const items = filtered.map((it, i) => {
+    const cardHtml = (it, i) => {
       const srcLine = it.insufficient
         ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="stale-badge">现有材料不足, 需核验原文</span></div>`
         : (it.sources && it.sources.length
@@ -253,7 +252,14 @@
         ${it.next ? `<div class="digest-row"><span class="dlabel">🗓 接下来关注什么</span>${esc(it.next)}</div>` : ""}
         ${srcLine}
       </div>`;
-    }).join("");
+    };
+    const filtered = state.digestCat === "all" ? d.items : d.items.filter((it) => catOf(it) === state.digestCat);
+    const core = filtered.slice(0, 6);
+    const extra = filtered.slice(6);
+    const items = core.map((it, i) => cardHtml(it, i)).join("");
+    const extraHtml = extra.length
+      ? `<details class="more-details"><summary>📚 更多话题 (${extra.length} 条) —— 点击展开</summary>${extra.map((it, j) => cardHtml(it, 6 + j)).join("")}</details>`
+      : "";
     const staleBadge = d.stale ? `<span class="stale-badge">⚠️ 旧版简报 · ${timeAgo(d.updatedAt || d.date)}</span>` : "";
     return `
       <section class="section">
@@ -263,6 +269,7 @@
         <div class="digest-summary">${esc(d.summary || "")}</div>
         <div class="sub-chips">${chips}</div>
         ${items}
+        ${extraHtml}
         <p class="digest-note">解读基于当天热搜与新闻的标题/摘要由 AI 自动整理, 每条附依据链接; 未对原文全文做事实核验, 重要信息请点回原文核实。</p>
       </section>`;
   }
