@@ -57,6 +57,7 @@
     const mt = it.machineTranslated && it.titleZh;
     const mainTitle = mt ? it.titleZh : it.title;
     const orig = mt && it.title !== it.titleZh ? it.title : null;
+    const sum = it.summaryZh || it.summary;
     const fav = isFav(it.url);
     const read = isRead(it.url);
     return `
@@ -66,10 +67,11 @@
           ${mt ? '<span class="mt-badge">机翻</span>' : ""}
           ${orig ? `<span class="orig">${esc(orig)}</span>` : ""}
         </div>
-        ${it.summary ? `<p class="card-summary">${esc(it.summary)}</p>` : ""}
+        ${sum ? `<p class="card-summary">${esc(sum)}</p>` : ""}
         <div class="card-meta">
           <span class="source-tag">${esc(it.source || "来源")}</span>
           <span>${timeAgo(it.publishedAt)}</span>
+          <button class="detail-btn" data-detail="${esc(it.id || it.url)}" title="AI 详解">✨ 详解</button>
           <button class="star-btn ${fav ? "on" : ""}" data-star="${esc(it.url)}" title="${fav ? "取消收藏" : "收藏"}">${fav ? "★" : "☆"}</button>
           <span class="arrow">↗</span>
         </div>
@@ -202,6 +204,26 @@
       </li>`;
   }
 
+  // ---------- 来源状态 ----------
+  function sourceStatusHtml() {
+    const rows = [];
+    for (const p of state.data.hot.platforms) {
+      let st = "✅", note = `${p.items.length} 条`;
+      if (!p.items.length) { st = "❌"; note = "失败"; }
+      else if (p.stale) { st = "⚠️"; note = `沿用旧数据 · ${p.items.length} 条`; }
+      rows.push(`<div class="src-row">${st} ${esc(p.name)} <span>${note}</span></div>`);
+    }
+    let staleSubs = 0;
+    for (const c of state.data.news.categories) for (const s of c.subs) if (s.stale) staleSubs++;
+    const unt = state.data.meta.translation?.untranslated ?? 0;
+    return `
+      <details class="src-status">
+        <summary>📡 来源状态 · 翻译情况</summary>
+        <div class="src-grid">${rows.join("")}</div>
+        <div class="src-note">翻译: ${unt === 0 ? "全部完成 ✅" : `${unt} 条未翻译(显示原文)⚠️`} · 新闻子类沿用旧数据 ${staleSubs} 个 · 数据时间 ${esc((state.data.meta.updatedAt || "").replace("T", " ").slice(0, 16))}</div>
+      </details>`;
+  }
+
   function renderHot() {
     const plats = state.data.hot.platforms;
     const cur = state.platformId || plats[0]?.id;
@@ -218,6 +240,7 @@
         <p class="digest-note" style="margin-top:0">热搜反映关注度, 不等同于事件重要性。</p>
         ${plat ? `<div class="panel">${list}<ul class="hot-list">${items.map(hotItem).join("") || '<li class="empty">暂无数据</li>'}</ul></div>`
               : '<div class="empty">暂无热搜数据</div>'}
+        ${sourceStatusHtml()}
       </section>`;
   }
 
@@ -397,7 +420,14 @@
       if (d && d.items) {
         let txt = `【每日信息差 · ${d.date}】\n${d.summary || ""}\n\n`;
         d.items.forEach((it, i) => {
-          txt += `${i + 1}. ${it.topic}\n  发生了什么: ${it.overview}\n  为什么重要: ${it.why}\n  意味着什么: ${it.implication}${it.next ? `\n  接下来关注: ${it.next}` : ""}\n\n`;
+          txt += `${i + 1}. ${it.topic}\n  发生了什么: ${it.overview}\n  为什么重要: ${it.why}\n  意味着什么: ${it.implication}${it.next ? `\n  接下来关注: ${it.next}` : ""}`;
+          const srcs = it.sources || [];
+          if (srcs.length) {
+            txt += `\n  依据:\n${srcs.map((s) => `    - [${s.source}] ${s.title} ${s.url}`).join("\n")}`;
+          } else if (it.insufficient) {
+            txt += `\n  依据: 现有材料不足, 需核验原文`;
+          }
+          txt += `\n\n`;
         });
         navigator.clipboard.writeText(txt).then(() => {
           copyBtn.textContent = "✅ 已复制";
@@ -406,6 +436,8 @@
       }
       return;
     }
+    const db = e.target.closest("[data-detail]");
+    if (db) { e.preventDefault(); e.stopPropagation(); openDetail(db.dataset.detail); return; }
     const card = e.target.closest(".card[data-url]");
     if (card) {
       const u = card.dataset.url;
@@ -431,6 +463,14 @@
     refreshSel.value = String(saved);
     state.refreshMin = saved;
     if (saved > 0) refreshTimer = setInterval(() => load(), saved * 60000);
+  }
+  const refreshBtn = $("#refreshBtn");
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", async () => {
+      refreshBtn.textContent = "⏳";
+      await load();
+      refreshBtn.textContent = "🔄";
+    });
   }
 
   // ---------- 主题 ----------
@@ -476,6 +516,9 @@
   const qaInput = $("#qaInput");
   const getKey = () => localStorage.getItem("infodiff-dskey") || "";
   const setKey = (k) => { if (k) localStorage.setItem("infodiff-dskey", k); else localStorage.removeItem("infodiff-dskey"); };
+  const getWorker = () => localStorage.getItem("infodiff-worker") || "";
+  const setWorker = (w) => { if (w) localStorage.setItem("infodiff-worker", w); else localStorage.removeItem("infodiff-worker"); };
+  const getProvider = () => localStorage.getItem("infodiff-provider") || "auto";
 
   const QUICK_QS = [
     "今天最值得关注的是什么?",
@@ -563,6 +606,25 @@
   async function askAI(q) {
     qaAdd("user", esc(q));
     const thinking = qaAdd("sys", "思考中…");
+    const worker = getWorker();
+    if (worker) {
+      try {
+        const resp = await fetch(worker.replace(/\/$/, "") + "/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q, provider: getProvider() }),
+        });
+        const j = await resp.json();
+        if (j.answer) {
+          thinking.innerHTML = `<div class="qa-ai-text"></div>`;
+          thinking.firstElementChild.textContent = j.answer;
+          return;
+        }
+        throw new Error(j.error || "代理无回答");
+      } catch (e) {
+        // 代理失败 → 落回本地 key / 检索
+      }
+    }
     const key = getKey();
     if (!key) {
       thinking.innerHTML = localSearchAnswer(q);
@@ -609,12 +671,89 @@
   });
   qaInput.addEventListener("keydown", (e) => { if (e.key === "Enter") $("#qaSend").click(); });
   $("#qaKeyBtn").addEventListener("click", () => {
+    const w = prompt("(可选)AI 代理 Worker 地址, 如 https://xxx.workers.dev —— 留空表示不用代理(用浏览器本地 key):", getWorker());
+    if (w === null) return;
+    setWorker(w.trim());
     const cur = getKey();
-    const v = prompt(cur ? "当前已有 key。粘贴新 key(留空并确定则清除):" : "粘贴你的 DeepSeek API key(sk- 开头)。它只保存在你这个浏览器里,不会上传到任何服务器:", cur || "");
+    const v = prompt(w.trim() ? "代理已设置。浏览器本地 DeepSeek key(代理不可用时兜底, 留空清除):" : "粘贴你的 DeepSeek API key(sk- 开头, 仅存本机浏览器):", cur || "");
     if (v === null) return;
     setKey(v.trim());
-    qaAdd("sys", v.trim() ? "🔑 key 已保存(仅存本机浏览器),现在可以自由提问了。" : "🔑 key 已清除,将使用数据内检索。");
+    qaAdd("sys", (w.trim() ? "🔗 代理已设置。 " : "") + (v.trim() ? "🔑 本地 key 已保存。" : "🔑 本地 key 已清除。"));
   });
+
+  // ---------- 单条新闻 AI 详解 ----------
+  const detailModal = $("#detailModal");
+  const detailTitle = $("#detailTitle");
+  const detailBody = $("#detailBody");
+  const detailLink = $("#detailLink");
+
+  function findItemById(id) {
+    for (const c of state.data.news.categories) {
+      for (const s of c.subs) {
+        const it = s.items.find((x) => x.id === id || x.url === id);
+        if (it) return it;
+      }
+    }
+    for (const p of state.data.hot.platforms) {
+      const it = p.items.find((x) => x.id === id || x.url === id);
+      if (it) return it;
+    }
+    return null;
+  }
+
+  async function openDetail(id) {
+    const item = findItemById(id);
+    if (!item) return;
+    detailTitle.textContent = item.titleZh || item.title;
+    detailLink.href = item.url;
+    detailBody.innerHTML = '<div class="qa-sys">✨ 正在生成详解…</div>';
+    detailModal.classList.remove("hidden");
+    const worker = getWorker();
+    if (worker) {
+      try {
+        const resp = await fetch(worker.replace(/\/$/, "") + "/explain", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: item.id || item.url, provider: getProvider() }),
+        });
+        const j = await resp.json();
+        if (j.answer) {
+          detailBody.innerHTML = `<div class="qa-ai-text"></div>`;
+          detailBody.firstElementChild.textContent = j.answer;
+          return;
+        }
+      } catch (e) { /* 落回 */ }
+    }
+    const key = getKey();
+    if (key) {
+      try {
+        const resp = await fetch("https://api.deepseek.com/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+          body: JSON.stringify({
+            model: "deepseek-chat",
+            messages: [
+              { role: "system", content: "你是「每日信息差看板」的编辑助手。基于给定的单条新闻材料,生成简短准确的中文详解,分点说明:事件本身、背景、为什么值得关注、接下来看什么;只依据材料,材料不足时明确写「现有材料不足,需核验原文」;不要编造。" },
+              { role: "user", content: `新闻材料:\n标题: ${item.titleZh || item.title}\n来源: ${item.source}\n摘要: ${item.summaryZh || item.summary || "无"}\n链接: ${item.url}` },
+            ],
+            max_tokens: 700,
+            temperature: 0.4,
+          }),
+        });
+        const j = await resp.json();
+        const ans = j?.choices?.[0]?.message?.content || "";
+        if (ans) {
+          detailBody.innerHTML = `<div class="qa-ai-text"></div>`;
+          detailBody.firstElementChild.textContent = ans;
+          return;
+        }
+      } catch (e) { /* 落回 */ }
+    }
+    detailBody.innerHTML = `<p>${esc(item.summaryZh || item.summary || "暂无摘要")}</p><p class="digest-note">AI 详解不可用(未配置 key/代理), 当前为基础摘要模式。</p>`;
+  }
+
+  $("#detailClose").addEventListener("click", () => detailModal.classList.add("hidden"));
+  detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.classList.add("hidden"); });
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
