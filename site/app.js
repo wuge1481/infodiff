@@ -188,12 +188,38 @@
       </section>`;
   }
 
+  // ---------- 渲染: 今日解读 ----------
+  function renderDigest() {
+    const d = state.data.digest;
+    if (!d || !d.items || !d.items.length) {
+      return `<section class="section">
+        <div class="section-head"><span class="icon">🧠</span> 今日解读 <span class="ai-badge">AI 生成</span></div>
+        <div class="empty">AI 解读尚未生成。配置 API 后每天自动生成。</div>
+      </section>`;
+    }
+    const items = d.items.map((it, i) => `
+      <div class="digest-card">
+        <div class="digest-topic"><span class="digest-num">${i + 1}</span>${esc(it.topic)}${(it.tags || []).map((t) => `<span class="dtag">${esc(t)}</span>`).join("")}</div>
+        <div class="digest-row"><span class="dlabel">📌 发生了什么</span>${esc(it.overview)}</div>
+        <div class="digest-row"><span class="dlabel">💡 为什么重要</span>${esc(it.why)}</div>
+        <div class="digest-row"><span class="dlabel">🔮 意味着什么</span>${esc(it.implication)}</div>
+      </div>`).join("");
+    return `
+      <section class="section">
+        <div class="section-head"><span class="icon">🧠</span> 今日解读 <span class="ai-badge">AI 生成</span></div>
+        <div class="digest-summary">${esc(d.summary || "")}</div>
+        ${items}
+        <p class="digest-note">由 AI 基于当天热搜与新闻自动总结,仅供参考;重要信息请点回原文核实。</p>
+      </section>`;
+  }
+
   // ---------- 主渲染 ----------
   function render() {
     if (!state.data) return;
     let html = "";
     if (state.view === "weather") html = renderWeather();
     else if (state.view === "hot") html = renderHot();
+    else if (state.view === "digest") html = renderDigest();
     else html = renderNews();
     main.innerHTML = html;
   }
@@ -201,6 +227,7 @@
   function renderNav() {
     const cats = state.data.news.categories;
     const items = [
+      { id: "digest", label: "🧠 解读", view: "digest" },
       { id: "all", label: "全部", view: "news", categoryId: "all" },
       ...cats.map((c) => ({ id: c.id, label: `${c.icon} ${c.name}`, view: "news", categoryId: c.id })),
       { id: "weather", label: "🌦️ 天气", view: "weather" },
@@ -217,7 +244,8 @@
     const btn = e.target.closest(".nav-btn");
     if (!btn) return;
     const id = btn.dataset.nav;
-    if (id === "all") { state.view = "news"; state.categoryId = "all"; state.subId = "all"; }
+    if (id === "digest") state.view = "digest";
+    else if (id === "all") { state.view = "news"; state.categoryId = "all"; state.subId = "all"; }
     else if (id === "weather") state.view = "weather";
     else if (id === "hot") state.view = "hot";
     else { state.view = "news"; state.categoryId = id; state.subId = "all"; }
@@ -253,13 +281,14 @@
   // ---------- 加载 ----------
   async function load() {
     try {
-      const [meta, news, weather, hot] = await Promise.all([
+      const [meta, news, weather, hot, digest] = await Promise.all([
         fetch("./data/meta.json").then((r) => r.json()),
         fetch("./data/news.json").then((r) => r.json()),
         fetch("./data/weather.json").then((r) => r.json()),
         fetch("./data/hot.json").then((r) => r.json()),
+        fetch("./data/digest.json").then((r) => r.json()).catch(() => null),
       ]);
-      state.data = { meta, news, weather, hot };
+      state.data = { meta, news, weather, hot, digest };
       const t = new Date(meta.updatedAt);
       updatedAtEl.textContent = `更新于 ${isNaN(t) ? meta.updatedAt : t.toLocaleString("zh-CN", { hour12: false })} · ${meta.newsCount || 0} 条新闻`;
       renderNav();
