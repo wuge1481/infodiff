@@ -8,7 +8,7 @@
   const themeBtn = $("#themeBtn");
 
   const state = {
-    view: "news",
+    view: "digest",
     categoryId: "all",
     subId: "all",
     platformId: null,
@@ -19,6 +19,7 @@
     data: null,
     favs: new Set(JSON.parse(localStorage.getItem("infodiff-favs") || "[]")),
     read: new Set(JSON.parse(localStorage.getItem("infodiff-read") || "[]")),
+    expanded: new Set(),
   };
   const saveFavs = () => localStorage.setItem("infodiff-favs", JSON.stringify([...state.favs]));
   const saveRead = () => localStorage.setItem("infodiff-read", JSON.stringify([...state.read]));
@@ -75,11 +76,16 @@
       </a>`;
   }
 
-  function subBlock(sub) {
+  const COLLAPSE = 5;
+  function subBlock(sub, key) {
     let items = sub.items.filter(matchesSearch);
     if (state.newsFilter === "unread") items = items.filter((it) => !isRead(it.url));
     if (state.newsFilter === "favs") items = items.filter((it) => isFav(it.url));
     if (!items.length && state.search) return "";
+    const expanded = state.expanded.has(key);
+    const shown = expanded ? items : items.slice(0, COLLAPSE);
+    const moreBtn = items.length > COLLAPSE
+      ? `<button class="expand-btn" data-expand="${esc(key)}">${expanded ? "收起 ▲" : `展开全部 ${items.length} 条 ▼`}</button>` : "";
     return `
       <div class="sub-block">
         <div class="sub-title">
@@ -87,7 +93,8 @@
           <span class="count">${items.length} 条</span>
           ${sub.stale ? '<span class="stale-badge">沿用旧数据</span>' : ""}
         </div>
-        ${items.length ? items.map(itemCard).join("") : '<div class="empty">暂无数据</div>'}
+        ${shown.length ? shown.map(itemCard).join("") : '<div class="empty">暂无数据</div>'}
+        ${moreBtn}
       </div>`;
   }
 
@@ -97,7 +104,7 @@
         <div class="section-head">
           <span class="icon">${cat.icon}</span> ${esc(cat.name)}
         </div>
-        ${cat.subs.map(subBlock).join("")}
+        ${cat.subs.map((s) => subBlock(s, cat.id + "/" + s.id)).join("")}
       </section>`;
   }
 
@@ -131,7 +138,7 @@
         </div>
         <div class="sub-chips">${filterChips()}</div>
         <div class="sub-chips">${chips}</div>
-        ${subs.map(subBlock).join("")}
+        ${subs.map((s) => subBlock(s, cat.id + "/" + s.id)).join("")}
       </section>`;
   }
 
@@ -231,23 +238,32 @@
       return `<span class="chip ${state.digestCat === c ? "active" : ""}" data-dcat="${esc(c)}">${esc(label)} ${cnt}</span>`;
     }).join("");
     const filtered = state.digestCat === "all" ? d.items : d.items.filter((it) => catOf(it) === state.digestCat);
-    const items = filtered.map((it, i) => `
+    const items = filtered.map((it, i) => {
+      const srcLine = it.insufficient
+        ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="stale-badge">现有材料不足, 需核验原文</span></div>`
+        : (it.sources && it.sources.length
+          ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="src-links">${it.sources.map((s) => `<a class="src-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title)}">${esc(s.source)}</a>`).join(" · ")}</span></div>`
+          : "");
+      return `
       <div class="digest-card">
         <div class="digest-topic"><span class="digest-num">${i + 1}</span>${esc(it.topic)}<span class="dtag cat">${esc(catOf(it))}</span>${(it.tags || []).map((t) => `<span class="dtag">${esc(t)}</span>`).join("")}</div>
         <div class="digest-row"><span class="dlabel">📌 发生了什么</span>${esc(it.overview)}</div>
         <div class="digest-row"><span class="dlabel">💡 为什么重要</span>${esc(it.why)}</div>
         <div class="digest-row"><span class="dlabel">🔮 意味着什么</span>${esc(it.implication)}</div>
         ${it.next ? `<div class="digest-row"><span class="dlabel">🗓 接下来关注什么</span>${esc(it.next)}</div>` : ""}
-      </div>`).join("");
+        ${srcLine}
+      </div>`;
+    }).join("");
+    const staleBadge = d.stale ? `<span class="stale-badge">⚠️ 旧版简报 · ${timeAgo(d.updatedAt || d.date)}</span>` : "";
     return `
       <section class="section">
-        <div class="section-head"><span class="icon">🧠</span> 今日解读 <span class="ai-badge">AI 生成</span>
+        <div class="section-head"><span class="icon">🧠</span> 今日解读 <span class="ai-badge">AI 生成</span>${staleBadge}
           <button class="copy-btn" data-copy-digest title="复制简报,方便分享">📋 复制简报</button>
         </div>
         <div class="digest-summary">${esc(d.summary || "")}</div>
         <div class="sub-chips">${chips}</div>
         ${items}
-        <p class="digest-note">解读基于当天热搜与新闻的标题/摘要由 AI 自动整理,未对原文全文做事实核验;重要信息请点回原文核实。</p>
+        <p class="digest-note">解读基于当天热搜与新闻的标题/摘要由 AI 自动整理, 每条附依据链接; 未对原文全文做事实核验, 重要信息请点回原文核实。</p>
       </section>`;
   }
 
@@ -307,6 +323,13 @@
     if (fchip) { state.newsFilter = fchip.dataset.filter; render(); return; }
     const dchip = e.target.closest(".chip[data-dcat]");
     if (dchip) { state.digestCat = dchip.dataset.dcat; render(); return; }
+    const ex = e.target.closest("[data-expand]");
+    if (ex) {
+      const k = ex.dataset.expand;
+      if (state.expanded.has(k)) state.expanded.delete(k); else state.expanded.add(k);
+      render();
+      return;
+    }
     const copyBtn = e.target.closest("[data-copy-digest]");
     if (copyBtn) {
       const d = state.data.digest;
