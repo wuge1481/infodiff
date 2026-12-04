@@ -99,6 +99,29 @@ function gnewsUrl(cfg) {
   return `https://news.google.com/rss/search?q=${encodeURIComponent(cfg.gnews)}&hl=${hl}&gl=${gl}&ceid=${ceid}`;
 }
 
+// ---------------- tophub 聚合页解析 ----------------
+function parseTopHub(html) {
+  const items = [];
+  for (const row of html.split("</tr>")) {
+    const rankM = row.match(/<td align="center">(\d+)\.<\/td>/);
+    if (!rankM) continue;
+    let title = "", url = "";
+    for (const m of row.matchAll(/<a href="([^"]+)"[^>]*rel="nofollow"[^>]*>([\s\S]*?)<\/a>/g)) {
+      const txt = stripTags(decodeEntities(m[2]));
+      if (txt) { title = txt; url = decodeEntities(m[1]); break; }
+    }
+    if (!title || !url) continue;
+    const hotM = row.match(/<div class="item-desc">([^<]*)<\/div>/);
+    items.push({
+      rank: parseInt(rankM[1], 10),
+      title,
+      url,
+      hot: hotM ? decodeEntities(hotM[1]).trim() : "",
+    });
+  }
+  return items;
+}
+
 // ---------------- 天气 ----------------
 // 主: Open-Meteo(免 key, 数据全, 需可访问国外网络)
 // 备: wthrcdn.etouch.cn(中国可访问, 免 key, 数据较简)
@@ -240,6 +263,21 @@ async function fetchHotPlatform(p) {
     items: items.filter((it) => it && it.title && it.url),
     stale: false,
   });
+  // 聚合源优先 (tophub, 免登录)
+  if (p.tophub) {
+    try {
+      const html = await fetchText(`https://tophub.today/n/${p.tophub}`, {
+        headers: { Referer: "https://tophub.today/" },
+      });
+      const list = parseTopHub(html).slice(0, OPTIONS.perHotMax);
+      if (list.length) {
+        log(`热搜 ${p.name} ← tophub (+${list.length})`);
+        return mk(list);
+      }
+    } catch (e) {
+      warn(`热搜 ${p.name} (tophub) 失败: ${e.message}`);
+    }
+  }
   try {
     switch (p.id) {
       case "weibo": {
@@ -586,6 +624,66 @@ async function applyTranslation(newsCategories, hotPlatforms) {
   }
 }
 
+// ---------------- AI 每日解读 (DeepSeek) ----------------
+async function generateDigest(newsCategories, hotPlatforms) {
+  const key = process.env.DEEPSEEK_API_KEY || "";
+  if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过 AI 解读生成"); return null; }
+  const hotLines = [];
+  for (const p of hotPlatforms) {
+    for (const it of (p.items || []).slice(0, 10)) {
+      hotLines.push(`[${p.name} #${it.rank}] ${it.title}`);
+    }
+  }
+  const newsLines = [];
+  for (const cat of newsCategories) {
+    for (const sub of cat.subs) {
+      for (const it of sub.items.slice(0, 5)) newsLines.push(`[${cat.name}/${sub.name}] ${it.title}`);
+    }
+  }
+  const dataText = `【热搜榜】\n${hotLines.join("\n")}\n\n【新闻标题】\n${newsLines.slice(0, 120).join("\n")}`;
+
+  const resp = await fetchText("https://api.deepseek.com/chat/completions", {
+    method: "POST",
+    timeoutMs: 120000,
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      model: "deepseek-chat",
+      messages: [
+        {
+          role: "system",
+          content:
+            "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题,每个话题说明:发生了什么、为什么重要、意味着什么/可能影响。要求:跨领域覆盖(时政/经济/科技/民生/健康/军事等),剔除纯娱乐八卦;客观中立不站队;只基于给定数据,不编造事实;输出严格 JSON。",
+        },
+        {
+          role: "user",
+          content:
+            `今天的数据如下:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"整体形势 2-3 句","items":[{"topic":"话题","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","tags":["领域1","领域2"]}]}。topic 简洁有信息量,共 10-12 条。`,
+        },
+      ],
+      temperature: 0.4,
+      max_tokens: 3000,
+      response_format: { type: "json_object" },
+    }),
+  });
+  const j = JSON.parse(resp);
+  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+  const clean = content.replace(/```(?:json)?/g, "").trim();
+  const digest = JSON.parse(clean);
+  if (!digest || !Array.isArray(digest.items) || !digest.items.length) throw new Error("AI 解读返回格式无效");
+  digest.items = digest.items
+    .slice(0, 14)
+    .map((it) => ({
+      topic: String(it.topic || "").slice(0, 80),
+      overview: String(it.overview || "").slice(0, 300),
+      why: String(it.why || "").slice(0, 200),
+      implication: String(it.implication || "").slice(0, 300),
+      tags: Array.isArray(it.tags) ? it.tags.slice(0, 3).map(String) : [],
+    }))
+    .filter((it) => it.topic);
+  digest.summary = String(digest.summary || "").slice(0, 500);
+  return digest;
+}
+
 // ---------------- 主流程 ----------------
 async function main() {
   mkdirSync(DATA_DIR, { recursive: true });
@@ -610,6 +708,23 @@ async function main() {
 
   log("== 翻译 ==");
   await applyTranslation(categories, platforms);
+
+  log("== AI 解读 ==");
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+  const oldDigest = readJson("digest.json");
+  if (oldDigest && oldDigest.date === today) {
+    log(`今日解读已存在 (${today}), 跳过生成`);
+  } else {
+    const gen = await generateDigest(categories, platforms);
+    if (gen) {
+      gen.date = today;
+      gen.updatedAt = new Date().toISOString();
+      writeFileSync(join(DATA_DIR, "digest.json"), JSON.stringify(gen, null, 2));
+      log(`AI 解读已生成 (${gen.items.length} 个话题)`);
+    } else {
+      log("AI 解读未生成(未配置 API key 或生成失败), 保留旧解读");
+    }
+  }
 
   const updatedAt = new Date().toISOString();
   const meta = {
