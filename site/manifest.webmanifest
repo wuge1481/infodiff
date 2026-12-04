@@ -1,0 +1,14 @@
+{
+  "name": "每日信息差看板",
+  "short_name": "信息差",
+  "description": "每日新闻、全平台热搜、天气与 AI 解读",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
