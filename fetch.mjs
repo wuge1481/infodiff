@@ -367,6 +367,56 @@ async function fetchHotPlatform(p) {
           url: it.url || `https://www.v2ex.com/t/${it.id}`,
         })));
       }
+      case "netease": {
+        const j = await fetchJSON("https://m.163.com/fe/api/hot/news/flow");
+        const list = (j.data?.list || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({
+          rank: i + 1, title: it.title, hot: it.source || "",
+          url: `https://www.163.com/dy/article/${it.docid}.html`,
+        })));
+      }
+      case "hupu": {
+        const j = await fetchJSON("https://m.hupu.com/api/v2/bbs/topicThreads?topicId=1&page=1");
+        const list = (j.data?.topicThreads || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({
+          rank: i + 1, title: it.title, hot: it.replies ? `💬 ${it.replies}` : "",
+          url: `https://bbs.hupu.com/${it.tid}.html`,
+        })));
+      }
+      case "guokr": {
+        const j = await fetchJSON("https://www.guokr.com/beta/proxy/science_api/articles?limit=30");
+        const list = (Array.isArray(j) ? j : []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({
+          rank: i + 1, title: it.title, hot: it.author?.nickname || "",
+          url: `https://www.guokr.com/article/${it.id}`,
+        })));
+      }
+      case "kr36": {
+        const j = await fetchJSON("https://gateway.36kr.com/api/mis/nav/home/nav/rank/hot", {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+          body: JSON.stringify({ partner_id: "wap", param: { siteId: 1, platformId: 2 }, timestamp: Date.now() }),
+        });
+        const list = (j.data?.hotRankList || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({
+          rank: i + 1, title: it.templateMaterial?.widgetTitle,
+          hot: it.templateMaterial?.authorName || "",
+          url: `https://www.36kr.com/p/${it.itemId}`,
+        })));
+      }
+      case "juejin": {
+        const j = await fetchJSON("https://api.juejin.cn/recommend_api/v1/article/recommend_all_feed", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id_type: 2, sort_type: 200, cursor: "0", limit: 20 }),
+        });
+        const list = (j.data || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({
+          rank: i + 1, title: it.item_info?.article_info?.title,
+          hot: it.item_info?.article_info?.hot_value ? `🔥 ${it.item_info.article_info.hot_value}` : "",
+          url: `https://juejin.cn/post/${it.item_info?.article_info?.article_id}`,
+        })));
+      }
       case "reddit": {
         const cookie = process.env.REDDIT_COOKIE || "";
         const clientId = process.env.REDDIT_CLIENT_ID || "";
