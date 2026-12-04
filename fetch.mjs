@@ -27,7 +27,8 @@ function decodeEntities(s) {
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
-    .replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n));
+    .replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, n) => String.fromCharCode(parseInt(n, 16)));
 }
 
 function stripTags(s) {
@@ -106,10 +107,12 @@ function parseTopHub(html) {
     const rankM = row.match(/<td align="center">(\d+)\.<\/td>/);
     if (!rankM) continue;
     let title = "", url = "";
-    // 取行内最长的有效链接文字(过滤"登录"等短占位链接)
+    // 取行内最长的有效链接文字(过滤"登录"等短占位链接与图标链接)
     for (const m of row.matchAll(/<a href="([^"]+)"[^>]*rel="nofollow"[^>]*>([\s\S]*?)<\/a>/g)) {
       const txt = stripTags(decodeEntities(m[2]));
-      if (txt.length >= 3 && txt.length > title.length) { title = txt; url = decodeEntities(m[1]); }
+      if (txt.length >= 3 && /[\u4e00-\u9fffA-Za-z0-9]/.test(txt) && txt.length > title.length) {
+        title = txt; url = decodeEntities(m[1]);
+      }
     }
     if (!title || !url) continue;
     const hotM = row.match(/<div class="item-desc">([^<]*)<\/div>/);
