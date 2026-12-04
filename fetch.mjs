@@ -418,15 +418,13 @@ async function fetchHotPlatform(p) {
         })));
       }
       case "earthquake": {
-        const html = await fetchText("https://news.ceic.ac.cn/speedsearch.html");
-        const m = html.match(/const newdata = (\[[\s\S]*?\]);/);
-        if (!m || !m[1]) throw new Error("地震数据解析失败");
-        const arr = JSON.parse(m[1]);
-        const list = (Array.isArray(arr) ? arr : []).slice(0, OPTIONS.perHotMax);
-        return mk(list.map((it, i) => ({
-          rank: i + 1, title: `${it.LOCATION_C} 发生 ${it.M} 级地震`,
-          hot: it.O_TIME || "",
-          url: `https://news.ceic.ac.cn/${it.NEW_DID}.html`,
+        const j = await fetchJSON("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson");
+        const list = (j.features || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((f, i) => ({
+          rank: i + 1,
+          title: `${f.properties?.place || ""} (M${f.properties?.mag ?? "?"})`,
+          hot: new Date(f.properties?.time).toISOString().slice(0, 16).replace("T", " "),
+          url: f.properties?.url || `https://earthquake.usgs.gov/earthquakes/eventpage/${f.id}`,
         })));
       }
       case "hellogithub": {
