@@ -752,12 +752,12 @@ async function generateDigest(newsCategories, hotPlatforms) {
         {
           role: "system",
           content:
-            "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题,每个话题说明:发生了什么、为什么重要、意味着什么、接下来关注什么。要求:跨领域覆盖(时政/经济/科技/民生/健康/军事等),剔除纯娱乐八卦;客观中立不站队;只基于给定数据,不编造事实;输出严格 JSON。",
+            "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题,每个话题说明:发生了什么、为什么重要、意味着什么、接下来关注什么,并标注所属领域。要求:跨领域覆盖(时政/经济/科技/民生/健康/军事等),剔除纯娱乐八卦;客观中立不站队;只基于给定数据,不编造事实;输出严格 JSON。",
         },
         {
           role: "user",
           content:
-            `今天的数据如下:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"整体形势 2-3 句","items":[{"topic":"话题","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么/可跟进观察什么 1 句","tags":["领域1","领域2"]}]}。topic 简洁有信息量,共 10-12 条。`,
+            `今天的数据如下:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"整体形势 2-3 句","items":[{"topic":"话题","category":"领域(只能从以下选:科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么/可跟进观察什么 1 句","tags":["细分标签1","细分标签2"]}]}。items 按全局重要性从高到低排序, topic 简洁有信息量, 共 10-12 条。`,
         },
       ],
       temperature: 0.4,
@@ -770,10 +770,26 @@ async function generateDigest(newsCategories, hotPlatforms) {
   const clean = content.replace(/```(?:json)?/g, "").trim();
   const digest = JSON.parse(clean);
   if (!digest || !Array.isArray(digest.items) || !digest.items.length) throw new Error("AI 解读返回格式无效");
+  const normalizeCategory = (s) => {
+    s = String(s || "").trim();
+    if (!s) return "其他";
+    const rules = [
+      ["科技/AI", /科技|AI|人工智能|互联网|软件|开源|大模型|芯片|半导体|机器人|数码/],
+      ["财经/市场", /财经|经济|金融|市场|宏观|股市|货币|贸易|关税|企业|商业/],
+      ["军事/安全", /军事|战争|国防|武器|军队|装备|冲突|安全|情报/],
+      ["国际/时政", /国际|时政|外交|政治|选举|政府|领导人|峰会|地缘|国事/],
+      ["社会/民生", /民生|社会|政策|教育|医疗|住房|交通|社保|就业|养老|法律|案件/],
+      ["健康/科学", /健康|医学|疾病|癌症|疫苗|养生|科学|研究|太空|物理|化学|生物|环境|气候/],
+      ["文娱/体育", /游戏|电竞|体育|足球|篮球|影视|电影|娱乐|音乐|明星/],
+    ];
+    for (const [cat, re] of rules) if (re.test(s)) return cat;
+    return "其他";
+  };
   digest.items = digest.items
     .slice(0, 14)
     .map((it) => ({
       topic: String(it.topic || "").slice(0, 80),
+      category: normalizeCategory(it.category || it.tags?.join(" ") || ""),
       overview: String(it.overview || "").slice(0, 300),
       why: String(it.why || "").slice(0, 200),
       implication: String(it.implication || "").slice(0, 300),
