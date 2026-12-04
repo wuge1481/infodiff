@@ -117,7 +117,6 @@ export const CATEGORIES = [
         id: "war", name: "国际冲突 / 地缘 / 国防",
         feeds: [
           { name: "观察者网", url: "https://www.guancha.cn/rss" },
-          { name: "观察者网·头条(RSSHub)", url: "https://rsshub.app/guancha/headline" },
           { name: "ISW 战争研究所", url: "https://www.understandingwar.org/rss.xml" },
           { name: "Defense News", url: "https://www.defensenews.com/arc/outboundfeeds/rss/" },
           { name: "谷歌新闻·军事", gnews: "军事 OR 战争 OR 地缘 OR 国防", hl: "zh-CN", gl: "CN" },
@@ -147,7 +146,6 @@ export const CATEGORIES = [
         feeds: [
           { name: "爱范儿", url: "https://www.ifanr.com/feed" },
           { name: "少数派", url: "https://sspai.com/feed" },
-          { name: "IT之家·最新(RSSHub)", url: "https://rsshub.app/ithome" },
           { name: "The Verge", url: "https://www.theverge.com/rss/index.xml" },
           { name: "Engadget", url: "https://www.engadget.com/rss.xml" },
           { name: "谷歌新闻·数码", gnews: "数码 OR 手机 OR 电脑 OR 硬件", hl: "zh-CN", gl: "CN" },
@@ -162,8 +160,6 @@ export const CATEGORIES = [
         id: "macro", name: "宏观 / 市场",
         feeds: [
           { name: "华尔街见闻", url: "https://wallstreetcn.com/rss/news/global" },
-          { name: "财新·最新(RSSHub)", url: "https://rsshub.app/caixin/latest" },
-          { name: "华尔街见闻·全球(RSSHub)", url: "https://rsshub.app/wallstreetcn/news/global" },
           { name: "FT中文网", url: "https://www.ftchinese.com/rss/feed" },
           { name: "谷歌新闻·财经", gnews: "财经 OR 宏观经济 OR 市场", hl: "zh-CN", gl: "CN" },
         ],
@@ -176,7 +172,6 @@ export const CATEGORIES = [
       {
         id: "people", name: "民生 / 热点",
         feeds: [
-          { name: "澎湃·精选(RSSHub)", url: "https://rsshub.app/thepaper/featured" },
           { name: "谷歌新闻·民生", gnews: "民生 OR 社会 OR 热点", hl: "zh-CN", gl: "CN" },
         ],
       },
@@ -188,8 +183,6 @@ export const CATEGORIES = [
       {
         id: "current", name: "时政 / 要闻",
         feeds: [
-          { name: "联合早报·中国(RSSHub)", url: "https://rsshub.app/zaobao/realtime/china" },
-          { name: "联合早报·国际(RSSHub)", url: "https://rsshub.app/zaobao/realtime/world" },
           { name: "BBC 中文", url: "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml" },
           { name: "谷歌新闻·时政", gnews: "时政 OR 要闻 OR 政策", hl: "zh-CN", gl: "CN" },
         ],
@@ -223,7 +216,7 @@ export const HOT_PLATFORMS = [
   { id: "acfun", name: "AcFun", kind: "cn", tophub: "8Rv2NQgvLw" },
   { id: "dongqiudi", name: "懂球帝", kind: "cn", tophub: "n3moBE1eN5" },
   { id: "kr36-24h", name: "36氪24小时榜", kind: "cn", tophub: "Q1Vd5Ko85R" },
-  { id: "earthquake", name: "地震速报", kind: "cn" },
+  { id: "earthquake", name: "地震速报(全球)", kind: "intl" },
   { id: "hellogithub", name: "HelloGitHub 热仓", kind: "cn" },
   { id: "github", name: "GitHub 趋势", kind: "intl", tophub: "rYqoXQ8vOD" },
   { id: "producthunt", name: "Product Hunt", kind: "intl", tophub: "LBwdG0jePx" },
