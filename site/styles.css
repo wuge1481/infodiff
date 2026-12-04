@@ -243,7 +243,7 @@ a:hover { text-decoration: none; }
 .dtag.cat { background: var(--grad); color: #fff; }
 .score-badge { font-size: 11px; background: var(--mt-badge-bg); color: var(--mt-badge); padding: 2px 8px; border-radius: 7px; font-weight: 700; }
 .src-links { display: inline; }
-.src-link { color: var(--accent); font-size: 12.5px; border-bottom: 1px dashed var(--accent); margin-right: 4px; }
+.src-link { background: none; border: none; cursor: pointer; padding: 0; color: var(--accent); font-size: 12.5px; border-bottom: 1px dashed var(--accent); margin-right: 4px; font-family: inherit; }
 .src-link:hover { border-bottom-style: solid; }
 .expand-btn { display: block; margin: 6px auto 4px; background: var(--chip-bg); color: var(--text-soft); border: 1px solid var(--border); border-radius: 999px; padding: 6px 16px; font-size: 12.5px; cursor: pointer; transition: all .15s; }
 .expand-btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -312,6 +312,8 @@ a:hover { text-decoration: none; }
 .qa-input { flex: 1; padding: 9px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); font-size: 13px; outline: none; }
 .qa-input:focus { border-color: var(--accent); }
 .qa-send { background: var(--grad); color: #fff; border: none; border-radius: 999px; padding: 0 16px; font-size: 13px; cursor: pointer; }
+.qa-provider { background: var(--chip-bg); border: 1px solid var(--border); color: var(--text-soft); border-radius: 8px; font-size: 12px; padding: 4px 6px; outline: none; max-width: 132px; }
+.qa-provider option:disabled { color: var(--text-faint); }
 
 /* ---- 页脚 ---- */
 .footer { max-width: 1080px; margin: 30px auto; padding: 0 16px 30px; text-align: center; color: var(--text-faint); font-size: 12px; }
