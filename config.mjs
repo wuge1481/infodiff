@@ -160,6 +160,7 @@ export const CATEGORIES = [
         id: "macro", name: "宏观 / 市场",
         feeds: [
           { name: "华尔街见闻", url: "https://wallstreetcn.com/rss/news/global" },
+          { name: "财新网", gnews: "site:caixin.com" },
           { name: "FT中文网", url: "https://www.ftchinese.com/rss/feed" },
           { name: "谷歌新闻·财经", gnews: "财经 OR 宏观经济 OR 市场", hl: "zh-CN", gl: "CN" },
         ],
@@ -172,6 +173,7 @@ export const CATEGORIES = [
       {
         id: "people", name: "民生 / 热点",
         feeds: [
+          { name: "澎湃新闻", gnews: "site:thepaper.cn" },
           { name: "谷歌新闻·民生", gnews: "民生 OR 社会 OR 热点", hl: "zh-CN", gl: "CN" },
         ],
       },
@@ -183,6 +185,7 @@ export const CATEGORIES = [
       {
         id: "current", name: "时政 / 要闻",
         feeds: [
+          { name: "联合早报", gnews: "site:zaobao.com.sg" },
           { name: "BBC 中文", url: "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml" },
           { name: "谷歌新闻·时政", gnews: "时政 OR 要闻 OR 政策", hl: "zh-CN", gl: "CN" },
         ],
@@ -208,6 +211,9 @@ export const HOT_PLATFORMS = [
   { id: "guokr", name: "果壳科学", kind: "cn" },
   { id: "kr36", name: "36氪人气榜", kind: "cn" },
   { id: "juejin", name: "掘金文章榜", kind: "cn" },
+  { id: "huxiu", name: "虎嗅24小时", kind: "cn" },
+  { id: "dgtle", name: "数字尾巴", kind: "cn" },
+  { id: "geekpark", name: "极客公园", kind: "cn" },
   { id: "ithome", name: "IT之家", kind: "cn", tophub: "74Kvx59dkx" },
   { id: "csdn", name: "CSDN博客", kind: "cn", tophub: "DgeyrgMoZq" },
   { id: "tieba", name: "百度贴吧热议", kind: "cn", tophub: "Om4ejxvxEN" },
