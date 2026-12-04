@@ -1,78 +1,118 @@
 {
-  "summary": "今日信息焦点集中在AI大模型竞争与安全、中美科技与贸易摩擦、民生政策与公共安全事件三条主线。国内MiniMax M4等开源模型密集发布，同时八大科技巨头就加密安全发出罕见联合预警；国际上美国拟禁中国汽车、黄仁勋听证会风波、朝鲜领导人访华等事件持续发酵。民生端宪法日普法、教育入学政策、极端天气与保健品致死事件值得关注。",
+  "summary": "今日信息流呈现三条主线：一是美国11月非农就业数据意外转负，市场对美联储政策路径的预期出现松动；二是AI领域国产模型MiniMax M4发布并引发开源与算力成本讨论，同时AI安全与后量子加密议题升温；三是小林制药问题保健品致死事件与俄罗斯核中心事故等公共安全事件持续发酵。",
   "items": [
     {
-      "topic": "八大科技巨头罕见联合预警：HTTPS/SSH底层加密或被破解",
-      "category": "科技/AI",
-      "overview": "Anthropic、OpenAI等八家科技巨头发布联合声明，警告HTTPS、SSH背后加密方法恐被破解；同期Cloudflare宣布2027年全面实现后量子加密，Tailscale已上线后量子密钥交换。",
-      "why": "HTTPS/SSH是全球互联网信任基础设施，一旦被攻破将影响所有在线账号、支付与通信安全。",
-      "implication": "意味着后量子密码迁移从长期议题变为紧迫工程任务，云厂商与安全企业将加速布局抗量子加密，普通用户账号安全风险被重新评估。",
-      "next": "关注是否有具体攻击路径披露、NIST后量子标准落地进度及国内厂商的适配时间表。",
+      "topic": "美国11月非农就业意外减少0.6万人",
+      "category": "财经/市场",
+      "overview": "美国劳工统计局数据显示，11月非农就业人数减少0.6万人，远低于市场预期的增加9万人，前值为增加16.5万人；失业率为4%，低于预估的4.1%。",
+      "why": "就业数据是美联储货币政策的核心参考，意外转负打破了市场对美国劳动力市场韧性的预期。",
+      "implication": "数据公布后市场对美联储明年货币政策的定价转向鸽派，现货黄金拉升、美债收益率下跌；但单月数据波动是否代表趋势，现有材料不足，需核验原文。",
+      "next": "关注后续修正值、12月议息会议表态及通胀数据配合情况。",
+      "sources": [
+        {
+          "title": "远低于预期！美国11月非农就业人数减少0.6万人，预估为增加9万人，美联储加息有变？失业率为4%，平均时薪同比增长3%",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDBA0E0I0512B07B.html"
+        },
+        {
+          "title": "美国11月非农就业人数减少0.6万人。 12月4日，美国劳工统计局公布的数据显示，美国11月非农就业人数减少0.6万人，此前市场预期为增加9万人，前值为增加16.5万人。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1302708.html"
+        },
+        {
+          "title": "美国11月失业率为4%。 美国11月失业率为4%，预估为4.1%，前值为4.1%。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1302706.html"
+        },
+        {
+          "title": "市场对美联储明年货币政策的定价转向鸽派",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDB9FQ8205198CJN.html"
+        },
+        {
+          "title": "快讯！美国就业数据公布⸻ 🇺🇸 美国11月就业数据▪️季调后非农就业人口：低于预期公布：减少0.6万人... - Moomoo",
+          "source": "自然学科/研究 / 数据 / 核查",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQjdKbDNMQk9TeDdfWnh2emVFUzdUaDdodFJxMXR3RmVwY1dWZkFXZS1nZmZhWl9Qc0tyd0o4LURpRXE2R0FSVGlGQ0pFaEt2eHF0MmFTOTBuWG9hVkdOMnpudjh6UHQ1TGVrdHJya3JBTmlyMFVzVEZOc0YyLWpXZzdZWEc1Yzd4WVhYMFJCQVU1SHRURkhfcEJ2YVdGQWVUWXpmN0FNb2hEeVhvVWhReF9qakt4UnZhY04tZGlCZzZrQQ?oc=5"
+        },
+        {
+          "title": "美国重磅数据爆冷，现货黄金拉升突破3700美元，美国国债收益率直线下跌 - 同花顺财经",
+          "source": "自然学科/研究 / 数据 / 核查",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBMVnpoUDBjVEc4TlVoSkRPRGFDMkR6bHlxZ1dzdk4xbno0eF9wTVRNbzlBMy1sQWd0MThQXzhxXzRvcTcydlNFdkQ0WjFIZXprbTJJT1BpMWNMMnJWOGlCdThB?oc=5"
+        }
+      ],
+      "insufficient": false,
       "tags": [
-        "网络安全",
-        "后量子加密",
-        "基础设施"
+        "非农就业",
+        "美联储",
+        "宏观数据"
       ]
     },
     {
-      "topic": "MiniMax M4等国产开源大模型密集发布，登顶开源SOTA",
+      "topic": "国产大模型MiniMax M4发布引发开源与能力讨论",
       "category": "科技/AI",
-      "overview": "MiniMax发布旗舰模型M4（3T参数、原生多模态MoE），适配华为昇腾950DT等国产芯片，在开源榜单登顶；DeepSeek同期发布开源AI风险管控文件，Qwen4等模型亦受关注。",
-      "why": "国产模型在开源权重、长程编码与国产芯片适配上同时突破，直接挑战“中国模型靠蒸馏”的质疑。",
-      "implication": "意味着中美开源模型差距进一步收窄，国产算力生态获得真实负载验证，企业选型将更多考虑开源可私有化部署方案。",
-      "next": "关注M4实际推理成本与商用定价、国产芯片上的性能实测，以及海外社区对开源权重真实性的复核。",
+      "overview": "MiniMax M4旗舰模型发布，被描述为3T规模、原生多模态MoE开源权重模型，在多个榜单引发“国模是否登顶”的讨论，同时有开发者反馈使用成本高。",
+      "why": "国产模型在开源权重与多模态能力上的进展，直接关系到国内外大模型竞争格局与开发者生态选择。",
+      "implication": "若开源权重与性能表现属实，将增强国产模型在开发者中的吸引力；但“比肩opus5.5”“反驳蒸馏论”等评价来自社区讨论，现有材料不足，需核验原文与基准测试。",
+      "next": "关注第三方基准评测结果、实际调用成本与开源许可条款。",
+      "sources": [
+        {
+          "title": "如何评价 minimax M4 登顶国模 sota，前端能力比肩 opus5.5，算是有力反驳了蒸馏论吗？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2112081389369806955"
+        },
+        {
+          "title": "新王 MiniMax M4 突袭，3T，谁说国模掉队了？",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4097110350267394"
+        },
+        {
+          "title": "MiniMaxM4不用试了，已经用不起了！",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7715067232682770474"
+        },
+        {
+          "title": "MiniMax  M4 旗舰模型发布；DeepSeek 发布开源 AI 风险管控文件； ChatGPT 周活用户超 12 亿｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/374873"
+        },
+        {
+          "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+          "source": "Hacker News",
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+        },
+        {
+          "title": "MiniMax M4",
+          "source": "Product Hunt",
+          "url": "https://www.producthunt.com/products/minimax"
+        }
+      ],
+      "insufficient": false,
       "tags": [
         "大模型",
         "开源",
-        "国产芯片"
+        "国产AI"
       ]
     },
     {
-      "topic": "美国众议院拟投票永久禁止中国汽车进入美国市场",
-      "category": "财经/市场",
-      "overview": "美国众议院下周预计就永久禁止中国汽车进入美国进行投票；同期比亚迪在韩国市场引发热潮，特斯拉FSD在中国分批推送。",
-      "why": "这是继关税、芯片管制后中美科技贸易摩擦向汽车产业延伸的标志性动作。",
-      "implication": "意味着中国车企进入北美市场的路径可能被立法封死，倒逼其加速欧洲、东南亚、中东布局；智能汽车数据与供应链安全将成为长期博弈点。",
-      "next": "关注投票结果与参议院态度、中国商务部是否反制，以及车企海外建厂规避路径的进展。",
-      "tags": [
-        "中美关系",
-        "汽车产业",
-        "贸易管制"
-      ]
-    },
-    {
-      "topic": "黄仁勋国会听证会遭离谱提问，特朗普公开声援",
-      "category": "科技/AI",
-      "overview": "英伟达CEO黄仁勋在美听证会上被问“是否相信猫王还活着”等离谱问题，频现无语表情；其手写笔记曝光，并首次承认与高管有婚外情，特朗普发文为其辩护。",
-      "why": "AI芯片龙头掌门人在国会作证，反映美国对华芯片出口管制与AI算力政策的政治化程度。",
-      "implication": "意味着英伟达在华业务政策不确定性上升，听证会风波可能影响其在美政商关系与出口许可谈判氛围。",
-      "next": "关注听证会是否推动新的芯片出口限制条款，以及英伟达对华特供芯片的合规调整。",
-      "tags": [
-        "英伟达",
-        "出口管制",
-        "美国政治"
-      ]
-    },
-    {
-      "topic": "金正恩首次对华国事访问并赴天津参观",
-      "category": "国际/时政",
-      "overview": "金正恩访华期间逛天津、拎走特产麻花、参观乳品公司并现场喝牛奶，结束行程乘专列离开天津。",
-      "why": "这是其首次对华国事访问，行程安排释放中朝经贸与地方合作信号。",
-      "implication": "意味着中朝关系在经贸与民生领域可能升温，天津作为北方港口城市在对朝合作中的角色受关注。",
-      "next": "关注双方是否签署具体经贸协议、后续高层互访节奏及对东北亚局势的影响。",
-      "tags": [
-        "中朝关系",
-        "东北亚",
-        "高层外交"
-      ]
-    },
-    {
-      "topic": "小林制药含红曲保健品已致数百人死亡",
+      "topic": "小林制药问题保健品致死事件持续发酵",
       "category": "健康/科学",
-      "overview": "热搜显示小林制药毒保健品已致数百人死亡，事件持续发酵。",
-      "why": "保健品安全直接关系公众健康，涉事为知名药企，暴露功能性食品监管与供应链溯源漏洞。",
-      "implication": "意味着日本功能性标示食品制度面临信任危机，国内消费者对进口保健品审慎度上升，跨境电商与代购监管或收紧。",
-      "next": "关注涉事批次召回范围、死亡病例因果关系认定及中日监管部门的后续处置。",
+      "overview": "微博与快手热搜均显示“小林制药毒保健品已致数百人死亡”话题居前。",
+      "why": "保健品安全直接关系消费者健康，涉事企业为知名药企，事件规模涉及数百人死亡，公共健康影响重大。",
+      "implication": "事件可能推动保健品监管与跨境产品追溯讨论；具体死亡人数、因果关系认定及涉事批次范围，现有材料不足，需核验官方通报与原文。",
+      "next": "关注监管部门调查结论、涉事产品召回范围及企业回应。",
+      "sources": [
+        {
+          "title": "小林制药毒保健品已致数百人死亡",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E6%9E%97%E5%88%B6%E8%8D%AF%E6%AF%92%E4%BF%9D%E5%81%A5%E5%93%81%E5%B7%B2%E8%87%B4%E6%95%B0%E7%99%BE%E4%BA%BA%E6%AD%BB%E4%BA%A1"
+        },
+        {
+          "title": "小林制药毒保健品已致数百人死亡",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%B0%8F%E6%9E%97%E5%88%B6%E8%8D%AF%E6%AF%92%E4%BF%9D%E5%81%A5%E5%93%81%E5%B7%B2%E8%87%B4%E6%95%B0%E7%99%BE%E4%BA%BA%E6%AD%BB%E4%BA%A1&rankType=1"
+        }
+      ],
+      "insufficient": false,
       "tags": [
         "食品安全",
         "保健品监管",
@@ -80,84 +120,131 @@
       ]
     },
     {
-      "topic": "多地气温骤降超20℃，极端天气来袭",
-      "category": "社会/民生",
-      "overview": "百度热搜显示降温可超20℃，多地气温大跳水，谷歌趋势“weather”居首。",
-      "why": "剧烈降温影响农业生产、能源保供与公众健康，是短期高影响民生事件。",
-      "implication": "意味着供暖与电力负荷将快速攀升，设施农业与交通需防冻防滑，呼吸道与心脑血管疾病风险上升。",
-      "next": "关注气象部门预警级别、各地供暖与电力保供措施及农产品价格波动。",
-      "tags": [
-        "极端天气",
-        "能源保供",
-        "公共健康"
-      ]
-    },
-    {
-      "topic": "宪法日普法与义务教育免试就近入学全面落地",
-      "category": "社会/民生",
-      "overview": "第十三个国家宪法日，各地开展诵读法条、趣味普法；教育部强调学校安全大于天，义务教育免试就近入学全面落地。",
-      "why": "教育入学政策与校园安全是家庭最关切的民生议题，宪法日普法体现依法治国常态化。",
-      "implication": "意味着学区房与择校逻辑进一步弱化，校园安全责任被压实到地方与学校层面。",
-      "next": "关注各地入学细则执行差异、校园安全事件通报机制及家长维权渠道。",
-      "tags": [
-        "教育政策",
-        "宪法日",
-        "校园安全"
-      ]
-    },
-    {
-      "topic": "最高法明确擅自提高物业费无效，两部门新规整治涉企乱收费",
-      "category": "社会/民生",
-      "overview": "最高法明确擅自提高物业费无效；两部门出台新规向涉企乱收费说“不”；青海建材市场检查传言被官方辟谣。",
-      "why": "物业费与涉企收费直接关系居民与企业负担，司法与行政双线纠偏具有示范意义。",
-      "implication": "意味着物业公司单方涨价空间被压缩，地方涉企检查与罚款行为将受更严格约束，营商环境预期改善。",
-      "next": "关注各地物业费纠纷判例、涉企收费清单公开情况及企业投诉渠道是否畅通。",
-      "tags": [
-        "物业纠纷",
-        "涉企收费",
-        "营商环境"
-      ]
-    },
-    {
-      "topic": "人形机器兵与智能化枪械亮相中国航展",
+      "topic": "俄罗斯核中心发生严重意外致5人死亡",
       "category": "军事/安全",
-      "overview": "人形机器兵首次亮相中国航展，与机器狼协同执行任务；我国自研新一代智能化枪械具备自动锁敌、自动击发、自动毁伤能力；雷达被称为“低调重器”。",
-      "why": "无人化、智能化装备集中亮相，展示解放军作战形态向有人/无人协同演进。",
-      "implication": "意味着地面无人作战系统进入实用化展示阶段，相关产业链（传感器、AI决策、动力系统）受关注，也引发对自主武器伦理的讨论。",
-      "next": "关注后续是否列装、出口管制政策及国际社会对自主武器的规则博弈。",
+      "overview": "知乎热榜与快手热榜均出现“俄罗斯一处核中心发生严重意外，造成5名工作人员死亡”的话题。",
+      "why": "核设施事故涉及辐射安全与地区稳定，任何核中心异常都具备跨区域关注度。",
+      "implication": "事件可能引发对核设施安全管理与信息披露透明度的讨论；事故性质、是否涉及辐射泄漏，现有材料不足，需核验官方通报与原文。",
+      "next": "关注俄方官方调查结论及国际原子能机构是否回应。",
+      "sources": [
+        {
+          "title": "俄罗斯一处核中心发生「严重意外」，造成 5 名工作人员死亡，具体情况如何？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2112217130133409806"
+        },
+        {
+          "title": "俄罗斯核中心事故致5人死亡",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%BF%84%E7%BD%97%E6%96%AF%E6%A0%B8%E4%B8%AD%E5%BF%83%E4%BA%8B%E6%95%85%E8%87%B45%E4%BA%BA%E6%AD%BB%E4%BA%A1&rankType=1"
+        },
+        {
+          "title": "russian nuclear incident",
+          "source": "谷歌趋势",
+          "url": "https://trends.google.com/trending/rss?geo=US"
+        }
+      ],
+      "insufficient": false,
       "tags": [
-        "无人作战",
-        "航展",
-        "国防科技"
+        "核安全",
+        "事故",
+        "俄罗斯"
       ]
     },
     {
-      "topic": "杭州警员处理事故时被撞受伤，公共安全再引关注",
-      "category": "社会/民生",
-      "overview": "杭州清江路发生交通事故，正在处理另一起事故的22岁女警员孙某某及驾驶人被撞受伤，警方发布通报。",
-      "why": "一线执法人员与事故现场二次事故风险问题突出，关乎公共安全作业规范。",
-      "implication": "意味着事故现场警戒与二次事故防范措施可能被重新检视，警员执法安全保障受关注。",
-      "next": "关注伤者救治情况、事故责任认定及交管部门现场防护流程改进。",
+      "topic": "黄仁勋听证会与AI芯片出口监管博弈",
+      "category": "科技/AI",
+      "overview": "多平台热榜显示英伟达CEO黄仁勋出席听证会，相关报道提及离谱提问、手写笔记曝光及马斯克声援；同时有消息称美国新芯片出口规定促使银行加强对亚洲AI数据中心融资的审查。",
+      "why": "AI芯片出口政策与头部企业动向，直接影响全球算力供应链与相关融资环境。",
+      "implication": "听证会本身更多是舆论事件，但叠加出口管制与融资审查，可能加大AI基础设施跨境布局的不确定性；听证会具体议题与政策结论，现有材料不足，需核验原文。",
+      "next": "关注美国芯片出口规则细则、英伟达财报披露节奏及亚洲数据中心融资进展。",
+      "sources": [
+        {
+          "title": "黄仁勋听证会背后有哪些博弈",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E9%BB%84%E4%BB%81%E5%8B%8B%E5%90%AC%E8%AF%81%E4%BC%9A%E8%83%8C%E5%90%8E%E6%9C%89%E5%93%AA%E4%BA%9B%E5%8D%9A%E5%BC%88"
+        },
+        {
+          "title": "黄仁勋听证会特朗普都看不下去了",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7715360024729636378/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715360024729636378%22%2C%22hot_board_impr_id%22%3A%2220261204222912B85477B9ABF310C7698C%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%BB%84%E4%BB%81%E5%8B%8B%E5%90%AC%E8%AF%81%E4%BC%9A%E7%89%B9%E6%9C%97%E6%99%AE%E9%83%BD%E7%9C%8B%E4%B8%8D%E4%B8%8B%E5%8E%BB%E4%BA%86%22%7D&rank=&style_id=40132&topic_id=7715360024729636378"
+        },
+        {
+          "title": "媒体：黄仁勋的听证会 成了一场丑态百出的\"文盲大会\"",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDATA7U90514R9OJ.html"
+        },
+        {
+          "title": "黄仁勋被“审”3小时，马斯克看不下去了",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDB9GRME05198ETO.html"
+        },
+        {
+          "title": "马斯克声援黄仁勋：若他们这样对我 我一定\"整个大活\"",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDAUG6VF0512B07B.html"
+        },
+        {
+          "title": "消息人士称，美国新的芯片出口规定促使银行加强对亚洲人工智能数据中心融资的审查，因贷款机构担心客户可能无法获得所需许可证。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1302707.html"
+        }
+      ],
+      "insufficient": false,
       "tags": [
-        "公共安全",
-        "交通事故",
-        "执法保障"
+        "芯片出口",
+        "英伟达",
+        "算力供应链"
       ]
     },
     {
-      "topic": "中国从法国成功追索被盗文物，侵华日军罪证再添铁证",
-      "category": "文娱/体育",
-      "overview": "中国从法国成功追索被盗文物；侵华日军罪证再添铁证；蔡天凤案邝家父子3人被判终身监禁。",
-      "why": "文物追索与历史罪证是文化主权与历史记忆议题，司法判决体现严重暴力犯罪的重刑导向。",
-      "implication": "意味着跨国文物追索合作机制持续发挥作用，历史证据链完善有助于国际叙事；恶性案件判决强化社会对司法公正的预期。",
-      "next": "关注追索文物的回归展陈安排、更多流失文物追索进展及案件上诉情况。",
+      "topic": "后量子加密威胁与HTTPS/SSH安全议题升温",
+      "category": "科技/AI",
+      "overview": "多平台信息显示，谷歌计划自2027年3月起在Chrome中停止信任使用ECDSA P-256算法的CA密钥，Cloudflare称将在2027年实现全面后量子化；同时有八大科技巨头联合声明提及HTTPS、SSH背后加密方法恐被破解。",
+      "why": "加密算法迁移涉及全网站证书体系与用户数据安全，时间表明确意味着行业进入实际改造期。",
+      "implication": "网站运营方与开发者需提前评估证书更换与后量子迁移成本；所谓“AI攻破加密算法”的具体技术细节，现有材料不足，需核验原文。",
+      "next": "关注Chrome信任策略落地时间表、CA机构迁移指引及后量子标准 adoption 进展。",
+      "sources": [
+        {
+          "title": "谷歌计划自2027年3月15日起在Chrome中停止信任使用ECDSA P-256算法的CA密钥，理由是应对后量子威胁的紧迫性；受影响的网站将需要更换证书。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1302716.html"
+        },
+        {
+          "title": "突发：Anthropic、OpenAI等八大科技巨头罕见联合声明，HTTPS、SSH背后加密方法恐被破解",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4096230457262848"
+        },
+        {
+          "title": "Cloudflare will be fully post-quantum in 2027",
+          "source": "Hacker News",
+          "url": "https://blog.cloudflare.com/project-quantum-leap/"
+        },
+        {
+          "title": "Keeping HTTPS Connections Safe in Chrome",
+          "source": "Hacker News",
+          "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+        },
+        {
+          "title": "AI攻破加密算法?我们的账号密码，真的要“裸奔”了吗?",
+          "source": "果壳科学",
+          "url": "https://www.guokr.com/article/470869"
+        },
+        {
+          "title": "AI能破解密码了？我的财产和隐私都要打水漂了吗？",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4097547031168005"
+        }
+      ],
+      "insufficient": false,
       "tags": [
-        "文物追索",
-        "历史记忆",
-        "司法判决"
+        "后量子加密",
+        "网络安全",
+        "证书体系"
       ]
     }
   ],
   "date": "2026-12-04",
-  "updatedAt": "2026-12-04T12:05:20.528Z"
+  "updatedAt": "2026-12-04T14:30:05.208Z",
+  "fingerprint": "75e81fd7e45c4a6e",
+  "stale": false
 }
