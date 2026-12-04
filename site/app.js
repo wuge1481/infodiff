@@ -248,9 +248,17 @@
   function renderDigest() {
     const d = state.data.digest;
     if (!d || !d.items || !d.items.length) {
+      const top = [];
+      for (const p of state.data.hot?.platforms || []) {
+        for (const it of (p.items || []).slice(0, 2)) top.push({ title: it.titleZh || it.title, url: it.url, source: p.name });
+        if (top.length >= 10) break;
+      }
+      const list = top.map((t) => `<a class="card" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer"><div class="card-title"><span class="zh">${esc(t.title)}</span></div><div class="card-meta"><span class="source-tag">${esc(t.source)}</span></div></a>`).join("");
       return `<section class="section">
-        <div class="section-head"><span class="icon">🧠</span> 今日解读 <span class="ai-badge">AI 生成</span></div>
-        <div class="empty">AI 解读尚未生成。配置 API 后每天自动生成。</div>
+        <div class="section-head"><span class="icon">🧠</span> 今日解读</div>
+        <div class="digest-summary">AI 解读暂不可用, 当前为<strong>基础摘要模式</strong>: 以下为今天真实来源的热门条目(标题与链接), 未做 AI 分析。</div>
+        ${list}
+        <p class="digest-note">配置 AI 服务(或联系管理员)后, 将自动生成完整解读。</p>
       </section>`;
     }
     const catOf = (it) => it.category || "其他";
@@ -264,7 +272,7 @@
       const srcLine = it.insufficient
         ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="stale-badge">现有材料不足, 需核验原文</span></div>`
         : (it.sources && it.sources.length
-          ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="src-links">${it.sources.map((s) => `<a class="src-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title)}">${esc(s.source)}</a>`).join(" · ")}</span></div>`
+          ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="src-links">${it.sources.map((s) => `<button class="src-link" data-evidence="${esc(s.url)}" title="${esc(s.title)}">${esc(s.source)}</button>`).join(" · ")}</span></div>`
           : "");
       return `
       <div class="digest-card">
@@ -315,7 +323,7 @@
       const srcLine = it.insufficient
         ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="stale-badge">现有材料不足, 需核验原文</span></div>`
         : (it.sources && it.sources.length
-          ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="src-links">${it.sources.map((s) => `<a class="src-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title)}">${esc(s.source)}</a>`).join(" · ")}</span></div>`
+          ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="src-links">${it.sources.map((s) => `<button class="src-link" data-evidence="${esc(s.url)}" title="${esc(s.title)}">${esc(s.source)}</button>`).join(" · ")}</span></div>`
           : "");
       return `
       <div class="digest-card">
@@ -438,6 +446,8 @@
     }
     const db = e.target.closest("[data-detail]");
     if (db) { e.preventDefault(); e.stopPropagation(); openDetail(db.dataset.detail); return; }
+    const ev = e.target.closest("[data-evidence]");
+    if (ev) { e.preventDefault(); openDetail(ev.dataset.evidence); return; }
     const card = e.target.closest(".card[data-url]");
     if (card) {
       const u = card.dataset.url;
@@ -656,7 +666,45 @@
     }
   }
 
-  qaFab.addEventListener("click", () => qaPanel.classList.toggle("hidden"));
+  const qaProvider = $("#qaProvider");
+  async function refreshProviderOptions() {
+    const worker = getWorker();
+    const saved = getProvider();
+    let options = [];
+    if (worker) {
+      try {
+        const r = await fetch(worker.replace(/\/$/, "") + "/providers");
+        const j = await r.json();
+        const conf = j.configured || [];
+        options = [
+          { v: "auto", label: "自动选择", ok: conf.length > 0 },
+          { v: "deepseek", label: "DeepSeek", ok: conf.includes("deepseek") },
+          { v: "kimi", label: "Kimi", ok: conf.includes("kimi") },
+          { v: "custom", label: "自定义接口", ok: conf.includes("custom") },
+        ];
+      } catch (e) { options = []; }
+    }
+    if (!options.length) {
+      options = [
+        { v: "deepseek", label: "DeepSeek(本地key)", ok: true },
+        { v: "kimi", label: "Kimi", ok: false },
+        { v: "custom", label: "自定义接口", ok: false },
+      ];
+    }
+    qaProvider.innerHTML = options
+      .map((o) => `<option value="${o.v}" ${o.ok ? "" : "disabled"} ${saved === o.v && o.ok ? "selected" : ""}>${o.label}${o.ok ? "" : " (未配置)"}</option>`)
+      .join("");
+    if (!options.some((o) => o.ok && o.v === saved)) {
+      const firstOk = options.find((o) => o.ok);
+      localStorage.setItem("infodiff-provider", firstOk ? firstOk.v : "deepseek");
+    }
+  }
+  qaProvider.addEventListener("change", () => localStorage.setItem("infodiff-provider", qaProvider.value));
+  qaFab.addEventListener("click", () => {
+    qaPanel.classList.toggle("hidden");
+    if (!qaPanel.classList.contains("hidden")) refreshProviderOptions();
+  });
+  refreshProviderOptions();
   $("#qaClose").addEventListener("click", () => qaPanel.classList.add("hidden"));
   qaQuicks.innerHTML = QUICK_QS.map((q) => `<button class="qa-quick">${esc(q)}</button>`).join("");
   qaQuicks.addEventListener("click", (e) => {
@@ -678,6 +726,7 @@
     const v = prompt(w.trim() ? "代理已设置。浏览器本地 DeepSeek key(代理不可用时兜底, 留空清除):" : "粘贴你的 DeepSeek API key(sk- 开头, 仅存本机浏览器):", cur || "");
     if (v === null) return;
     setKey(v.trim());
+    refreshProviderOptions();
     qaAdd("sys", (w.trim() ? "🔗 代理已设置。 " : "") + (v.trim() ? "🔑 本地 key 已保存。" : "🔑 本地 key 已清除。"));
   });
 
