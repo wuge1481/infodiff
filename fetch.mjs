@@ -733,10 +733,23 @@ function digestFingerprint(newsCategories, hotPlatforms) {
   return createHash("sha256").update(parts.join("\u0001")).digest("hex").slice(0, 16);
 }
 
-async function generateDigest(newsCategories, hotPlatforms) {
-  const key = process.env.DEEPSEEK_API_KEY || "";
-  if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过 AI 解读生成"); return null; }
-  // 数据索引: 每条内容带编号, 供 AI 引用作为依据(防止编造链接)
+function normalizeCategory(s) {
+  s = String(s || "").trim();
+  if (!s) return "其他";
+  const rules = [
+    ["科技/AI", /科技|AI|人工智能|互联网|软件|开源|大模型|芯片|半导体|机器人|数码/],
+    ["财经/市场", /财经|经济|金融|市场|宏观|股市|货币|贸易|关税|企业|商业/],
+    ["军事/安全", /军事|战争|国防|武器|军队|装备|冲突|安全|情报/],
+    ["国际/时政", /国际|时政|外交|政治|选举|政府|领导人|峰会|地缘|国事/],
+    ["社会/民生", /民生|社会|政策|教育|医疗|住房|交通|社保|就业|养老|法律|案件/],
+    ["健康/科学", /健康|医学|疾病|癌症|疫苗|养生|科学|研究|太空|物理|化学|生物|环境|气候/],
+    ["文娱/体育", /游戏|电竞|体育|足球|篮球|影视|电影|娱乐|音乐|明星/],
+  ];
+  for (const [cat, re] of rules) if (re.test(s)) return cat;
+  return "其他";
+}
+
+function buildDataIndex(newsCategories, hotPlatforms) {
   const index = [];
   const hotLines = [];
   for (const p of hotPlatforms) {
@@ -757,6 +770,13 @@ async function generateDigest(newsCategories, hotPlatforms) {
     }
   }
   const dataText = `【热搜榜】\n${hotLines.join("\n")}\n\n【新闻标题】\n${newsLines.slice(0, 120).join("\n")}`;
+  return { index, dataText };
+}
+
+async function generateDigest(newsCategories, hotPlatforms) {
+  const key = process.env.DEEPSEEK_API_KEY || "";
+  if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过 AI 解读生成"); return null; }
+  const { index, dataText } = buildDataIndex(newsCategories, hotPlatforms);
 
   const resp = await fetchText("https://api.deepseek.com/chat/completions", {
     method: "POST",
@@ -787,21 +807,6 @@ async function generateDigest(newsCategories, hotPlatforms) {
   const digest = JSON.parse(clean);
   if (!digest || !Array.isArray(digest.items) || !digest.items.length) throw new Error("AI 解读返回格式无效");
   const idxMap = new Map(index.map((x) => [x.id, x]));
-  const normalizeCategory = (s) => {
-    s = String(s || "").trim();
-    if (!s) return "其他";
-    const rules = [
-      ["科技/AI", /科技|AI|人工智能|互联网|软件|开源|大模型|芯片|半导体|机器人|数码/],
-      ["财经/市场", /财经|经济|金融|市场|宏观|股市|货币|贸易|关税|企业|商业/],
-      ["军事/安全", /军事|战争|国防|武器|军队|装备|冲突|安全|情报/],
-      ["国际/时政", /国际|时政|外交|政治|选举|政府|领导人|峰会|地缘|国事/],
-      ["社会/民生", /民生|社会|政策|教育|医疗|住房|交通|社保|就业|养老|法律|案件/],
-      ["健康/科学", /健康|医学|疾病|癌症|疫苗|养生|科学|研究|太空|物理|化学|生物|环境|气候/],
-      ["文娱/体育", /游戏|电竞|体育|足球|篮球|影视|电影|娱乐|音乐|明星/],
-    ];
-    for (const [cat, re] of rules) if (re.test(s)) return cat;
-    return "其他";
-  };
   digest.items = digest.items
     .slice(0, 12)
     .map((it) => {
@@ -836,6 +841,71 @@ function markDigestStale(oldDigest, reason) {
   } else {
     warn("无旧版解读可保留");
   }
+}
+
+// ---------------- 每日总榜 (每晚生成, 量化分层) ----------------
+async function generateDaily(newsCategories, hotPlatforms) {
+  const key = process.env.DEEPSEEK_API_KEY || "";
+  if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过每日总榜生成"); return null; }
+  const { index, dataText } = buildDataIndex(newsCategories, hotPlatforms);
+  const resp = await fetchText("https://api.deepseek.com/chat/completions", {
+    method: "POST",
+    timeoutMs: 120000,
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      model: "deepseek-chat",
+      messages: [
+        {
+          role: "system",
+          content:
+            "你是资深信息分析师,生成「全天新闻总榜」。基于今天全天收集的热搜与新闻,列出今天真正重要的新闻事件。数量不固定:只挑真正重要的(通常 3-10 个,大事多就多列,大事少就少列,没有大事可只列 1-2 个)。每件给出 importance 重要性评分(0-100 整数,综合考虑影响面、深远程度、关注度),并说明:发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①每件必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接;②只依据给定数据,无材料支持时明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
+        },
+        {
+          role: "user",
+          content:
+            `今天的数据(每条都有编号,引用依据时用编号):\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"全天总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["H3","N12"],"tags":["标签"]}]}。items 按 importance 从高到低排序, 数量灵活(3-10 个)。`,
+        },
+      ],
+      temperature: 0.4,
+      max_tokens: 4000,
+      response_format: { type: "json_object" },
+    }),
+  });
+  const j = JSON.parse(resp);
+  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+  const clean = content.replace(/```(?:json)?/g, "").trim();
+  const daily = JSON.parse(clean);
+  if (!daily || !Array.isArray(daily.items) || !daily.items.length) throw new Error("每日总榜返回格式无效");
+  const idxMap = new Map(index.map((x) => [x.id, x]));
+  daily.items = daily.items
+    .map((it) => {
+      const srcs = (Array.isArray(it.sources) ? it.sources : [])
+        .map(String).map((s) => s.trim())
+        .map((s) => idxMap.get(s))
+        .filter(Boolean)
+        .slice(0, 6)
+        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url }));
+      const score = Math.max(0, Math.min(100, parseInt(it.importance, 10) || 0));
+      return {
+        topic: String(it.topic || "").slice(0, 80),
+        importance: score,
+        category: normalizeCategory(it.category || it.tags?.join(" ") || ""),
+        overview: String(it.overview || "").slice(0, 300),
+        why: String(it.why || "").slice(0, 200),
+        implication: String(it.implication || "").slice(0, 300),
+        next: String(it.next || "").slice(0, 200),
+        sources: srcs,
+        insufficient: srcs.length === 0,
+        tags: Array.isArray(it.tags) ? it.tags.slice(0, 3).map(String) : [],
+      };
+    })
+    .filter((it) => it.topic && it.importance >= 50)
+    .sort((a, b) => b.importance - a.importance)
+    .slice(0, 10)
+    .map((it, i) => ({ ...it, rank: i + 1, tier: i < 3 ? "S" : i < 5 ? "A" : "B" }));
+  if (!daily.items.length) throw new Error("每日总榜无有效条目(全部低于阈值)");
+  daily.summary = String(daily.summary || "").slice(0, 500);
+  return daily;
 }
 
 // ---------------- 主流程 ----------------
@@ -887,6 +957,39 @@ async function main() {
       warn(`AI 解读生成失败: ${e.message}`);
       markDigestStale(oldDigest, e.message);
     }
+  }
+
+  log("== 每日总榜 ==");
+  const bjHour = parseInt(new Date().toLocaleString("en-GB", { timeZone: "Asia/Shanghai", hour: "2-digit", hour12: false }), 10);
+  if (bjHour >= 22 && bjHour <= 23) {
+    const oldDaily = readJson("daily.json");
+    if (oldDaily && oldDaily.date === today && oldDaily.fingerprint === fp) {
+      log("今日总榜已生成且数据未变, 跳过");
+    } else {
+      try {
+        const dl = await generateDaily(categories, platforms);
+        if (dl) {
+          dl.date = today;
+          dl.updatedAt = new Date().toISOString();
+          dl.fingerprint = fp;
+          dl.stale = false;
+          writeFileSync(join(DATA_DIR, "daily.json"), JSON.stringify(dl, null, 2));
+          log(`每日总榜已生成 (${dl.items.length} 个事件)`);
+        } else if (oldDaily && oldDaily.items?.length) {
+          oldDaily.stale = true;
+          writeFileSync(join(DATA_DIR, "daily.json"), JSON.stringify(oldDaily, null, 2));
+          warn("每日总榜未生成(无 key), 保留旧版并标注");
+        }
+      } catch (e) {
+        warn(`每日总榜生成失败: ${e.message}`);
+        if (oldDaily && oldDaily.items?.length) {
+          oldDaily.stale = true;
+          writeFileSync(join(DATA_DIR, "daily.json"), JSON.stringify(oldDaily, null, 2));
+        }
+      }
+    }
+  } else {
+    log(`当前北京时间 ${bjHour} 点, 不在总榜生成窗口(22-23点)`);
   }
 
   const updatedAt = new Date().toISOString();
