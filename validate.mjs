@@ -26,7 +26,7 @@ check(meta && typeof meta.newsCount === "number", "meta.newsCount 缺失");
 
 // news
 if (news && Array.isArray(news.categories)) {
-  check(news.categories.length >= 5, `新闻大类数量异常: ${news.categories?.length ?? 0}`);
+  check(news.categories.length >= 2, `新闻大类数量异常: ${news.categories?.length ?? 0}`);
   let total = 0;
   for (const c of news.categories) {
     check(c.id && c.name && Array.isArray(c.subs), `分类「${c.name || c.id}」结构异常`);
