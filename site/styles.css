@@ -246,6 +246,16 @@ a:hover { text-decoration: none; }
 .src-link:hover { border-bottom-style: solid; }
 .expand-btn { display: block; margin: 6px auto 4px; background: var(--chip-bg); color: var(--text-soft); border: 1px solid var(--border); border-radius: 999px; padding: 6px 16px; font-size: 12.5px; cursor: pointer; transition: all .15s; }
 .expand-btn:hover { border-color: var(--accent); color: var(--accent); }
+.more-details { margin: 14px 0 4px; }
+.more-details summary {
+  cursor: pointer; list-style: none; text-align: center;
+  padding: 11px; border: 1px dashed var(--border); border-radius: var(--radius);
+  color: var(--text-soft); font-size: 13.5px; font-weight: 600;
+  background: var(--bg-soft); transition: all .15s;
+}
+.more-details summary:hover { border-color: var(--accent); color: var(--accent); }
+.more-details summary::-webkit-details-marker { display: none; }
+.more-details[open] summary { border-style: solid; margin-bottom: 12px; }
 
 /* ---- 问 AI ---- */
 .qa-fab {
