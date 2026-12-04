@@ -719,14 +719,18 @@ async function main() {
   if (oldDigest && oldDigest.date === today) {
     log(`今日解读已存在 (${today}), 跳过生成`);
   } else {
-    const gen = await generateDigest(categories, platforms);
-    if (gen) {
-      gen.date = today;
-      gen.updatedAt = new Date().toISOString();
-      writeFileSync(join(DATA_DIR, "digest.json"), JSON.stringify(gen, null, 2));
-      log(`AI 解读已生成 (${gen.items.length} 个话题)`);
-    } else {
-      log("AI 解读未生成(未配置 API key 或生成失败), 保留旧解读");
+    try {
+      const gen = await generateDigest(categories, platforms);
+      if (gen) {
+        gen.date = today;
+        gen.updatedAt = new Date().toISOString();
+        writeFileSync(join(DATA_DIR, "digest.json"), JSON.stringify(gen, null, 2));
+        log(`AI 解读已生成 (${gen.items.length} 个话题)`);
+      } else {
+        log("AI 解读未生成(未配置 API key 或生成失败), 保留旧解读");
+      }
+    } catch (e) {
+      warn(`AI 解读生成失败: ${e.message}; 保留旧解读, 不影响数据更新`);
     }
   }
 
