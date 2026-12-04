@@ -611,14 +611,25 @@ async function fetchNews() {
             }
           }
           if (parsed.length) log(`新闻 ${cat.name}/${sub.name} ← ${feed.name} (+${parsed.length})`);
+          else warn(`新闻 ${feed.name} 返回 0 条`);
         } catch (e) {
           warn(`新闻 ${feed.name} 失败: ${e.message}`);
         }
         await sleep(OPTIONS.requestDelayMs);
       }
-      // 按时间排序 + 去重 + 截断
-      items.sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
-      items = items.slice(0, OPTIONS.perSubMax);
+      // 按来源均衡取(每源最多4条), 保证来源多样、不漏来源; 再按时间排序截断
+      const bySource = new Map();
+      for (const it of items) {
+        if (!bySource.has(it.source)) bySource.set(it.source, []);
+        bySource.get(it.source).push(it);
+      }
+      const diverse = [];
+      for (const list of bySource.values()) {
+        list.sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
+        diverse.push(...list.slice(0, 4));
+      }
+      diverse.sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
+      items = diverse.slice(0, OPTIONS.perSubMax);
       subs.push({ id: sub.id, name: sub.name, items });
     }
     categories.push({ id: cat.id, name: cat.name, icon: cat.icon, subs });
