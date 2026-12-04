@@ -398,11 +398,11 @@
   async function load() {
     try {
       const [meta, news, weather, hot, digest] = await Promise.all([
-        fetch("./data/meta.json").then((r) => r.json()),
-        fetch("./data/news.json").then((r) => r.json()),
-        fetch("./data/weather.json").then((r) => r.json()),
-        fetch("./data/hot.json").then((r) => r.json()),
-        fetch("./data/digest.json").then((r) => r.json()).catch(() => null),
+        fetch("./data/meta.json", { cache: "no-store" }).then((r) => r.json()),
+        fetch("./data/news.json", { cache: "no-store" }).then((r) => r.json()),
+        fetch("./data/weather.json", { cache: "no-store" }).then((r) => r.json()),
+        fetch("./data/hot.json", { cache: "no-store" }).then((r) => r.json()),
+        fetch("./data/digest.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
       ]);
       state.data = { meta, news, weather, hot, digest };
       const t = new Date(meta.updatedAt);
