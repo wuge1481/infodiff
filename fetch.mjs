@@ -436,6 +436,33 @@ async function fetchHotPlatform(p) {
           url: `https://hellogithub.com/repository/${it.item_id}`,
         })));
       }
+      case "huxiu": {
+        const j = await fetchJSON("https://moment-api.huxiu.com/web-v3/moment/feed?platform=www");
+        const list = (j.data?.moment_list?.datalist || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({
+          rank: i + 1,
+          title: String(it.content || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 120),
+          hot: it.count_info?.agree_num ? `👍 ${it.count_info.agree_num}` : "",
+          url: `https://www.huxiu.com/moment/${it.object_id}.html`,
+        })));
+      }
+      case "dgtle": {
+        const j = await fetchJSON("https://opser.api.dgtle.com/v2/news/index");
+        const list = (j.items || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({
+          rank: i + 1, title: it.title, hot: it.from || "",
+          url: `https://www.dgtle.com/article/${it.id}`,
+        })));
+      }
+      case "geekpark": {
+        const j = await fetchJSON("https://mainssl.geekpark.net/api/v2");
+        const list = (j.homepage_posts || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({
+          rank: i + 1, title: it.post?.title,
+          hot: it.post?.views ? `👀 ${it.post.views}` : "",
+          url: `https://www.geekpark.net/news/${it.post?.id}`,
+        })));
+      }
       case "reddit": {
         const cookie = process.env.REDDIT_COOKIE || "";
         const clientId = process.env.REDDIT_CLIENT_ID || "";
