@@ -142,7 +142,14 @@ a:hover { text-decoration: none; }
 .card-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-faint); flex-wrap: wrap; }
 .source-tag { background: var(--tag-bg); color: var(--tag-text); padding: 1px 8px; border-radius: 6px; font-size: 11px; font-weight: 500; }
 .mt-badge { color: var(--mt-badge); background: var(--mt-badge-bg); padding: 1px 6px; border-radius: 6px; font-size: 10px; font-weight: 600; }
-.arrow { margin-left: auto; color: var(--text-faint); font-size: 13px; }
+.arrow { margin-left: 6px; color: var(--text-faint); font-size: 13px; }
+
+/* ---- 收藏/已读/复制/刷新 ---- */
+.star-btn { background: none; border: none; cursor: pointer; font-size: 16px; color: var(--text-faint); padding: 0 4px; line-height: 1; margin-left: auto; }
+.star-btn.on { color: #f59e0b; }
+.card.read { opacity: .55; }
+.copy-btn { margin-left: auto; background: var(--chip-bg); color: var(--text-soft); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.refresh-sel { border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-soft); border-radius: 999px; padding: 8px 10px; font-size: 12px; outline: none; max-width: 130px; }
 
 /* ---- 天气 ---- */
 .weather-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
