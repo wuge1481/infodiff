@@ -118,10 +118,14 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers });
     }
+    const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname.endsWith("/providers")) {
+      const configured = ["deepseek", "kimi", "custom"].filter((p) => providerOf(env, p));
+      return Response.json({ configured }, { headers });
+    }
     if (request.method !== "POST") {
       return new Response("POST only", { status: 405, headers });
     }
-    const url = new URL(request.url);
     try {
       const body = await request.json();
       const providerName = body.provider || "auto";
