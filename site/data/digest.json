@@ -1,13 +1,38 @@
 {
-  "summary": "今日信息面呈现三条主线：一是AI大模型与安全议题密集发酵，MiniMax M4登顶国模、后量子加密威胁与AI攻破密码讨论同时升温；二是资本市场与宏观数据波动明显，美股芯片股大跌、比特币走低、美国非农数据低于预期；三是社会民生与法治议题集中，蔡天凤案宣判、护学岗全面设置、工亡认定等引发关注。整体看，科技与财经交叉议题占据当日信息密度最高位置。",
+  "summary": "今日信息流呈现三条主线：AI 模型与安全议题密集（MiniMax M4 发布、后量子加密与 AI 破解加密讨论、AI 内容治理），企业与国际宏观风险并存（英伟达财报推迟与股价大跌、小林制药保健品致死事件、俄罗斯核中心事故），国内民生与法治政策集中落地（护学岗、宪法日、物业费与退保辟谣）。整体看，科技产业叙事与公共安全、监管治理交织，需区分已确认事实与待核验信息。",
   "items": [
     {
-      "topic": "MiniMax M4发布并登顶国产模型SOTA",
+      "topic": "小林制药毒保健品已致数百人死亡",
+      "category": "健康/科学",
+      "overview": "微博与快手热搜均显示，小林制药含红曲成分保健品致死人数已达数百人，事件持续占据榜首。",
+      "why": "涉及跨国药企产品安全与消费者健康，是当日热度最高的公共安全事件。",
+      "implication": "保健品监管、跨境产品追溯与企业责任将被重新审视；具体死亡数字与因果认定现有材料不足，需核验原文。",
+      "next": "关注官方调查结论、涉事产品召回范围及国内监管跟进。",
+      "sources": [
+        {
+          "title": "小林制药毒保健品已致数百人死亡",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E6%9E%97%E5%88%B6%E8%8D%AF%E6%AF%92%E4%BF%9D%E5%81%A5%E5%93%81%E5%B7%B2%E8%87%B4%E6%95%B0%E7%99%BE%E4%BA%BA%E6%AD%BB%E4%BA%A1"
+        },
+        {
+          "title": "小林制药毒保健品已致数百人死亡",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%B0%8F%E6%9E%97%E5%88%B6%E8%8D%AF%E6%AF%92%E4%BF%9D%E5%81%A5%E5%93%81%E5%B7%B2%E8%87%B4%E6%95%B0%E7%99%BE%E4%BA%BA%E6%AD%BB%E4%BA%A1&rankType=1"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "药品安全",
+        "保健品监管"
+      ]
+    },
+    {
+      "topic": "MiniMax M4 发布并登顶国模 SOTA",
       "category": "科技/AI",
-      "overview": "MiniMax M4旗舰模型发布，被多方称为3T级、原生多模态MoE开源权重模型，并在知乎、36氪、Product Hunt、Hacker News等多平台引发讨论，焦点包括前端能力是否比肩国际头部模型及是否反驳“蒸馏论”。",
-      "why": "这是国产大模型在开源权重与多模态路线上的标志性发布，直接关系国产模型与国际头部差距的判断。",
-      "implication": "若评测属实，将强化国产开源模型的竞争力叙事；但社区同时出现“用不起”等成本质疑，说明能力与可用性仍需分开评估。",
-      "next": "关注第三方独立评测、实际调用成本与生态适配进展。",
+      "overview": "MiniMax M4 旗舰模型发布，知乎、36氪、极客公园、Product Hunt、Hacker News 多平台讨论其开源权重、原生多模态与前端能力。",
+      "why": "国产大模型在开源与多模态路线上正面竞争国际头部，被视为对“蒸馏论”的回应。",
+      "implication": "国模竞争进入旗舰对旗舰阶段，开源策略与算力成本成为关键变量；实际能力对比仍需独立评测。",
+      "next": "关注第三方基准测试、开发者实际使用成本与后续版本迭代。",
       "sources": [
         {
           "title": "如何评价 minimax M4 登顶国模 sota，前端能力比肩 opus5.5，算是有力反驳了蒸馏论吗？",
@@ -18,11 +43,6 @@
           "title": "新王 MiniMax M4 突袭，3T，谁说国模掉队了？",
           "source": "36氪人气榜",
           "url": "https://www.36kr.com/p/4097110350267394"
-        },
-        {
-          "title": "MiniMaxM4不用试了，已经用不起了！",
-          "source": "掘金文章榜",
-          "url": "https://juejin.cn/post/7715067232682770474"
         },
         {
           "title": "MiniMax  M4 旗舰模型发布；DeepSeek 发布开源 AI 风险管控文件； ChatGPT 周活用户超 12 亿｜极客早知道",
@@ -43,28 +63,17 @@
       "insufficient": false,
       "tags": [
         "大模型",
-        "开源",
-        "国产AI"
+        "开源"
       ]
     },
     {
-      "topic": "后量子加密威胁与AI攻破密码讨论升温",
+      "topic": "后量子加密与 AI 破解加密算法担忧",
       "category": "科技/AI",
-      "overview": "谷歌计划自2027年3月起在Chrome中停止信任使用ECDSA P-256算法的CA密钥，Cloudflare称2027年全面后量子化；同时八大科技巨头联合声明称HTTPS、SSH背后加密方法恐被破解，果壳与36氪均讨论“AI攻破加密算法”。",
-      "why": "加密体系是互联网信任底座，头部厂商集中调整时间表意味着后量子迁移已从研究议题进入工程落地。",
-      "implication": "网站证书、密钥交换与安全基础设施将面临更换周期，普通用户账号安全讨论升温，但“AI直接攻破密码”的具体结论现有材料不足，需核验原文。",
-      "next": "关注Chrome证书策略落地细节、Cloudflare与Tailscale的后量子部署进度。",
+      "overview": "谷歌计划 2027 年起在 Chrome 停止信任 ECDSA P-256 CA 密钥，Cloudflare 称 2027 年全面后量子化；同时“AI 攻破加密算法”讨论升温，八大科技巨头联合声明提及 HTTPS、SSH 底层加密风险。",
+      "why": "密码学迁移涉及全行业基础设施安全，时间表明确且影响面广。",
+      "implication": "网站证书与密钥体系将进入更换周期，账号密码“裸奔”说法需谨慎看待；AI 是否真正破解主流加密现有材料不足，需核验原文。",
+      "next": "关注 Chrome 证书更换指引、Cloudflare 迁移进度与企业适配成本。",
       "sources": [
-        {
-          "title": "AI攻破加密算法?我们的账号密码，真的要“裸奔”了吗?",
-          "source": "果壳科学",
-          "url": "https://www.guokr.com/article/470869"
-        },
-        {
-          "title": "AI能破解密码了？我的财产和隐私都要打水漂了吗？",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4097547031168005"
-        },
         {
           "title": "谷歌计划自2027年3月15日起在Chrome中停止信任使用ECDSA P-256算法的CA密钥，理由是应对后量子威胁的紧迫性；受影响的网站将需要更换证书。",
           "source": "虎嗅24小时",
@@ -81,9 +90,14 @@
           "url": "https://blog.cloudflare.com/project-quantum-leap/"
         },
         {
-          "title": "Post-quantum key exchange in Tailscale v1.106",
+          "title": "Keeping HTTPS Connections Safe in Chrome",
           "source": "Hacker News",
-          "url": "https://tailscale.com/blog/pqc-key-exchange"
+          "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+        },
+        {
+          "title": "AI攻破加密算法?我们的账号密码，真的要“裸奔”了吗?",
+          "source": "果壳科学",
+          "url": "https://www.guokr.com/article/470869"
         }
       ],
       "insufficient": false,
@@ -93,37 +107,22 @@
       ]
     },
     {
-      "topic": "美股芯片股大跌与英伟达相关风波",
+      "topic": "英伟达财报推迟与股价大跌",
       "category": "财经/市场",
-      "overview": "美股纳指低开，英伟达跌超7%、费城半导体指数跌5.2%；同时黄仁勋听证会引发大量讨论，涉及离谱提问、手写笔记曝光及个人传闻，另有报道称英伟达预计推迟提交10-Q文件。",
-      "why": "英伟达与半导体板块是全球AI行情的核心风向标，单日大幅波动会传导至整个科技资产定价。",
-      "implication": "市场对AI叙事的估值敏感度上升；听证会舆情与财报延迟叠加，可能放大不确定性，但具体因果现有材料不足，需核验原文。",
-      "next": "关注英伟达财报提交进展、听证会后续及芯片板块能否企稳。",
+      "overview": "英伟达预计推迟提交季度 10-Q 文件且原因不明，美股纳指低开，英伟达跌超 7%，费城半导体指数下挫。",
+      "why": "英伟达是全球 AI 算力核心标的，财报延迟与股价异动可能放大市场对 AI 景气度的担忧。",
+      "implication": "芯片股集体承压，AI 叙事与资本市场情绪联动增强；推迟原因尚无官方说明，需核验原文。",
+      "next": "关注 10-Q 实际提交时间、公司说明及半导体板块后续走势。",
       "sources": [
-        {
-          "title": "黄仁勋听证会背后有哪些博弈",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E9%BB%84%E4%BB%81%E5%8B%8B%E5%90%AC%E8%AF%81%E4%BC%9A%E8%83%8C%E5%90%8E%E6%9C%89%E5%93%AA%E4%BA%9B%E5%8D%9A%E5%BC%88"
-        },
-        {
-          "title": "黄仁勋听证会特朗普都看不下去了",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7715360024729636378/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715360024729636378%22%2C%22hot_board_impr_id%22%3A%2220261204224325E733A0FCACBD0D2252D5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%BB%84%E4%BB%81%E5%8B%8B%E5%90%AC%E8%AF%81%E4%BC%9A%E7%89%B9%E6%9C%97%E6%99%AE%E9%83%BD%E7%9C%8B%E4%B8%8D%E4%B8%8B%E5%8E%BB%E4%BA%86%22%7D&rank=&style_id=40132&topic_id=7715360024729636378"
-        },
-        {
-          "title": "媒体：黄仁勋的听证会 成了一场丑态百出的\"文盲大会\"",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDATA7U90514R9OJ.html"
-        },
-        {
-          "title": "马斯克声援黄仁勋：若他们这样对我 我一定\"整个大活\"",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDAUG6VF0512B07B.html"
-        },
         {
           "title": "美股纳指低开1.6%，英伟达跌超7%。 美股三大指数集体低开，道琼斯指数涨0.05%，标普500指数跌0.83%，纳斯达克综合指数跌1.57%。芯片股集体下挫，英伟达跌超7%，费城半导体指数跌5.2%，Cerebras跌超9%，ARM跌超9",
           "source": "虎嗅24小时",
           "url": "https://www.huxiu.com/moment/1302719.html"
+        },
+        {
+          "title": "美股开盘：美股三大指数涨跌不一。 美股三大指数涨跌不一，标普500指数跌0.86%，道指涨0.07%，纳指跌1.59%。大型科技股方面，Meta涨1.02%，SpaceX跌1.75%，微软跌1.89%，超威半导体跌6.38%，英伟达跌7.7",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1302717.html"
         },
         {
           "title": "英伟达预计将推迟提交季度财务报告‌10-Q文件，原因不明。",
@@ -133,143 +132,17 @@
       ],
       "insufficient": false,
       "tags": [
-        "美股",
         "半导体",
-        "英伟达"
+        "美股"
       ]
     },
     {
-      "topic": "美国非农数据低于预期",
-      "category": "财经/市场",
-      "overview": "美国11月季调后非农就业人口公布为减少0.6万人，低于预期；微博热搜与谷歌趋势“economic calendar”“forex factory”同步升温。",
-      "why": "非农是美联储政策路径与全球资金流向的关键输入，负增长数据会直接改变降息预期。",
-      "implication": "若数据确认，将强化市场对宽松政策的押注，并影响美元、美债与风险资产；但数据细节与修正情况现有材料不足，需核验原文。",
-      "next": "关注后续修正值、失业率与美联储官员表态。",
-      "sources": [
-        {
-          "title": "非农",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E9%9D%9E%E5%86%9C"
-        },
-        {
-          "title": "快讯！美国就业数据公布⸻ 🇺🇸 美国11月就业数据▪️季调后非农就业人口：低于预期公布：减少0.6万人... - Moomoo",
-          "source": "自然学科/研究 / 数据 / 核查",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQjdKbDNMQk9TeDdfWnh2emVFUzdUaDdodFJxMXR3RmVwY1dWZkFXZS1nZmZhWl9Qc0tyd0o4LURpRXE2R0FSVGlGQ0pFaEt2eHF0MmFTOTBuWG9hVkdOMnpudjh6UHQ1TGVrdHJya3JBTmlyMFVzVEZOc0YyLWpXZzdZWEc1Yzd4WVhYMFJCQVU1SHRURkhfcEJ2YVdGQWVUWXpmN0FNb2hEeVhvVWhReF9qakt4UnZhY04tZGlCZzZrQQ?oc=5"
-        },
-        {
-          "title": "forex factory",
-          "source": "谷歌趋势",
-          "url": "https://trends.google.com/trending/rss?geo=US"
-        },
-        {
-          "title": "economic calendar",
-          "source": "谷歌趋势",
-          "url": "https://trends.google.com/trending/rss?geo=US"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "宏观数据",
-        "美联储"
-      ]
-    },
-    {
-      "topic": "蔡天凤碎尸案宣判，前夫父子三人被判终身监禁",
-      "category": "社会/民生",
-      "overview": "香港名媛蔡天凤碎尸案宣判，法官称“不只是谋杀，是屠杀”，前夫父子三人被判终身监禁，其丈夫和继父听到裁决失声痛哭，B站亦有80分钟案件梳理视频。",
-      "why": "这是高关注度恶性刑事案件，判决结果对香港司法量刑尺度与公众安全感具有示范意义。",
-      "implication": "案件长期占据舆论场，判决落地有助于回应公众关切；相关量刑理由与法律细节需以判决原文为准。",
-      "next": "关注是否上诉及案件后续法律程序。",
-      "sources": [
-        {
-          "title": "蔡天凤丈夫和继父听到裁决失声痛哭",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E8%94%A1%E5%A4%A9%E5%87%A4%E4%B8%88%E5%A4%AB%E5%92%8C%E7%BB%A7%E7%88%B6%E5%90%AC%E5%88%B0%E8%A3%81%E5%86%B3%E5%A4%B1%E5%A3%B0%E7%97%9B%E5%93%AD&sa=fyb_news"
-        },
-        {
-          "title": "80分钟讲解蔡天凤案来龙去脉",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=80%E5%88%86%E9%92%9F%E8%AE%B2%E8%A7%A3%E8%94%A1%E5%A4%A9%E5%87%A4%E6%A1%88%E6%9D%A5%E9%BE%99%E5%8E%BB%E8%84%89"
-        },
-        {
-          "title": "香港名媛蔡天凤碎尸案宣判 法官：不只是谋杀 是屠杀",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDAQP9FR0512B07B.html"
-        },
-        {
-          "title": "“不只是谋杀，是屠杀” 港名媛蔡天凤前夫父子三人被判终身监禁 - 联合早报",
-          "source": "社会学科/时政 / 要闻",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1iOWQwMmkzeWh5cWdfbFBsMHVUb3Blb1VYdy1aaU5DUnVyalNkdEZ0WGVqd3Z5c2FOTnJGUnI1SU5BcjJIdmVKVGZsSFZVeGNPWVdKZU9lVjNxVUZuY1VHM1FOQUFkYTNjRjR3?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "司法",
-        "刑事案件"
-      ]
-    },
-    {
-      "topic": "中小学幼儿园全面设置公安机关护学岗",
-      "category": "社会/民生",
-      "overview": "中小学幼儿园全面设置公安机关护学岗，同时义务教育免试就近入学全面落地，两条教育治理消息同时登上头条与百度热搜。",
-      "why": "校园安全与入学公平是民生高频议题，护学岗全面铺开涉及公安与教育系统协同。",
-      "implication": "校园周边安全治理将常态化，但警力配置与执行标准各地差异需观察；免试就近入学的实际落地效果亦需跟踪。",
-      "next": "关注各地护学岗实施细则与入学政策执行反馈。",
-      "sources": [
-        {
-          "title": "中小学幼儿园全面设置公安机关护学岗",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%B0%8F%E5%AD%A6%E5%B9%BC%E5%84%BF%E5%9B%AD%E5%85%A8%E9%9D%A2%E8%AE%BE%E7%BD%AE%E5%85%AC%E5%AE%89%E6%9C%BA%E5%85%B3%E6%8A%A4%E5%AD%A6%E5%B2%97&sa=fyb_news"
-        },
-        {
-          "title": "中小学幼儿园全面设置警察护学岗",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7715370296655561267/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715370296655561267%22%2C%22hot_board_impr_id%22%3A%2220261204224325E733A0FCACBD0D2252D5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E5%B0%8F%E5%AD%A6%E5%B9%BC%E5%84%BF%E5%9B%AD%E5%85%A8%E9%9D%A2%E8%AE%BE%E7%BD%AE%E8%AD%A6%E5%AF%9F%E6%8A%A4%E5%AD%A6%E5%B2%97%22%7D&rank=&style_id=40132&topic_id=7715370296655561267"
-        },
-        {
-          "title": "义务教育免试就近入学全面落地",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7715288829477322779/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715288829477322779%22%2C%22hot_board_impr_id%22%3A%2220261204224325E733A0FCACBD0D2252D5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B9%89%E5%8A%A1%E6%95%99%E8%82%B2%E5%85%8D%E8%AF%95%E5%B0%B1%E8%BF%91%E5%85%A5%E5%AD%A6%E5%85%A8%E9%9D%A2%E8%90%BD%E5%9C%B0%22%7D&rank=&style_id=40132&topic_id=7715288829477322779"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "教育",
-        "校园安全"
-      ]
-    },
-    {
-      "topic": "男子打工感染病菌去世被认定工亡",
-      "category": "社会/民生",
-      "overview": "男子打工感染病菌去世已被认定工亡，家属作出回应，该话题同时登上百度热搜与网易热点。",
-      "why": "工亡认定直接关系劳动者权益与工伤保险边界，尤其涉及“感染病菌”是否属职业伤害的判定。",
-      "implication": "认定结果可能为类似职业感染案例提供参照，但具体病菌类型与认定依据现有材料不足，需核验原文。",
-      "next": "关注工伤认定书细节、用人单位回应及是否引发同类申诉。",
-      "sources": [
-        {
-          "title": "男子打工感染病菌去世已被认定工亡",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%94%B7%E5%AD%90%E6%89%93%E5%B7%A5%E6%84%9F%E6%9F%93%E7%97%85%E8%8F%8C%E5%8E%BB%E4%B8%96%E5%B7%B2%E8%A2%AB%E8%AE%A4%E5%AE%9A%E5%B7%A5%E4%BA%A1&sa=fyb_news"
-        },
-        {
-          "title": "男子打工感染病菌去世已被认定工亡 家属回应",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDAVISFH053469LG.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "劳动权益",
-        "工伤保险"
-      ]
-    },
-    {
-      "topic": "俄罗斯核中心发生严重意外致5人死亡",
+      "topic": "俄罗斯核中心发生严重意外致 5 人死亡",
       "category": "军事/安全",
-      "overview": "俄罗斯一处核中心发生“严重意外”，造成5名工作人员死亡，快手热榜同步出现“俄罗斯核中心事故致5人死亡”。",
-      "why": "核设施事故涉及辐射安全与地区稳定，任何人员死亡事件都需高度关注。",
-      "implication": "事件可能引发对俄核设施管理水平的审视，但是否涉及辐射泄漏现有材料不足，需核验原文。",
-      "next": "关注俄方官方通报、事故原因与辐射监测信息。",
+      "overview": "知乎与快手热榜显示，俄罗斯一处核中心发生“严重意外”，造成 5 名工作人员死亡。",
+      "why": "核设施安全事故涉及辐射风险与军事敏感信息，易引发区域安全关注。",
+      "implication": "事件性质（民用/军用、是否涉核材料）尚不明确，现有材料不足，需核验原文与官方通报。",
+      "next": "关注俄方官方调查结论及国际原子能机构是否回应。",
       "sources": [
         {
           "title": "俄罗斯一处核中心发生「严重意外」，造成 5 名工作人员死亡，具体情况如何？",
@@ -289,117 +162,177 @@
       ]
     },
     {
-      "topic": "小林制药毒保健品已致数百人死亡",
-      "category": "健康/科学",
-      "overview": "微博与快手热搜均显示“小林制药毒保健品已致数百人死亡”，为当日双平台最高热度健康类话题。",
-      "why": "保健品安全直接关系消费者健康，涉事企业为知名药企，事件规模表述重大。",
-      "implication": "若“数百人死亡”表述准确，将是重大公共卫生事件；但具体死亡认定与因果关系现有材料不足，需核验原文与官方通报。",
-      "next": "关注涉事产品召回范围、官方调查结论与赔偿进展。",
+      "topic": "中小学幼儿园全面设置公安机关护学岗",
+      "category": "社会/民生",
+      "overview": "今日头条与百度热搜显示，中小学幼儿园将全面设置公安机关护学岗，同时义务教育免试就近入学全面落地。",
+      "why": "校园安全与教育公平是高频民生议题，政策覆盖面广。",
+      "implication": "警力配置与校园周边治理将常态化，落地效果取决于地方执行；具体实施细则需核验原文。",
+      "next": "关注各地护学岗人员配置、经费保障与家长反馈。",
       "sources": [
         {
-          "title": "小林制药毒保健品已致数百人死亡",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E6%9E%97%E5%88%B6%E8%8D%AF%E6%AF%92%E4%BF%9D%E5%81%A5%E5%93%81%E5%B7%B2%E8%87%B4%E6%95%B0%E7%99%BE%E4%BA%BA%E6%AD%BB%E4%BA%A1"
+          "title": "中小学幼儿园全面设置公安机关护学岗",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%B0%8F%E5%AD%A6%E5%B9%BC%E5%84%BF%E5%9B%AD%E5%85%A8%E9%9D%A2%E8%AE%BE%E7%BD%AE%E5%85%AC%E5%AE%89%E6%9C%BA%E5%85%B3%E6%8A%A4%E5%AD%A6%E5%B2%97&sa=fyb_news"
         },
         {
-          "title": "小林制药毒保健品已致数百人死亡",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%B0%8F%E6%9E%97%E5%88%B6%E8%8D%AF%E6%AF%92%E4%BF%9D%E5%81%A5%E5%93%81%E5%B7%B2%E8%87%B4%E6%95%B0%E7%99%BE%E4%BA%BA%E6%AD%BB%E4%BA%A1&rankType=1"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "保健品安全",
-        "公共卫生"
-      ]
-    },
-    {
-      "topic": "黄仁勋听证会与AI监管博弈",
-      "category": "科技/AI",
-      "overview": "黄仁勋听证会背后博弈受关注，特朗普“都看不下去了”，媒体称听证会成“丑态百出的文盲大会”，IT之家曝光其手写笔记含“严重错误、吸取痛苦教训、更加谨慎”。",
-      "why": "AI芯片龙头与政府监管的互动，直接影响出口管制与产业政策走向。",
-      "implication": "听证会舆情可能影响英伟达在华业务与政策环境，但具体政策结论现有材料不足，需核验原文。",
-      "next": "关注听证会后续立法动向与英伟达官方回应。",
-      "sources": [
-        {
-          "title": "黄仁勋听证会背后有哪些博弈",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E9%BB%84%E4%BB%81%E5%8B%8B%E5%90%AC%E8%AF%81%E4%BC%9A%E8%83%8C%E5%90%8E%E6%9C%89%E5%93%AA%E4%BA%9B%E5%8D%9A%E5%BC%88"
-        },
-        {
-          "title": "黄仁勋听证会特朗普都看不下去了",
+          "title": "中小学幼儿园全面设置警察护学岗",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7715360024729636378/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715360024729636378%22%2C%22hot_board_impr_id%22%3A%2220261204224325E733A0FCACBD0D2252D5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%BB%84%E4%BB%81%E5%8B%8B%E5%90%AC%E8%AF%81%E4%BC%9A%E7%89%B9%E6%9C%97%E6%99%AE%E9%83%BD%E7%9C%8B%E4%B8%8D%E4%B8%8B%E5%8E%BB%E4%BA%86%22%7D&rank=&style_id=40132&topic_id=7715360024729636378"
+          "url": "https://www.toutiao.com/trending/7715370296655561267/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715370296655561267%22%2C%22hot_board_impr_id%22%3A%2220261204225215066C253359E5236BE8A9%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E5%B0%8F%E5%AD%A6%E5%B9%BC%E5%84%BF%E5%9B%AD%E5%85%A8%E9%9D%A2%E8%AE%BE%E7%BD%AE%E8%AD%A6%E5%AF%9F%E6%8A%A4%E5%AD%A6%E5%B2%97%22%7D&rank=&style_id=40132&topic_id=7715370296655561267"
         },
         {
-          "title": "媒体：黄仁勋的听证会 成了一场丑态百出的\"文盲大会\"",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDATA7U90514R9OJ.html"
-        },
-        {
-          "title": "英伟达黄仁勋听证会手写笔记曝光：严重错误、吸取痛苦教训、更加谨慎",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1036710.htm"
-        },
-        {
-          "title": "黄仁勋首次承认与英伟达高管有婚外情",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1036716.htm"
+          "title": "义务教育免试就近入学全面落地",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7715288829477322779/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715288829477322779%22%2C%22hot_board_impr_id%22%3A%2220261204225215066C253359E5236BE8A9%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B9%89%E5%8A%A1%E6%95%99%E8%82%B2%E5%85%8D%E8%AF%95%E5%B0%B1%E8%BF%91%E5%85%A5%E5%AD%A6%E5%85%A8%E9%9D%A2%E8%90%BD%E5%9C%B0%22%7D&rank=&style_id=40132&topic_id=7715288829477322779"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI监管",
-        "芯片出口"
+        "校园安全",
+        "教育政策"
       ]
     },
     {
-      "topic": "比特币与加密货币走低",
+      "topic": "金融监管部门要求提前退保系谣言",
       "category": "财经/市场",
-      "overview": "36氪称比特币创2年来价格新低，百度贴吧热议“比特币等加密货币暴跌”，GitHub趋势中bitcoin仓库亦在列。",
-      "why": "加密资产波动与风险偏好、监管预期高度相关，新低会引发杠杆清算与市场情绪连锁反应。",
-      "implication": "若跌势延续，可能加剧加密市场去杠杆；具体跌幅与触发因素现有材料不足，需核验原文。",
-      "next": "关注关键价格点位、ETF资金流向与监管表态。",
+      "overview": "微博热搜显示，“金融监管部门要求提前退保”被辟谣；同期证监会就“老鼠仓”公开征求意见，税务部门回应闲鱼转转卖闲置是否交税。",
+      "why": "涉及保险消费者信心与资本市场合规，谣言易引发集中退保风险。",
+      "implication": "监管层在辟谣同时推进制度补漏，市场预期管理重要性上升；谣言源头与传播路径需核验原文。",
+      "next": "关注证监会“老鼠仓”意见反馈及税务部门对个人闲置交易的正式口径。",
       "sources": [
         {
-          "title": "8点1氪丨12306新增“不要分配静音车厢”功能；iPhone Duo被曝因破裂太多，替换屏幕和零件不够用；比特币创2年来价格新低",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4097141816263681"
+          "title": "金融监管部门要求提前退保系谣言",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1%E9%83%A8%E9%97%A8%E8%A6%81%E6%B1%82%E6%8F%90%E5%89%8D%E9%80%80%E4%BF%9D%E7%B3%BB%E8%B0%A3%E8%A8%80"
         },
         {
-          "title": "比特币等加密货币暴跌",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28372654&topic_name=%E6%AF%94%E7%89%B9%E5%B8%81%E7%AD%89%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%E6%9A%B4%E8%B7%8C"
+          "title": "事关“老鼠仓”，证监会公开征求意见",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261204A0BUR500"
         },
         {
-          "title": "bitcoin / bitcoin",
-          "source": "GitHub 趋势",
-          "url": "https://github.com/bitcoin/bitcoin"
+          "title": "“闲鱼、转转卖个人闲置品是否要交税”？税务部门最新回应",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261204A0AW2Z00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "加密货币",
-        "市场波动"
+        "金融监管",
+        "辟谣"
+      ]
+    },
+    {
+      "topic": "抖音严禁 AI 虚构门店排队等火爆假象",
+      "category": "科技/AI",
+      "overview": "抖音发布规则，严禁利用 AI 虚构门店排队、拥挤、抢购等火爆假象，不得借 AI 制作与商品无关的猎奇低俗内容骗取流量。",
+      "why": "AI 生成内容正渗透本地生活与电商营销，平台治理直接影响消费者判断。",
+      "implication": "AI 营销内容进入强监管阶段，商家与 MCN 需调整素材生产流程；处罚力度与识别技术待观察。",
+      "next": "关注平台处罚案例与 AI 内容标识要求的落地情况。",
+      "sources": [
+        {
+          "title": "抖音：严禁利用AI虚构门店排队、拥挤、抢购等火爆假象；不得借助AI制作与商品无关的猎奇、低俗内容骗取流量 - Sohu",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPT1kzeUFzY0NoMC1OM2RRdlBHQkFrM045OWk4MU5jbUdvVGx4dmlFQWF5b201a2YtM3B6eXRkUy1RMkl6TUg4U2FrR0RBNlBhX3RFd01OS21vSFU4MmJUSmJsMmxkOUFVUU9TWnpMRXk5bDdtTk1JUDZ5bXZWZWU2aEdNWU9Wb3d3LWF6Qg?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI治理",
+        "平台规则"
+      ]
+    },
+    {
+      "topic": "蔡天凤案前夫父子三人被判终身监禁",
+      "category": "社会/民生",
+      "overview": "联合早报与百度热搜显示，蔡天凤前夫父子三人被判终身监禁，家属听到裁决失声痛哭，B 站有案件全程讲解。",
+      "why": "重大刑事案件判决引发广泛社会关注，涉及司法公正与舆论传播。",
+      "implication": "案件进入量刑落定阶段，舆论对暴力犯罪与家庭纠纷的讨论持续；上诉可能性需核验原文。",
+      "next": "关注是否上诉及案件后续司法程序。",
+      "sources": [
+        {
+          "title": "蔡天凤丈夫和继父听到裁决失声痛哭",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E8%94%A1%E5%A4%A9%E5%87%A4%E4%B8%88%E5%A4%AB%E5%92%8C%E7%BB%A7%E7%88%B6%E5%90%AC%E5%88%B0%E8%A3%81%E5%86%B3%E5%A4%B1%E5%A3%B0%E7%97%9B%E5%93%AD&sa=fyb_news"
+        },
+        {
+          "title": "80分钟讲解蔡天凤案来龙去脉",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=80%E5%88%86%E9%92%9F%E8%AE%B2%E8%A7%A3%E8%94%A1%E5%A4%A9%E5%87%A4%E6%A1%88%E6%9D%A5%E9%BE%99%E5%8E%BB%E8%84%89"
+        },
+        {
+          "title": "“不只是谋杀，是屠杀” 港名媛蔡天凤前夫父子三人被判终身监禁 - 联合早报",
+          "source": "社会学科/时政 / 要闻",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1iOWQwMmkzeWh5cWdfbFBsMHVUb3Blb1VYdy1aaU5DUnVyalNkdEZ0WGVqd3Z5c2FOTnJGUnI1SU5BcjJIdmVKVGZsSFZVeGNPWVdKZU9lVjNxVUZuY1VHM1FOQUFkYTNjRjR3?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "司法",
+        "刑事案件"
+      ]
+    },
+    {
+      "topic": "金正恩访华并赴天津参观",
+      "category": "国际/时政",
+      "overview": "知乎热榜显示，金正恩首次对华国事访问期间逛天津、拎走特产麻花并参观乳品公司，随后乘专列离开天津。",
+      "why": "中朝高层互动涉及东北亚地缘格局，访问路线与细节受高度关注。",
+      "implication": "访问释放双边关系信号，具体合作成果需以官方通稿为准；对朝经济与安全影响现有材料不足，需核验原文。",
+      "next": "关注双方联合声明或后续经贸、安全领域动作。",
+      "sources": [
+        {
+          "title": "金正恩逛天津拎走特产麻花、参观乳品公司现场喝牛奶，他首次对华国事访问为何去了天津？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2111901218402591505"
+        },
+        {
+          "title": "金正恩结束访华乘专列离开天津，此次访华对朝鲜有哪些重要意义？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2112118375400988763"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中朝关系",
+        "地缘"
+      ]
+    },
+    {
+      "topic": "中国女足三连胜零失球夺冠",
+      "category": "文娱/体育",
+      "overview": "B 站与懂球帝显示，中国女足 4-0 马拉维，以三连胜零失球夺得永川国际女足锦标赛冠军，邵子钦、霍悦欣双响。",
+      "why": "国家队赛事成绩是体育舆论焦点，零失球夺冠提振士气。",
+      "implication": "女足新阵容磨合初见成效，但对手强度有限，实战检验仍需更高水平赛事。",
+      "next": "关注后续集训名单与正式国际比赛表现。",
+      "sources": [
+        {
+          "title": "中国女足三连胜零失球夺冠",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E4%B8%AD%E5%9B%BD%E5%A5%B3%E8%B6%B3%E4%B8%89%E8%BF%9E%E8%83%9C%E9%9B%B6%E5%A4%B1%E7%90%83%E5%A4%BA%E5%86%A0"
+        },
+        {
+          "title": "中国女足4-0马拉维夺永川国际女足锦标赛冠军，邵子钦、霍悦欣双响",
+          "source": "懂球帝",
+          "url": "https://www.dongqiudi.com/article/6728495"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "女足",
+        "体育赛事"
       ]
     },
     {
       "topic": "最高法明确擅自提高物业费无效",
       "category": "社会/民生",
-      "overview": "快手热榜显示最高法明确擅自提高物业费无效，同时北京共有产权房转让向社会公开征求意见。",
-      "why": "物业费与产权房转让均属高频民生纠纷领域，司法与政策口径明确有助于减少争议。",
-      "implication": "业主维权将有更明确依据，物业公司单方调价空间收窄；具体适用条件需以司法解释原文为准。",
-      "next": "关注相关司法解释全文与地方执行案例。",
+      "overview": "快手热榜显示，最高法明确擅自提高物业费无效；同期北京共有产权房转让向社会公开征求意见。",
+      "why": "物业费与住房政策直接关系居民支出与产权权益。",
+      "implication": "物业公司单方调价空间收窄，业主维权有了更明确依据；具体适用条件需核验原文。",
+      "next": "关注典型案例发布与地方物业条例修订。",
       "sources": [
         {
           "title": "最高法明确擅自提高物业费无效",
           "source": "快手热榜",
           "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%9C%80%E9%AB%98%E6%B3%95%E6%98%8E%E7%A1%AE%E6%93%85%E8%87%AA%E6%8F%90%E9%AB%98%E7%89%A9%E4%B8%9A%E8%B4%B9%E6%97%A0%E6%95%88&rankType=1"
-        },
-        {
-          "title": "北京共有产权房如何转让？向社会公开征求意见—— - Sohu",
-          "source": "社会学科/民生 / 热点",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1qa3NyUDU5UVg2X21GbWFPdThkWkhBZmpLb2dPV1JCekFRNGhseUZuOXY5VnlvN3pHVXJtR2VwMGtYeWFwM1VjNnE3ZE9jVzVvbHc?oc=5"
         }
       ],
       "insufficient": false,
@@ -410,7 +343,7 @@
     }
   ],
   "date": "2026-12-04",
-  "updatedAt": "2026-12-04T14:44:39.796Z",
-  "fingerprint": "14e71fcade8f7e7b",
+  "updatedAt": "2026-12-04T14:53:20.676Z",
+  "fingerprint": "1a5a7a4a99de6ac8",
   "stale": false
 }
