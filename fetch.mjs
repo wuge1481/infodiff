@@ -686,32 +686,41 @@ function mergeWeather(fresh) {
 
 // ---------------- 翻译国外内容 ----------------
 async function applyTranslation(newsCategories, hotPlatforms) {
-  const targets = []; // { kind, title }
+  const titles = [];
+  const summaries = [];
   for (const cat of newsCategories) {
     for (const sub of cat.subs) {
       for (const it of sub.items) {
-        if (it.lang === "en" && it.title) targets.push({ title: it.title, lang: "en" });
+        if (it.lang === "en" && it.title) titles.push(it.title);
+        if (it.lang === "en" && it.summary && it.summary.length >= 20) summaries.push(it.summary);
       }
     }
   }
   for (const p of hotPlatforms) {
     if (p.kind !== "intl") continue;
-    for (const it of p.items) if (it.title) targets.push({ title: it.title, lang: "en" });
+    for (const it of p.items) if (it.title) titles.push(it.title);
   }
-  const need = [...new Set(targets.map((t) => t.title))];
-  if (!need.length) return;
-  log(`翻译 ${need.length} 条国外内容…`);
-  const map = await translateMany(need);
-  let ok = 0;
-  for (const v of map.values()) if (v) ok++;
-  log(`翻译成功 ${ok}/${need.length} 条`);
-  const lookup = (t) => map.get(t) || "";
+  const titleSet = [...new Set(titles)];
+  const summarySet = [...new Set(summaries)].slice(0, 60); // 摘要翻译限量, 控制免费额度
+  if (!titleSet.length && !summarySet.length) {
+    return { titleTotal: 0, titleDone: 0, summaryTotal: 0, summaryDone: 0 };
+  }
+  let titleDone = 0, summaryDone = 0;
+  const tMap = titleSet.length ? await translateMany(titleSet) : new Map();
+  for (const v of tMap.values()) if (v) titleDone++;
+  log(`标题翻译成功 ${titleDone}/${titleSet.length} 条`);
+  const sMap = summarySet.length ? await translateMany(summarySet) : new Map();
+  for (const v of sMap.values()) if (v) summaryDone++;
+  log(`摘要翻译成功 ${summaryDone}/${summarySet.length} 条`);
+  const tl = (t) => tMap.get(t) || "";
+  const sl = (t) => sMap.get(t) || "";
   for (const cat of newsCategories) {
     for (const sub of cat.subs) {
       for (const it of sub.items) {
         if (it.lang === "en") {
-          it.titleZh = lookup(it.title);
+          it.titleZh = tl(it.title);
           if (it.titleZh) it.machineTranslated = true;
+          if (it.summary) it.summaryZh = sl(it.summary);
         }
       }
     }
@@ -719,10 +728,18 @@ async function applyTranslation(newsCategories, hotPlatforms) {
   for (const p of hotPlatforms) {
     if (p.kind !== "intl") continue;
     for (const it of p.items) {
-      it.titleZh = lookup(it.title);
+      it.titleZh = tl(it.title);
       if (it.titleZh) it.machineTranslated = true;
     }
   }
+  return { titleTotal: titleSet.length, titleDone, summaryTotal: summarySet.length, summaryDone };
+}
+
+// 给所有条目加稳定 ID(单条详解/引用用)
+function addIds(newsCategories, hotPlatforms) {
+  const idOf = (u) => createHash("sha1").update(String(u || "")).digest("hex").slice(0, 12);
+  for (const cat of newsCategories) for (const sub of cat.subs) for (const it of sub.items) if (!it.id) it.id = idOf(it.url);
+  for (const p of hotPlatforms) for (const it of p.items) if (!it.id) it.id = idOf(it.url);
 }
 
 // ---------------- AI 每日解读 (DeepSeek) ----------------
@@ -931,7 +948,8 @@ async function main() {
   const weather = mergeWeather(await fetchWeather());
 
   log("== 翻译 ==");
-  await applyTranslation(categories, platforms);
+  const transStats = await applyTranslation(categories, platforms);
+  addIds(categories, platforms);
 
   log("== AI 解读 ==");
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
@@ -997,6 +1015,9 @@ async function main() {
     updatedAt,
     newsCount,
     hotPlatforms: platforms.filter((p) => p.items.length).length,
+    translation: {
+      untranslated: (transStats.titleTotal - transStats.titleDone) + (transStats.summaryTotal - transStats.summaryDone),
+    },
     generatedBy: "fetch.mjs",
   };
 
