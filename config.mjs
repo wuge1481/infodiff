@@ -47,7 +47,7 @@ export const WEATHER_CODES = {
 //   { name, gnews: "关键词", hl, gl }  Google 新闻 RSS(稳定、自动聚合)
 export const CATEGORIES = [
   {
-    id: "tech", name: "科技", icon: "🤖",
+    id: "nature", name: "自然学科", icon: "🔬",
     subs: [
       {
         id: "ai", name: "AI / 人工智能",
@@ -94,13 +94,8 @@ export const CATEGORIES = [
           { name: "谷歌新闻·医药", gnews: "药物 OR 医药 OR 新药 OR 临床", hl: "zh-CN", gl: "CN" },
         ],
       },
-    ],
-  },
-  {
-    id: "science", name: "实证 / 科学", icon: "🔬",
-    subs: [
       {
-        id: "research", name: "研究 / 数据 / 核查",
+        id: "research", name: "实证 / 科学研究",
         feeds: [
           { name: "ScienceDaily 头条", url: "https://www.sciencedaily.com/rss/top/science.xml" },
           { name: "Science News", url: "https://www.sciencenews.org/feed" },
@@ -108,41 +103,8 @@ export const CATEGORIES = [
           { name: "谷歌新闻·科学", gnews: "科学研究 OR 论文 OR 数据", hl: "zh-CN", gl: "CN" },
         ],
       },
-    ],
-  },
-  {
-    id: "military", name: "战争 / 军事", icon: "🛰️",
-    subs: [
       {
-        id: "war", name: "国际冲突 / 地缘 / 国防",
-        feeds: [
-          { name: "观察者网", url: "https://www.guancha.cn/rss" },
-          { name: "ISW 战争研究所", url: "https://www.understandingwar.org/rss.xml" },
-          { name: "Defense News", url: "https://www.defensenews.com/arc/outboundfeeds/rss/" },
-          { name: "谷歌新闻·军事", gnews: "军事 OR 战争 OR 地缘 OR 国防", hl: "zh-CN", gl: "CN" },
-        ],
-      },
-    ],
-  },
-  {
-    id: "gaming", name: "电竞 / 游戏", icon: "🎮",
-    subs: [
-      {
-        id: "esports", name: "赛事 / 新游 / 行业",
-        feeds: [
-          { name: "游研社", url: "https://www.yystv.cn/rss" },
-          { name: "Polygon", url: "https://www.polygon.com/rss/index.xml" },
-          { name: "IGN", url: "https://feeds.ign.com/ign/all" },
-          { name: "谷歌新闻·电竞", gnews: "电竞 OR 游戏 OR 新游", hl: "zh-CN", gl: "CN" },
-        ],
-      },
-    ],
-  },
-  {
-    id: "digital", name: "数码", icon: "📱",
-    subs: [
-      {
-        id: "hardware", name: "手机 / 电脑 / 硬件",
+        id: "hardware", name: "数码 / 硬件",
         feeds: [
           { name: "爱范儿", url: "https://www.ifanr.com/feed" },
           { name: "少数派", url: "https://sspai.com/feed" },
@@ -154,10 +116,28 @@ export const CATEGORIES = [
     ],
   },
   {
-    id: "finance", name: "财经 / 宏观", icon: "📈",
+    id: "humanities", name: "社会学科", icon: "🏛️",
     subs: [
       {
-        id: "macro", name: "宏观 / 市场",
+        id: "war", name: "战争 / 军事",
+        feeds: [
+          { name: "观察者网", url: "https://www.guancha.cn/rss" },
+          { name: "ISW 战争研究所", url: "https://www.understandingwar.org/rss.xml" },
+          { name: "Defense News", url: "https://www.defensenews.com/arc/outboundfeeds/rss/" },
+          { name: "谷歌新闻·军事", gnews: "军事 OR 战争 OR 地缘 OR 国防", hl: "zh-CN", gl: "CN" },
+        ],
+      },
+      {
+        id: "esports", name: "电竞 / 游戏",
+        feeds: [
+          { name: "游研社", url: "https://www.yystv.cn/rss" },
+          { name: "Polygon", url: "https://www.polygon.com/rss/index.xml" },
+          { name: "IGN", url: "https://feeds.ign.com/ign/all" },
+          { name: "谷歌新闻·电竞", gnews: "电竞 OR 游戏 OR 新游", hl: "zh-CN", gl: "CN" },
+        ],
+      },
+      {
+        id: "macro", name: "财经 / 宏观",
         feeds: [
           { name: "华尔街见闻", url: "https://wallstreetcn.com/rss/news/global" },
           { name: "财新网", gnews: "site:caixin.com" },
@@ -165,23 +145,13 @@ export const CATEGORIES = [
           { name: "谷歌新闻·财经", gnews: "财经 OR 宏观经济 OR 市场", hl: "zh-CN", gl: "CN" },
         ],
       },
-    ],
-  },
-  {
-    id: "society", name: "社会 / 民生", icon: "🏙️",
-    subs: [
       {
-        id: "people", name: "民生 / 热点",
+        id: "people", name: "社会 / 民生",
         feeds: [
           { name: "澎湃新闻", gnews: "site:thepaper.cn" },
           { name: "谷歌新闻·民生", gnews: "民生 OR 社会 OR 热点", hl: "zh-CN", gl: "CN" },
         ],
       },
-    ],
-  },
-  {
-    id: "politics", name: "时政", icon: "🏛️",
-    subs: [
       {
         id: "current", name: "时政 / 要闻",
         feeds: [
