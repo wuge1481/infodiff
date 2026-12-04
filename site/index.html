@@ -43,6 +43,22 @@
     <p>信息聚合自公开信源, 每条均带原文链接, 可点击溯源核实。本站只做摘要整理与导航, 内容版权归原来源所有。</p>
   </footer>
 
+  <button id="qaFab" class="qa-fab" title="问 AI">💬</button>
+  <div id="qaPanel" class="qa-panel hidden">
+    <div class="qa-head">
+      <b>💬 问 AI</b>
+      <span class="qa-head-note">基于今天的数据回答</span>
+      <button id="qaKeyBtn" class="qa-head-btn" title="设置 API key(仅存本机浏览器)">🔑</button>
+      <button id="qaClose" class="qa-head-btn" title="关闭">✕</button>
+    </div>
+    <div id="qaQuicks" class="qa-quicks"></div>
+    <div id="qaMessages" class="qa-messages"></div>
+    <div class="qa-input-row">
+      <input id="qaInput" class="qa-input" placeholder="问问今天发生了什么…" autocomplete="off" />
+      <button id="qaSend" class="qa-send">发送</button>
+    </div>
+  </div>
+
   <script src="./app.js"></script>
 </body>
 </html>
