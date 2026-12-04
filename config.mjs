@@ -95,7 +95,7 @@ export const CATEGORIES = [
         ],
       },
       {
-        id: "research", name: "实证 / 科学研究",
+        id: "research", name: "研究 / 数据 / 核查",
         feeds: [
           { name: "ScienceDaily 头条", url: "https://www.sciencedaily.com/rss/top/science.xml" },
           { name: "Science News", url: "https://www.sciencenews.org/feed" },
@@ -104,7 +104,7 @@ export const CATEGORIES = [
         ],
       },
       {
-        id: "hardware", name: "数码 / 硬件",
+        id: "hardware", name: "手机 / 电脑 / 硬件",
         feeds: [
           { name: "爱范儿", url: "https://www.ifanr.com/feed" },
           { name: "少数派", url: "https://sspai.com/feed" },
@@ -119,7 +119,7 @@ export const CATEGORIES = [
     id: "humanities", name: "社会学科", icon: "🏛️",
     subs: [
       {
-        id: "war", name: "战争 / 军事",
+        id: "war", name: "国际冲突 / 地缘 / 国防",
         feeds: [
           { name: "观察者网", url: "https://www.guancha.cn/rss" },
           { name: "ISW 战争研究所", url: "https://www.understandingwar.org/rss.xml" },
@@ -128,7 +128,7 @@ export const CATEGORIES = [
         ],
       },
       {
-        id: "esports", name: "电竞 / 游戏",
+        id: "esports", name: "赛事 / 新游 / 行业",
         feeds: [
           { name: "游研社", url: "https://www.yystv.cn/rss" },
           { name: "Polygon", url: "https://www.polygon.com/rss/index.xml" },
@@ -137,7 +137,7 @@ export const CATEGORIES = [
         ],
       },
       {
-        id: "macro", name: "财经 / 宏观",
+        id: "macro", name: "宏观 / 市场",
         feeds: [
           { name: "华尔街见闻", url: "https://wallstreetcn.com/rss/news/global" },
           { name: "财新网", gnews: "site:caixin.com" },
@@ -146,7 +146,7 @@ export const CATEGORIES = [
         ],
       },
       {
-        id: "people", name: "社会 / 民生",
+        id: "people", name: "民生 / 热点",
         feeds: [
           { name: "澎湃新闻", gnews: "site:thepaper.cn" },
           { name: "谷歌新闻·民生", gnews: "民生 OR 社会 OR 热点", hl: "zh-CN", gl: "CN" },
