@@ -7,6 +7,7 @@
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import {
   CITIES, WEATHER_CODES, CATEGORIES, HOT_PLATFORMS, OPTIONS,
 } from "./config.mjs";
@@ -725,19 +726,34 @@ async function applyTranslation(newsCategories, hotPlatforms) {
 }
 
 // ---------------- AI 每日解读 (DeepSeek) ----------------
+function digestFingerprint(newsCategories, hotPlatforms) {
+  const parts = [];
+  for (const c of newsCategories) for (const s of c.subs) for (const it of s.items) parts.push(it.title, it.url);
+  for (const p of hotPlatforms) for (const it of p.items) parts.push(it.title, it.url);
+  return createHash("sha256").update(parts.join("\u0001")).digest("hex").slice(0, 16);
+}
+
 async function generateDigest(newsCategories, hotPlatforms) {
   const key = process.env.DEEPSEEK_API_KEY || "";
   if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过 AI 解读生成"); return null; }
+  // 数据索引: 每条内容带编号, 供 AI 引用作为依据(防止编造链接)
+  const index = [];
   const hotLines = [];
   for (const p of hotPlatforms) {
     for (const it of (p.items || []).slice(0, 10)) {
-      hotLines.push(`[${p.name} #${it.rank}] ${it.title}`);
+      const id = `H${index.length + 1}`;
+      index.push({ id, title: it.title, source: p.name, url: it.url });
+      hotLines.push(`[${id}] ${p.name} #${it.rank}: ${it.title}`);
     }
   }
   const newsLines = [];
   for (const cat of newsCategories) {
     for (const sub of cat.subs) {
-      for (const it of sub.items.slice(0, 5)) newsLines.push(`[${cat.name}/${sub.name}] ${it.title}`);
+      for (const it of sub.items.slice(0, 5)) {
+        const id = `N${index.length + 1}`;
+        index.push({ id, title: it.title, source: `${cat.name}/${sub.name}`, url: it.url });
+        newsLines.push(`[${id}] ${cat.name}/${sub.name}: ${it.title}`);
+      }
     }
   }
   const dataText = `【热搜榜】\n${hotLines.join("\n")}\n\n【新闻标题】\n${newsLines.slice(0, 120).join("\n")}`;
@@ -752,16 +768,16 @@ async function generateDigest(newsCategories, hotPlatforms) {
         {
           role: "system",
           content:
-            "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题,每个话题说明:发生了什么、为什么重要、意味着什么、接下来关注什么,并标注所属领域。要求:跨领域覆盖(时政/经济/科技/民生/健康/军事等),剔除纯娱乐八卦;客观中立不站队;只基于给定数据,不编造事实;输出严格 JSON。",
+            "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 4-6 个话题,每个话题说明:发生了什么、为什么重要、意味着什么、接下来关注什么,并标注所属领域。硬性要求:①每个话题必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接;②只依据给定数据,数据中没有的信息不要写,重要影响或预测若无材料支持,明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
         },
         {
           role: "user",
           content:
-            `今天的数据如下:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"整体形势 2-3 句","items":[{"topic":"话题","category":"领域(只能从以下选:科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么/可跟进观察什么 1 句","tags":["细分标签1","细分标签2"]}]}。items 按全局重要性从高到低排序, topic 简洁有信息量, 共 10-12 条。`,
+            `今天的数据(每条都有编号,引用依据时用编号):\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"整体形势 2-3 句","items":[{"topic":"话题","category":"领域(只能从以下选:科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["H3","N12"],"tags":["细分标签1"]}]}。items 按全局重要性从高到低排序, 共 4-6 条; sources 为依据编号数组, 每项 1-6 个编号。`,
         },
       ],
       temperature: 0.4,
-      max_tokens: 3000,
+      max_tokens: 2500,
       response_format: { type: "json_object" },
     }),
   });
@@ -770,6 +786,7 @@ async function generateDigest(newsCategories, hotPlatforms) {
   const clean = content.replace(/```(?:json)?/g, "").trim();
   const digest = JSON.parse(clean);
   if (!digest || !Array.isArray(digest.items) || !digest.items.length) throw new Error("AI 解读返回格式无效");
+  const idxMap = new Map(index.map((x) => [x.id, x]));
   const normalizeCategory = (s) => {
     s = String(s || "").trim();
     if (!s) return "其他";
@@ -786,19 +803,39 @@ async function generateDigest(newsCategories, hotPlatforms) {
     return "其他";
   };
   digest.items = digest.items
-    .slice(0, 14)
-    .map((it) => ({
-      topic: String(it.topic || "").slice(0, 80),
-      category: normalizeCategory(it.category || it.tags?.join(" ") || ""),
-      overview: String(it.overview || "").slice(0, 300),
-      why: String(it.why || "").slice(0, 200),
-      implication: String(it.implication || "").slice(0, 300),
-      next: String(it.next || "").slice(0, 200),
-      tags: Array.isArray(it.tags) ? it.tags.slice(0, 3).map(String) : [],
-    }))
+    .slice(0, 6)
+    .map((it) => {
+      const srcs = (Array.isArray(it.sources) ? it.sources : [])
+        .map(String).map((s) => s.trim())
+        .map((s) => idxMap.get(s))
+        .filter(Boolean)
+        .slice(0, 6)
+        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url }));
+      return {
+        topic: String(it.topic || "").slice(0, 80),
+        category: normalizeCategory(it.category || it.tags?.join(" ") || ""),
+        overview: String(it.overview || "").slice(0, 300),
+        why: String(it.why || "").slice(0, 200),
+        implication: String(it.implication || "").slice(0, 300),
+        next: String(it.next || "").slice(0, 200),
+        sources: srcs,
+        insufficient: srcs.length === 0,
+        tags: Array.isArray(it.tags) ? it.tags.slice(0, 3).map(String) : [],
+      };
+    })
     .filter((it) => it.topic);
   digest.summary = String(digest.summary || "").slice(0, 500);
   return digest;
+}
+
+function markDigestStale(oldDigest, reason) {
+  if (oldDigest && oldDigest.items?.length) {
+    oldDigest.stale = true;
+    writeFileSync(join(DATA_DIR, "digest.json"), JSON.stringify(oldDigest, null, 2));
+    warn(`保留旧版解读并标注 stale (${reason})`);
+  } else {
+    warn("无旧版解读可保留");
+  }
 }
 
 // ---------------- 主流程 ----------------
@@ -828,22 +865,27 @@ async function main() {
 
   log("== AI 解读 ==");
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+  const fp = digestFingerprint(categories, platforms);
   const oldDigest = readJson("digest.json");
-  if (oldDigest && oldDigest.date === today) {
-    log(`今日解读已存在 (${today}), 跳过生成`);
+  const reuse = oldDigest && !oldDigest.stale && oldDigest.fingerprint === fp && oldDigest.items?.length;
+  if (reuse) {
+    log(`内容指纹未变 (${fp}), 复用已有解读`);
   } else {
     try {
       const gen = await generateDigest(categories, platforms);
       if (gen) {
         gen.date = today;
         gen.updatedAt = new Date().toISOString();
+        gen.fingerprint = fp;
+        gen.stale = false;
         writeFileSync(join(DATA_DIR, "digest.json"), JSON.stringify(gen, null, 2));
-        log(`AI 解读已生成 (${gen.items.length} 个话题)`);
+        log(`AI 解读已生成 (${gen.items.length} 个话题, 指纹 ${fp})`);
       } else {
-        log("AI 解读未生成(未配置 API key 或生成失败), 保留旧解读");
+        markDigestStale(oldDigest, "未配置 API key 或生成返回空");
       }
     } catch (e) {
-      warn(`AI 解读生成失败: ${e.message}; 保留旧解读, 不影响数据更新`);
+      warn(`AI 解读生成失败: ${e.message}`);
+      markDigestStale(oldDigest, e.message);
     }
   }
 
