@@ -340,9 +340,7 @@
   // ---------- 主题 ----------
   function applyTheme() {
     let t = localStorage.getItem("infodiff-theme");
-    if (t !== "dark" && t !== "light") {
-      t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
+    if (t !== "dark" && t !== "light") t = "dark";
     document.documentElement.dataset.theme = t;
     themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
   }
