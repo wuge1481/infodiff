@@ -14,6 +14,7 @@
     platformId: null,
     search: "",
     newsFilter: "all",
+    digestCat: "all",
     refreshMin: 0,
     data: null,
     favs: new Set(JSON.parse(localStorage.getItem("infodiff-favs") || "[]")),
@@ -222,9 +223,17 @@
         <div class="empty">AI 解读尚未生成。配置 API 后每天自动生成。</div>
       </section>`;
     }
-    const items = d.items.map((it, i) => `
+    const catOf = (it) => it.category || "其他";
+    const cats = [...new Set(d.items.map(catOf))];
+    const chips = ["all", ...cats].map((c) => {
+      const label = c === "all" ? "全部" : c;
+      const cnt = c === "all" ? d.items.length : d.items.filter((it) => catOf(it) === c).length;
+      return `<span class="chip ${state.digestCat === c ? "active" : ""}" data-dcat="${esc(c)}">${esc(label)} ${cnt}</span>`;
+    }).join("");
+    const filtered = state.digestCat === "all" ? d.items : d.items.filter((it) => catOf(it) === state.digestCat);
+    const items = filtered.map((it, i) => `
       <div class="digest-card">
-        <div class="digest-topic"><span class="digest-num">${i + 1}</span>${esc(it.topic)}${(it.tags || []).map((t) => `<span class="dtag">${esc(t)}</span>`).join("")}</div>
+        <div class="digest-topic"><span class="digest-num">${i + 1}</span>${esc(it.topic)}<span class="dtag cat">${esc(catOf(it))}</span>${(it.tags || []).map((t) => `<span class="dtag">${esc(t)}</span>`).join("")}</div>
         <div class="digest-row"><span class="dlabel">📌 发生了什么</span>${esc(it.overview)}</div>
         <div class="digest-row"><span class="dlabel">💡 为什么重要</span>${esc(it.why)}</div>
         <div class="digest-row"><span class="dlabel">🔮 意味着什么</span>${esc(it.implication)}</div>
@@ -236,6 +245,7 @@
           <button class="copy-btn" data-copy-digest title="复制简报,方便分享">📋 复制简报</button>
         </div>
         <div class="digest-summary">${esc(d.summary || "")}</div>
+        <div class="sub-chips">${chips}</div>
         ${items}
         <p class="digest-note">解读基于当天热搜与新闻的标题/摘要由 AI 自动整理,未对原文全文做事实核验;重要信息请点回原文核实。</p>
       </section>`;
@@ -295,6 +305,8 @@
     if (plat) { state.platformId = plat.dataset.plat; render(); return; }
     const fchip = e.target.closest(".chip[data-filter]");
     if (fchip) { state.newsFilter = fchip.dataset.filter; render(); return; }
+    const dchip = e.target.closest(".chip[data-dcat]");
+    if (dchip) { state.digestCat = dchip.dataset.dcat; render(); return; }
     const copyBtn = e.target.closest("[data-copy-digest]");
     if (copyBtn) {
       const d = state.data.digest;
@@ -371,6 +383,154 @@
       main.innerHTML = `<div class="empty">数据加载失败: ${esc(err.message)}<br>请先运行 node fetch.mjs 生成数据。</div>`;
     }
   }
+  // ---------- 问 AI ----------
+  const qaFab = $("#qaFab");
+  const qaPanel = $("#qaPanel");
+  const qaMessages = $("#qaMessages");
+  const qaQuicks = $("#qaQuicks");
+  const qaInput = $("#qaInput");
+  const getKey = () => localStorage.getItem("infodiff-dskey") || "";
+  const setKey = (k) => { if (k) localStorage.setItem("infodiff-dskey", k); else localStorage.removeItem("infodiff-dskey"); };
+
+  const QUICK_QS = [
+    "今天最值得关注的是什么?",
+    "AI / 科技领域有什么新进展?",
+    "财经和宏观方面有什么重要消息?",
+    "国际上有什么大事?",
+    "有哪些民生政策变化?",
+    "珠海 / 澳门附近有什么消息?",
+  ];
+
+  function qaAdd(role, html) {
+    const div = document.createElement("div");
+    div.className = "qa-msg " + role;
+    div.innerHTML = html;
+    qaMessages.appendChild(div);
+    qaMessages.scrollTop = qaMessages.scrollHeight;
+    return div;
+  }
+
+  function buildContext() {
+    const d = state.data;
+    if (!d) return "";
+    const parts = [];
+    if (d.digest?.summary) parts.push("今日解读摘要: " + d.digest.summary);
+    for (const it of (d.digest?.items || []).slice(0, 14)) {
+      parts.push(`解读话题[${it.category || "其他"}]: ${it.topic} —— ${it.overview}`);
+    }
+    for (const p of d.hot?.platforms || []) {
+      const titles = (p.items || []).slice(0, 8).map((x, i) => `${i + 1}. ${x.title}`).join("; ");
+      if (titles) parts.push(`热搜[${p.name}]: ${titles}`);
+    }
+    for (const c of d.news?.categories || []) {
+      for (const s of c.subs || []) {
+        const titles = (s.items || []).slice(0, 5).map((x) => x.title).join("; ");
+        if (titles) parts.push(`新闻[${c.name}/${s.name}]: ${titles}`);
+      }
+    }
+    return parts.join("\n").slice(0, 9000);
+  }
+
+  function localSearchAnswer(q) {
+    const tokens = q.split(/[\s,，。?？!！、]+/).filter((t) => t.length > 1);
+    const hits = [];
+    const seen = new Set();
+    const addHit = (title, url, source, score) => {
+      if (!title || !url || seen.has(url)) return;
+      seen.add(url);
+      hits.push({ title, url, source, score });
+    };
+    for (const c of state.data.news.categories) {
+      for (const s of c.subs) {
+        for (const it of s.items) {
+          let score = 0;
+          for (const t of tokens) {
+            if ((it.title || "").includes(t)) score += 3;
+            if ((it.summary || "").includes(t)) score += 1;
+          }
+          if (score > 0) addHit(it.title, it.url, s.name, score);
+        }
+      }
+    }
+    for (const p of state.data.hot.platforms) {
+      for (const it of p.items) {
+        let score = 0;
+        for (const t of tokens) if ((it.title || "").includes(t)) score += 2;
+        if (score > 0) addHit(it.titleZh || it.title, it.url, p.name, score);
+      }
+    }
+    for (const it of state.data.digest?.items || []) {
+      const hay = [it.topic, it.category, it.overview].filter(Boolean).join(" ");
+      const score = tokens.reduce((n, t) => n + (hay.includes(t) ? 4 : 0), 0);
+      if (score > 0) hits.push({ title: `${it.topic} —— ${it.overview}`, url: "", source: `今日解读·${it.category || ""}`, score });
+    }
+    hits.sort((a, b) => b.score - a.score);
+    const top = hits.slice(0, 10);
+    if (!top.length) {
+      return `<div class="qa-sys">在今天的 ${state.data.news ? "144 条新闻与 31 个热搜平台" : "数据"}里没找到「${esc(q)}」相关的内容。换个词试试,或点 🔑 配置 key 让 AI 回答。</div>`;
+    }
+    return `<div class="qa-sys">数据内检索结果(未配置 key,关键词匹配):</div>` + top.map((h) =>
+      h.url
+        ? `<a class="qa-hit" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(h.title)}</b><span>${esc(h.source)}</span></a>`
+        : `<div class="qa-hit"><b>${esc(h.title)}</b><span>${esc(h.source)}</span></div>`).join("");
+  }
+
+  async function askAI(q) {
+    qaAdd("user", esc(q));
+    const thinking = qaAdd("sys", "思考中…");
+    const key = getKey();
+    if (!key) {
+      thinking.innerHTML = localSearchAnswer(q);
+      return;
+    }
+    try {
+      const resp = await fetch("https://api.deepseek.com/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+        body: JSON.stringify({
+          model: "deepseek-chat",
+          messages: [
+            {
+              role: "system",
+              content: "你是「每日信息差看板」的智能助手。基于提供给你的当天数据(新闻标题、热搜、今日解读)回答用户问题。要求:回答简洁有条理,适当分点;只依据给定数据,数据中没有的内容要明说;不要编造。",
+            },
+            { role: "user", content: `当天数据:\n${buildContext()}\n\n用户问题:${q}` },
+          ],
+          max_tokens: 800,
+          temperature: 0.4,
+        }),
+      });
+      const j = await resp.json();
+      const ans = j?.choices?.[0]?.message?.content || "没有拿到回答。";
+      thinking.innerHTML = `<div class="qa-ai-text"></div>`;
+      thinking.firstElementChild.textContent = ans;
+    } catch (e) {
+      thinking.innerHTML = `<div class="qa-sys">调用 AI 失败(${esc(e.message)}),已切换为数据内检索:</div>` + localSearchAnswer(q);
+    }
+  }
+
+  qaFab.addEventListener("click", () => qaPanel.classList.toggle("hidden"));
+  $("#qaClose").addEventListener("click", () => qaPanel.classList.add("hidden"));
+  qaQuicks.innerHTML = QUICK_QS.map((q) => `<button class="qa-quick">${esc(q)}</button>`).join("");
+  qaQuicks.addEventListener("click", (e) => {
+    const b = e.target.closest(".qa-quick");
+    if (b) askAI(b.textContent);
+  });
+  $("#qaSend").addEventListener("click", () => {
+    const q = qaInput.value.trim();
+    if (!q) return;
+    qaInput.value = "";
+    askAI(q);
+  });
+  qaInput.addEventListener("keydown", (e) => { if (e.key === "Enter") $("#qaSend").click(); });
+  $("#qaKeyBtn").addEventListener("click", () => {
+    const cur = getKey();
+    const v = prompt(cur ? "当前已有 key。粘贴新 key(留空并确定则清除):" : "粘贴你的 DeepSeek API key(sk- 开头)。它只保存在你这个浏览器里,不会上传到任何服务器:", cur || "");
+    if (v === null) return;
+    setKey(v.trim());
+    qaAdd("sys", v.trim() ? "🔑 key 已保存(仅存本机浏览器),现在可以自由提问了。" : "🔑 key 已清除,将使用数据内检索。");
+  });
+
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
