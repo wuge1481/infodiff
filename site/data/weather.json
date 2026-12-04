@@ -5,7 +5,7 @@
       "current": {
         "temp": 23,
         "apparent": 26,
-        "humidity": 92,
+        "humidity": 93,
         "wind": 15,
         "code": 51,
         "text": "毛毛雨",
@@ -19,7 +19,7 @@
           "icon": "🌦️",
           "tmax": 27,
           "tmin": 23,
-          "precipProb": 37
+          "precipProb": 51
         },
         {
           "date": "2026-12-05",
@@ -37,7 +37,7 @@
           "icon": "⛈️",
           "tmax": 28,
           "tmin": 24,
-          "precipProb": 67
+          "precipProb": 79
         },
         {
           "date": "2026-12-07",
@@ -46,7 +46,7 @@
           "icon": "⛈️",
           "tmax": 29,
           "tmin": 25,
-          "precipProb": 96
+          "precipProb": 99
         },
         {
           "date": "2026-12-08",
@@ -55,7 +55,7 @@
           "icon": "🌦️",
           "tmax": 27,
           "tmin": 24,
-          "precipProb": 92
+          "precipProb": 93
         },
         {
           "date": "2026-12-09",
@@ -64,7 +64,7 @@
           "icon": "🌦️",
           "tmax": 26,
           "tmin": 21,
-          "precipProb": 84
+          "precipProb": 88
         },
         {
           "date": "2026-12-10",
@@ -73,7 +73,7 @@
           "icon": "⛈️",
           "tmax": 22,
           "tmin": 18,
-          "precipProb": 60
+          "precipProb": 63
         }
       ],
       "stale": false
@@ -81,9 +81,9 @@
     {
       "name": "澳门",
       "current": {
-        "temp": 24,
+        "temp": 23,
         "apparent": 26,
-        "humidity": 92,
+        "humidity": 94,
         "wind": 16,
         "code": 51,
         "text": "毛毛雨",
@@ -97,7 +97,7 @@
           "icon": "🌦️",
           "tmax": 27,
           "tmin": 23,
-          "precipProb": 37
+          "precipProb": 51
         },
         {
           "date": "2026-12-05",
@@ -115,7 +115,7 @@
           "icon": "⛈️",
           "tmax": 28,
           "tmin": 24,
-          "precipProb": 67
+          "precipProb": 79
         },
         {
           "date": "2026-12-07",
@@ -124,7 +124,7 @@
           "icon": "⛈️",
           "tmax": 28,
           "tmin": 25,
-          "precipProb": 96
+          "precipProb": 99
         },
         {
           "date": "2026-12-08",
@@ -133,7 +133,7 @@
           "icon": "🌦️",
           "tmax": 27,
           "tmin": 24,
-          "precipProb": 92
+          "precipProb": 93
         },
         {
           "date": "2026-12-09",
@@ -142,7 +142,7 @@
           "icon": "🌦️",
           "tmax": 28,
           "tmin": 21,
-          "precipProb": 84
+          "precipProb": 88
         },
         {
           "date": "2026-12-10",
@@ -151,11 +151,11 @@
           "icon": "⛈️",
           "tmax": 22,
           "tmin": 18,
-          "precipProb": 60
+          "precipProb": 63
         }
       ],
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-04T15:10:49.983Z"
+  "updatedAt": "2026-12-04T15:55:09.851Z"
 }
