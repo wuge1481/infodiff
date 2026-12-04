@@ -240,6 +240,47 @@ a:hover { text-decoration: none; }
 .digest-row { font-size: 13.5px; color: var(--text-soft); margin: 6px 0; line-height: 1.7; }
 .dlabel { font-weight: 700; color: var(--text); margin-right: 7px; }
 .digest-note { font-size: 12px; color: var(--text-faint); margin-top: 14px; }
+.dtag.cat { background: var(--grad); color: #fff; }
+
+/* ---- 问 AI ---- */
+.qa-fab {
+  position: fixed; right: 18px; bottom: 18px; z-index: 90;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: var(--grad); color: #fff; border: none; cursor: pointer;
+  font-size: 24px; display: grid; place-items: center;
+  box-shadow: 0 8px 24px rgba(77, 141, 246, .45);
+  transition: transform .15s;
+}
+.qa-fab:hover { transform: scale(1.08); }
+.qa-panel {
+  position: fixed; right: 18px; bottom: 84px; z-index: 90;
+  width: min(380px, calc(100vw - 36px)); height: min(560px, 70vh);
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.qa-panel.hidden { display: none; }
+.qa-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 14px; }
+.qa-head-note { font-size: 11px; color: var(--text-faint); flex: 1; }
+.qa-head-btn { background: var(--chip-bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text-soft); cursor: pointer; width: 28px; height: 28px; font-size: 13px; }
+.qa-quicks { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 12px 4px; }
+.qa-quick { background: var(--chip-bg); color: var(--text-soft); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer; transition: all .15s; }
+.qa-quick:hover { border-color: var(--accent); color: var(--accent); }
+.qa-messages { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.qa-msg { max-width: 88%; padding: 9px 12px; border-radius: 14px; font-size: 13.5px; line-height: 1.65; word-break: break-word; }
+.qa-msg.user { align-self: flex-end; background: var(--grad); color: #fff; border-bottom-right-radius: 4px; }
+.qa-msg.sys { align-self: flex-start; background: var(--bg-soft); border: 1px solid var(--border); border-bottom-left-radius: 4px; color: var(--text-soft); width: 88%; }
+.qa-msg.sys a { color: var(--accent); }
+.qa-ai-text { white-space: pre-wrap; }
+.qa-hit { display: flex; flex-direction: column; gap: 2px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 10px; margin-top: 6px; color: var(--text) !important; transition: border-color .12s; }
+.qa-hit:hover { border-color: var(--accent); }
+.qa-hit b { font-size: 13px; font-weight: 600; }
+.qa-hit span { font-size: 11px; color: var(--text-faint); }
+.qa-sys { font-size: 12px; color: var(--text-faint); margin-bottom: 2px; }
+.qa-input-row { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--border); }
+.qa-input { flex: 1; padding: 9px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); font-size: 13px; outline: none; }
+.qa-input:focus { border-color: var(--accent); }
+.qa-send { background: var(--grad); color: #fff; border: none; border-radius: 999px; padding: 0 16px; font-size: 13px; cursor: pointer; }
 
 /* ---- 页脚 ---- */
 .footer { max-width: 1080px; margin: 30px auto; padding: 0 16px 30px; text-align: center; color: var(--text-faint); font-size: 12px; }
