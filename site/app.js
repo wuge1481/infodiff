@@ -13,8 +13,16 @@
     subId: "all",
     platformId: null,
     search: "",
+    newsFilter: "all",
+    refreshMin: 0,
     data: null,
+    favs: new Set(JSON.parse(localStorage.getItem("infodiff-favs") || "[]")),
+    read: new Set(JSON.parse(localStorage.getItem("infodiff-read") || "[]")),
   };
+  const saveFavs = () => localStorage.setItem("infodiff-favs", JSON.stringify([...state.favs]));
+  const saveRead = () => localStorage.setItem("infodiff-read", JSON.stringify([...state.read]));
+  const isFav = (u) => state.favs.has(u);
+  const isRead = (u) => state.read.has(u);
 
   // ---------- 工具 ----------
   const esc = (s) =>
@@ -47,8 +55,10 @@
     const mt = it.machineTranslated && it.titleZh;
     const mainTitle = mt ? it.titleZh : it.title;
     const orig = mt && it.title !== it.titleZh ? it.title : null;
+    const fav = isFav(it.url);
+    const read = isRead(it.url);
     return `
-      <a class="card" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">
+      <a class="card ${read ? "read" : ""}" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" data-url="${esc(it.url)}">
         <div class="card-title">
           <span class="zh">${esc(mainTitle)}</span>
           ${mt ? '<span class="mt-badge">机翻</span>' : ""}
@@ -58,13 +68,16 @@
         <div class="card-meta">
           <span class="source-tag">${esc(it.source || "来源")}</span>
           <span>${timeAgo(it.publishedAt)}</span>
+          <button class="star-btn ${fav ? "on" : ""}" data-star="${esc(it.url)}" title="${fav ? "取消收藏" : "收藏"}">${fav ? "★" : "☆"}</button>
           <span class="arrow">↗</span>
         </div>
       </a>`;
   }
 
   function subBlock(sub) {
-    const items = sub.items.filter(matchesSearch);
+    let items = sub.items.filter(matchesSearch);
+    if (state.newsFilter === "unread") items = items.filter((it) => !isRead(it.url));
+    if (state.newsFilter === "favs") items = items.filter((it) => isFav(it.url));
     if (!items.length && state.search) return "";
     return `
       <div class="sub-block">
@@ -87,10 +100,20 @@
       </section>`;
   }
 
+  function filterChips() {
+    return ["all", "unread", "favs"].map((f) => {
+      const label = { all: "全部", unread: "未读", favs: "⭐ 收藏" }[f];
+      const cnt = f === "favs" ? state.favs.size : "";
+      return `<span class="chip ${state.newsFilter === f ? "active" : ""}" data-filter="${f}">${label}${cnt ? ` ${cnt}` : ""}</span>`;
+    }).join("");
+  }
+
   function renderNews() {
     const cats = state.data.news.categories;
     if (state.categoryId === "all") {
-      return cats.map(categorySection).join("");
+      return `
+        <div class="sub-chips">${filterChips()}</div>
+        ${cats.map(categorySection).join("")}`;
     }
     const cat = cats.find((c) => c.id === state.categoryId);
     if (!cat) return '<div class="empty">板块不存在</div>';
@@ -105,6 +128,7 @@
         <div class="section-head">
           <span class="icon">${cat.icon}</span> ${esc(cat.name)}
         </div>
+        <div class="sub-chips">${filterChips()}</div>
         <div class="sub-chips">${chips}</div>
         ${subs.map(subBlock).join("")}
       </section>`;
@@ -183,6 +207,7 @@
       <section class="section">
         <div class="section-head"><span class="icon">🔥</span> 全平台热搜</div>
         <div class="hot-tabs">${tabs}</div>
+        <p class="digest-note" style="margin-top:0">热搜反映关注度, 不等同于事件重要性。</p>
         ${plat ? `<div class="panel">${list}<ul class="hot-list">${items.map(hotItem).join("") || '<li class="empty">暂无数据</li>'}</ul></div>`
               : '<div class="empty">暂无热搜数据</div>'}
       </section>`;
@@ -203,13 +228,16 @@
         <div class="digest-row"><span class="dlabel">📌 发生了什么</span>${esc(it.overview)}</div>
         <div class="digest-row"><span class="dlabel">💡 为什么重要</span>${esc(it.why)}</div>
         <div class="digest-row"><span class="dlabel">🔮 意味着什么</span>${esc(it.implication)}</div>
+        ${it.next ? `<div class="digest-row"><span class="dlabel">🗓 接下来关注什么</span>${esc(it.next)}</div>` : ""}
       </div>`).join("");
     return `
       <section class="section">
-        <div class="section-head"><span class="icon">🧠</span> 今日解读 <span class="ai-badge">AI 生成</span></div>
+        <div class="section-head"><span class="icon">🧠</span> 今日解读 <span class="ai-badge">AI 生成</span>
+          <button class="copy-btn" data-copy-digest title="复制简报,方便分享">📋 复制简报</button>
+        </div>
         <div class="digest-summary">${esc(d.summary || "")}</div>
         ${items}
-        <p class="digest-note">由 AI 基于当天热搜与新闻自动总结,仅供参考;重要信息请点回原文核实。</p>
+        <p class="digest-note">解读基于当天热搜与新闻的标题/摘要由 AI 自动整理,未对原文全文做事实核验;重要信息请点回原文核实。</p>
       </section>`;
   }
 
@@ -253,13 +281,61 @@
   });
 
   main.addEventListener("click", (e) => {
+    const star = e.target.closest("[data-star]");
+    if (star) {
+      e.preventDefault(); e.stopPropagation();
+      const u = star.dataset.star;
+      if (state.favs.has(u)) state.favs.delete(u); else state.favs.add(u);
+      saveFavs(); render();
+      return;
+    }
     const chip = e.target.closest(".chip[data-sub]");
-    if (chip) { state.subId = chip.dataset.sub; render(); }
+    if (chip) { state.subId = chip.dataset.sub; render(); return; }
     const plat = e.target.closest(".chip[data-plat]");
-    if (plat) { state.platformId = plat.dataset.plat; render(); }
+    if (plat) { state.platformId = plat.dataset.plat; render(); return; }
+    const fchip = e.target.closest(".chip[data-filter]");
+    if (fchip) { state.newsFilter = fchip.dataset.filter; render(); return; }
+    const copyBtn = e.target.closest("[data-copy-digest]");
+    if (copyBtn) {
+      const d = state.data.digest;
+      if (d && d.items) {
+        let txt = `【每日信息差 · ${d.date}】\n${d.summary || ""}\n\n`;
+        d.items.forEach((it, i) => {
+          txt += `${i + 1}. ${it.topic}\n  发生了什么: ${it.overview}\n  为什么重要: ${it.why}\n  意味着什么: ${it.implication}${it.next ? `\n  接下来关注: ${it.next}` : ""}\n\n`;
+        });
+        navigator.clipboard.writeText(txt).then(() => {
+          copyBtn.textContent = "✅ 已复制";
+          setTimeout(render, 1200);
+        }).catch(() => { copyBtn.textContent = "复制失败, 请手动选择"; });
+      }
+      return;
+    }
+    const card = e.target.closest(".card[data-url]");
+    if (card) {
+      const u = card.dataset.url;
+      if (!state.read.has(u)) { state.read.add(u); saveRead(); setTimeout(render, 300); }
+    }
   });
 
   searchEl.addEventListener("input", () => { state.search = searchEl.value; render(); });
+
+  // ---------- 自动刷新 ----------
+  const refreshSel = $("#refreshSel");
+  let refreshTimer = null;
+  function applyRefresh() {
+    const min = parseInt(refreshSel.value || "0", 10);
+    state.refreshMin = min;
+    localStorage.setItem("infodiff-refresh", String(min));
+    if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+    if (min > 0) refreshTimer = setInterval(() => load(), min * 60000);
+  }
+  if (refreshSel) {
+    refreshSel.addEventListener("change", applyRefresh);
+    const saved = parseInt(localStorage.getItem("infodiff-refresh") || "0", 10);
+    refreshSel.value = String(saved);
+    state.refreshMin = saved;
+    if (saved > 0) refreshTimer = setInterval(() => load(), saved * 60000);
+  }
 
   // ---------- 主题 ----------
   function applyTheme() {
@@ -296,6 +372,9 @@
     } catch (err) {
       main.innerHTML = `<div class="empty">数据加载失败: ${esc(err.message)}<br>请先运行 node fetch.mjs 生成数据。</div>`;
     }
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
   load();
 })();
