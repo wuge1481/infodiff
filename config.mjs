@@ -196,7 +196,9 @@ export const CATEGORIES = [
 export const HOT_PLATFORMS = [
   { id: "weibo", name: "微博热搜", kind: "cn" },
   { id: "baidu", name: "百度热搜", kind: "cn" },
-  { id: "zhihu", name: "知乎热榜", kind: "cn" },
+  { id: "zhihu", name: "知乎热榜", kind: "cn", tophub: "mproPpoq6O" },
+  { id: "douyin", name: "抖音热点", kind: "cn", tophub: "3adqqzadng" },
+  { id: "kuaishou", name: "快手热榜", kind: "cn", tophub: "MZd7PrPerO" },
   { id: "bilibili", name: "B站热门", kind: "cn" },
   { id: "toutiao", name: "今日头条", kind: "cn" },
   { id: "tencent", name: "腾讯新闻热搜", kind: "cn" },
