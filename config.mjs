@@ -55,7 +55,6 @@ export const CATEGORIES = [
           { name: "机器之心", url: "https://www.jiqizhixin.com/rss" },
           { name: "量子位", url: "https://www.qbitai.com/feed" },
           { name: "MIT 科技评论", url: "https://www.technologyreview.com/feed/" },
-          { name: "VentureBeat AI", url: "https://venturebeat.com/category/ai/feed/" },
           { name: "谷歌新闻·AI", gnews: "人工智能 OR AI", hl: "zh-CN", gl: "CN" },
         ],
       },
@@ -122,7 +121,6 @@ export const CATEGORIES = [
         id: "war", name: "国际冲突 / 地缘 / 国防",
         feeds: [
           { name: "观察者网", url: "https://www.guancha.cn/rss" },
-          { name: "ISW 战争研究所", url: "https://www.understandingwar.org/rss.xml" },
           { name: "Defense News", url: "https://www.defensenews.com/arc/outboundfeeds/rss/" },
           { name: "谷歌新闻·军事", gnews: "军事 OR 战争 OR 地缘 OR 国防", hl: "zh-CN", gl: "CN" },
         ],
