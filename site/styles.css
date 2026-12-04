@@ -257,6 +257,21 @@ a:hover { text-decoration: none; }
 .more-details summary:hover { border-color: var(--accent); color: var(--accent); }
 .more-details summary::-webkit-details-marker { display: none; }
 .more-details[open] summary { border-style: solid; margin-bottom: 12px; }
+.detail-btn { background: var(--accent-soft); border: none; color: var(--accent); font-size: 11px; padding: 2px 8px; border-radius: 7px; cursor: pointer; font-weight: 600; transition: all .12s; }
+.detail-btn:hover { filter: brightness(1.1); }
+.src-status { margin-top: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-soft); padding: 12px 14px; }
+.src-status summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-soft); list-style: none; }
+.src-status summary::-webkit-details-marker { display: none; }
+.src-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 14px; margin-top: 10px; }
+.src-row { font-size: 12.5px; display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--border); padding: 3px 0; }
+.src-row span { color: var(--text-faint); }
+.src-note { font-size: 12px; color: var(--text-faint); margin-top: 10px; }
+.modal { position: fixed; inset: 0; z-index: 120; background: rgba(0, 0, 0, .55); display: grid; place-items: center; padding: 16px; }
+.modal.hidden { display: none; }
+.modal-box { width: min(560px, 100%); max-height: 80vh; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; border-bottom: 1px solid var(--border); font-size: 15px; }
+.modal-body { padding: 14px 16px; overflow-y: auto; font-size: 14px; line-height: 1.7; }
+.modal-link { display: block; padding: 12px 16px; border-top: 1px solid var(--border); color: var(--accent); font-size: 13.5px; font-weight: 600; }
 
 /* ---- 问 AI ---- */
 .qa-fab {
