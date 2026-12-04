@@ -417,6 +417,27 @@ async function fetchHotPlatform(p) {
           url: `https://juejin.cn/post/${it.item_info?.article_info?.article_id}`,
         })));
       }
+      case "earthquake": {
+        const html = await fetchText("https://news.ceic.ac.cn/speedsearch.html");
+        const m = html.match(/const newdata = (\[[\s\S]*?\]);/);
+        if (!m || !m[1]) throw new Error("地震数据解析失败");
+        const arr = JSON.parse(m[1]);
+        const list = (Array.isArray(arr) ? arr : []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({
+          rank: i + 1, title: `${it.LOCATION_C} 发生 ${it.M} 级地震`,
+          hot: it.O_TIME || "",
+          url: `https://news.ceic.ac.cn/${it.NEW_DID}.html`,
+        })));
+      }
+      case "hellogithub": {
+        const j = await fetchJSON("https://abroad.hellogithub.com/v1/?sort_by=featured&tid=&page=1");
+        const list = (j.data || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({
+          rank: i + 1, title: it.title,
+          hot: it.clicks_total ? `👀 ${it.clicks_total}` : "",
+          url: `https://hellogithub.com/repository/${it.item_id}`,
+        })));
+      }
       case "reddit": {
         const cookie = process.env.REDDIT_COOKIE || "";
         const clientId = process.env.REDDIT_CLIENT_ID || "";
