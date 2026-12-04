@@ -5,11 +5,11 @@
       "current": {
         "temp": 24,
         "apparent": 26,
-        "humidity": 84,
+        "humidity": 85,
         "wind": 15,
-        "code": 2,
-        "text": "多云",
-        "icon": "⛅"
+        "code": 3,
+        "text": "阴",
+        "icon": "☁️"
       },
       "daily": [
         {
@@ -83,11 +83,11 @@
       "current": {
         "temp": 24,
         "apparent": 25,
-        "humidity": 86,
+        "humidity": 87,
         "wind": 18,
-        "code": 1,
-        "text": "大部晴",
-        "icon": "🌤️"
+        "code": 2,
+        "text": "多云",
+        "icon": "⛅"
       },
       "daily": [
         {
@@ -157,5 +157,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-04T11:39:53.321Z"
+  "updatedAt": "2026-12-04T11:47:14.269Z"
 }
