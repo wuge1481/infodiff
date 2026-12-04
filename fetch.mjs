@@ -656,12 +656,12 @@ async function generateDigest(newsCategories, hotPlatforms) {
         {
           role: "system",
           content:
-            "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题,每个话题说明:发生了什么、为什么重要、意味着什么/可能影响。要求:跨领域覆盖(时政/经济/科技/民生/健康/军事等),剔除纯娱乐八卦;客观中立不站队;只基于给定数据,不编造事实;输出严格 JSON。",
+            "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题,每个话题说明:发生了什么、为什么重要、意味着什么、接下来关注什么。要求:跨领域覆盖(时政/经济/科技/民生/健康/军事等),剔除纯娱乐八卦;客观中立不站队;只基于给定数据,不编造事实;输出严格 JSON。",
         },
         {
           role: "user",
           content:
-            `今天的数据如下:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"整体形势 2-3 句","items":[{"topic":"话题","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","tags":["领域1","领域2"]}]}。topic 简洁有信息量,共 10-12 条。`,
+            `今天的数据如下:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"整体形势 2-3 句","items":[{"topic":"话题","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么/可跟进观察什么 1 句","tags":["领域1","领域2"]}]}。topic 简洁有信息量,共 10-12 条。`,
         },
       ],
       temperature: 0.4,
@@ -681,6 +681,7 @@ async function generateDigest(newsCategories, hotPlatforms) {
       overview: String(it.overview || "").slice(0, 300),
       why: String(it.why || "").slice(0, 200),
       implication: String(it.implication || "").slice(0, 300),
+      next: String(it.next || "").slice(0, 200),
       tags: Array.isArray(it.tags) ? it.tags.slice(0, 3).map(String) : [],
     }))
     .filter((it) => it.topic);
