@@ -274,6 +274,57 @@
       </section>`;
   }
 
+  // ---------- 渲染: 每日总榜 ----------
+  function renderDaily() {
+    const d = state.data.daily;
+    if (!d || !d.items || !d.items.length) {
+      return `<section class="section">
+        <div class="section-head"><span class="icon">🌙</span> 每日总榜</div>
+        <div class="empty">每日总榜每晚 23:30(北京时间)生成当天全天总结。今天的第一份将在今晚出炉。</div>
+      </section>`;
+    }
+    const tierConf = {
+      S: { name: "🥇 最重要 · 前三", cls: "tier-s" },
+      A: { name: "🥈 重要 · 前五", cls: "tier-a" },
+      B: { name: "🥉 值得关注", cls: "tier-b" },
+    };
+    const card = (it) => {
+      const srcLine = it.insufficient
+        ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="stale-badge">现有材料不足, 需核验原文</span></div>`
+        : (it.sources && it.sources.length
+          ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="src-links">${it.sources.map((s) => `<a class="src-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title)}">${esc(s.source)}</a>`).join(" · ")}</span></div>`
+          : "");
+      return `
+      <div class="digest-card">
+        <div class="digest-topic"><span class="digest-num">${it.rank}</span>${esc(it.topic)}<span class="score-badge">重要性 ${it.importance}</span><span class="dtag cat">${esc(it.category || "其他")}</span></div>
+        <div class="digest-row"><span class="dlabel">📌 发生了什么</span>${esc(it.overview)}</div>
+        <div class="digest-row"><span class="dlabel">💡 为什么重要</span>${esc(it.why)}</div>
+        <div class="digest-row"><span class="dlabel">🔮 意味着什么</span>${esc(it.implication)}</div>
+        ${it.next ? `<div class="digest-row"><span class="dlabel">🗓 接下来关注什么</span>${esc(it.next)}</div>` : ""}
+        ${srcLine}
+      </div>`;
+    };
+    const sections = ["S", "A", "B"]
+      .filter((t) => d.items.some((it) => it.tier === t))
+      .map((t) => {
+        const conf = tierConf[t];
+        const items = d.items.filter((it) => it.tier === t);
+        return `
+        <div class="sub-block">
+          <div class="sub-title">${conf.name} <span class="count">${items.length} 条</span></div>
+          ${items.map(card).join("")}
+        </div>`;
+      }).join("");
+    const staleBadge = d.stale ? `<span class="stale-badge">⚠️ 旧版 · ${timeAgo(d.updatedAt || d.date)}</span>` : "";
+    return `
+      <section class="section">
+        <div class="section-head"><span class="icon">🌙</span> 每日总榜 <span class="ai-badge">AI 量化</span>${staleBadge}</div>
+        <div class="digest-summary">${esc(d.summary || "")}</div>
+        ${sections}
+        <p class="digest-note">每晚 23:30(北京时间)生成全天总结;重要性为 AI 综合评分(影响面/深远度/关注度),低于 50 分的事件自动不收录;每条附依据链接。</p>
+      </section>`;
+  }
+
   // ---------- 主渲染 ----------
   function render() {
     if (!state.data) return;
@@ -281,6 +332,7 @@
     if (state.view === "weather") html = renderWeather();
     else if (state.view === "hot") html = renderHot();
     else if (state.view === "digest") html = renderDigest();
+    else if (state.view === "daily") html = renderDaily();
     else html = renderNews();
     main.innerHTML = html;
   }
@@ -289,6 +341,7 @@
     const cats = state.data.news.categories;
     const items = [
       { id: "digest", label: "🧠 解读", view: "digest" },
+      { id: "daily", label: "🌙 总榜", view: "daily" },
       { id: "all", label: "全部", view: "news", categoryId: "all" },
       ...cats.map((c) => ({ id: c.id, label: `${c.icon} ${c.name}`, view: "news", categoryId: c.id })),
       { id: "weather", label: "🌦️ 天气", view: "weather" },
@@ -306,6 +359,7 @@
     if (!btn) return;
     const id = btn.dataset.nav;
     if (id === "digest") state.view = "digest";
+    else if (id === "daily") state.view = "daily";
     else if (id === "all") { state.view = "news"; state.categoryId = "all"; state.subId = "all"; }
     else if (id === "weather") state.view = "weather";
     else if (id === "hot") state.view = "hot";
@@ -397,14 +451,15 @@
   // ---------- 加载 ----------
   async function load() {
     try {
-      const [meta, news, weather, hot, digest] = await Promise.all([
+      const [meta, news, weather, hot, digest, daily] = await Promise.all([
         fetch("./data/meta.json", { cache: "no-store" }).then((r) => r.json()),
         fetch("./data/news.json", { cache: "no-store" }).then((r) => r.json()),
         fetch("./data/weather.json", { cache: "no-store" }).then((r) => r.json()),
         fetch("./data/hot.json", { cache: "no-store" }).then((r) => r.json()),
         fetch("./data/digest.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+        fetch("./data/daily.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
       ]);
-      state.data = { meta, news, weather, hot, digest };
+      state.data = { meta, news, weather, hot, digest, daily };
       const t = new Date(meta.updatedAt);
       updatedAtEl.textContent = `更新于 ${isNaN(t) ? meta.updatedAt : t.toLocaleString("zh-CN", { hour12: false })} · ${meta.newsCount || 0} 条新闻`;
       renderNav();
