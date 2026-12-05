@@ -1,390 +1,384 @@
 {
-  "summary": "今日信息场由一起重大公共安全事件主导：沈海高速宁德福鼎隧道交通事故已致26人死亡，事故责任、隧道逃生与监管问题在多平台持续发酵。科技与产业侧，DeepSeek开源风险管控文件、谷歌P-256证书淘汰传闻、腾讯取消外部模型额度限制等AI治理与生态议题集中出现。宏观与市场上，比特币暴跌、美国就业数据偏差、多地生育支持政策等信号值得跟踪。",
+  "summary": "今日信息场由重大安全事故与基础设施进展主导：沈海高速隧道火灾致26人死亡并被国务院安委会挂牌督办，成为跨平台最热议题；CR450高铁完成设计定型、天问二号小行星采样等科技进展同步升温。加密市场暴跌与AI安全、密码学议题在财经与科技圈持续发酵，需注意部分标题为平台转述、细节待核验。",
   "items": [
     {
-      "topic": "沈海高速隧道事故致26人死亡",
+      "topic": "沈海高速隧道火灾致26人死亡，国务院安委会挂牌督办",
       "category": "社会/民生",
-      "overview": "沈海高速宁德福鼎段隧道内发生交通事故并起火，已致26人死亡，货车司机被控制，现场监控画面曝光。",
-      "why": "这是当日伤亡最严重的公共安全事件，直接牵动高速公路隧道消防、危化品运输与应急逃生等系统性议题。",
-      "implication": "事故调查将聚焦货车起火原因、隧道消防设施与疏散组织是否到位；舆论已转向隧道逃生知识与监管问责。",
-      "next": "关注官方事故调查报告、伤亡人数是否更新，以及隧道安全设施与危化品运输管理是否出台新规。",
+      "overview": "沈海高速吉坑隧道发生货车起火事故，已致26人死亡，国务院安委会对事故挂牌督办；现场信息显示着火货车距宁德方向出口约600米，遇难客车位于货车后方、距6号逃生通道约65米。",
+      "why": "这是当日跨平台热度最高、伤亡最严重的公共安全事件，直接关系高速隧道消防、逃生通道设计与客运应急管理。",
+      "implication": "挂牌督办意味着事故调查将升级至国家层面，后续可能推动隧道消防设施与客运车辆应急疏散规范的排查整改；具体责任认定现有材料不足，需核验官方调查结论。",
+      "next": "关注国务院安委会督办进展、事故调查报告及隧道安全排查的全国性部署。",
       "sources": [
         {
-          "title": "宁德福鼎隧道事故致26死",
+          "title": "沈海高速隧道事故已致26人死亡",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%AE%81%E5%BE%B7%E7%A6%8F%E9%BC%8E%E9%9A%A7%E9%81%93%E4%BA%8B%E6%95%85%E8%87%B426%E6%AD%BB"
+          "url": "https://s.weibo.com/weibo?q=%E6%B2%88%E6%B5%B7%E9%AB%98%E9%80%9F%E9%9A%A7%E9%81%93%E4%BA%8B%E6%95%85%E5%B7%B2%E8%87%B426%E4%BA%BA%E6%AD%BB%E4%BA%A1"
         },
         {
-          "title": "沈海高速火灾现场监控画面曝光",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%B2%88%E6%B5%B7%E9%AB%98%E9%80%9F%E7%81%AB%E7%81%BE%E7%8E%B0%E5%9C%BA%E7%9B%91%E6%8E%A7%E7%94%BB%E9%9D%A2%E6%9B%9D%E5%85%89"
-        },
-        {
-          "title": "沈海高速起火货车司机已被控制",
+          "title": "国务院安委会对福建隧道火灾挂牌督办",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%B2%88%E6%B5%B7%E9%AB%98%E9%80%9F%E8%B5%B7%E7%81%AB%E8%B4%A7%E8%BD%A6%E5%8F%B8%E6%9C%BA%E5%B7%B2%E8%A2%AB%E6%8E%A7%E5%88%B6&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%9B%BD%E5%8A%A1%E9%99%A2%E5%AE%89%E5%A7%94%E4%BC%9A%E5%AF%B9%E7%A6%8F%E5%BB%BA%E9%9A%A7%E9%81%93%E7%81%AB%E7%81%BE%E6%8C%82%E7%89%8C%E7%9D%A3%E5%8A%9E&sa=fyb_news"
         },
         {
-          "title": "沈海高速一隧道内发生交通事故，已致 26 人死亡，具体情况如何？隧道内发生事故该如何逃生？",
+          "title": "国务院安委会对沈海高速隧道起火事故挂牌督办",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2112483284211069254"
+          "url": "https://www.zhihu.com/pin/2112570692633993370"
         },
         {
-          "title": "隧道事故货车司机被控制：驾驶车头撤离 留下起火挂车",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDCRGR0H0001899O.html"
+          "title": "国务院安委会对隧道事故挂牌督办",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%9B%BD%E5%8A%A1%E9%99%A2%E5%AE%89%E5%A7%94%E4%BC%9A%E5%AF%B9%E9%9A%A7%E9%81%93%E4%BA%8B%E6%95%85%E6%8C%82%E7%89%8C%E7%9D%A3%E5%8A%9E&rankType=1"
         },
         {
-          "title": "福建沈海高速公路隧道火灾事故 已致26死 - 联合早报",
-          "source": "社会学科/时政 / 要闻",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8zUW51OUNoU1RwNEU5Wlp4LVNnTzJtRnpld0RfNi1lN1FPZ2JrTUNsUXlrNmo5NnJkQlNZXzBqVjJZeVRQblVoQVZTZnM2NXVHZWlubkJXVmRZcTJpOGpRWEZYV21oQzBMd1dF?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "交通事故",
-        "公共安全",
-        "隧道消防"
-      ]
-    },
-    {
-      "topic": "隧道起火逃生知识成全网焦点",
-      "category": "社会/民生",
-      "overview": "百度热搜、今日头条、知乎等多平台同时出现隧道起火如何自救、如何逃生的科普内容。",
-      "why": "重大事故后公众对逃生技能的集中需求，反映应急科普供给与真实风险场景之间的落差。",
-      "implication": "短期内隧道消防演练、车载灭火器与应急标识检查可能被强化；科普内容的准确性也面临检验。",
-      "next": "关注应急管理部门是否发布权威逃生指南，以及各地是否开展隧道安全排查。",
-      "sources": [
-        {
-          "title": "隧道起火该如何逃生",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%9A%A7%E9%81%93%E8%B5%B7%E7%81%AB%E8%AF%A5%E5%A6%82%E4%BD%95%E9%80%83%E7%94%9F&sa=fyb_news"
-        },
-        {
-          "title": "沈海高速一隧道内发生交通事故，已致 26 人死亡，具体情况如何？隧道内发生事故该如何逃生？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2112483284211069254"
-        },
-        {
-          "title": "隧道起火如何及时自救",
+          "title": "国务院安委会挂牌督办26死隧道事故",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7715649795251978761/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715649795251978761%22%2C%22hot_board_impr_id%22%3A%2220261205123755314D309559FE8C122EAA%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%9A%A7%E9%81%93%E8%B5%B7%E7%81%AB%E5%A6%82%E4%BD%95%E5%8F%8A%E6%97%B6%E8%87%AA%E6%95%91%22%7D&rank=&style_id=40132&topic_id=7715649795251978761"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "应急科普",
-        "自救"
-      ]
-    },
-    {
-      "topic": "DeepSeek发布开源AI风险管控文件",
-      "category": "科技/AI",
-      "overview": "DeepSeek明确高危领域达标模型若无充足安全缓冲证据将停止开源，并发布开源AI风险管控文件。",
-      "why": "头部开源模型厂商首次以文件形式划定开源安全边界，可能影响国内开源大模型的发布节奏与合规标准。",
-      "implication": "开源与安全的平衡将成为行业焦点，中小模型团队面临更高的安全评估成本；具体执行标准与落地难点现有材料不足，需核验原文。",
-      "next": "关注文件全文、监管层是否跟进，以及其他开源模型厂商的响应。",
-      "sources": [
-        {
-          "title": "DeepSeek 明确高危领域达标模型无充足安全缓冲证据将停止开源，落地难点有哪些？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2112152076054688842"
+          "url": "https://www.toutiao.com/trending/7715698554051759652/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715698554051759652%22%2C%22hot_board_impr_id%22%3A%22202612060327511FE1841F6DB42D4D8BE6%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9B%BD%E5%8A%A1%E9%99%A2%E5%AE%89%E5%A7%94%E4%BC%9A%E6%8C%82%E7%89%8C%E7%9D%A3%E5%8A%9E26%E6%AD%BB%E9%9A%A7%E9%81%93%E4%BA%8B%E6%95%85%22%7D&rank=&style_id=40132&topic_id=7715698554051759652"
         },
         {
-          "title": "MiniMax  M4 旗舰模型发布；DeepSeek 发布开源 AI 风险管控文件； ChatGPT 周活用户超 12 亿｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/374873"
-        },
-        {
-          "title": "苹果折叠屏手机问题持续，维修零件短缺；DeepSeek 开源昇腾生产级推理代码；「手搓」入选年度流行语｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/374816"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "开源模型",
-        "AI安全",
-        "合规"
-      ]
-    },
-    {
-      "topic": "谷歌淘汰P-256 CA证书引猜测",
-      "category": "科技/AI",
-      "overview": "谷歌宣布淘汰P-256 CA证书，仅留三个多月迁移时间，知乎与Hacker News讨论是否与AI发现密码学攻击有关。",
-      "why": "证书体系是互联网信任基础设施，短周期强制迁移影响大量站点与运维团队。",
-      "implication": "若与算法弱点相关，将加速后量子密码迁移讨论；但“AI发现攻击”的说法现有材料不足，需核验原文。",
-      "next": "关注谷歌官方技术说明、CA机构迁移指引及是否有密码学证据公开。",
-      "sources": [
-        {
-          "title": "谷歌突然宣布淘汰 P-256 CA 证书，只留下三个多月的迁移时间，为什么会这样？AI 到底发现了什么？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2112199119024427845"
-        },
-        {
-          "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
-          "source": "Hacker News",
-          "url": "https://an.dywa.ng/ecc.html"
-        },
-        {
-          "title": "I just heard from a reliable source that ECC P-256 was broken",
-          "source": "Hacker News",
-          "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html"
-        },
-        {
-          "title": "Got PQC?",
-          "source": "Hacker News",
-          "url": "https://www.gotpqc.com"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "密码学",
-        "证书",
-        "后量子"
-      ]
-    },
-    {
-      "topic": "腾讯向员工致歉并取消外部模型额度限制",
-      "category": "科技/AI",
-      "overview": "腾讯向员工致歉，取消对外部模型额度比例限制，承认前期调研不充分。",
-      "why": "大厂内部AI工具管理政策引发员工反弹，折射企业AI采购与自研模型之间的资源分配矛盾。",
-      "implication": "企业AI工具治理将更强调员工体验与调研充分性；对国产模型生态的采购格局影响需进一步观察。",
-      "next": "关注腾讯后续内部政策细则及是否调整自研与外部模型的使用比例。",
-      "sources": [
-        {
-          "title": "腾讯向员工致歉",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E8%85%BE%E8%AE%AF%E5%90%91%E5%91%98%E5%B7%A5%E8%87%B4%E6%AD%89"
-        },
-        {
-          "title": "怎样看待腾讯向员工致歉，取消对外部模型额度比例限制，承认前期调研不充分？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2112311755045070718"
-        },
-        {
-          "title": "腾讯向员工致歉：取消对外部模型额度比例限制，承认前期调研不充分",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1037284.htm"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "大厂",
-        "AI工具",
-        "内部管理"
-      ]
-    },
-    {
-      "topic": "比特币价格暴跌与钱包亏损面扩大",
-      "category": "财经/市场",
-      "overview": "比特币价格暴跌，机构数据显示截至4日上午42.9%的比特币钱包处于亏损状态。",
-      "why": "加密资产波动加剧，亏损钱包占比接近半数，反映市场杠杆与情绪风险。",
-      "implication": "短期或引发进一步去杠杆与抛压；对传统金融市场的溢出效应现有材料不足，需核验原文。",
-      "next": "关注比特币关键价格位、交易所资金流向及监管表态。",
-      "sources": [
-        {
-          "title": "机构：截至4日上午，42.9%比特币钱包处于亏损状态。 数字资产研究机构Tiger Research于5日发布数据称，截至前一日上午9时，共有2455万个比特币钱包处于亏损状态，占全部持币钱包的42.9%。这些钱包持有1169万枚比特币，当",
+          "title": "吉坑隧道起火现场示意图。 福建省高速集团有限公司消息，吉坑隧道总长约2.4公里，着火货车距离宁德方向出口约600米。遇难26人的客车1在着火货车后方，距最近的6号逃生通道约65米；货车1、客车2等车辆驾乘人员顺利撤离、无伤亡。本图为沈海高速",
           "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1302831.html"
-        },
-        {
-          "title": "比特币等加密货币暴跌",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28372654&topic_name=%E6%AF%94%E7%89%B9%E5%B8%81%E7%AD%89%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%E6%9A%B4%E8%B7%8C"
-        },
-        {
-          "title": "比特币，价格暴跌 - 新浪网",
-          "source": "自然学科/AI / 人工智能",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNNVlGY3VrUUs5bXVWajlKY2lvT204MDdEQjFUWlpVMjh4Y2xTUDRYQzFLbDNHZVZ0MGNJWVlReXE4dEJSbW9mOGVieWJiaEduWkFoMjRETjFCa0xZYnB6UlFYX0lmR3d5aGJHendlMjRwTGtscklGMHpLU1g2YnZxd2J3?oc=5"
+          "url": "https://www.huxiu.com/moment/1302927.html"
         }
       ],
       "insufficient": false,
       "tags": [
-        "加密货币",
-        "市场波动"
+        "安全事故",
+        "隧道消防",
+        "挂牌督办"
       ]
     },
     {
-      "topic": "美国就业数据大幅偏差引发质疑",
-      "category": "财经/市场",
-      "overview": "美国就业数据预期增9万、实际减6000，市场对数据可靠性与美联储路径产生疑问。",
-      "why": "非农数据是美联储政策与全球资产定价的关键输入，大幅偏差会放大市场波动。",
-      "implication": "可能强化降息预期或数据可信度争议；对具体政策路径的影响现有材料不足，需核验原文。",
-      "next": "关注后续修正值、美联储官员表态及美银所称“2008金融危机前信号”的市场解读。",
-      "sources": [
-        {
-          "title": "预期增9 万实减6000，美国就业数据是“意外”还是“意外”？|美国劳工部|美联储|高盛|非农就业_新浪新闻 - 新浪网",
-          "source": "自然学科/研究 / 数据 / 核查",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1NU3JXb1ZpOFF1VTZKX2d6dXlDSkcyRXc4TEV6SURQcnp3WWVzTFdTYmpTVzJzSUxXRDYwMnpoODdPTDFjMENGbm5nN2M0TU84VkZIelllUnRqYUtDUGVHb21zWQ?oc=5"
-        },
-        {
-          "title": "美银：市场正闪现2008金融危机前信号",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7715622619685192201/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715622619685192201%22%2C%22hot_board_impr_id%22%3A%2220261205123755314D309559FE8C122EAA%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BE%8E%E9%93%B6%EF%BC%9A%E5%B8%82%E5%9C%BA%E6%AD%A3%E9%97%AA%E7%8E%B02008%E9%87%91%E8%9E%8D%E5%8D%B1%E6%9C%BA%E5%89%8D%E4%BF%A1%E5%8F%B7%22%7D&rank=&style_id=40132&topic_id=7715622619685192201"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "宏观数据",
-        "美联储"
-      ]
-    },
-    {
-      "topic": "多地密集出台生育支持政策",
-      "category": "社会/民生",
-      "overview": "腾讯新闻热搜显示多地密集出台生育支持政策，释放政策信号。",
-      "why": "生育支持涉及人口结构、公共服务与财政投入，是中长期宏观议题。",
-      "implication": "地方政策可能向托育、住房、补贴等方向扩展；具体政策效果现有材料不足，需核验原文。",
-      "next": "关注政策细则、财政资金来源及出生人口数据变化。",
-      "sources": [
-        {
-          "title": "多地密集出台生育支持政策，释放什么信号？",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261204A0DCW000"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "人口",
-        "生育支持",
-        "民生"
-      ]
-    },
-    {
-      "topic": "中小学生每天一节体育课引讨论",
-      "category": "社会/民生",
-      "overview": "知乎热榜讨论“全面实行中小学生每天一节体育课”的政策评价。",
-      "why": "涉及学生体质健康与课时安排，牵动学校、家长与升学体系。",
-      "implication": "落地需解决师资、场地与课时挤占问题；实际执行情况现有材料不足，需核验原文。",
-      "next": "关注教育部门实施细则与地方试点反馈。",
-      "sources": [
-        {
-          "title": "如何评价「全面实行中小学生每天一节体育课」？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2111751735890928919"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "教育",
-        "体育",
-        "青少年健康"
-      ]
-    },
-    {
-      "topic": "世界最快高铁列车完成设计定型",
+      "topic": "CR450世界最快高铁完成设计定型",
       "category": "科技/AI",
-      "overview": "新华社权威快报称世界最快高铁列车完成设计定型，多领域获新突破。",
-      "why": "高铁装备是高端制造名片，设计定型意味着向工程化与商业化推进。",
-      "implication": "可能带动轨道装备产业链与出口预期；具体速度指标与运营时间表现有材料不足，需核验原文。",
-      "next": "关注样车测试、线路适配与量产计划。",
+      "overview": "全球最快高铁列车CR450完成设计定型，热搜称“高铁时速400公里时代要来了”，多条榜单同步关注。",
+      "why": "高速铁路装备是基础设施与高端制造的核心指标，设计定型是样车走向商业运营的关键节点。",
+      "implication": "若后续试验与线路适配顺利，将提升干线铁路运能效率并带动轨道、信号等配套升级；具体运营时间表现有材料不足，需核验官方发布。",
+      "next": "关注CR450后续试验考核、线路适配与正式运营时间安排。",
       "sources": [
         {
-          "title": "全球首艘、刷新纪录！多领域获新突破",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%85%A8%E7%90%83%E9%A6%96%E8%89%98%E3%80%81%E5%88%B7%E6%96%B0%E7%BA%AA%E5%BD%95%EF%BC%81%E5%A4%9A%E9%A2%86%E5%9F%9F%E8%8E%B7%E6%96%B0%E7%AA%81%E7%A0%B4&sa=fyb_news"
+          "title": "高铁时速400公里时代要来了",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E9%AB%98%E9%93%81%E6%97%B6%E9%80%9F400%E5%85%AC%E9%87%8C%E6%97%B6%E4%BB%A3%E8%A6%81%E6%9D%A5%E4%BA%86"
         },
         {
           "title": "世界最快高铁列车完成设计定型",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7715618501986140710/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715618501986140710%22%2C%22hot_board_impr_id%22%3A%2220261205123755314D309559FE8C122EAA%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%96%E7%95%8C%E6%9C%80%E5%BF%AB%E9%AB%98%E9%93%81%E5%88%97%E8%BD%A6%E5%AE%8C%E6%88%90%E8%AE%BE%E8%AE%A1%E5%AE%9A%E5%9E%8B%22%7D&rank=&style_id=40132&topic_id=7715618501986140710"
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%96%E7%95%8C%E6%9C%80%E5%BF%AB%E9%AB%98%E9%93%81%E5%88%97%E8%BD%A6%E5%AE%8C%E6%88%90%E8%AE%BE%E8%AE%A1%E5%AE%9A%E5%9E%8B&sa=fyb_news"
         },
         {
-          "title": "新华社权威快报｜世界最快高铁列车完成设计定型",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261205A05JJP00"
+          "title": "世界最快高铁列车完成设计定型",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%96%E7%95%8C%E6%9C%80%E5%BF%AB%E9%AB%98%E9%93%81%E5%88%97%E8%BD%A6%E5%AE%8C%E6%88%90%E8%AE%BE%E8%AE%A1%E5%AE%9A%E5%9E%8B&rankType=1"
+        },
+        {
+          "title": "国际领先！全球最快的中国高铁列车 CR450 完成设计定型",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1037357.htm"
         }
       ],
       "insufficient": false,
       "tags": [
         "高铁",
-        "高端制造"
+        "高端制造",
+        "基础设施"
       ]
     },
     {
-      "topic": "珠海航展多型装备集中亮相",
-      "category": "军事/安全",
-      "overview": "055万吨大驱、湖北舰、黄山舰三舰同框，运-9反潜巡逻机开弹舱，歼-35A与科幻战机“金乌”亮相。",
-      "why": "航展集中展示海空装备与无人系统，是观察国防工业进展的窗口。",
-      "implication": "装备展示有助提升军工产业关注度；具体性能参数与列装进度现有材料不足，需核验原文。",
-      "next": "关注航展后续订单、官方技术披露与无人装备发展动向。",
+      "topic": "加密货币全线暴跌，比特币跌破4.1万美元",
+      "category": "财经/市场",
+      "overview": "比特币跌破4.1万美元创约三年新低，24小时超53万人爆仓；同时71个沉寂十六七年的地址被激活、合计3550枚BTC，另有报道称加密市场48小时蒸发2000亿美元。",
+      "why": "剧烈波动叠加巨鲸地址异动，反映市场对流动性、杠杆与技术风险的集中定价，波及大量散户。",
+      "implication": "爆仓规模显示高杠杆风险集中释放；机构持仓浮亏信息（如Strategy、Bitmine）来自单一媒体转述，具体规模需核验原文。",
+      "next": "关注比特币关键价位、链上大额地址动向及监管表态。",
       "sources": [
         {
-          "title": "新一代科幻战机“金乌”首次亮相",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%96%B0%E4%B8%80%E4%BB%A3%E7%A7%91%E5%B9%BB%E6%88%98%E6%9C%BA%E2%80%9C%E9%87%91%E4%B9%8C%E2%80%9D%E9%A6%96%E6%AC%A1%E4%BA%AE%E7%9B%B8&sa=fyb_news"
-        },
-        {
-          "title": "歼-35A当着全场记者的镜头隐身消失",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%AD%BC-35A%E5%BD%93%E7%9D%80%E5%85%A8%E5%9C%BA%E8%AE%B0%E8%80%85%E7%9A%84%E9%95%9C%E5%A4%B4%E9%9A%90%E8%BA%AB%E6%B6%88%E5%A4%B1&sa=fyb_news"
-        },
-        {
-          "title": "航母三件套同框 现场人员激动欢呼",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7715353860463542794/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715353860463542794%22%2C%22hot_board_impr_id%22%3A%2220261205123755314D309559FE8C122EAA%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%88%AA%E6%AF%8D%E4%B8%89%E4%BB%B6%E5%A5%97%E5%90%8C%E6%A1%86+%E7%8E%B0%E5%9C%BA%E4%BA%BA%E5%91%98%E6%BF%80%E5%8A%A8%E6%AC%A2%E5%91%BC%22%7D&rank=&style_id=40132&topic_id=7715353860463542794"
-        },
-        {
-          "title": "三舰同框，硬核集结！055万吨大驱、湖北舰、黄山舰齐聚珠海高栏港",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261205V07GQL00"
-        },
-        {
-          "title": "视频丨运-9反潜巡逻机现场开弹舱！挂载反潜鱼雷！",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261205A05VYO00"
-        },
-        {
-          "title": "大批“无人尖兵”即将登场！除了人形机器兵，本届航展无人装备看点拉满",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261205A07AV400"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "航展",
-        "国防装备"
-      ]
-    },
-    {
-      "topic": "纽约华人厨师遭围殴身亡",
-      "category": "社会/民生",
-      "overview": "42岁华人厨师在纽约地铁被未成年人围殴并踩气管身亡，两名黑人少年将被控谋杀。",
-      "why": "事件涉及海外华人安全与未成年人犯罪，引发跨境舆论关注。",
-      "implication": "案件进入司法程序，量刑与保释争议将持续；对华人社区安全议题的影响需观察。",
-      "next": "关注检方指控进展、嫌疑人庭审及华人社团回应。",
-      "sources": [
-        {
-          "title": "12岁少年踩断华人厨师气管",
+          "title": "币圈继续崩盘",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=12%E5%B2%81%E5%B0%91%E5%B9%B4%E8%B8%A9%E6%96%AD%E5%8D%8E%E4%BA%BA%E5%8E%A8%E5%B8%88%E6%B0%94%E7%AE%A1"
+          "url": "https://s.weibo.com/weibo?q=%E5%B8%81%E5%9C%88%E7%BB%A7%E7%BB%AD%E5%B4%A9%E7%9B%98"
         },
         {
-          "title": "华人厨师纽约地铁被殴打 已宣告身亡",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%8D%8E%E4%BA%BA%E5%8E%A8%E5%B8%88%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E8%A2%AB%E6%AE%B4%E6%89%93+%E5%B7%B2%E5%AE%A3%E5%91%8A%E8%BA%AB%E4%BA%A1&sa=fyb_news"
+          "title": "比特币跌破 4.1 万美元，71 个沉寂十六七年的地址被激活，合计 3550 枚 BTC，哪些信息值得关注？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2112653176428152060"
         },
         {
-          "title": "华人在纽约被打并踩气管已身亡 两黑人少年将被控谋杀",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDCHC61505561G0D.html"
+          "title": "加密货币全线暴跌！比特币创 3 年来最低价格，超 53 万人最近 24 小时爆仓",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1037379.htm"
         },
         {
-          "title": "42岁华人厨师在纽约地铁被未成年人围殴身亡，嫌疑人母亲称有前科的女儿品行良好，只轻踢了受害者一脚",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDCPR7E605561G0D.html"
+          "title": "市场资讯：迈克尔·塞勒的Strategy公司在比特币持仓上目前浮亏286亿美元。汤姆·李的Bitmine公司在以太坊持仓上目前浮亏124亿美元。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1302933.html"
+        },
+        {
+          "title": "48 小时蒸发 2000 亿美元，加密市场究竟在为怎样的技术风险定价？ - 区块周刊BlockWeeks",
+          "source": "社会学科/宏观 / 市场",
+          "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9KdklPSU1rc21zdnBEanBCaTB3cjAyWFNTN0QxdXRxdGVYZnBLSlFNTzRRZ2dYbFdrakltcXk1eDRPVXlKVWJtNnRn?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "海外华人",
-        "司法案件"
+        "加密货币",
+        "爆仓",
+        "链上数据"
+      ]
+    },
+    {
+      "topic": "Anthropic与OpenAI称发现互联网加密技术弱点",
+      "category": "科技/AI",
+      "overview": "Anthropic与OpenAI发布联合声明，称研究人员在测试未发布模型时发现部分保护互联网的加密技术存在弱点，但表示不影响NIST的后量子密码（PQC）标准。",
+      "why": "头部AI实验室同时指向密码学弱点，涉及互联网基础安全与后量子迁移节奏。",
+      "implication": "可能加速加密系统升级与迁移讨论；具体弱点范围与攻击可行性现有材料不足，需核验联合声明原文。",
+      "next": "关注NIST及相关厂商的回应、PQC迁移时间表与开源社区实测反馈。",
+      "sources": [
+        {
+          "title": "Anthropic、OpenAI再发声明，将提前加密系统的升级和迁移 - 美国之音",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQR25HTkdEbnpGWUc2b2J2LU9wYmQzLWY4d0FpNE5QN283RHZ1eGNNbndnZlBwUnFXYWtITTRuNE1TbnZjLWVNS1dOUXYybkpnbXd0aUdlQVduUUhtRkpSblZldDhQT1dMdVRIenNsNDk0M3pab0Z2WVpHWkdlX0xKbmFLdmZPZXFkbW9ZSE50bzVzV1lUUXBtZ0t5WXBiYjQ4amxxcWtKOFVxVGdDcW5lRjlITGJKYVVBZGFSYmc5UWl0dDVwbEdyZl8teDFSeXl5TXRGYnhkQdIB2gFBVV95cUxPRTh2Yko1YVJXSEJmUy1uUGlXUnQySURORTZLZXZzdEVnZnF6SEtZSDdKekZEUEs2c0pmT2Z3TG9xdUhVOXNxQnFKaDEzd0RkZW9SRV9SdjdZYlpHbXdlbkFScEFjOVJ4VU5ZMHU5bkhCZHUxOS1veXpyMmFlbDQ0SmVzOVdVbkdaWmJ6a2JUblVGTUJOY0JGWnhsUWtKVV9xd0Utb21lOFE3MlZWbXcxMVk0Si1xRlF5c0FSbU9SWjYzYjVlUTZsd0FWWmY5MEl0cjJsTUs4X0tZUQ?oc=5"
+        },
+        {
+          "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+          "source": "自然学科/计算机 / 互联网 / 软件",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+        },
+        {
+          "title": "Anthropic和OpenAI证实，其研究人员发现了“保护互联网的部分密码技术存在的弱点”，但这些发现并不影响美国国家标准与技术研究院（NIST）的后量子密码（PQC）标准。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1302936.html"
+        },
+        {
+          "title": "Anthropic：近几个月，在测试未发布的模型时，Anthropic和OpenAI的研究人员分别发现了某些保护互联网的加密技术存在弱点。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1302935.html"
+        },
+        {
+          "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+          "source": "Hacker News",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "密码学",
+        "后量子",
+        "AI安全"
+      ]
+    },
+    {
+      "topic": "天问二号首次成功开展小行星采样",
+      "category": "科技/AI",
+      "overview": "腾讯新闻热搜显示，天问二号探测器首次成功开展小行星采样。",
+      "why": "小行星采样是深空探测的高难度环节，标志我国在该领域取得阶段性突破。",
+      "implication": "为后续样品返回与行星科学研究奠定基础；任务后续节点与样品量现有材料不足，需核验官方通报。",
+      "next": "关注采样量确认、返回窗口与科研团队后续发布。",
+      "sources": [
+        {
+          "title": "视频丨天问二号探测器首次成功开展小行星采样",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261205A0AC7200"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "航天",
+        "深空探测"
+      ]
+    },
+    {
+      "topic": "12月多地出现31℃反常高温，南方打破高温纪录",
+      "category": "健康/科学",
+      "overview": "知乎热榜与B站热门均关注12月多地出现31℃反常高温、南方多地打破12月高温纪录，另有“雷雪同台”天气现象被预报员解读。",
+      "why": "冬季极端偏暖与冷暖剧烈转换并存，关系农业、能源与公众健康风险。",
+      "implication": "短期看需防范冷暖急转带来的降温与雨雪；长期气候归因现有材料不足，需核验气象部门分析。",
+      "next": "关注气象部门对后续寒潮过程与冬季气候趋势的研判。",
+      "sources": [
+        {
+          "title": "12 月多地出现 31℃反常高温，这一气候信号背后有哪些值得警惕的风险？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2111675083508937299"
+        },
+        {
+          "title": "南方多地打破12月高温纪录",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E5%8D%97%E6%96%B9%E5%A4%9A%E5%9C%B0%E6%89%93%E7%A0%B412%E6%9C%88%E9%AB%98%E6%B8%A9%E7%BA%AA%E5%BD%95"
+        },
+        {
+          "title": "12月南北方上演“雷雪同台”，首席预报员详解",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261205A0C8U000"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "极端天气",
+        "气候"
+      ]
+    },
+    {
+      "topic": "AI与就业、医疗：钟南山谈AI无法替代医生共情",
+      "category": "健康/科学",
+      "overview": "钟南山表示不认同未来医生会失业，称AI无法替代医生沟通与共情能力；同期知乎热议AI剧人脸雷同、AI生成内容质量等问题。",
+      "why": "AI向医疗等专业领域渗透，替代边界与责任划分成为公共议题。",
+      "implication": "短期内AI更可能作为辅助工具嵌入诊疗流程，核心价值仍在人际沟通与临床判断；具体行业影响现有材料不足，需核验原始访谈。",
+      "next": "关注医疗机构AI应用规范与相关职业能力标准讨论。",
+      "sources": [
+        {
+          "title": "钟南山不认同未来医生会失业，称 AI 无法替代医生沟通与共情能力，有道理吗？AI 时代医生的核心价值是什么？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2112589924520290297"
+        },
+        {
+          "title": "为啥 AI 剧里的人脸长得都很像？是训练素材或模型局限只能生成这样的，还是工作人员偷懒只生成这样的？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2110839680786874920"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI医疗",
+        "就业"
+      ]
+    },
+    {
+      "topic": "英伟达CUDA被“开源”平替与黄仁勋国会作证",
+      "category": "科技/AI",
+      "overview": "36氪热榜称杭州开发者8年手搓CUDA平替并在GitHub“开源”，另有253页闭门问询笔录公开、黄仁勋12月10日将再赴国会作证。",
+      "why": "CUDA生态是英伟达护城河核心，平替项目与监管问询同时构成对其生态与合规的观察点。",
+      "implication": "平替项目实际成熟度与法律风险现有材料不足，需核验项目原文；国会作证或涉及出口管制等议题。",
+      "next": "关注平替项目代码与性能验证、国会听证内容披露。",
+      "sources": [
+        {
+          "title": "英伟达护城河塌了？杭州大神8年手搓平替，CUDA在GitHub被「开源」了",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4098800733078793"
+        },
+        {
+          "title": "屋漏偏逢暴雨！英伟达CUDA在GitHub被开源了",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4098646793979145"
+        },
+        {
+          "title": "253 页闭门问询笔录公开：英伟达黄仁勋说了 138 次“我不记得了”、122 次“我不知道”",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1037386.htm"
+        },
+        {
+          "title": "路透社：英伟达 CEO 黄仁勋 12 月 10 日将再赴国会作证",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1037375.htm"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "英伟达",
+        "CUDA",
+        "出口管制"
+      ]
+    },
+    {
+      "topic": "OpenAI与马斯克“复合”、广告业务运行率达30亿美元",
+      "category": "科技/AI",
+      "overview": "36氪称OpenAI与马斯克官宣“复合”，从放话断供到上架最强GPT仅用96天；OpenAI CFO称按网络星期一年化计算广告业务营收运行率达30亿美元。",
+      "why": "头部AI公司竞争格局与合作关系变化，叠加商业化数据，是观察AI产业盈利路径的关键信号。",
+      "implication": "广告变现成为AI公司收入探索方向；合作细节与“复合”表述来自媒体转述，需核验官方信息。",
+      "next": "关注双方合作落地形式与OpenAI收入结构披露。",
+      "sources": [
+        {
+          "title": "OpenAI与马斯克官宣复合！从放话断供到上架最强GPT，只用了96天",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4098562313454597"
+        },
+        {
+          "title": "OpenAI首席财务官表示，按“网络星期一”的表现年化计算，其广告业务营收运行率达到30亿美元，距达到20亿美元还“不到一个月”，但要实现稳定，“还需要一点时间”。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1302934.html"
+        },
+        {
+          "title": "OpenAI被困在增长里",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4098980176074629"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "OpenAI",
+        "商业化"
+      ]
+    },
+    {
+      "topic": "2029年全国高中入学高峰与教育学段压力",
+      "category": "社会/民生",
+      "overview": "今日头条与腾讯新闻均提到2029年全国高中将迎入学高峰，城区初中在校生5年增加超3成。",
+      "why": "学龄人口波动将传导至高中阶段学位、师资与高考竞争格局。",
+      "implication": "地方需提前扩容高中资源；具体区域差异与政策应对现有材料不足，需核验教育部门规划。",
+      "next": "关注各地高中扩容与教师编制配置方案。",
+      "sources": [
+        {
+          "title": "2029年全国高中将迎入学高峰",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7715757357620068874/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715757357620068874%22%2C%22hot_board_impr_id%22%3A%22202612060327511FE1841F6DB42D4D8BE6%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%222029%E5%B9%B4%E5%85%A8%E5%9B%BD%E9%AB%98%E4%B8%AD%E5%B0%86%E8%BF%8E%E5%85%A5%E5%AD%A6%E9%AB%98%E5%B3%B0%22%7D&rank=&style_id=40132&topic_id=7715757357620068874"
+        },
+        {
+          "title": "城区初中在校生5年增加超3成，全国高中2029年迎来入学高峰",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261205A0CK9I00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "教育",
+        "人口"
+      ]
+    },
+    {
+      "topic": "22岁女孩16.5万元做未备案磁波刀治抑郁离世",
+      "category": "健康/科学",
+      "overview": "知乎热榜讨论22岁女孩花16.5万元接受未备案磁波刀治疗抑郁后离世，追问医疗乱象监管。",
+      "why": "涉及未备案医疗技术用于精神疾病治疗的安全与合规底线。",
+      "implication": "事件或推动对未备案器械与超范围诊疗的排查；具体诊疗过程与责任认定现有材料不足，需核验官方调查。",
+      "next": "关注卫健部门调查结论与相关机构处置。",
+      "sources": [
+        {
+          "title": "22 岁女孩花 16.5 万做未备案磁波刀治抑郁离世，这类医疗乱象该如何监管？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2110820591582306560"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "医疗监管",
+        "精神健康"
+      ]
+    },
+    {
+      "topic": "国乒晋级混团世界杯决赛将战日本",
+      "category": "文娱/体育",
+      "overview": "国乒战胜德国队强势晋级混团世界杯决赛，明日与日本争冠，王楚钦出任一单，张本智和赛前放话。",
+      "why": "中日对决是乒乓球国际赛事的焦点，涉及队伍新周期阵容检验。",
+      "implication": "决赛结果将影响队伍士气与奥运周期排兵布阵讨论；具体阵容安排以赛前公布为准。",
+      "next": "关注决赛首发名单与比赛结果。",
+      "sources": [
+        {
+          "title": "国乒战胜德国队强势晋级混团世界杯决赛 明日与日本争冠",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261205A0C6RZ00"
+        },
+        {
+          "title": "今晚8点，CCTV5直播！国乒冲冠，王楚钦1单，张本智和豪言3-0横扫",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDE8TOHH0552HYEQ.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "乒乓球",
+        "世界杯"
       ]
     }
   ],
-  "date": "2026-12-05",
-  "updatedAt": "2026-12-05T04:39:22.547Z",
-  "fingerprint": "e79486e2fae8bce1",
+  "date": "2026-12-06",
+  "updatedAt": "2026-12-05T19:29:21.932Z",
+  "fingerprint": "8942361358215fbc",
   "stale": false
 }
