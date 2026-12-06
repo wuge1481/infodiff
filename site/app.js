@@ -15,6 +15,10 @@
     search: "",
     newsFilter: "all",
     digestCat: "all",
+    histView: "",
+    histDate: "",
+    histData: null,
+    histDates: [],
     refreshMin: 0,
     data: null,
     favs: new Set(JSON.parse(localStorage.getItem("infodiff-favs") || "[]")),
@@ -246,8 +250,16 @@
 
   // ---------- 渲染: 今日解读 ----------
   function renderDigest() {
-    const d = state.data.digest;
+    const hist = state.histView === "digest" && state.histData ? state.histData : null;
+    const d = hist || state.data.digest;
+    const histBadge = hist ? `<span class="stale-badge">📼 历史 · ${esc(hist.date)}</span>` : "";
     if (!d || !d.items || !d.items.length) {
+      if (hist) {
+        return historyChips("digest") + `<section class="section">
+          <div class="section-head"><span class="icon">🧠</span> 今日解读</div>
+          <div class="empty">该日没有解读存档。</div>
+        </section>`;
+      }
       const top = [];
       for (const p of state.data.hot?.platforms || []) {
         for (const it of (p.items || []).slice(0, 2)) top.push({ title: it.titleZh || it.title, url: it.url, source: p.name });
@@ -292,9 +304,9 @@
       ? `<details class="more-details"><summary>📚 更多话题 (${extra.length} 条) —— 点击展开</summary>${extra.map((it, j) => cardHtml(it, 6 + j)).join("")}</details>`
       : "";
     const staleBadge = d.stale ? `<span class="stale-badge">⚠️ 旧版简报 · ${timeAgo(d.updatedAt || d.date)}</span>` : "";
-    return `
+    return historyChips("digest") + `
       <section class="section">
-        <div class="section-head"><span class="icon">🧠</span> 今日解读 <span class="ai-badge">AI 生成</span>${staleBadge}
+        <div class="section-head"><span class="icon">🧠</span> 今日解读 <span class="ai-badge">AI 生成</span>${staleBadge}${histBadge}
           <button class="copy-btn" data-copy-digest title="复制简报,方便分享">📋 复制简报</button>
         </div>
         <div class="digest-summary">${esc(d.summary || "")}</div>
@@ -305,13 +317,12 @@
       </section>`;
   }
 
-  // ---------- 渲染: 每日总榜 ----------
-  function renderDaily() {
-    const d = state.data.daily;
+  // ---------- 渲染: 榜单(日榜/周榜/历史共用) ----------
+  function boardHtml(d, opts) {
     if (!d || !d.items || !d.items.length) {
       return `<section class="section">
-        <div class="section-head"><span class="icon">🌙</span> 每日总榜</div>
-        <div class="empty">每日总榜每晚 23:30(北京时间)生成当天全天总结。今天的第一份将在今晚出炉。</div>
+        <div class="section-head"><span class="icon">${opts.icon}</span> ${opts.title}</div>
+        <div class="empty">${opts.emptyText}</div>
       </section>`;
     }
     const tierConf = {
@@ -349,11 +360,43 @@
     const staleBadge = d.stale ? `<span class="stale-badge">⚠️ 旧版 · ${timeAgo(d.updatedAt || d.date)}</span>` : "";
     return `
       <section class="section">
-        <div class="section-head"><span class="icon">🌙</span> 每日总榜 <span class="ai-badge">AI 量化</span>${staleBadge}</div>
+        <div class="section-head"><span class="icon">${opts.icon}</span> ${opts.title} <span class="ai-badge">AI 量化</span>${opts.badge || ""}${staleBadge}</div>
         <div class="digest-summary">${esc(d.summary || "")}</div>
         ${sections}
-        <p class="digest-note">每晚 23:30(北京时间)生成全天总结;重要性为 AI 综合评分(影响面/深远度/关注度),低于 50 分的事件自动不收录;每条附依据链接。</p>
+        <p class="digest-note">${opts.note}</p>
       </section>`;
+  }
+
+  function historyChips(view) {
+    const dates = state.histDates || [];
+    const chips = [["", "今天"], ...dates.map((d) => [d, d.slice(5)])]
+      .map(([d, label]) => {
+        const active = state.histView === view && state.histDate === d;
+        return `<span class="chip ${active ? "active" : ""}" data-hist="${esc(view)}|${esc(d)}">${esc(label)}</span>`;
+      }).join("");
+    return `<div class="sub-chips">${chips}</div>`;
+  }
+
+  function renderDaily() {
+    const hist = state.histView === "daily" && state.histData ? state.histData : null;
+    const d = hist || state.data.daily;
+    return historyChips("daily") + boardHtml(d, {
+      icon: "🌙",
+      title: hist ? "每日总榜(历史)" : "每日总榜",
+      emptyText: hist ? "该日没有存档。" : "每日总榜每晚 23:30(北京时间)生成当天全天总结。今天的第一份将在今晚出炉。",
+      badge: hist ? `<span class="stale-badge">📼 历史榜单 · 截止 ${esc(hist.date)} 23:30</span>` : "",
+      note: "每晚 23:30(北京时间)生成全天总结;重要性为 AI 综合评分(影响面/深远度/关注度),低于 50 分的事件自动不收录;每条附依据链接。",
+    });
+  }
+
+  function renderWeekly() {
+    return boardHtml(state.data.weekly, {
+      icon: "📅",
+      title: "每周总榜",
+      emptyText: "周榜每晚随日榜滚动更新, 覆盖最近 7 天。历史归档积累后即可生成。",
+      badge: "",
+      note: "周榜基于最近 7 天每日总榜滚动生成;重要性为 AI 综合评分, 低于 50 分不收录;每条附依据链接。",
+    });
   }
 
   // ---------- 主渲染 ----------
@@ -364,6 +407,7 @@
     else if (state.view === "hot") html = renderHot();
     else if (state.view === "digest") html = renderDigest();
     else if (state.view === "daily") html = renderDaily();
+    else if (state.view === "weekly") html = renderWeekly();
     else html = renderNews();
     main.innerHTML = html;
   }
@@ -373,6 +417,7 @@
     const items = [
       { id: "digest", label: "🧠 解读", view: "digest" },
       { id: "daily", label: "🌙 总榜", view: "daily" },
+      { id: "weekly", label: "📅 周榜", view: "weekly" },
       { id: "all", label: "全部", view: "news", categoryId: "all" },
       ...cats.map((c) => ({ id: c.id, label: `${c.icon} ${c.name}`, view: "news", categoryId: c.id })),
       { id: "weather", label: "🌦️ 天气", view: "weather" },
@@ -391,6 +436,7 @@
     const id = btn.dataset.nav;
     if (id === "digest") state.view = "digest";
     else if (id === "daily") state.view = "daily";
+    else if (id === "weekly") state.view = "weekly";
     else if (id === "all") { state.view = "news"; state.categoryId = "all"; state.subId = "all"; }
     else if (id === "weather") state.view = "weather";
     else if (id === "hot") state.view = "hot";
@@ -398,7 +444,7 @@
     renderNav(); render();
   });
 
-  main.addEventListener("click", (e) => {
+  main.addEventListener("click", async (e) => {
     const star = e.target.closest("[data-star]");
     if (star) {
       e.preventDefault(); e.stopPropagation();
@@ -448,6 +494,20 @@
     if (db) { e.preventDefault(); e.stopPropagation(); openDetail(db.dataset.detail); return; }
     const ev = e.target.closest("[data-evidence]");
     if (ev) { e.preventDefault(); openDetail(ev.dataset.evidence); return; }
+    const hc = e.target.closest(".chip[data-hist]");
+    if (hc) {
+      const [view, date] = hc.dataset.hist.split("|");
+      state.histView = view;
+      state.histDate = date;
+      if (!date) { state.histData = null; render(); return; }
+      const file = view === "daily" ? "daily" : "digest";
+      try {
+        const r = await fetch(`./history/${date}/${file}.json`, { cache: "no-store" });
+        state.histData = await r.json();
+      } catch (err) { state.histData = null; }
+      render();
+      return;
+    }
     const card = e.target.closest(".card[data-url]");
     if (card) {
       const u = card.dataset.url;
@@ -510,6 +570,8 @@
         fetch("./data/daily.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
       ]);
       state.data = { meta, news, weather, hot, digest, daily };
+      const histIdx = await fetch("./history/index.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
+      state.histDates = (histIdx && histIdx.dates) || [];
       const t = new Date(meta.updatedAt);
       updatedAtEl.textContent = `更新于 ${isNaN(t) ? meta.updatedAt : t.toLocaleString("zh-CN", { hour12: false })} · ${meta.newsCount || 0} 条新闻`;
       renderNav();
