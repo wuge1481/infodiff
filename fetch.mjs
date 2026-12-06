@@ -1169,6 +1169,10 @@ async function main() {
       }
     }
 
+    // 先归档今天 + 回填历史, 再生成周榜(让周榜看到完整一周材料)
+    archiveHistory(today);
+    backfillHistory(today);
+
     // 周榜: 每晚随日榜滚动更新(覆盖近 7 天)
     const oldWeekly = readJson("weekly.json");
     if (oldWeekly && oldWeekly.weekEnd === today && !oldWeekly.stale) {
@@ -1195,10 +1199,6 @@ async function main() {
         }
       }
     }
-
-    // 历史回填 + 当天归档
-    backfillHistory(today);
-    archiveHistory(today);
   } else {
     log(`当前北京时间 ${bjHour} 点, 不在夜间流程窗口(22-23点; FORCE_NIGHTLY=true 可强制)`);
   }
