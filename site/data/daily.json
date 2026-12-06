@@ -1,15 +1,30 @@
 {
-  "summary": "今日信息场由三条主线主导：OpenAI与Anthropic联合声明称新模型发现互联网加密算法底层缺陷，引发全球密码学与安全体系关注；中国军事外交密集亮相（航展、中柬联演、南海维权表态）；福建隧道大火致26死、纽约华人厨师遇袭身亡等社会安全事件持续发酵。此外，北京暴雪、足协杯决赛大比分、混团世界杯中日对决等构成高关注度民生与体育话题。",
+  "summary": "今日最重大的技术事件是OpenAI与Anthropic联合声明称新模型发现互联网加密算法的底层数学缺陷，可能推动全球加速向后量子密码迁移。体育方面，中国乒乓球队在成都混团世界杯决赛中对日本占据压倒性优势，相关话题霸榜。社会民生层面，北京暴雪、秦皇岛地震、扬州强对流天气及沈海高速隧道起火致26人遇难等事件集中出现。此外，马航MH370搜寻重启、公安部原副部长被查、珠海航展与纽约华人遇害案也获得较高关注。",
   "items": [
     {
-      "topic": "OpenAI与Anthropic联合声明：新模型发现互联网加密算法重大缺陷",
+      "topic": "OpenAI与Anthropic联合声明：新模型发现互联网加密算法底层缺陷",
       "importance": 92,
       "category": "科技/AI",
-      "overview": "OpenAI与Anthropic再次联合发布声明，称尚未发布的新模型在互联网加密算法中发现重大密码学缺陷，并强烈支持加快转向后量子密码学；多家媒体以“AI找到互联网密码底层数学弱点”报道。",
-      "why": "加密算法是互联网信任体系的基础，若主流公钥体系被证明存在可被AI放大的弱点，将波及金融、通信、政务等所有依赖加密的领域。",
-      "implication": "意味着AI能力已开始触及基础数学与安全底层，可能加速全球向后量子密码迁移的“换锁潮”，同时引发对AI被用于攻击性安全研究的伦理与监管讨论。",
-      "next": "关注官方技术细节披露、受影响算法范围（如P-256是否“被煮熟”）、各国密码标准机构与企业的迁移时间表。",
+      "overview": "OpenAI与Anthropic再次联合发布声明，称尚未发布的新模型发现了互联网加密算法的重大密码学缺陷，并强烈支持加快转向后量子密码学；多家媒体与社区跟进报道，Hacker News上亦有'P-256可能已被攻破'等讨论。",
+      "why": "若属实，这将直接动摇现有公钥加密与互联网信任体系的数学基础，影响面覆盖金融、通信、政务与个人账号安全。",
+      "implication": "意味着全球'换锁潮'可能加速，后量子密码标准的落地节奏与旧系统迁移成本将成为产业焦点；同时需警惕声明本身带有商业与舆论动机。",
+      "next": "关注是否有可复现的技术细节、NIST等标准机构回应，以及OpenSSH等基础设施项目的迁移动作。",
       "sources": [
+        {
+          "title": "凌晨突发！OpenAI+Anthropic 联合官宣：AI 找到了互联网密码的底层缺陷 - 新浪财经",
+          "source": "自然学科/计算机 / 互联网 / 软件",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBOZ0hhM1pDXzRScnBZVDdfamRfQm9pbktMbjdic2ZXYTFDREw3bmlMVDRIYjVwLXZnZ20zR3BVcmJ4eEZCUFBuX2ZsUWVudEFlVU9fMnN1REVBSUJ1eFlpRW5Jc0xkQW1RRE9UUVZqMTdxY1ZDTEx5T0E2ZVdOY0U?oc=5"
+        },
+        {
+          "title": "图解热点：OpenAI等发现互联网密码底层数学弱点 - Sohu",
+          "source": "自然学科/计算机 / 互联网 / 软件",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbjZsV2NiRHVaTHhWZnlzSllGSmppekkzb3p5UldEU01odHhUakI5cVlsalhJeTNweVJscF94SHJpX25Ra3pIM09wRjdzMUFLcjE2TDR0OWlOTFBNanFLLWVPZXRjTEtaRnZqQXE2SmpzZ1ZucEYtSXBIYjEzUlI1bzdlSHRfQjBidk5ZSw?oc=5"
+        },
+        {
+          "title": "美人工智能企业称将加快向后量子密码迁移 - Sohu",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQaUNkLURSYm5mb2NUN1ZUNVdTMG9DUFNzenZSeEJpVWdOOG1JSmJLZDdSWjM2U3M2NV94SlhucFUyZ0VBQ1VPSkhFNnQ0UlY5MVpReUo1SnVjcG5RMmwxYTFBelFRYk10TFc0dzlac05qR1pGTGw3YkgzbFlhSTdibXQyNkQwdkJn?oc=5"
+        },
         {
           "title": "OpenAI、Anthropic再联发声明：新模型发现重大密码学缺陷",
           "source": "36氪人气榜",
@@ -24,191 +39,74 @@
           "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
           "source": "Hacker News",
           "url": "https://www.anthropic.com/news/joint-statement-cryptography"
-        },
-        {
-          "title": "Yes, P-256 is probably cooked",
-          "source": "Hacker News",
-          "url": "https://www.int08h.com/post/how-cooked-are-your-keys/"
-        },
-        {
-          "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
-          "source": "Hacker News",
-          "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
-        },
-        {
-          "title": "凌晨突发！OpenAI+Anthropic 联合官宣：AI 找到了互联网密码的底层缺陷 - 新浪财经",
-          "source": "自然学科/计算机 / 互联网 / 软件",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBOZ0hhM1pDXzRScnBZVDdfamRfQm9pbktMbjdic2ZXYTFDREw3bmlMVDRIYjVwLXZnZ20zR3BVcmJ4eEZCUFBuX2ZsUWVudEFlVU9fMnN1REVBSUJ1eFlpRW5Jc0xkQW1RRE9UUVZqMTdxY1ZDTEx5T0E2ZVdOY0U?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
         "密码学",
-        "AI安全",
-        "后量子密码"
+        "后量子密码",
+        "AI安全"
       ],
       "rank": 1,
       "tier": "S"
     },
     {
-      "topic": "福建隧道大火致26死，涉事司机售票员未及时开门引发追责讨论",
-      "importance": 88,
-      "category": "社会/民生",
-      "overview": "一起大巴隧道起火事故造成26名乘客遇难，媒体报道称司机与售票员未及时开门、后自行逃离，舆论聚焦事故责任与隧道消防难点。",
-      "why": "重大伤亡公共安全事件，直接暴露客运应急疏散、隧道消防与运营方责任链条的系统性漏洞。",
-      "implication": "可能推动客运安全规程、隧道消防设施与应急演练的全国性排查，并引发对相关责任人的刑事追责讨论。",
-      "next": "关注官方事故调查报告、涉事企业与人员处理结果、隧道消防标准修订动向。",
+      "topic": "成都混团世界杯决赛中日对决，中国队大比分领先",
+      "importance": 80,
+      "category": "文娱/体育",
+      "overview": "成都混团世界杯决赛中国队与日本队争冠，林诗栋/蒯曼混双3-0战胜松岛辉空/大藤沙月，中国队大比分3-0领先；王楚钦2比1战胜张本智和，孙颖莎决赛对阵张本美和等话题同时登上热搜。",
+      "why": "中日乒乓球对抗是全民关注度最高的体育赛事之一，混团世界杯决赛结果直接影响国乒新周期阵容与士气评价。",
+      "implication": "意味着国乒在混双等奥运项目上的新组合正在接受实战检验，年轻选手表现将影响后续大赛排兵布阵。",
+      "next": "关注决赛最终比分、王楚钦/孙颖莎等主力状态，以及赛后对阵容与备战洛杉矶周期的讨论。",
       "sources": [
         {
-          "title": "26名乘客遇难大巴：司机售票员未及时开门 后自行逃离",
+          "title": "中国vs日本",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BDvs%E6%97%A5%E6%9C%AC"
+        },
+        {
+          "title": "王楚钦vs张本智和",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%8E%8B%E6%A5%9A%E9%92%A6vs%E5%BC%A0%E6%9C%AC%E6%99%BA%E5%92%8C"
+        },
+        {
+          "title": "孙颖莎决赛对阵张本美和",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%AD%99%E9%A2%96%E8%8E%8E%E5%86%B3%E8%B5%9B%E5%AF%B9%E9%98%B5%E5%BC%A0%E6%9C%AC%E7%BE%8E%E5%92%8C"
+        },
+        {
+          "title": "混团世界杯中日对决",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%B7%B7%E5%9B%A2%E4%B8%96%E7%95%8C%E6%9D%AF%E4%B8%AD%E6%97%A5%E5%AF%B9%E5%86%B3&sa=fyb_news"
+        },
+        {
+          "title": "王楚钦2比1张本智和",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%8E%8B%E6%A5%9A%E9%92%A62%E6%AF%941%E5%BC%A0%E6%9C%AC%E6%99%BA%E5%92%8C&sa=fyb_news"
+        },
+        {
+          "title": "林诗栋和蒯曼击败松岛辉空组合，没有孙颖莎参赛，依然赢球",
           "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDF1BRIR05561G0D.html"
-        },
-        {
-          "title": "福建隧道大火致26死 媒体质问：这场事故中良知何在",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDG0E3SQ0512D1R0.html"
-        },
-        {
-          "title": "隧道起火两司机逃跑酿惨剧",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28373298&topic_name=%E9%9A%A7%E9%81%93%E8%B5%B7%E7%81%AB%E4%B8%A4%E5%8F%B8%E6%9C%BA%E9%80%83%E8%B7%91%E9%85%BF%E6%83%A8%E5%89%A7"
-        },
-        {
-          "title": "隧道消防面临哪些难点",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E9%9A%A7%E9%81%93%E6%B6%88%E9%98%B2%E9%9D%A2%E4%B8%B4%E5%93%AA%E4%BA%9B%E9%9A%BE%E7%82%B9"
+          "url": "https://www.163.com/dy/article/LDGABO2605535FTE.html"
         }
       ],
       "insufficient": false,
       "tags": [
-        "公共安全",
-        "交通事故",
-        "消防"
+        "乒乓球",
+        "混团世界杯",
+        "中日对决"
       ],
       "rank": 2,
       "tier": "S"
     },
     {
-      "topic": "纽约华人厨师梁杰才遇袭身亡，社区募款300万并爆发游行",
-      "importance": 82,
-      "category": "社会/民生",
-      "overview": "纽约华人厨师梁杰才遇袭身亡事件持续发酵，华人社区已为其募集300万元，纽约市长回应，歌手欧阳靖等现身声援游行。",
-      "why": "涉及海外华人安全与种族暴力议题，在中美舆论场同时高热，具有跨境社会影响。",
-      "implication": "可能推动当地治安与仇恨犯罪应对讨论，并影响华人社区政治参与和维权动员。",
-      "next": "关注案件侦办与司法进展、募款用途与家属安置、当地针对亚裔暴力事件的后续政策回应。",
-      "sources": [
-        {
-          "title": "纽约华人社区已为梁杰才募集300万元",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BA%BD%E7%BA%A6%E5%8D%8E%E4%BA%BA%E7%A4%BE%E5%8C%BA%E5%B7%B2%E4%B8%BA%E6%A2%81%E6%9D%B0%E6%89%8D%E5%8B%9F%E9%9B%86300%E4%B8%87%E5%85%83"
-        },
-        {
-          "title": "纽约市长回应华人厨师被殴身亡",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7715729393872502793/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715729393872502793%22%2C%22hot_board_impr_id%22%3A%222026120621172109E24F996902A1141C2D%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BA%BD%E7%BA%A6%E5%B8%82%E9%95%BF%E5%9B%9E%E5%BA%94%E5%8D%8E%E4%BA%BA%E5%8E%A8%E5%B8%88%E8%A2%AB%E6%AE%B4%E8%BA%AB%E4%BA%A1%22%7D&rank=&style_id=40132&topic_id=7715729393872502793"
-        },
-        {
-          "title": "牛弹琴：42岁华人厨师的命震醒无数人",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716146762863349289/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716146762863349289%22%2C%22hot_board_impr_id%22%3A%222026120621172109E24F996902A1141C2D%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%89%9B%E5%BC%B9%E7%90%B4%EF%BC%9A42%E5%B2%81%E5%8D%8E%E4%BA%BA%E5%8E%A8%E5%B8%88%E7%9A%84%E5%91%BD%E9%9C%87%E9%86%92%E6%97%A0%E6%95%B0%E4%BA%BA%22%7D&rank=&style_id=40132&topic_id=7716146762863349289"
-        },
-        {
-          "title": "华人厨师遇袭身亡纽约爆发游行 歌手欧阳靖现身声援",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDFQ7MP70550AVKV.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "海外华人",
-        "治安",
-        "维权"
-      ],
-      "rank": 3,
-      "tier": "S"
-    },
-    {
-      "topic": "中国航展与军事外交密集亮相：歼-20A首秀、无人机蜂群、40国军方代表齐聚珠海",
-      "importance": 80,
-      "category": "军事/安全",
-      "overview": "第十六届中国航展相关消息密集：歼-20A首次亮相、国产无人机蜂群列阵、40国军方代表齐聚珠海，珠海舰女舰员表态“有底气有能力”，中柬“金龙-2026”联演海空实兵演练完成。",
-      "why": "集中展示中国航空航天与无人作战体系进展，叠加多国军方代表参会，具有装备展示与军事外交双重信号意义。",
-      "implication": "意味着中国在高端航空装备与无人系统领域的对外展示节奏加快，区域安全议题中的技术威慑与军贸合作可能同步推进。",
-      "next": "关注航展正式开幕后的重点型号发布、外媒与外国代表团反应、相关军贸订单与联演后续。",
-      "sources": [
-        {
-          "title": "歼-20A首次亮相中国航展",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%AD%BC-20A%E9%A6%96%E6%AC%A1%E4%BA%AE%E7%9B%B8%E4%B8%AD%E5%9B%BD%E8%88%AA%E5%B1%95&rankType=1"
-        },
-        {
-          "title": "珠海舰女舰员：我们有底气有能力",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716123544786534921/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716123544786534921%22%2C%22hot_board_impr_id%22%3A%222026120621172109E24F996902A1141C2D%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%8F%A0%E6%B5%B7%E8%88%B0%E5%A5%B3%E8%88%B0%E5%91%98%EF%BC%9A%E6%88%91%E4%BB%AC%E6%9C%89%E5%BA%95%E6%B0%94%E6%9C%89%E8%83%BD%E5%8A%9B%22%7D&rank=&style_id=40132&topic_id=7716123544786534921"
-        },
-        {
-          "title": "外媒关注中国航空航天技术进步",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/article/7716000540513124890"
-        },
-        {
-          "title": "航展现场拍摄到国产无人机蜂群列阵",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716132881584390683/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716132881584390683%22%2C%22hot_board_impr_id%22%3A%222026120621172109E24F996902A1141C2D%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%88%AA%E5%B1%95%E7%8E%B0%E5%9C%BA%E6%8B%8D%E6%91%84%E5%88%B0%E5%9B%BD%E4%BA%A7%E6%97%A0%E4%BA%BA%E6%9C%BA%E8%9C%82%E7%BE%A4%E5%88%97%E9%98%B5%22%7D&rank=&style_id=40132&topic_id=7716132881584390683"
-        },
-        {
-          "title": "视频丨40国军方代表齐聚珠海 都在聊什么？",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261206A0CPBB00"
-        },
-        {
-          "title": "直新闻记者深入湖北舰坞舱！“夺岛利器”内部长啥样？搭载了哪些先进武器？",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261206A0C4M500"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "航展",
-        "军事外交",
-        "无人系统"
-      ],
-      "rank": 4,
-      "tier": "A"
-    },
-    {
-      "topic": "南海摩擦：菲律宾海警船蓄意抵近中方船只，中使馆批美选边站队",
-      "importance": 78,
-      "category": "国际/时政",
-      "overview": "菲律宾海警船在南海蓄意抵近中方船只，中方依法维权；美国驻菲使馆无端指责中方，中国使馆回应称美方选边站队、挑拨是非、破坏地区和平稳定。",
-      "why": "南海摩擦涉及主权与地区安全，中美菲三方表态叠加，具有升级风险与外交博弈价值。",
-      "implication": "意味着南海争端仍处于高频摩擦期，美方介入使问题复杂化，可能影响区域海上行为准则磋商氛围。",
-      "next": "关注后续海上对峙是否升级、双方外交交涉与东盟相关会议表态。",
-      "sources": [
-        {
-          "title": "菲律宾海警船在南海蓄意抵近中方船只，中方依法维权，美驻菲使馆无端指责中方行为；中使馆：美国选边站队、挑拨是非，破坏地区和平稳定",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261206A0AO9O00"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "南海",
-        "中菲关系",
-        "中美博弈"
-      ],
-      "rank": 5,
-      "tier": "A"
-    },
-    {
-      "topic": "北京暴雪黄色预警，天津高速全封闭，多地极端天气与地震",
+      "topic": "北京暴雪黄色预警，天津高速全封闭，多地强对流与地震",
       "importance": 74,
       "category": "社会/民生",
-      "overview": "北京发布暴雪黄色预警和道路结冰黄色预警，市教委允许周一各区各校弹性掌握到校时间；天津界内高速全部封闭；扬州遭雷暴大风冰雹致停电；河北秦皇岛昌黎县发生3.3级地震，唐山有震感。",
-      "why": "极端天气叠加早高峰与地震，直接影响数千万人出行与校园安全，是当日最广泛的民生影响事件。",
-      "implication": "意味着冬季极端天气应对进入高压期，交通、教育、应急部门的联动机制面临实战检验。",
-      "next": "关注周一早高峰路况与学校到校安排、后续降雪与降温过程、震情是否有余震。",
+      "overview": "北京发布暴雪黄色预警和道路结冰黄色预警，山区积雪可达8-15厘米，北京市教委允许周一各区各校弹性掌握到校时间；天津界内高速公路全部封闭；扬州多地遭雷暴大风和冰雹，电线杆倾倒致全村停电；河北秦皇岛昌黎县发生3.3级地震。",
+      "why": "极端天气叠加早高峰与地震，直接威胁交通出行与人身安全，涉及京津冀大量人口。",
+      "implication": "意味着冬季极端天气的应急联动（教育、交通、电力）正承受压力，城市韧性话题再度凸显。",
+      "next": "关注周一早高峰路况、积雪与结冰影响、学校到校安排，以及秦皇岛地震是否有余震。",
       "sources": [
         {
           "title": "唐山震感",
@@ -236,106 +134,96 @@
           "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%9B%AA%E9%9B%AA%E9%9B%AA%E9%9B%AA%E8%80%81%E9%93%81%E9%9B%AA%E9%9B%AA%E9%9B%AA%E9%9B%AA&rankType=1"
         },
         {
-          "title": "杭州穿短袖北京下大雪",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7715249614458552329/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2216%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715249614458552329%22%2C%22hot_board_impr_id%22%3A%222026120621172109E24F996902A1141C2D%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%9D%AD%E5%B7%9E%E7%A9%BF%E7%9F%AD%E8%A2%96%E5%8C%97%E4%BA%AC%E4%B8%8B%E5%A4%A7%E9%9B%AA%22%7D&rank=&style_id=40132&topic_id=7715249614458552329"
+          "title": "河北秦皇岛发生3.3级地震",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B2%B3%E5%8C%97%E7%A7%A6%E7%9A%87%E5%B2%9B%E5%8F%91%E7%94%9F3.3%E7%BA%A7%E5%9C%B0%E9%9C%87&rankType=1"
         }
       ],
       "insufficient": false,
       "tags": [
         "暴雪",
         "极端天气",
-        "应急管理"
+        "地震"
       ],
-      "rank": 6,
-      "tier": "B"
+      "rank": 3,
+      "tier": "S"
     },
     {
-      "topic": "成都混团世界杯中日决赛：中国队大比分领先日本",
-      "importance": 70,
-      "category": "文娱/体育",
-      "overview": "成都混团世界杯决赛中国队对阵日本队，林诗栋/蒯曼混双3-0取胜，王楚钦2比1张本智和，中国队大比分领先；相关话题占据微博与百度热搜前列。",
-      "why": "中日乒乓球对决是国民级关注赛事，混团世界杯决赛结果具有高传播度与情绪动员力。",
-      "implication": "意味着国乒在新赛制下的阵容磨合与年轻选手表现受到检验，中日对抗叙事继续强化。",
-      "next": "关注决赛最终比分、孙颖莎对阵张本美和等单打结果及赛后阵容评价。",
+      "topic": "沈海高速吉坑隧道车祸致26人遇难，司机与售票员未及时开门",
+      "importance": 73,
+      "category": "社会/民生",
+      "overview": "沈海高速吉坑隧道发生车祸，货车车轮起火引燃车载编织袋产生大量浓烟；26名遇难者全为鲁BC3986乘客，生还者称客车驾驶员未在起始阶段开车门让乘客及时逃离、未组织逃生，两名驾驶员和售票员自行逃离。",
+      "why": "重大伤亡交通事故叠加逃生组织失职的指控，涉及公共交通安全责任与应急处置机制。",
+      "implication": "意味着事故调查将聚焦驾驶员与运输企业的安全责任、隧道火灾逃生预案与监管漏洞，可能引发行业整顿。",
+      "next": "关注官方事故调查报告、责任认定与追责结果，以及隧道消防与客运安全规范的修订。",
       "sources": [
         {
-          "title": "中国vs日本",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BDvs%E6%97%A5%E6%9C%AC"
+          "title": "沈海高速吉坑隧道车祸，货车车轮起火引燃车载编织袋，造成大量浓烟，轮胎起火可能原因是啥？暴露出哪些问题？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2112573170251329924"
         },
         {
-          "title": "孙颖莎决赛对阵张本美和",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%AD%99%E9%A2%96%E8%8E%8E%E5%86%B3%E8%B5%9B%E5%AF%B9%E9%98%B5%E5%BC%A0%E6%9C%AC%E7%BE%8E%E5%92%8C"
-        },
-        {
-          "title": "王楚钦vs张本智和",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%8E%8B%E6%A5%9A%E9%92%A6vs%E5%BC%A0%E6%9C%AC%E6%99%BA%E5%92%8C"
-        },
-        {
-          "title": "混团世界杯中日对决",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%B7%B7%E5%9B%A2%E4%B8%96%E7%95%8C%E6%9D%AF%E4%B8%AD%E6%97%A5%E5%AF%B9%E5%86%B3&sa=fyb_news"
-        },
-        {
-          "title": "王楚钦2比1张本智和",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%8E%8B%E6%A5%9A%E9%92%A62%E6%AF%941%E5%BC%A0%E6%9C%AC%E6%99%BA%E5%92%8C&sa=fyb_news"
-        },
-        {
-          "title": "成都混团世界杯决赛林诗栋/蒯曼3-0战胜日本选手松岛辉空/大藤沙月，目前中国队大比分3-0领先日本队。 12月6日晚，成都混团世界杯决赛，中国队与日本队争冠。 第一盘混双，林诗栋/蒯曼3-0战胜松岛辉空/大藤沙月【11-6，11-7，11-",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1303102.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "乒乓球",
-        "中日对决",
-        "混团世界杯"
-      ],
-      "rank": 7,
-      "tier": "B"
-    },
-    {
-      "topic": "足协杯决赛海港5-1大胜玉昆，创职业化以来决赛最大分差",
-      "importance": 66,
-      "category": "文娱/体育",
-      "overview": "足协杯决赛上海海港5-1大胜云南玉昆夺冠，创职业化以来足协杯决赛最大比分纪录，全场射门27-12、射正14-6。",
-      "why": "国内顶级杯赛决赛出现历史性大比分，既是竞技话题也折射俱乐部实力差距。",
-      "implication": "意味着海港在国内赛场的统治力进一步确立，同时引发对杯赛竞争平衡与中小俱乐部投入的讨论。",
-      "next": "关注海港后续亚冠与联赛布局、玉昆的赛季总结与引援调整。",
-      "sources": [
-        {
-          "title": "5-1！足协杯冠军诞生，“打花”玉昆，创职业化以来决赛最大比分",
+          "title": "26名乘客遇难大巴：司机售票员未及时开门 后自行逃离",
           "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDGB7J7105498JW7.html"
+          "url": "https://www.163.com/dy/article/LDF1BRIR05561G0D.html"
         },
         {
-          "title": "海港5-1大胜云南，创职业化以来足协杯决赛最大分差纪录",
-          "source": "懂球帝",
-          "url": "https://www.dongqiudi.com/article/6735890"
+          "title": "26名遇难者全为鲁BC3986乘客，生还者讲述：客车驾驶员未在起始阶段开车门让乘客及时逃离、未组织及时逃生，后两名驾驶员和售票员自行逃离",
+          "source": "虎扑热帖",
+          "url": "https://bbs.hupu.com/644451503.html"
+        },
+        {
+          "title": "隧道起火两司机逃跑酿惨剧",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28373298&topic_name=%E9%9A%A7%E9%81%93%E8%B5%B7%E7%81%AB%E4%B8%A4%E5%8F%B8%E6%9C%BA%E9%80%83%E8%B7%91%E9%85%BF%E6%83%A8%E5%89%A7"
         }
       ],
       "insufficient": false,
       "tags": [
-        "足协杯",
-        "上海海港",
-        "中国足球"
+        "交通事故",
+        "隧道火灾",
+        "公共安全"
       ],
-      "rank": 8,
-      "tier": "B"
+      "rank": 4,
+      "tier": "A"
     },
     {
-      "topic": "公安部原副部长孟庆丰被查，曾领导“猎狐行动”",
-      "importance": 64,
+      "topic": "马航MH370搜寻重启，12年仍未找到残骸",
+      "importance": 68,
+      "category": "社会/民生",
+      "overview": "马航MH370航班搜寻今日重启，距离失联已12年仍未找到残骸，相关话题在贴吧与IT之家等平台获得关注。",
+      "why": "MH370是航空史上最大谜团之一，重启搜寻涉及多国协作、深海探测技术与遇难者家属的长期诉求。",
+      "implication": "意味着新一轮搜寻若采用更先进设备，可能为真相提供线索，也将检验相关海域探测能力。",
+      "next": "关注搜寻范围、承包方与设备、进展通报，以及是否发现可信残骸证据。",
+      "sources": [
+        {
+          "title": "马航 MH370 航班搜寻今日重启，12 年仍未找到残骸",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1037587.htm"
+        },
+        {
+          "title": "马航MH370重启搜寻",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28373284&topic_name=%E9%A9%AC%E8%88%AAMH370%E9%87%8D%E5%90%AF%E6%90%9C%E5%AF%BB"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "MH370",
+        "航空安全",
+        "深海搜寻"
+      ],
+      "rank": 5,
+      "tier": "A"
+    },
+    {
+      "topic": "公安部原副部长孟庆丰被查，曾领导'猎狐行动'",
+      "importance": 66,
       "category": "国际/时政",
-      "overview": "公安部原副部长孟庆丰被查，其曾领导“猎狐行动”。",
-      "why": "政法系统高级别官员落马，且涉及曾主导跨国追逃行动的标志性人物，具有反腐信号意义。",
-      "implication": "意味着政法领域反腐持续深入，对“猎狐”等专项行动的历史运作与内部监督可能带来连带关注。",
-      "next": "关注官方通报的涉案细节、后续司法程序及政法系统相关人事调整。",
+      "overview": "公安部原副部长孟庆丰被查，其曾领导'猎狐行动'，该消息登上网易新闻热点。",
+      "why": "副部级政法系统官员落马，且与跨境追逃'猎狐行动'直接相关，具有较强政治与反腐信号意义。",
+      "implication": "意味着政法系统反腐仍在深入，可能牵出相关案件与人事调整，外界关注'猎狐行动'后续运作。",
+      "next": "关注官方通报的具体问题、涉案范围及政法系统后续人事变动。",
       "sources": [
         {
           "title": "公安部原副部长孟庆丰被查 曾领导\"猎狐行动\"",
@@ -346,20 +234,113 @@
       "insufficient": false,
       "tags": [
         "反腐",
-        "政法",
+        "政法系统",
         "猎狐行动"
       ],
-      "rank": 9,
+      "rank": 6,
+      "tier": "B"
+    },
+    {
+      "topic": "珠海航展：40国军方代表齐聚，海军多机型与国产枪支亮相",
+      "importance": 64,
+      "category": "军事/安全",
+      "overview": "40国军方代表齐聚珠海航展，珠海舰女舰员称'有底气有能力'，九大海军参展机型曝光，国产枪支实测与湖北舰坞舱内部画面受到关注，珠海发布致全体市民倡议书。",
+      "why": "航展是展示国防工业与军事外交的重要窗口，多国军方代表参会与海军装备曝光具有对外信号意义。",
+      "implication": "意味着中国航空航天与海军装备的国际关注度上升，外媒亦在关注相关技术进步。",
+      "next": "关注航展成交与合作协议、重点装备技术参数披露及外媒后续解读。",
+      "sources": [
+        {
+          "title": "珠海航展九大海军参展机型曝光",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%8F%A0%E6%B5%B7%E8%88%AA%E5%B1%95%E4%B9%9D%E5%A4%A7%E6%B5%B7%E5%86%9B%E5%8F%82%E5%B1%95%E6%9C%BA%E5%9E%8B%E6%9B%9D%E5%85%89&rankType=1"
+        },
+        {
+          "title": "珠海航展国产枪支实测",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E7%8F%A0%E6%B5%B7%E8%88%AA%E5%B1%95%E5%9B%BD%E4%BA%A7%E6%9E%AA%E6%94%AF%E5%AE%9E%E6%B5%8B"
+        },
+        {
+          "title": "珠海舰女舰员：我们有底气有能力",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716123544786534921/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716123544786534921%22%2C%22hot_board_impr_id%22%3A%2220261206212224DFC068D416EDB91ECAE2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%8F%A0%E6%B5%B7%E8%88%B0%E5%A5%B3%E8%88%B0%E5%91%98%EF%BC%9A%E6%88%91%E4%BB%AC%E6%9C%89%E5%BA%95%E6%B0%94%E6%9C%89%E8%83%BD%E5%8A%9B%22%7D&rank=&style_id=40132&topic_id=7716123544786534921"
+        },
+        {
+          "title": "外媒关注中国航空航天技术进步",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/article/7716000540513124890"
+        },
+        {
+          "title": "珠海发布致全体市民的倡议书",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7715811574727950390/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715811574727950390%22%2C%22hot_board_impr_id%22%3A%2220261206212224DFC068D416EDB91ECAE2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%8F%A0%E6%B5%B7%E5%8F%91%E5%B8%83%E8%87%B4%E5%85%A8%E4%BD%93%E5%B8%82%E6%B0%91%E7%9A%84%E5%80%A1%E8%AE%AE%E4%B9%A6%22%7D&rank=&style_id=40132&topic_id=7715811574727950390"
+        },
+        {
+          "title": "视频丨40国军方代表齐聚珠海 都在聊什么？",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261206A0CPBB00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "珠海航展",
+        "海军装备",
+        "军事外交"
+      ],
+      "rank": 7,
+      "tier": "B"
+    },
+    {
+      "topic": "纽约华人厨师梁杰才遇害案持续发酵，社区募捐300万元",
+      "importance": 62,
+      "category": "社会/民生",
+      "overview": "纽约华人社区已为遇害华人厨师梁杰才募集300万元，纽约市长回应华人厨师被殴身亡，多方就此事发声，评论称'42岁华人厨师的命震醒无数人'。",
+      "why": "针对亚裔的暴力事件涉及海外华人安全与当地治安治理，具有较强族群与社会情绪影响。",
+      "implication": "意味着案件可能推动当地华人社区维权与治安政策讨论，也可能影响中美民间舆论氛围。",
+      "next": "关注案件侦办与司法进展、市长与警方的具体措施，以及募捐资金使用情况。",
+      "sources": [
+        {
+          "title": "纽约华人社区已为梁杰才募集300万元",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BA%BD%E7%BA%A6%E5%8D%8E%E4%BA%BA%E7%A4%BE%E5%8C%BA%E5%B7%B2%E4%B8%BA%E6%A2%81%E6%9D%B0%E6%89%8D%E5%8B%9F%E9%9B%86300%E4%B8%87%E5%85%83"
+        },
+        {
+          "title": "多方就纽约华人厨师遇害发声",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%A4%9A%E6%96%B9%E5%B0%B1%E7%BA%BD%E7%BA%A6%E5%8D%8E%E4%BA%BA%E5%8E%A8%E5%B8%88%E9%81%87%E5%AE%B3%E5%8F%91%E5%A3%B0&rankType=1"
+        },
+        {
+          "title": "纽约市长回应华人厨师被殴身亡",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7715729393872502793/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715729393872502793%22%2C%22hot_board_impr_id%22%3A%2220261206212224DFC068D416EDB91ECAE2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BA%BD%E7%BA%A6%E5%B8%82%E9%95%BF%E5%9B%9E%E5%BA%94%E5%8D%8E%E4%BA%BA%E5%8E%A8%E5%B8%88%E8%A2%AB%E6%AE%B4%E8%BA%AB%E4%BA%A1%22%7D&rank=&style_id=40132&topic_id=7715729393872502793"
+        },
+        {
+          "title": "牛弹琴：42岁华人厨师的命震醒无数人",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716146762863349289/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716146762863349289%22%2C%22hot_board_impr_id%22%3A%2220261206212224DFC068D416EDB91ECAE2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%89%9B%E5%BC%B9%E7%90%B4%EF%BC%9A42%E5%B2%81%E5%8D%8E%E4%BA%BA%E5%8E%A8%E5%B8%88%E7%9A%84%E5%91%BD%E9%9C%87%E9%86%92%E6%97%A0%E6%95%B0%E4%BA%BA%22%7D&rank=&style_id=40132&topic_id=7716146762863349289"
+        },
+        {
+          "title": "马斯克为华人发声，痛骂前首富是人渣",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDGA1GDR055695CS.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "海外华人",
+        "治安",
+        "种族暴力"
+      ],
+      "rank": 8,
       "tier": "B"
     },
     {
       "topic": "教育部要求中小学幼儿园全面设置公安机关护学岗",
       "importance": 60,
       "category": "社会/民生",
-      "overview": "教育部宣布中小学幼儿园全面设置公安机关护学岗，知乎热榜讨论落地难点与警力是否足够支撑。",
-      "why": "涉及全国校园安全制度性安排，直接关系未成年人保护与基层警力配置。",
-      "implication": "意味着校园安防从“倡议”走向“制度化”，但基层警力紧张与执行形式化风险将成为争议焦点。",
-      "next": "关注各地实施细则、警力调配方案与护学岗实际运行效果评估。",
+      "overview": "教育部宣布中小学幼儿园全面设置公安机关护学岗，知乎热榜讨论政策落地难点与警力是否足够支撑。",
+      "why": "校园安全是高频民生议题，全面设岗涉及公安与教育系统的大规模资源调配。",
+      "implication": "意味着校园周边安全治理将常态化，但基层警力紧张与执行形式化风险值得关注。",
+      "next": "关注各地实施细则、警力配置方案与家长社会反馈。",
       "sources": [
         {
           "title": "教育部宣布中小学幼儿园全面设置公安机关护学岗，这一政策落地有哪些难点？警力是否足够支撑？",
@@ -370,15 +351,38 @@
       "insufficient": false,
       "tags": [
         "校园安全",
-        "教育政策",
-        "警力配置"
+        "护学岗",
+        "公共政策"
+      ],
+      "rank": 9,
+      "tier": "B"
+    },
+    {
+      "topic": "韩国总统时隔1672天重返青瓦台官邸",
+      "importance": 55,
+      "category": "国际/时政",
+      "overview": "时隔1672天，韩国总统重返青瓦台官邸，该消息登上百度热搜。",
+      "why": "青瓦台象征韩国权力中心，总统重返官邸具有政治象征意义，反映韩国政局变化。",
+      "implication": "意味着韩国总统府运作与政治符号的调整，可能影响后续朝野关系与舆论解读。",
+      "next": "关注韩国总统府办公安排、朝野反应及对内外政策的影响。",
+      "sources": [
+        {
+          "title": "时隔1672天 韩国总统重返青瓦台官邸",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%97%B6%E9%9A%941672%E5%A4%A9+%E9%9F%A9%E5%9B%BD%E6%80%BB%E7%BB%9F%E9%87%8D%E8%BF%94%E9%9D%92%E7%93%A6%E5%8F%B0%E5%AE%98%E9%82%B8&sa=fyb_news"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "韩国政局",
+        "青瓦台"
       ],
       "rank": 10,
       "tier": "B"
     }
   ],
   "date": "2026-12-06",
-  "updatedAt": "2026-12-06T13:18:58.619Z",
-  "fingerprint": "b8d314c123db47d5",
+  "updatedAt": "2026-12-06T13:23:54.853Z",
+  "fingerprint": "23a81c041111873a",
   "stale": false
 }
