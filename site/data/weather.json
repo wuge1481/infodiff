@@ -7,9 +7,9 @@
         "apparent": 29,
         "humidity": 91,
         "wind": 14,
-        "code": 2,
-        "text": "多云",
-        "icon": "⛅"
+        "code": 3,
+        "text": "阴",
+        "icon": "☁️"
       },
       "daily": [
         {
@@ -83,8 +83,8 @@
       "current": {
         "temp": 25,
         "apparent": 29,
-        "humidity": 91,
-        "wind": 15,
+        "humidity": 90,
+        "wind": 16,
         "code": 2,
         "text": "多云",
         "icon": "⛅"
@@ -157,5 +157,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-06T13:57:02.475Z"
+  "updatedAt": "2026-12-06T14:02:44.416Z"
 }
