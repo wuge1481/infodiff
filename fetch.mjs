@@ -925,6 +925,10 @@ function backfillHistory(today) {
         if (!sha) continue;
         try {
           const content = execSync(`git show "${sha}:site/data/${f}"`, { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+          const parsed = JSON.parse(content);
+          // 校验内部日期与目录日期一致, 避免"当天没生成却沿用前一天"的张冠李戴
+          if ((f === "daily.json" || f === "digest.json") && parsed.date && parsed.date !== ds) continue;
+          if (f === "hot.json" && parsed.updatedAt && new Date(parsed.updatedAt).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" }) !== ds) continue;
           mkdirSync(join(histDir, ds), { recursive: true });
           writeFileSync(target, content);
           filled++;
@@ -1139,17 +1143,51 @@ async function main() {
   }
 
   log("== 每日总榜 ==");
-  const bjHour = parseInt(new Date().toLocaleString("en-GB", { timeZone: "Asia/Shanghai", hour: "2-digit", hour12: false }), 10);
-  const inNightly = process.env.FORCE_NIGHTLY === "true" || (bjHour >= 22 && bjHour <= 23);
+  const bjNow = new Date();
+  const bjHour = parseInt(bjNow.toLocaleString("en-GB", { timeZone: "Asia/Shanghai", hour: "2-digit", hour12: false }), 10);
+  // 榜单归属日期: 凌晨 0-1 点的运行归属前一天(覆盖定时任务延迟)
+  const boardDate = new Date(bjNow.getTime() - 2 * 3600000).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+  const inNightly = process.env.FORCE_NIGHTLY === "true" || bjHour >= 22 || bjHour <= 1;
+
+  // 补生成指定日期的总榜(手动/一次性, 从 git 历史取当日数据)
+  const retro = process.env.RETRO_DAILY || "";
+  if (retro && /^\d{4}-\d{2}-\d{2}$/.test(retro)) {
+    try {
+      const histDir = join(__dirname, "site", "history");
+      const at = (file) => {
+        const sha = execSync(`git log --format=%H --before="${retro}T23:59:59+08:00" -1 -- site/data/${file}`, { encoding: "utf8" }).trim();
+        if (!sha) return null;
+        try {
+          return JSON.parse(execSync(`git show "${sha}:site/data/${file}"`, { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
+        } catch { return null; }
+      };
+      const news = at("news.json");
+      const hot = at("hot.json");
+      if (!news || !hot) throw new Error("git 历史中找不到该日数据");
+      const dl = await generateDaily(news.categories || [], hot.platforms || []);
+      if (dl) {
+        dl.date = retro;
+        dl.updatedAt = new Date().toISOString();
+        dl.stale = false;
+        mkdirSync(join(histDir, retro), { recursive: true });
+        writeFileSync(join(histDir, retro, "daily.json"), JSON.stringify(dl, null, 2));
+        rebuildHistoryIndex(histDir);
+        log(`补生成 ${retro} 总榜完成 (${dl.items.length} 个事件)`);
+      }
+    } catch (e) {
+      warn(`补生成 ${retro} 总榜失败: ${e.message}`);
+    }
+  }
+
   if (inNightly) {
     const oldDaily = readJson("daily.json");
-    if (oldDaily && oldDaily.date === today && oldDaily.fingerprint === fp) {
+    if (oldDaily && oldDaily.date === boardDate && oldDaily.fingerprint === fp) {
       log("今日总榜已生成且数据未变, 跳过");
     } else {
       try {
         const dl = await generateDaily(categories, platforms);
         if (dl) {
-          dl.date = today;
+          dl.date = boardDate;
           dl.updatedAt = new Date().toISOString();
           dl.fingerprint = fp;
           dl.stale = false;
@@ -1170,18 +1208,18 @@ async function main() {
     }
 
     // 先归档今天 + 回填历史, 再生成周榜(让周榜看到完整一周材料)
-    archiveHistory(today);
-    backfillHistory(today);
+    archiveHistory(boardDate);
+    backfillHistory(boardDate);
 
     // 周榜: 每晚随日榜滚动更新(覆盖近 7 天)
     const oldWeekly = readJson("weekly.json");
-    if (oldWeekly && oldWeekly.weekEnd === today && !oldWeekly.stale) {
+    if (oldWeekly && oldWeekly.weekEnd === boardDate && !oldWeekly.stale) {
       log("周榜今日已生成, 跳过");
     } else {
       try {
         const wk = await generateWeekly();
         if (wk) {
-          wk.weekEnd = today;
+          wk.weekEnd = boardDate;
           wk.updatedAt = new Date().toISOString();
           wk.stale = false;
           writeFileSync(join(DATA_DIR, "weekly.json"), JSON.stringify(wk, null, 2));
@@ -1200,7 +1238,7 @@ async function main() {
       }
     }
   } else {
-    log(`当前北京时间 ${bjHour} 点, 不在夜间流程窗口(22-23点; FORCE_NIGHTLY=true 可强制)`);
+    log(`当前北京时间 ${bjHour} 点, 不在夜间流程窗口(22:00-次日01:59; FORCE_NIGHTLY=true 可强制)`);
   }
 
   const updatedAt = new Date().toISOString();
