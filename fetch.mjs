@@ -6,8 +6,9 @@
 // ============================================================
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { writeFileSync, readFileSync, existsSync, mkdirSync } from "node:fs";
+import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { execSync } from "node:child_process";
 import {
   CITIES, WEATHER_CODES, CATEGORIES, HOT_PLATFORMS, OPTIONS,
 } from "./config.mjs";
@@ -871,7 +872,155 @@ function markDigestStale(oldDigest, reason) {
   }
 }
 
-// ---------------- 每日总榜 (每晚生成, 量化分层) ----------------
+// ---------------- 历史归档 / 回填 / 周榜 ----------------
+function rebuildHistoryIndex(histDir) {
+  const dates = readdirSync(histDir)
+    .filter((n) => /^\d{4}-\d{2}-\d{2}$/.test(n))
+    .sort().reverse().slice(0, 10);
+  writeFileSync(join(histDir, "index.json"), JSON.stringify({ dates }));
+  return dates;
+}
+
+function archiveHistory(today) {
+  const histDir = join(__dirname, "site", "history");
+  mkdirSync(join(histDir, today), { recursive: true });
+  for (const f of ["meta.json", "news.json", "hot.json", "weather.json", "digest.json", "daily.json"]) {
+    const src = join(DATA_DIR, f);
+    if (existsSync(src)) writeFileSync(join(histDir, today, f), readFileSync(src));
+  }
+  const keep = new Set();
+  for (let i = 0; i < 10; i++) {
+    keep.add(new Date(Date.now() - i * 86400000).toISOString().slice(0, 10));
+  }
+  for (const name of readdirSync(histDir)) {
+    const p = join(histDir, name);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(name) && !keep.has(name) && statSync(p).isDirectory()) {
+      rmSync(p, { recursive: true, force: true });
+    }
+  }
+  const dates = rebuildHistoryIndex(histDir);
+  log(`历史归档 ${today}, 保留 ${dates.length} 天`);
+}
+
+function backfillHistory(today) {
+  try {
+    const histDir = join(__dirname, "site", "history");
+    const since = "2026-12-04";
+    const dates = [];
+    for (let d = new Date(since + "T00:00:00Z"); ; d.setDate(d.getDate() + 1)) {
+      const ds = d.toISOString().slice(0, 10);
+      if (ds >= today) break;
+      dates.push(ds);
+    }
+    let filled = 0;
+    for (const ds of dates) {
+      for (const f of ["daily.json", "digest.json", "hot.json"]) {
+        const target = join(histDir, ds, f);
+        if (existsSync(target)) continue;
+        let sha = "";
+        try {
+          sha = execSync(`git log --format=%H --before="${ds}T23:59:59+08:00" -1 -- site/data/${f}`, { encoding: "utf8" }).trim();
+        } catch { sha = ""; }
+        if (!sha) continue;
+        try {
+          const content = execSync(`git show "${sha}:site/data/${f}"`, { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+          mkdirSync(join(histDir, ds), { recursive: true });
+          writeFileSync(target, content);
+          filled++;
+        } catch { /* skip */ }
+      }
+    }
+    rebuildHistoryIndex(histDir);
+    if (filled) log(`历史回填完成 (+${filled} 个文件)`);
+  } catch (e) {
+    warn(`历史回填跳过: ${e.message}`);
+  }
+}
+
+async function generateWeekly() {
+  const key = process.env.DEEPSEEK_API_KEY || "";
+  if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过周榜生成"); return null; }
+  const histDir = join(__dirname, "site", "history");
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    days.push(new Date(Date.now() - i * 86400000).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" }));
+  }
+  days.sort();
+  const lines = [];
+  const evidenceMap = new Map();
+  for (const ds of days) {
+    const p = join(histDir, ds, "daily.json");
+    if (!existsSync(p)) continue;
+    try {
+      const j = JSON.parse(readFileSync(p, "utf8"));
+      for (const it of (j.items || []).slice(0, 8)) {
+        const ev = (it.sources || []).map((s) => s.source).filter(Boolean);
+        for (const s of it.sources || []) if (s.source && s.url) evidenceMap.set(s.source, s);
+        lines.push(`[${ds} 总榜·${it.importance || "?"}分] ${it.topic} —— ${it.overview || ""} | 依据来源: ${ev.join(", ") || "无"}`);
+      }
+    } catch { /* skip */ }
+  }
+  if (lines.length < 5) { warn("周榜材料不足(历史归档尚未积累), 跳过"); return null; }
+  const dataText = lines.slice(0, 80).join("\n");
+  const resp = await fetchText("https://api.deepseek.com/chat/completions", {
+    method: "POST",
+    timeoutMs: 120000,
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      model: "deepseek-chat",
+      messages: [
+        {
+          role: "system",
+          content:
+            "你是资深信息分析师,生成「每周信息总榜」。基于提供的近 7 天每日总榜话题,总结本周真正重要的事件。数量不固定(通常 5-10 个,大事多就多列)。每件给出 importance 评分(0-100),说明发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①sources 字段只能填给定话题的「依据来源」里出现过的来源名,严禁编造;②只依据给定材料,不足时写「现有材料不足,需核验原文」;③客观中立;④输出严格 JSON。",
+        },
+        {
+          role: "user",
+          content:
+            `近 7 天每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"本周总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["来源名1","来源名2"],"tags":["标签"]}]}。items 按 importance 降序, 5-10 个; sources 每项 1-4 个来源名。`,
+        },
+      ],
+      temperature: 0.4,
+      max_tokens: 4000,
+      response_format: { type: "json_object" },
+    }),
+  });
+  const j = JSON.parse(resp);
+  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+  const clean = content.replace(/```(?:json)?/g, "").trim();
+  const weekly = JSON.parse(clean);
+  if (!weekly || !Array.isArray(weekly.items) || !weekly.items.length) throw new Error("周榜返回格式无效");
+  weekly.items = weekly.items
+    .map((it) => {
+      const srcs = (Array.isArray(it.sources) ? it.sources : [])
+        .map(String).map((s) => s.trim())
+        .map((s) => evidenceMap.get(s))
+        .filter(Boolean)
+        .slice(0, 4)
+        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url }));
+      const score = Math.max(0, Math.min(100, parseInt(it.importance, 10) || 0));
+      return {
+        topic: String(it.topic || "").slice(0, 80),
+        importance: score,
+        category: normalizeCategory(it.category || it.tags?.join(" ") || ""),
+        overview: String(it.overview || "").slice(0, 300),
+        why: String(it.why || "").slice(0, 200),
+        implication: String(it.implication || "").slice(0, 300),
+        next: String(it.next || "").slice(0, 200),
+        sources: srcs,
+        insufficient: srcs.length === 0,
+        tags: Array.isArray(it.tags) ? it.tags.slice(0, 3).map(String) : [],
+      };
+    })
+    .filter((it) => it.topic && it.importance >= 50)
+    .sort((a, b) => b.importance - a.importance)
+    .slice(0, 10)
+    .map((it, i) => ({ ...it, rank: i + 1, tier: i < 3 ? "S" : i < 5 ? "A" : "B" }));
+  if (!weekly.items.length) throw new Error("周榜无有效条目");
+  weekly.summary = String(weekly.summary || "").slice(0, 500);
+  return weekly;
+}
 async function generateDaily(newsCategories, hotPlatforms) {
   const key = process.env.DEEPSEEK_API_KEY || "";
   if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过每日总榜生成"); return null; }
@@ -990,7 +1139,8 @@ async function main() {
 
   log("== 每日总榜 ==");
   const bjHour = parseInt(new Date().toLocaleString("en-GB", { timeZone: "Asia/Shanghai", hour: "2-digit", hour12: false }), 10);
-  if (bjHour >= 22 && bjHour <= 23) {
+  const inNightly = process.env.FORCE_NIGHTLY === "true" || (bjHour >= 22 && bjHour <= 23);
+  if (inNightly) {
     const oldDaily = readJson("daily.json");
     if (oldDaily && oldDaily.date === today && oldDaily.fingerprint === fp) {
       log("今日总榜已生成且数据未变, 跳过");
@@ -1017,8 +1167,39 @@ async function main() {
         }
       }
     }
+
+    // 周榜: 每晚随日榜滚动更新(覆盖近 7 天)
+    const oldWeekly = readJson("weekly.json");
+    if (oldWeekly && oldWeekly.weekEnd === today && !oldWeekly.stale) {
+      log("周榜今日已生成, 跳过");
+    } else {
+      try {
+        const wk = await generateWeekly();
+        if (wk) {
+          wk.weekEnd = today;
+          wk.updatedAt = new Date().toISOString();
+          wk.stale = false;
+          writeFileSync(join(DATA_DIR, "weekly.json"), JSON.stringify(wk, null, 2));
+          log(`周榜已生成 (${wk.items.length} 个事件)`);
+        } else if (oldWeekly && oldWeekly.items?.length) {
+          oldWeekly.stale = true;
+          writeFileSync(join(DATA_DIR, "weekly.json"), JSON.stringify(oldWeekly, null, 2));
+          warn("周榜未生成, 保留旧版并标注");
+        }
+      } catch (e) {
+        warn(`周榜生成失败: ${e.message}`);
+        if (oldWeekly && oldWeekly.items?.length) {
+          oldWeekly.stale = true;
+          writeFileSync(join(DATA_DIR, "weekly.json"), JSON.stringify(oldWeekly, null, 2));
+        }
+      }
+    }
+
+    // 历史回填 + 当天归档
+    backfillHistory(today);
+    archiveHistory(today);
   } else {
-    log(`当前北京时间 ${bjHour} 点, 不在总榜生成窗口(22-23点)`);
+    log(`当前北京时间 ${bjHour} 点, 不在夜间流程窗口(22-23点; FORCE_NIGHTLY=true 可强制)`);
   }
 
   const updatedAt = new Date().toISOString();
