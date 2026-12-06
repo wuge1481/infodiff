@@ -905,6 +905,7 @@ function archiveHistory(today) {
 function backfillHistory(today) {
   try {
     const histDir = join(__dirname, "site", "history");
+    mkdirSync(histDir, { recursive: true });
     const since = "2026-12-04";
     const dates = [];
     for (let d = new Date(since + "T00:00:00Z"); ; d.setDate(d.getDate() + 1)) {
