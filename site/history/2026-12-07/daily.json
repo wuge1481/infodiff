@@ -1,0 +1,424 @@
+{
+  "summary": "今日新闻主线集中在中央政治局会议定调明年经济与货币政策、习近平主持党外人士座谈会，稳增长与稳市场信号突出；科技领域AI算力、模型与安全议题密集，OpenAI/Anthropic叫停密码学研究的传闻引发关注；国际方面俄美乌会谈停滞、也门与巴基斯坦安全事件持续。社会与产业层面，珠海航展、C919订单、小米新机与内存涨价等构成关注点。",
+  "items": [
+    {
+      "topic": "中央政治局会议定调明年经济与货币政策",
+      "importance": 92,
+      "category": "财经/市场",
+      "overview": "多家媒体报道中央政治局会议定调明年经济工作，释放更加积极有效的稳房稳股信号，并明确明年货币政策取向；同期中央召开党外人士座谈会，习近平主持并发表重要讲话。",
+      "why": "这是年度最高层级的宏观政策定调，直接影响财政、货币、房地产与资本市场预期。",
+      "implication": "意味着明年政策组合更强调稳增长与稳预期，市场对降准降息、地产托底和股市维稳的预期升温。",
+      "next": "关注中央经济工作会议的具体部署及货币政策工具落地节奏。",
+      "sources": [
+        {
+          "title": "习近平主持党外人士座谈会",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E4%B8%BB%E6%8C%81%E5%85%9A%E5%A4%96%E4%BA%BA%E5%A3%AB%E5%BA%A7%E8%B0%88%E4%BC%9A&sa=fyb_news"
+        },
+        {
+          "title": "中央定调2027年经济 释放重要信号",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%832027%E5%B9%B4%E7%BB%8F%E6%B5%8E+%E9%87%8A%E6%94%BE%E9%87%8D%E8%A6%81%E4%BF%A1%E5%8F%B7&sa=fyb_news"
+        },
+        {
+          "title": "征求对经济工作的意见和建议 中共中央召开党外人士座谈会 习近平主持并发表重要讲话 李强通报有关情况　王沪宁蔡奇丁薛祥出席",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261207A08MIV00"
+        },
+        {
+          "title": "中央最新部署，有力信号",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261207A0BXM500"
+        },
+        {
+          "title": "稳房稳股，政治局会议定调更加“积极有效”",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261207A0A5XR00"
+        },
+        {
+          "title": "定调明年经济工作，中央政治局会议释放有力信号",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDJ68MG9053469LG.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "宏观政策",
+        "货币政策",
+        "资本市场"
+      ],
+      "rank": 1,
+      "tier": "S"
+    },
+    {
+      "topic": "AI巨头被曝叫停密码学研究并撤回模型",
+      "importance": 85,
+      "category": "科技/AI",
+      "overview": "36氪等报道称OpenAI、Anthropic被曝叫停密码学研究，最强模型被紧急撤回；同时有报道称AI巨头联合声明找到加密算法漏洞，蚂蚁数科开源高安全零知识证明虚拟机。",
+      "why": "若属实，意味着前沿模型能力已触及密码学安全边界，牵动整个信息安全体系。",
+      "implication": "可能加速抗AI攻击的密码学升级与合规审查，也引发对AI能力管控边界的讨论。",
+      "next": "关注相关公司官方回应与论文、模型撤回的核实情况。",
+      "sources": [
+        {
+          "title": "突发！OpenAI、Anthropic被曝叫停密码学研究，最强模型已被紧急撤回",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4101424672802050"
+        },
+        {
+          "title": "突发！OpenAI、Anthropic被曝叫停密码学研究，最强模型已被紧急撤回",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4101424672802050"
+        },
+        {
+          "title": "传统密码算法受 AI 冲击，蚂蚁数科开源高安全零知识证明虚拟机",
+          "source": "自然学科/计算机 / 互联网 / 软件",
+          "url": "https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu?utm_source=rss&utm_medium=article"
+        },
+        {
+          "title": "AI 巨头联合声明：找到加密算法漏洞；华为何刚：鸿蒙设备破亿是全新起点；贾斯汀·比伯推有线耳机，25 美元",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/374941"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI安全",
+        "密码学",
+        "模型管控"
+      ],
+      "rank": 2,
+      "tier": "S"
+    },
+    {
+      "topic": "美股拟推23小时交易制度",
+      "importance": 78,
+      "category": "财经/市场",
+      "overview": "知乎与头条热议美股进入23小时交易时代，与A股将重合3.5小时；同期美股纳指低开、英伟达与特斯拉大跌。",
+      "why": "交易时长变革将重塑全球投资者作息、流动性与跨市场套利结构。",
+      "implication": "对A股投资者意味着更长的盯盘与风险管理窗口，也可能加剧波动传导。",
+      "next": "关注交易所正式方案与券商系统改造进度。",
+      "sources": [
+        {
+          "title": "美股进入「23 小时交易」时代，与 A 股将重合 3.5 小时，对投资者来说意味着什么？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2113199512382615940"
+        },
+        {
+          "title": "美股为何要改成23小时交易制度",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716554598151884324/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716554598151884324%22%2C%22hot_board_impr_id%22%3A%2220261207235913FC10B138202B24F98976%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BE%8E%E8%82%A1%E4%B8%BA%E4%BD%95%E8%A6%81%E6%94%B9%E6%88%9023%E5%B0%8F%E6%97%B6%E4%BA%A4%E6%98%93%E5%88%B6%E5%BA%A6%22%7D&rank=&style_id=40132&topic_id=7716554598151884324"
+        },
+        {
+          "title": "美股纳指低开1.4%，英伟达跌超6%，特斯拉跌超11%。 美股三大指数涨跌不一，道琼斯指数涨0.08%，标普500指数跌0.65%，纳斯达克综合指数跌1.36%。芯片股集体下挫，闪迪跌超8%，美光科技、英伟达跌超6%，AMD、西部数据、希捷",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1303431.html"
+        },
+        {
+          "title": "美股开盘：美股三大指数涨跌不一。 美股三大指数涨跌不一，标普500指数跌0.53%，道指涨0.13%，纳指跌1.17%。大型科技股方面，Meta涨3.04%，谷歌A涨2.08%，微软涨1.11%，苹果涨1.02%，SpaceX跌2.36%，",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1303430.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "美股",
+        "交易制度",
+        "跨境投资"
+      ],
+      "rank": 3,
+      "tier": "S"
+    },
+    {
+      "topic": "珠海航展：歼10女飞行员纪念与大国重器亮相",
+      "importance": 76,
+      "category": "军事/安全",
+      "overview": "珠海航展相关话题持续霸榜，天山发动机首次亮相引发涡扇15猜测，月球正背面月壤同框展出，福建舰航母三件套通场，C919签下合计210架订单；同时首位歼10女飞行员余旭牺牲十周年被纪念。",
+      "why": "航展集中展示国防与航空工业成果，兼具军事信号与产业订单意义。",
+      "implication": "体现装备自主化与商业航空订单双线推进，也强化公众国防关注。",
+      "next": "关注天山发动机官方参数披露与C919交付节奏。",
+      "sources": [
+        {
+          "title": "如何看待 2026 珠海航展上首次亮相的天山发动机？该发动机是否就是传说中的涡扇 15？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2112124949766971485"
+        },
+        {
+          "title": "珠海第十六届中国航展",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%8F%A0%E6%B5%B7%E7%AC%AC%E5%8D%81%E5%85%AD%E5%B1%8A%E4%B8%AD%E5%9B%BD%E8%88%AA%E5%B1%95&rankType=1"
+        },
+        {
+          "title": "首位歼10女飞行员余旭牺牲十周年",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A6%96%E4%BD%8D%E6%AD%BC10%E5%A5%B3%E9%A3%9E%E8%A1%8C%E5%91%98%E4%BD%99%E6%97%AD%E7%89%BA%E7%89%B2%E5%8D%81%E5%91%A8%E5%B9%B4&rankType=1"
+        },
+        {
+          "title": "全球唯一！月球正背面月壤同框航展",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/article/7716430447818949120"
+        },
+        {
+          "title": "C919大飞机签下合计210架订单",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7715734943304892452/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715734943304892452%22%2C%22hot_board_impr_id%22%3A%2220261207235913FC10B138202B24F98976%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22C919%E5%A4%A7%E9%A3%9E%E6%9C%BA%E7%AD%BE%E4%B8%8B%E5%90%88%E8%AE%A1210%E6%9E%B6%E8%AE%A2%E5%8D%95%22%7D&rank=&style_id=40132&topic_id=7715734943304892452"
+        },
+        {
+          "title": "利剑出鞘！福建舰“航母三件套”依次通场",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261207A08E5R00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "航展",
+        "航空工业",
+        "国防"
+      ],
+      "rank": 4,
+      "tier": "A"
+    },
+    {
+      "topic": "俄美乌三方会谈停滞与俄中将关注中国武器",
+      "importance": 74,
+      "category": "国际/时政",
+      "overview": "俄总统新闻秘书称俄美乌三方会谈进程陷入停滞，新年新一轮会谈未达成协议；同时俄中将盯中国武器40分钟引发热议，中俄将举行第二十一轮战略安全磋商。",
+      "why": "乌克兰问题谈判停滞影响欧洲安全格局，中俄军事互动牵动地缘平衡。",
+      "implication": "短期停火前景不明，大国博弈与军贸关注度上升。",
+      "next": "关注新一轮磋商时间表与战场态势变化。",
+      "sources": [
+        {
+          "title": "俄中将盯中国武器40分钟",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%BF%84%E4%B8%AD%E5%B0%86%E7%9B%AF%E4%B8%AD%E5%9B%BD%E6%AD%A6%E5%99%A840%E5%88%86%E9%92%9F&sa=fyb_news"
+        },
+        {
+          "title": "俄中将盯中国武器40分钟",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716519176030913034/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716519176030913034%22%2C%22hot_board_impr_id%22%3A%2220261207235913FC10B138202B24F98976%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BF%84%E4%B8%AD%E5%B0%86%E7%9B%AF%E4%B8%AD%E5%9B%BD%E6%AD%A6%E5%99%A840%E5%88%86%E9%92%9F%22%7D&rank=&style_id=40132&topic_id=7716519176030913034"
+        },
+        {
+          "title": "中俄将举行第二十一轮战略安全磋商",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDJ4FJJH0534A4SC.html"
+        },
+        {
+          "title": "俄总统新闻秘书说俄美乌三方会谈进程已陷入停滞，关于在新年到来前举行新一轮三方会谈的事宜，目前尚未达成协议。 俄罗斯总统新闻秘书佩斯科夫7日在例行记者会上说，为解决乌克兰问题而举行的俄美乌三方会谈进程已陷入停滞，关于在新年到来前举行新一轮三方",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1303436.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "俄乌",
+        "地缘政治",
+        "中俄"
+      ],
+      "rank": 5,
+      "tier": "A"
+    },
+    {
+      "topic": "纽约地铁亚裔乘客遇袭身亡引发政治反应",
+      "importance": 70,
+      "category": "社会/民生",
+      "overview": "纽约地铁再发生命案，一名华人厨师遇袭身亡，特朗普喊话称可帮助纽约摆脱犯罪，相关话题在中美平台高热。",
+      "why": "公共安全与族裔安全问题叠加美国政治表态，具有跨境舆论影响。",
+      "implication": "可能推动纽约治安政策讨论，也影响在美华人安全感与舆论走向。",
+      "next": "关注案件调查进展与当地治安措施。",
+      "sources": [
+        {
+          "title": "纽约地铁又发生一起命案",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E5%8F%88%E5%8F%91%E7%94%9F%E4%B8%80%E8%B5%B7%E5%91%BD%E6%A1%88"
+        },
+        {
+          "title": "又一亚裔乘客纽约地铁遇袭 民众奔逃",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%8F%88%E4%B8%80%E4%BA%9A%E8%A3%94%E4%B9%98%E5%AE%A2%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E9%81%87%E8%A2%AD+%E6%B0%91%E4%BC%97%E5%A5%94%E9%80%83&sa=fyb_news"
+        },
+        {
+          "title": "纽约地铁又一起命案",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E5%8F%88%E4%B8%80%E8%B5%B7%E5%91%BD%E6%A1%88&sa=fyb_news"
+        },
+        {
+          "title": "华人厨师在纽约地铁遇袭身亡后，特朗普喊话称可帮助纽约摆脱犯罪，释放了什么信号？这是在避重就轻吗？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2113205883715055769"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "公共安全",
+        "美国社会",
+        "华人"
+      ],
+      "rank": 6,
+      "tier": "B"
+    },
+    {
+      "topic": "小米18定档与内存涨价推高手机价格",
+      "importance": 66,
+      "category": "科技/AI",
+      "overview": "小米18定档12月10日发布，搭载新一代骁龙8至尊版与双2亿徕卡影像；卢伟冰称内存涨价远未结束，手机价格还会继续上涨。",
+      "why": "存储涨价正传导至终端定价，影响消费电子成本与换机需求。",
+      "implication": "旗舰机价格上行压力增大，供应链成本成为行业共同挑战。",
+      "next": "关注发布会定价与内存现货价格走势。",
+      "sources": [
+        {
+          "title": "小米18定档12月10日发布",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B318%E5%AE%9A%E6%A1%A312%E6%9C%8810%E6%97%A5%E5%8F%91%E5%B8%83"
+        },
+        {
+          "title": "小米卢伟冰：内存涨价远未结束，手机价格还会继续上涨",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1037999.htm"
+        },
+        {
+          "title": "小米 18 手机新色「碎冰紫」官图发布，卢伟冰称其为绝美标准版旗舰",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1037870.htm"
+        },
+        {
+          "title": "小米 18 手机定档 12 月 10 日发布：搭载高通第六代骁龙 8 至尊版处理器，双 2 亿徕卡影像",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1037825.htm"
+        },
+        {
+          "title": "卢伟冰谈小米 18 新机：不是一台 Pro 级的标准版，而是一台“标准版 Pro”",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1037846.htm"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "消费电子",
+        "存储涨价",
+        "小米"
+      ],
+      "rank": 7,
+      "tier": "B"
+    },
+    {
+      "topic": "多地推住房以旧换新与稳楼市政策加码",
+      "importance": 64,
+      "category": "财经/市场",
+      "overview": "多地加码住房以旧换新，政治局会议定调稳房稳股更加积极有效，50万亿存款到期流向受关注。",
+      "why": "房地产与居民资产配置是内需修复的关键变量。",
+      "implication": "政策托底有助于改善置换链条，但效果取决于居民收入与房价预期。",
+      "next": "关注地方细则落地与存款搬家数据。",
+      "sources": [
+        {
+          "title": "50万亿存款将到期钱会流向哪里",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716530330659720714/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716530330659720714%22%2C%22hot_board_impr_id%22%3A%2220261207235913FC10B138202B24F98976%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2250%E4%B8%87%E4%BA%BF%E5%AD%98%E6%AC%BE%E5%B0%86%E5%88%B0%E6%9C%9F%E9%92%B1%E4%BC%9A%E6%B5%81%E5%90%91%E5%93%AA%E9%87%8C%22%7D&rank=&style_id=40132&topic_id=7716530330659720714"
+        },
+        {
+          "title": "多地加码住房以旧换新",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261207A0CEU600"
+        },
+        {
+          "title": "稳房稳股，政治局会议定调更加“积极有效”",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261207A0A5XR00"
+        },
+        {
+          "title": "定调明年经济工作，中央政治局会议释放有力信号",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDJ68MG9053469LG.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "房地产",
+        "以旧换新",
+        "居民资产"
+      ],
+      "rank": 8,
+      "tier": "B"
+    },
+    {
+      "topic": "AI算力饥渴与国产算力生态突破",
+      "importance": 62,
+      "category": "科技/AI",
+      "overview": "字节、腾讯、阿里等陷入算力饥渴，马斯克急租GPU，摩尔线程交付2万卡全功能GPU刷新单体纪录，中科院提出20个人工智能基础科学问题。",
+      "why": "算力供给已成为大模型竞争与产业落地的核心瓶颈。",
+      "implication": "国产GPU与生态适配迎来窗口期，但软件栈与互联仍是短板。",
+      "next": "关注国产算力集群交付与模型训练效率数据。",
+      "sources": [
+        {
+          "title": "字节腾讯阿里等公司陷入算力饥渴，背后的原因是什么？国产算力生态还需要突破哪些技术瓶颈？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2113195573767698063"
+        },
+        {
+          "title": "8点1氪丨法拉第未来被纳斯达克通知退市；VOGUE回应“求职大学生被挂”；摩尔线程交付2万卡全功能GPU刷新单体纪录",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4101394815992833"
+        },
+        {
+          "title": "马斯克罕见急租GPU，坐拥大集群，Grok却要找外援",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4100645168448514"
+        },
+        {
+          "title": "8点1氪丨法拉第未来被纳斯达克通知退市；VOGUE回应“求职大学生被挂”；摩尔线程交付2万卡全功能GPU刷新单体纪录",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4101394815992833"
+        },
+        {
+          "title": "马斯克罕见急租GPU，坐拥大集群，Grok却要找外援",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4100645168448514"
+        },
+        {
+          "title": "中科院提出20个人工智能基础科学问题 瞄准通用AI底层理论 - 新浪网",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE13cHBTZWhwZTl1TlpQMnQzLWw4WXF1N0xZUnZoY2pybjcyR2N0aWFpdFFJSEdHeU9idWVqQ05Pd2Z6S0pkZVlCNTZoU19CemVZbkZOWlA5a01PQzJWN0JDTzVOeXZrX0Yybi1fSkpVMGNSdw?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "算力",
+        "国产GPU",
+        "大模型"
+      ],
+      "rank": 9,
+      "tier": "B"
+    },
+    {
+      "topic": "也门萨那爆炸与巴基斯坦恐袭谴责",
+      "importance": 60,
+      "category": "国际/时政",
+      "overview": "也门首都萨那传出巨大爆炸声与战机飞越，中方强烈谴责巴基斯坦恐袭事件。",
+      "why": "中东与南亚安全形势直接影响地区稳定与中国海外利益。",
+      "implication": "冲突外溢风险仍存，反恐与撤侨安全议题受关注。",
+      "next": "关注胡塞武装动向与巴方调查结果。",
+      "sources": [
+        {
+          "title": "中方强烈谴责巴基斯坦恐袭事件",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716460969904538162/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716460969904538162%22%2C%22hot_board_impr_id%22%3A%2220261207235913FC10B138202B24F98976%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E6%96%B9%E5%BC%BA%E7%83%88%E8%B0%B4%E8%B4%A3%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E6%81%90%E8%A2%AD%E4%BA%8B%E4%BB%B6%22%7D&rank=&style_id=40132&topic_id=7716460969904538162"
+        },
+        {
+          "title": "也门首都，传出巨大爆炸声。 据央视新闻，当地时间7日下午，总台报道员在也门首都萨那听到战斗机飞过的声音和至少两次巨大爆炸声。 2014年，胡塞武装夺取萨那，也门政府被迫迁至南部城市亚丁。2015年，沙特主导的多国联军介入也门冲突，支持也门政",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1303429.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中东",
+        "反恐",
+        "海外安全"
+      ],
+      "rank": 10,
+      "tier": "B"
+    }
+  ],
+  "date": "2026-12-07",
+  "updatedAt": "2026-12-07T16:00:54.154Z",
+  "fingerprint": "aa81306494c6f40a",
+  "stale": false
+}

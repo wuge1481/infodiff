@@ -1,34 +1,34 @@
 {
-  "summary": "本周信息焦点集中在重大公共安全事件、AI与加密安全冲击以及国内民生政策落地三条主线。沈海高速隧道火灾与小林制药保健品致死通报构成最严重的人员伤亡议题；OpenAI与Anthropic联合披露加密算法缺陷、谷歌淘汰P-256证书，显示AI正直接冲击互联网安全底座。国内方面，护学岗、免试就近入学、物业费判例等民生政策密集释放，生育支持与高铁、航展等进展亦受关注。",
+  "summary": "本周信息焦点集中在重大公共安全事件、AI与加密安全冲击、宏观政策定调三条主线。沈海高速隧道火灾与俄罗斯核中心事故、小林制药通报构成高致死性安全议题；OpenAI与Anthropic相关加密缺陷声明及后续撤回传闻持续发酵；中央政治局会议定调明年经济与货币政策，稳房稳股信号明确。",
   "items": [
     {
-      "topic": "沈海高速宁德福鼎隧道火灾致26人死亡",
+      "topic": "沈海高速隧道火灾致26人死亡",
       "importance": 95,
       "category": "社会/民生",
-      "overview": "沈海高速宁德福鼎段吉坑隧道内发生交通事故并起火，货车车轮起火引燃车载编织袋产生大量浓烟，事故已致26人死亡，涉事货车司机已被控制，现场监控曝光，亲历大巴司机发声。",
-      "why": "这是本周伤亡最严重的公共安全事件，直接暴露隧道交通事故的次生火灾与浓烟风险。",
-      "implication": "事件将推动对隧道消防设施、货运装载规范与应急处置流程的审视，相关责任认定与舆情持续发酵。",
-      "next": "关注官方事故调查结论、责任追究进展及隧道安全整治措施。",
+      "overview": "沈海高速宁德福鼎段吉坑隧道内发生交通事故并起火，货车车轮起火引燃车载编织袋产生大量浓烟，事故已致26人死亡，涉事货车司机已被控制，亲历大巴司机发声。",
+      "why": "单起事故造成26人死亡，属特别重大公共安全事件，直接暴露隧道火灾应急与货运安全管理短板。",
+      "implication": "预计引发全国隧道消防、危货运输与事故追责的集中排查，公众对高速隧道逃生设施关注度上升。",
+      "next": "关注官方事故调查报告、责任认定及隧道安全整治措施落地情况。",
       "sources": [
         {
-          "title": "中国展示月壤全家福",
+          "title": "小米18定档12月10日发布",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E5%B1%95%E7%A4%BA%E6%9C%88%E5%A3%A4%E5%85%A8%E5%AE%B6%E7%A6%8F"
+          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B318%E5%AE%9A%E6%A1%A312%E6%9C%8810%E6%97%A5%E5%8F%91%E5%B8%83"
         },
         {
-          "title": "王楚钦倒地爆冲救球",
+          "title": "纽约地铁又一起命案",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%80%92%E5%9C%B0%E7%88%86%E5%86%B2%E6%95%91%E7%90%83&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E5%8F%88%E4%B8%80%E8%B5%B7%E5%91%BD%E6%A1%88&sa=fyb_news"
         },
         {
-          "title": "沈海高速吉坑隧道车祸，货车车轮起火引燃车载编织袋，造成大量浓烟，轮胎起火可能原因是啥？暴露出哪些问题？",
+          "title": "华人厨师在纽约地铁遇袭身亡后，特朗普喊话称可帮助纽约摆脱犯罪，释放了什么信号？这是在避重就轻吗？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2112573170251329924"
+          "url": "https://www.zhihu.com/question/2113205883715055769"
         },
         {
-          "title": "公安部原副部长孟庆丰被查 曾领导\"猎狐行动\"",
+          "title": "定调明年经济工作，中央政治局会议释放有力信号",
           "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDFS5FFD0534A4SC.html"
+          "url": "https://www.163.com/dy/article/LDJ68MG9053469LG.html"
         }
       ],
       "insufficient": false,
@@ -41,30 +41,35 @@
       "tier": "S"
     },
     {
-      "topic": "小林制药问题保健品致死通报达数百件",
+      "topic": "中央政治局会议定调明年经济与货币政策",
       "importance": 92,
-      "category": "健康/科学",
-      "overview": "微博与快手热搜显示，小林制药毒保健品已致数百人死亡，公司收到430件死亡相关通报。",
-      "why": "涉及数百人死亡的保健品安全事件，是本周最严重的健康产品风险议题。",
-      "implication": "将加剧公众对保健品监管与企业质量控制的质疑，可能推动相关产品召回与监管收紧；具体因果与数字仍需以官方通报为准。",
-      "next": "关注公司回应、监管机构调查结论及死亡通报的核验情况。",
+      "category": "财经/市场",
+      "overview": "多家媒体报道中央政治局会议定调明年经济工作，释放更加积极有效的稳房稳股信号并明确明年货币政策取向；同期中央召开党外人士座谈会。",
+      "why": "年末最高层会议直接决定次年宏观政策基调，是判断财政、货币与楼市股市走向的核心依据。",
+      "implication": "稳增长信号强化，市场对降准降息、地产托底与资本市场支持政策预期升温。",
+      "next": "关注中央经济工作会议具体部署及后续货币政策操作。",
       "sources": [
         {
-          "title": "中国展示月壤全家福",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E5%B1%95%E7%A4%BA%E6%9C%88%E5%A3%A4%E5%85%A8%E5%AE%B6%E7%A6%8F"
+          "title": "纽约地铁又一起命案",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E5%8F%88%E4%B8%80%E8%B5%B7%E5%91%BD%E6%A1%88&sa=fyb_news"
         },
         {
-          "title": "万吨大驱珠海舰的硬核细节",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%87%E5%90%A8%E5%A4%A7%E9%A9%B1%E7%8F%A0%E6%B5%B7%E8%88%B0%E7%9A%84%E7%A1%AC%E6%A0%B8%E7%BB%86%E8%8A%82&rankType=1"
+          "title": "稳房稳股，政治局会议定调更加“积极有效”",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261207A0A5XR00"
+        },
+        {
+          "title": "定调明年经济工作，中央政治局会议释放有力信号",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDJ68MG9053469LG.html"
         }
       ],
       "insufficient": false,
       "tags": [
-        "保健品安全",
-        "企业责任",
-        "公共卫生"
+        "宏观政策",
+        "货币政策",
+        "稳楼市"
       ],
       "rank": 2,
       "tier": "S"
@@ -73,59 +78,93 @@
       "topic": "OpenAI与Anthropic称新模型发现互联网加密算法重大缺陷",
       "importance": 92,
       "category": "科技/AI",
-      "overview": "OpenAI与Anthropic联合声明称，尚未发布的新模型发现互联网加密算法的底层数学弱点，并强烈支持加快转向后量子密码学，讨论称P-256等算法可能已不安全。",
-      "why": "若属实，意味着主流加密体系可能面临被AI辅助攻破的风险，影响范围覆盖整个互联网基础设施。",
-      "implication": "将加速后量子密码迁移与安全标准更新，也可能引发对AI能力边界的监管讨论；具体技术细节需核验原始声明。",
-      "next": "关注密码学界对声明的验证、P-256等算法的处置方案及后量子迁移时间表。",
+      "overview": "OpenAI与Anthropic联合声明称尚未发布的新模型发现互联网加密算法底层数学弱点，支持加快转向后量子密码学；随后有报道称两家巨头叫停密码学研究并紧急撤回最强模型。",
+      "why": "若主流加密算法被AI辅助攻破，将动摇互联网信任根基，涉及金融、政务与个人数据安全。",
+      "implication": "后量子密码迁移紧迫性上升，AI安全能力与开源管控之争同步激化，相关传闻仍需核验。",
+      "next": "关注官方技术披露、P-256等算法安全性验证及后量子密码标准迁移时间表。",
       "sources": [
         {
-          "title": "OpenAI、Anthropic再联发声明：新模型发现重大密码学缺陷",
+          "title": "突发！OpenAI、Anthropic被曝叫停密码学研究，最强模型已被紧急撤回",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4100074339714049"
+          "url": "https://www.36kr.com/p/4101424672802050"
         },
         {
-          "title": "马航 MH370 航班搜寻今日重启，12 年仍未找到残骸",
+          "title": "卢伟冰谈小米 18 新机：不是一台 Pro 级的标准版，而是一台“标准版 Pro”",
           "source": "IT之家",
-          "url": "https://m.ithome.com/html/1037587.htm"
+          "url": "https://m.ithome.com/html/1037846.htm"
         },
         {
           "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
           "source": "Hacker News",
           "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
+        },
+        {
+          "title": "AI 巨头联合声明：找到加密算法漏洞；华为何刚：鸿蒙设备破亿是全新起点；贾斯汀·比伯推有线耳机，25 美元",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/374941"
         }
       ],
       "insufficient": false,
       "tags": [
-        "加密安全",
-        "后量子密码",
-        "AI风险"
+        "AI安全",
+        "加密算法",
+        "后量子密码"
       ],
       "rank": 3,
       "tier": "S"
+    },
+    {
+      "topic": "小林制药问题保健品致死通报达数百件",
+      "importance": 90,
+      "category": "健康/科学",
+      "overview": "微博与快手热搜显示，小林制药毒保健品已致数百人死亡，公司收到430件死亡相关通报。",
+      "why": "涉及跨国药企保健品致死的规模化健康事件，关乎消费者用药安全与监管有效性。",
+      "implication": "若通报数据属实，将引发对保健品审批、不良反应监测与跨境召回机制的系统性质疑。",
+      "next": "现有材料不足，需核验原文；关注官方通报数据、死因关联认定及监管处置。",
+      "sources": [
+        {
+          "title": "小米18定档12月10日发布",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B318%E5%AE%9A%E6%A1%A312%E6%9C%8810%E6%97%A5%E5%8F%91%E5%B8%83"
+        },
+        {
+          "title": "首位歼10女飞行员余旭牺牲十周年",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A6%96%E4%BD%8D%E6%AD%BC10%E5%A5%B3%E9%A3%9E%E8%A1%8C%E5%91%98%E4%BD%99%E6%97%AD%E7%89%BA%E7%89%B2%E5%8D%81%E5%91%A8%E5%B9%B4&rankType=1"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "保健品安全",
+        "企业责任",
+        "公共卫生"
+      ],
+      "rank": 4,
+      "tier": "A"
     },
     {
       "topic": "俄罗斯核中心严重意外致5人死亡",
       "importance": 85,
       "category": "军事/安全",
       "overview": "热搜与知乎热榜显示，俄罗斯一处核中心发生“严重意外”，造成5名工作人员死亡。",
-      "why": "核设施事故涉及辐射与核安全，具有跨国影响潜力。",
-      "implication": "事件可能引发对俄核设施运维安全的关注，并波及核能合作与周边环境监测；事故性质与是否涉及泄漏现有材料不足，需核验原文。",
-      "next": "关注俄方官方通报、是否发生放射性泄漏及国际原子能机构反应。",
+      "why": "核设施事故涉及辐射安全与地区稳定，任何伤亡事件都具有高度敏感性。",
+      "implication": "可能影响俄核项目进度与国际核安全讨论，事故性质与辐射泄漏情况尚待确认。",
+      "next": "现有材料不足，需核验原文；关注俄方官方说明及是否有辐射影响。",
       "sources": [
         {
-          "title": "王楚钦倒地爆冲救球",
+          "title": "纽约地铁又一起命案",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%80%92%E5%9C%B0%E7%88%86%E5%86%B2%E6%95%91%E7%90%83&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E5%8F%88%E4%B8%80%E8%B5%B7%E5%91%BD%E6%A1%88&sa=fyb_news"
         },
         {
-          "title": "沈海高速吉坑隧道车祸，货车车轮起火引燃车载编织袋，造成大量浓烟，轮胎起火可能原因是啥？暴露出哪些问题？",
+          "title": "华人厨师在纽约地铁遇袭身亡后，特朗普喊话称可帮助纽约摆脱犯罪，释放了什么信号？这是在避重就轻吗？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2112573170251329924"
+          "url": "https://www.zhihu.com/question/2113205883715055769"
         },
         {
-          "title": "万吨大驱珠海舰的硬核细节",
+          "title": "首位歼10女飞行员余旭牺牲十周年",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%87%E5%90%A8%E5%A4%A7%E9%A9%B1%E7%8F%A0%E6%B5%B7%E8%88%B0%E7%9A%84%E7%A1%AC%E6%A0%B8%E7%BB%86%E8%8A%82&rankType=1"
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A6%96%E4%BD%8D%E6%AD%BC10%E5%A5%B3%E9%A3%9E%E8%A1%8C%E5%91%98%E4%BD%99%E6%97%AD%E7%89%BA%E7%89%B2%E5%8D%81%E5%91%A8%E5%B9%B4&rankType=1"
         }
       ],
       "insufficient": false,
@@ -134,35 +173,6 @@
         "俄罗斯",
         "事故"
       ],
-      "rank": 4,
-      "tier": "A"
-    },
-    {
-      "topic": "DeepSeek发布开源AI风险管控文件",
-      "importance": 82,
-      "category": "科技/AI",
-      "overview": "DeepSeek明确高危领域达标模型若无充足安全缓冲证据将停止开源，并发布开源AI风险管控文件，引发对开源大模型安全落地难点的讨论。",
-      "why": "头部开源模型厂商首次以文件形式设定开源安全门槛，可能改变开源大模型的发布惯例。",
-      "implication": "将推动开源社区形成安全评估共识，也可能加剧开源与闭源路线的分化。",
-      "next": "关注其他厂商是否跟进、具体达标标准及对开源生态的实际约束力。",
-      "sources": [
-        {
-          "title": "沈海高速吉坑隧道车祸，货车车轮起火引燃车载编织袋，造成大量浓烟，轮胎起火可能原因是啥？暴露出哪些问题？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2112573170251329924"
-        },
-        {
-          "title": "苹果折叠屏手机问题持续，维修零件短缺；DeepSeek 开源昇腾生产级推理代码；「手搓」入选年度流行语｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/374816"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "开源大模型",
-        "AI安全",
-        "DeepSeek"
-      ],
       "rank": 5,
       "tier": "A"
     },
@@ -170,15 +180,15 @@
       "topic": "黄仁勋听证会风波与美议员施压英伟达",
       "importance": 80,
       "category": "科技/AI",
-      "overview": "多平台热传黄仁勋听证会相关消息，包括美议员威胁“这只是开始”、听证会提问离谱、手写笔记曝光，以及其承认与高管存在婚外情等报道。",
-      "why": "英伟达处于AI芯片供应链核心，听证会风波牵动美方对华芯片政策与公司治理形象。",
-      "implication": "可能影响英伟达在美监管环境与市场信心，个人丑闻亦对品牌形成压力；部分细节属媒体转述，需核验原始报道。",
-      "next": "关注听证会后续立法动向、英伟达官方回应及对华出口政策变化。",
+      "overview": "多平台热传黄仁勋听证会相关消息，包括美议员威胁“这只是开始”、提问离谱、手写笔记曝光，以及其承认与高管存在婚外情等报道。",
+      "why": "英伟达处于AI芯片出口管制与地缘博弈中心，高管个人风波与国会施压叠加影响公司治理形象。",
+      "implication": "美方对华芯片政策压力可能进一步传导至企业，个人争议或削弱其公共沟通空间。",
+      "next": "关注听证会后续立法动向及英伟达对相关报道的回应。",
       "sources": [
         {
-          "title": "中国展示月壤全家福",
+          "title": "小米18定档12月10日发布",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E5%B1%95%E7%A4%BA%E6%9C%88%E5%A3%A4%E5%85%A8%E5%AE%B6%E7%A6%8F"
+          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B318%E5%AE%9A%E6%A1%A312%E6%9C%8810%E6%97%A5%E5%8F%91%E5%B8%83"
         },
         {
           "title": "南天门计划科幻战机亮相航展",
@@ -186,153 +196,168 @@
           "url": "https://search.bilibili.com/all?keyword=%E5%8D%97%E5%A4%A9%E9%97%A8%E8%AE%A1%E5%88%92%E7%A7%91%E5%B9%BB%E6%88%98%E6%9C%BA%E4%BA%AE%E7%9B%B8%E8%88%AA%E5%B1%95"
         },
         {
-          "title": "四川舰做好入列准备意味着什么",
+          "title": "50万亿存款将到期钱会流向哪里",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716139498865692202/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716139498865692202%22%2C%22hot_board_impr_id%22%3A%2220261206220218FDC73575A76B89820EB5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9B%9B%E5%B7%9D%E8%88%B0%E5%81%9A%E5%A5%BD%E5%85%A5%E5%88%97%E5%87%86%E5%A4%87%E6%84%8F%E5%91%B3%E7%9D%80%E4%BB%80%E4%B9%88%22%7D&rank=&style_id=40132&topic_id=7716139498865692202"
+          "url": "https://www.toutiao.com/trending/7716530330659720714/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716530330659720714%22%2C%22hot_board_impr_id%22%3A%2220261207235913FC10B138202B24F98976%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2250%E4%B8%87%E4%BA%BF%E5%AD%98%E6%AC%BE%E5%B0%86%E5%88%B0%E6%9C%9F%E9%92%B1%E4%BC%9A%E6%B5%81%E5%90%91%E5%93%AA%E9%87%8C%22%7D&rank=&style_id=40132&topic_id=7716530330659720714"
         },
         {
-          "title": "马航 MH370 航班搜寻今日重启，12 年仍未找到残骸",
+          "title": "卢伟冰谈小米 18 新机：不是一台 Pro 级的标准版，而是一台“标准版 Pro”",
           "source": "IT之家",
-          "url": "https://m.ithome.com/html/1037587.htm"
+          "url": "https://m.ithome.com/html/1037846.htm"
         }
       ],
       "insufficient": false,
       "tags": [
         "英伟达",
-        "芯片政策",
-        "公司治理"
+        "芯片管制",
+        "听证会"
       ],
       "rank": 6,
       "tier": "B"
     },
     {
-      "topic": "谷歌淘汰P-256 CA证书引加密攻破猜测",
-      "importance": 80,
-      "category": "科技/AI",
-      "overview": "谷歌突然宣布淘汰P-256 CA证书，仅留三个多月迁移时间，社区猜测与AI发现加密漏洞有关，Hacker News上出现ECC P-256被攻破的传闻。",
-      "why": "主流科技公司紧急调整证书体系，若与加密弱点相关，将影响大量网站与服务的信任链。",
-      "implication": "短期将带来证书迁移压力，长期可能加速密码算法更新；攻破传闻尚未证实，需核验原文。",
-      "next": "关注谷歌官方说明、迁移进度及P-256安全性的权威评估。",
+      "topic": "美股拟推23小时交易制度",
+      "importance": 78,
+      "category": "财经/市场",
+      "overview": "知乎与头条热议美股进入23小时交易时代，与A股将重合3.5小时；同期美股纳指低开、英伟达与特斯拉大跌。",
+      "why": "交易时长变革将重塑全球资金交易节奏与跨市场联动，对A股投资者作息与流动性分配产生直接影响。",
+      "implication": "全球市场联动性增强，亚洲时段定价权与波动传导可能加剧。",
+      "next": "关注监管批准进度、券商系统改造及对A股交易制度的溢出讨论。",
       "sources": [
         {
-          "title": "沈海高速吉坑隧道车祸，货车车轮起火引燃车载编织袋，造成大量浓烟，轮胎起火可能原因是啥？暴露出哪些问题？",
+          "title": "华人厨师在纽约地铁遇袭身亡后，特朗普喊话称可帮助纽约摆脱犯罪，释放了什么信号？这是在避重就轻吗？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2112573170251329924"
+          "url": "https://www.zhihu.com/question/2113205883715055769"
         },
         {
-          "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
-          "source": "Hacker News",
-          "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
+          "title": "50万亿存款将到期钱会流向哪里",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716530330659720714/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716530330659720714%22%2C%22hot_board_impr_id%22%3A%2220261207235913FC10B138202B24F98976%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2250%E4%B8%87%E4%BA%BF%E5%AD%98%E6%AC%BE%E5%B0%86%E5%88%B0%E6%9C%9F%E9%92%B1%E4%BC%9A%E6%B5%81%E5%90%91%E5%93%AA%E9%87%8C%22%7D&rank=&style_id=40132&topic_id=7716530330659720714"
+        },
+        {
+          "title": "俄总统新闻秘书说俄美乌三方会谈进程已陷入停滞，关于在新年到来前举行新一轮三方会谈的事宜，目前尚未达成协议。 俄罗斯总统新闻秘书佩斯科夫7日在例行记者会上说，为解决乌克兰问题而举行的俄美乌三方会谈进程已陷入停滞，关于在新年到来前举行新一轮三方",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1303436.html"
         }
       ],
       "insufficient": false,
       "tags": [
-        "证书体系",
-        "加密算法",
-        "谷歌"
+        "美股",
+        "交易制度",
+        "全球市场"
       ],
       "rank": 7,
       "tier": "B"
     },
     {
-      "topic": "国乒混团世界杯8比1胜日本实现四连冠",
-      "importance": 80,
-      "category": "文娱/体育",
-      "overview": "2026年国际乒联混合团体世界杯决赛在成都举行，中国队8比1战胜日本队实现四连冠，孙颖莎3比0横扫张本美和，王楚钦2比1战胜张本智和。",
-      "why": "中日对决的高关注度赛事，四连冠具有标志性意义。",
-      "implication": "巩固国乒在混合团体项目的统治地位，提升主场赛事热度与项目影响力。",
-      "next": "关注后续单项赛事备战与主力队员状态。",
+      "topic": "珠海航展与海军装备集中亮相",
+      "importance": 76,
+      "category": "军事/安全",
+      "overview": "40国军方代表齐聚珠海航展，歼10女飞行员余旭牺牲十周年被纪念，天山发动机首次亮相，月球正背面月壤同框展出，福建舰航母三件套通场，C919签下合计210架订单，四川舰被报道做好入列准备。",
+      "why": "航展集中展示航空、航天与海军装备进展，兼具军事外交与产业订单双重意义。",
+      "implication": "国产装备对外军贸与产业链信心提升，海军入列节奏受关注。",
+      "next": "关注四川舰入列时间、发动机型号确认及C919订单交付进展。",
       "sources": [
         {
-          "title": "中国展示月壤全家福",
+          "title": "小米18定档12月10日发布",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E5%B1%95%E7%A4%BA%E6%9C%88%E5%A3%A4%E5%85%A8%E5%AE%B6%E7%A6%8F"
+          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B318%E5%AE%9A%E6%A1%A312%E6%9C%8810%E6%97%A5%E5%8F%91%E5%B8%83"
         },
         {
-          "title": "王楚钦倒地爆冲救球",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%80%92%E5%9C%B0%E7%88%86%E5%86%B2%E6%95%91%E7%90%83&sa=fyb_news"
+          "title": "华人厨师在纽约地铁遇袭身亡后，特朗普喊话称可帮助纽约摆脱犯罪，释放了什么信号？这是在避重就轻吗？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2113205883715055769"
+        },
+        {
+          "title": "首位歼10女飞行员余旭牺牲十周年",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A6%96%E4%BD%8D%E6%AD%BC10%E5%A5%B3%E9%A3%9E%E8%A1%8C%E5%91%98%E4%BD%99%E6%97%AD%E7%89%BA%E7%89%B2%E5%8D%81%E5%91%A8%E5%B9%B4&rankType=1"
+        },
+        {
+          "title": "50万亿存款将到期钱会流向哪里",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716530330659720714/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716530330659720714%22%2C%22hot_board_impr_id%22%3A%2220261207235913FC10B138202B24F98976%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2250%E4%B8%87%E4%BA%BF%E5%AD%98%E6%AC%BE%E5%B0%86%E5%88%B0%E6%9C%9F%E9%92%B1%E4%BC%9A%E6%B5%81%E5%90%91%E5%93%AA%E9%87%8C%22%7D&rank=&style_id=40132&topic_id=7716530330659720714"
         }
       ],
       "insufficient": false,
       "tags": [
-        "乒乓球",
-        "世界杯",
-        "中日对决"
+        "珠海航展",
+        "海军装备",
+        "大飞机"
       ],
       "rank": 8,
       "tier": "B"
     },
     {
-      "topic": "中小学幼儿园全面设置公安机关护学岗",
-      "importance": 76,
-      "category": "社会/民生",
-      "overview": "百度与今日头条热搜显示，中小学幼儿园将全面设置公安机关护学岗。",
-      "why": "这是涉及全国校园安全的制度化安排，覆盖面广、执行要求明确。",
-      "implication": "将提升上下学时段校园周边见警率与安全防护，但也对基层警力配置提出更高要求。",
-      "next": "关注各地实施细则、警力保障及实际运行效果。",
+      "topic": "纽约华人厨师地铁被围殴身亡案持续发酵",
+      "importance": 74,
+      "category": "国际/时政",
+      "overview": "42岁华人厨师在纽约地铁被未成年人围殴并踩踏气管后身亡，两名黑人少年将被控谋杀，12岁男孩“最多只关18个月”的表述引发热议，纽约市长与特朗普先后回应。",
+      "why": "案件叠加亚裔安全、未成年人刑责与治安政治化议题，在中美舆论场高度敏感。",
+      "implication": "可能推动纽约治安政策辩论与亚裔社区维权行动，案件审理走向受关注。",
+      "next": "关注检方指控调整、量刑争议及当地治安政策反应。",
       "sources": [
         {
-          "title": "王楚钦倒地爆冲救球",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%80%92%E5%9C%B0%E7%88%86%E5%86%B2%E6%95%91%E7%90%83&sa=fyb_news"
+          "title": "小米18定档12月10日发布",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B318%E5%AE%9A%E6%A1%A312%E6%9C%8810%E6%97%A5%E5%8F%91%E5%B8%83"
         },
         {
-          "title": "四川舰做好入列准备意味着什么",
+          "title": "纽约地铁又一起命案",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E5%8F%88%E4%B8%80%E8%B5%B7%E5%91%BD%E6%A1%88&sa=fyb_news"
+        },
+        {
+          "title": "定调明年经济工作，中央政治局会议释放有力信号",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDJ68MG9053469LG.html"
+        },
+        {
+          "title": "50万亿存款将到期钱会流向哪里",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716139498865692202/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716139498865692202%22%2C%22hot_board_impr_id%22%3A%2220261206220218FDC73575A76B89820EB5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9B%9B%E5%B7%9D%E8%88%B0%E5%81%9A%E5%A5%BD%E5%85%A5%E5%88%97%E5%87%86%E5%A4%87%E6%84%8F%E5%91%B3%E7%9D%80%E4%BB%80%E4%B9%88%22%7D&rank=&style_id=40132&topic_id=7716139498865692202"
+          "url": "https://www.toutiao.com/trending/7716530330659720714/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716530330659720714%22%2C%22hot_board_impr_id%22%3A%2220261207235913FC10B138202B24F98976%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2250%E4%B8%87%E4%BA%BF%E5%AD%98%E6%AC%BE%E5%B0%86%E5%88%B0%E6%9C%9F%E9%92%B1%E4%BC%9A%E6%B5%81%E5%90%91%E5%93%AA%E9%87%8C%22%7D&rank=&style_id=40132&topic_id=7716530330659720714"
         }
       ],
       "insufficient": false,
       "tags": [
-        "校园安全",
-        "护学岗",
-        "公共治理"
+        "亚裔安全",
+        "纽约治安",
+        "司法争议"
       ],
       "rank": 9,
       "tier": "B"
     },
     {
-      "topic": "纽约华人厨师地铁被围殴身亡案持续发酵",
-      "importance": 76,
-      "category": "国际/时政",
-      "overview": "42岁华人厨师在纽约地铁被未成年人围殴并踩踏气管后身亡，两名黑人少年将被控谋杀；后续报道称12岁男孩踩死受害者最多只关18个月，纽约市长作出回应，多方发声。",
-      "why": "案件涉及未成年人刑责、种族与华人安全议题，在中文舆论场持续高热。",
-      "implication": "可能加剧在美华人群体对人身安全的担忧，并引发对未成年人司法处置的讨论。",
-      "next": "关注案件起诉进展、量刑结果及当地治安应对措施。",
+      "topic": "DeepSeek发布开源AI风险管控文件",
+      "importance": 72,
+      "category": "科技/AI",
+      "overview": "DeepSeek明确高危领域达标模型若无充足安全缓冲证据将停止开源，并发布开源AI风险管控文件。",
+      "why": "头部开源模型厂商首次系统性设定开源安全门槛，关系开源生态与监管合规边界。",
+      "implication": "开源大模型“无条件开放”模式可能收紧，行业安全评估标准或加速形成。",
+      "next": "关注其他厂商跟进情况与监管层对开源模型安全要求的细化。",
       "sources": [
         {
-          "title": "中国展示月壤全家福",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E5%B1%95%E7%A4%BA%E6%9C%88%E5%A3%A4%E5%85%A8%E5%AE%B6%E7%A6%8F"
+          "title": "华人厨师在纽约地铁遇袭身亡后，特朗普喊话称可帮助纽约摆脱犯罪，释放了什么信号？这是在避重就轻吗？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2113205883715055769"
         },
         {
-          "title": "万吨大驱珠海舰的硬核细节",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%87%E5%90%A8%E5%A4%A7%E9%A9%B1%E7%8F%A0%E6%B5%B7%E8%88%B0%E7%9A%84%E7%A1%AC%E6%A0%B8%E7%BB%86%E8%8A%82&rankType=1"
-        },
-        {
-          "title": "四川舰做好入列准备意味着什么",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716139498865692202/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716139498865692202%22%2C%22hot_board_impr_id%22%3A%2220261206220218FDC73575A76B89820EB5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9B%9B%E5%B7%9D%E8%88%B0%E5%81%9A%E5%A5%BD%E5%85%A5%E5%88%97%E5%87%86%E5%A4%87%E6%84%8F%E5%91%B3%E7%9D%80%E4%BB%80%E4%B9%88%22%7D&rank=&style_id=40132&topic_id=7716139498865692202"
-        },
-        {
-          "title": "公安部原副部长孟庆丰被查 曾领导\"猎狐行动\"",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDFS5FFD0534A4SC.html"
+          "title": "AI 巨头联合声明：找到加密算法漏洞；华为何刚：鸿蒙设备破亿是全新起点；贾斯汀·比伯推有线耳机，25 美元",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/374941"
         }
       ],
       "insufficient": false,
       "tags": [
-        "华人安全",
-        "未成年人司法",
-        "纽约"
+        "开源模型",
+        "AI治理",
+        "安全管控"
       ],
       "rank": 10,
       "tier": "B"
     }
   ],
-  "weekEnd": "2026-12-06",
-  "updatedAt": "2026-12-06T14:04:02.518Z",
+  "weekEnd": "2026-12-07",
+  "updatedAt": "2026-12-07T16:01:05.617Z",
   "stale": false
 }
