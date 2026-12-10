@@ -1,0 +1,375 @@
+{
+  "summary": "本月信息焦点集中在三条主线：一是AI安全与加密风险，OpenAI与Anthropic联合声明称新模型发现互联网加密算法底层弱点，引发对P-256等算法安全性的连锁讨论；二是国内政治经济定调，中央政治局会议明确明年经济工作与稳房稳股信号；三是多起重大公共安全与社会事件，包括沈海高速隧道火灾致26人死亡、小林制药问题保健品致死通报达数百件、纽约华人厨师遇害案持续发酵。此外，珠海航展、美联储加息、字节跳动押注AI等亦构成重要节点。",
+  "items": [
+    {
+      "topic": "沈海高速宁德福鼎隧道火灾致26人死亡",
+      "importance": 95,
+      "category": "社会/民生",
+      "overview": "沈海高速宁德福鼎段吉坑隧道内发生交通事故并起火，货车车轮起火引燃车载编织袋产生大量浓烟，事故已致26人死亡，涉事货车司机已被控制，现场监控画面曝光，亲历大巴司机发声。",
+      "why": "单起事故造成26人死亡，属本月伤亡最严重的公共安全事件，直接暴露隧道交通事故应急处置与浓烟扩散风险。",
+      "implication": "意味着高速公路隧道火灾的逃生与救援短板受到集中审视，涉事司机责任与现场逃离争议将推动运输安全管理讨论。",
+      "next": "关注事故调查结论、责任认定及隧道消防与应急疏散措施的整改动向。",
+      "sources": [
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        },
+        {
+          "title": "顺丰道歉：涉事人员全部停职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+        },
+        {
+          "title": "如何看待黄仁勋年薪被降至 1 美元，28 财年结束前无奖金？为啥英伟达给 4 名高管发巨额奖励却给黄仁勋降薪？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114269359904519905"
+        },
+        {
+          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "交通事故",
+        "隧道火灾",
+        "公共安全"
+      ],
+      "rank": 1,
+      "tier": "S"
+    },
+    {
+      "topic": "OpenAI与Anthropic联合声明称新模型发现互联网加密算法重大缺陷",
+      "importance": 92,
+      "category": "科技/AI",
+      "overview": "OpenAI与Anthropic联合发布声明，称尚未发布的新模型发现了互联网加密算法的底层数学弱点，并强烈支持加快转向后量子密码学；相关讨论称P-256等算法可能已不安全，随后有报道称两家巨头叫停密码学研究并紧急撤回最强模型。",
+      "why": "若属实，这是AI能力直接冲击互联网基础安全设施的标志性事件，涉及全球加密体系信任基础。",
+      "implication": "意味着后量子密码迁移可能被迫提速，开源大模型的安全管控与高危领域限制将成为行业焦点。",
+      "next": "关注官方技术细节披露、P-256等算法是否被实证攻破，以及各国密码标准机构的回应。",
+      "sources": [
+        {
+          "title": "8点1氪丨英伟达将黄仁勋年薪降至1美元；顺丰回应部分网点配合发货骗局；Lululemon宣布退出鞋类业务并裁员",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4105648910255619"
+        },
+        {
+          "title": "顺丰回应“被曝明知骗局仍配合发货”：涉事人员全部停职配合调查，将在全网开展专项排查",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1039490.htm"
+        },
+        {
+          "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+          "source": "Hacker News",
+          "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
+        },
+        {
+          "title": "字节组织调整，CEO 任大模型负责人；国内首推智驾险，覆盖小米理想赛力斯等公司；卢伟冰谈小米 18 定价，肯定高过 4899｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375087"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI安全",
+        "加密算法",
+        "后量子密码"
+      ],
+      "rank": 2,
+      "tier": "S"
+    },
+    {
+      "topic": "中央政治局会议定调明年经济工作与货币政策",
+      "importance": 92,
+      "category": "财经/市场",
+      "overview": "多家媒体报道中央政治局会议定调明年经济工作，释放更加积极有效的稳房稳股信号，明确明年货币政策取向，强调把扩大内需战略和就业优先战略摆在突出位置；同期中央召开党外人士座谈会。",
+      "why": "政治局会议是来年宏观政策的风向标，直接定调楼市、股市与货币取向。",
+      "implication": "意味着稳增长与扩大内需将成为明年主线，房地产与资本市场政策预期趋于积极。",
+      "next": "关注中央经济工作会议的具体部署及后续财政货币政策落地节奏。",
+      "sources": [
+        {
+          "title": "顺丰道歉：涉事人员全部停职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+        },
+        {
+          "title": "6组数据，看懂2026中国经济新态势",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261208A09B5S00"
+        },
+        {
+          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
+        },
+        {
+          "title": "如何看待黄仁勋年薪被降至 1 美元，28 财年结束前无奖金？为啥英伟达给 4 名高管发巨额奖励却给黄仁勋降薪？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114269359904519905"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "政治局会议",
+        "宏观经济",
+        "楼市股市"
+      ],
+      "rank": 3,
+      "tier": "S"
+    },
+    {
+      "topic": "小林制药问题保健品致死通报达数百件",
+      "importance": 92,
+      "category": "健康/科学",
+      "overview": "微博与快手热搜显示，小林制药毒保健品已致数百人死亡，公司收到430件死亡相关通报。",
+      "why": "涉及数百人死亡的保健品安全事件，是本月最严重的健康产品安全通报之一。",
+      "implication": "意味着保健品监管与企业责任问题再度被推上风口，涉事企业的赔偿与刑事追责压力上升。",
+      "next": "关注官方对通报数据的核验、死亡因果认定及监管整改措施。",
+      "sources": [
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        },
+        {
+          "title": "顺丰发布涉事订单初步核查结果",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A1%BA%E4%B8%B0%E5%8F%91%E5%B8%83%E6%B6%89%E4%BA%8B%E8%AE%A2%E5%8D%95%E5%88%9D%E6%AD%A5%E6%A0%B8%E6%9F%A5%E7%BB%93%E6%9E%9C&rankType=1"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "保健品安全",
+        "小林制药",
+        "公共卫生"
+      ],
+      "rank": 4,
+      "tier": "A"
+    },
+    {
+      "topic": "政治局会议定调2027年经济工作与楼市",
+      "importance": 88,
+      "category": "财经/市场",
+      "overview": "政治局会议定调2027年经济工作，强调把扩大内需战略和就业优先战略摆在突出位置；同期热搜出现“政治局会议定调2027楼市”以及2026中国经济高频词等话题。",
+      "why": "与月初会议形成连续政策信号，进一步明确楼市与内需的政策优先级。",
+      "implication": "意味着房地产政策将继续围绕稳定预期发力，就业与消费成为政策落点。",
+      "next": "关注楼市具体支持政策与地方落实细则。",
+      "sources": [
+        {
+          "title": "顺丰道歉：涉事人员全部停职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+        },
+        {
+          "title": "歼-35A亮相 解说激动到破音",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716626913883635738/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716626913883635738%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%BC-35A%E4%BA%AE%E7%9B%B8+%E8%A7%A3%E8%AF%B4%E6%BF%80%E5%8A%A8%E5%88%B0%E7%A0%B4%E9%9F%B3%22%7D&rank=&style_id=40132&topic_id=7716626913883635738"
+        },
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        },
+        {
+          "title": "6组数据，看懂2026中国经济新态势",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261208A09B5S00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "政治局会议",
+        "楼市",
+        "扩大内需"
+      ],
+      "rank": 5,
+      "tier": "A"
+    },
+    {
+      "topic": "美联储三个月内第二次加息25个基点，金价跳水",
+      "importance": 88,
+      "category": "财经/市场",
+      "overview": "美联储宣布加息25个基点，为三个月内第二次加息，主席称美国经济正强劲扩张；现货黄金跌破3800美元/盎司，日内跌1.2%，白银跌破46美元。",
+      "why": "连续加息直接改变全球资产定价与流动性预期，贵金属大幅波动。",
+      "implication": "意味着美元资产吸引力上升，新兴市场与黄金多头面临压力，全球资金再配置加速。",
+      "next": "关注后续通胀与就业数据对下一次加息路径的指引。",
+      "sources": [
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        },
+        {
+          "title": "顺丰道歉：涉事人员全部停职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+        },
+        {
+          "title": "如何看待黄仁勋年薪被降至 1 美元，28 财年结束前无奖金？为啥英伟达给 4 名高管发巨额奖励却给黄仁勋降薪？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114269359904519905"
+        },
+        {
+          "title": "歼-35A亮相 解说激动到破音",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716626913883635738/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716626913883635738%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%BC-35A%E4%BA%AE%E7%9B%B8+%E8%A7%A3%E8%AF%B4%E6%BF%80%E5%8A%A8%E5%88%B0%E7%A0%B4%E9%9F%B3%22%7D&rank=&style_id=40132&topic_id=7716626913883635738"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "美联储",
+        "加息",
+        "黄金"
+      ],
+      "rank": 6,
+      "tier": "B"
+    },
+    {
+      "topic": "国防部回应“2027年攻台”说法，国台办同步表态",
+      "importance": 88,
+      "category": "军事/安全",
+      "overview": "国防部就解放军2027年攻台相关说法作出回应，国台办亦回应台陆委会“未统先治”等说法，相关话题同时登上微博、快手热搜；此前国防部还就涉太空等军事议题表态。",
+      "why": "涉台军事表述高度敏感，官方连续回应集中释放立场信号。",
+      "implication": "意味着台海议题在舆论与政策层面持续升温，军事与政治信号交织。",
+      "next": "关注国防部例行记者会与国台办后续表态的具体措辞变化。",
+      "sources": [
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        },
+        {
+          "title": "顺丰发布涉事订单初步核查结果",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A1%BA%E4%B8%B0%E5%8F%91%E5%B8%83%E6%B6%89%E4%BA%8B%E8%AE%A2%E5%8D%95%E5%88%9D%E6%AD%A5%E6%A0%B8%E6%9F%A5%E7%BB%93%E6%9E%9C&rankType=1"
+        },
+        {
+          "title": "顺丰道歉：涉事人员全部停职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+        },
+        {
+          "title": "台陆委会称大陆对台政策转向“未统先治”，国台办回应 - 京报网",
+          "source": "社会学科/时政 / 要闻",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE13TzJuVEt6V29MVF9rV3pia0R6d3VVSTQzOUptclh0c0NwWl83anU2blZvYTE1R3ZvSHJXYjNEalZrLTRzZTJmWjhyeENGNlVYNzFMNE85cDZXQTNQQ2c?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "台海",
+        "国防部",
+        "国台办"
+      ],
+      "rank": 7,
+      "tier": "B"
+    },
+    {
+      "topic": "字节跳动组织巨震，全面押注AI",
+      "importance": 85,
+      "category": "科技/AI",
+      "overview": "字节跳动进行组织调整，CEO任大模型负责人，梁汝波内部信被解读为打破AI部门墙，媒体称一切指向“在AI上必须要赢”，张一鸣被指2800亿重仓。",
+      "why": "头部互联网公司最高层直接挂帅大模型，反映AI已成为核心战略战场。",
+      "implication": "意味着国内大模型竞争进入资源集中投入阶段，组织架构将围绕AI重构。",
+      "next": "关注字节大模型产品进展与人才、算力投入的后续动作。",
+      "sources": [
+        {
+          "title": "8点1氪丨英伟达将黄仁勋年薪降至1美元；顺丰回应部分网点配合发货骗局；Lululemon宣布退出鞋类业务并裁员",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4105648910255619"
+        },
+        {
+          "title": "字节组织调整，CEO 任大模型负责人；国内首推智驾险，覆盖小米理想赛力斯等公司；卢伟冰谈小米 18 定价，肯定高过 4899｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375087"
+        },
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "字节跳动",
+        "大模型",
+        "组织调整"
+      ],
+      "rank": 8,
+      "tier": "B"
+    },
+    {
+      "topic": "华人厨师梁杰财在美遇害案持续发酵",
+      "importance": 85,
+      "category": "社会/民生",
+      "overview": "42岁华人厨师梁杰财在纽约地铁被未成年人围殴并踩踏气管后身亡，两名嫌疑人指控升级为谋杀罪，但法官言论与量刑争议引发众怒；吴彦祖、杨紫琼等发声并捐款，捐款超630万美元，纽约等地举行集会悼念。",
+      "why": "案件叠加量刑争议与亚裔安全议题，在中美舆论场形成持续高热度。",
+      "implication": "意味着在美亚裔安全与司法公正议题再度被放大，华人社区动员能力显现。",
+      "next": "关注案件审理进展、量刑结果及当地治安政策回应。",
+      "sources": [
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        },
+        {
+          "title": "顺丰道歉：涉事人员全部停职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+        },
+        {
+          "title": "如何看待黄仁勋年薪被降至 1 美元，28 财年结束前无奖金？为啥英伟达给 4 名高管发巨额奖励却给黄仁勋降薪？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114269359904519905"
+        },
+        {
+          "title": "歼-35A亮相 解说激动到破音",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716626913883635738/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716626913883635738%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%BC-35A%E4%BA%AE%E7%9B%B8+%E8%A7%A3%E8%AF%B4%E6%BF%80%E5%8A%A8%E5%88%B0%E7%A0%B4%E9%9F%B3%22%7D&rank=&style_id=40132&topic_id=7716626913883635738"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "亚裔安全",
+        "司法争议",
+        "华人社区"
+      ],
+      "rank": 9,
+      "tier": "B"
+    },
+    {
+      "topic": "谷歌淘汰P-256 CA证书引AI攻破加密猜测",
+      "importance": 80,
+      "category": "科技/AI",
+      "overview": "谷歌突然宣布淘汰P-256 CA证书，仅留三个多月迁移时间，社区猜测与AI发现加密漏洞有关，Hacker News上出现ECC P-256被攻破的传闻。",
+      "why": "主流厂商短时间淘汰既有证书体系，与AI加密风险传闻形成呼应，影响面广。",
+      "implication": "意味着互联网证书与加密基础设施可能进入被动加速迁移期，运维成本上升。",
+      "next": "关注谷歌官方迁移说明及P-256是否被实证攻破。",
+      "sources": [
+        {
+          "title": "如何看待黄仁勋年薪被降至 1 美元，28 财年结束前无奖金？为啥英伟达给 4 名高管发巨额奖励却给黄仁勋降薪？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114269359904519905"
+        },
+        {
+          "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+          "source": "Hacker News",
+          "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "P-256",
+        "证书迁移",
+        "加密安全"
+      ],
+      "rank": 10,
+      "tier": "B"
+    }
+  ],
+  "sources_note": "以上来源名均取自给定材料中各话题的「依据来源」字段。",
+  "month": "2026-12",
+  "updatedDay": "2026-12-11",
+  "updatedAt": "2026-12-10T23:31:08.974Z",
+  "stale": false
+}
