@@ -1,0 +1,340 @@
+{
+  "summary": "本月总榜呈现多条跨日延续线索：AI安全与加密算法争议从谷歌证书淘汰延伸至OpenAI与Anthropic联合声明及模型撤回；纽约华人厨师遇害案由个案发酵为华人社区安全与政治议题；珠海航展、字节AI组织调整、顺丰到付乱象等亦持续跟踪。",
+  "threads": [
+    {
+      "title": "AI安全与加密算法争议",
+      "category": "科技/AI",
+      "importance": 92,
+      "development": "从谷歌淘汰P-256 CA证书引发AI攻破加密猜测开始，OpenAI与Anthropic联合声明称新模型发现互联网加密算法底层数学弱点，随后被曝叫停密码学研究并撤回最强模型，同期GPT-6.3、MiniMax、Gemini 4等模型密集突破，安全争议贯穿全月。",
+      "events": [
+        {
+          "date": "2026-12-05",
+          "topic": "谷歌淘汰P-256 CA证书引AI攻破加密猜测"
+        },
+        {
+          "date": "2026-12-06",
+          "topic": "OpenAI与Anthropic联合声明：新模型发现互联网加密算法重大缺陷"
+        },
+        {
+          "date": "2026-12-07",
+          "topic": "AI巨头被曝叫停密码学研究并撤回模型"
+        },
+        {
+          "date": "2026-12-08",
+          "topic": "AI模型密集突破与安全争议"
+        }
+      ],
+      "sources": [
+        {
+          "title": "如何看待黄仁勋年薪被降至 1 美元，28 财年结束前无奖金？为啥英伟达给 4 名高管发巨额奖励却给黄仁勋降薪？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114269359904519905"
+        },
+        {
+          "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+          "source": "Hacker News",
+          "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
+        },
+        {
+          "title": "8点1氪丨英伟达将黄仁勋年薪降至1美元；顺丰回应部分网点配合发货骗局；Lululemon宣布退出鞋类业务并裁员",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4105648910255619"
+        },
+        {
+          "title": "顺丰回应“被曝明知骗局仍配合发货”：涉事人员全部停职配合调查，将在全网开展专项排查",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1039490.htm"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "纽约华人厨师遇害案发酵",
+      "category": "社会/民生",
+      "importance": 88,
+      "development": "42岁华人厨师在纽约地铁被未成年人围殴身亡，案件从嫌疑人指控升级为谋杀罪，到量刑争议、名人发声捐款、华人社区集会悼念，并延伸至在美华人安全自保讨论与政治反应。",
+      "events": [
+        {
+          "date": "2026-12-05",
+          "topic": "纽约华人厨师地铁被围殴身亡"
+        },
+        {
+          "date": "2026-12-06",
+          "topic": "纽约华人厨师被殴身亡案持续发酵"
+        },
+        {
+          "date": "2026-12-07",
+          "topic": "纽约地铁亚裔乘客遇袭身亡引发政治反应"
+        },
+        {
+          "date": "2026-12-08",
+          "topic": "华人厨师梁杰财在美遇害案持续发酵"
+        },
+        {
+          "date": "2026-12-09",
+          "topic": "中国厨师在美遇害后续：华人社区声援与安全议题升温"
+        }
+      ],
+      "sources": [
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        },
+        {
+          "title": "顺丰道歉：涉事人员全部停职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+        },
+        {
+          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
+        },
+        {
+          "title": "顺丰发布涉事订单初步核查结果",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A1%BA%E4%B8%B0%E5%8F%91%E5%B8%83%E6%B6%89%E4%BA%8B%E8%AE%A2%E5%8D%95%E5%88%9D%E6%AD%A5%E6%A0%B8%E6%9F%A5%E7%BB%93%E6%9E%9C&rankType=1"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "珠海航展与海军新装备亮相",
+      "category": "军事/安全",
+      "importance": 82,
+      "development": "珠海航展从40国军方代表齐聚、四川舰做好入列准备，到歼10女飞行员纪念与大国重器亮相，再到歼-35A与无人作战系统密集首展首飞，装备展示与军事话题持续霸榜。",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "topic": "珠海航展：40国军方代表齐聚，四川舰做好入列准备"
+        },
+        {
+          "date": "2026-12-07",
+          "topic": "珠海航展：歼10女飞行员纪念与大国重器亮相"
+        },
+        {
+          "date": "2026-12-10",
+          "topic": "珠海航展新装备密集亮相，歼-35A与无人作战系统受关注"
+        }
+      ],
+      "sources": [
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        },
+        {
+          "title": "顺丰发布涉事订单初步核查结果",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A1%BA%E4%B8%B0%E5%8F%91%E5%B8%83%E6%B6%89%E4%BA%8B%E8%AE%A2%E5%8D%95%E5%88%9D%E6%AD%A5%E6%A0%B8%E6%9F%A5%E7%BB%93%E6%9E%9C&rankType=1"
+        },
+        {
+          "title": "我军无人自主排首秀",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E6%88%91%E5%86%9B%E6%97%A0%E4%BA%BA%E8%87%AA%E4%B8%BB%E6%8E%92%E9%A6%96%E7%A7%80"
+        },
+        {
+          "title": "歼-35A亮相 解说激动到破音",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716626913883635738/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716626913883635738%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%BC-35A%E4%BA%AE%E7%9B%B8+%E8%A7%A3%E8%AF%B4%E6%BF%80%E5%8A%A8%E5%88%B0%E7%A0%B4%E9%9F%B3%22%7D&rank=&style_id=40132&topic_id=7716626913883635738"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "字节跳动组织调整押注AI",
+      "category": "科技/AI",
+      "importance": 80,
+      "development": "字节内部全员信与组织巨震消息热传，CEO出任大模型负责人，调整被解读为打破AI部门墙、指向“在AI上必须要赢”，随后张一鸣被指重仓，AI成为核心战场。",
+      "events": [
+        {
+          "date": "2026-12-09",
+          "topic": "字节组织调整，AI成为核心战场"
+        },
+        {
+          "date": "2026-12-10",
+          "topic": "字节跳动组织巨震，全面押注AI"
+        }
+      ],
+      "sources": [
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        },
+        {
+          "title": "8点1氪丨英伟达将黄仁勋年薪降至1美元；顺丰回应部分网点配合发货骗局；Lululemon宣布退出鞋类业务并裁员",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4105648910255619"
+        },
+        {
+          "title": "字节组织调整，CEO 任大模型负责人；国内首推智驾险，覆盖小米理想赛力斯等公司；卢伟冰谈小米 18 定价，肯定高过 4899｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375087"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "中央政治局会议定调经济与楼市",
+      "category": "财经/市场",
+      "importance": 78,
+      "development": "中央政治局会议定调明年经济工作，释放稳房稳股信号并明确货币政策取向，随后进一步定调2027年经济工作，强调扩大内需与就业优先，楼市与高频词话题持续跟进。",
+      "events": [
+        {
+          "date": "2026-12-07",
+          "topic": "中央政治局会议定调明年经济与货币政策"
+        },
+        {
+          "date": "2026-12-08",
+          "topic": "政治局会议定调2027年经济工作与楼市"
+        }
+      ],
+      "sources": [
+        {
+          "title": "顺丰道歉：涉事人员全部停职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+        },
+        {
+          "title": "6组数据，看懂2026中国经济新态势",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261208A09B5S00"
+        },
+        {
+          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
+        },
+        {
+          "title": "如何看待黄仁勋年薪被降至 1 美元，28 财年结束前无奖金？为啥英伟达给 4 名高管发巨额奖励却给黄仁勋降薪？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114269359904519905"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "顺丰到付快递乱象调查",
+      "category": "社会/民生",
+      "importance": 72,
+      "development": "媒体曝光85岁老人半年收107个到付快递、养老钱耗尽，调查指顺丰明知骗局仍配合发货，多部门介入后顺丰回应涉事人员全部停职并开展专项排查。",
+      "events": [
+        {
+          "date": "2026-12-09",
+          "topic": "顺丰“货到付款”乱象被调查，多部门介入"
+        },
+        {
+          "date": "2026-12-10",
+          "topic": "顺丰回应“配合发货骗局”：涉事人员全部停职"
+        }
+      ],
+      "sources": [
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        },
+        {
+          "title": "黄仁勋，明年底前离职概率下降至42%。 预测平台Polymarket数据显示，在英伟达提交10-Q季度报告后至目前，黄仁勋在2027年12月31日前离职英伟达的概率已从50%下降至42%。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304070.html"
+        },
+        {
+          "title": "顺丰道歉：涉事人员全部停职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+        },
+        {
+          "title": "顺丰发布涉事订单初步核查结果",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A1%BA%E4%B8%B0%E5%8F%91%E5%B8%83%E6%B6%89%E4%BA%8B%E8%AE%A2%E5%8D%95%E5%88%9D%E6%AD%A5%E6%A0%B8%E6%9F%A5%E7%BB%93%E6%9E%9C&rankType=1"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "黄仁勋与英伟达风波",
+      "category": "财经/市场",
+      "importance": 70,
+      "development": "黄仁勋听证会风波持续，美议员施压英伟达、手写笔记曝光及婚外情报道引发热议，随后英伟达将其年薪降至1美元并披露季度营收，离职概率预测同步受关注。",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "topic": "黄仁勋听证会风波与美议员施压英伟达"
+        },
+        {
+          "date": "2026-12-10",
+          "topic": "英伟达将黄仁勋年薪降至1美元"
+        }
+      ],
+      "sources": [
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        },
+        {
+          "title": "我军无人自主排首秀",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E6%88%91%E5%86%9B%E6%97%A0%E4%BA%BA%E8%87%AA%E4%B8%BB%E6%8E%92%E9%A6%96%E7%A7%80"
+        },
+        {
+          "title": "歼-35A亮相 解说激动到破音",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716626913883635738/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716626913883635738%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%BC-35A%E4%BA%AE%E7%9B%B8+%E8%A7%A3%E8%AF%B4%E6%BF%80%E5%8A%A8%E5%88%B0%E7%A0%B4%E9%9F%B3%22%7D&rank=&style_id=40132&topic_id=7716626913883635738"
+        },
+        {
+          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "沈海高速隧道火灾事故",
+      "category": "社会/民生",
+      "importance": 68,
+      "development": "沈海高速宁德福鼎段隧道内交通事故起火致26人死亡，货车司机被控制、监控曝光，随后吉坑隧道起火原因与亲历司机发声进一步披露，逃离现场争议持续。",
+      "events": [
+        {
+          "date": "2026-12-05",
+          "topic": "沈海高速宁德福鼎隧道火灾致26人死亡"
+        },
+        {
+          "date": "2026-12-06",
+          "topic": "沈海高速吉坑隧道火灾致26人死亡"
+        }
+      ],
+      "sources": [
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        },
+        {
+          "title": "顺丰道歉：涉事人员全部停职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+        },
+        {
+          "title": "如何看待黄仁勋年薪被降至 1 美元，28 财年结束前无奖金？为啥英伟达给 4 名高管发巨额奖励却给黄仁勋降薪？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114269359904519905"
+        },
+        {
+          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
+        }
+      ],
+      "insufficient": false
+    }
+  ],
+  "month": "2026-12",
+  "updatedDay": "2026-12-11",
+  "updatedAt": "2026-12-10T23:40:06.793Z",
+  "stale": false
+}

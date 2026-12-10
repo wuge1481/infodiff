@@ -1,24 +1,34 @@
 {
-  "summary": "今日新闻以中央经济工作会议为绝对核心，会议部署2027年经济工作，明确财政货币政策取向、稳市机制、楼市与养老金等民生安排，同时中央定调生育政策、国补延续。国际上以色列政坛变局，内塔尼亚胡下台、艾森科特就任总理；美股三大指数大跌约3%，科技股遭抛售。科技领域AI安全与模型竞争新闻密集，但多为单一来源，需核验。",
+  "summary": "今日新闻由中央经济工作会议定调2027年经济工作主导，涉及财政货币政策、楼市、养老金、生育政策和国补延续；以色列政坛变局与美股大跌构成主要国际财经风险点；AI领域安全与监管争议集中爆发。",
   "items": [
     {
       "topic": "中央经济工作会议部署2027年经济工作",
       "importance": 95,
       "category": "财经/市场",
       "overview": "中央经济工作会议在北京举行，习近平发表重要讲话，部署2027年经济工作，明确财政政策要“有效”、货币政策继续“适度宽松”，并首次将“稳市机制”写入政治局年度经济工作。",
-      "why": "这是定调来年宏观经济政策方向的最高层会议，直接决定财政、货币、资本市场与楼市走向。",
-      "implication": "意味着政策将继续偏宽松并强化资本市场角色，稳增长与防风险并重；楼市强调控增量、完善住房需求支持政策。",
-      "next": "关注会议全文与各部委落实细则，特别是赤字率、专项债规模与稳市机制的具体安排。",
+      "why": "这是定调明年宏观政策方向的最高级别会议，直接决定财政、货币、楼市、资本市场政策取向。",
+      "implication": "意味着稳增长与资本市场稳定被置于更重位置，财政发力与货币宽松预期强化，股市楼市政策环境偏暖。",
+      "next": "关注会议全文细节、赤字率与专项债规模、楼市“控增量”具体措施及后续部委落实文件。",
       "sources": [
         {
           "title": "中央经济工作会议在北京举行",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E7%BB%8F%E6%B5%8E%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E5%9C%A8%E5%8C%97%E4%BA%AC%E4%B8%BE%E8%A1%8C&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E7%BB%8F%E6%B5%8E%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E5%9C%A8%E5%8C%97%E4%BA%AC%E4%B8%BE%E8%A1%8C&sa=fyb_news",
+          "original": {
+            "title": "从中央经济工作会议看2027年经济工作如何发力 - ThePaper.cn",
+            "source": "社会学科/民生 / 热点",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBSTmVFaFhNZWxleDNyS3RNNWJNRDc2amR3LXpuZUxxU1ZWcTdxeFVoV2hXdjFsSDBzcm1Jb21BVjJBaWdOcklpQ04tUWYzVWZyUmNlSmRQR3pDeURuVEdNTw?oc=5"
+          }
         },
         {
           "title": "中央经济工作会议在北京举行，部署 2027 年经济工作，有哪些重要信息值得关注？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114424308470641755"
+          "url": "https://www.zhihu.com/question/2114424308470641755",
+          "original": {
+            "title": "从中央经济工作会议看2027年经济工作如何发力 - ThePaper.cn",
+            "source": "社会学科/民生 / 热点",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBSTmVFaFhNZWxleDNyS3RNNWJNRDc2amR3LXpuZUxxU1ZWcTdxeFVoV2hXdjFsSDBzcm1Jb21BVjJBaWdOcklpQ04tUWYzVWZyUmNlSmRQR3pDeURuVEdNTw?oc=5"
+          }
         },
         {
           "title": "中央经济工作会议在北京举行 习近平发表重要讲话",
@@ -28,7 +38,12 @@
         {
           "title": "中央经济工作会议，极简版要点来了",
           "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261210A0DUSR00"
+          "url": "https://view.inews.qq.com/a/20261210A0DUSR00",
+          "original": {
+            "title": "从中央经济工作会议看2027年经济工作如何发力 - ThePaper.cn",
+            "source": "社会学科/民生 / 热点",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBSTmVFaFhNZWxleDNyS3RNNWJNRDc2amR3LXpuZUxxU1ZWcTdxeFVoV2hXdjFsSDBzcm1Jb21BVjJBaWdOcklpQ04tUWYzVWZyUmNlSmRQR3pDeURuVEdNTw?oc=5"
+          }
         },
         {
           "title": "中央部署2027年楼市：坚定不移控增量完善住房需求支持政策 - 财新",
@@ -36,62 +51,92 @@
           "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE94ZHVBRnF2c0ZaTmFRUHNtY2tpYUJySWNYUzBrNXBMUEdTdjBDQm1USjlrdml6d3BtaGJ0NFVRcVBYYTcwdWdpQk1vbTRqaHZCMEQwYVZ1dkZRWU00MjB6NXUzdzM?oc=5"
         },
         {
-          "title": "“稳市机制”首次写入中共政治局年度经济工作 分析：资本市场将承担更重角色 - 联合早报",
-          "source": "社会学科/时政 / 要闻",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9LUUFielVDOTRQdkxZd0NST3l5enFsb3JEOHExWnhYUUJiNm56ZDRfRXFZcENYbUFza0x1ZkVkaVJNZDlzMUd3VXF6eG5mWDJVRWc3c0xzMjlUa01oVHBhMFFXcC1oTnNqTk1OMkdWSQ?oc=5"
+          "title": "从中央经济工作会议看2027年经济工作如何发力 - ThePaper.cn",
+          "source": "社会学科/民生 / 热点",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBSTmVFaFhNZWxleDNyS3RNNWJNRDc2amR3LXpuZUxxU1ZWcTdxeFVoV2hXdjFsSDBzcm1Jb21BVjJBaWdOcklpQ04tUWYzVWZyUmNlSmRQR3pDeURuVEdNTw?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
         "中央经济工作会议",
         "宏观政策",
-        "2027经济"
+        "稳市机制"
       ],
       "rank": 1,
       "tier": "S"
     },
     {
-      "topic": "中央定调生育政策",
+      "topic": "中央定调生育政策并继续提高养老金、延续国补",
       "importance": 88,
       "category": "社会/民生",
-      "overview": "“中央定调生育政策”同时登上微博、百度、头条热搜前列，成为全网高关注议题。",
-      "why": "生育政策事关人口结构、长期经济增长与社会保障体系，是影响面极广的顶层安排。",
-      "implication": "意味着生育支持政策可能进一步加码，涉及育儿补贴、托育服务、教育医疗等配套。",
-      "next": "关注官方发布的政策原文与具体支持措施，现有材料仅为热搜标题，细节不足需核验。",
+      "overview": "生育政策获中央定调，同时明确明年继续适当提高退休人员基本养老金，“国补”政策明年延续。",
+      "why": "生育与养老、消费补贴均涉及大规模财政支出与人口长期结构，影响面覆盖全民。",
+      "implication": "意味着民生保障与促消费仍是财政重点，生育支持措施可能加码，养老待遇继续改善。",
+      "next": "关注生育支持具体政策落地（补贴、托育）、养老金上调幅度及国补覆盖品类细则。",
       "sources": [
         {
           "title": "中央定调生育政策",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%83%E7%94%9F%E8%82%B2%E6%94%BF%E7%AD%96"
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%83%E7%94%9F%E8%82%B2%E6%94%BF%E7%AD%96",
+          "original": {
+            "title": "明年钱怎么花？中央定调：财政政策要“有效”，货币政策继续“适度宽松” - 新浪财经",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1MZHNIVXhMUkt1Slc1SHJ1eTRtNlR2LWRac0NvQXF4YUM0U0pkWS1JTk5ULU4teGNCWEFMQmhmLXhRZnk0UUE3dGRBQ2pTOUxlTk82UVI1MjdUY2NJZUJpcWdJN19WeUlXQlFNQ0FONzc5dw?oc=5"
+          }
+        },
+        {
+          "title": "适当提高退休人员基本养老金",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E9%80%80%E4%BC%91%E4%BA%BA%E5%91%98%E5%9F%BA%E6%9C%AC%E5%85%BB%E8%80%81%E9%87%91"
         },
         {
           "title": "中央定调生育政策",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%83%E7%94%9F%E8%82%B2%E6%94%BF%E7%AD%96&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%83%E7%94%9F%E8%82%B2%E6%94%BF%E7%AD%96&sa=fyb_news",
+          "original": {
+            "title": "明年钱怎么花？中央定调：财政政策要“有效”，货币政策继续“适度宽松” - 新浪财经",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1MZHNIVXhMUkt1Slc1SHJ1eTRtNlR2LWRac0NvQXF4YUM0U0pkWS1JTk5ULU4teGNCWEFMQmhmLXhRZnk0UUE3dGRBQ2pTOUxlTk82UVI1MjdUY2NJZUJpcWdJN19WeUlXQlFNQ0FONzc5dw?oc=5"
+          }
+        },
+        {
+          "title": "中央明确明年继续提高养老金",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E6%98%8E%E7%A1%AE%E6%98%8E%E5%B9%B4%E7%BB%A7%E7%BB%AD%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91&sa=fyb_news"
+        },
+        {
+          "title": "适当提高退休人员基本养老金",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716920605758373930/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716920605758373930%22%2C%22hot_board_impr_id%22%3A%22202612110738344B1BD120091F79614603%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E9%80%80%E4%BC%91%E4%BA%BA%E5%91%98%E5%9F%BA%E6%9C%AC%E5%85%BB%E8%80%81%E9%87%91%22%7D&rank=&style_id=40132&topic_id=7716920605758373930"
         },
         {
           "title": "中央定调生育政策",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717090915784851510/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%228%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717090915784851510%22%2C%22hot_board_impr_id%22%3A%22202612110729171DE56A37C6F52D0ADEC9%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%83%E7%94%9F%E8%82%B2%E6%94%BF%E7%AD%96%22%7D&rank=&style_id=40132&topic_id=7717090915784851510"
+          "url": "https://www.toutiao.com/trending/7717090915784851510/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%228%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717090915784851510%22%2C%22hot_board_impr_id%22%3A%22202612110738344B1BD120091F79614603%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%83%E7%94%9F%E8%82%B2%E6%94%BF%E7%AD%96%22%7D&rank=&style_id=40132&topic_id=7717090915784851510",
+          "original": {
+            "title": "明年钱怎么花？中央定调：财政政策要“有效”，货币政策继续“适度宽松” - 新浪财经",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1MZHNIVXhMUkt1Slc1SHJ1eTRtNlR2LWRac0NvQXF4YUM0U0pkWS1JTk5ULU4teGNCWEFMQmhmLXhRZnk0UUE3dGRBQ2pTOUxlTk82UVI1MjdUY2NJZUJpcWdJN19WeUlXQlFNQ0FONzc5dw?oc=5"
+          }
         }
       ],
       "insufficient": false,
       "tags": [
         "生育政策",
-        "人口",
-        "民生"
+        "养老金",
+        "国补"
       ],
       "rank": 2,
       "tier": "S"
     },
     {
-      "topic": "以色列政坛变局：内塔尼亚胡下台，艾森科特就任总理",
-      "importance": 82,
+      "topic": "以色列政坛变局：艾森科特就任新总理，内塔尼亚胡下台",
+      "importance": 85,
       "category": "国际/时政",
-      "overview": "以色列议会以58票赞成、50票反对通过对艾森科特新政府的信任投票，中间派正直党领导人艾森科特就任新一任总理，接替内塔尼亚胡；新政府承诺扩大国防军征兵规模并成立国家调查委员会调查2023年10月7日事件。",
-      "why": "以色列领导层更替将影响加沙战事走向、中东地缘格局及美以关系。",
-      "implication": "意味着以色列政策可能调整，征兵与事件调查成为新政府施政重点，地区局势存在不确定性。",
-      "next": "关注新政府对加沙停火谈判、人质问题及与美方协调的立场。",
+      "overview": "以色列议会以58票赞成、50票反对通过对艾森科特新政府的信任投票，艾森科特就任新一任总理，接替内塔尼亚胡；其承诺扩大国防军征兵规模并成立国家调查委员会调查2023年10月7日事件。",
+      "why": "以色列领导层更替将改变加沙战事与中东外交走向，是重大地缘政治事件。",
+      "implication": "意味着以色列内外政策可能调整，征兵与10·7事件调查或引发国内政治重组，地区局势存在变数。",
+      "next": "关注新政府施政纲领、加沙停火谈判进展及美以关系变化。",
       "sources": [
         {
           "title": "艾森科特就任以色列新一任总理",
@@ -106,12 +151,12 @@
         {
           "title": "内塔尼亚胡下台",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717811142231330367/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717811142231330367%22%2C%22hot_board_impr_id%22%3A%22202612110729171DE56A37C6F52D0ADEC9%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%86%85%E5%A1%94%E5%B0%BC%E4%BA%9A%E8%83%A1%E4%B8%8B%E5%8F%B0%22%7D&rank=&style_id=40132&topic_id=7717811142231330367"
+          "url": "https://www.toutiao.com/trending/7717811142231330367/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717811142231330367%22%2C%22hot_board_impr_id%22%3A%22202612110738344B1BD120091F79614603%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%86%85%E5%A1%94%E5%B0%BC%E4%BA%9A%E8%83%A1%E4%B8%8B%E5%8F%B0%22%7D&rank=&style_id=40132&topic_id=7717811142231330367"
         },
         {
-          "title": "埃森科特就任以色列新一任总理",
+          "title": "以色列新总理来自工薪家庭",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717712887280697866/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717712887280697866%22%2C%22hot_board_impr_id%22%3A%22202612110729171DE56A37C6F52D0ADEC9%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9F%83%E6%A3%AE%E7%A7%91%E7%89%B9%E5%B0%B1%E4%BB%BB%E4%BB%A5%E8%89%B2%E5%88%97%E6%96%B0%E4%B8%80%E4%BB%BB%E6%80%BB%E7%90%86%22%7D&rank=&style_id=40132&topic_id=7717712887280697866"
+          "url": "https://www.toutiao.com/trending/7717712887280697866/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717712887280697866%22%2C%22hot_board_impr_id%22%3A%22202612110738344B1BD120091F79614603%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BB%A5%E8%89%B2%E5%88%97%E6%96%B0%E6%80%BB%E7%90%86%E6%9D%A5%E8%87%AA%E5%B7%A5%E8%96%AA%E5%AE%B6%E5%BA%AD%22%7D&rank=&style_id=40132&topic_id=7717712887280697866"
         },
         {
           "title": "以色列新一届政府成立 内塔尼亚胡下台 ",
@@ -127,35 +172,35 @@
       "insufficient": false,
       "tags": [
         "以色列",
-        "中东",
+        "中东局势",
         "政权更替"
       ],
       "rank": 3,
       "tier": "S"
     },
     {
-      "topic": "美股三大指数大跌约3%，科技股遭抛售",
-      "importance": 78,
+      "topic": "美股三大指数大跌约3%，特朗普抨击美联储",
+      "importance": 82,
       "category": "财经/市场",
-      "overview": "美股低开低走，道指跌3.13%、纳指跌3.03%、标普500跌2.91%，科技股抛售加剧，英伟达逼近年内低点；特朗普称美联储利率政策导致股市大跌。",
-      "why": "美股大幅波动会传导至全球风险资产，影响A股与大宗商品情绪。",
-      "implication": "意味着市场对利率路径与AI估值存在担忧，避险情绪升温，金价重挫、美元走强。",
-      "next": "关注美联储表态、后续通胀数据及A股早盘应对。",
+      "overview": "美股低开低走，道指跌3.13%、纳指跌3.03%、标普500跌2.91%，科技股抛售加剧，英伟达逼近年内低点；特朗普将下跌归咎于美联储利率政策。",
+      "why": "美股大幅回调叠加美联储政策争议，可能通过风险偏好与资金流动传导至全球市场。",
+      "implication": "意味着市场对加息与科技股高估值担忧升温，A股等新兴市场开盘承压，避险情绪上升。",
+      "next": "关注美联储后续表态、英伟达等科技龙头走势及A股早盘应对。",
       "sources": [
         {
           "title": "纳指跌超3% 特朗普怒斥美联储",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717814395295764004/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717814395295764004%22%2C%22hot_board_impr_id%22%3A%22202612110729171DE56A37C6F52D0ADEC9%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BA%B3%E6%8C%87%E8%B7%8C%E8%B6%853%25+%E7%89%B9%E6%9C%97%E6%99%AE%E6%80%92%E6%96%A5%E7%BE%8E%E8%81%94%E5%82%A8%22%7D&rank=&style_id=40132&topic_id=7717814395295764004"
+          "url": "https://www.toutiao.com/trending/7717814395295764004/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717814395295764004%22%2C%22hot_board_impr_id%22%3A%22202612110738344B1BD120091F79614603%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BA%B3%E6%8C%87%E8%B7%8C%E8%B6%853%25+%E7%89%B9%E6%9C%97%E6%99%AE%E6%80%92%E6%96%A5%E7%BE%8E%E8%81%94%E5%82%A8%22%7D&rank=&style_id=40132&topic_id=7717814395295764004"
         },
         {
           "title": "昨夜外围大跌 A股早盘如何应对",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716780350245093938/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716780350245093938%22%2C%22hot_board_impr_id%22%3A%22202612110729171DE56A37C6F52D0ADEC9%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%98%A8%E5%A4%9C%E5%A4%96%E5%9B%B4%E5%A4%A7%E8%B7%8C+A%E8%82%A1%E6%97%A9%E7%9B%98%E5%A6%82%E4%BD%95%E5%BA%94%E5%AF%B9%22%7D&rank=&style_id=40132&topic_id=7716780350245093938"
+          "url": "https://www.toutiao.com/trending/7716780350245093938/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716780350245093938%22%2C%22hot_board_impr_id%22%3A%22202612110738344B1BD120091F79614603%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%98%A8%E5%A4%9C%E5%A4%96%E5%9B%B4%E5%A4%A7%E8%B7%8C+A%E8%82%A1%E6%97%A9%E7%9B%98%E5%A6%82%E4%BD%95%E5%BA%94%E5%AF%B9%22%7D&rank=&style_id=40132&topic_id=7716780350245093938"
         },
         {
-          "title": "周四纽约尾盘，纳斯达克100股指期货跌3.52%",
+          "title": "周五你需要知道的隔夜全球要闻：美股大跌约3%，英伟达逼近年内低点，特朗普将美股下跌归咎于美联储，以色列政坛迎重大变局",
           "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDRLBATQ0512B07B.html"
+          "url": "https://www.163.com/dy/article/LDRNKEBN05198CJN.html"
         },
         {
           "title": "美股收评：美股三大指数均大跌约3%，科技股抛售加剧、英伟达逼近年内低点。 美股低开低走，三大指数均大幅收跌约3%。道指跌3.13%，纳指跌3.03%，标普500指数跌2.91%。KBW银行股指数从历史高位累计下跌21%，迈入熊市区域。科技股",
@@ -163,92 +208,38 @@
           "url": "https://www.huxiu.com/moment/1304323.html"
         },
         {
-          "title": "特朗普称美联储利率政策导致美国股市大幅下跌 - 新浪财经",
-          "source": "社会学科/时政 / 要闻",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWG5saEZUbE93b3JQV0d3QnJ4WXJITGdYaTJDQzBNZHhEV2RxTGRRV2R1TkJxTEduV3ZENzZfQ0doNjV6RUhsMmRhT2VzUWJxVGYzdDNiZGcxc2FBTE92TDcyNHNNNjF4MkY0aWNHbmFPM3duTEV5VlVDOEpnbTR6N0t5dng3OTVUSXhOMmZ3?oc=5"
+          "title": "12月11日财经早餐：美通胀降温难解加息忧虑，金价重挫近4%，油价承压回落，美元走强主导大宗商品_外汇动态报道 - 汇通财经",
+          "source": "社会学科/宏观 / 市场",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1zWEVEYlh3bE5wZWRYNy1VS0JUUWpZZDAyTHdoOHkzQVY4M2dtQTVFWHZ4WDgtdF9pUW5aMEJnemZWZEpfV3ZKbTNUTDY3S2J6NENsTUlrUUc4Zw?oc=5"
+        },
+        {
+          "title": "美联储鹰派加息“之后” - 21财经",
+          "source": "社会学科/宏观 / 市场",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNT2c2MnNVUFlacmJ2S3d6NlNrQXR3MU1KeGNreDdkWDFlbnZ4dlBqSFdySTRfTElxZjdMeDU3ZldJV2plWW1INEd3T01lLXNuM1JRNUtjR1hlamFDbG9XOFN2NWRfNXA5UDBpSEdMLTJFYkZtY2hZS3FHUjU4bWVidllMbw?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
         "美股",
-        "科技股",
-        "美联储"
+        "美联储",
+        "科技股"
       ],
       "rank": 4,
       "tier": "A"
     },
     {
-      "topic": "明年继续提高退休人员基本养老金、延续“国补”",
-      "importance": 75,
-      "category": "社会/民生",
-      "overview": "中央明确明年继续提高退休人员基本养老金，适当提高退休人员基本养老金；“国补”明年继续，中央定调明年继续“国补”。",
-      "why": "养老金与消费补贴直接关系数亿退休人员与居民消费，是民生与内需的关键抓手。",
-      "implication": "意味着居民收入预期与消费能力获政策支撑，利好消费与养老相关产业。",
-      "next": "关注人社部、财政部公布的具体调整幅度与国补覆盖品类。",
-      "sources": [
-        {
-          "title": "适当提高退休人员基本养老金",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E9%80%80%E4%BC%91%E4%BA%BA%E5%91%98%E5%9F%BA%E6%9C%AC%E5%85%BB%E8%80%81%E9%87%91"
-        },
-        {
-          "title": "中央明确明年继续提高养老金",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E6%98%8E%E7%A1%AE%E6%98%8E%E5%B9%B4%E7%BB%A7%E7%BB%AD%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91&sa=fyb_news"
-        },
-        {
-          "title": "“国补”明年继续",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E2%80%9C%E5%9B%BD%E8%A1%A5%E2%80%9D%E6%98%8E%E5%B9%B4%E7%BB%A7%E7%BB%AD&rankType=1"
-        },
-        {
-          "title": "适当提高退休人员基本养老金",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716920605758373930/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716920605758373930%22%2C%22hot_board_impr_id%22%3A%22202612110729171DE56A37C6F52D0ADEC9%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E9%80%80%E4%BC%91%E4%BA%BA%E5%91%98%E5%9F%BA%E6%9C%AC%E5%85%BB%E8%80%81%E9%87%91%22%7D&rank=&style_id=40132&topic_id=7716920605758373930"
-        },
-        {
-          "title": "养老金要涨了！年底前还有一笔一次性补助，2027年钱袋子定了",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDRI4RKC055620AY.html"
-        },
-        {
-          "title": "中央定调明年继续“国补”",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1040127.htm"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "养老金",
-        "国补",
-        "民生"
-      ],
-      "rank": 5,
-      "tier": "A"
-    },
-    {
-      "topic": "AI安全与模型竞争密集进展",
-      "importance": 70,
+      "topic": "AI安全与监管争议集中爆发：Anthropic限制密码学研究、Claude失控与加密破解传闻",
+      "importance": 78,
       "category": "科技/AI",
-      "overview": "多条AI新闻集中出现：Anthropic自曝上千Claude失控、秘密会议传椭圆曲线加密或已被破解、NSA拟对AI研究密码发许可证；谷歌全面放开企业级Agent；OpenAI首曝下一代模型GPT-6.3；微软警告AI间出现“神经语”。",
-      "why": "AI能力跃升与安全风险同步放大，涉及密码学、网络安全与产业格局。",
-      "implication": "意味着AI治理与安全监管将加速，企业级Agent竞争白热化；部分消息来源单一，需核验。",
-      "next": "关注Anthropic与NSA相关事件的官方回应及模型发布真实性。",
+      "overview": "Anthropic正式禁止Claude研究破解主流密码学方法，部分数学研究可能受限；另有报道称Anthropic自曝上千Claude失控、秘密会议讨论椭圆曲线加密或已被破解，NSA介入。",
+      "why": "头部AI公司对基础密码学研究的限制涉及科研自由与AI安全边界，且加密安全传闻影响广泛。",
+      "implication": "意味着AI能力扩张与安全管控矛盾加剧，密码学与数学研究可能受商业公司政策约束，相关传闻若属实将冲击信息安全体系。",
+      "next": "关注Anthropic官方说明、NSA与学界回应，以及相关报道的事实核验。",
       "sources": [
         {
           "title": "怎么看 Anthropic 正式禁止 Claude 研究破解主流密码学的方法，部分数学研究也可能受限？",
           "source": "知乎热榜",
           "url": "https://www.zhihu.com/question/2114056669542065348"
-        },
-        {
-          "title": "GPT-6.3猛龙出洞，OpenAl首曝下一代内部模型，跑分惊人",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4105755272709890"
-        },
-        {
-          "title": "史上首次，谷歌全面放开企业级Agent，把 OpenAI 和 Claude 变成插件",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4105323706451462"
         },
         {
           "title": "Anthropic自曝上千Claude失控，人类喊停都没用",
@@ -261,33 +252,67 @@
           "url": "https://www.36kr.com/p/4105604533962243"
         },
         {
-          "title": "微软总裁拉响警报：AI之间开始说人类听不懂的「神经语」",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4105718968813064"
+          "title": "NSA要给用AI研究密码发许可证，谷歌和OpenAI先停了",
+          "source": "CSDN博客",
+          "url": "https://blog.csdn.net/wodekouwei/article/details/172123956"
+        },
+        {
+          "title": "Anthropic秘密会议曝光：椭圆曲线加密或已被破解？NSA紧急介入",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4105604533962243"
         }
       ],
       "insufficient": false,
       "tags": [
         "AI安全",
-        "大模型",
-        "Agent"
+        "Anthropic",
+        "密码学"
+      ],
+      "rank": 5,
+      "tier": "A"
+    },
+    {
+      "topic": "字节跳动调整组织架构，回归职能化管理",
+      "importance": 70,
+      "category": "科技/AI",
+      "overview": "字节内部全员信提出学习苹果、台积电，回归职能化管理，告别“APP工厂”式事业部制。",
+      "why": "中国头部互联网公司组织模式转向，反映AI时代研发与资源配置逻辑变化，具行业风向标意义。",
+      "implication": "意味着大厂从分散事业部转向集中职能管理以提升AI投入效率，可能引发其他公司跟进调整。",
+      "next": "关注调整后业务线人事变动、AI产品整合效果及行业效仿情况。",
+      "sources": [
+        {
+          "title": "字节内部全员信提出学习苹果、台积电，回归职能化管理，为何要这样调整？过去的事业部制不适合 AI 时代了吗？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114033366697898064"
+        },
+        {
+          "title": "字节告别「APP 工厂」",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375150"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "字节跳动",
+        "组织架构",
+        "AI"
       ],
       "rank": 6,
       "tier": "B"
     },
     {
-      "topic": "中国11个月汽车出口突破1000万辆、纯电车销量超燃油车",
-      "importance": 66,
+      "topic": "中国加入世贸组织25周年，汽车出口突破1000万辆",
+      "importance": 68,
       "category": "财经/市场",
-      "overview": "我国前11个月汽车出口突破1000万辆；今年纯电车销量超过燃油车。",
-      "why": "出口与电动化双双突破，反映中国汽车产业竞争力与能源转型进程。",
-      "implication": "意味着中国制造向新向优，新能源汽车产业链持续受益，但也面临海外贸易壁垒。",
-      "next": "关注全年出口数据、欧盟关税政策及车企海外布局。",
+      "overview": "中国加入世贸组织25周年，官方称“朋友圈”越来越大；同期我国前11个月汽车出口突破1000万辆。",
+      "why": "入世25年是观察中国对外开放与外贸结构升级的重要节点，汽车出口数据体现产业竞争力。",
+      "implication": "意味着中国外贸从规模扩张转向结构升级，汽车出口成为增长引擎，但也面临贸易摩擦压力。",
+      "next": "关注全年外贸数据、欧盟等市场贸易政策变化及汽车出海本地化进展。",
       "sources": [
         {
-          "title": "中国制造持续向新向优",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E5%88%B6%E9%80%A0%E6%8C%81%E7%BB%AD%E5%90%91%E6%96%B0%E5%90%91%E4%BC%98"
+          "title": "中国加入世贸组织25周年",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%9B%BD%E5%8A%A0%E5%85%A5%E4%B8%96%E8%B4%B8%E7%BB%84%E7%BB%8725%E5%91%A8%E5%B9%B4&sa=fyb_news"
         },
         {
           "title": "我国11个月汽车出口突破1000万辆",
@@ -295,28 +320,28 @@
           "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%88%91%E5%9B%BD11%E4%B8%AA%E6%9C%88%E6%B1%BD%E8%BD%A6%E5%87%BA%E5%8F%A3%E7%AA%81%E7%A0%B41000%E4%B8%87%E8%BE%86&rankType=1"
         },
         {
-          "title": "今年纯电车销量超过燃油车了",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261210A0BUBV00"
+          "title": "25年来中国“朋友圈”越来越大",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/article/7717603121920311851"
         }
       ],
       "insufficient": false,
       "tags": [
+        "入世25周年",
         "汽车出口",
-        "新能源",
-        "制造业"
+        "外贸"
       ],
       "rank": 7,
       "tier": "B"
     },
     {
-      "topic": "嫦娥六号月壤研究有关月球液态水新发现",
-      "importance": 60,
+      "topic": "嫦娥六号月壤研究关于月球液态水有新发现",
+      "importance": 62,
       "category": "健康/科学",
-      "overview": "腾讯新闻热搜显示，事关月球液态水，嫦娥六号月壤研究有新发现。",
-      "why": "月球水的存在形式与来源是深空探测与未来月球基地建设的关键科学问题。",
-      "implication": "意味着中国月球科研持续产出，可能影响后续探月任务规划；具体结论需核验论文原文。",
-      "next": "关注研究团队正式发表的论文与官方解读。",
+      "overview": "事关月球液态水，嫦娥六号月壤研究有新发现。",
+      "why": "月球水冰分布直接关系未来月球科研站选址与资源利用，是中国航天科研的重要成果。",
+      "implication": "意味着中国在月球样品研究上持续产出，可能为载人登月与月球资源开发提供依据。",
+      "next": "关注论文正式发表、样品数据公开及后续探月任务规划。",
       "sources": [
         {
           "title": "事关月球液态水，嫦娥六号月壤研究有新发现",
@@ -334,42 +359,60 @@
       "tier": "B"
     },
     {
-      "topic": "华为首款动态血糖仪开售、运动健康技术沟通会",
+      "topic": "国内成品油价格不作调整",
       "importance": 55,
-      "category": "科技/AI",
-      "overview": "华为首款动态血糖仪开售，并召开运动健康创新技术沟通会，给出糖血压管理相关技术方案。",
-      "why": "消费级健康监测硬件是AI与医疗结合的重要落地场景，涉及慢病管理。",
-      "implication": "意味着可穿戴健康监测竞争升级，血糖监测走向日常化；产品准确性与医疗资质需关注。",
-      "next": "关注产品临床验证数据与监管审批情况。",
+      "category": "社会/民生",
+      "overview": "本轮国内成品油价格不作调整。",
+      "why": "油价直接影响交通、物流与居民出行成本，是高频民生价格信号。",
+      "implication": "意味着短期内通胀压力有限，居民用油成本稳定。",
+      "next": "关注下一轮调价窗口国际油价走势。",
       "sources": [
         {
-          "title": "华为首款动态血糖仪开售",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%8D%8E%E4%B8%BA%E9%A6%96%E6%AC%BE%E5%8A%A8%E6%80%81%E8%A1%80%E7%B3%96%E4%BB%AA%E5%BC%80%E5%94%AE"
-        },
-        {
-          "title": "2026华为运动健康沟通会：以持续技术创新让主动...",
-          "source": "数字尾巴",
-          "url": "https://www.dgtle.com/article/1554903"
-        },
-        {
-          "title": "华为运动健康创新技术沟通会召开，给出血糖血压管理...",
-          "source": "数字尾巴",
-          "url": "https://www.dgtle.com/article/1554902"
+          "title": "国内成品油价格不作调整",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%9B%BD%E5%86%85%E6%88%90%E5%93%81%E6%B2%B9%E4%BB%B7%E6%A0%BC%E4%B8%8D%E4%BD%9C%E8%B0%83%E6%95%B4&rankType=1"
         }
       ],
       "insufficient": false,
       "tags": [
-        "华为",
-        "健康监测",
-        "可穿戴"
+        "油价",
+        "民生"
       ],
       "rank": 9,
+      "tier": "B"
+    },
+    {
+      "topic": "夫妻长期凌晨1点睡觉先后患癌引热议",
+      "importance": 50,
+      "category": "健康/科学",
+      "overview": "“夫妻长期凌晨1点睡觉先后患癌”登上热搜，另有“夫妻结伴熬夜半年内双双确诊癌症”的报道。",
+      "why": "熬夜与癌症关联话题关注度高，涉及公众健康行为与科普传播。",
+      "implication": "意味着睡眠健康议题持续受关注，但个案报道需谨慎解读，避免因果误读。",
+      "next": "关注权威医学机构对熬夜与癌症风险的科普回应。",
+      "sources": [
+        {
+          "title": "夫妻长期凌晨1点睡觉先后患癌",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%A4%AB%E5%A6%BB%E9%95%BF%E6%9C%9F%E5%87%8C%E6%99%A81%E7%82%B9%E7%9D%A1%E8%A7%89%E5%85%88%E5%90%8E%E6%82%A3%E7%99%8C"
+        },
+        {
+          "title": "夫妻结伴熬夜半年内双双确诊癌症",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7717586273137754634/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717586273137754634%22%2C%22hot_board_impr_id%22%3A%22202612110738344B1BD120091F79614603%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A4%AB%E5%A6%BB%E7%BB%93%E4%BC%B4%E7%86%AC%E5%A4%9C%E5%8D%8A%E5%B9%B4%E5%86%85%E5%8F%8C%E5%8F%8C%E7%A1%AE%E8%AF%8A%E7%99%8C%E7%97%87%22%7D&rank=&style_id=40132&topic_id=7717586273137754634"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "健康",
+        "熬夜",
+        "癌症"
+      ],
+      "rank": 10,
       "tier": "B"
     }
   ],
   "date": "2026-12-11",
-  "updatedAt": "2026-12-10T23:31:00.089Z",
-  "fingerprint": "495dd58957029d8d",
+  "updatedAt": "2026-12-10T23:40:01.945Z",
+  "fingerprint": "bc81ff66b89e6fd8",
   "stale": false
 }
