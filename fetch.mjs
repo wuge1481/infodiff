@@ -942,6 +942,43 @@ function backfillHistory(today) {
   }
 }
 
+function gitFileAt(ds, file) {
+  try {
+    const sha = execSync(`git log --format=%H --before="${ds}T23:59:59+08:00" -1 -- site/data/${file}`, { encoding: "utf8" }).trim();
+    if (!sha) return null;
+    return JSON.parse(execSync(`git show "${sha}:site/data/${file}"`, { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
+  } catch { return null; }
+}
+
+// 自愈: 为最近缺失的日期补生成总榜(定时任务漏跑时自动恢复)
+async function selfHealDailies() {
+  const histDir = join(__dirname, "site", "history");
+  const targets = [];
+  for (let i = 1; i <= 3; i++) {
+    const d = new Date(Date.now() - i * 86400000).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+    if (!existsSync(join(histDir, d, "daily.json"))) targets.push(d);
+  }
+  for (const ds of targets) {
+    try {
+      const news = gitFileAt(ds, "news.json");
+      const hot = gitFileAt(ds, "hot.json");
+      if (!news || !hot) continue;
+      const dl = await generateDaily(news.categories || [], hot.platforms || []);
+      if (dl) {
+        dl.date = ds;
+        dl.updatedAt = new Date().toISOString();
+        dl.stale = false;
+        mkdirSync(join(histDir, ds), { recursive: true });
+        writeFileSync(join(histDir, ds, "daily.json"), JSON.stringify(dl, null, 2));
+        rebuildHistoryIndex(histDir);
+        log(`自愈补生成 ${ds} 总榜完成 (${dl.items.length} 个事件)`);
+      }
+    } catch (e) {
+      warn(`自愈补生成 ${ds} 总榜失败: ${e.message}`);
+    }
+  }
+}
+
 async function generateWeekly() {
   const key = process.env.DEEPSEEK_API_KEY || "";
   if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过周榜生成"); return null; }
@@ -1147,22 +1184,18 @@ async function main() {
   const bjHour = parseInt(bjNow.toLocaleString("en-GB", { timeZone: "Asia/Shanghai", hour: "2-digit", hour12: false }), 10);
   // 榜单归属日期: 凌晨 0-1 点的运行归属前一天(覆盖定时任务延迟)
   const boardDate = new Date(bjNow.getTime() - 2 * 3600000).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
-  const inNightly = process.env.FORCE_NIGHTLY === "true" || bjHour >= 22 || bjHour <= 1;
+  const inNightly = process.env.FORCE_NIGHTLY === "true" || bjHour >= 21 || bjHour <= 1;
 
-  // 补生成指定日期的总榜(手动/一次性, 从 git 历史取当日数据)
+  // 每次运行都回填缺失日期(自愈, 不依赖夜间窗口)
+  backfillHistory(boardDate);
+
+  // 补生成指定日期的总榜(手动/一次性)
   const retro = process.env.RETRO_DAILY || "";
   if (retro && /^\d{4}-\d{2}-\d{2}$/.test(retro)) {
     try {
       const histDir = join(__dirname, "site", "history");
-      const at = (file) => {
-        const sha = execSync(`git log --format=%H --before="${retro}T23:59:59+08:00" -1 -- site/data/${file}`, { encoding: "utf8" }).trim();
-        if (!sha) return null;
-        try {
-          return JSON.parse(execSync(`git show "${sha}:site/data/${file}"`, { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
-        } catch { return null; }
-      };
-      const news = at("news.json");
-      const hot = at("hot.json");
+      const news = gitFileAt(retro, "news.json");
+      const hot = gitFileAt(retro, "hot.json");
       if (!news || !hot) throw new Error("git 历史中找不到该日数据");
       const dl = await generateDaily(news.categories || [], hot.platforms || []);
       if (dl) {
@@ -1178,6 +1211,9 @@ async function main() {
       warn(`补生成 ${retro} 总榜失败: ${e.message}`);
     }
   }
+
+  // 自愈: 补生成最近缺失日期的总榜(每次运行都检查)
+  await selfHealDailies();
 
   if (inNightly) {
     const oldDaily = readJson("daily.json");
@@ -1207,9 +1243,8 @@ async function main() {
       }
     }
 
-    // 先归档今天 + 回填历史, 再生成周榜(让周榜看到完整一周材料)
+    // 归档今天(回填已在每次运行时执行), 再生成周榜(让周榜看到完整一周材料)
     archiveHistory(boardDate);
-    backfillHistory(boardDate);
 
     // 周榜: 每晚随日榜滚动更新(覆盖近 7 天)
     const oldWeekly = readJson("weekly.json");
