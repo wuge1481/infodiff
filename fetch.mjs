@@ -876,7 +876,7 @@ function markDigestStale(oldDigest, reason) {
 function rebuildHistoryIndex(histDir) {
   const dates = readdirSync(histDir)
     .filter((n) => /^\d{4}-\d{2}-\d{2}$/.test(n))
-    .sort().reverse().slice(0, 10);
+    .sort().reverse().slice(0, 30);
   writeFileSync(join(histDir, "index.json"), JSON.stringify({ dates }));
   return dates;
 }
@@ -889,7 +889,7 @@ function archiveHistory(today) {
     if (existsSync(src)) writeFileSync(join(histDir, today, f), readFileSync(src));
   }
   const keep = new Set();
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 30; i++) {
     keep.add(new Date(Date.now() - i * 86400000).toISOString().slice(0, 10));
   }
   for (const name of readdirSync(histDir)) {
@@ -1062,6 +1062,161 @@ async function generateWeekly() {
   if (!weekly.items.length) throw new Error("周榜无有效条目");
   weekly.summary = String(weekly.summary || "").slice(0, 500);
   return weekly;
+}
+
+// ---------------- 月榜 / 事件脉络 ----------------
+function collectMonthMaterial(histDir, yearMonth) {
+  const lines = [];
+  const evidenceMap = new Map();
+  const dates = readdirSync(histDir)
+    .filter((n) => /^\d{4}-\d{2}-\d{2}$/.test(n) && n.startsWith(yearMonth))
+    .sort();
+  for (const ds of dates) {
+    const p = join(histDir, ds, "daily.json");
+    if (!existsSync(p)) continue;
+    try {
+      const j = JSON.parse(readFileSync(p, "utf8"));
+      for (const it of (j.items || []).slice(0, 6)) {
+        const ev = (it.sources || []).map((s) => s.source).filter(Boolean);
+        for (const s of it.sources || []) if (s.source && s.url) evidenceMap.set(s.source, s);
+        lines.push(`[${ds} 总榜·${it.importance || "?"}分] ${it.topic} —— ${it.overview || ""} | 依据来源: ${ev.join(", ") || "无"}`);
+      }
+    } catch { /* skip */ }
+  }
+  return { lines, evidenceMap };
+}
+
+async function generateMonthly() {
+  const key = process.env.DEEPSEEK_API_KEY || "";
+  if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过月榜生成"); return null; }
+  const histDir = join(__dirname, "site", "history");
+  const yearMonth = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 7);
+  const { lines, evidenceMap } = collectMonthMaterial(histDir, yearMonth);
+  if (lines.length < 5) { warn("月榜材料不足(本月归档尚少), 跳过"); return null; }
+  const dataText = lines.slice(0, 150).join("\n");
+  const resp = await fetchText("https://api.deepseek.com/chat/completions", {
+    method: "POST",
+    timeoutMs: 120000,
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      model: "deepseek-chat",
+      messages: [
+        {
+          role: "system",
+          content:
+            "你是资深信息分析师,生成「每月信息总榜」。基于提供的本月每日总榜话题(每条带日期),总结本月真正重要的事件。数量不固定(通常 5-10 个)。每件给出 importance 评分(0-100),说明发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①sources 字段只能填给定话题的「依据来源」里出现过的来源名,严禁编造;②只依据给定材料,不足时写「现有材料不足,需核验原文」;③客观中立;④输出严格 JSON。",
+        },
+        {
+          role: "user",
+          content:
+            `本月每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"本月总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["来源名1","来源名2"],"tags":["标签"]}]}。items 按 importance 降序, 5-10 个; sources 每项 1-4 个来源名。`,
+        },
+      ],
+      temperature: 0.4,
+      max_tokens: 4000,
+      response_format: { type: "json_object" },
+    }),
+  });
+  const j = JSON.parse(resp);
+  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+  const clean = content.replace(/```(?:json)?/g, "").trim();
+  const monthly = JSON.parse(clean);
+  if (!monthly || !Array.isArray(monthly.items) || !monthly.items.length) throw new Error("月榜返回格式无效");
+  monthly.items = monthly.items
+    .map((it) => {
+      const srcs = (Array.isArray(it.sources) ? it.sources : [])
+        .map(String).map((s) => s.trim())
+        .map((s) => evidenceMap.get(s))
+        .filter(Boolean)
+        .slice(0, 4)
+        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url }));
+      const score = Math.max(0, Math.min(100, parseInt(it.importance, 10) || 0));
+      return {
+        topic: String(it.topic || "").slice(0, 80),
+        importance: score,
+        category: normalizeCategory(it.category || it.tags?.join(" ") || ""),
+        overview: String(it.overview || "").slice(0, 300),
+        why: String(it.why || "").slice(0, 200),
+        implication: String(it.implication || "").slice(0, 300),
+        next: String(it.next || "").slice(0, 200),
+        sources: srcs,
+        insufficient: srcs.length === 0,
+        tags: Array.isArray(it.tags) ? it.tags.slice(0, 3).map(String) : [],
+      };
+    })
+    .filter((it) => it.topic && it.importance >= 50)
+    .sort((a, b) => b.importance - a.importance)
+    .slice(0, 10)
+    .map((it, i) => ({ ...it, rank: i + 1, tier: i < 3 ? "S" : i < 5 ? "A" : "B" }));
+  if (!monthly.items.length) throw new Error("月榜无有效条目");
+  monthly.summary = String(monthly.summary || "").slice(0, 500);
+  return monthly;
+}
+
+async function generateThreads() {
+  const key = process.env.DEEPSEEK_API_KEY || "";
+  if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过事件脉络生成"); return null; }
+  const histDir = join(__dirname, "site", "history");
+  const yearMonth = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 7);
+  const { lines, evidenceMap } = collectMonthMaterial(histDir, yearMonth);
+  if (lines.length < 5) { warn("脉络材料不足(本月归档尚少), 跳过"); return null; }
+  const dataText = lines.slice(0, 150).join("\n");
+  const resp = await fetchText("https://api.deepseek.com/chat/completions", {
+    method: "POST",
+    timeoutMs: 120000,
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      model: "deepseek-chat",
+      messages: [
+        {
+          role: "system",
+          content:
+            "你是资深信息分析师,生成「事件脉络」:从提供的本月每日总榜话题中,识别 4-8 条跨越时间的事件线索(同一事件或主题的持续发展,如某轮政策、某场风波、某场冲突)。每条线索给出:title(线索名)、category、importance(0-100)、development(该线索的发展脉络总结 2-3 句)、events(该线索涉及的关键节点,按时间升序,每节点含日期与该日期的话题,最多 6 个)、sources(来源名,只能从给定话题的「依据来源」里选)。硬性要求:只依据给定材料,严禁编造;输出严格 JSON。",
+        },
+        {
+          role: "user",
+          content:
+            `本月每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"脉络总览 2 句","threads":[{"title":"线索名","category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","importance":85,"development":"发展脉络总结 2-3 句","events":[{"date":"12-04","topic":"当时的话题"}],"sources":["来源名1"]}]}。threads 按 importance 降序, 4-8 条。`,
+        },
+      ],
+      temperature: 0.4,
+      max_tokens: 3500,
+      response_format: { type: "json_object" },
+    }),
+  });
+  const j = JSON.parse(resp);
+  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+  const clean = content.replace(/```(?:json)?/g, "").trim();
+  const t = JSON.parse(clean);
+  if (!t || !Array.isArray(t.threads) || !t.threads.length) throw new Error("事件脉络返回格式无效");
+  t.threads = t.threads
+    .map((th) => {
+      const srcs = (Array.isArray(th.sources) ? th.sources : [])
+        .map(String).map((s) => s.trim())
+        .map((s) => evidenceMap.get(s))
+        .filter(Boolean)
+        .slice(0, 4)
+        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url }));
+      return {
+        title: String(th.title || "").slice(0, 80),
+        category: normalizeCategory(th.category || ""),
+        importance: Math.max(0, Math.min(100, parseInt(th.importance, 10) || 0)),
+        development: String(th.development || "").slice(0, 300),
+        events: (Array.isArray(th.events) ? th.events : [])
+          .map((ev) => ({ date: String(ev.date || "").slice(0, 10), topic: String(ev.topic || "").slice(0, 120) }))
+          .filter((ev) => /^\d{4}-\d{2}-\d{2}$/.test(ev.date) && ev.topic)
+          .sort((a, b) => a.date.localeCompare(b.date))
+          .slice(0, 6),
+        sources: srcs,
+        insufficient: srcs.length === 0,
+      };
+    })
+    .filter((th) => th.title && th.events.length)
+    .sort((a, b) => b.importance - a.importance)
+    .slice(0, 8);
+  if (!t.threads.length) throw new Error("事件脉络无有效线索");
+  t.summary = String(t.summary || "").slice(0, 300);
+  return t;
 }
 async function generateDaily(newsCategories, hotPlatforms) {
   const key = process.env.DEEPSEEK_API_KEY || "";
@@ -1269,6 +1424,63 @@ async function main() {
         if (oldWeekly && oldWeekly.items?.length) {
           oldWeekly.stale = true;
           writeFileSync(join(DATA_DIR, "weekly.json"), JSON.stringify(oldWeekly, null, 2));
+        }
+      }
+    }
+
+    // 月榜(当月滚动, 每天夜间更新一次)
+    const yearMonth = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 7);
+    const oldMonthly = readJson("monthly.json");
+    if (oldMonthly && oldMonthly.month === yearMonth && oldMonthly.updatedDay === boardDate && !oldMonthly.stale) {
+      log("月榜今日已生成, 跳过");
+    } else {
+      try {
+        const mo = await generateMonthly();
+        if (mo) {
+          mo.month = yearMonth;
+          mo.updatedDay = boardDate;
+          mo.updatedAt = new Date().toISOString();
+          mo.stale = false;
+          writeFileSync(join(DATA_DIR, "monthly.json"), JSON.stringify(mo, null, 2));
+          log(`月榜已生成 (${mo.items.length} 个事件)`);
+        } else if (oldMonthly && oldMonthly.items?.length) {
+          oldMonthly.stale = true;
+          writeFileSync(join(DATA_DIR, "monthly.json"), JSON.stringify(oldMonthly, null, 2));
+          warn("月榜未生成, 保留旧版并标注");
+        }
+      } catch (e) {
+        warn(`月榜生成失败: ${e.message}`);
+        if (oldMonthly && oldMonthly.items?.length) {
+          oldMonthly.stale = true;
+          writeFileSync(join(DATA_DIR, "monthly.json"), JSON.stringify(oldMonthly, null, 2));
+        }
+      }
+    }
+
+    // 事件脉络(当月滚动, 每天夜间更新一次)
+    const oldThreads = readJson("threads.json");
+    if (oldThreads && oldThreads.month === yearMonth && oldThreads.updatedDay === boardDate && !oldThreads.stale) {
+      log("事件脉络今日已生成, 跳过");
+    } else {
+      try {
+        const th = await generateThreads();
+        if (th) {
+          th.month = yearMonth;
+          th.updatedDay = boardDate;
+          th.updatedAt = new Date().toISOString();
+          th.stale = false;
+          writeFileSync(join(DATA_DIR, "threads.json"), JSON.stringify(th, null, 2));
+          log(`事件脉络已生成 (${th.threads.length} 条线索)`);
+        } else if (oldThreads && oldThreads.threads?.length) {
+          oldThreads.stale = true;
+          writeFileSync(join(DATA_DIR, "threads.json"), JSON.stringify(oldThreads, null, 2));
+          warn("事件脉络未生成, 保留旧版并标注");
+        }
+      } catch (e) {
+        warn(`事件脉络生成失败: ${e.message}`);
+        if (oldThreads && oldThreads.threads?.length) {
+          oldThreads.stale = true;
+          writeFileSync(join(DATA_DIR, "threads.json"), JSON.stringify(oldThreads, null, 2));
         }
       }
     }
