@@ -248,6 +248,14 @@
       </section>`;
   }
 
+  // 依据来源渲染: 热搜词条若能找到同事件的真实报道, 附「原始报道」标注与链接
+  function srcLinkHtml(s) {
+    const orig = s.original
+      ? `<a class="src-orig" href="${esc(s.original.url)}" target="_blank" rel="noopener noreferrer" title="原始报道: ${esc(s.original.title)}">🔗原始:${esc(s.original.source)}</a>`
+      : "";
+    return `<button class="src-link" data-evidence="${esc(s.url)}" title="${esc(s.title)}">${esc(s.source)}</button>${orig}`;
+  }
+
   // ---------- 渲染: 今日解读 ----------
   function renderDigest() {
     const hist = state.histView === "digest" && state.histData ? state.histData : null;
@@ -284,7 +292,7 @@
       const srcLine = it.insufficient
         ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="stale-badge">现有材料不足, 需核验原文</span></div>`
         : (it.sources && it.sources.length
-          ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="src-links">${it.sources.map((s) => `<button class="src-link" data-evidence="${esc(s.url)}" title="${esc(s.title)}">${esc(s.source)}</button>`).join(" · ")}</span></div>`
+          ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="src-links">${it.sources.map(srcLinkHtml).join(" · ")}</span></div>`
           : "");
       return `
       <div class="digest-card">
@@ -334,7 +342,7 @@
       const srcLine = it.insufficient
         ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="stale-badge">现有材料不足, 需核验原文</span></div>`
         : (it.sources && it.sources.length
-          ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="src-links">${it.sources.map((s) => `<button class="src-link" data-evidence="${esc(s.url)}" title="${esc(s.title)}">${esc(s.source)}</button>`).join(" · ")}</span></div>`
+          ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="src-links">${it.sources.map(srcLinkHtml).join(" · ")}</span></div>`
           : "");
       return `
       <div class="digest-card">
@@ -358,9 +366,11 @@
         </div>`;
       }).join("");
     const staleBadge = d.stale ? `<span class="stale-badge">⚠️ 旧版 · ${timeAgo(d.updatedAt || d.date)}</span>` : "";
+    const staleBanner = d.stale ? `<div class="stale-banner">⚠️ 这是旧版榜单(生成于 ${timeAgo(d.updatedAt || d.date)}), 数据可能已过期, 请切换最新日期查看。</div>` : "";
     return `
       <section class="section">
         <div class="section-head"><span class="icon">${opts.icon}</span> ${opts.title} <span class="ai-badge">AI 量化</span>${opts.badge || ""}${staleBadge}</div>
+        ${staleBanner}
         <div class="digest-summary">${esc(d.summary || "")}</div>
         ${sections}
         <p class="digest-note">${opts.note}</p>
@@ -422,7 +432,7 @@
       const srcLine = th.insufficient
         ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="stale-badge">现有材料不足, 需核验原文</span></div>`
         : (th.sources && th.sources.length
-          ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="src-links">${th.sources.map((s) => `<button class="src-link" data-evidence="${esc(s.url)}" title="${esc(s.title)}">${esc(s.source)}</button>`).join(" · ")}</span></div>`
+          ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="src-links">${th.sources.map(srcLinkHtml).join(" · ")}</span></div>`
           : "");
       return `
       <div class="digest-card">
@@ -526,7 +536,7 @@
           txt += `${i + 1}. ${it.topic}\n  发生了什么: ${it.overview}\n  为什么重要: ${it.why}\n  意味着什么: ${it.implication}${it.next ? `\n  接下来关注: ${it.next}` : ""}`;
           const srcs = it.sources || [];
           if (srcs.length) {
-            txt += `\n  依据:\n${srcs.map((s) => `    - [${s.source}] ${s.title} ${s.url}`).join("\n")}`;
+            txt += `\n  依据:\n${srcs.map((s) => `    - [${s.source}] ${s.title} ${s.url}${s.original ? ` | 原始报道: ${s.original.source} ${s.original.url}` : ""}`).join("\n")}`;
           } else if (it.insufficient) {
             txt += `\n  依据: 现有材料不足, 需核验原文`;
           }
@@ -727,6 +737,54 @@
         : `<div class="qa-hit"><b>${esc(h.title)}</b><span>${esc(h.source)}</span></div>`).join("");
   }
 
+  // 无密钥/代理不可用时的智能回答: 综合问题直接引用今日总榜/解读/天气
+  function dailyTopHtml(items, limit) {
+    return (items || []).slice(0, limit).map((it) => `
+      <div class="qa-hit">
+        <b>${esc(it.topic)}${it.importance ? ` <em>重要性 ${it.importance}</em>` : ""}</b>
+        <span>${esc((it.overview || it.development || "").slice(0, 140))}</span>
+        ${(it.sources || []).length ? `<span>📎 ${it.sources.map((s) => s.source).join(" · ")}</span>` : ""}
+      </div>`).join("");
+  }
+
+  function smartAnswer(q) {
+    const daily = state.data.daily;
+    const digest = state.data.digest;
+    if (/最值得关注|最重要|大事|关注什么|有什么热点|热点/.test(q)) {
+      const src = daily && daily.items && daily.items.length ? daily : digest;
+      if (src && src.items && src.items.length) {
+        return `<div class="qa-sys">根据${daily && daily.items && daily.items.length ? "今日总榜" : "今日解读"}, 今天最值得关注的是(数据检索模式, 未调用 AI):</div>` + dailyTopHtml(src.items, 6);
+      }
+    }
+    const catRules = [
+      [/AI|人工智能|科技/, "科技/AI"],
+      [/财经|经济|金融|市场|宏观|股票|货币|加息/, "财经/市场"],
+      [/国际|时政|外交|政治|军事|战争|地缘/, "国际/时政"],
+      [/民生|社会|政策|教育|住房|医疗|社保|养老/, "社会/民生"],
+      [/健康|医学|疾病|癌症|疫苗|养生/, "健康/科学"],
+      [/游戏|电竞|体育|足球|篮球|影视|电影|娱乐|明星|文娱/, "文娱/体育"],
+    ];
+    for (const [re, cat] of catRules) {
+      if (re.test(q)) {
+        const pool = ((daily && daily.items) || []).concat((digest && digest.items) || []);
+        const hits = pool.filter((it) => (it.category || "其他") === cat);
+        if (hits.length) {
+          return `<div class="qa-sys">「${cat}」相关话题(数据检索模式, 未调用 AI):</div>` + dailyTopHtml(hits, 6);
+        }
+      }
+    }
+    if (/珠海|澳门/.test(q)) {
+      const cities = (state.data.weather && state.data.weather.cities) || [];
+      const rows = cities.map((c) => {
+        if (!c.current) return "";
+        const daily3 = (c.daily || []).slice(0, 3).map((d) => `${String(d.date).slice(5)} ${d.tmin}~${d.tmax}° ${d.text}`).join("; ");
+        return `<div class="qa-hit"><b>${esc(c.name)}: ${c.current.temp}° ${esc(c.current.text)}</b><span>未来 3 天: ${esc(daily3)}</span></div>`;
+      }).join("");
+      return `<div class="qa-sys">天气(数据检索模式, 未调用 AI):</div>${rows || "<div class='qa-sys'>暂无天气数据</div>"}`;
+    }
+    return null;
+  }
+
   async function askAI(q) {
     qaAdd("user", esc(q));
     const thinking = qaAdd("sys", "思考中…");
@@ -751,7 +809,7 @@
     }
     const key = getKey();
     if (!key) {
-      thinking.innerHTML = localSearchAnswer(q);
+      thinking.innerHTML = smartAnswer(q) || localSearchAnswer(q);
       return;
     }
     try {
