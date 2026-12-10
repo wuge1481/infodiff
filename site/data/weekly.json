@@ -1,34 +1,34 @@
 {
-  "summary": "本周信息焦点集中在重大公共安全事件、AI与加密安全冲击、宏观政策定调三条主线。沈海高速隧道火灾与俄罗斯核中心事故、小林制药通报构成高致死性安全议题；OpenAI与Anthropic相关加密缺陷声明及后续撤回传闻持续发酵；中央政治局会议定调明年经济与货币政策，稳房稳股信号明确。",
+  "summary": "本周信息主线集中在三条：一是AI安全与能力边界同时成为焦点，OpenAI与Anthropic称新模型发现互联网加密算法底层数学弱点，谷歌淘汰P-256 CA证书，引发对后量子密码迁移的紧迫讨论；二是国内政策与产业动向密集，中央政治局会议连续定调明年及2027年经济工作与楼市，字节跳动组织巨震全面押注AI，美联储加息与金价跳水扰动市场；三是社会与安全事件持续发酵，沈海高速隧道火灾致26人死亡、纽约华人厨师遇害案引发跨国舆论与华人安全议题。此外，珠海航展新装备密集亮相、国防部涉台表态、顺丰到付骗局等亦构成重要关注点。",
   "items": [
     {
       "topic": "沈海高速隧道火灾致26人死亡",
-      "importance": 95,
+      "importance": 92,
       "category": "社会/民生",
-      "overview": "沈海高速宁德福鼎段吉坑隧道内发生交通事故并起火，货车车轮起火引燃车载编织袋产生大量浓烟，事故已致26人死亡，涉事货车司机已被控制，亲历大巴司机发声。",
-      "why": "单起事故造成26人死亡，属特别重大公共安全事件，直接暴露隧道火灾应急与货运安全管理短板。",
-      "implication": "预计引发全国隧道消防、危货运输与事故追责的集中排查，公众对高速隧道逃生设施关注度上升。",
-      "next": "关注官方事故调查报告、责任认定及隧道安全整治措施落地情况。",
+      "overview": "沈海高速宁德福鼎段吉坑隧道内发生交通事故并起火，货车车轮起火引燃车载编织袋产生大量浓烟，事故已致26人死亡，货车司机已被控制，现场监控画面曝光，亲历大巴司机发声。",
+      "why": "单起事故造成26人死亡，属近年罕见的重大伤亡事件，直接暴露隧道火灾逃生与危化品运输监管短板。",
+      "implication": "隧道消防设施、事故应急疏散与货运装载管理将面临追责与整改压力，公众对高速隧道安全关注度显著上升。",
+      "next": "关注官方事故调查报告、责任认定及隧道安全整治措施是否落地。",
       "sources": [
         {
-          "title": "小米18定档12月10日发布",
+          "title": "美联储加息落地金价跳水",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B318%E5%AE%9A%E6%A1%A312%E6%9C%8810%E6%97%A5%E5%8F%91%E5%B8%83"
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
         },
         {
-          "title": "纽约地铁又一起命案",
+          "title": "顺丰道歉：涉事人员全部停职",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E5%8F%88%E4%B8%80%E8%B5%B7%E5%91%BD%E6%A1%88&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
         },
         {
-          "title": "华人厨师在纽约地铁遇袭身亡后，特朗普喊话称可帮助纽约摆脱犯罪，释放了什么信号？这是在避重就轻吗？",
+          "title": "《流浪地球 3》中，为什么 MOSS 选择将人类文明数据存到黑洞上？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2113205883715055769"
+          "url": "https://www.zhihu.com/question/2114002529172452326"
         },
         {
-          "title": "定调明年经济工作，中央政治局会议释放有力信号",
+          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
           "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDJ68MG9053469LG.html"
+          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
         }
       ],
       "insufficient": false,
@@ -41,57 +41,23 @@
       "tier": "S"
     },
     {
-      "topic": "中央政治局会议定调明年经济与货币政策",
-      "importance": 92,
-      "category": "财经/市场",
-      "overview": "多家媒体报道中央政治局会议定调明年经济工作，释放更加积极有效的稳房稳股信号并明确明年货币政策取向；同期中央召开党外人士座谈会。",
-      "why": "年末最高层会议直接决定次年宏观政策基调，是判断财政、货币与楼市股市走向的核心依据。",
-      "implication": "稳增长信号强化，市场对降准降息、地产托底与资本市场支持政策预期升温。",
-      "next": "关注中央经济工作会议具体部署及后续货币政策操作。",
-      "sources": [
-        {
-          "title": "纽约地铁又一起命案",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E5%8F%88%E4%B8%80%E8%B5%B7%E5%91%BD%E6%A1%88&sa=fyb_news"
-        },
-        {
-          "title": "稳房稳股，政治局会议定调更加“积极有效”",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261207A0A5XR00"
-        },
-        {
-          "title": "定调明年经济工作，中央政治局会议释放有力信号",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDJ68MG9053469LG.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "宏观政策",
-        "货币政策",
-        "稳楼市"
-      ],
-      "rank": 2,
-      "tier": "S"
-    },
-    {
       "topic": "OpenAI与Anthropic称新模型发现互联网加密算法重大缺陷",
-      "importance": 92,
+      "importance": 90,
       "category": "科技/AI",
-      "overview": "OpenAI与Anthropic联合声明称尚未发布的新模型发现互联网加密算法底层数学弱点，支持加快转向后量子密码学；随后有报道称两家巨头叫停密码学研究并紧急撤回最强模型。",
-      "why": "若主流加密算法被AI辅助攻破，将动摇互联网信任根基，涉及金融、政务与个人数据安全。",
-      "implication": "后量子密码迁移紧迫性上升，AI安全能力与开源管控之争同步激化，相关传闻仍需核验。",
-      "next": "关注官方技术披露、P-256等算法安全性验证及后量子密码标准迁移时间表。",
+      "overview": "OpenAI与Anthropic联合声明称尚未发布的新模型发现互联网加密算法的底层数学弱点，强烈支持加快转向后量子密码学；随后有报道称两家叫停密码学研究并紧急撤回最强模型，谷歌亦宣布淘汰P-256 CA证书仅留三个多月迁移时间。",
+      "why": "若加密算法底层弱点被证实，将动摇现有互联网信任体系，涉及金融、政务与个人数据安全。",
+      "implication": "后量子密码迁移从远期规划变为紧迫任务，AI能力边界与安全管控的矛盾公开化，开源模型安全落地难度上升。",
+      "next": "关注相关算法弱点的技术核验、厂商撤回模型的后续说明及各国密码迁移时间表。",
       "sources": [
         {
-          "title": "突发！OpenAI、Anthropic被曝叫停密码学研究，最强模型已被紧急撤回",
+          "title": "8点1氪丨英伟达将黄仁勋年薪降至1美元；顺丰回应部分网点配合发货骗局；Lululemon宣布退出鞋类业务并裁员",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4101424672802050"
+          "url": "https://www.36kr.com/p/4105648910255619"
         },
         {
-          "title": "卢伟冰谈小米 18 新机：不是一台 Pro 级的标准版，而是一台“标准版 Pro”",
+          "title": "华为官宣成为电影《流浪地球 3》「手机行业独家合作伙伴」，Mate 90 RS 联动海报发布",
           "source": "IT之家",
-          "url": "https://m.ithome.com/html/1037846.htm"
+          "url": "https://m.ithome.com/html/1039112.htm"
         },
         {
           "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
@@ -99,265 +65,329 @@
           "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
         },
         {
-          "title": "AI 巨头联合声明：找到加密算法漏洞；华为何刚：鸿蒙设备破亿是全新起点；贾斯汀·比伯推有线耳机，25 美元",
+          "title": "英伟达将 CEO 黄仁勋的年薪降至 1 美元；《流浪地球 3》首支片段发布：华为成独家手机合作伙伴；李飞飞出任 AMD 首席科学家｜极客早知道",
           "source": "极客公园",
-          "url": "https://www.geekpark.net/news/374941"
+          "url": "https://www.geekpark.net/news/375151"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI安全",
-        "加密算法",
-        "后量子密码"
+        "加密安全",
+        "后量子密码",
+        "AI风险"
+      ],
+      "rank": 2,
+      "tier": "S"
+    },
+    {
+      "topic": "中央政治局会议连续定调明年及2027年经济工作与楼市",
+      "importance": 88,
+      "category": "财经/市场",
+      "overview": "中央政治局会议定调明年经济工作，释放更加积极有效的稳房稳股信号并明确货币政策取向；随后会议定调2027年经济工作，强调把扩大内需战略和就业优先战略摆在突出位置，多地同步加码住房以旧换新。",
+      "why": "高层会议连续定调为明年及中期宏观政策定下基调，直接影响楼市、股市与就业预期。",
+      "implication": "稳增长政策有望加码，住房以旧换新与内需扩张成为抓手，市场对政策落地节奏敏感。",
+      "next": "关注中央经济工作会议具体部署、货币政策操作及地方稳楼市细则。",
+      "sources": [
+        {
+          "title": "顺丰道歉：涉事人员全部停职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+        },
+        {
+          "title": "中国航展·组图｜最新型空降装备首次亮相，为何说是“空降利刃”？",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261209A08H3Z00"
+        },
+        {
+          "title": "《流浪地球 3》中，为什么 MOSS 选择将人类文明数据存到黑洞上？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114002529172452326"
+        },
+        {
+          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "政治局会议",
+        "宏观经济",
+        "楼市"
       ],
       "rank": 3,
       "tier": "S"
     },
     {
-      "topic": "小林制药问题保健品致死通报达数百件",
-      "importance": 90,
-      "category": "健康/科学",
-      "overview": "微博与快手热搜显示，小林制药毒保健品已致数百人死亡，公司收到430件死亡相关通报。",
-      "why": "涉及跨国药企保健品致死的规模化健康事件，关乎消费者用药安全与监管有效性。",
-      "implication": "若通报数据属实，将引发对保健品审批、不良反应监测与跨境召回机制的系统性质疑。",
-      "next": "现有材料不足，需核验原文；关注官方通报数据、死因关联认定及监管处置。",
+      "topic": "字节跳动组织巨震，全面押注AI",
+      "importance": 84,
+      "category": "科技/AI",
+      "overview": "字节跳动进行组织调整，CEO任大模型负责人，梁汝波内部信被解读为打破AI部门墙，媒体称一切指向“在AI上必须要赢”，张一鸣被指2800亿重仓。",
+      "why": "头部互联网公司最高层直接接管大模型业务，反映AI竞争已上升为公司存亡级战略。",
+      "implication": "国内大模型竞争进入资源集中与组织重构阶段，可能引发人才与算力争夺进一步加剧。",
+      "next": "关注字节后续模型发布节奏、组织调整落地效果及同业跟进动作。",
       "sources": [
         {
-          "title": "小米18定档12月10日发布",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B318%E5%AE%9A%E6%A1%A312%E6%9C%8810%E6%97%A5%E5%8F%91%E5%B8%83"
+          "title": "8点1氪丨英伟达将黄仁勋年薪降至1美元；顺丰回应部分网点配合发货骗局；Lululemon宣布退出鞋类业务并裁员",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4105648910255619"
         },
         {
-          "title": "首位歼10女飞行员余旭牺牲十周年",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A6%96%E4%BD%8D%E6%AD%BC10%E5%A5%B3%E9%A3%9E%E8%A1%8C%E5%91%98%E4%BD%99%E6%97%AD%E7%89%BA%E7%89%B2%E5%8D%81%E5%91%A8%E5%B9%B4&rankType=1"
+          "title": "英伟达将 CEO 黄仁勋的年薪降至 1 美元；《流浪地球 3》首支片段发布：华为成独家手机合作伙伴；李飞飞出任 AMD 首席科学家｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375151"
+        },
+        {
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
         }
       ],
       "insufficient": false,
       "tags": [
-        "保健品安全",
-        "企业责任",
-        "公共卫生"
+        "字节跳动",
+        "大模型",
+        "组织调整"
       ],
       "rank": 4,
       "tier": "A"
     },
     {
-      "topic": "俄罗斯核中心严重意外致5人死亡",
-      "importance": 85,
-      "category": "军事/安全",
-      "overview": "热搜与知乎热榜显示，俄罗斯一处核中心发生“严重意外”，造成5名工作人员死亡。",
-      "why": "核设施事故涉及辐射安全与地区稳定，任何伤亡事件都具有高度敏感性。",
-      "implication": "可能影响俄核项目进度与国际核安全讨论，事故性质与辐射泄漏情况尚待确认。",
-      "next": "现有材料不足，需核验原文；关注俄方官方说明及是否有辐射影响。",
+      "topic": "美联储三个月内第二次加息，金价跳水",
+      "importance": 82,
+      "category": "财经/市场",
+      "overview": "美联储宣布加息25个基点，为三个月内第二次加息，主席称美国经济正强劲扩张；现货黄金跌破3800美元/盎司，日内跌1.2%，白银跌破46美元，此前金价已较前期高点回撤超37.5%。",
+      "why": "连续加息与贵金属大幅回撤改变全球资产定价逻辑，对汇率、资本流动与国内政策空间形成外溢影响。",
+      "implication": "贵金属牛市预期受挫，新兴市场资金面承压，国内货币政策需兼顾内外平衡。",
+      "next": "关注后续美国通胀与就业数据、美联储官员表态及金价能否企稳。",
       "sources": [
         {
-          "title": "纽约地铁又一起命案",
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+        },
+        {
+          "title": "顺丰道歉：涉事人员全部停职",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E5%8F%88%E4%B8%80%E8%B5%B7%E5%91%BD%E6%A1%88&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
         },
         {
-          "title": "华人厨师在纽约地铁遇袭身亡后，特朗普喊话称可帮助纽约摆脱犯罪，释放了什么信号？这是在避重就轻吗？",
+          "title": "《流浪地球 3》中，为什么 MOSS 选择将人类文明数据存到黑洞上？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2113205883715055769"
+          "url": "https://www.zhihu.com/question/2114002529172452326"
         },
         {
-          "title": "首位歼10女飞行员余旭牺牲十周年",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A6%96%E4%BD%8D%E6%AD%BC10%E5%A5%B3%E9%A3%9E%E8%A1%8C%E5%91%98%E4%BD%99%E6%97%AD%E7%89%BA%E7%89%B2%E5%8D%81%E5%91%A8%E5%B9%B4&rankType=1"
+          "title": "歼-35A亮相 解说激动到破音",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7716626913883635738/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716626913883635738%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%BC-35A%E4%BA%AE%E7%9B%B8+%E8%A7%A3%E8%AF%B4%E6%BF%80%E5%8A%A8%E5%88%B0%E7%A0%B4%E9%9F%B3%22%7D&rank=&style_id=40132&topic_id=7716626913883635738"
         }
       ],
       "insufficient": false,
       "tags": [
-        "核安全",
-        "俄罗斯",
-        "事故"
+        "美联储",
+        "加息",
+        "黄金"
       ],
       "rank": 5,
       "tier": "A"
     },
     {
-      "topic": "黄仁勋听证会风波与美议员施压英伟达",
+      "topic": "纽约华人厨师遇害案持续发酵",
       "importance": 80,
-      "category": "科技/AI",
-      "overview": "多平台热传黄仁勋听证会相关消息，包括美议员威胁“这只是开始”、提问离谱、手写笔记曝光，以及其承认与高管存在婚外情等报道。",
-      "why": "英伟达处于AI芯片出口管制与地缘博弈中心，高管个人风波与国会施压叠加影响公司治理形象。",
-      "implication": "美方对华芯片政策压力可能进一步传导至企业，个人争议或削弱其公共沟通空间。",
-      "next": "关注听证会后续立法动向及英伟达对相关报道的回应。",
+      "category": "社会/民生",
+      "overview": "42岁华人厨师梁杰财在纽约地铁被围殴踩踏后身亡，两名嫌疑人指控升级为谋杀罪，但法官言论与量刑争议引发众怒；吴彦祖、杨紫琼等发声，捐款超630万美元，美众院议员集体默哀，特朗普亦就纽约治安喊话。",
+      "why": "案件叠加量刑争议，成为在美华人安全议题的标志性事件，引发跨国舆论与政治反应。",
+      "implication": "华人社区安全诉求上升，可能推动当地治安政策讨论，并影响中美民间舆论氛围。",
+      "next": "关注案件审理进展、量刑结果及华人社区后续维权与安全倡议。",
       "sources": [
         {
-          "title": "小米18定档12月10日发布",
+          "title": "美联储加息落地金价跳水",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B318%E5%AE%9A%E6%A1%A312%E6%9C%8810%E6%97%A5%E5%8F%91%E5%B8%83"
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
         },
         {
-          "title": "南天门计划科幻战机亮相航展",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E5%8D%97%E5%A4%A9%E9%97%A8%E8%AE%A1%E5%88%92%E7%A7%91%E5%B9%BB%E6%88%98%E6%9C%BA%E4%BA%AE%E7%9B%B8%E8%88%AA%E5%B1%95"
+          "title": "顺丰道歉：涉事人员全部停职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
         },
         {
-          "title": "50万亿存款将到期钱会流向哪里",
+          "title": "《流浪地球 3》中，为什么 MOSS 选择将人类文明数据存到黑洞上？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114002529172452326"
+        },
+        {
+          "title": "歼-35A亮相 解说激动到破音",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716530330659720714/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716530330659720714%22%2C%22hot_board_impr_id%22%3A%2220261207235913FC10B138202B24F98976%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2250%E4%B8%87%E4%BA%BF%E5%AD%98%E6%AC%BE%E5%B0%86%E5%88%B0%E6%9C%9F%E9%92%B1%E4%BC%9A%E6%B5%81%E5%90%91%E5%93%AA%E9%87%8C%22%7D&rank=&style_id=40132&topic_id=7716530330659720714"
-        },
-        {
-          "title": "卢伟冰谈小米 18 新机：不是一台 Pro 级的标准版，而是一台“标准版 Pro”",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1037846.htm"
+          "url": "https://www.toutiao.com/trending/7716626913883635738/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716626913883635738%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%BC-35A%E4%BA%AE%E7%9B%B8+%E8%A7%A3%E8%AF%B4%E6%BF%80%E5%8A%A8%E5%88%B0%E7%A0%B4%E9%9F%B3%22%7D&rank=&style_id=40132&topic_id=7716626913883635738"
         }
       ],
       "insufficient": false,
       "tags": [
-        "英伟达",
-        "芯片管制",
-        "听证会"
+        "华人安全",
+        "纽约",
+        "司法争议"
       ],
       "rank": 6,
       "tier": "B"
     },
     {
-      "topic": "美股拟推23小时交易制度",
+      "topic": "国防部回应“2027年攻台”说法，外交部连续就涉华议题表态",
       "importance": 78,
-      "category": "财经/市场",
-      "overview": "知乎与头条热议美股进入23小时交易时代，与A股将重合3.5小时；同期美股纳指低开、英伟达与特斯拉大跌。",
-      "why": "交易时长变革将重塑全球资金交易节奏与跨市场联动，对A股投资者作息与流动性分配产生直接影响。",
-      "implication": "全球市场联动性增强，亚洲时段定价权与波动传导可能加剧。",
-      "next": "关注监管批准进度、券商系统改造及对A股交易制度的溢出讨论。",
+      "category": "军事/安全",
+      "overview": "国防部就解放军2027年攻台相关说法作出回应，国台办同步回应台陆委会“未统先治”等说法；外交部坚决反对美国国会借《国防授权法案》夹带涉华消极内容，并就美情报机构窃取商业机密等答问。",
+      "why": "涉台与涉美表态集中释放，反映台海与中美关系处于高敏感窗口期。",
+      "implication": "军事与外交信号叠加，区域安全预期趋紧，相关议题将持续占据舆论高位。",
+      "next": "关注美方《国防授权法案》落地内容及台海周边军事动态。",
       "sources": [
         {
-          "title": "华人厨师在纽约地铁遇袭身亡后，特朗普喊话称可帮助纽约摆脱犯罪，释放了什么信号？这是在避重就轻吗？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2113205883715055769"
+          "title": "美联储加息落地金价跳水",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
         },
         {
-          "title": "50万亿存款将到期钱会流向哪里",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716530330659720714/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716530330659720714%22%2C%22hot_board_impr_id%22%3A%2220261207235913FC10B138202B24F98976%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2250%E4%B8%87%E4%BA%BF%E5%AD%98%E6%AC%BE%E5%B0%86%E5%88%B0%E6%9C%9F%E9%92%B1%E4%BC%9A%E6%B5%81%E5%90%91%E5%93%AA%E9%87%8C%22%7D&rank=&style_id=40132&topic_id=7716530330659720714"
+          "title": "中纪委连打三“虎”",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%AD%E7%BA%AA%E5%A7%94%E8%BF%9E%E6%89%93%E4%B8%89%E2%80%9C%E8%99%8E%E2%80%9D&rankType=1"
         },
         {
-          "title": "俄总统新闻秘书说俄美乌三方会谈进程已陷入停滞，关于在新年到来前举行新一轮三方会谈的事宜，目前尚未达成协议。 俄罗斯总统新闻秘书佩斯科夫7日在例行记者会上说，为解决乌克兰问题而举行的俄美乌三方会谈进程已陷入停滞，关于在新年到来前举行新一轮三方",
+          "title": "外交部：坚决反对美国国会借《国防授权法案》夹带涉华消极内容 - 东方财富网",
+          "source": "社会学科/国际冲突 / 地缘 / 国防",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1peDdVVWo2eDJXanpyMW44ZFVvVnVHckFSR1pZRkpSRjFWVU12U183WlBkU1o0dGRyNGt3aUpkSTdsSTVPYXpCcVlpTVdUbFJKaWRYLW14UmNaQ3l3WDNJZw?oc=5"
+        },
+        {
+          "title": "黄仁勋，明年底前离职概率下降至42%。 预测平台Polymarket数据显示，在英伟达提交10-Q季度报告后至目前，黄仁勋在2027年12月31日前离职英伟达的概率已从50%下降至42%。",
           "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1303436.html"
+          "url": "https://www.huxiu.com/moment/1304070.html"
         }
       ],
       "insufficient": false,
       "tags": [
-        "美股",
-        "交易制度",
-        "全球市场"
+        "台海",
+        "中美关系",
+        "国防"
       ],
       "rank": 7,
       "tier": "B"
     },
     {
-      "topic": "珠海航展与海军装备集中亮相",
+      "topic": "珠海航展新装备密集亮相",
       "importance": 76,
       "category": "军事/安全",
-      "overview": "40国军方代表齐聚珠海航展，歼10女飞行员余旭牺牲十周年被纪念，天山发动机首次亮相，月球正背面月壤同框展出，福建舰航母三件套通场，C919签下合计210架订单，四川舰被报道做好入列准备。",
-      "why": "航展集中展示航空、航天与海军装备进展，兼具军事外交与产业订单双重意义。",
-      "implication": "国产装备对外军贸与产业链信心提升，海军入列节奏受关注。",
-      "next": "关注四川舰入列时间、发动机型号确认及C919订单交付进展。",
+      "overview": "珠海航展上歼-35A亮相、运-20B换装国产发动机进行飞行展示，福建舰航母三件套通场，月球正背面月壤同框展出，C919签下合计210架订单，“南天门计划”新机型与无人作战系统受关注。",
+      "why": "航展集中展示航空与国防工业成果，兼具军事信号与产业订单双重意义。",
+      "implication": "国产装备与民航制造信心提升，军工与航空产业链关注度上升。",
+      "next": "关注展后订单落地与装备列装进展。",
       "sources": [
         {
-          "title": "小米18定档12月10日发布",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B318%E5%AE%9A%E6%A1%A312%E6%9C%8810%E6%97%A5%E5%8F%91%E5%B8%83"
+          "title": "顺丰道歉：涉事人员全部停职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
         },
         {
-          "title": "华人厨师在纽约地铁遇袭身亡后，特朗普喊话称可帮助纽约摆脱犯罪，释放了什么信号？这是在避重就轻吗？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2113205883715055769"
-        },
-        {
-          "title": "首位歼10女飞行员余旭牺牲十周年",
+          "title": "中纪委连打三“虎”",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A6%96%E4%BD%8D%E6%AD%BC10%E5%A5%B3%E9%A3%9E%E8%A1%8C%E5%91%98%E4%BD%99%E6%97%AD%E7%89%BA%E7%89%B2%E5%8D%81%E5%91%A8%E5%B9%B4&rankType=1"
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%AD%E7%BA%AA%E5%A7%94%E8%BF%9E%E6%89%93%E4%B8%89%E2%80%9C%E8%99%8E%E2%80%9D&rankType=1"
         },
         {
-          "title": "50万亿存款将到期钱会流向哪里",
+          "title": "流浪地球3预告逐帧解析",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%833%E9%A2%84%E5%91%8A%E9%80%90%E5%B8%A7%E8%A7%A3%E6%9E%90"
+        },
+        {
+          "title": "歼-35A亮相 解说激动到破音",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716530330659720714/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716530330659720714%22%2C%22hot_board_impr_id%22%3A%2220261207235913FC10B138202B24F98976%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2250%E4%B8%87%E4%BA%BF%E5%AD%98%E6%AC%BE%E5%B0%86%E5%88%B0%E6%9C%9F%E9%92%B1%E4%BC%9A%E6%B5%81%E5%90%91%E5%93%AA%E9%87%8C%22%7D&rank=&style_id=40132&topic_id=7716530330659720714"
+          "url": "https://www.toutiao.com/trending/7716626913883635738/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716626913883635738%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%BC-35A%E4%BA%AE%E7%9B%B8+%E8%A7%A3%E8%AF%B4%E6%BF%80%E5%8A%A8%E5%88%B0%E7%A0%B4%E9%9F%B3%22%7D&rank=&style_id=40132&topic_id=7716626913883635738"
         }
       ],
       "insufficient": false,
       "tags": [
         "珠海航展",
-        "海军装备",
-        "大飞机"
+        "国防装备",
+        "航空工业"
       ],
       "rank": 8,
       "tier": "B"
     },
     {
-      "topic": "纽约华人厨师地铁被围殴身亡案持续发酵",
-      "importance": 74,
-      "category": "国际/时政",
-      "overview": "42岁华人厨师在纽约地铁被未成年人围殴并踩踏气管后身亡，两名黑人少年将被控谋杀，12岁男孩“最多只关18个月”的表述引发热议，纽约市长与特朗普先后回应。",
-      "why": "案件叠加亚裔安全、未成年人刑责与治安政治化议题，在中美舆论场高度敏感。",
-      "implication": "可能推动纽约治安政策辩论与亚裔社区维权行动，案件审理走向受关注。",
-      "next": "关注检方指控调整、量刑争议及当地治安政策反应。",
+      "topic": "顺丰“货到付款”乱象被调查并回应",
+      "importance": 70,
+      "category": "社会/民生",
+      "overview": "媒体调查称85岁老人半年收107个到付快递、4万多元养老钱几乎耗尽，指顺丰明知骗局仍配合发货、寄件信息可随意填写；顺丰回应涉事人员全部停职配合调查，并将在全网开展专项排查，多部门已介入。",
+      "why": "头部快递企业卷入针对老年人的到付骗局，暴露物流环节风控与审核漏洞。",
+      "implication": "快递行业到付业务审核与寄件实名管理面临整改，老年群体消费保护议题升温。",
+      "next": "关注多部门调查结论、顺丰专项排查结果及行业监管新规。",
       "sources": [
         {
-          "title": "小米18定档12月10日发布",
+          "title": "美联储加息落地金价跳水",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B318%E5%AE%9A%E6%A1%A312%E6%9C%8810%E6%97%A5%E5%8F%91%E5%B8%83"
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
         },
         {
-          "title": "纽约地铁又一起命案",
+          "title": "黄仁勋，明年底前离职概率下降至42%。 预测平台Polymarket数据显示，在英伟达提交10-Q季度报告后至目前，黄仁勋在2027年12月31日前离职英伟达的概率已从50%下降至42%。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304070.html"
+        },
+        {
+          "title": "顺丰道歉：涉事人员全部停职",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E5%8F%88%E4%B8%80%E8%B5%B7%E5%91%BD%E6%A1%88&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
         },
         {
-          "title": "定调明年经济工作，中央政治局会议释放有力信号",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDJ68MG9053469LG.html"
-        },
-        {
-          "title": "50万亿存款将到期钱会流向哪里",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716530330659720714/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716530330659720714%22%2C%22hot_board_impr_id%22%3A%2220261207235913FC10B138202B24F98976%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2250%E4%B8%87%E4%BA%BF%E5%AD%98%E6%AC%BE%E5%B0%86%E5%88%B0%E6%9C%9F%E9%92%B1%E4%BC%9A%E6%B5%81%E5%90%91%E5%93%AA%E9%87%8C%22%7D&rank=&style_id=40132&topic_id=7716530330659720714"
+          "title": "华为官宣成为电影《流浪地球 3》「手机行业独家合作伙伴」，Mate 90 RS 联动海报发布",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1039112.htm"
         }
       ],
       "insufficient": false,
       "tags": [
-        "亚裔安全",
-        "纽约治安",
-        "司法争议"
+        "快递乱象",
+        "老年权益",
+        "企业风控"
       ],
       "rank": 9,
       "tier": "B"
     },
     {
-      "topic": "DeepSeek发布开源AI风险管控文件",
-      "importance": 72,
+      "topic": "AI冲击就业与程序员转型讨论升温",
+      "importance": 66,
       "category": "科技/AI",
-      "overview": "DeepSeek明确高危领域达标模型若无充足安全缓冲证据将停止开源，并发布开源AI风险管控文件。",
-      "why": "头部开源模型厂商首次系统性设定开源安全门槛，关系开源生态与监管合规边界。",
-      "implication": "开源大模型“无条件开放”模式可能收紧，行业安全评估标准或加速形成。",
-      "next": "关注其他厂商跟进情况与监管层对开源模型安全要求的细化。",
+      "overview": "段永平称Claude已写99%代码、码农基本会失业，同时有报道称AI掀起SaaS裁员风暴或波及1.5万人，掘金等平台大量讨论程序员转行与时代拐点；同期GPT-6.3灰测、MiniMax开源模型刷新纪录等密集发布。",
+      "why": "AI编程能力快速提升，直接冲击软件从业者就业预期，成为产业与社会交叉议题。",
+      "implication": "就业结构调整压力上升，技能转型与AI协作能力成为从业者关注焦点。",
+      "next": "关注AI编程工具实际替代率、企业裁员数据及职业教育应对。",
       "sources": [
         {
-          "title": "华人厨师在纽约地铁遇袭身亡后，特朗普喊话称可帮助纽约摆脱犯罪，释放了什么信号？这是在避重就轻吗？",
+          "title": "《流浪地球 3》中，为什么 MOSS 选择将人类文明数据存到黑洞上？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2113205883715055769"
+          "url": "https://www.zhihu.com/question/2114002529172452326"
         },
         {
-          "title": "AI 巨头联合声明：找到加密算法漏洞；华为何刚：鸿蒙设备破亿是全新起点；贾斯汀·比伯推有线耳机，25 美元",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/374941"
+          "title": "8点1氪丨英伟达将黄仁勋年薪降至1美元；顺丰回应部分网点配合发货骗局；Lululemon宣布退出鞋类业务并裁员",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4105648910255619"
+        },
+        {
+          "title": "AI会让程序员失业吗？200年前的手工织工已经给出了答案",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7685276242113019938"
+        },
+        {
+          "title": "华为官宣成为电影《流浪地球 3》「手机行业独家合作伙伴」，Mate 90 RS 联动海报发布",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1039112.htm"
         }
       ],
       "insufficient": false,
       "tags": [
-        "开源模型",
-        "AI治理",
-        "安全管控"
+        "AI就业",
+        "程序员",
+        "产业冲击"
       ],
       "rank": 10,
       "tier": "B"
     }
   ],
-  "weekEnd": "2026-12-07",
-  "updatedAt": "2026-12-07T16:01:05.617Z",
+  "weekEnd": "2026-12-11",
+  "updatedAt": "2026-12-10T23:21:21.781Z",
   "stale": false
 }
