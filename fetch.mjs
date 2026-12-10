@@ -778,13 +778,28 @@ function normalizeCategory(s) {
   return "其他";
 }
 
+function bigrams(s) {
+  const clean = String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+  const set = new Set();
+  for (let i = 0; i + 1 < clean.length; i++) set.add(clean.slice(i, i + 2));
+  return set;
+}
+
+function titleSim(a, b) {
+  const A = bigrams(a), B = bigrams(b);
+  if (!A.size || !B.size) return 0;
+  let inter = 0;
+  for (const x of A) if (B.has(x)) inter++;
+  return inter / Math.min(A.size, B.size);
+}
+
 function buildDataIndex(newsCategories, hotPlatforms) {
   const index = [];
   const hotLines = [];
   for (const p of hotPlatforms) {
     for (const it of (p.items || []).slice(0, 10)) {
       const id = `H${index.length + 1}`;
-      index.push({ id, title: it.title, source: p.name, url: it.url });
+      index.push({ id, title: it.title, source: p.name, url: it.url, kind: "hot" });
       hotLines.push(`[${id}] ${p.name} #${it.rank}: ${it.title}`);
     }
   }
@@ -793,10 +808,22 @@ function buildDataIndex(newsCategories, hotPlatforms) {
     for (const sub of cat.subs) {
       for (const it of sub.items.slice(0, 5)) {
         const id = `N${index.length + 1}`;
-        index.push({ id, title: it.title, source: `${cat.name}/${sub.name}`, url: it.url });
+        index.push({ id, title: it.title, source: `${cat.name}/${sub.name}`, url: it.url, kind: "news" });
         newsLines.push(`[${id}] ${cat.name}/${sub.name}: ${it.title}`);
       }
     }
+  }
+  // 热搜依据若能在新闻中找到同事件的真实报道, 附上「原始报道」标注与链接(找不到不强求)
+  const hotItems = index.filter((x) => x.kind === "hot");
+  const newsItems = index.filter((x) => x.kind === "news");
+  for (const h of hotItems) {
+    let best = null, bestSim = 0.4;
+    for (const n of newsItems) {
+      if (n.url === h.url) continue;
+      const s = titleSim(h.title, n.title);
+      if (s > bestSim) { bestSim = s; best = n; }
+    }
+    if (best) h.original = { title: String(best.title).slice(0, 120), source: best.source, url: best.url };
   }
   const dataText = `【热搜榜】\n${hotLines.join("\n")}\n\n【新闻标题】\n${newsLines.slice(0, 120).join("\n")}`;
   return { index, dataText };
@@ -844,7 +871,7 @@ async function generateDigest(newsCategories, hotPlatforms) {
         .map((s) => idxMap.get(s))
         .filter(Boolean)
         .slice(0, 6)
-        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url }));
+        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url, ...(x.original ? { original: x.original } : {}) }));
       return {
         topic: String(it.topic || "").slice(0, 80),
         category: normalizeCategory(it.category || it.tags?.join(" ") || ""),
@@ -1040,7 +1067,7 @@ async function generateWeekly() {
         .map((s) => evidenceMap.get(s))
         .filter(Boolean)
         .slice(0, 4)
-        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url }));
+        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url, ...(x.original ? { original: x.original } : {}) }));
       const score = Math.max(0, Math.min(100, parseInt(it.importance, 10) || 0));
       return {
         topic: String(it.topic || "").slice(0, 80),
@@ -1129,7 +1156,7 @@ async function generateMonthly() {
         .map((s) => evidenceMap.get(s))
         .filter(Boolean)
         .slice(0, 4)
-        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url }));
+        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url, ...(x.original ? { original: x.original } : {}) }));
       const score = Math.max(0, Math.min(100, parseInt(it.importance, 10) || 0));
       return {
         topic: String(it.topic || "").slice(0, 80),
@@ -1171,12 +1198,12 @@ async function generateThreads() {
         {
           role: "system",
           content:
-            "你是资深信息分析师,生成「事件脉络」:从提供的本月每日总榜话题中,识别 4-8 条跨越时间的事件线索(同一事件或主题的持续发展,如某轮政策、某场风波、某场冲突)。每条线索给出:title(线索名)、category、importance(0-100)、development(该线索的发展脉络总结 2-3 句)、events(该线索涉及的关键节点,按时间升序,每节点含日期与该日期的话题,最多 6 个)、sources(来源名,只能从给定话题的「依据来源」里选)。硬性要求:只依据给定材料,严禁编造;输出严格 JSON。",
+            "你是资深信息分析师,生成「事件脉络」:从提供的本月每日总榜话题中,识别 4-8 条跨越时间的事件线索(同一事件或主题的持续发展,如某轮政策、某场风波、某场冲突)。每条线索给出:title(线索名)、category、importance(0-100)、development(该线索的发展脉络总结 2-3 句)、events(该线索涉及的关键节点,按时间升序,每节点含日期与该日期的话题,最多 6 个;日期必须写成 12-04 这样的格式)、sources(来源名,只能从给定话题的「依据来源」里选)。硬性要求:只依据给定材料,严禁编造,不要把无关事件硬合并;输出严格 JSON。",
         },
         {
           role: "user",
           content:
-            `本月每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"脉络总览 2 句","threads":[{"title":"线索名","category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","importance":85,"development":"发展脉络总结 2-3 句","events":[{"date":"12-04","topic":"当时的话题"}],"sources":["来源名1"]}]}。threads 按 importance 降序, 4-8 条。`,
+            `本月每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"脉络总览 2 句","threads":[{"title":"线索名","category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","importance":85,"development":"发展脉络总结 2-3 句","events":[{"date":"12-04","topic":"当时的话题"}],"sources":["来源名1"]}]}。threads 按 importance 降序, 4-8 条; events 的 date 必须是 12-04 这样的两位月-两位日格式。`,
         },
       ],
       temperature: 0.4,
@@ -1196,15 +1223,22 @@ async function generateThreads() {
         .map((s) => evidenceMap.get(s))
         .filter(Boolean)
         .slice(0, 4)
-        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url }));
+        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url, ...(x.original ? { original: x.original } : {}) }));
       return {
         title: String(th.title || "").slice(0, 80),
         category: normalizeCategory(th.category || ""),
         importance: Math.max(0, Math.min(100, parseInt(th.importance, 10) || 0)),
         development: String(th.development || "").slice(0, 300),
         events: (Array.isArray(th.events) ? th.events : [])
-          .map((ev) => ({ date: String(ev.date || "").slice(0, 10), topic: String(ev.topic || "").slice(0, 120) }))
-          .filter((ev) => /^\d{4}-\d{2}-\d{2}$/.test(ev.date) && ev.topic)
+          .map((ev) => {
+            let date = String(ev.date || "").trim();
+            let topic = String(ev.topic || ev.title || "").slice(0, 120);
+            if (/^\d{1,2}-\d{1,2}$/.test(date)) date = `${yearMonth.slice(0, 4)}-${date}`;
+            const m = date.match(/^(\d{1,2})月(\d{1,2})/);
+            if (m) date = `${yearMonth.slice(0, 4)}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+            return { date: date.slice(0, 10), topic };
+          })
+          .filter((ev) => ev.topic && ev.date)
           .sort((a, b) => a.date.localeCompare(b.date))
           .slice(0, 6),
         sources: srcs,
@@ -1258,7 +1292,7 @@ async function generateDaily(newsCategories, hotPlatforms) {
         .map((s) => idxMap.get(s))
         .filter(Boolean)
         .slice(0, 6)
-        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url }));
+        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url, ...(x.original ? { original: x.original } : {}) }));
       const score = Math.max(0, Math.min(100, parseInt(it.importance, 10) || 0));
       return {
         topic: String(it.topic || "").slice(0, 80),
