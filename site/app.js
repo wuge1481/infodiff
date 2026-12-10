@@ -399,6 +399,49 @@
     });
   }
 
+  function renderMonthly() {
+    return boardHtml(state.data.monthly, {
+      icon: "🗓️",
+      title: "每月总榜",
+      emptyText: "月榜每晚随日榜滚动更新, 覆盖本月。本月归档积累后即可生成。",
+      badge: "",
+      note: "月榜基于本月每日总榜滚动生成;重要性为 AI 综合评分, 低于 50 分不收录;每条附依据链接。",
+    });
+  }
+
+  function renderThreads() {
+    const t = state.data.threads;
+    if (!t || !t.threads || !t.threads.length) {
+      return `<section class="section">
+        <div class="section-head"><span class="icon">📜</span> 事件脉络</div>
+        <div class="empty">事件脉络每晚随日榜滚动生成, 串联本月相关事件的来龙去脉。归档积累后即可生成。</div>
+      </section>`;
+    }
+    const cards = t.threads.map((th, i) => {
+      const events = (th.events || []).map((ev) => `<div class="tl-item"><span class="tl-date">${esc(ev.date.slice(5))}</span><span class="tl-topic">${esc(ev.topic)}</span></div>`).join("");
+      const srcLine = th.insufficient
+        ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="stale-badge">现有材料不足, 需核验原文</span></div>`
+        : (th.sources && th.sources.length
+          ? `<div class="digest-row"><span class="dlabel">📎 依据</span><span class="src-links">${th.sources.map((s) => `<button class="src-link" data-evidence="${esc(s.url)}" title="${esc(s.title)}">${esc(s.source)}</button>`).join(" · ")}</span></div>`
+          : "");
+      return `
+      <div class="digest-card">
+        <div class="digest-topic"><span class="digest-num">${i + 1}</span>${esc(th.title)}<span class="score-badge">重要性 ${th.importance}</span><span class="dtag cat">${esc(th.category || "其他")}</span></div>
+        <div class="digest-row"><span class="dlabel">🧵 脉络</span>${esc(th.development)}</div>
+        <div class="timeline">${events}</div>
+        ${srcLine}
+      </div>`;
+    }).join("");
+    const staleBadge = t.stale ? `<span class="stale-badge">⚠️ 旧版 · ${timeAgo(t.updatedAt || "")}</span>` : "";
+    return `
+      <section class="section">
+        <div class="section-head"><span class="icon">📜</span> 事件脉络 <span class="ai-badge">AI 串联</span>${staleBadge}</div>
+        <div class="digest-summary">${esc(t.summary || "")}</div>
+        ${cards}
+        <p class="digest-note">脉络由 AI 基于本月每日总榜串联整理, 只依据已收录材料; 时间线节点可点击查看依据原文。</p>
+      </section>`;
+  }
+
   // ---------- 主渲染 ----------
   function render() {
     if (!state.data) return;
@@ -408,6 +451,8 @@
     else if (state.view === "digest") html = renderDigest();
     else if (state.view === "daily") html = renderDaily();
     else if (state.view === "weekly") html = renderWeekly();
+    else if (state.view === "monthly") html = renderMonthly();
+    else if (state.view === "threads") html = renderThreads();
     else html = renderNews();
     main.innerHTML = html;
   }
@@ -418,6 +463,8 @@
       { id: "digest", label: "🧠 解读", view: "digest" },
       { id: "daily", label: "🌙 总榜", view: "daily" },
       { id: "weekly", label: "📅 周榜", view: "weekly" },
+      { id: "monthly", label: "🗓️ 月榜", view: "monthly" },
+      { id: "threads", label: "📜 脉络", view: "threads" },
       { id: "all", label: "全部", view: "news", categoryId: "all" },
       ...cats.map((c) => ({ id: c.id, label: `${c.icon} ${c.name}`, view: "news", categoryId: c.id })),
       { id: "weather", label: "🌦️ 天气", view: "weather" },
@@ -437,6 +484,8 @@
     if (id === "digest") state.view = "digest";
     else if (id === "daily") state.view = "daily";
     else if (id === "weekly") state.view = "weekly";
+    else if (id === "monthly") state.view = "monthly";
+    else if (id === "threads") state.view = "threads";
     else if (id === "all") { state.view = "news"; state.categoryId = "all"; state.subId = "all"; }
     else if (id === "weather") state.view = "weather";
     else if (id === "hot") state.view = "hot";
@@ -561,15 +610,18 @@
   // ---------- 加载 ----------
   async function load() {
     try {
-      const [meta, news, weather, hot, digest, daily] = await Promise.all([
+      const [meta, news, weather, hot, digest, daily, weekly, monthly, threads] = await Promise.all([
         fetch("./data/meta.json", { cache: "no-store" }).then((r) => r.json()),
         fetch("./data/news.json", { cache: "no-store" }).then((r) => r.json()),
         fetch("./data/weather.json", { cache: "no-store" }).then((r) => r.json()),
         fetch("./data/hot.json", { cache: "no-store" }).then((r) => r.json()),
         fetch("./data/digest.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
         fetch("./data/daily.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+        fetch("./data/weekly.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+        fetch("./data/monthly.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+        fetch("./data/threads.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
       ]);
-      state.data = { meta, news, weather, hot, digest, daily };
+      state.data = { meta, news, weather, hot, digest, daily, weekly, monthly, threads };
       const histIdx = await fetch("./history/index.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
       state.histDates = (histIdx && histIdx.dates) || [];
       const t = new Date(meta.updatedAt);
