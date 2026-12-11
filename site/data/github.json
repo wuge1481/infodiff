@@ -1,0 +1,227 @@
+{
+  "date": "2026-12-11",
+  "updatedAt": "2026-12-11T00:09:53.008Z",
+  "stale": false,
+  "items": [
+    {
+      "repo": "larpcity/larp",
+      "url": "https://github.com/larpcity/larp",
+      "desc": "LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp",
+      "lang": "HLSL",
+      "stars": 15598,
+      "forks": 2486,
+      "starsToday": 0,
+      "what": "这是一个名为 LarpCity 的项目主仓库，具体能做什么从现有描述看不出来。",
+      "note": "这是只读镜像仓库，具体功能、许可和成熟度需查看项目说明。"
+    },
+    {
+      "repo": "HKUDS/Game-Anything",
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "desc": "Game-Anything: Play Games. Learn Anything",
+      "lang": "JavaScript",
+      "stars": 5781,
+      "forks": 532,
+      "starsToday": 0,
+      "what": "一个把玩游戏和学习结合起来的项目，口号是“玩游戏，学任何东西”。",
+      "note": "具体玩法和用途需查看项目说明。"
+    },
+    {
+      "repo": "tiann/iDroid",
+      "url": "https://github.com/tiann/iDroid",
+      "desc": "Open an app. You're in iOS.",
+      "lang": "C++",
+      "stars": 4781,
+      "forks": 582,
+      "starsToday": 0,
+      "what": "让你在非苹果设备上打开并运行 iOS 应用，描述称“打开一个应用，你就进入 iOS 了”。",
+      "note": "实现方式和兼容范围需查看项目说明。"
+    },
+    {
+      "repo": "RitOnchain/awesome-claude-trading",
+      "url": "https://github.com/RitOnchain/awesome-claude-trading",
+      "desc": "Curated list of awesome Claude trading resources.",
+      "lang": "Python",
+      "stars": 4192,
+      "forks": 623,
+      "starsToday": 0,
+      "what": "一份整理好的 Claude 交易相关资源清单，方便对 AI 辅助交易感兴趣的人查找资料。",
+      "note": "只是资源列表，不构成投资建议；具体资源质量需自行判断。"
+    },
+    {
+      "repo": "51bodila/quant-trading-math",
+      "url": "https://github.com/51bodila/quant-trading-math",
+      "desc": "The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions for any trading system. Interview questions included.",
+      "lang": "Python",
+      "stars": 3024,
+      "forks": 692,
+      "starsToday": 0,
+      "what": "把量化交易背后的数学知识整理成 10 个层级、50 个公式和 148 个经过测试的 Python 函数，还附带面试题，适合学习和搭建交易系统的人。",
+      "note": "偏教学和参考用途，实际交易风险需自行评估。"
+    },
+    {
+      "repo": "Covex-Code/covex-neuron",
+      "url": "https://github.com/Covex-Code/covex-neuron",
+      "desc": "",
+      "lang": "Python",
+      "stars": 2920,
+      "forks": 1476,
+      "starsToday": 0,
+      "what": "项目没有提供描述，无法判断具体用途。",
+      "note": "需查看项目说明。"
+    },
+    {
+      "repo": "MiniMax-AI/MFlashKV",
+      "url": "https://github.com/MiniMax-AI/MFlashKV",
+      "desc": "",
+      "lang": "C++",
+      "stars": 2861,
+      "forks": 286,
+      "starsToday": 0,
+      "what": "项目没有提供描述，无法判断具体用途。",
+      "note": "需查看项目说明。"
+    },
+    {
+      "repo": "sai2fast/zword",
+      "url": "https://github.com/sai2fast/zword",
+      "desc": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+      "lang": "Rust",
+      "stars": 2161,
+      "forks": 263,
+      "starsToday": 0,
+      "what": "一个面向 AI 智能体的逆向工程引擎，能在几秒内反编译整个程序，并且每个结论都能追溯到原始字节。",
+      "note": "涉及二进制逆向，使用场景和许可需查看项目说明。"
+    },
+    {
+      "repo": "QwinkleTee/fastsh",
+      "url": "https://github.com/QwinkleTee/fastsh",
+      "desc": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe",
+      "lang": "Rust",
+      "stars": 1869,
+      "forks": 111,
+      "starsToday": 0,
+      "what": "一个独立的 Windows 命令行工具，能快速运行命令、智能提取网页内容，还内置 MCP 服务器，打包成单个 exe 文件。",
+      "note": "仅支持 Windows 10/11，具体功能边界需查看项目说明。"
+    },
+    {
+      "repo": "atomsprout/vphone-windows",
+      "url": "https://github.com/atomsprout/vphone-windows",
+      "desc": "Run full iOS as a windowed app on x86-64 Windows: an emulated virtual iPhone on QEMU, GPU-rendered through Vulkan.",
+      "lang": "Swift",
+      "stars": 1776,
+      "forks": 179,
+      "starsToday": 0,
+      "what": "在普通 x86-64 Windows 电脑上以窗口形式运行完整 iOS，相当于用模拟器虚拟出一台 iPhone。",
+      "note": "依赖模拟和图形加速，性能和兼容性需查看项目说明；涉及苹果系统，使用需注意法律与许可问题。"
+    },
+    {
+      "repo": "Misakago/langcore-live2d-studio",
+      "url": "https://github.com/Misakago/langcore-live2d-studio",
+      "desc": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)",
+      "lang": "TypeScript",
+      "stars": 1640,
+      "forks": 143,
+      "starsToday": 0,
+      "what": "一个无需 SDK 的网页版 Live2D 虚拟形象工作室，支持物理效果、本地人脸追踪和多语言桌面/手机界面。",
+      "note": "具体授权和模型使用限制需查看项目说明。"
+    },
+    {
+      "repo": "liebridunin1973/meshmuse",
+      "url": "https://github.com/liebridunin1973/meshmuse",
+      "desc": "AI assistant and MCP bridge for Blender: chat with a local or cloud model that builds objects, materials and lights in your scene, and let external AI clients connect.",
+      "lang": "",
+      "stars": 1429,
+      "forks": 20,
+      "starsToday": 0,
+      "what": "Blender 的 AI 助手插件，可以聊天让本地或云端模型帮你在场景里创建物体、材质和灯光，也能让外部 AI 客户端接入。",
+      "note": "需要配置模型服务，上手门槛和许可需查看项目说明。"
+    },
+    {
+      "repo": "QwenLM/Qwen-SVG",
+      "url": "https://github.com/QwenLM/Qwen-SVG",
+      "desc": "",
+      "lang": "",
+      "stars": 1388,
+      "forks": 45,
+      "starsToday": 0,
+      "what": "项目没有提供描述，从名称看可能与 Qwen 的 SVG 生成相关，但无法确认。",
+      "note": "需查看项目说明。"
+    },
+    {
+      "repo": "shengshu-ai/Vidu-S3",
+      "url": "https://github.com/shengshu-ai/Vidu-S3",
+      "desc": "The open-source repository for Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming.",
+      "lang": "Python",
+      "stars": 1220,
+      "forks": 170,
+      "starsToday": 0,
+      "what": "Vidu S3 的开源仓库，主打实时交互、编辑和代码驱动的游戏玩法。",
+      "note": "具体能力和许可需查看项目说明。"
+    },
+    {
+      "repo": "skuza-oss/vodka",
+      "url": "https://github.com/skuza-oss/vodka",
+      "desc": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
+      "lang": "HLSL",
+      "stars": 1191,
+      "forks": 65,
+      "starsToday": 0,
+      "what": "一个高性能的 Windows D3D12 兼容层和桌面启动器，目标是让 Xbox Series 游戏在 Windows 上运行。",
+      "note": "属于兼容层项目，游戏兼容性和法律风险需查看项目说明。"
+    },
+    {
+      "repo": "Aditya1404Sal/wasmdroid",
+      "url": "https://github.com/Aditya1404Sal/wasmdroid",
+      "desc": "📱 Android 17 (LineageOS 24) running entirely in a browser tab, on a real Linux kernel compiled to WebAssembly. No install, no cloud phone: open the page, drop in an APK, and it runs.",
+      "lang": "JavaScript",
+      "stars": 1157,
+      "forks": 128,
+      "starsToday": 0,
+      "what": "",
+      "note": ""
+    },
+    {
+      "repo": "BilibiliSponsorBlock/plugin",
+      "url": "https://github.com/BilibiliSponsorBlock/plugin",
+      "desc": "小电视空降助手（Re 复活版？）",
+      "lang": "TypeScript",
+      "stars": 1127,
+      "forks": 69,
+      "starsToday": 0,
+      "what": "",
+      "note": ""
+    },
+    {
+      "repo": "facebookresearch/universal-brain",
+      "url": "https://github.com/facebookresearch/universal-brain",
+      "desc": "Universal Brain Model: a single foundation model for EEG, MEG, iEEG, fMRI and fNIRS",
+      "lang": "Jupyter Notebook",
+      "stars": 1099,
+      "forks": 126,
+      "starsToday": 0,
+      "what": "",
+      "note": ""
+    },
+    {
+      "repo": "51bodila/all-uncensored-ai",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "desc": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "lang": "Python",
+      "stars": 1001,
+      "forks": 90,
+      "starsToday": 0,
+      "what": "",
+      "note": ""
+    },
+    {
+      "repo": "bunnymarcus/nano-banana-3-api",
+      "url": "https://github.com/bunnymarcus/nano-banana-3-api",
+      "desc": "🍌👉 Nano Banana 3 API — Python, Node.js & cURL client for Gemini Nano Banana 3, Nano Banana Pro and Nano Banana 2.1. Transparent PNG, layers, SVG, 8K.",
+      "lang": "Python",
+      "stars": 803,
+      "forks": 133,
+      "starsToday": 0,
+      "what": "",
+      "note": ""
+    }
+  ]
+}
