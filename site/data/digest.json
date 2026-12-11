@@ -1,58 +1,18 @@
 {
-  "summary": "今日信息场由中央经济工作会议的政策落地与AI产业竞速双线主导：国内聚焦经济部署、粮食安全与民生治理，国际层面G20与会与地缘变动受关注；AI领域模型迭代、IPO与监管争议密集，同时公共卫生与消费安全类社会话题热度高企。",
+  "summary": "今日信息场由时政与宏观政策主导：习近平主席赴美出席G20峰会、为全球经济治理“把脉开方”，中央经济工作会议部署落地，李强主持国务院常务会议推进要素市场化改革。科技侧AI竞争与治理同步升温，Anthropic内部模型Model 7曝光、GPT-6.3 Astra发布，国内B站处置“AI大肥鱼”账号。社会民生方面，高铁夹衣拖行、闪婚发现配偶患精神分裂症、广东鱼生致肝吸虫感染等事件引发公共安全与健康讨论。",
   "items": [
     {
-      "topic": "中央经济工作会议部署落地，国务院常务会议作出安排",
-      "category": "财经/市场",
-      "overview": "李强主持召开国务院常务会议，对贯彻落实中央经济工作会议决策部署作出安排，听取要素市场化配置综合改革试点进展汇报，并审议通过修改和废止部分行政法规的决定草案；多地与媒体解读明年经济工作重点。",
-      "why": "这是定调来年宏观政策与改革节奏的最高层会议安排，直接影响市场预期与地方产业方向。",
-      "implication": "要素市场化改革与法规清理同步推进，意味着制度型开放与营商环境优化将继续加码；具体政策力度现有材料不足，需核验原文。",
-      "next": "关注各部门与地方落实细则、要素市场化试点扩围名单。",
-      "sources": [
-        {
-          "title": "李强主持召开国务院常务会议\n　　对贯彻落实中央经济工作会议决策部署作出安排\n　　听取要素市场化配置综合改革试点进展情况汇报\n　　审议通过《国务院关于修改和废止部分行政法规的决定（草案）》",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261211A0EO3W00"
-        },
-        {
-          "title": "中央定调！明年经济工作这么干",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261211A08P9P00"
-        },
-        {
-          "title": "中央经济工作会议之后，地方产业还拼什么？ - 新浪网",
-          "source": "自然学科/AI / 人工智能",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQU1ZSYWU4RVlLam1iV21zd3JzUktWOGZ4aWp1YkhEamgycWRsRmFOdVlmY3BkNS1TV0U3X090UHUtRXpfb2pyNXVUejlqell0U2oyVEhGLUUwN0x5c21iRnVyR2V5Q1JnRzRLSUdESy1lUnMwTFBHbkxhOTlnRmhUdjdfMA?oc=5"
-        },
-        {
-          "title": "中央经济工作会议新部署里的民生“含金量” - 新浪网",
-          "source": "社会学科/民生 / 热点",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNNDY3RS1Oak9pN2VuUWppbTRGdUZuM1NYLVpMSzRZdEo0WVMwUzRmenZrSWNGOEJrVUdwaWRSX3ZHSmEyU1phTjlaUGNGR0pKZV84ejVPQ3ZPaEVNNEF4TUxtUUYwTE1HX0dub2dFYThtSnZtTVhGR01ZTWR2SXZTUi13?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "宏观政策",
-        "经济部署"
-      ]
-    },
-    {
-      "topic": "习近平主席为全球经济治理把脉开方，将赴美出席G20峰会",
+      "topic": "习近平主席赴美出席G20峰会并为全球经济治理“把脉开方”",
       "category": "国际/时政",
-      "overview": "百度与腾讯热搜均聚焦习近平主席为全球经济治理把脉开方；快手热榜显示习近平将赴美出席G20峰会，特朗普亦谈及中方将出席G20。",
-      "why": "G20是多边经济治理核心平台，中方出席与主张对全球经贸协调具有信号意义。",
-      "implication": "中美在多边场合的互动节奏或影响后续经贸沟通氛围；具体议程与成果现有材料不足，需核验原文。",
-      "next": "关注峰会期间双边会晤安排与联合声明内容。",
+      "overview": "百度、腾讯热搜显示“习近平主席为全球经济治理把脉开方”，快手热榜称“习近平将赴美出席G20峰会”，今日头条载“中方回应普京最新涉华表态”。",
+      "why": "这是当日跨平台热度最高的时政议题，涉及中国在全球经济治理中的立场表达与大国互动。",
+      "implication": "释放中国参与全球经济治理、稳定大国关系的信号；具体成果与双边安排现有材料不足，需核验原文。",
+      "next": "关注G20峰会期间中方表态与双边会晤的官方通稿。",
       "sources": [
         {
           "title": "习近平主席为全球经济治理把脉开方",
           "source": "百度热搜",
           "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E4%B8%BB%E5%B8%AD%E4%B8%BA%E5%85%A8%E7%90%83%E7%BB%8F%E6%B5%8E%E6%B2%BB%E7%90%86%E6%8A%8A%E8%84%89%E5%BC%80%E6%96%B9&sa=fyb_news"
-        },
-        {
-          "title": "特朗普谈中方将出席G20峰会",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%89%B9%E6%9C%97%E6%99%AE%E8%B0%88%E4%B8%AD%E6%96%B9%E5%B0%86%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&sa=fyb_news"
         },
         {
           "title": "习近平将赴美出席G20峰会",
@@ -63,21 +23,63 @@
           "title": "习近平主席为全球经济治理把脉开方",
           "source": "腾讯新闻热搜",
           "url": "https://view.inews.qq.com/a/20261211A0C5K000"
+        },
+        {
+          "title": "中方回应普京最新涉华表态",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7717943547232748082/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717943547232748082%22%2C%22hot_board_impr_id%22%3A%222026121207032177C46636DAC0192EE36A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E6%96%B9%E5%9B%9E%E5%BA%94%E6%99%AE%E4%BA%AC%E6%9C%80%E6%96%B0%E6%B6%89%E5%8D%8E%E8%A1%A8%E6%80%81%22%7D&rank=&style_id=40132&topic_id=7717943547232748082"
         }
       ],
       "insufficient": false,
       "tags": [
-        "多边外交",
-        "G20"
+        "G20",
+        "全球经济治理",
+        "大国外交"
       ]
     },
     {
-      "topic": "Anthropic内部模型Model 7曝光，AI能力与风险评估同步上调",
+      "topic": "中央经济工作会议部署落地：国常会推进要素市场化改革与法规清理",
+      "category": "财经/市场",
+      "overview": "腾讯热搜显示李强主持国务院常务会议，对贯彻落实中央经济工作会议决策部署作出安排，听取要素市场化配置综合改革试点进展，审议通过修改和废止部分行政法规的决定草案；头条与腾讯热搜另有“数读中央经济工作会议”“中央定调明年经济工作这么干”。",
+      "why": "这是定调明年经济政策方向的核心会议，直接关系财政、产业与改革节奏。",
+      "implication": "要素市场化改革与法规清理同步推进，意味着制度型开放与营商环境优化将继续加码；具体政策力度现有材料不足，需核验原文。",
+      "next": "关注各部委与地方落实会议精神的配套文件与试点扩围。",
+      "sources": [
+        {
+          "title": "李强主持召开国务院常务会议\n　　对贯彻落实中央经济工作会议决策部署作出安排\n　　听取要素市场化配置综合改革试点进展情况汇报\n　　审议通过《国务院关于修改和废止部分行政法规的决定（草案）》",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261211A0EO3W00"
+        },
+        {
+          "title": "“数”读中央经济工作会议",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/article/7717841183124308518",
+          "original": {
+            "title": "中央经济工作会议之后，地方产业还拼什么？ - 新浪网",
+            "source": "自然学科/AI / 人工智能",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQU1ZSYWU4RVlLam1iV21zd3JzUktWOGZ4aWp1YkhEamgycWRsRmFOdVlmY3BkNS1TV0U3X090UHUtRXpfb2pyNXVUejlqell0U2oyVEhGLUUwN0x5c21iRnVyR2V5Q1JnRzRLSUdESy1lUnMwTFBHbkxhOTlnRmhUdjdfMA?oc=5"
+          }
+        },
+        {
+          "title": "中央定调！明年经济工作这么干",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261211A08P9P00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中央经济工作会议",
+        "要素市场化",
+        "宏观政策"
+      ]
+    },
+    {
+      "topic": "AI前沿竞速：Anthropic内部模型Model 7曝光、GPT-6.3 Astra发布",
       "category": "科技/AI",
-      "overview": "36氪与知乎热榜均提到Anthropic内部模型Model 7曝光，称其能自主研发AI，官方上调灾难性风险评估，并有“28年AI或干完人类10万年任务”的说法。",
-      "why": "头部实验室自评风险上调，是AI能力跃迁与安全治理张力加剧的直接信号。",
-      "implication": "若自主研发能力属实，将冲击AI研发范式与监管框架；相关性能与时间表表述现有材料不足，需核验原文。",
-      "next": "关注官方技术报告、第三方评测与各国监管回应。",
+      "overview": "36氪与知乎热榜称Anthropic内部模型Model 7能自主研发AI、官方上调灾难性风险评估；虎嗅称OpenAI发布GPT-6.3 Astra并在API上线，可原生处理音视频；Artificial Analysis称其在智能指数排名第二、单项成本约为对手四分之一。",
+      "why": "头部模型能力与成本曲线同时变化，直接牵动AI产业竞争格局与安全治理议题。",
+      "implication": "模型能力提升与成本下降或加速Agent与视频类应用商业化；关于“28年干完人类10万年任务”等说法属媒体表述，现有材料不足，需核验原文。",
+      "next": "关注官方模型卡、风险评估文件与第三方基准的交叉验证。",
       "sources": [
         {
           "title": "Anthropic 内部模型 Model 7 能自主研发 AI，官方上调灾难性风险评估，这意味着什么？",
@@ -90,6 +92,21 @@
           "url": "https://www.36kr.com/p/4107079231751936"
         },
         {
+          "title": "OpenAI发布新的Astra AI模型GPT-6.3Astra。 OpenAI发布新的Astra AI模型GPT-6.3Astra。GPT-6.3Astra自今日起在API上线，每百万词元价格与GPT-6.2Astra持平。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304597.html"
+        },
+        {
+          "title": "OpenAI表示，GPT-6.3Astra可原生同时处理音频和视频，无需将视频拆解为静态图像和文字转录稿，从而加快视频分析速度并降低成本。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304598.html"
+        },
+        {
+          "title": "Artificial Analysis 表示，GPT-6.3 Astra 在其智能指数中排名第二，仅落后 Claude Fable 5.2 一分，但单项任务成本约为后者的四分之一。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304602.html"
+        },
+        {
           "title": "刚刚，Anthropic内部模型Model 7曝光，28年AI或干完人类10万年任务",
           "source": "36氪24小时榜",
           "url": "https://www.36kr.com/p/4107079231751936"
@@ -98,86 +115,48 @@
       "insufficient": false,
       "tags": [
         "大模型",
-        "AI安全"
+        "AI安全",
+        "OpenAI"
       ]
     },
     {
-      "topic": "AI资本与产品竞速：OpenAI拟2027年IPO、GPT-6.3 Astra发布、Claude新功能开放",
+      "topic": "AI治理与监管并行：B站处置“AI大肥鱼”账号、开源模型登记争议",
       "category": "科技/AI",
-      "overview": "虎嗅称OpenAI寻求最早2027年初IPO；OpenAI发布GPT-6.3 Astra并称可原生处理音视频；36氪称Claude王牌新功能全面开放，OpenAI反手狙击；《时代》年度人物授予Claude之父。",
-      "why": "融资、模型与产品三线同时推进，显示AI头部竞争进入资本化与商业化加速阶段。",
-      "implication": "行业格局与估值体系可能进一步分化；IPO能否成行现有材料不足，需核验原文。",
-      "next": "关注IPO进展、模型评测排名与定价策略变化。",
+      "overview": "新闻称B站公布“AI大肥鱼”智能体账号治理公告，已处置约400万+账号评论；36氪称开源社区对“开源模型下载要实名登记”出现争议；Hacker News讨论TRACE Act相关争议。",
+      "why": "AI内容治理从平台自律延伸到开源与立法层面，影响开发者生态与内容平台运营。",
+      "implication": "平台对AI批量生成内容的清理趋于常态化，开源分发规则若收紧将改变模型获取方式；立法进展现有材料不足，需核验原文。",
+      "next": "关注平台治理公告细则与相关立法、登记制度的官方口径。",
       "sources": [
         {
-          "title": "今天，Claude王牌新功能全面开放了，OpenAI反手狙击",
+          "title": "B站公布“AI大肥鱼”智能体账号治理公告：已处置约400万+账号评论 - Sohu",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNR2w5UlB4NmFUS0NVdXRtNmstX3g5TzI3NXhsR2hSaUc1anp4aC14NElYbm5pSzRmT2NqM0EyOGUwcTdjb21pSktwamRhUGJ2ZGgyWE1HdUhNNFFjRklWN2JGbkpTSlJnMkFHOHVRRnE2OHJTMmNCdnlLdG9FMjk1Q1JUcDhuX3B6?oc=5"
+        },
+        {
+          "title": "开源社区骂开了，****“开源模型下载要实名登记”",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4107188777092608"
+          "url": "https://www.36kr.com/p/4107087092123401"
         },
         {
-          "title": "《时代》26年年度人物，只给了Claude之父",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4107046922061314"
-        },
-        {
-          "title": "OpenAI据悉寻求最早于2027年初IPO。 12月12日，据知情人士，OpenAI已私下向IPO行业人士透露，公司对2027年上半年实现上市持乐观态度，并力争最早于2027年初做好上市准备。此前，OpenAI首席财务官萨拉·弗莱尔及总裁",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1304607.html"
-        },
-        {
-          "title": "OpenAI表示，GPT-6.3Astra可原生同时处理音频和视频，无需将视频拆解为静态图像和文字转录稿，从而加快视频分析速度并降低成本。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1304598.html"
-        },
-        {
-          "title": "OpenAI发布新的Astra AI模型GPT-6.3Astra。 OpenAI发布新的Astra AI模型GPT-6.3Astra。GPT-6.3Astra自今日起在API上线，每百万词元价格与GPT-6.2Astra持平。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1304597.html"
-        },
-        {
-          "title": "《时代》26年年度人物，只给了Claude之父",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4107046922061314"
+          "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+          "source": "Hacker News",
+          "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI商业化",
-        "大模型"
+        "AI治理",
+        "内容平台",
+        "开源"
       ]
     },
     {
-      "topic": "全国粮食单产首次突破400公斤，大国粮仓交出高分答卷",
-      "category": "社会/民生",
-      "overview": "快手热榜称全国粮食单产首次突破400公斤，百度热搜与报道关注大国粮仓如何交出高分答卷。",
-      "why": "单产创新高关系粮食安全底线与农业科技投入成效。",
-      "implication": "对稳物价、稳预期形成支撑；具体统计口径与分品种数据现有材料不足，需核验原文。",
-      "next": "关注农业农村部后续数据发布与种业、农机政策配套。",
-      "sources": [
-        {
-          "title": "大国粮仓是如何交出高分答卷的",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A4%A7%E5%9B%BD%E7%B2%AE%E4%BB%93%E6%98%AF%E5%A6%82%E4%BD%95%E4%BA%A4%E5%87%BA%E9%AB%98%E5%88%86%E7%AD%94%E5%8D%B7%E7%9A%84&sa=fyb_news"
-        },
-        {
-          "title": "全国粮食单产首次突破400公斤",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%85%A8%E5%9B%BD%E7%B2%AE%E9%A3%9F%E5%8D%95%E4%BA%A7%E9%A6%96%E6%AC%A1%E7%AA%81%E7%A0%B4400%E5%85%AC%E6%96%A4&rankType=1"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "粮食安全",
-        "农业"
-      ]
-    },
-    {
-      "topic": "中国证监会开出1.1亿元罚单",
+      "topic": "证监会开出1.1亿元罚单",
       "category": "财经/市场",
-      "overview": "百度热搜显示中国证监会出重拳，开出1.1亿元罚单。",
-      "why": "高额罚单体现监管执法力度，对市场违规行为形成震慑。",
-      "implication": "资本市场强监管基调延续；被罚主体与案由现有材料不足，需核验原文。",
-      "next": "关注处罚决定书细节与后续执法动向。",
+      "overview": "百度热搜显示“中国证监会出重拳 开出1.1亿元罚单”。",
+      "why": "大额罚单体现监管执法力度，关系市场秩序与投资者信心。",
+      "implication": "释放从严监管信号；被罚主体、案由与具体影响现有材料不足，需核验原文。",
+      "next": "关注证监会处罚决定书披露的违规类型与后续执法动向。",
       "sources": [
         {
           "title": "中国证监会出重拳 开出1.1亿元罚单",
@@ -187,27 +166,77 @@
       ],
       "insufficient": false,
       "tags": [
-        "资本市场监管",
+        "证券监管",
         "执法"
       ]
     },
     {
-      "topic": "广东一家8口吃鱼生6人感染肝吸虫，张萌自曝中招",
+      "topic": "高铁车门夹住女子衣服拖行事件",
+      "category": "社会/民生",
+      "overview": "微博、百度、头条多平台热搜显示娄底南站一女子衣服被高铁门夹住遭拖行。",
+      "why": "涉及铁路客运安全与应急处置，属高关注度公共安全事件。",
+      "implication": "或推动站台车门联锁与乘降组织流程检视；伤情与责任认定现有材料不足，需核验原文。",
+      "next": "关注铁路部门通报与事件调查结论。",
+      "sources": [
+        {
+          "title": "娄底南站一女子衣服被夹遭高铁拖行",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%A8%84%E5%BA%95%E5%8D%97%E7%AB%99%E4%B8%80%E5%A5%B3%E5%AD%90%E8%A1%A3%E6%9C%8D%E8%A2%AB%E5%A4%B9%E9%81%AD%E9%AB%98%E9%93%81%E6%8B%96%E8%A1%8C"
+        },
+        {
+          "title": "女子衣服被高铁门夹住遭拖行",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%A5%B3%E5%AD%90%E8%A1%A3%E6%9C%8D%E8%A2%AB%E9%AB%98%E9%93%81%E9%97%A8%E5%A4%B9%E4%BD%8F%E9%81%AD%E6%8B%96%E8%A1%8C&sa=fyb_news"
+        },
+        {
+          "title": "女子衣服被车门夹住遭高铁拖行",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7717970126788641290/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717970126788641290%22%2C%22hot_board_impr_id%22%3A%222026121207032177C46636DAC0192EE36A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A5%B3%E5%AD%90%E8%A1%A3%E6%9C%8D%E8%A2%AB%E8%BD%A6%E9%97%A8%E5%A4%B9%E4%BD%8F%E9%81%AD%E9%AB%98%E9%93%81%E6%8B%96%E8%A1%8C%22%7D&rank=&style_id=40132&topic_id=7717970126788641290"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "公共安全",
+        "铁路客运"
+      ]
+    },
+    {
+      "topic": "闪婚后丈夫发现妻子患精神分裂症",
+      "category": "社会/民生",
+      "overview": "微博与百度热搜均显示闪婚后丈夫发现妻子患精神分裂症。",
+      "why": "触及婚前知情、婚姻效力与精神障碍患者权益等多重法律与伦理议题。",
+      "implication": "可能引发对婚前健康告知义务与撤销婚姻条件的讨论；个案事实与司法进展现有材料不足，需核验原文。",
+      "next": "关注相关司法案例与法律界对告知义务的解读。",
+      "sources": [
+        {
+          "title": "闪婚后丈夫发现妻子患精神分裂症",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E9%97%AA%E5%A9%9A%E5%90%8E%E4%B8%88%E5%A4%AB%E5%8F%91%E7%8E%B0%E5%A6%BB%E5%AD%90%E6%82%A3%E7%B2%BE%E7%A5%9E%E5%88%86%E8%A3%82%E7%97%87"
+        },
+        {
+          "title": "闪婚后丈夫发现妻子患精神分裂症",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%97%AA%E5%A9%9A%E5%90%8E%E4%B8%88%E5%A4%AB%E5%8F%91%E7%8E%B0%E5%A6%BB%E5%AD%90%E6%82%A3%E7%B2%BE%E7%A5%9E%E5%88%86%E8%A3%82%E7%97%87&sa=fyb_news"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "婚姻家庭",
+        "法律伦理"
+      ]
+    },
+    {
+      "topic": "广东一家8口吃鱼生6人感染肝吸虫",
       "category": "健康/科学",
-      "overview": "热搜显示广东一家8口吃鱼生6人惹上肝吸虫，艺人张萌吃鱼生感染肝吸虫并连续发烧2周。",
-      "why": "生食淡水鱼感染寄生虫是典型食源性公共卫生风险，名人案例放大公众关注。",
-      "implication": "或推动生食水产品消费警示与餐饮提示强化；具体病例与溯源信息现有材料不足，需核验原文。",
-      "next": "关注疾控部门科普提示与相关餐饮规范。",
+      "overview": "微博热搜称广东一家8口吃鱼生6人惹上肝吸虫，百度热搜称张萌中肝吸虫连续发烧2周。",
+      "why": "生食淡水鱼感染寄生虫属典型食源性健康风险，具公共科普价值。",
+      "implication": "提示生食水产风险与筛查意识；具体病例数据与流行病学结论现有材料不足，需核验原文。",
+      "next": "关注疾控部门科普提示与肝吸虫筛查治疗建议。",
       "sources": [
         {
           "title": "广东一家8口吃鱼生6人惹上肝吸虫",
           "source": "微博热搜",
           "url": "https://s.weibo.com/weibo?q=%E5%B9%BF%E4%B8%9C%E4%B8%80%E5%AE%B68%E5%8F%A3%E5%90%83%E9%B1%BC%E7%94%9F6%E4%BA%BA%E6%83%B9%E4%B8%8A%E8%82%9D%E5%90%B8%E8%99%AB"
-        },
-        {
-          "title": "张萌吃鱼生感染肝吸虫",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%BC%A0%E8%90%8C%E5%90%83%E9%B1%BC%E7%94%9F%E6%84%9F%E6%9F%93%E8%82%9D%E5%90%B8%E8%99%AB"
         },
         {
           "title": "张萌中了肝吸虫连续发烧2周",
@@ -218,16 +247,41 @@
       "insufficient": false,
       "tags": [
         "食品安全",
-        "公共卫生"
+        "寄生虫病"
+      ]
+    },
+    {
+      "topic": "全国粮食单产首次突破400公斤",
+      "category": "社会/民生",
+      "overview": "快手热榜称全国粮食单产首次突破400公斤，百度热搜关注“大国粮仓如何交出高分答卷”。",
+      "why": "粮食单产创新高关系粮食安全底线与农业科技投入成效。",
+      "implication": "为稳产保供提供支撑；统计口径与增产结构现有材料不足，需核验原文。",
+      "next": "关注农业农村部产量数据解读与明年种植政策。",
+      "sources": [
+        {
+          "title": "全国粮食单产首次突破400公斤",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%85%A8%E5%9B%BD%E7%B2%AE%E9%A3%9F%E5%8D%95%E4%BA%A7%E9%A6%96%E6%AC%A1%E7%AA%81%E7%A0%B4400%E5%85%AC%E6%96%A4&rankType=1"
+        },
+        {
+          "title": "大国粮仓是如何交出高分答卷的",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%A4%A7%E5%9B%BD%E7%B2%AE%E4%BB%93%E6%98%AF%E5%A6%82%E4%BD%95%E4%BA%A4%E5%87%BA%E9%AB%98%E5%88%86%E7%AD%94%E5%8D%B7%E7%9A%84&sa=fyb_news"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "粮食安全",
+        "农业"
       ]
     },
     {
       "topic": "内塔尼亚胡下台后或遭清算",
       "category": "国际/时政",
-      "overview": "微博与今日头条热搜显示内塔尼亚胡下台，并讨论其下台后或遭清算。",
-      "why": "以色列政局变动牵动中东局势与地区外交走向。",
-      "implication": "对加沙局势与地区谈判节奏可能产生影响；下台程序与法律追责进展现有材料不足，需核验原文。",
-      "next": "关注以色列组阁进程与司法程序动向。",
+      "overview": "微博热搜称内塔尼亚胡下台后或遭清算，今日头条称“内塔尼亚胡下台”。",
+      "why": "以色列政局变动牵动中东局势与地区冲突走向。",
+      "implication": "或影响巴以相关谈判与地区力量重组；具体政治进程现有材料不足，需核验原文。",
+      "next": "关注以色列组阁进展与司法程序官方消息。",
       "sources": [
         {
           "title": "内塔尼亚胡下台后或遭清算",
@@ -237,7 +291,7 @@
         {
           "title": "内塔尼亚胡下台",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717811142231330367/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717811142231330367%22%2C%22hot_board_impr_id%22%3A%2220261212065721906782AF1C1EBB5D25BB%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%86%85%E5%A1%94%E5%B0%BC%E4%BA%9A%E8%83%A1%E4%B8%8B%E5%8F%B0%22%7D&rank=&style_id=40132&topic_id=7717811142231330367"
+          "url": "https://www.toutiao.com/trending/7717811142231330367/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717811142231330367%22%2C%22hot_board_impr_id%22%3A%222026121207032177C46636DAC0192EE36A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%86%85%E5%A1%94%E5%B0%BC%E4%BA%9A%E8%83%A1%E4%B8%8B%E5%8F%B0%22%7D&rank=&style_id=40132&topic_id=7717811142231330367"
         }
       ],
       "insufficient": false,
@@ -247,128 +301,64 @@
       ]
     },
     {
-      "topic": "中央定调生育政策，幼儿园开始招2岁娃",
-      "category": "社会/民生",
-      "overview": "快手热榜显示中央定调生育政策，今日头条关注国家为何再次强调生育支持，同时“幼儿园要招2岁娃了”登上头条。",
-      "why": "生育支持与托育供给是应对人口结构变化的关键政策组合。",
-      "implication": "托育服务向下延伸或成趋势，普惠托育供给有望扩容；具体补贴与政策文本现有材料不足，需核验原文。",
-      "next": "关注生育支持配套细则与地方托育试点。",
-      "sources": [
-        {
-          "title": "中央定调生育政策",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%83%E7%94%9F%E8%82%B2%E6%94%BF%E7%AD%96&rankType=1"
-        },
-        {
-          "title": "幼儿园要招2岁娃了",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717612494995374122/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717612494995374122%22%2C%22hot_board_impr_id%22%3A%2220261212065721906782AF1C1EBB5D25BB%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%B9%BC%E5%84%BF%E5%9B%AD%E8%A6%81%E6%8B%9B2%E5%B2%81%E5%A8%83%E4%BA%86%22%7D&rank=&style_id=40132&topic_id=7717612494995374122"
-        },
-        {
-          "title": "国家为何再次强调生育支持",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718042737789898266/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718042737789898266%22%2C%22hot_board_impr_id%22%3A%2220261212065721906782AF1C1EBB5D25BB%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9B%BD%E5%AE%B6%E4%B8%BA%E4%BD%95%E5%86%8D%E6%AC%A1%E5%BC%BA%E8%B0%83%E7%94%9F%E8%82%B2%E6%94%AF%E6%8C%81%22%7D&rank=&style_id=40132&topic_id=7718042737789898266"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "人口政策",
-        "托育"
-      ]
-    },
-    {
-      "topic": "两轮大范围雨雪波及20余省份，郑州暴雪与供暖延误受关注",
-      "category": "社会/民生",
-      "overview": "腾讯新闻称两轮大范围雨雪接连来袭、波及20余省份；快手热榜显示郑州暴雪并讨论积雪深度；知乎热榜关注山东阳谷供暖延误超20天、十余万居民受影响。",
-      "why": "极端天气叠加供暖保障问题，直接关系出行安全与基本民生。",
-      "implication": "对交通、能源保供与应急管理提出压力测试；供暖延误原因现有材料不足，需核验原文。",
-      "next": "关注气象预警升级与地方供暖恢复通报。",
-      "sources": [
-        {
-          "title": "山东阳谷供暖延误超 20 天，十余万居民受影响，为何迟迟未能供暖？目前当地情况怎么样？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2113970988941587693"
-        },
-        {
-          "title": "郑州暴雪 积雪深度怎么算",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%83%91%E5%B7%9E%E6%9A%B4%E9%9B%AA+%E7%A7%AF%E9%9B%AA%E6%B7%B1%E5%BA%A6%E6%80%8E%E4%B9%88%E7%AE%97&rankType=1"
-        },
-        {
-          "title": "波及20余省份！两轮大范围雨雪天气接连来袭，出行注意安全",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261211A0CZW500"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "极端天气",
-        "民生保障"
-      ]
-    },
-    {
-      "topic": "谷歌团队论文称21秒可破解比特币和以太坊",
+      "topic": "杨利伟：2030年前中国人会上月球",
       "category": "科技/AI",
-      "overview": "36氪热榜显示谷歌团队发布硬核论文，称只要21秒即可破解比特币和以太坊。",
-      "why": "若成立将直接冲击主流加密资产的安全假设。",
-      "implication": "需区分理论攻击条件与现实可行性，市场情绪或短期波动；论文方法与前提现有材料不足，需核验原文。",
-      "next": "关注密码学界复现与项目方安全回应。",
+      "overview": "腾讯新闻热搜显示杨利伟表示2030年前中国人会上月球；同期中国航展进入公众开放日，八一飞行表演队舱内视角视频发布。",
+      "why": "载人登月时间表与航展动态共同体现航天与航空装备进展。",
+      "implication": "释放载人登月任务按计划推进的信号；具体任务节点现有材料不足，需核验原文。",
+      "next": "关注载人月球探测工程官方发布与航展后续报道。",
       "sources": [
         {
-          "title": "谷歌团队发布硬核论文：只要21秒，即可破解比特币和以太坊",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4106621054125826"
+          "title": "杨利伟：2030年前中国人会上月球！",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261211V0C0IX00"
         },
         {
-          "title": "谷歌团队发布硬核论文：只要21秒，即可破解比特币和以太坊",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4106621054125826"
+          "title": "中国航展进入公众开放日",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261211A0F6IH00"
+        },
+        {
+          "title": "蓝天之约丨独家视频！空军八一飞行表演队舱内视角",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261211A0DWKC00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "密码学",
-        "加密资产"
+        "航天",
+        "载人登月",
+        "航展"
       ]
     },
     {
-      "topic": "TGA 2026揭晓：《GTA 6》获年度游戏，《影之刃零》摘最佳动作",
-      "category": "文娱/体育",
-      "overview": "IT之家与贴吧热议显示TGA 2026年度游戏名单公布，《GTA 6》大满贯获年度游戏，国产《影之刃零》获最佳动作游戏。",
-      "why": "年度奖项是游戏产业风向标，国产作品获奖具行业示范意义。",
-      "implication": "或提振国产单机与动作品类关注度与投资信心；销量影响现有材料不足，需核验原文。",
-      "next": "关注获奖作品后续发售与国产游戏出海表现。",
+      "topic": "公安部赴柬联合踏勘13个电诈园区",
+      "category": "社会/民生",
+      "overview": "腾讯新闻热搜称公安部应邀赴柬，与柬警方共同踏勘13个电诈园区；同期新一批食品安全国标新增及修改23项。",
+      "why": "跨境电诈治理与食品安全标准更新均直接关系公众切身利益。",
+      "implication": "显示跨境执法合作推进；联合行动成果与标准具体内容现有材料不足，需核验原文。",
+      "next": "关注涉诈人员遣返进展与食品安全新国标实施时间表。",
       "sources": [
         {
-          "title": "TGA 2026 年度游戏完整获奖名单公布：《GTA 6》大满贯，《影之刃零》摘得最佳动作游戏",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1040372.htm"
+          "title": "视频丨公安部应邀赴柬 与柬警方共同踏勘13个电诈园区",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261211A0EHA400"
         },
         {
-          "title": "国产大作《影之刃零》获 TGA 2026 最佳动作游戏",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1040259.htm"
-        },
-        {
-          "title": "众望所归：《GTA 6》获 TGA 2026 年度游戏",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1040368.htm"
-        },
-        {
-          "title": "GTA6获TGA年度游戏",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374329&topic_name=GTA6%E8%8E%B7TGA%E5%B9%B4%E5%BA%A6%E6%B8%B8%E6%88%8F"
+          "title": "新增及修改23项！新一批食品安全国标发布",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261211A0CP5Y00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "游戏产业",
-        "TGA"
+        "跨境电诈",
+        "食品安全标准"
       ]
     }
   ],
   "date": "2026-12-12",
-  "updatedAt": "2026-12-11T22:58:45.026Z",
-  "fingerprint": "2a3ee815c9f363d0",
+  "updatedAt": "2026-12-11T23:04:43.710Z",
+  "fingerprint": "1a46f0f1332cf197",
   "stale": false
 }
