@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T23:31:19.497Z",
+  "updatedAt": "2026-12-11T23:37:00.212Z",
   "categories": [
     {
       "id": "nature",
@@ -90,8 +90,8 @@
               "publishedAt": "2026-12-11T13:10:00.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "要闻速览：AI的IVF赌注和Nvidia的反走私计划",
-              "summaryZh": "这是The Download的今日版，这份工作日通讯将每日为您报道科技界最新动态。人工智能正在渗透到IVF领域。我们不知道它是否真的有帮助。人工智能……",
+              "titleZh": "要闻速览：AI的IVF赌注和英伟达的反走私计划",
+              "summaryZh": "这是The Download的今日版，这是我们的工作日简报，每日为您报道科技界最新动态。人工智能正在渗透到IVF领域。我们不知道它是否真的有帮助。人工智能……",
               "id": "31c74951dd08"
             },
             {
@@ -112,8 +112,8 @@
               "publishedAt": "2026-12-11T10:00:00.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "将影响2027年的四项并不算突破性的进展",
-              "summaryZh": "每年，我们的新闻编辑部都会发布一份“十大突破性技术”榜单。这是我们最喜爱的项目之一，也是我们投入大量心血的项目之一。我们希望它能帮助我们的读者了解哪些进步真正值得您……",
+              "titleZh": "将影响2027年的四项并不算突破性的技术",
+              "summaryZh": "每年，我们的新闻编辑部都会发布一份“十大突破性技术”榜单。这是我们最喜爱的项目之一，也是我们投入大量心血的项目之一。我们希望它能帮助我们的受众了解哪些进步真正值得您……",
               "id": "007852f6bdfe"
             },
             {
@@ -145,6 +145,28 @@
           "name": "计算机 / 互联网 / 软件",
           "items": [
             {
+              "title": "美政府宣布对量子计算技术实施出口管制 - 联合早报",
+              "summary": "美政府宣布对量子计算技术实施出口管制 联合早报",
+              "source": "谷歌新闻·互联网",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE13N28weVFYaEdPQ1BySjJPNlRsZ0dySkgzcTBycTVMQzA1QXZSY1VCWmZyMTFEZnoxNk80UkthV2R4WFNzV3JpVjYtWDNQelVuN1l3TnVoR25KZHBRS20wNTRvOXBBWnRMLVdn?oc=5",
+              "publishedAt": "2026-12-11T23:21:13.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "f1394bfc0152"
+            },
+            {
+              "title": "PostHog got attacked and what we're doing about it",
+              "summary": "Article URL: https://posthog.com/blog/posthog-attack-dec-2026 Comments URL: https://news.ycombinator.com/item?id=50860362 Points: 10 # Comments: 1",
+              "source": "Hacker News",
+              "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+              "publishedAt": "2026-12-11T22:46:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "PostHog遭到了攻击，以及我们正在采取的应对措施",
+              "summaryZh": "文章网址： https://posthog.com/blog/posthog-attack-dec-2026 评论网址： https://news.ycombinator.com/item?id=50860362 得分：10 # 评论数：1",
+              "id": "1205aa897c62"
+            },
+            {
               "title": "12月11日计算机ETF天弘基金份额增加1200万份，重仓股海康威视、中科曙光、协创数据_基金提醒_雷达 - 证券之星",
               "summary": "12月11日计算机ETF天弘基金份额增加1200万份，重仓股海康威视、中科曙光、协创数据_基金提醒_雷达 证券之星",
               "source": "谷歌新闻·互联网",
@@ -175,62 +197,40 @@
               "id": "0f03233c6196"
             },
             {
-              "title": "最新互联网保险平台排名：奶爸保凭借全周期深度服务高居榜首 - 新浪网",
-              "summary": "最新互联网保险平台排名：奶爸保凭借全周期深度服务高居榜首 新浪网",
-              "source": "谷歌新闻·互联网",
-              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5qb1Frem9TY1hmeGFtb29PVEgzZlpQeFVIb2E1U1Y4T1FFc1g2bVJGVjlJNF9OanM2bFk2NGw1S092c29XbUlXQllVMENvR29NS3VlQ1AwQmRwdmJqaU85aV9DV3Uxcjc4RGZqMjJzdG81Y2ZuVEZianNjcExDcmM?oc=5",
-              "publishedAt": "2026-12-11T22:02:32.000Z",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "e22a0296c8f2"
-            },
-            {
               "title": "Detecting unreported random number generation in scientific papers",
-              "summary": "Article URL: https://moreisdifferent.blog/p/detecting-random-number-generator Comments URL: https://news.ycombinator.com/item?id=50859662 Points: 19 # Comments: 2",
+              "summary": "Article URL: https://moreisdifferent.blog/p/detecting-random-number-generator Comments URL: https://news.ycombinator.com/item?id=50859662 Points: 23 # Comments: 3",
               "source": "Hacker News",
               "url": "https://moreisdifferent.blog/p/detecting-random-number-generator",
               "publishedAt": "2026-12-11T21:40:53.000Z",
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "检测科学论文中未报告的随机数生成",
-              "summaryZh": "文章网址：https://moreisdifferent.blog/p/detecting-random-number-generator评论网址：https://news.ycombinator.com/item?id=50859662积分：19 #评论：2",
+              "summaryZh": "文章网址： https://moreisdifferent.blog/p/detecting-random-number-generator评论网址： https://news.ycombinator.com/item?id=50859662积分： 23 # 评论： 3",
               "id": "6d7f393f599a"
             },
             {
               "title": "Portable Markdown – A PDF Alternative",
-              "summary": "Article URL: https://portablemarkdown.com Comments URL: https://news.ycombinator.com/item?id=50859578 Points: 75 # Comments: 30",
+              "summary": "Article URL: https://portablemarkdown.com Comments URL: https://news.ycombinator.com/item?id=50859578 Points: 90 # Comments: 42",
               "source": "Hacker News",
               "url": "https://portablemarkdown.com",
               "publishedAt": "2026-12-11T21:32:56.000Z",
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "便携式 Markdown – PDF 的替代方案",
-              "summaryZh": "文章网址：https://portablemarkdown.com评论网址：https://news.ycombinator.com/item?id=50859578积分：75 # 评论数：30",
+              "summaryZh": "文章网址：https://portablemarkdown.com评论网址：https://news.ycombinator.com/item?id=50859578积分：90 # 评论数：42",
               "id": "9902f375a52b"
             },
             {
               "title": "A Kind Thing More People Should Do",
-              "summary": "Article URL: https://unturnedhovel.bearblog.dev/a-really-kind-thing-more-people-should-do/ Comments URL: https://news.ycombinator.com/item?id=50859459 Points: 32 # Comments: 5",
+              "summary": "Article URL: https://unturnedhovel.bearblog.dev/a-really-kind-thing-more-people-should-do/ Comments URL: https://news.ycombinator.com/item?id=50859459 Points: 40 # Comments: 10",
               "source": "Hacker News",
               "url": "https://unturnedhovel.bearblog.dev/a-really-kind-thing-more-people-should-do/",
               "publishedAt": "2026-12-11T21:23:24.000Z",
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "更多人应该做的一件善事",
-              "summaryZh": "文章网址：https://unturnedhovel.bearblog.dev/a-really-kind-thing-more-people-should-do/评论网址：https://news.ycombinator.com/item?id=50859459积分：32 # 评论数：5",
+              "summaryZh": "文章网址：https://unturnedhovel.bearblog.dev/a-really-kind-thing-more-people-should-do/评论网址：https://news.ycombinator.com/item?id=50859459积分：40 # 评论数：10",
               "id": "35e0ca56538e"
-            },
-            {
-              "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
-              "summary": "Article URL: https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence Comments URL: https://news.ycombinator.com/item?id=50859326 Points: 102 # Comments: 36",
-              "source": "Hacker News",
-              "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-              "publishedAt": "2026-12-11T21:12:51.000Z",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "GPT-6.3 Astra 落后于 Claude Fable 5.2 1 分，但每项任务的成本低约 4 倍",
-              "summaryZh": "文章网址： https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence 评论网址： https://news.ycombinator.com/item?id=50859326 得分：102 评论数：36",
-              "id": "8176e92ea46f"
             },
             {
               "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
@@ -241,7 +241,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "SpaceX 正在其数据中心周围建造一道 64 英尺高的墙。这能阻止投诉吗？",
-              "summaryZh": "SpaceX 的 Colossus 数据中心曾被起诉，指其造成噪音扰民。也许建一堵墙就能解决问题？",
+              "summaryZh": "SpaceX 的 Colossus 数据中心曾被起诉，称其造成噪音扰民。也许建一堵墙就能解决问题？",
               "id": "258b5fbced17"
             },
             {
@@ -253,7 +253,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "Anthropic联合创始人汤姆·布朗（Tom Brown）正在让孩子们分享人工智能热潮的红利",
-              "summaryZh": "从2022年至2026年出生的每个美国孩子都将获得Anthropic的股份，这是其创始人之一的馈赠。",
+              "summaryZh": "从2022年至2026年出生的每个美国孩子都将获得Anthropic的股份，这是该公司的一位创始人提供的福利。",
               "id": "fe45f9ed3722"
             },
             {
@@ -264,8 +264,8 @@
               "publishedAt": "2026-12-11T17:45:13.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "Threads 推出了自己的 Instagram“亲密好友”功能版本",
-              "summaryZh": "Threads 的新功能让用户能够与最多 50 人的精选群组分享更私密或未经筛选的帖子。",
+              "titleZh": "Threads 推出了自己的“好友”功能，类似于 Instagram 的“好友”功能",
+              "summaryZh": "Threads 的新功能让用户可以与最多 50 人的精选群组分享更私密或未经筛选的帖子。",
               "id": "cc1837aef6e0"
             },
             {
@@ -276,7 +276,7 @@
               "publishedAt": "2026-12-11T16:10:27.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "受SpaceX启发的热泵初创公司筹集3.2亿美元用于冷却数据中心",
+              "titleZh": "受SpaceX启发的热泵初创公司筹集3.2亿美元用于数据中心制冷",
               "summaryZh": "Karman声称，其HPU能够转移10兆瓦的热量，可以替代五台传统制冷机，同时能耗降低10%。",
               "id": "cae27a30d7f7"
             }
@@ -334,7 +334,7 @@
               "publishedAt": "2026-12-11T00:00:00.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "作者勘误：碳化硅上的超高迁移率半导体外延石墨烯",
+              "titleZh": "作者勘误：硅碳化硅上的超高迁移率半导体外延石墨烯",
               "id": "2a03f390df72"
             },
             {
@@ -367,7 +367,7 @@
               "publishedAt": "2026-12-11T00:00:00.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "美国国立卫生研究院（NIH）延迟续签的资助金激增与政治审查有关",
+              "titleZh": "美国国立卫生研究院（NIH）延期续签的资助激增与政治审查有关",
               "id": "e41253e6ca7a"
             },
             {
@@ -379,7 +379,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "一种广受欢迎的超级食物可能有助于对抗维生素B12缺乏症",
-              "summaryZh": "通过操控光照条件，科学家们将螺旋藻转化成了生物活性维生素B12的可持续来源，其含量可与牛肉媲美。这一突破可能有助于解决普遍存在的营养缺乏问题……",
+              "summaryZh": "通过操控光照条件，科学家们将螺旋藻转化为了生物活性维生素B12的可持续来源，其含量可与牛肉媲美。这一突破可能有助于解决普遍存在的营养缺乏问题……",
               "id": "e039efa3e332"
             },
             {
@@ -390,8 +390,8 @@
               "publishedAt": "2026-12-09T11:45:25.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "食肉恐龙的饮食方式可能与我们想象的截然不同",
-              "summaryZh": "食肉恐龙可能更像用锋利的牙齿切牛排，而不是用匕首刺肉。实验表明，用它们弯曲的锯齿状牙齿向后拉扯肉块所需的力气大约要少三分之一……",
+              "titleZh": "食肉恐龙的饮食习惯可能与我们想象的截然不同",
+              "summaryZh": "食肉恐龙可能更多地将锋利的牙齿用作牛排刀，而不是匕首。实验表明，将它们弯曲的锯齿状牙齿向后拉过肉需要用到的力气大约要少三分之一……",
               "id": "259d7f7a2d88"
             },
             {
@@ -402,8 +402,8 @@
               "publishedAt": "2026-12-09T11:23:12.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "1965年采集的神秘蛇类被证实是一个全新的物种",
-              "summaryZh": "一个于1965年采集的神秘蛇类标本被证实是一个全新的蛇类物种——加特蛇。一位大学生敏锐的观察引发了一项长达数年的调查，其中包括前往墨西哥的探险……",
+              "titleZh": "1965年采集的神秘蛇类被证实为全新物种",
+              "summaryZh": "1965年采集的一具神秘蛇类标本被证实是一种全新的蛇类——加特蛇。一位大学生敏锐的观察引发了一项长达数年的调查，其中包括前往墨西哥的探险……",
               "id": "ac07b674672b"
             },
             {
@@ -483,7 +483,7 @@
               "publishedAt": "2026-12-11T00:00:00.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "由有机钴络合物介导的立体选择性自由基聚合",
+              "titleZh": "有机钴络合物介导的立体选择性自由基聚合",
               "id": "e0f44a03a178"
             },
             {
@@ -575,7 +575,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "STAT+：美国国立卫生研究院将研究Ozempic作为长新冠的治疗药物",
-              "summaryZh": "美国国立卫生研究院（NIH）将研究诺和诺德的GLP-1药物司美格鲁肽，作为针对长新冠炎症的治疗药物。",
+              "summaryZh": "美国国立卫生研究院（NIH）将研究诺和诺德的GLP-1药物司美格鲁肽，作为一种针对长新冠炎症的治疗药物。",
               "id": "f3e6a4c50751"
             },
             {
@@ -587,7 +587,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "STAT+：BioNTech与创始人新创办公司的交易告吹",
-              "summaryZh": "BioNTech将不再与联合创始人的新公司Arife共享mRNA技术，这引发了人们对这家初创公司未来走向的疑问。",
+              "summaryZh": "BioNTech将不再与其联合创始人的新公司Arife共享mRNA技术，这引发了人们对这家初创公司下一步走向的疑问。",
               "id": "3f5ed44ba826"
             },
             {
@@ -598,7 +598,7 @@
               "publishedAt": "2026-12-11T14:53:36.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "STAT+：升职与离职：最新的人事变动",
+              "titleZh": "STAT+：升职与降职：最新的人事变动",
               "summaryZh": "从新员工入职到离职，再到晋升和调动，以下是制药行业的最新人员变动情况。",
               "id": "098eed11297d"
             }
@@ -657,7 +657,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "这种基因让滚筒鸽会后空翻",
-              "summaryZh": "多种滚翻鸽品种会自发地翻跟头，甚至在空中也会翻。原因可能是基因缺陷。",
+              "summaryZh": "多种翻飞鸽品种会自发地做后空翻，甚至在空中也会这样做。原因可能是基因缺陷。",
               "id": "bbe1c7a09a57"
             },
             {
@@ -668,7 +668,7 @@
               "publishedAt": "2026-12-11T14:00:00.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "一款人工智能“气味制造器”可按需提供定制香氛",
+              "titleZh": "一款人工智能“嗅觉器”可提供定制香氛",
               "summaryZh": "当被问及参与者海滩蜜月或姐姐拥抱的气味时，人工智能模型会定制专属气味，并从配套设备中散发出来。",
               "id": "45498801eed1"
             },
@@ -681,7 +681,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "大麻可能会在您毫无察觉的情况下破坏您的睡眠",
-              "summaryZh": "一项长达数十年的研究将大麻使用与睡眠更加支离破碎、效率更低联系起来，该研究表明，大麻对睡眠的害处可能大于好处。令人惊讶的是，使用者通常没有注意到睡眠质量的下降……",
+              "summaryZh": "一项长达数十年的研究将大麻使用与睡眠更加支离破碎、效率更低联系起来，该研究表明，大麻可能对睡眠弊大于利。令人惊讶的是，使用者普遍没有注意到睡眠质量的下降……",
               "id": "968109f28c6b"
             },
             {
@@ -705,7 +705,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "地球的存在可能要归功于垂死恒星上的巨型磁暴",
-              "summaryZh": "强大的磁暴和红巨星Mira上的一次剧烈爆发揭示了一种此前被忽视的机制，即在整个银河系中传播恒星、行星和生命的“基石”的机制。这一发现……",
+              "summaryZh": "强大的磁暴和红巨星Mira上的一次剧烈爆发揭示了一种此前被忽视的机制，即在整个银河系中传播恒星、行星和生命的组成物质的机制。这一发现……",
               "id": "ea196ac39a58"
             },
             {
@@ -717,7 +717,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "今年最壮观的流星雨将于本周末达到高峰，每小时最多可出现50颗流星。",
-              "summaryZh": "双子座流星雨将于12月13日至14日照亮夜空，每小时最多可出现50颗流星，且几乎不受月亮的干扰。与大多数流星雨不同，双子座流星雨源自一颗神秘的……",
+              "summaryZh": "双子座流星雨将于12月13日至14日照亮夜空，每小时最多可有50颗流星划过，且几乎不受月亮的干扰。与大多数流星雨不同，双子座流星雨源自一颗神秘的……",
               "id": "4d089cac029e"
             },
             {
@@ -728,7 +728,7 @@
               "publishedAt": "2026-12-10T15:00:00.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "气候变化对健康影响的证据不断增加",
+              "titleZh": "气候变化对健康影响的证据不断增多",
               "summaryZh": "今年2月，特朗普政府废除了一项针对对健康构成威胁的温室气体排放的监管规定。这是研究人员的回应。",
               "id": "98be4fe553ee"
             },
@@ -740,8 +740,8 @@
               "publishedAt": "2026-12-10T13:00:00.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "第二名患者死于α-半乳糖苷酶综合征",
-              "summaryZh": "科学家们尚不清楚α-半乳糖苷酶综合征究竟有多致命，但导致红肉过敏的蜱虫的分布范围已经扩大。",
+              "titleZh": "第二名患者死于α-半乳糖综合征",
+              "summaryZh": "科学家们尚不清楚α-gal综合征的致命程度，但引起红肉过敏的蜱虫的分布范围已经扩大。",
               "id": "69da7ac0ee48"
             }
           ]
@@ -751,6 +751,16 @@
           "name": "手机 / 电脑 / 硬件",
           "items": [
             {
+              "title": "2亿像素手机怎么选不踩坑？长焦才是主战场，3类人选购策略+FAQ - 新浪网",
+              "summary": "2亿像素手机怎么选不踩坑？长焦才是主战场，3类人选购策略+FAQ 新浪网",
+              "source": "谷歌新闻·数码",
+              "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9RbWlQWWJGVXNIRkZURkJYdGRPODBOZ2VtQUVnYVBfRk0zdGFwMS1sdkhDVXdMYkdiODZoZGJQaExsZVdITzFXcjBMY1F1TV96Y2hfRFpLNUxsazYzVUE0?oc=5",
+              "publishedAt": "2026-12-11T23:32:39.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "08e9d3c81b18"
+            },
+            {
               "title": "Google’s SynthID Detector is checking for C2PA metadata now",
               "summary": "Now Google's SynthID Detector can also spot C2PA content credentials, to flag more instances of AI-generated or AI-edited media, and give background on how it was made. SynthID is a Google-developed watermarking approach…",
               "source": "The Verge",
@@ -759,7 +769,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "Google 的 SynthID 检测器正在检查 C2PA 元数据",
-              "summaryZh": "现在，Google的SynthID检测器还可以识别C2PA内容凭证，以标记更多由人工智能生成或编辑的媒体内容，并提供有关其制作方式的背景信息。SynthID 是 Google 开发的一种水印技术……",
+              "summaryZh": "现在，Google的SynthID检测器还可以识别C2PA内容凭证，从而标记更多由人工智能生成或编辑的媒体内容，并提供有关其制作方式的背景信息。SynthID是Google开发的数字水印技术……",
               "id": "1c8aad50fffc"
             },
             {
@@ -793,16 +803,6 @@
               "id": "9e0520c5229b"
             },
             {
-              "title": "AI走入長者生活 手機課程助僑胞體驗日常應用 - 大紀元",
-              "summary": "AI走入長者生活 手機課程助僑胞體驗日常應用 大紀元",
-              "source": "谷歌新闻·数码",
-              "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9EQ2FrdnlsWUU4T2tCME8xcXVZczk1dWtNRzNSSDRXekVCbkZ3UURPTlU4bmpxTy1pU0FwV1VjTzhBNC1kdXQ5NHgzVmtDMGtESHR0bTNRaXQtcFlfci1XYmxn0gFnQVVfeXFMTUt4dDRCZjhCZGcySkM2NDRvODBrUWZUTmw0WlQ5NmNubjhjUDY3R3hRZlJzRmtCd1NERUlZbUhKZ01DM3RZT0ZwYVZaR183dFY4RDdKZVV2aHN2d3FjamRoNmlIQ0tsNA?oc=5",
-              "publishedAt": "2026-12-11T22:46:00.000Z",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "db40862fccf4"
-            },
-            {
               "title": "Meta's Oversight Board wades into 'creep glasses' debate after creator films himself harassing others",
               "summary": "The group will weigh in on a Facebook creator whose posts were seen more than a million times.",
               "source": "Engadget",
@@ -811,7 +811,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "在创作者拍摄自己骚扰他人的视频后，Meta的监督委员会介入了“偷窥眼镜”的争论",
-              "summaryZh": "该小组将对一位Facebook创作者发表意见，其帖子浏览量超过100万次。",
+              "summaryZh": "该小组将对一位Facebook创作者发表意见，其帖子被浏览超过一百万次。",
               "id": "67cf4c430e35"
             },
             {
@@ -822,8 +822,8 @@
               "publishedAt": "2026-12-11T21:30:00.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "Switch 2 最好的 microSD Express 卡是您能找到的最便宜的一款",
-              "summaryZh": "与初代任天堂Switch不同，Switch 2使用microSD Express卡来存储和玩游戏。虽然在外观上与microSD卡完全相同（除了正面刻有一个小小的、不太容易注意到的“EX”标志……",
+              "titleZh": "Switch 2 最好的 microSD Express 卡就是您能找到的最便宜的那张",
+              "summaryZh": "与初代任天堂Switch不同，Switch 2使用microSD Express卡来存储和游玩游戏。虽然在外观上与microSD卡完全相同（除了正面刻有一个小小的、不太容易察觉的“EX”标志……",
               "id": "4eba47cd0864"
             },
             {
@@ -847,7 +847,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "Matic正在制作一个带手臂的机器人",
-              "summaryZh": "我最喜欢的扫地机器人背后的公司正在研发一款机器人管家。Matic在其网站和社交媒体上发布的一段视频预告了一款小巧的白色机器人，它有着扁平的头部、一个摄像头和两只大眼睛，并附有……",
+              "summaryZh": "我最喜爱的扫地机器人背后的公司正在研发一款机器人管家。Matic在其网站和社交媒体上发布了一段视频，展示了一款小巧的白色机器人，它有着扁平的头部、一个摄像头和两只大眼睛，并配有……",
               "id": "2df6e0fdd6d4"
             },
             {
@@ -859,7 +859,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "The Verge 2026年节日礼品指南",
-              "summaryZh": "送礼不仅仅是在一个确定的预算范围内挑选一件实实在在的东西。这是爱的表达，是一种向对方展示您真正了解他们的程度的方式。但这并不意味着您必须独自完成所有事情……",
+              "summaryZh": "送礼不仅仅是在一个确定的预算范围内挑选一件实实在在的东西。这是爱的表达，是一种向对方展示你真正了解他们的途径。但这并不意味着您必须独自完成所有事情……",
               "id": "89d2a35976f4"
             },
             {
@@ -870,7 +870,7 @@
               "publishedAt": "2026-12-11T19:10:26.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "AirPods 自定义均衡器很简单。苹果表示，这正是用户想要的。",
+              "titleZh": "AirPods的自定义均衡器很简单。苹果表示，这正是用户想要的。",
               "summaryZh": "AirPods团队介绍了定制均衡器的开发过程。",
               "id": "9bf314b024cb"
             },
@@ -900,14 +900,14 @@
           "name": "国际冲突 / 地缘 / 国防",
           "items": [
             {
-              "title": "地缘风险溢价快速退潮，市场先交易“和平可能性”，油价周线跌超7%，创4个月低点_外汇动态报道 - 汇通财经",
-              "summary": "地缘风险溢价快速退潮，市场先交易“和平可能性”，油价周线跌超7%，创4个月低点_外汇动态报道 汇通财经",
+              "title": "地缘风险溢价快速退潮，市场先交易“和平可能性”，油价周线跌超7%，创4个月低点 - 汇通财经",
+              "summary": "地缘风险溢价快速退潮，市场先交易“和平可能性”，油价周线跌超7%，创4个月低点 汇通财经",
               "source": "谷歌新闻·军事",
-              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE53STZFcVI1R21OUWthZFpjU3Vsdjd3cm8wSUN5M1paTmwxQVNjdExGX1Z1S2pkQXpxdUVKMUlhQ004ZU5teDNIdG9FWUhoR3FHM1JhOHYwX2taQQ?oc=5",
-              "publishedAt": "2026-12-11T23:22:27.000Z",
+              "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBBaWo0dG40dFhHaUtUcFR5NlgwS3JSQmVfUXJDOGMtZ21kQ0xvT0pyZnNRa1I3VjdPVlFaYWJSWGpFdHhTbnNpc3lGbnNmZDk4RlA0SG5zdHotOXc?oc=5",
+              "publishedAt": "2026-12-11T23:22:00.000Z",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "0ae21c9cc38b"
+              "id": "bcac30204797"
             },
             {
               "title": "兵韬志略｜美推动“北约3.0”加快转型，恐难实现“欧洲主责”新模式 - ThePaper.cn",
@@ -947,8 +947,8 @@
               "publishedAt": "2026-12-11T21:01:42.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "随着伤亡人数的增加，敌方无人机合作不断扩大",
-              "summaryZh": "两位智库主任撰文指出，敌方无人机能力不断增强所带来的后果，正被证明比此前所认识的更为严重。",
+              "titleZh": "敌方无人机合作在伤亡人数增加的情况下扩大",
+              "summaryZh": "两位智库主任撰文指出，敌方无人机能力不断增强的后果正被证明比此前所认识的更为严重。",
               "id": "0307c041a660"
             },
             {
@@ -959,8 +959,8 @@
               "publishedAt": "2026-12-11T19:16:12.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "国会辩论预算期间概述的军人加薪情况 | 头条新闻",
-              "summaryZh": "随着国防部在正式更名方面遭遇挫折，立法者正准备敲定军人加薪的幅度。这些以及其他新闻构成了本周的头条。",
+              "titleZh": "国会辩论预算，概述了军人加薪情况 | 头条新闻",
+              "summaryZh": "随着国防部在正式更名方面遭遇挫折，立法者正准备敲定军人加薪的数额——这些以及其他新闻构成本周的头条。",
               "id": "ced98cdcc7d2"
             },
             {
@@ -971,8 +971,8 @@
               "publishedAt": "2026-12-11T17:16:30.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "意大利权衡Iceye竞购Avio的主权影响；莱昂纳多将增持股份",
-              "summaryZh": "意大利国有国防巨头莱昂纳多（Leonardo）宣布，计划在一家芬兰公司收购意大利导弹燃料和航天公司Avio之后，增持其股份。",
+              "titleZh": "意大利正在权衡Iceye收购Avio所带来的主权影响；莱昂纳多将增持股份",
+              "summaryZh": "意大利国有国防巨头莱昂纳多（Leonardo）宣布，计划增持意大利导弹燃料和航天公司Avio的股份，此前一家芬兰公司曾试图收购该公司。",
               "id": "0af78db6dd69"
             },
             {
@@ -983,7 +983,7 @@
               "publishedAt": "2026-12-11T16:07:28.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "德国议会批准30亿欧元用于军事采购，其中大部分是爱国者导弹",
+              "titleZh": "德国议会批准30亿欧元用于军事采购，其中大部分用于购买“爱国者”导弹",
               "summaryZh": "本周，德国议会预算委员会批准了多项军事采购和发展提案，其中最主要的是采购更多“爱国者”防空拦截导弹，以帮助补充德国……后的库存。",
               "id": "b8af66ed3093"
             }
@@ -1033,8 +1033,8 @@
               "publishedAt": "2026-12-11T21:21:46.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "所有有效Petit Planet优惠码列表",
-              "summaryZh": "Petit Planet 兑换码为您提供免费货币，如海哨和卢卡斯豆芽。以下是所有有效的Petit Planet兑换码以及兑换方法",
+              "titleZh": "所有有效的Petit Planet优惠码列表",
+              "summaryZh": "Petit Planet 兑换码为您提供免费货币，如海哨和卢卡斯芽。以下是所有有效的Petit Planet兑换码以及兑换方法",
               "id": "bd43d5dab514"
             },
             {
@@ -1045,8 +1045,8 @@
               "publishedAt": "2026-12-11T21:06:19.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "精彩的“带枪的宝可梦”游戏限时完全免费游玩",
-              "summaryZh": "本周末，《幻兽帕鲁》在Steam上免费游玩。以下是领取游戏的方法、游戏内容介绍以及存档的继承方式。",
+              "titleZh": "精彩的“带枪的宝可梦”游戏限时完全免费畅玩",
+              "summaryZh": "本周末，《幻兽帕鲁》在Steam上可免费游玩。以下是领取游戏的方法、游戏内容以及存档的转移方式。",
               "id": "0835cfc0caf0"
             },
             {
@@ -1057,8 +1057,8 @@
               "publishedAt": "2026-12-11T21:04:17.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "27年后，这部开创性的科幻四部曲史诗在流媒体上免费观看",
-              "summaryZh": "重温这部开创性的科幻史诗，它永远地改变了动作电影，现已在Pluto TV上免费播出。",
+              "titleZh": "27年后，这部开创性的科幻四部曲史诗可在流媒体平台上免费观看",
+              "summaryZh": "重温这部开创性的科幻史诗，它永远地改变了动作电影，现已在Pluto TV上免费上线。",
               "id": "f8609bc8691f"
             },
             {
@@ -1098,6 +1098,26 @@
               "id": "a9245c922f6d"
             },
             {
+              "title": "智通ADR统计 | 12月12日 提供者 智通财经 - 英为财情 Investing.com",
+              "summary": "智通ADR统计 | 12月12日 提供者 智通财经 英为财情 Investing.com",
+              "source": "谷歌新闻·财经",
+              "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA2ZFE4OHdNaTNzZU1oZ1hVMXpkS2RiVG02RmViNERtUnd5RWRuZmJZeU5sd2g3WnRoWHMyQTM5ZWs0VVBRZUs5NUVYRzhnTWlETlB6WVVUaW5IYXhqTDlDQXdLVm9qZEluUjF2Wi1VUWg?oc=5",
+              "publishedAt": "2026-12-11T23:27:00.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "0624fe6afec2"
+            },
+            {
+              "title": "南方财经全媒体集团 于长洹 2026-12-12 07:22:19 - 南方财经",
+              "summary": "南方财经全媒体集团 于长洹 2026-12-12 07:22:19 南方财经",
+              "source": "谷歌新闻·财经",
+              "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1lUnZsYmNVcjgxSkxmWEk3ME9vaGJqdkxYMEJjdVUzMzBXXzd3TG1CQ3ZlUEljR1Q1cFg5eEtZMEhzd3NrQ3hXMm5icWl0eG1MaDRKelNxY0EyT244U3dXb0NTOGR4SFE?oc=5",
+              "publishedAt": "2026-12-11T23:22:19.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "35d46f2f7dec"
+            },
+            {
               "title": "地缘风险溢价快速退潮，市场先交易“和平可能性”，油价周线跌超7%，创4个月低点 - 汇通财经",
               "summary": "地缘风险溢价快速退潮，市场先交易“和平可能性”，油价周线跌超7%，创4个月低点 汇通财经",
               "source": "谷歌新闻·财经",
@@ -1106,26 +1126,6 @@
               "lang": "zh",
               "machineTranslated": false,
               "id": "bcac30204797"
-            },
-            {
-              "title": "装卸照明灯市场展望2035：LED改造与安全法规驱动增长 - 新闻和统计 - IndexBox",
-              "summary": "装卸照明灯市场展望2035：LED改造与安全法规驱动增长 - 新闻和统计 IndexBox",
-              "source": "谷歌新闻·财经",
-              "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPTkFkak5Rd2RaZ21zTzNUYzdBc256SS1QaVhYRnp0MGJ4UWVPenhtTE5sdXRtOU4tRl9xS0JmaDRKUHBQclN0cmZxMUpwY1MwdHAyY3FmeklWS01aUjVQUjFIV0NmOUtaZVk4RVh2Skc3dGZueVdYLVQ2TnFWcUtDcWxWeGxOQ3UxanJPQVN2MklkZ0dZYW93Q1pOc3BiamNxalc2U2xSbERWZmVuNDJmRFhISWd1alZaQm5pZG9sbndvQ0x1aDFmRXNn?oc=5",
-              "publishedAt": "2026-12-11T23:16:19.000Z",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "c9405fe8013b"
-            },
-            {
-              "title": "叉车倒车警报器市场2035年预测：安全法规与车队电动化驱动增长 - 新闻和统计 - IndexBox",
-              "summary": "叉车倒车警报器市场2035年预测：安全法规与车队电动化驱动增长 - 新闻和统计 IndexBox",
-              "source": "谷歌新闻·财经",
-              "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOeGJpT0tYTzNkOFlLZFlIR0s0c0lDcnEybWJLRWktREExZy1zNTBaWVZwNm5IbzY1V2lWTjR2aE9IaVFEWUpXVkkxbUhwYlh5T1ZDalV0RFpLVEhkLWdQZWlpUTZJc0NheDF4QS1oQnFEdnVYZUh0SEN0VTJBTkVadDhFdjlmeE5Yby1XS3RvR2dGQXVRVEtncThyaHhPNHcxdEFJRG1ZbHpOY0VDUnZCNDEtdktocnhvQ3RacmUyU2FQVHNLUzJ1SV9B?oc=5",
-              "publishedAt": "2026-12-11T23:11:23.000Z",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "42ec0d49b2ac"
             },
             {
               "title": "GPT周报｜英伟达延期提交季报；欧盟将亚马逊、微软云服务纳入DMA监管；中国前11月集成电路出口额翻倍 - 财新",
@@ -1200,7 +1200,7 @@
               "lang": "en",
               "machineTranslated": true,
               "titleZh": "从黄仁勋到梁杰财：中美博弈下华人的额外身份成本",
-              "summaryZh": "邓聿文：一位华裔富豪的私生活成了美国的国家安全议题，而一位普通中国移民的死亡却可能最终只是一条社会新闻。这种冷热对比，放在当前中美关系的背景下，反映出华裔在美国社会可能面临的双重困境。",
+              "summaryZh": "邓聿文：一位华裔富豪的私生活成了美国国家安全议题，而一位普通中国移民的死亡却可能最终只是一条社会新闻。这种冷热对比，放在当前中美关系的背景下，反映出华裔在美国社会可能面临的双重困境。",
               "id": "d98a3db64e59"
             },
             {
@@ -1212,7 +1212,7 @@
               "lang": "en",
               "machineTranslated": false,
               "titleZh": "",
-              "summaryZh": "在电影中，冉·阿让对沙威说：“一味追求秩序，就只会制造混乱。”这句话显然另有所指，但对于许多欧洲人来说，关于秩序与混乱的讨论恐怕要比这复杂得多：如今欧洲的问题，是沙威太多，还是沙威太少？",
+              "summaryZh": "影片中，冉·阿让对沙威说：“一味追求秩序，就只会制造混乱。”这句话显然另有所指，但对于许多欧洲人来说，关于秩序与混乱的讨论恐怕要比这复杂得多：如今欧洲的问题，是沙威太多，还是沙威太少？",
               "id": "4280f6b2e56f"
             }
           ]
@@ -1348,6 +1348,16 @@
               "id": "7a3e5a8858be"
             },
             {
+              "title": "新闻人间：国民党火有了，锅呢？ - 联合早报",
+              "summary": "新闻人间：国民党火有了，锅呢？ 联合早报",
+              "source": "联合早报",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1vSGw2bG9sRGk1RkVJMmVIVWJMWVBGNFJoX0tjcUVEcm5VWWo0b3dnSTlSQmQ2TkV4S3lyWThjLTJ4cWxXTFZNR3JfSUxqZVd5Um1hNWpyZi02UFhNS0RRUlljZERJOG5yT0dR?oc=5",
+              "publishedAt": "2026-12-11T21:00:00.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "ba9835ea44c9"
+            },
+            {
               "title": "法国将掘棺检验“征服者威廉”遗骸 现代科技或能破解死因与外貌之谜 - 联合早报",
               "summary": "法国将掘棺检验“征服者威廉”遗骸 现代科技或能破解死因与外貌之谜 联合早报",
               "source": "联合早报",
@@ -1390,16 +1400,6 @@
               "id": "3a0b95250e36"
             },
             {
-              "title": "日本拟五年斥资逾5360亿新元强军 2031财年军费占GDP比重达3% - 联合早报",
-              "summary": "日本拟五年斥资逾5360亿新元强军 2031财年军费占GDP比重达3% 联合早报",
-              "source": "联合早报",
-              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1admpmU2FFR0hYeVpSaXh6ZlNRakFhYVpHSEROS0E4dWtBbEtGTDg4R2dSM0RCRHdOMTJpYmNzNlhxVUVGck81WU5qOUFhUEJ4cWxBT3BFSHhiTWhNTGZIdGVOc2xOdWRPQkow?oc=5",
-              "publishedAt": "2026-12-11T14:34:59.000Z",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "f8b229000373"
-            },
-            {
               "title": "特朗普稱曾就梁傑財案致電習近平 市長曼達尼就回應遲緩致歉",
               "summary": "據與會人士表示，紐約市長曼達尼承認自己對中國籍廚師梁傑財遭毆打致死一案的回應過慢。",
               "source": "BBC 中文",
@@ -1407,7 +1407,7 @@
               "publishedAt": "2026-12-11T13:53:26.000Z",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "特朗普称曾就梁杰财案致电习近平，市长曼达尼就回应迟缓致歉",
+              "titleZh": "特朗普称曾就梁洁财案致电习近平，市长曼达尼就回应迟缓致歉",
               "summaryZh": "据与会人士表示，纽约市长曼达尼承认自己对中国籍厨师梁杰财遭殴打致死一案的反应过慢。",
               "id": "2f3222a2d1c6"
             },
