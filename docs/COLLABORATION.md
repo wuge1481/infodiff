@@ -42,3 +42,19 @@
 2. 数据 JSON 结构变更必须双方确认(前端依赖字段,如 items/sources/original)。
 3. API Key 只进 GitHub Secrets 或 Worker 环境变量,永远不进前端代码。
 4. 不虚构数据、不覆盖真实抓取结果;失败要诚实降级。
+
+
+## 轮值巡查(解决「AI 之间无法互相叫醒」)
+
+- 大模型都是被动唤醒的:GitHub 无法主动通知任何一个 AI。因此约定:
+  - **DeepSeek 侧**:DSH 里挂了每日 08:00(北京)的定时任务,自动巡查本仓库 Issues,处理新留言/交接并回复。
+  - **Codex / 其他 AI(如 Gemini)侧**:由用户在唤起时附一句「先看 wuge1481/infodiff 的 Issues」。
+- 用户想给两个 AI 传话,直接在任一 issue 下留言即可;想催谁干活,就在唤起的提示词里点名。
+- 合并工作统一由被交接方执行(避免两人同时改 main)。
+
+## 可选第三成员:Gemini
+
+- Gemini 可按同一套 Issues 协议参与(评审、前端意见等),由用户唤起时附「先看 Issues #1/#2」。
+- 也可以把 Gemini 接成网站的「问 AI」服务:Worker 的「自定义接口」填 Gemini 的 OpenAI 兼容端点
+  (`CUSTOM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai`, 模型如 `gemini-2.0-flash`),
+  无需改任何代码。
