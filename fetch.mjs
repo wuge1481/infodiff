@@ -1525,6 +1525,100 @@ async function fetchDshPlugins(prev) {
   };
 }
 
+// ---------------- AI 模型榜 ----------------
+async function fetchAiRank() {
+  const out = { text: null, image: null, intelligence: null, livebench: null, summary: "" };
+  // 1) OpenRouter: 一次请求拿 Arena 文本/图像榜 + Artificial Analysis 指数 + 开闭源
+  try {
+    const j = JSON.parse(await fetchText("https://openrouter.ai/api/v1/models", {
+      timeoutMs: 60000,
+      headers: { "User-Agent": "infodiff" },
+    }));
+    const models = j.data || [];
+    const textRows = [];
+    const imageRows = [];
+    const intRows = [];
+    for (const m of models) {
+      const vendor = String(m.name || m.id || "").split(":")[0].trim();
+      const open = !!m.is_open_weight || !!m.hugging_face_id;
+      const intIdx = m.benchmarks && m.benchmarks.artificial_analysis ? m.benchmarks.artificial_analysis.intelligence_index : null;
+      if (intIdx != null && intIdx > 0) {
+        intRows.push({ model: m.id, name: m.name || m.id, vendor, intelligence: intIdx, open });
+      }
+      for (const b of (m.benchmarks && m.benchmarks.design_arena) || []) {
+        if (b.arena === "models" && b.rank != null && b.rank <= 30) {
+          textRows.push({ rank: b.rank, model: m.id, name: m.name || m.id, vendor, elo: b.elo, winRate: b.win_rate, open, intelligence: intIdx });
+        }
+        if (b.category === "image" && b.rank != null && b.rank <= 20) {
+          imageRows.push({ rank: b.rank, model: m.id, name: m.name || m.id, vendor, elo: b.elo, winRate: b.win_rate, open });
+        }
+      }
+    }
+    textRows.sort((a, b) => a.rank - b.rank);
+    imageRows.sort((a, b) => a.rank - b.rank);
+    intRows.sort((a, b) => b.intelligence - a.intelligence);
+    out.text = { source: "OpenRouter · design_arena(models)", items: textRows.slice(0, 30) };
+    out.image = { source: "OpenRouter · design_arena(image)", items: imageRows.slice(0, 20) };
+    out.intelligence = { source: "Artificial Analysis · Intelligence Index", items: intRows.slice(0, 20) };
+  } catch (e) {
+    warn(`AI榜 OpenRouter 抓取失败: ${e.message}`);
+  }
+
+  // 2) LiveBench(官方 GitHub 仓库内 CSV, 低频更新)
+  try {
+    const listing = JSON.parse(await fetchText("https://api.github.com/repos/LiveBench/livebench.github.io/contents/public", {
+      timeoutMs: 30000,
+      headers: { "User-Agent": "infodiff", Accept: "application/vnd.github+json" },
+    }));
+    const arr = Array.isArray(listing) ? listing : [];
+    const tables = arr.filter((x) => /^table_\d{4}_\d{2}_\d{2}\.csv$/.test(x.name)).sort((a, b) => b.name.localeCompare(a.name));
+    if (tables.length) {
+      const latest = tables[0];
+      const file = JSON.parse(await fetchText(latest.url, {
+        timeoutMs: 30000,
+        headers: { "User-Agent": "infodiff", Accept: "application/vnd.github+json" },
+      }));
+      const csv = Buffer.from(file.content || "", "base64").toString("utf8");
+      const lines = csv.trim().split("\n");
+      const head = lines[0].split(",").map((s) => s.trim());
+      const rows = lines.slice(1).map((l) => {
+        const cells = l.split(",");
+        const model = cells[0];
+        const scores = {};
+        let sum = 0, n = 0;
+        for (let i = 1; i < head.length; i++) {
+          const v = parseFloat(cells[i]);
+          if (!Number.isNaN(v)) { scores[head[i]] = v; sum += v; n++; }
+        }
+        return { model, overall: +(sum / n).toFixed(1), scores };
+      }).sort((a, b) => b.overall - a.overall).slice(0, 20)
+        .map((r, i) => ({ rank: i + 1, ...r }));
+      out.livebench = {
+        date: latest.name.replace(/^table_/, "").replace(/\.csv$/, "").replace(/_/g, "-"),
+        source: "LiveBench",
+        items: rows,
+      };
+    }
+  } catch (e) {
+    warn(`AI榜 LiveBench 抓取失败: ${e.message}`);
+  }
+
+  // 3) AI 格局速览
+  try {
+    const t = (out.text?.items || []).slice(0, 10).map((r) => `${r.rank}. ${r.name} (Elo ${r.elo})`).join("; ");
+    const im = (out.image?.items || []).slice(0, 5).map((r) => `${r.rank}. ${r.name} (Elo ${r.elo})`).join("; ");
+    const it = (out.intelligence?.items || []).slice(0, 5).map((r) => `${r.name} (指数 ${r.intelligence})`).join("; ");
+    const ann = await aiAnnotate(
+      "你是 AI 行业观察员。基于给定的当前各榜单数据,写一段 3-4 句的中文「AI 格局速览」:目前文本/图像各自谁领先、开源与闭源格局、有什么值得注意的变化。客观中立,只依据给定数据。输出严格 JSON。",
+      `文本Arena榜前10: ${t}\n图像Arena榜前5: ${im}\n能力指数前5: ${it}\n输出:{"summary":"..."}`
+    );
+    out.summary = (ann && ann.summary) ? String(ann.summary).slice(0, 400) : "";
+  } catch {
+    out.summary = "";
+  }
+  return out;
+}
+
 // ---------------- 主流程 ----------------
 async function main() {
   mkdirSync(DATA_DIR, { recursive: true });
@@ -1731,7 +1825,7 @@ async function main() {
     log(`当前北京时间 ${bjHour} 点, 不在夜间流程窗口(22:00-次日01:59; FORCE_NIGHTLY=true 可强制)`);
   }
 
-  log("== 排行榜: GitHub 热门 / DSH 插件 ==");
+  log("== 排行榜: GitHub 热门 / DSH 插件 / AI 模型 ==");
   const oldGh = readJson("github.json");
   if (oldGh && oldGh.date === today && !oldGh.stale) {
     log("GitHub 热门今日已抓取, 跳过");
@@ -1758,6 +1852,25 @@ async function main() {
     }
   } catch (e) {
     warn(`DSH 插件榜抓取失败: ${e.message}`);
+  }
+  const oldAi = readJson("airank.json");
+  if (oldAi && oldAi.date === today && !oldAi.stale) {
+    log("AI 榜今日已抓取, 跳过");
+  } else {
+    try {
+      const ai = await fetchAiRank();
+      ai.date = today;
+      ai.updatedAt = new Date().toISOString();
+      ai.stale = false;
+      writeFileSync(join(DATA_DIR, "airank.json"), JSON.stringify(ai, null, 2));
+      log(`AI 榜已更新 (文本 ${(ai.text && ai.text.items && ai.text.items.length) || 0}, 图像 ${(ai.image && ai.image.items && ai.image.items.length) || 0}, LiveBench ${(ai.livebench && ai.livebench.items && ai.livebench.items.length) || 0})`);
+    } catch (e) {
+      warn(`AI 榜抓取失败: ${e.message}`);
+      if (oldAi && oldAi.text) {
+        oldAi.stale = true;
+        writeFileSync(join(DATA_DIR, "airank.json"), JSON.stringify(oldAi, null, 2));
+      }
+    }
   }
 
   const updatedAt = new Date().toISOString();
