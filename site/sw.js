@@ -1,5 +1,5 @@
 // Service Worker: 网络优先(绕过HTTP缓存), 失败回退缓存
-const CACHE = "infodiff-v2";
+const CACHE = "infodiff-v3";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {
   e.waitUntil(
