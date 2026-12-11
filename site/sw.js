@@ -1,23 +1,41 @@
-// Service Worker: 网络优先(绕过HTTP缓存), 失败回退缓存
-const CACHE = "infodiff-v3";
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    Promise.all([
-      self.clients.claim(),
-      caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))),
-    ])
-  );
+// 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
+const CACHE = 'infodiff-reader-v5';
+const scope = self.registration.scope;
+const shell = ['./', './index.html', './styles.css?v=5', './app.js?v=5',
+  './ui.js', './brief.js', './data.js', './discover.js', './feeds.js', './assistant.js', './landscape.js'];
+
+self.addEventListener('install', event=>{
+  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(shell)).then(()=>self.skipWaiting()));
 });
-self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(
-    fetch(e.request, { cache: "reload" })
-      .then((r) => {
-        const copy = r.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
-        return r;
-      })
-      .catch(() => caches.match(e.request).then((r) => r || caches.match("./index.html")))
-  );
+self.addEventListener('activate', event=>{
+  event.waitUntil((async()=>{
+    for (const key of await caches.keys()) {
+      if (key!==CACHE && /^infodiff-(?:reader-)?v\d+$/.test(key)) await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('fetch', event=>{
+  const {request}=event;
+  if (request.method!=='GET'||!request.url.startsWith(scope)) return;
+  const relative=request.url.slice(scope.length);
+  const isData=/^(?:data|history)\/.*\.json$/.test(relative);
+  if (!isData && !shell.includes('./'+relative) && request.mode!=='navigate') return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    if (!isData) {
+      const hit=await cache.match(request);
+      if (hit) return hit;
+    }
+    try {
+      const response=await fetch(request);
+      if (isData && response.ok && response.headers.get('content-type')?.includes('json')) {
+        const copy=response.clone();
+        await cache.put(request,copy).catch(()=>{});
+      }
+      return response;
+    } catch {
+      return await cache.match(request) || (request.mode==='navigate' && await cache.match('./index.html')) || Response.error();
+    }
+  })());
 });

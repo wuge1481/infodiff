@@ -1,75 +1,91 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0c111d" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="每日信息差看板，汇集分类新闻、跨平台热搜、事件脉络、AI 简报和本地天气。">
   <title>每日信息差看板</title>
-  <link rel="stylesheet" href="./styles.css?v=4" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="信息差" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%234359ee%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M8%2012%2024%207v6L8%2018zm0%209%2024-8v6L8%2027zm0%209%2017-6v6L11%2035z%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="信息差">
+  <script>
+    try {
+      const theme = localStorage.getItem('infodiff-theme');
+      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=5">
 </head>
 <body>
+  <a class="skip" href="#main">跳到正文</a>
   <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-logo">📡</span>
-        <div class="brand-text">
-          <h1>每日信息差看板</h1>
-          <p id="updatedAt" class="updated">加载中…</p>
-        </div>
-      </div>
-      <div class="topbar-actions">
-        <select id="refreshSel" class="refresh-sel" title="自动刷新间隔">
-          <option value="0">自动刷新: 关</option>
-          <option value="10">每 10 分钟</option>
-          <option value="30">每 30 分钟</option>
-          <option value="60">每 60 分钟</option>
-        </select>
-        <input id="search" class="search" type="search" placeholder="搜索当前板块…" autocomplete="off" />
-        <button id="refreshBtn" class="icon-btn" title="立即刷新数据">🔄</button>
-        <button id="themeBtn" class="icon-btn" title="切换主题">🌓</button>
+    <div class="wrap top">
+      <a class="brand" href="#digest" aria-label="每日信息差看板首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#4359ee"/><path fill="#fff" d="M8 12 24 7v6L8 18zm0 9 24-8v6L8 27zm0 9 17-6v6L11 35z"/></svg>每日信息差</a>
+      <nav id="nav" aria-label="板块导航"></nav>
+      <div class="tools">
+        <label class="searchbox" id="searchbox">
+          <span data-icon="search"></span>
+          <input id="search" type="search" aria-label="搜索当前板块" placeholder="搜索当前板块" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn mobile" id="showSearch" data-icon="search" aria-label="打开搜索" aria-expanded="false"></button>
+        <button class="icon-btn" id="refreshBtn" data-icon="refresh" title="刷新数据" aria-label="刷新数据"></button>
+        <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题"></button>
+        <button class="icon-btn" id="settingsBtn" data-icon="settings" title="刷新与问答设置" aria-label="刷新与问答设置"></button>
       </div>
     </div>
-    <nav id="nav" class="nav" aria-label="板块导航"></nav>
   </header>
-
-  <main id="main" class="main">
-    <div id="loading" class="loading">🛰️ 正在加载数据…</div>
-  </main>
-
-  <footer class="footer">
-    <p>信息聚合自公开信源, 每条均带原文链接, 可点击溯源核实。本站只做摘要整理与导航, 内容版权归原来源所有。</p>
-    <p>收藏、已读、主题、刷新间隔与 AI 设置仅保存在当前浏览器, 不会跨设备同步。</p>
+  <main id="main" class="wrap" tabindex="-1"><div class="loading">正在读取简报…</div></main>
+  <footer class="wrap">
+    <span>每日信息差 · 公开信源聚合</span>
+    <span>AI 解读基于标题与摘要，重要信息请核对原文。收藏、已读和偏好仅保存在此浏览器。</span>
   </footer>
-
-  <div id="detailModal" class="modal hidden">
-    <div class="modal-box">
-      <div class="modal-head"><b id="detailTitle"></b><button id="detailClose" class="qa-head-btn" title="关闭">✕</button></div>
-      <div id="detailBody" class="modal-body"></div>
-      <a id="detailLink" class="modal-link" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-    </div>
+  <div class="floating">
+    <button id="toTop" class="icon-btn" data-icon="back" aria-label="回到顶部" hidden></button>
+    <button id="qaFab" aria-controls="qaPanel" aria-expanded="false"><span data-icon="sparkle"></span>问 AI</button>
   </div>
-
-  <button id="qaFab" class="qa-fab" title="问 AI">💬</button>
-  <div id="qaPanel" class="qa-panel hidden">
-    <div class="qa-head">
-      <b>💬 问 AI</b>
-      <span class="qa-head-note">基于今天的数据回答</span>
-      <select id="qaProvider" class="qa-provider" title="AI 服务(未配置的不可选)"></select>
-      <button id="qaKeyBtn" class="qa-head-btn" title="设置代理与 key(仅存本机浏览器)">🔑</button>
-      <button id="qaClose" class="qa-head-btn" title="关闭">✕</button>
+  <aside id="qaPanel" aria-label="问 AI" hidden>
+    <div class="bar">
+      <strong>问 AI</strong>
+      <select id="qaProvider" title="问答服务" aria-label="问答服务"></select>
+      <button id="qaKeyBtn" class="icon-btn" data-icon="settings" aria-label="问答设置"></button>
+      <button id="qaClose" class="icon-btn" data-icon="close" aria-label="关闭问答"></button>
     </div>
-    <div id="qaQuicks" class="qa-quicks"></div>
-    <div id="qaMessages" class="qa-messages"></div>
-    <div class="qa-input-row">
-      <input id="qaInput" class="qa-input" placeholder="问问今天发生了什么…" autocomplete="off" />
-      <button id="qaSend" class="qa-send">发送</button>
-    </div>
-  </div>
-
-  <script src="./app.js?v=4"></script>
+    <div id="qaQuicks"></div>
+    <div id="qaMessages" role="log" aria-live="polite"></div>
+    <form id="qaForm" class="bar">
+      <input id="qaInput" placeholder="问问最新简报…" aria-label="输入问题" maxlength="1200" autocomplete="off">
+      <button class="solid">发送</button>
+    </form>
+  </aside>
+  <dialog id="settings">
+    <form id="preferences">
+      <div class="bar">
+        <h2>阅读设置</h2>
+        <button type="button" class="icon-btn" data-icon="close" data-close aria-label="关闭设置"></button>
+      </div>
+      <label>自动刷新
+        <select id="refreshSel">
+          <option value="0">关闭</option><option value="10">每 10 分钟</option>
+          <option value="30">每 30 分钟</option><option value="60">每 60 分钟</option>
+        </select>
+      </label>
+      <h3>问答服务</h3>
+      <p class="note">默认在本机检索。填写代理后，问题或新闻编号会发送至该地址。代理不可用时，若已填密钥，则向 DeepSeek 发送问题和相关材料。</p>
+      <label>代理地址（可选）<input id="worker" type="url" placeholder="https://example.workers.dev" autocomplete="off"></label>
+      <label>DeepSeek API 密钥（可选）<input id="key" type="password" placeholder="留空使用本机检索或代理" autocomplete="off"></label>
+      <p class="note">密钥保存在此浏览器，清空后保存即可删除。请勿在公用设备上填写。</p>
+      <button class="solid">保存设置</button>
+    </form>
+  </dialog>
+  <dialog id="detailModal" aria-labelledby="detailTitle">
+    <div class="bar"><h2 id="detailTitle"></h2><button class="icon-btn" data-close data-icon="close" aria-label="关闭详情"></button></div>
+    <div id="detailBody"></div>
+    <a id="detailLink" class="solid" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="./app.js?v=5"></script>
 </body>
 </html>
