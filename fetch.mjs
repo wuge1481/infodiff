@@ -9,6 +9,7 @@ import { dirname, join } from "node:path";
 import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execSync } from "node:child_process";
+import { gunzipSync } from "node:zlib";
 import {
   CITIES, WEATHER_CODES, CATEGORIES, HOT_PLATFORMS, OPTIONS,
 } from "./config.mjs";
@@ -1316,6 +1317,214 @@ async function generateDaily(newsCategories, hotPlatforms) {
   return daily;
 }
 
+// ---------------- 排行榜: GitHub 热门 / DSH 插件 ----------------
+function stripHtml(s) {
+  return String(s)
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ").trim();
+}
+
+async function fetchBuffer(url, timeoutMs = 120000) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const resp = await fetch(url, { headers: { "User-Agent": "infodiff" }, signal: ctrl.signal });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return Buffer.from(await resp.arrayBuffer());
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+async function fetchGitHubTrending() {
+  const html = await fetchText("https://github.com/trending?since=daily", {
+    timeoutMs: 30000,
+    headers: {
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+      "Accept-Language": "en-US,en;q=0.9",
+    },
+  });
+  const blocks = html.match(/<article class="Box-row">[\s\S]*?<\/article>/g) || [];
+  const repos = [];
+  for (const b of blocks) {
+    const link = b.match(/<h2[^>]*>[\s\S]*?<a href="\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)"/);
+    if (!link) continue;
+    const full = link[1];
+    const descM = b.match(/<p[^>]*>([\s\S]*?)<\/p>/);
+    const desc = descM ? stripHtml(descM[1]).slice(0, 300) : "";
+    const langM = b.match(/itemprop="programmingLanguage">([^<]+)</);
+    const nums = [...b.matchAll(/href="[^"]*\/(stargazers|forks)"[^>]*>[\s\S]*?<svg[\s\S]*?<\/svg>\s*([\d,]+)/g)];
+    const starN = nums.find((m) => m[1] === "stargazers");
+    const forkN = nums.find((m) => m[1] === "forks");
+    const todayM = b.match(/aria-label="star"[^>]*>[\s\S]*?<\/svg>\s*([\d,]+)\s*stars today/);
+    repos.push({
+      repo: full,
+      url: `https://github.com/${full}`,
+      desc,
+      lang: langM ? langM[1].trim() : "",
+      stars: starN ? parseInt(starN[2].replace(/,/g, ""), 10) : 0,
+      forks: forkN ? parseInt(forkN[2].replace(/,/g, ""), 10) : 0,
+      starsToday: todayM ? parseInt(todayM[1].replace(/,/g, ""), 10) : 0,
+    });
+  }
+  if (repos.length < 5) {
+    // 兜底: GitHub 搜索 API(近 7 天新建仓库按星排序)
+    const since = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+    const j = JSON.parse(await fetchText(
+      `https://api.github.com/search/repositories?q=created:%3E${since}&sort=stars&order=desc&per_page=25`,
+      { timeoutMs: 30000, headers: { "User-Agent": "infodiff", Accept: "application/vnd.github+json" } }
+    ));
+    return (j.items || []).slice(0, 25).map((it) => ({
+      repo: it.full_name,
+      url: it.html_url,
+      desc: (it.description || "").slice(0, 300),
+      lang: it.language || "",
+      stars: it.stargazers_count || 0,
+      forks: it.forks_count || 0,
+      starsToday: 0,
+    }));
+  }
+  return repos.slice(0, 25);
+}
+
+async function aiAnnotate(system, user) {
+  const key = process.env.DEEPSEEK_API_KEY || "";
+  if (!key) return null;
+  const resp = await fetchText("https://api.deepseek.com/chat/completions", {
+    method: "POST",
+    timeoutMs: 120000,
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      model: "deepseek-chat",
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ],
+      temperature: 0.4,
+      max_tokens: 3000,
+      response_format: { type: "json_object" },
+    }),
+  });
+  const j = JSON.parse(resp);
+  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+  return JSON.parse(content.replace(/```(?:json)?/g, "").trim());
+}
+
+async function annotateGitHub(repos) {
+  const top = repos.slice(0, 15);
+  if (!top.length) return repos;
+  const out = await aiAnnotate(
+    "你是技术博主,给 GitHub 热门项目写简短中文介绍。每个项目两句话:①「what」用人话(面向普通用户,不用术语)说清它是干什么的、能做什么用;②「note」注意事项(许可/成熟度/用途限制/上手门槛,只依据给定描述判断,不确定就写「需查看项目说明」)。不要编造。输出严格 JSON。",
+    `项目列表:\n${top.map((r, i) => `[${i + 1}] ${r.repo} (${r.lang || "?"}, ${r.stars}★): ${r.desc || "无描述"}`).join("\n")}\n\n输出:{"items":[{"repo":"owner/repo","what":"...","note":"..."}]}`
+  );
+  const map = new Map(((out && out.items) || []).map((x) => [String(x.repo).trim(), x]));
+  return repos.map((r) => {
+    const a = map.get(r.repo);
+    return { ...r, what: a ? String(a.what || "").slice(0, 200) : "", note: a ? String(a.note || "").slice(0, 200) : "" };
+  });
+}
+
+// 极简 tar 解包(仅 ustar 文件, 支持 gzip)
+function extractTarGz(buf, wantPrefix) {
+  const raw = gunzipSync(buf);
+  const out = new Map();
+  let off = 0;
+  while (off + 512 <= raw.length) {
+    if (raw.slice(off, off + 257).every((b) => b === 0)) break;
+    const name = raw.slice(off, off + 100).toString("utf8").replace(/\0.*$/, "");
+    const sizeStr = raw.slice(off + 124, off + 136).toString("utf8").replace(/\0.*$/, "").trim();
+    const size = parseInt(sizeStr, 8) || 0;
+    const dataStart = off + 512;
+    if (name && size > 0 && name.startsWith(wantPrefix)) {
+      out.set(name, raw.slice(dataStart, dataStart + size));
+    }
+    off = dataStart + Math.ceil(size / 512) * 512;
+  }
+  return out;
+}
+
+async function fetchDshPlugins(prev) {
+  const meta = JSON.parse(await fetchText("https://registry.npmjs.org/dsh-plugin-shop-catalog", { timeoutMs: 30000, headers: { "User-Agent": "infodiff" } }));
+  const latest = meta["dist-tags"].latest;
+  if (prev && prev.catalogVersion === latest && !prev.stale) {
+    log("DSH 插件目录未变, 沿用上次榜单");
+    return prev;
+  }
+  const tarball = meta.versions[latest].dist.tarball;
+  log(`下载 DSH 插件目录 ${latest} …`);
+  const tgz = await fetchBuffer(tarball, 180000);
+  const files = extractTarGz(tgz, "package/v1/");
+  const idx = JSON.parse(files.get("package/v1/index.json").toString("utf8"));
+  const plugins = JSON.parse(files.get(`package/v1/${idx.plugins.url}`).toString("utf8"));
+  const stars = JSON.parse(files.get(`package/v1/${idx.stars.url}`).toString("utf8"));
+  const slugOf = (p) => p.repo || String(p.repository || "").replace(/^git\+/, "").replace(/^https:\/\/github\.com\//, "").replace(/\.git$/, "").replace(/\/$/, "");
+  const rows = [];
+  for (const p of plugins.plugins || []) {
+    const slug = slugOf(p);
+    const st = (stars.stars && stars.stars[slug]) || 0;
+    const summary = (p.catalog && p.catalog.summary && (p.catalog.summary.zh || p.catalog.summary.en)) || "";
+    const category = (p.catalog && p.catalog.category) || "other";
+    rows.push({
+      name: p.name,
+      version: p.version,
+      category,
+      summary: String(summary).slice(0, 300),
+      stars: st,
+      downloads: null,
+      license: p.license || "",
+      added: p.added || "",
+      publishedAt: p.publishedAt || "",
+      engines: p.engines || "",
+      tier: p.tier || "community",
+      source: p.source || "npm",
+      repo: slug,
+      url: slug ? `https://github.com/${slug}` : "",
+    });
+  }
+  // 下载量: 只查 top 40(按社区星排序)
+  rows.sort((a, b) => b.stars - a.stars);
+  const topN = rows.slice(0, 40);
+  await Promise.all(topN.map(async (r) => {
+    try {
+      const j = JSON.parse(await fetchText(`https://api.npmjs.org/downloads/point/last-month/${encodeURIComponent(r.name)}`, { timeoutMs: 20000, headers: { "User-Agent": "infodiff" } }));
+      r.downloads = j.downloads || 0;
+    } catch { r.downloads = 0; }
+  }));
+  // 热度分: 社区星 60% + 月下载 40%(对数归一); 均速按发布时长折算
+  const maxStar = Math.max(...rows.map((r) => r.stars), 1);
+  const maxDl = Math.max(...rows.map((r) => r.downloads || 0), 1);
+  const now = Date.now();
+  for (const r of rows) {
+    const s = Math.log10(1 + r.stars) / Math.log10(1 + maxStar);
+    const d = Math.log10(1 + (r.downloads || 0)) / Math.log10(1 + maxDl);
+    r.score = Math.round((s * 0.6 + d * 0.4) * 100);
+    const ageDays = Math.max(1, (now - new Date(r.added || r.publishedAt || now).getTime()) / 86400000);
+    r.velocity = +(r.score / Math.sqrt(ageDays / 30)).toFixed(1);
+  }
+  rows.sort((a, b) => b.score - a.score);
+  const list = rows.slice(0, 60).map((r, i) => ({ ...r, rank: i + 1, tier: i < 10 ? "T1" : i < 25 ? "T2" : "T3" }));
+  // AI 人话注释 top 15
+  const ann = await aiAnnotate(
+    "你是 DeepSeek Harness(DSH)插件达人。给插件写简短中文介绍:①「what」用人话说清这插件装好后能干什么(面向普通用户);②「note」注意事项(兼容性/许可证/用途限制,依据给定信息,不确定写「以插件页说明为准」)。不要编造。输出严格 JSON。",
+    `插件列表:\n${list.slice(0, 15).map((r, i) => `[${i + 1}] ${r.name} v${r.version} (${r.category}, ${r.license || "?"}, 引擎:${r.engines || "?"}): ${r.summary || "无简介"}`).join("\n")}\n\n输出:{"items":[{"name":"插件名","what":"...","note":"..."}]}`
+  );
+  const map = new Map(((ann && ann.items) || []).map((x) => [String(x.name).trim(), x]));
+  for (const r of list) {
+    const a = map.get(r.name);
+    r.what = a ? String(a.what || "").slice(0, 200) : "";
+    r.note = a ? String(a.note || "").slice(0, 200) : "";
+  }
+  return {
+    catalogVersion: latest,
+    updatedAt: new Date().toISOString(),
+    stale: false,
+    total: (plugins.plugins || []).length,
+    items: list,
+  };
+}
+
 // ---------------- 主流程 ----------------
 async function main() {
   mkdirSync(DATA_DIR, { recursive: true });
@@ -1520,6 +1729,35 @@ async function main() {
     }
   } else {
     log(`当前北京时间 ${bjHour} 点, 不在夜间流程窗口(22:00-次日01:59; FORCE_NIGHTLY=true 可强制)`);
+  }
+
+  log("== 排行榜: GitHub 热门 / DSH 插件 ==");
+  const oldGh = readJson("github.json");
+  if (oldGh && oldGh.date === today && !oldGh.stale) {
+    log("GitHub 热门今日已抓取, 跳过");
+  } else {
+    try {
+      const repos = await fetchGitHubTrending();
+      const annotated = await annotateGitHub(repos);
+      writeFileSync(join(DATA_DIR, "github.json"), JSON.stringify({ date: today, updatedAt: new Date().toISOString(), stale: false, items: annotated.slice(0, 20) }, null, 2));
+      log(`GitHub 热门已更新 (${repos.length} 个仓库)`);
+    } catch (e) {
+      warn(`GitHub 热门抓取失败: ${e.message}`);
+      if (oldGh && oldGh.items?.length) {
+        oldGh.stale = true;
+        writeFileSync(join(DATA_DIR, "github.json"), JSON.stringify(oldGh, null, 2));
+      }
+    }
+  }
+  try {
+    const oldPlug = readJson("dshplugins.json");
+    const plug = await fetchDshPlugins(oldPlug);
+    if (plug && (!oldPlug || JSON.stringify(plug.items) !== JSON.stringify(oldPlug.items))) {
+      writeFileSync(join(DATA_DIR, "dshplugins.json"), JSON.stringify(plug, null, 2));
+      log(`DSH 插件榜已更新 (${plug.items.length} 个入榜, 目录共 ${plug.total})`);
+    }
+  } catch (e) {
+    warn(`DSH 插件榜抓取失败: ${e.message}`);
   }
 
   const updatedAt = new Date().toISOString();
