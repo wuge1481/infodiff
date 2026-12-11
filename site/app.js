@@ -452,12 +452,68 @@
       </section>`;
   }
 
+  // ---------- 渲染: GitHub 热门项目 ----------
+  function renderGithub() {
+    const g = state.data.github;
+    if (!g || !g.items || !g.items.length) {
+      return `<section class="section"><div class="section-head"><span class="icon">⭐</span> GitHub 热门项目</div><div class="empty">每日抓取 GitHub Trending 真实榜单。暂无数据。</div></section>`;
+    }
+    const staleBadge = g.stale ? `<span class="stale-badge">⚠️ 旧版 · ${timeAgo(g.updatedAt)}</span>` : "";
+    const cards = g.items.map((r, i) => `
+      <div class="digest-card">
+        <div class="digest-topic"><span class="digest-num">${i + 1}</span><a class="rank-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.repo)}</a>
+          <span class="score-badge">${esc(r.lang || "?")}</span><span class="dtag cat">★ ${r.stars}</span>${r.starsToday ? `<span class="dtag">今日 +${r.starsToday}</span>` : ""}</div>
+        ${r.what ? `<div class="digest-row"><span class="dlabel">🤖 人话解释</span>${esc(r.what)}</div>` : ""}
+        ${r.desc ? `<div class="digest-row"><span class="dlabel">📄 官方简介</span>${esc(r.desc.slice(0, 160))}</div>` : ""}
+        ${r.note ? `<div class="digest-row"><span class="dlabel">⚠️ 注意</span>${esc(r.note)}</div>` : ""}
+      </div>`).join("");
+    return `
+      <section class="section">
+        <div class="section-head"><span class="icon">⭐</span> GitHub 热门项目 <span class="ai-badge">AI 注释</span>${staleBadge}</div>
+        ${cards}
+        <p class="digest-note">数据来自 GitHub Trending(每日抓取);「人话解释」与「注意」由 AI 基于项目自述生成, 未核验代码, 使用前请看项目说明。</p>
+      </section>`;
+  }
+
+  // ---------- 渲染: DSH 插件榜 ----------
+  function renderPlugins() {
+    const p = state.data.dshplugins;
+    if (!p || !p.items || !p.items.length) {
+      return `<section class="section"><div class="section-head"><span class="icon">🧩</span> DSH 插件榜</div><div class="empty">插件榜来自 DSH 社区插件目录(3 万+ 插件)。暂无数据。</div></section>`;
+    }
+    const tierConf = { T1: "🥇 第1梯队 · 前十", T2: "🥈 第2梯队", T3: "🥉 值得关注" };
+    const card = (r) => `
+      <div class="digest-card">
+        <div class="digest-topic"><span class="digest-num">${r.rank}</span>${esc(r.name)} <span class="score-badge">热度 ${r.score}</span><span class="dtag cat">${esc(r.category)}</span></div>
+        ${r.what ? `<div class="digest-row"><span class="dlabel">🤖 能干什么</span>${esc(r.what)}</div>` : ""}
+        ${r.summary ? `<div class="digest-row"><span class="dlabel">📄 简介</span>${esc(r.summary.slice(0, 140))}</div>` : ""}
+        <div class="digest-row"><span class="dlabel">📊 数据</span>社区星 ${r.stars}${r.downloads != null ? ` · 月下载 ${r.downloads}` : ""} · 均速 ${r.velocity} · 发布于 ${esc((r.added || r.publishedAt || "").slice(0, 10))}</div>
+        ${r.note ? `<div class="digest-row"><span class="dlabel">⚠️ 注意</span>${esc(r.note)}</div>` : ""}
+        <div class="digest-row"><span class="dlabel">🔗 链接</span><span class="src-links"><a class="src-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">GitHub</a><a class="src-link" href="https://www.npmjs.com/package/${esc(r.name)}" target="_blank" rel="noopener noreferrer">npm</a></span></div>
+      </div>`;
+    const sections = ["T1", "T2", "T3"].filter((t) => p.items.some((x) => x.tier === t)).map((t) => `
+      <div class="sub-block">
+        <div class="sub-title">${tierConf[t]} <span class="count">${p.items.filter((x) => x.tier === t).length} 个</span></div>
+        ${p.items.filter((x) => x.tier === t).map(card).join("")}
+      </div>`).join("");
+    const staleBadge = p.stale ? `<span class="stale-badge">⚠️ 旧版 · ${timeAgo(p.updatedAt)}</span>` : "";
+    return `
+      <section class="section">
+        <div class="section-head"><span class="icon">🧩</span> DSH 插件榜 <span class="ai-badge">AI 注释</span>${staleBadge}</div>
+        <div class="digest-summary">社区插件目录共收录 ${p.total} 个插件。热度分 = 社区星 60% + npm 月下载 40%(对数归一);均速 = 按发布时长折算的热度(避免只比谁发得早)。</div>
+        ${sections}
+        <p class="digest-note">安装: DeepSeek Harness → 插件 → 发现, 或访问社区市场 dsh-plugin.org 搜索插件名。榜单数据来自社区目录, 建议优先第1梯队。</p>
+      </section>`;
+  }
+
   // ---------- 主渲染 ----------
   function render() {
     if (!state.data) return;
     let html = "";
     if (state.view === "weather") html = renderWeather();
     else if (state.view === "hot") html = renderHot();
+    else if (state.view === "github") html = renderGithub();
+    else if (state.view === "plugins") html = renderPlugins();
     else if (state.view === "digest") html = renderDigest();
     else if (state.view === "daily") html = renderDaily();
     else if (state.view === "weekly") html = renderWeekly();
@@ -479,6 +535,8 @@
       ...cats.map((c) => ({ id: c.id, label: `${c.icon} ${c.name}`, view: "news", categoryId: c.id })),
       { id: "weather", label: "🌦️ 天气", view: "weather" },
       { id: "hot", label: "🔥 热搜", view: "hot" },
+      { id: "github", label: "⭐ 项目", view: "github" },
+      { id: "plugins", label: "🧩 插件", view: "plugins" },
     ];
     navEl.innerHTML = items.map((it) => {
       const active = state.view === it.view && (it.view !== "news" || state.categoryId === it.categoryId);
@@ -499,6 +557,8 @@
     else if (id === "all") { state.view = "news"; state.categoryId = "all"; state.subId = "all"; }
     else if (id === "weather") state.view = "weather";
     else if (id === "hot") state.view = "hot";
+    else if (id === "github") state.view = "github";
+    else if (id === "plugins") state.view = "plugins";
     else { state.view = "news"; state.categoryId = id; state.subId = "all"; }
     renderNav(); render();
   });
@@ -620,7 +680,7 @@
   // ---------- 加载 ----------
   async function load() {
     try {
-      const [meta, news, weather, hot, digest, daily, weekly, monthly, threads] = await Promise.all([
+      const [meta, news, weather, hot, digest, daily, weekly, monthly, threads, github, dshplugins] = await Promise.all([
         fetch("./data/meta.json", { cache: "no-store" }).then((r) => r.json()),
         fetch("./data/news.json", { cache: "no-store" }).then((r) => r.json()),
         fetch("./data/weather.json", { cache: "no-store" }).then((r) => r.json()),
@@ -630,8 +690,10 @@
         fetch("./data/weekly.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
         fetch("./data/monthly.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
         fetch("./data/threads.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+        fetch("./data/github.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+        fetch("./data/dshplugins.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
       ]);
-      state.data = { meta, news, weather, hot, digest, daily, weekly, monthly, threads };
+      state.data = { meta, news, weather, hot, digest, daily, weekly, monthly, threads, github, dshplugins };
       const histIdx = await fetch("./history/index.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
       state.histDates = (histIdx && histIdx.dates) || [];
       const t = new Date(meta.updatedAt);
