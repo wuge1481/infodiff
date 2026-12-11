@@ -717,7 +717,7 @@
   // ---------- 加载 ----------
   async function load() {
     try {
-      const [meta, news, weather, hot, digest, daily, weekly, monthly, threads, github, dshplugins] = await Promise.all([
+      const [meta, news, weather, hot, digest, daily, weekly, monthly, threads, github, dshplugins, airank] = await Promise.all([
         fetch("./data/meta.json", { cache: "no-store" }).then((r) => r.json()),
         fetch("./data/news.json", { cache: "no-store" }).then((r) => r.json()),
         fetch("./data/weather.json", { cache: "no-store" }).then((r) => r.json()),
