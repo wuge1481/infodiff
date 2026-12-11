@@ -1535,9 +1535,9 @@ async function fetchAiRank() {
       headers: { "User-Agent": "infodiff" },
     }));
     const models = j.data || [];
-    const textRows = [];
-    const imageRows = [];
-    const intRows = [];
+    let textRows = [];
+    let imageRows = [];
+    let intRows = [];
     for (const m of models) {
       const vendor = String(m.name || m.id || "").split(":")[0].trim();
       const open = !!m.is_open_weight || !!m.hugging_face_id;
@@ -1557,6 +1557,19 @@ async function fetchAiRank() {
     textRows.sort((a, b) => a.rank - b.rank);
     imageRows.sort((a, b) => a.rank - b.rank);
     intRows.sort((a, b) => b.intelligence - a.intelligence);
+    // 去重: 同一模型的 (batch) 变体只保留一个
+    const dedupe = (rows) => {
+      const seen = new Set();
+      return rows.filter((r) => {
+        const base = String(r.name || r.model).replace(/ \(batch\)$/, "");
+        if (seen.has(base)) return false;
+        seen.add(base);
+        return true;
+      });
+    };
+    textRows = dedupe(textRows);
+    imageRows = dedupe(imageRows);
+    intRows = dedupe(intRows);
     out.text = { source: "OpenRouter · design_arena(models)", items: textRows.slice(0, 30) };
     out.image = { source: "OpenRouter · design_arena(image)", items: imageRows.slice(0, 20) };
     out.intelligence = { source: "Artificial Analysis · Intelligence Index", items: intRows.slice(0, 20) };
