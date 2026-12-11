@@ -16,10 +16,10 @@
       document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
-  <a class="skip" href="#main">跳到正文</a>
+  <a class="skip" href="#main" id="skipLink">跳到正文</a>
   <header class="topbar">
     <div class="wrap top">
       <a class="brand" href="#digest" aria-label="每日信息差看板首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#4359ee"/><path fill="#fff" d="M8 12 24 7v6L8 18zm0 9 24-8v6L8 27zm0 9 17-6v6L11 35z"/></svg>每日信息差</a>
@@ -27,7 +27,7 @@
       <div class="tools">
         <label class="searchbox" id="searchbox">
           <span data-icon="search"></span>
-          <input id="search" type="search" aria-label="搜索当前板块" placeholder="搜索当前板块" autocomplete="off">
+          <input id="search" maxlength="160" type="search" aria-label="搜索当前板块" placeholder="搜索当前板块" autocomplete="off">
           <kbd>/</kbd>
         </label>
         <button class="icon-btn mobile" id="showSearch" data-icon="search" aria-label="打开搜索" aria-expanded="false"></button>
@@ -86,6 +86,6 @@
     <a id="detailLink" class="solid" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
   </dialog>
   <div id="toast" role="status" hidden></div>
-  <script type="module" src="./app.js?v=5"></script>
+  <script type="module" src="./app.js?v=6"></script>
 </body>
 </html>

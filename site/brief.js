@@ -29,7 +29,7 @@ function copyText(data, state) {
 function archive(data, state) {
   const dates = state.data.history?.dates || [];
   const current = state.date || data.date;
-  const label = dayLabel(current) || '最新一期';
+  const label = dayLabel(current).replace('日星期','日　星期') || '最新一期';
   const options = [['', '最新一期'], ...dates.map(date=>[date,date])];
   if (state.date && !dates.includes(state.date)) options.push([state.date,state.date]);
   return `<label class="archive">${icon('calendar',16)}${esc(label)}${icon('down',14)}
@@ -48,7 +48,7 @@ function status(data, state) {
 function hero(data, state, count) {
   const full = state.view === 'digest';
   const label = state.date ? '历史简报' : '今日简报';
-  return `<section class="hero${full?'':' small'}">
+  return `<section class="hero${state.query?' searching':''}${full?'':' small'}">
     ${panorama}
     <div class="hero-info">
       <div class="hero-meta">${archive(data,state)}${status(data,state)}</div>
@@ -57,7 +57,7 @@ function hero(data, state, count) {
         <span class="ai">${icon('sparkle',15)}AI ${full?'生成':'评分'}</span>
         ${full && count ? `<button class="copy" data-copy>${icon('copy',15)}${state.query||state.category!=='all'?'复制筛选结果':'复制简报'}</button>`:''}
       </div>
-      ${data.summary ? `<p id="summary">${esc(clean(data.summary))}</p>
+      ${data.summary && !state.query ? `<p id="summary">${esc(clean(data.summary))}</p>
         <button class="read-summary" aria-expanded="false" aria-controls="summary">展开摘要 ${icon('down',14)}</button>`:''}
     </div>
   </section>`;
@@ -65,13 +65,23 @@ function hero(data, state, count) {
 
 function sourceList(it) {
   const links = it.sources || [];
+  const sources = [...new Set(links.map(s=>s.source).filter(Boolean))].slice(0,2).join('、');
   return `${it.insufficient ? '<small class="warn">材料有限，请核对原文</small>' : ''}
     ${links.length ? `<details class="sources">
-      <summary>${icon('link',15)}${links.length} 条来源 ${icon('down',14)}</summary>
+      <summary>${icon('link',15)}${links.length} 条来源 ${icon('down',14)}<span class="source-hint">${esc(sources)}</span></summary>
       <div class="source-list">${links.map(s=>
         external(s.url,`<b>${esc(s.source)}</b>${esc(s.title)}${icon('arrow',15)}`)+
         (s.original ? external(s.original.url,`<b>关联报道</b>${esc(s.original.title)}${icon('arrow',15)}`) : '')
       ).join('')}</div></details>` : ''}`;
+}
+
+// 速览只保留标题，展开某一项时仍可查看完整内容和证据。
+function speedRow(it,index,body) {
+  return `<details class="quick-row">
+    <summary><span class="num">${esc(String(it.rank||index+1).padStart(2,'0'))}</span>
+      <span>${esc(it.topic||it.title)}</span>${icon('down',17)}</summary>
+    ${body}
+  </details>`;
 }
 
 function story(it, index, state) {
@@ -79,10 +89,7 @@ function story(it, index, state) {
   const description = it.overview || it.development;
   const info = [['为什么重要',it.why],['可能影响',it.implication],['后续关注',it.next]].filter(([,v])=>v);
   const more = info.length || it.events?.length;
-  return `<article class="story panel">
-    <div class="story-head"><span class="num">${esc(String(rank).padStart(2,'0'))}</span>
-      <h3>${esc(it.topic || it.title)}</h3></div>
-    <div class="tags">
+  const body = `<div class="tags">
       <span class="topic-tag" data-topic="${esc(category(it).split('/')[0])}">${esc(category(it))}</span>
       ${it.importance!=null ? `<small>重要性 ${esc(it.importance)}</small>`:''}
       ${(it.tags||[]).map(tag=>`<small># ${esc(tag)}</small>`).join('')}
@@ -90,14 +97,19 @@ function story(it, index, state) {
     ${description ? `<p>${esc(clean(description))}</p>` : ''}
     <div class="story-bottom">
       ${sourceList(it)}
-      ${more ? `<details class="analysis" ${state.expanded || state.query ? 'open':''}>
+      ${more ? `<details class="analysis" ${state.mode==='deep' || state.mode==='scan' ? 'open':''}>
         <summary><span>展开${it.events?'时间线':'解读'}</span><span>收起</span>${icon('down',16)}</summary>
         <div class="insights">
           ${info.map(([k,v])=>`<div><b>${k}</b><p>${esc(clean(v))}</p></div>`).join('')}
           ${(it.events||[]).map(e=>`<div class="event"><time>${esc(e.date)}</time>${esc(e.topic)}</div>`).join('')}
         </div>
       </details>` : ''}
-    </div>
+    </div>`;
+  if (state.mode==='scan') return speedRow(it,index,body);
+  return `<article class="story panel">
+    <div class="story-head"><span class="num">${esc(String(rank).padStart(2,'0'))}</span>
+      <h3>${esc(it.topic || it.title)}</h3></div>
+    ${body}
   </article>`;
 }
 
@@ -112,14 +124,18 @@ function renderBrief(data, state, empty) {
     <p>${esc(clean(data.summary))}</p></section>`;
   const cats = ['all',...new Set(items.map(category))];
   const filters = cats.map(c=>chip('category',c,c==='all'?`全部 ${items.length}`:c,c===state.category)).join('');
+  const modes = [['scan','速览','只看标题，点击单条展开'],['summary','摘要','显示各条摘要'],['deep','深读','展开所有解读和时间线']];
+  const reading = modes.map(([key,label,hint])=>
+    `<button class="chip" data-mode="${key}" aria-pressed="${state.mode===key}" title="${hint}">${label}</button>`).join('');
   const cards = subset.map((it,i)=>story(it,i,state)).join('');
   return `${heading}
     <div class="columns">
       <section class="feed">
         <div class="filters"><div class="chips">${filters}</div>
-          ${subset.length ? `<button class="toggle-all" data-expand>${icon('list',17)}${state.expanded?'全部收起':'全部展开'}</button>`:''}
+          <div class="segments layout" role="group" aria-label="阅读方式">${reading}</div>
         </div>
-        ${cards || empty(items.length ? '' : '本期暂无内容，请切换日期或稍后再试。')}
+        ${state.query ? `<div class="result-info" role="status">找到 ${subset.length} 条相关内容<button data-clear>清除搜索</button></div>` : ''}
+        ${cards && state.mode==='scan' ? `<div class="panel scan">${cards}</div>` : cards || empty(items.length ? '' : '本期暂无内容，请切换日期或稍后再试。')}
         <p class="note">${isDigest?'解读仅依据标题和摘要整理，关联报道由程序匹配。':'重要性由 AI 根据影响范围、持续时间和关注度综合评分。'}请以原始报道为准。</p>
       </section>
       <aside class="rail" id="rail" aria-label="最新天气与热搜"></aside>

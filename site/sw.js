@@ -1,7 +1,7 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v5';
+const CACHE = 'infodiff-reader-v6';
 const scope = self.registration.scope;
-const shell = ['./', './index.html', './styles.css?v=5', './app.js?v=5',
+const shell = ['./', './index.html', './styles.css?v=6', './app.js?v=6',
   './ui.js', './brief.js', './data.js', './discover.js', './feeds.js', './assistant.js', './landscape.js'];
 
 self.addEventListener('install', event=>{
