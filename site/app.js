@@ -453,6 +453,7 @@
   }
 
   // ---------- 渲染: GitHub 热门项目 ----------
+  const LANG_COLORS = { JavaScript: "#f1e05a", TypeScript: "#3178c6", Python: "#3572A5", Java: "#b07219", "C++": "#f34b7d", C: "#555555", "C#": "#178600", Go: "#00ADD8", Rust: "#dea584", HTML: "#e34c26", CSS: "#563d7c", Vue: "#41b883", Kotlin: "#A97BFF", Swift: "#F05138", Ruby: "#701516", PHP: "#4F5D95", Shell: "#89e051", "Jupyter Notebook": "#DA5B0B", Dart: "#00B4AB", Scala: "#c22d40", Assembly: "#6E4C13", Lua: "#000080", R: "#198CE7", Zig: "#ec915c", HLSL: "#aace60", MDX: "#fcb32c", Astro: "#ff5a03", Svelte: "#ff3e00", Elixir: "#6e4a7e", Haskell: "#5e5086", Julia: "#a270ba", Clojure: "#db5855", Erlang: "#B83998", OCaml: "#ef7a08", Nix: "#7e7eff", Dockerfile: "#384d54" };
   function renderGithub() {
     const g = state.data.github;
     if (!g || !g.items || !g.items.length) {
@@ -462,7 +463,7 @@
     const cards = g.items.map((r, i) => `
       <div class="digest-card">
         <div class="digest-topic"><span class="digest-num">${i + 1}</span><a class="rank-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.repo)}</a>
-          <span class="score-badge">${esc(r.lang || "?")}</span><span class="dtag cat">★ ${r.stars}</span>${r.starsToday ? `<span class="dtag">今日 +${r.starsToday}</span>` : ""}</div>
+          ${r.lang ? `<span class="lang-tag"><span class="lang-dot" style="background:${LANG_COLORS[r.lang] || "#8b949e"}"></span>${esc(r.lang)}</span>` : ""}<span class="dtag cat">★ ${r.stars}</span>${r.starsToday ? `<span class="dtag">今日 +${r.starsToday}</span>` : ""}</div>
         ${r.what ? `<div class="digest-row"><span class="dlabel">🤖 人话解释</span>${esc(r.what)}</div>` : ""}
         ${r.desc ? `<div class="digest-row"><span class="dlabel">📄 官方简介</span>${esc(r.desc.slice(0, 160))}</div>` : ""}
         ${r.note ? `<div class="digest-row"><span class="dlabel">⚠️ 注意</span>${esc(r.note)}</div>` : ""}
@@ -476,6 +477,7 @@
   }
 
   // ---------- 渲染: DSH 插件榜 ----------
+  const CAT_ICONS = { integration: "🔌", tooling: "🛠️", automation: "⚙️", ui: "🎨", theme: "🎨", workflow: "🔀", productivity: "📈", memory: "🧠", devtools: "🔧", mcp: "🔗", agent: "🤖", language: "🗣️", media: "🎬", data: "📊", security: "🔐", search: "🔍", utility: "🧰" };
   function renderPlugins() {
     const p = state.data.dshplugins;
     if (!p || !p.items || !p.items.length) {
@@ -484,7 +486,7 @@
     const tierConf = { T1: "🥇 第1梯队 · 前十", T2: "🥈 第2梯队", T3: "🥉 值得关注" };
     const card = (r) => `
       <div class="digest-card">
-        <div class="digest-topic"><span class="digest-num">${r.rank}</span>${esc(r.name)} <span class="score-badge">热度 ${r.score}</span><span class="dtag cat">${esc(r.category)}</span></div>
+        <div class="digest-topic"><span class="digest-num">${r.rank}</span>${CAT_ICONS[r.category] || "🧩"} ${esc(r.name)} <span class="score-badge">热度 ${r.score}</span><span class="dtag cat">${esc(r.category)}</span></div>
         ${r.what ? `<div class="digest-row"><span class="dlabel">🤖 能干什么</span>${esc(r.what)}</div>` : ""}
         ${r.summary ? `<div class="digest-row"><span class="dlabel">📄 简介</span>${esc(r.summary.slice(0, 140))}</div>` : ""}
         <div class="digest-row"><span class="dlabel">📊 数据</span>社区星 ${r.stars}${r.downloads != null ? ` · 月下载 ${r.downloads}` : ""} · 均速 ${r.velocity} · 发布于 ${esc((r.added || r.publishedAt || "").slice(0, 10))}</div>
@@ -507,6 +509,15 @@
   }
 
   // ---------- 渲染: AI 模型榜 ----------
+  const VEND_COLORS = ["#7c5cff", "#ff6b6b", "#4ecdc4", "#ffd166", "#06d6a0", "#f78fb3", "#3b82f6", "#f97316"];
+  function vendorAvatar(vendor) {
+    let h = 0;
+    for (const ch of String(vendor || "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const c = VEND_COLORS[h % VEND_COLORS.length];
+    const label = String(vendor || "?").slice(0, 1).toUpperCase();
+    return `<span class="vend-avatar" style="background:${c}">${esc(label)}</span>`;
+  }
+
   function renderAiRank() {
     const a = state.data.airank;
     if (!a || (!a.text && !a.image && !a.intelligence && !a.livebench)) {
@@ -515,10 +526,9 @@
     const row = (r, extra) => `
       <div class="airank-row">
         <span class="ar-rank ${r.rank <= 3 ? "top3" : r.rank <= 10 ? "top10" : ""}">${r.rank}</span>
-        <span class="ar-model">${esc(r.name || r.model)}</span>
-        <span class="ar-vendor">${esc(r.vendor || "")}</span>
+        <span class="ar-model">${vendorAvatar(r.vendor)}<span class="ar-name">${esc(r.name || r.model)}</span></span>
         <span class="ar-metric">${extra}</span>
-        <span class="ar-badge ${r.open ? "open" : "closed"}">${r.open ? "开源" : "闭源"}</span>
+        <span class="ar-badge ${r.open ? "open" : r.open === false ? "closed" : "na"}">${r.open ? "开源" : r.open === false ? "闭源" : "?"}</span>
       </div>`;
     const sec = (icon, title, src, items, extraFn, note) => {
       if (!items || !items.length) return "";
@@ -528,15 +538,29 @@
         <div class="src-note">数据源: ${esc(src)}${note ? " · " + note : ""}</div>
       </div>`;
     };
+    const domainCard = (icon, title, text, srcNote) => {
+      if (!text) return "";
+      return `<div class="sub-block">
+        <div class="sub-title">${icon} ${title}</div>
+        <div class="domain-card">${esc(text)}</div>
+        <div class="src-note">${esc(srcNote)}</div>
+      </div>`;
+    };
     return `
       <section class="section">
         <div class="section-head"><span class="icon">🤖</span> AI 模型榜 <span class="ai-badge">每日聚合</span>${a.stale ? `<span class="stale-badge">⚠️ 旧版 · ${timeAgo(a.updatedAt)}</span>` : ""}</div>
         ${a.summary ? `<div class="digest-summary">${esc(a.summary)}</div>` : ""}
         ${sec("🧠", "文本综合榜", (a.text || {}).source, a.text?.items, (r) => `Elo ${r.elo} · 胜率 ${r.winRate}%${r.intelligence ? ` · 指数 ${r.intelligence}` : ""}`, "用户盲测对战, 反映综合偏好")}
         ${sec("🎨", "图像生成榜", (a.image || {}).source, a.image?.items, (r) => `Elo ${r.elo} · 胜率 ${r.winRate}%`, "文生图盲测对战")}
+        ${a.video?.items?.length
+          ? sec("🎬", "视频生成榜", a.video.source, a.video.items, (r) => r.elo != null ? `Elo ${r.elo}` : "—", "")
+          : domainCard("🎬", "视频生成榜(领域版图)", a.domains?.video, "暂无可免费抓取的视频榜公开接口(官方被反爬/需注册 Artificial Analysis 免费 key);以下为 AI 整理版图, 可能滞后, 仅供了解")}
+        ${a.music?.items?.length
+          ? sec("🎵", "音乐生成榜", a.music.source, a.music.items, (r) => r.elo != null ? `Elo ${r.elo}` : "—", "")
+          : domainCard("🎵", "音乐生成榜(领域版图)", a.domains?.music, "同上: 暂无免费公开接口;以下为 AI 整理版图, 可能滞后, 仅供了解")}
         ${sec("📈", "能力指数榜", (a.intelligence || {}).source, a.intelligence?.items, (r) => `指数 ${r.intelligence}`, "综合智商/能力指数")}
         ${sec("🧪", "LiveBench 客观分", a.livebench ? `${a.livebench.source}(${a.livebench.date})` : "", a.livebench?.items, (r) => `综合 ${r.overall}`, "固定题库客观评测, 开源模型为主")}
-        <p class="digest-note">数据每日从 OpenRouter / Artificial Analysis / LiveBench 公开接口聚合(第三方原始数据, 未做二次加工); 名次即原始榜单名次。</p>
+        <p class="digest-note">数据每日从 OpenRouter / Artificial Analysis / LiveBench 公开接口聚合(第三方原始数据, 未做二次加工); 名次即原始榜单名次。视频/音乐领域标注「版图」的为 AI 整理内容。</p>
       </section>`;
   }
 
