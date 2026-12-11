@@ -1,14 +1,24 @@
 {
-  "summary": "今日信息主线集中在中央经济工作会议后的政策落地与对外开放议程，包括习近平主席为全球经济治理发声、李强部署国务院落实工作，以及明年经济与民生政策定调；同时汽车出口首破千万辆、粮食单产创新高构成产业与安全层面的亮点。社会民生方面，高铁夹衣拖行、供暖延误、靶向药施肥等安全与公共治理议题热度较高；国际与科技领域则围绕G20出席、AI模型与算力投资、加密安全等持续发酵。",
+  "summary": "今日信息流以中央经济工作会议后的政策落地与AI产业动态为主线，同时叠加公共卫生（肝吸虫感染）、资本市场处罚与全球科技公司IPO/模型发布等热点。整体呈现宏观政策定调、AI竞争加速、民生健康与消费维权并行的格局。",
   "items": [
     {
-      "topic": "中央经济工作会议后政策落地：国务院常务会议作出部署",
+      "topic": "中央经济工作会议后的政策部署与产业方向",
       "category": "财经/市场",
-      "overview": "李强主持召开国务院常务会议，对贯彻落实中央经济工作会议决策部署作出安排，听取要素市场化配置综合改革试点进展汇报，并审议通过修改和废止部分行政法规的决定草案（H72）；多平台同步聚焦“中央定调明年经济工作这么干”（H74、H63）。",
-      "why": "这是年末定调来年宏观政策方向的核心会议，直接关系财政、货币、要素改革与市场预期。",
-      "implication": "政策信号偏向稳增长与结构优化并重，要素市场化改革与法规清理可能改善营商环境；具体力度与节奏现有材料不足，需核验原文。",
-      "next": "关注各部门年度工作会议对会议精神的细化安排及具体政策文件出台。",
+      "overview": "中央经济工作会议闭幕后，李强主持召开国务院常务会议部署落实，媒体解读明年经济工作重点与地方产业方向。",
+      "why": "这是定调明年宏观政策与产业资源配置的最高层会议，直接影响财政、货币与产业政策走向。",
+      "implication": "政策重心从培育新动能转向打通循环，人工智能+被列为三线布局方向之一；具体影响需结合后续部委细则，现有材料不足，需核验原文。",
+      "next": "关注各部委与地方对会议精神的细化落实文件及财政资金安排。",
       "sources": [
+        {
+          "title": "“数”读中央经济工作会议",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/article/7717841183124308518",
+          "original": {
+            "title": "中央经济工作会议之后，地方产业还拼什么？ - 新浪网",
+            "source": "自然学科/AI / 人工智能",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQU1ZSYWU4RVlLam1iV21zd3JzUktWOGZ4aWp1YkhEamgycWRsRmFOdVlmY3BkNS1TV0U3X090UHUtRXpfb2pyNXVUejlqell0U2oyVEhGLUUwN0x5c21iRnVyR2V5Q1JnRzRLSUdESy1lUnMwTFBHbkxhOTlnRmhUdjdfMA?oc=5"
+          }
+        },
         {
           "title": "李强主持召开国务院常务会议\n　　对贯彻落实中央经济工作会议决策部署作出安排\n　　听取要素市场化配置综合改革试点进展情况汇报\n　　审议通过《国务院关于修改和废止部分行政法规的决定（草案）》",
           "source": "腾讯新闻热搜",
@@ -20,164 +30,105 @@
           "url": "https://view.inews.qq.com/a/20261211A08P9P00"
         },
         {
-          "title": "“数”读中央经济工作会议",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/article/7717841183124308518",
-          "original": {
-            "title": "人工智能就业影响：中央经济工作会议释放重要信号|新京报专栏 - 新浪网",
-            "source": "自然学科/AI / 人工智能",
-            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE14dUh6aEhiZUUwZW1Ddnl2eHdydVF0RjFFNU1HdEhpVThjQUNqNmZGQk9lNFBGZzh1Z2pESE9RSnpVWkxqZkRoYm9HRWs0OWJXYkZ5SnBNU18tOHR4OWI5Ql9KaEIwZWlKejNRdlpDRGY?oc=5"
-          }
+          "title": "中央经济工作会议之后，地方产业还拼什么？ - 新浪网",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQU1ZSYWU4RVlLam1iV21zd3JzUktWOGZ4aWp1YkhEamgycWRsRmFOdVlmY3BkNS1TV0U3X090UHUtRXpfb2pyNXVUejlqell0U2oyVEhGLUUwN0x5c21iRnVyR2V5Q1JnRzRLSUdESy1lUnMwTFBHbkxhOTlnRmhUdjdfMA?oc=5"
+        },
+        {
+          "title": "关键时期，我国经济如何争取主动权？ - 21财经",
+          "source": "社会学科/宏观 / 市场",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPYWZlTTV4bDFlNWRvbEs4R2kwNjZNNTJtSENQYmhkeVF2X0xUNXJqMDhjYk5OWF9WTDRFNzdZOHFuZ1N1U3poMEc3S2V5Q2pIelhybzBtek94akJnd2F2QUdubDNpR241Sm1BLWw0ZHNKbnlIUU8zZTRCZWxvTmhGUFpQVlRJSXkxXzhBWQ?oc=5"
+        },
+        {
+          "title": "政策新信号！从培育新动能到打通循环，人工智能+开启三线布局_社会新闻 - 大众网",
+          "source": "社会学科/时政 / 要闻",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9EdHFHd3VvYndHenl4ZWszNUl5ZS1lQnlaS2lzSHRxM0Q4eFFLdndRYjZpQkRaWVZPcUhIU1R6ZnVZcUIwd0duU3ZNSUhRZFJLaFFWN2pZNl80cWRTdGhpT3g5anRtLXlvU2hOSEJWUi1IeTJ2dEp5OUJ0RQ?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
         "宏观政策",
-        "国务院常务会议"
+        "中央经济工作会议"
       ]
     },
     {
-      "topic": "习近平主席为全球经济治理“把脉开方”，并将赴美出席G20峰会",
-      "category": "国际/时政",
-      "overview": "百度与腾讯热搜均聚焦习近平主席为全球经济治理把脉开方（H11、H71）；快手与头条信息显示习近平将赴美出席G20峰会（H41），特朗普称中方将出席迈阿密G20峰会（H95、H92、H13）。",
-      "why": "元首外交与G20参与是观察中美互动和全球治理立场的关键窗口，对市场风险偏好有直接影响。",
-      "implication": "若出席成行，或为中美沟通提供高层渠道；具体议程与成果现有材料不足，需核验原文。",
-      "next": "关注外交部正式发布与会安排及峰会期间双边接触信息。",
+      "topic": "Anthropic内部模型Model 7曝光与AI能力跃升讨论",
+      "category": "科技/AI",
+      "overview": "36氪等报道Anthropic内部模型Model 7曝光，称2028年AI或干完人类10万年任务，官方上调灾难性风险评估。",
+      "why": "头部AI公司内部模型能力与风险评级变化，是判断AI发展速度与安全治理走向的关键信号。",
+      "implication": "若报道属实，意味着AI自主研发能力与风险评估框架同步升级；具体技术细节与官方口径现有材料不足，需核验原文。",
+      "next": "关注Anthropic官方回应、模型评测数据及监管机构对AI风险评估的态度。",
       "sources": [
         {
-          "title": "习近平主席为全球经济治理把脉开方",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E4%B8%BB%E5%B8%AD%E4%B8%BA%E5%85%A8%E7%90%83%E7%BB%8F%E6%B5%8E%E6%B2%BB%E7%90%86%E6%8A%8A%E8%84%89%E5%BC%80%E6%96%B9&sa=fyb_news"
-        },
-        {
-          "title": "习近平主席为全球经济治理把脉开方",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261211A0C5K000"
-        },
-        {
-          "title": "习近平将赴美出席G20峰会",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%B0%86%E8%B5%B4%E7%BE%8E%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&rankType=1"
-        },
-        {
-          "title": "特朗普亲自预告：中方将出席迈阿密G20峰会",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDTG858C0514EGPO.html"
-        },
-        {
-          "title": "特朗普谈中方将出席G20峰会",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%89%B9%E6%9C%97%E6%99%AE%E8%B0%88%E4%B8%AD%E6%96%B9%E5%B0%86%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&sa=fyb_news"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "元首外交",
-        "G20"
-      ]
-    },
-    {
-      "topic": "我国汽车前11月出口首破千万辆",
-      "category": "财经/市场",
-      "overview": "微博热搜显示我国汽车前11月出口首次突破千万辆（H3）。",
-      "why": "这是中国汽车产业出口规模的标志性节点，反映制造业竞争力与外贸结构变化。",
-      "implication": "出口高增对稳外贸形成支撑，但也可能加剧贸易摩擦关注度；分车型与地区结构现有材料不足，需核验原文。",
-      "next": "关注全年出口数据及主要出口市场的政策反应。",
-      "sources": [
-        {
-          "title": "我国汽车前11月出口首破千万辆",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%88%91%E5%9B%BD%E6%B1%BD%E8%BD%A6%E5%89%8D11%E6%9C%88%E5%87%BA%E5%8F%A3%E9%A6%96%E7%A0%B4%E5%8D%83%E4%B8%87%E8%BE%86"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "汽车出口",
-        "外贸"
-      ]
-    },
-    {
-      "topic": "粮食单产首次突破400公斤，大国粮仓“高分答卷”",
-      "category": "社会/民生",
-      "overview": "快手热榜称全国粮食单产首次突破400公斤（H43），百度热搜关注大国粮仓如何交出高分答卷（H14）。",
-      "why": "粮食单产创新高关系粮食安全底线，是农业科技与政策投入的综合体现。",
-      "implication": "有助于增强粮食供给保障能力；具体品种与区域贡献现有材料不足，需核验原文。",
-      "next": "关注农业农村部全年粮食产量公报及单产提升技术推广情况。",
-      "sources": [
-        {
-          "title": "全国粮食单产首次突破400公斤",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%85%A8%E5%9B%BD%E7%B2%AE%E9%A3%9F%E5%8D%95%E4%BA%A7%E9%A6%96%E6%AC%A1%E7%AA%81%E7%A0%B4400%E5%85%AC%E6%96%A4&rankType=1"
-        },
-        {
-          "title": "大国粮仓是如何交出高分答卷的",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A4%A7%E5%9B%BD%E7%B2%AE%E4%BB%93%E6%98%AF%E5%A6%82%E4%BD%95%E4%BA%A4%E5%87%BA%E9%AB%98%E5%88%86%E7%AD%94%E5%8D%B7%E7%9A%84&sa=fyb_news"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "粮食安全",
-        "农业"
-      ]
-    },
-    {
-      "topic": "女子衣服被高铁车门夹住遭拖行",
-      "category": "社会/民生",
-      "overview": "娄底南站一女子衣服被夹遭高铁拖行，微博与百度、头条多平台热搜同步（H2、H16、H64）。",
-      "why": "涉及高铁站台作业安全与乘客防护，属公共交通安全典型事件。",
-      "implication": "可能推动站车作业规范与应急处置流程检视；事故原因与责任认定现有材料不足，需核验原文。",
-      "next": "关注铁路部门通报及后续安全整改措施。",
-      "sources": [
-        {
-          "title": "娄底南站一女子衣服被夹遭高铁拖行",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%A8%84%E5%BA%95%E5%8D%97%E7%AB%99%E4%B8%80%E5%A5%B3%E5%AD%90%E8%A1%A3%E6%9C%8D%E8%A2%AB%E5%A4%B9%E9%81%AD%E9%AB%98%E9%93%81%E6%8B%96%E8%A1%8C"
-        },
-        {
-          "title": "女子衣服被高铁门夹住遭拖行",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A5%B3%E5%AD%90%E8%A1%A3%E6%9C%8D%E8%A2%AB%E9%AB%98%E9%93%81%E9%97%A8%E5%A4%B9%E4%BD%8F%E9%81%AD%E6%8B%96%E8%A1%8C&sa=fyb_news"
-        },
-        {
-          "title": "女子衣服被车门夹住遭高铁拖行",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717970126788641290/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717970126788641290%22%2C%22hot_board_impr_id%22%3A%22202612120153587501D555FF93B4AB9B3A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A5%B3%E5%AD%90%E8%A1%A3%E6%9C%8D%E8%A2%AB%E8%BD%A6%E9%97%A8%E5%A4%B9%E4%BD%8F%E9%81%AD%E9%AB%98%E9%93%81%E6%8B%96%E8%A1%8C%22%7D&rank=&style_id=40132&topic_id=7717970126788641290"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "公共安全",
-        "铁路"
-      ]
-    },
-    {
-      "topic": "山东阳谷供暖延误超20天，十余万居民受影响",
-      "category": "社会/民生",
-      "overview": "知乎热榜显示山东阳谷供暖延误超20天，十余万居民受影响，讨论为何迟迟未能供暖及当地现状（H21）。",
-      "why": "冬季供暖是北方基本民生保障，长时间延误涉及公共服务与合同履约问题。",
-      "implication": "暴露供热项目运营与监管衔接风险；具体原因与责任主体现有材料不足，需核验原文。",
-      "next": "关注当地政府与供热企业的解决方案及居民补偿安排。",
-      "sources": [
-        {
-          "title": "山东阳谷供暖延误超 20 天，十余万居民受影响，为何迟迟未能供暖？目前当地情况怎么样？",
+          "title": "Anthropic 内部模型 Model 7 能自主研发 AI，官方上调灾难性风险评估，这意味着什么？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2113970988941587693"
+          "url": "https://www.zhihu.com/question/2114669405368076052"
+        },
+        {
+          "title": "刚刚，Anthropic内部模型Model 7曝光，28年AI或干完人类10万年任务",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4107079231751936"
+        },
+        {
+          "title": "刚刚，Anthropic内部模型Model 7曝光，28年AI或干完人类10万年任务",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4107079231751936"
         }
       ],
       "insufficient": false,
       "tags": [
-        "供暖",
-        "民生保障"
+        "大模型",
+        "AI安全"
       ]
     },
     {
-      "topic": "证监会开出1.1亿元罚单",
+      "topic": "OpenAI寻求2027年IPO与GPT-6.3 Astra发布",
+      "category": "科技/AI",
+      "overview": "虎嗅报道OpenAI据悉寻求最早2027年初IPO，同时发布新模型GPT-6.3 Astra，称可原生处理音视频。",
+      "why": "头部AI公司上市进程与模型迭代节奏，牵动全球AI资本开支与竞争格局。",
+      "implication": "若IPO推进，将改变AI行业融资与估值逻辑；模型能力排名与成本数据来自第三方评测，需核验原始报告。",
+      "next": "关注OpenAI官方IPO进展披露及GPT-6.3 Astra的独立评测结果。",
+      "sources": [
+        {
+          "title": "OpenAI据悉寻求最早于2027年初IPO。 12月12日，据知情人士，OpenAI已私下向IPO行业人士透露，公司对2027年上半年实现上市持乐观态度，并力争最早于2027年初做好上市准备。此前，OpenAI首席财务官萨拉·弗莱尔及总裁",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304607.html"
+        },
+        {
+          "title": "Artificial Analysis 表示，GPT-6.3 Astra 在其智能指数中排名第二，仅落后 Claude Fable 5.2 一分，但单项任务成本约为后者的四分之一。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304602.html"
+        },
+        {
+          "title": "OpenAI表示，GPT-6.3Astra可原生同时处理音频和视频，无需将视频拆解为静态图像和文字转录稿，从而加快视频分析速度并降低成本。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304598.html"
+        },
+        {
+          "title": "OpenAI发布新的Astra AI模型GPT-6.3Astra。 OpenAI发布新的Astra AI模型GPT-6.3Astra。GPT-6.3Astra自今日起在API上线，每百万词元价格与GPT-6.2Astra持平。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304597.html"
+        },
+        {
+          "title": "GPT-6.3 Astra",
+          "source": "Hacker News",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "OpenAI",
+        "IPO",
+        "大模型"
+      ]
+    },
+    {
+      "topic": "中国证监会开出1.1亿元罚单",
       "category": "财经/市场",
-      "overview": "百度热搜显示中国证监会出重拳，开出1.1亿元罚单（H15）。",
-      "why": "体现监管执法力度，对市场违规行为形成震慑。",
-      "implication": "强化资本市场合规预期；被罚主体与案由现有材料不足，需核验原文。",
-      "next": "关注证监会处罚决定书披露的具体违规事实。",
+      "overview": "百度热搜显示中国证监会出重拳开出1.1亿元罚单。",
+      "why": "大额罚单体现监管执法力度，关系资本市场秩序与投资者保护。",
+      "implication": "具体处罚对象与案由在给定数据中未披露，现有材料不足，需核验原文；整体信号是监管持续高压。",
+      "next": "关注证监会官方处罚决定书及涉及主体回应。",
       "sources": [
         {
           "title": "中国证监会出重拳 开出1.1亿元罚单",
@@ -188,56 +139,156 @@
       "insufficient": false,
       "tags": [
         "资本市场监管",
-        "执法"
+        "行政处罚"
       ]
     },
     {
-      "topic": "AI模型与算力投资密集：Anthropic Model 7曝光、Claude新功能开放",
-      "category": "科技/AI",
-      "overview": "36氪榜显示Anthropic内部模型Model 7曝光，称2028年AI或干完人类10万年任务（H119、H236）；Claude王牌新功能全面开放，OpenAI反手狙击（H122、H239）；《时代》年度人物授予Claude之父（H124、H241）。",
-      "why": "头部模型迭代与产品竞争加速，直接影响AI产业格局与商业化节奏。",
-      "implication": "竞争从模型能力延伸到生态与入口；相关性能与时间表表述现有材料不足，需核验原文。",
-      "next": "关注新模型正式发布及第三方评测结果。",
+      "topic": "广东一家8口吃鱼生6人感染肝吸虫",
+      "category": "健康/科学",
+      "overview": "热搜显示广东一家8口吃鱼生后6人感染肝吸虫，艺人张萌也自曝因吃鱼生感染肝吸虫连续发烧两周。",
+      "why": "生食淡水鱼感染肝吸虫是明确的公共卫生风险，涉及食品安全与地方饮食习惯。",
+      "implication": "事件推动公众对生食淡水鱼风险的关注，可能引发监管与科普加强；具体病例数据需以疾控部门通报为准。",
+      "next": "关注疾控部门通报、涉事餐饮调查及肝吸虫防治科普。",
       "sources": [
         {
-          "title": "刚刚，Anthropic内部模型Model 7曝光，28年AI或干完人类10万年任务",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4107079231751936"
+          "title": "广东一家8口吃鱼生6人惹上肝吸虫",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%B9%BF%E4%B8%9C%E4%B8%80%E5%AE%B68%E5%8F%A3%E5%90%83%E9%B1%BC%E7%94%9F6%E4%BA%BA%E6%83%B9%E4%B8%8A%E8%82%9D%E5%90%B8%E8%99%AB"
         },
         {
-          "title": "今天，Claude王牌新功能全面开放了，OpenAI反手狙击",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4107188777092608"
+          "title": "张萌吃鱼生感染肝吸虫",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%BC%A0%E8%90%8C%E5%90%83%E9%B1%BC%E7%94%9F%E6%84%9F%E6%9F%93%E8%82%9D%E5%90%B8%E8%99%AB"
         },
         {
-          "title": "《时代》26年年度人物，只给了Claude之父",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4107046922061314"
-        },
-        {
-          "title": "刚刚，Anthropic内部模型Model 7曝光，28年AI或干完人类10万年任务",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4107079231751936"
-        },
-        {
-          "title": "今天，Claude王牌新功能全面开放了，OpenAI反手狙击",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4107188777092608"
+          "title": "张萌中了肝吸虫连续发烧2周",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%BC%A0%E8%90%8C%E4%B8%AD%E4%BA%86%E8%82%9D%E5%90%B8%E8%99%AB%E8%BF%9E%E7%BB%AD%E5%8F%91%E7%83%A72%E5%91%A8&sa=fyb_news"
         }
       ],
       "insufficient": false,
       "tags": [
-        "大模型",
-        "AI竞争"
+        "食品安全",
+        "公共卫生"
+      ]
+    },
+    {
+      "topic": "习近平主席为全球经济治理把脉开方、将赴美出席G20",
+      "category": "国际/时政",
+      "overview": "百度与腾讯热搜显示习近平主席为全球经济治理把脉开方，快手热榜称习近平将赴美出席G20峰会，特朗普亦谈及中方将出席G20。",
+      "why": "G20是主要经济体协调宏观政策的核心平台，中方出席安排影响全球治理议程。",
+      "implication": "释放中方参与全球经济治理的积极信号；具体行程与议题以官方发布为准，现有材料不足，需核验原文。",
+      "next": "关注外交部官方通稿及G20峰会日程与中方主张。",
+      "sources": [
+        {
+          "title": "习近平主席为全球经济治理把脉开方",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E4%B8%BB%E5%B8%AD%E4%B8%BA%E5%85%A8%E7%90%83%E7%BB%8F%E6%B5%8E%E6%B2%BB%E7%90%86%E6%8A%8A%E8%84%89%E5%BC%80%E6%96%B9&sa=fyb_news"
+        },
+        {
+          "title": "特朗普谈中方将出席G20峰会",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%89%B9%E6%9C%97%E6%99%AE%E8%B0%88%E4%B8%AD%E6%96%B9%E5%B0%86%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&sa=fyb_news"
+        },
+        {
+          "title": "习近平将赴美出席G20峰会",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%B0%86%E8%B5%B4%E7%BE%8E%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&rankType=1"
+        },
+        {
+          "title": "习近平主席为全球经济治理把脉开方",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261211A0C5K000"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "G20",
+        "全球经济治理"
+      ]
+    },
+    {
+      "topic": "全国粮食单产首次突破400公斤",
+      "category": "社会/民生",
+      "overview": "快手热榜显示全国粮食单产首次突破400公斤，百度热搜讨论大国粮仓如何交出高分答卷。",
+      "why": "粮食单产创新高关系国家粮食安全与农业现代化水平。",
+      "implication": "体现农业科技与政策投入成效；具体统计口径与区域分布需核验农业农村部数据。",
+      "next": "关注农业农村部产量公报及明年粮食生产政策。",
+      "sources": [
+        {
+          "title": "大国粮仓是如何交出高分答卷的",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%A4%A7%E5%9B%BD%E7%B2%AE%E4%BB%93%E6%98%AF%E5%A6%82%E4%BD%95%E4%BA%A4%E5%87%BA%E9%AB%98%E5%88%86%E7%AD%94%E5%8D%B7%E7%9A%84&sa=fyb_news"
+        },
+        {
+          "title": "全国粮食单产首次突破400公斤",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%85%A8%E5%9B%BD%E7%B2%AE%E9%A3%9F%E5%8D%95%E4%BA%A7%E9%A6%96%E6%AC%A1%E7%AA%81%E7%A0%B4400%E5%85%AC%E6%96%A4&rankType=1"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "粮食安全",
+        "农业"
+      ]
+    },
+    {
+      "topic": "内塔尼亚胡下台与后续清算讨论",
+      "category": "国际/时政",
+      "overview": "热搜显示内塔尼亚胡下台，并讨论其下台后或遭清算。",
+      "why": "以色列政局变动影响中东局势与地区外交走向。",
+      "implication": "若政局更迭属实，可能改变巴以冲突相关谈判节奏；具体政治进程与法律后果现有材料不足，需核验原文。",
+      "next": "关注以色列官方政局进展及地区各方反应。",
+      "sources": [
+        {
+          "title": "内塔尼亚胡下台后或遭清算",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%86%85%E5%A1%94%E5%B0%BC%E4%BA%9A%E8%83%A1%E4%B8%8B%E5%8F%B0%E5%90%8E%E6%88%96%E9%81%AD%E6%B8%85%E7%AE%97"
+        },
+        {
+          "title": "内塔尼亚胡下台",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7717811142231330367/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717811142231330367%22%2C%22hot_board_impr_id%22%3A%222026121206402057098183F9421143BC87%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%86%85%E5%A1%94%E5%B0%BC%E4%BA%9A%E8%83%A1%E4%B8%8B%E5%8F%B0%22%7D&rank=&style_id=40132&topic_id=7717811142231330367"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中东局势",
+        "以色列政局"
+      ]
+    },
+    {
+      "topic": "闪婚后丈夫发现妻子患精神分裂症",
+      "category": "社会/民生",
+      "overview": "微博与百度热搜均显示闪婚后丈夫发现妻子患精神分裂症。",
+      "why": "涉及婚姻知情权、精神疾病患者权益与婚前告知义务等法律与伦理问题。",
+      "implication": "引发公众对婚前健康告知与婚姻撤销法律适用的讨论；具体案情与判决结果需核验原文。",
+      "next": "关注法院或民政部门后续处理及相关法律解读。",
+      "sources": [
+        {
+          "title": "闪婚后丈夫发现妻子患精神分裂症",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E9%97%AA%E5%A9%9A%E5%90%8E%E4%B8%88%E5%A4%AB%E5%8F%91%E7%8E%B0%E5%A6%BB%E5%AD%90%E6%82%A3%E7%B2%BE%E7%A5%9E%E5%88%86%E8%A3%82%E7%97%87"
+        },
+        {
+          "title": "闪婚后丈夫发现妻子患精神分裂症",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%97%AA%E5%A9%9A%E5%90%8E%E4%B8%88%E5%A4%AB%E5%8F%91%E7%8E%B0%E5%A6%BB%E5%AD%90%E6%82%A3%E7%B2%BE%E7%A5%9E%E5%88%86%E8%A3%82%E7%97%87&sa=fyb_news"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "婚姻法律",
+        "精神健康"
       ]
     },
     {
       "topic": "谷歌团队论文称21秒可破解比特币和以太坊",
       "category": "科技/AI",
-      "overview": "36氪榜显示谷歌团队发布硬核论文，称只要21秒即可破解比特币和以太坊（H123、H240）。",
-      "why": "若属实将触及主流区块链加密安全假设，影响广泛。",
-      "implication": "需区分理论攻击条件与实际可利用性；论文结论与适用前提现有材料不足，需核验原文。",
-      "next": "关注密码学界对该论文的复现与评议。",
+      "overview": "36氪报道谷歌团队发布硬核论文，称只要21秒即可破解比特币和以太坊。",
+      "why": "若属实将冲击主流区块链加密安全假设，影响加密资产与安全产业。",
+      "implication": "需区分理论攻击条件与实际可利用性，现有材料不足，需核验论文原文与同行评议。",
+      "next": "关注密码学界对论文的复核及区块链社区回应。",
       "sources": [
         {
           "title": "谷歌团队发布硬核论文：只要21秒，即可破解比特币和以太坊",
@@ -257,78 +308,63 @@
       ]
     },
     {
-      "topic": "张萌吃鱼生感染肝吸虫连续发烧两周",
-      "category": "健康/科学",
-      "overview": "微博热搜显示张萌吃鱼生感染肝吸虫（H6），百度热搜称其连续发烧2周（H20）。",
-      "why": "公众人物案例提升对食源性寄生虫风险的关注，具科普价值。",
-      "implication": "或推动生食水产风险提示与餐饮告知；具体诊疗情况现有材料不足，需核验原文。",
-      "next": "关注疾控与科普机构关于肝吸虫防控的提示。",
+      "topic": "恒大汽车退市与1429个车市孤儿",
+      "category": "财经/市场",
+      "overview": "36氪报道恒大汽车退市，丢下1429个车市孤儿，魏建军亦提示出海车企警惕海外孤儿车风险。",
+      "why": "车企退出后的售后与车主权益问题，关系消费者保护与行业退出机制。",
+      "implication": "凸显新能源汽车行业洗牌下的售后保障缺口；具体数字与处置方案需核验原文。",
+      "next": "关注退市后续车主售后安排及行业退出监管规则。",
       "sources": [
         {
-          "title": "张萌吃鱼生感染肝吸虫",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%BC%A0%E8%90%8C%E5%90%83%E9%B1%BC%E7%94%9F%E6%84%9F%E6%9F%93%E8%82%9D%E5%90%B8%E8%99%AB"
+          "title": "魏建军提示出海车企警惕海外「孤儿车」风险，这一提醒有哪些现实参考意义？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114174075044099078"
         },
         {
-          "title": "张萌中了肝吸虫连续发烧2周",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%BC%A0%E8%90%8C%E4%B8%AD%E4%BA%86%E8%82%9D%E5%90%B8%E8%99%AB%E8%BF%9E%E7%BB%AD%E5%8F%91%E7%83%A72%E5%91%A8&sa=fyb_news"
+          "title": "恒大汽车退市，丢下1429个“车市孤儿”",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4107070439671558"
         }
       ],
       "insufficient": false,
       "tags": [
-        "食品安全",
-        "寄生虫病"
+        "汽车行业",
+        "消费者权益"
       ]
     },
     {
-      "topic": "网友称家人服靶向药后将尿液作农家肥，孩子长期食用施肥蔬菜",
-      "category": "健康/科学",
-      "overview": "知乎热榜讨论家人服用靶向药后收集尿液作农家肥，家中孩子长期食用施肥蔬菜是否影响食品安全（H29）。",
-      "why": "涉及药物残留经食物链暴露的潜在风险，属公众关切的食品安全科学问题。",
-      "implication": "需要专业风险评估厘清暴露途径与剂量；具体药物种类与残留数据现有材料不足，需核验原文。",
-      "next": "关注药学与食品安全专家对该场景的风险解读。",
+      "topic": "全国多地雨雪天气与郑州暴雪",
+      "category": "社会/民生",
+      "overview": "腾讯新闻称两轮大范围雨雪波及20余省份，快手热榜显示12月全国多地降特大暴雨、郑州暴雪。",
+      "why": "极端天气直接影响交通出行与公共安全。",
+      "implication": "需关注气象预警与交通管制措施；具体降雪量与影响范围以气象部门发布为准。",
+      "next": "关注中央气象台预警及各地交通应急响应。",
       "sources": [
         {
-          "title": "网友称家人服用靶向药后将尿液收集作农家肥，家中孩子长期食用施肥蔬菜，会影响食品安全吗？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114009969280540679"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "食品安全",
-        "药物残留"
-      ]
-    },
-    {
-      "topic": "两轮大范围雨雪波及20余省份，南方暴雪来袭",
-      "category": "社会/民生",
-      "overview": "腾讯新闻热搜显示两轮大范围雨雪天气接连来袭，波及20余省份，出行注意安全（H79）；B站热门称南方暴雪来了（H57）。",
-      "why": "大范围雨雪直接影响交通出行、能源保供与农业生产。",
-      "implication": "需关注道路结冰与春运前运力安排；具体影响范围现有材料不足，需核验原文。",
-      "next": "关注中央气象台预警级别及交通部门应对措施。",
-      "sources": [
+          "title": "12月全国多地降特大暴雨",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=12%E6%9C%88%E5%85%A8%E5%9B%BD%E5%A4%9A%E5%9C%B0%E9%99%8D%E7%89%B9%E5%A4%A7%E6%9A%B4%E9%9B%A8&rankType=1"
+        },
+        {
+          "title": "郑州暴雪 积雪深度怎么算",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%83%91%E5%B7%9E%E6%9A%B4%E9%9B%AA+%E7%A7%AF%E9%9B%AA%E6%B7%B1%E5%BA%A6%E6%80%8E%E4%B9%88%E7%AE%97&rankType=1"
+        },
         {
           "title": "波及20余省份！两轮大范围雨雪天气接连来袭，出行注意安全",
           "source": "腾讯新闻热搜",
           "url": "https://view.inews.qq.com/a/20261211A0CZW500"
-        },
-        {
-          "title": "南方暴雪来了",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E5%8D%97%E6%96%B9%E6%9A%B4%E9%9B%AA%E6%9D%A5%E4%BA%86"
         }
       ],
       "insufficient": false,
       "tags": [
         "极端天气",
-        "出行安全"
+        "公共安全"
       ]
     }
   ],
   "date": "2026-12-12",
-  "updatedAt": "2026-12-11T17:55:21.536Z",
-  "fingerprint": "fb816dbc47ac249d",
+  "updatedAt": "2026-12-11T22:41:46.648Z",
+  "fingerprint": "b2e876899bccfa73",
   "stale": false
 }
