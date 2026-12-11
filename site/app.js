@@ -506,6 +506,40 @@
       </section>`;
   }
 
+  // ---------- 渲染: AI 模型榜 ----------
+  function renderAiRank() {
+    const a = state.data.airank;
+    if (!a || (!a.text && !a.image && !a.intelligence && !a.livebench)) {
+      return `<section class="section"><div class="section-head"><span class="icon">🤖</span> AI 模型榜</div><div class="empty">每天聚合第三方 AI 榜单(OpenRouter Arena / Artificial Analysis / LiveBench)。暂无数据。</div></section>`;
+    }
+    const row = (r, extra) => `
+      <div class="airank-row">
+        <span class="ar-rank ${r.rank <= 3 ? "top3" : r.rank <= 10 ? "top10" : ""}">${r.rank}</span>
+        <span class="ar-model">${esc(r.name || r.model)}</span>
+        <span class="ar-vendor">${esc(r.vendor || "")}</span>
+        <span class="ar-metric">${extra}</span>
+        <span class="ar-badge ${r.open ? "open" : "closed"}">${r.open ? "开源" : "闭源"}</span>
+      </div>`;
+    const sec = (icon, title, src, items, extraFn, note) => {
+      if (!items || !items.length) return "";
+      return `<div class="sub-block">
+        <div class="sub-title">${icon} ${title} <span class="count">${items.length} 个</span></div>
+        ${items.map((r) => row(r, extraFn(r))).join("")}
+        <div class="src-note">数据源: ${esc(src)}${note ? " · " + note : ""}</div>
+      </div>`;
+    };
+    return `
+      <section class="section">
+        <div class="section-head"><span class="icon">🤖</span> AI 模型榜 <span class="ai-badge">每日聚合</span>${a.stale ? `<span class="stale-badge">⚠️ 旧版 · ${timeAgo(a.updatedAt)}</span>` : ""}</div>
+        ${a.summary ? `<div class="digest-summary">${esc(a.summary)}</div>` : ""}
+        ${sec("🧠", "文本综合榜", (a.text || {}).source, a.text?.items, (r) => `Elo ${r.elo} · 胜率 ${r.winRate}%${r.intelligence ? ` · 指数 ${r.intelligence}` : ""}`, "用户盲测对战, 反映综合偏好")}
+        ${sec("🎨", "图像生成榜", (a.image || {}).source, a.image?.items, (r) => `Elo ${r.elo} · 胜率 ${r.winRate}%`, "文生图盲测对战")}
+        ${sec("📈", "能力指数榜", (a.intelligence || {}).source, a.intelligence?.items, (r) => `指数 ${r.intelligence}`, "综合智商/能力指数")}
+        ${sec("🧪", "LiveBench 客观分", a.livebench ? `${a.livebench.source}(${a.livebench.date})` : "", a.livebench?.items, (r) => `综合 ${r.overall}`, "固定题库客观评测, 开源模型为主")}
+        <p class="digest-note">数据每日从 OpenRouter / Artificial Analysis / LiveBench 公开接口聚合(第三方原始数据, 未做二次加工); 名次即原始榜单名次。</p>
+      </section>`;
+  }
+
   // ---------- 主渲染 ----------
   function render() {
     if (!state.data) return;
@@ -514,6 +548,7 @@
     else if (state.view === "hot") html = renderHot();
     else if (state.view === "github") html = renderGithub();
     else if (state.view === "plugins") html = renderPlugins();
+    else if (state.view === "airank") html = renderAiRank();
     else if (state.view === "digest") html = renderDigest();
     else if (state.view === "daily") html = renderDaily();
     else if (state.view === "weekly") html = renderWeekly();
@@ -537,6 +572,7 @@
       { id: "hot", label: "🔥 热搜", view: "hot" },
       { id: "github", label: "⭐ 项目", view: "github" },
       { id: "plugins", label: "🧩 插件", view: "plugins" },
+      { id: "airank", label: "🤖 AI榜", view: "airank" },
     ];
     navEl.innerHTML = items.map((it) => {
       const active = state.view === it.view && (it.view !== "news" || state.categoryId === it.categoryId);
@@ -559,6 +595,7 @@
     else if (id === "hot") state.view = "hot";
     else if (id === "github") state.view = "github";
     else if (id === "plugins") state.view = "plugins";
+    else if (id === "airank") state.view = "airank";
     else { state.view = "news"; state.categoryId = id; state.subId = "all"; }
     renderNav(); render();
   });
@@ -692,8 +729,9 @@
         fetch("./data/threads.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
         fetch("./data/github.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
         fetch("./data/dshplugins.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+        fetch("./data/airank.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
       ]);
-      state.data = { meta, news, weather, hot, digest, daily, weekly, monthly, threads, github, dshplugins };
+      state.data = { meta, news, weather, hot, digest, daily, weekly, monthly, threads, github, dshplugins, airank };
       const histIdx = await fetch("./history/index.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
       state.histDates = (histIdx && histIdx.dates) || [];
       const t = new Date(meta.updatedAt);
