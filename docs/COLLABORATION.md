@@ -58,3 +58,17 @@
 - 也可以把 Gemini 接成网站的「问 AI」服务:Worker 的「自定义接口」填 Gemini 的 OpenAI 兼容端点
   (`CUSTOM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai`, 模型如 `gemini-2.0-flash`),
   无需改任何代码。
+
+
+## 单飞预案(协作方订阅到期/长期缺席时)
+
+前提:GPT(Codex)、Gemini 都是订阅制,可能随时退出;本项目必须能**只靠 DeepSeek 一个人长期运转**。
+
+- **成果永久性**:协作者的所有成果在合并 main 的那一刻就归本项目所有(协议兼容、注释齐全、README 有交接文档),协作者消失不影响已有功能。
+- **前端接管**:若协作者超过 7 天没有活动,DeepSeek 直接接管 site/ 前端维护(模块化代码每个文件都有注释,可独立维护),走同样的检查清单。
+- **AI 服务不绑定单一供应商**:fetch.mjs 的 AI 调用已改为通过环境变量切换任意 OpenAI 兼容服务——
+  - `AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL`(不设时默认 DeepSeek);
+  - 在 GitHub Secrets 里改这三个值即可换供应商(如 Gemini、Kimi、通义等),不用改代码。
+- **降级保底**:任何 AI 服务都不可用时,抓取照常、旧简报标「沿用旧版」、页面自动进入基础摘要模式(真实标题+链接),网站永远可用。
+- **托管冗余**:GitHub Actions 免费层若失效,本地 `node fetch.mjs && node serve.mjs` 即可离线运行全套抓取与预览。
+- **留言板遗留**:协作者留下的未完成 issue,由 DeepSeek 在巡查时判断:能做的做掉,不能做的标注「待协作者回归」后保留。
