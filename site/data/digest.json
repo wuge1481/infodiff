@@ -1,172 +1,128 @@
 {
-  "summary": "今日信息主线集中在三条：中央经济工作会议定调2027年宏观政策与民生取向，央行随即表态降准降息、维护金融市场稳定；习近平将赴美出席G20峰会，中美防务会晤同期举行，外交与安全议题升温；AI领域密集出现模型、资本与安全事件，同时B站被约谈、王晓东被双开等治理类话题热度高。此外，大范围雨雪天气、恒大破产数据、大众裁员补偿等民生与产业话题值得关注。",
+  "summary": "今日信息主线集中在中央经济工作会议定调明年经济政策及国务院常务会议部署落实，同时AI大模型竞争、资本市场与平台监管、民生安全事件多点发酵。科技领域Anthropic新模型与Claude功能开放、谷歌破解加密论文等话题热度高，社会层面高铁夹衣拖行、B站被约谈、王晓东被双开等引发广泛关注。",
   "items": [
     {
-      "topic": "中央经济工作会议定调2027年经济与民生",
+      "topic": "中央经济工作会议定调明年经济工作",
       "category": "财经/市场",
-      "overview": "中央经济工作会议召开，多平台以“数读”“民生含金量”等角度解读，强调稳字当头、稳房稳股稳就业；央行随后表态综合运用降准降息等工具保持流动性充裕，维护货币、债券、股票、外汇市场稳定。",
-      "why": "这是定调下一年宏观政策方向的最权威会议，直接影响就业、房地产、资本市场与居民收入预期。",
-      "implication": "政策取向偏宽松与稳增长，市场对降准降息、稳就业与“国补”延续的预期升温；具体力度与节奏仍需观察后续部委落地文件。",
-      "next": "关注央行降准降息的具体时点与幅度、财政与消费补贴政策的落地细则。",
+      "overview": "中央经济工作会议召开，多平台热搜与报道集中解读会议要点，涉及扩大内需、就业优先、继续提高养老金及对“人工智能”的表述。",
+      "why": "这是定调明年宏观政策方向的最权威会议，直接影响财政、货币、产业与民生政策预期。",
+      "implication": "会议表述将引导明年政策资源投向，扩大内需与就业优先、养老金上调等安排关系居民收入与消费；对AI的提及意味着产业政策延续支持。具体量化目标现有材料不足，需核验原文。",
+      "next": "关注各部委与地方对会议部署的落实细则，以及养老金调整方案的具体施行办法。",
       "sources": [
         {
-          "title": "数读中央经济工作会议",
+          "title": "一文速览中央经济工作会议要点",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%95%B0%E8%AF%BB%E4%B8%AD%E5%A4%AE%E7%BB%8F%E6%B5%8E%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE",
-          "original": {
-            "title": "中央部署明年经济工作，释放重要民生信号：稳字当头！稳房！稳股！稳就业！稳住普通人的日子（记者：祝嫣然 郭晋晖 吴斯旻 陈益刊 编辑：许欣然） - Sohu",
-            "source": "社会学科/民生 / 热点",
-            "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcE15Tkx5Z21waWF2YmhqY3FuZ0JTbGM5WVNfd2M0b09QQ05aOWZJNmpKa0hNWTRZS0JDWVVWenNnV1Z2anlHTDJObGJlbUVXQXFDeWJuRlc3OW5xWVlCSEtWRm9CR0hmYVdNbmtVR3ptNDB6bnlobmZUU0dLaHhqR2t5ajk4Mklt?oc=5"
-          }
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%80%E6%96%87%E9%80%9F%E8%A7%88%E4%B8%AD%E5%A4%AE%E7%BB%8F%E6%B5%8E%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E8%A6%81%E7%82%B9"
         },
         {
-          "title": "国常会：靠前发力保持经济平稳运行",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%9B%BD%E5%B8%B8%E4%BC%9A%EF%BC%9A%E9%9D%A0%E5%89%8D%E5%8F%91%E5%8A%9B%E4%BF%9D%E6%8C%81%E7%BB%8F%E6%B5%8E%E5%B9%B3%E7%A8%B3%E8%BF%90%E8%A1%8C&sa=fyb_news"
-        },
-        {
-          "title": "中央经济工作会议里的民生“含金量”",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/article/7717717557432435254"
+          "title": "中央决定明年继续提高养老金，具体将如何施行？对农村居民养老将产生哪些影响？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114655610922914531"
         },
         {
           "title": "“数”读中央经济工作会议",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/article/7717841183124308518"
+        },
+        {
+          "title": "中央定调！明年经济工作这么干",
           "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261211A05OIQ00",
-          "original": {
-            "title": "中央部署明年经济工作，释放重要民生信号：稳字当头！稳房！稳股！稳就业！稳住普通人的日子（记者：祝嫣然 郭晋晖 吴斯旻 陈益刊 编辑：许欣然） - Sohu",
-            "source": "社会学科/民生 / 热点",
-            "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcE15Tkx5Z21waWF2YmhqY3FuZ0JTbGM5WVNfd2M0b09QQ05aOWZJNmpKa0hNWTRZS0JDWVVWenNnV1Z2anlHTDJObGJlbUVXQXFDeWJuRlc3OW5xWVlCSEtWRm9CR0hmYVdNbmtVR3ptNDB6bnlobmZUU0dLaHhqR2t5ajk4Mklt?oc=5"
-          }
+          "url": "https://view.inews.qq.com/a/20261211A08P9P00"
         },
         {
-          "title": "中央部署明年经济工作，释放重要民生信号：稳字当头！稳房！稳股！稳就业！稳住普通人的日子（记者：祝嫣然 郭晋晖 吴斯旻 陈益刊 编辑：许欣然） - Sohu",
-          "source": "社会学科/民生 / 热点",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcE15Tkx5Z21waWF2YmhqY3FuZ0JTbGM5WVNfd2M0b09QQ05aOWZJNmpKa0hNWTRZS0JDWVVWenNnV1Z2anlHTDJObGJlbUVXQXFDeWJuRlc3OW5xWVlCSEtWRm9CR0hmYVdNbmtVR3ptNDB6bnlobmZUU0dLaHhqR2t5ajk4Mklt?oc=5"
+          "title": "小牛说市｜一次会议、两次转折、三处提及，中央如此表述“人工智能”意味着什么？ - 央广网",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9TOEVyNDF3MF9VajhxLXBFTFBEbktrTEF2ZEljNjA3ZWVwaVNPNzAtMDJoaEVIMnk0R2g1M0hLME5pb0hoQ0x6aVRqNTU1ZGROT3FCVVdFSHFTbUplZzJhTGs3WlRNUUgxUkUyQTFVRHNmeVU?oc=5"
         },
         {
-          "title": "央行：综合运用降准降息等多种货币政策工具，保持流动性充裕-36氪 - 36Kr",
-          "source": "社会学科/时政 / 要闻",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5SbUQ5V3ZYT2prLXFjNVBnVG1rSUczTTg3TUxfMnpyanJESDlmSE5XS2xVOEk1M2VheU9yWEtKT2JoMnlTZC0xSGpRNWdPYTVyTUtnMlFzOEpHcVdtbVE?oc=5"
+          "title": "财经慧说丨中央定调扩大内需和就业优先，怎么干？ - 新华网",
+          "source": "社会学科/宏观 / 市场",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdkppNDZRMDdYb0ppTEQzalhJQV9CN295NEY3a0xiMHNzdGN3UEhpQkxVSzFTbjBvd09XZEVHUkVRamFCQlFVTF9ZTGE0dmZqajBZdkI1eExUZ1VLNnhCaE9ZUWRkWWVUR0p0LTZMeGZIdDJyUHUzQ3pjT3dtOWNvVV9R?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "中央经济工作会议",
-        "货币政策",
-        "稳就业"
+        "宏观政策",
+        "中央经济工作会议"
       ]
     },
     {
-      "topic": "习近平将赴美出席G20峰会，中美防务会晤同期举行",
-      "category": "国际/时政",
-      "overview": "多平台热搜显示习近平将赴美国出席二十国集团领导人峰会；同期中美举行第20次国防部工作会晤，沙特王储将缺席峰会。",
-      "why": "元首外交与中美军事沟通同步推进，是观察大国关系走向与全球治理议程的关键窗口。",
-      "implication": "高层互动有助于管控分歧、稳定预期，但具体成果与双边安排现有材料不足，需核验原文与官方通稿。",
-      "next": "关注峰会期间双边会晤安排、中美防务沟通成果及沙特缺席对议程的影响。",
+      "topic": "国务院常务会议部署落实经济工作会议决策",
+      "category": "财经/市场",
+      "overview": "李强主持召开国务院常务会议，对贯彻落实中央经济工作会议决策部署作出安排，听取要素市场化配置综合改革试点进展汇报，审议通过修改和废止部分行政法规的决定草案。",
+      "why": "国常会是经济工作会议精神落地的第一道执行环节，要素市场化改革与法规清理关系营商环境。",
+      "implication": "显示政策从定调转向执行，要素市场化配置试点推进可能影响土地、劳动力、资本、技术、数据等要素流动；行政法规修改废止涉及制度性交易成本。具体条款现有材料不足，需核验原文。",
+      "next": "关注要素市场化配置试点扩围或经验推广的后续文件，以及被修改废止法规的具体清单。",
       "sources": [
         {
-          "title": "习近平将赴美国出席G20峰会",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%B0%86%E8%B5%B4%E7%BE%8E%E5%9B%BD%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&sa=fyb_news"
-        },
-        {
-          "title": "习近平将赴美出席G20峰会",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%B0%86%E8%B5%B4%E7%BE%8E%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&rankType=1"
-        },
-        {
-          "title": "沙特王储将缺席G20峰会",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717866214774309386/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717866214774309386%22%2C%22hot_board_impr_id%22%3A%2220261211201133829CD6E50798691349B1%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B2%99%E7%89%B9%E7%8E%8B%E5%82%A8%E5%B0%86%E7%BC%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A%22%7D&rank=&style_id=40132&topic_id=7717866214774309386"
-        },
-        {
-          "title": "习近平将赴美国出席二十国集团领导人峰会",
+          "title": "李强主持召开国务院常务会议\n　　对贯彻落实中央经济工作会议决策部署作出安排\n　　听取要素市场化配置综合改革试点进展情况汇报\n　　审议通过《国务院关于修改和废止部分行政法规的决定（草案）》",
           "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261211A0BW1L00"
-        },
-        {
-          "title": "中美举行第20次国防部工作会晤",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261211A0CHCI00"
+          "url": "https://view.inews.qq.com/a/20261211A0EO3W00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "G20",
+        "政策执行",
+        "要素市场化"
+      ]
+    },
+    {
+      "topic": "习近平主席为全球经济治理把脉开方",
+      "category": "国际/时政",
+      "overview": "百度与腾讯热搜均聚焦习近平主席为全球经济治理把脉开方，相关报道位列榜首。",
+      "why": "在全球经济治理议题上表达中方主张，关系中国在国际经济秩序中的角色与话语权。",
+      "implication": "释放中国参与和推动全球经济治理的信号，可能涉及多边合作与规则议题；具体主张内容现有材料不足，需核验原文。",
+      "next": "关注相关讲话或文件的完整表述及国际社会回应。",
+      "sources": [
+        {
+          "title": "习近平主席为全球经济治理把脉开方",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E4%B8%BB%E5%B8%AD%E4%B8%BA%E5%85%A8%E7%90%83%E7%BB%8F%E6%B5%8E%E6%B2%BB%E7%90%86%E6%8A%8A%E8%84%89%E5%BC%80%E6%96%B9&sa=fyb_news"
+        },
+        {
+          "title": "习近平主席为全球经济治理把脉开方",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261211A0C5K000"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "全球经济治理",
+        "外交"
+      ]
+    },
+    {
+      "topic": "特朗普谈中方将出席G20峰会",
+      "category": "国际/时政",
+      "overview": "微博与百度热搜均出现特朗普谈中方将出席G20峰会的相关话题。",
+      "why": "中美互动与多边峰会出席安排是影响国际关系与市场预期的高敏感议题。",
+      "implication": "若相关表态属实，可能影响中美沟通节奏与峰会期间的双边接触安排；具体内容与官方确认情况现有材料不足，需核验原文。",
+      "next": "关注中方官方对出席安排的确认及峰会期间双边会晤信息。",
+      "sources": [
+        {
+          "title": "特朗普谈中方将出席G20峰会",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%89%B9%E6%9C%97%E6%99%AE%E8%B0%88%E4%B8%AD%E6%96%B9%E5%B0%86%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A"
+        },
+        {
+          "title": "特朗普谈中方将出席G20峰会",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%89%B9%E6%9C%97%E6%99%AE%E8%B0%88%E4%B8%AD%E6%96%B9%E5%B0%86%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&sa=fyb_news"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
         "中美关系",
-        "元首外交"
+        "G20"
       ]
     },
     {
-      "topic": "B站因电诈问题被约谈",
-      "category": "社会/民生",
-      "overview": "哔哩哔哩因电诈相关问题被约谈，该话题同时登上微博与百度热搜。",
-      "why": "平台内容生态与电信诈骗治理直接关系用户财产安全，也反映监管对平台责任的持续加压。",
-      "implication": "平台或将加强账号、广告与内容审核，行业合规成本上升；约谈具体事由与整改要求现有材料不足，需核验原文。",
-      "next": "关注B站整改措施、监管通报细节及对其他内容平台的连带影响。",
-      "sources": [
-        {
-          "title": "B站因电诈问题被约谈",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=B%E7%AB%99%E5%9B%A0%E7%94%B5%E8%AF%88%E9%97%AE%E9%A2%98%E8%A2%AB%E7%BA%A6%E8%B0%88"
-        },
-        {
-          "title": "哔哩哔哩被约谈",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9%E8%A2%AB%E7%BA%A6%E8%B0%88&sa=fyb_news"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "平台治理",
-        "电信诈骗",
-        "内容审核"
-      ]
-    },
-    {
-      "topic": "湖北原省长王晓东被“双开”",
-      "category": "国际/时政",
-      "overview": "湖北原省长王晓东因严重违纪违法被“双开”，微博、百度、头条、快手多平台热搜在列。",
-      "why": "省部级官员被“双开”是反腐持续高压的信号，涉及地方治理与干部队伍管理。",
-      "implication": "释放纪律审查不设禁区的信号；具体违纪事实与涉案细节现有材料不足，需核验官方通报原文。",
-      "next": "关注官方通报全文、后续司法程序及地方人事调整。",
-      "sources": [
-        {
-          "title": "王晓东被双开",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%8E%8B%E6%99%93%E4%B8%9C%E8%A2%AB%E5%8F%8C%E5%BC%80"
-        },
-        {
-          "title": "王晓东被“双开”",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%8E%8B%E6%99%93%E4%B8%9C%E8%A2%AB%E2%80%9C%E5%8F%8C%E5%BC%80%E2%80%9D&sa=fyb_news"
-        },
-        {
-          "title": "王晓东严重违纪违法被双开",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%8E%8B%E6%99%93%E4%B8%9C%E4%B8%A5%E9%87%8D%E8%BF%9D%E7%BA%AA%E8%BF%9D%E6%B3%95%E8%A2%AB%E5%8F%8C%E5%BC%80&rankType=1"
-        },
-        {
-          "title": "湖北原省长王晓东被双开",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717991644909764644/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717991644909764644%22%2C%22hot_board_impr_id%22%3A%2220261211201133829CD6E50798691349B1%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B9%96%E5%8C%97%E5%8E%9F%E7%9C%81%E9%95%BF%E7%8E%8B%E6%99%93%E4%B8%9C%E8%A2%AB%E5%8F%8C%E5%BC%80%22%7D&rank=&style_id=40132&topic_id=7717991644909764644"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "反腐",
-        "纪律审查",
-        "人事"
-      ]
-    },
-    {
-      "topic": "AI模型与资本动态密集：Anthropic、Claude、李飞飞任职AMD",
+      "topic": "AI大模型竞争升温：Anthropic新模型曝光与Claude功能开放",
       "category": "科技/AI",
-      "overview": "36氪等榜单显示Anthropic内部模型Model 7曝光、Claude王牌新功能开放、OpenAI反手狙击，《时代》年度人物授予Claude之父；李飞飞出任AMD副总裁/首席科学家，谷歌团队论文称21秒可破解比特币和以太坊。",
-      "why": "头部模型迭代与人才、资本流动加速，直接塑造AI竞争格局与安全议题。",
-      "implication": "AI竞赛从模型能力扩展到生态、算力与安全攻防；相关性能与破解论文的实际影响现有材料不足，需核验原文。",
-      "next": "关注新模型实测表现、AI安全论文的可复现性及大厂人才流向。",
+      "overview": "36氪等报道Anthropic内部模型Model 7曝光、Claude王牌新功能全面开放，OpenAI反手狙击；《时代》年度人物授予Claude之父。",
+      "why": "头部大模型厂商的产品节奏与人事风向是判断AI产业竞争格局的关键信号。",
+      "implication": "模型迭代与功能开放加速行业竞争，可能推动企业级与开发者生态重新选择；报道中关于“28年AI干完人类10万年任务”等表述属媒体说法，实际能力现有材料不足，需核验原文。",
+      "next": "关注新模型的实际评测表现、开放范围与定价策略，以及OpenAI的应对动作。",
       "sources": [
         {
           "title": "刚刚，Anthropic内部模型Model 7曝光，28年AI或干完人类10万年任务",
@@ -179,195 +135,154 @@
           "url": "https://www.36kr.com/p/4107188777092608"
         },
         {
-          "title": "谷歌团队发布硬核论文：只要21秒，即可破解比特币和以太坊",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4106621054125826"
-        },
-        {
           "title": "《时代》26年年度人物，只给了Claude之父",
           "source": "36氪人气榜",
           "url": "https://www.36kr.com/p/4107046922061314"
         },
         {
-          "title": "小米 18 手机发布，5499 起；Anthropic CEO 成《时代》年度人物；谷歌智能眼镜发售，359 美元起",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375238"
+          "title": "刚刚，Anthropic内部模型Model 7曝光，28年AI或干完人类10万年任务",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4107079231751936"
         },
         {
-          "title": "英伟达将 CEO 黄仁勋的年薪降至 1 美元；《流浪地球 3》首支片段发布：华为成独家手机合作伙伴；李飞飞出任 AMD 首席科学家｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375151"
+          "title": "今天，Claude王牌新功能全面开放了，OpenAI反手狙击",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4107188777092608"
+        },
+        {
+          "title": "《时代》26年年度人物，只给了Claude之父",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4107046922061314"
         }
       ],
       "insufficient": false,
       "tags": [
         "大模型",
-        "AI安全",
-        "人才流动"
+        "AI竞争"
       ]
     },
     {
-      "topic": "大众汽车裁员10万人与36万元离职补偿",
-      "category": "财经/市场",
-      "overview": "知乎与36氪热榜显示，大众汽车目标裁员10万人，员工离职除赔偿外还能再拿36万元补偿，引发“砸钱请员工离职”的讨论。",
-      "why": "传统车企电动化转型与成本压力集中体现，关乎欧洲汽车产业就业与供应链。",
-      "implication": "反映燃油车体系收缩与组织重构加速；裁员规模与补偿方案的准确性现有材料不足，需核验企业公告。",
-      "next": "关注大众正式公告、工会谈判进展及对国内合资体系的传导。",
-      "sources": [
-        {
-          "title": "大众汽车目标裁员 10 万人，员工离职除赔偿外还能再拿 36 万补偿，大众为何会走到砸钱请员工离职这一步？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114328287409467941"
-        },
-        {
-          "title": "8点1氪丨大众汽车员工主动离职奖36万元；李飞飞出任AMD副总裁",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4107078437308163"
-        },
-        {
-          "title": "8点1氪丨大众汽车员工主动离职奖36万元；李飞飞出任AMD副总裁",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4107078437308163"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "汽车产业",
-        "裁员",
-        "电动化转型"
-      ]
-    },
-    {
-      "topic": "中东部大范围雨雪天气来袭",
-      "category": "社会/民生",
-      "overview": "河南湖北等地将迎大暴雪，中东部再迎一轮大范围雨雪，波及20余省份，多平台发布出行安全提醒。",
-      "why": "极端天气直接影响交通、供暖与农业生产，是短期民生与安全的核心变量。",
-      "implication": "交通延误、供暖压力与用电负荷可能上升；具体影响范围与强度需以气象部门预报为准。",
-      "next": "关注气象预警升级、交通管制与供暖保障措施。",
-      "sources": [
-        {
-          "title": "河南湖北等地将迎大暴雪",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%B2%B3%E5%8D%97%E6%B9%96%E5%8C%97%E7%AD%89%E5%9C%B0%E5%B0%86%E8%BF%8E%E5%A4%A7%E6%9A%B4%E9%9B%AA&sa=fyb_news"
-        },
-        {
-          "title": "中东部将再迎一轮大范围雨雪",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717945613924729394/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717945613924729394%22%2C%22hot_board_impr_id%22%3A%2220261211201133829CD6E50798691349B1%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E4%B8%9C%E9%83%A8%E5%B0%86%E5%86%8D%E8%BF%8E%E4%B8%80%E8%BD%AE%E5%A4%A7%E8%8C%83%E5%9B%B4%E9%9B%A8%E9%9B%AA%22%7D&rank=&style_id=40132&topic_id=7717945613924729394"
-        },
-        {
-          "title": "波及20余省份！两轮大范围雨雪天气接连来袭，出行注意安全",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261211A0CZW500"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "极端天气",
-        "交通出行",
-        "供暖"
-      ]
-    },
-    {
-      "topic": "恒大破产核查：总负债超1万亿元、货币资金不足4亿元",
-      "category": "财经/市场",
-      "overview": "知乎热榜显示恒大破产初步核查总负债超1万亿元、货币资金不足4亿元；同时恒大汽车退市，留下1429个“车市孤儿”。",
-      "why": "头部房企债务处置关系债权人权益、保交楼与房地产风险出清节奏。",
-      "implication": "债权人清偿前景承压，行业风险处置进入深水区；具体清偿方案与资产处置进展现有材料不足，需核验公告。",
-      "next": "关注破产程序进展、债权人会议及保交楼资金安排。",
-      "sources": [
-        {
-          "title": "恒大破产初步核查显示总负债超 1 万亿元货币资金，资金不足 4 亿元，如何解读这一数据？债权人怎么办？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114295966706700752"
-        },
-        {
-          "title": "恒大汽车退市，丢下1429个“车市孤儿”",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4107070439671558"
-        },
-        {
-          "title": "恒大汽车退市，丢下1429个“车市孤儿”",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4107070439671558"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "房地产",
-        "债务风险",
-        "破产重整"
-      ]
-    },
-    {
-      "topic": "手机存储涨价与“二手内存”",
+      "topic": "谷歌团队论文称21秒可破解比特币和以太坊",
       "category": "科技/AI",
-      "overview": "热搜与36氪内容显示手机价格难降、“等等党可能又输了”，新手机用上“二手内存”，厂商被存储涨价潮逼疯。",
-      "why": "存储价格周期直接决定手机成本与终端定价，影响消费电子景气度。",
-      "implication": "中低端机型成本压力加大，可能推动涨价或配置调整；涨价幅度与持续性现有材料不足，需核验产业链数据。",
-      "next": "关注存储原厂报价、新机定价策略与换机周期变化。",
+      "overview": "36氪报道谷歌团队发布硬核论文，称只要21秒即可破解比特币和以太坊。",
+      "why": "若成立将直接冲击主流加密资产的安全假设，涉及密码学与区块链信任基础。",
+      "implication": "此类研究结论需严格区分理论条件与真实攻击场景，媒体标题可能简化前提；对市场情绪可能有短期扰动，实际威胁程度现有材料不足，需核验论文原文。",
+      "next": "关注论文具体假设条件、学界复核意见及加密社区回应。",
       "sources": [
         {
-          "title": "手机还是便宜不了！等等党可能又输了",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%89%8B%E6%9C%BA%E8%BF%98%E6%98%AF%E4%BE%BF%E5%AE%9C%E4%B8%8D%E4%BA%86%EF%BC%81%E7%AD%89%E7%AD%89%E5%85%9A%E5%8F%AF%E8%83%BD%E5%8F%88%E8%BE%93%E4%BA%86&sa=fyb_news"
-        },
-        {
-          "title": "新手机用上“二手内存”，手机厂商被存储涨价潮彻底逼疯了",
+          "title": "谷歌团队发布硬核论文：只要21秒，即可破解比特币和以太坊",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4106351175604097"
+          "url": "https://www.36kr.com/p/4106621054125826"
         },
         {
-          "title": "新手机用上“二手内存”，手机厂商被存储涨价潮彻底逼疯了",
+          "title": "谷歌团队发布硬核论文：只要21秒，即可破解比特币和以太坊",
           "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4106351175604097"
+          "url": "https://www.36kr.com/p/4106621054125826"
         }
       ],
       "insufficient": false,
       "tags": [
-        "存储芯片",
-        "消费电子",
-        "成本压力"
+        "密码学",
+        "加密资产"
       ]
     },
     {
-      "topic": "杨利伟：2030年前中国人会上月球",
-      "category": "健康/科学",
-      "overview": "百度热搜显示杨利伟表示2030年前中国人会上月球；同期中国航展、海上浮动核电站等航天与能源话题受关注。",
-      "why": "载人登月是航天能力与国家科技实力的标志性节点。",
-      "implication": "航天产业链与相关技术验证将提速；具体任务时间表与技术路线现有材料不足，需核验官方表述。",
-      "next": "关注载人登月任务节点、运载火箭与月面着陆器进展。",
+      "topic": "B站因电诈问题被约谈",
+      "category": "社会/民生",
+      "overview": "B站因电信诈骗相关问题被约谈，登上微博热搜并有媒体报道。",
+      "why": "平台内容生态与反诈治理直接关系用户财产安全，也反映监管对平台责任的强化。",
+      "implication": "平台可能面临更严格的内容审核与反诈机制整改要求，对社区运营和广告生态有影响；约谈具体事由与整改要求现有材料不足，需核验原文。",
+      "next": "关注B站官方回应与后续整改措施，以及监管部门是否通报细节。",
       "sources": [
         {
-          "title": "杨利伟：2030年前中国人会上月球",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%9D%A8%E5%88%A9%E4%BC%9F%EF%BC%9A2030%E5%B9%B4%E5%89%8D%E4%B8%AD%E5%9B%BD%E4%BA%BA%E4%BC%9A%E4%B8%8A%E6%9C%88%E7%90%83&sa=fyb_news"
+          "title": "B站因电诈问题被约谈",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=B%E7%AB%99%E5%9B%A0%E7%94%B5%E8%AF%88%E9%97%AE%E9%A2%98%E8%A2%AB%E7%BA%A6%E8%B0%88"
         },
         {
-          "title": "这，就是中国航展！",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261211A0BO8400"
-        },
-        {
-          "title": "海上浮动核电站要来了",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261211A0ATVG00"
+          "title": "刚刚 | B站被约谈！涉电信诈骗！ - ThePaper.cn",
+          "source": "社会学科/民生 / 热点",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1NeUctQkcxNE1RVnN5NTNrR0hFdzY4YUQ4OGRJbUdQSFFpeENKVkNKTXRRZ19MUmpDN3JGcE1KcXI3YVZQdVBQUHR6MHBrRVFzeno4aklobXhrX3A0LWxUQg?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "载人航天",
-        "登月",
-        "航天产业"
+        "平台监管",
+        "反诈"
       ]
     },
     {
-      "topic": "山东阳谷供暖延误超20天",
+      "topic": "王晓东被双开及中纪委连打两“虎”",
       "category": "社会/民生",
-      "overview": "知乎热榜显示山东阳谷供暖延误超20天，十余万居民受影响，当地情况受关注。",
-      "why": "冬季供暖是基本民生保障，长时间延误直接冲击居民生活与地方治理公信力。",
-      "implication": "暴露供热企业与地方监管的应急与履约问题；具体原因与责任认定现有材料不足，需核验当地通报。",
-      "next": "关注恢复供暖时间表、居民补偿方案与责任追究。",
+      "overview": "湖北原省长王晓东被双开，湖北省委表态，同时中纪委连打两“虎”登上热搜。",
+      "why": "高级别官员查处是观察反腐节奏与政治生态的重要窗口。",
+      "implication": "释放持续从严的执纪信号，地方政治生态与相关领域治理可能随之调整；案件具体违纪事实与牵连范围现有材料不足，需核验官方通报。",
+      "next": "关注官方通报全文及后续司法程序进展。",
+      "sources": [
+        {
+          "title": "王晓东被双开",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%8E%8B%E6%99%93%E4%B8%9C%E8%A2%AB%E5%8F%8C%E5%BC%80"
+        },
+        {
+          "title": "中纪委连打两“虎”",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E7%BA%AA%E5%A7%94%E8%BF%9E%E6%89%93%E4%B8%A4%E2%80%9C%E8%99%8E%E2%80%9D&sa=fyb_news"
+        },
+        {
+          "title": "湖北原省长王晓东被双开",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7717991644909764644/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717991644909764644%22%2C%22hot_board_impr_id%22%3A%22202612112227381D4BA9B85F37EB34244D%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B9%96%E5%8C%97%E5%8E%9F%E7%9C%81%E9%95%BF%E7%8E%8B%E6%99%93%E4%B8%9C%E8%A2%AB%E5%8F%8C%E5%BC%80%22%7D&rank=&style_id=40132&topic_id=7717991644909764644"
+        },
+        {
+          "title": "王晓东被双开 湖北省委表态",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7718024519214170153/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%220%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718024519214170153%22%2C%22hot_board_impr_id%22%3A%22202612112227381D4BA9B85F37EB34244D%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%8E%8B%E6%99%93%E4%B8%9C%E8%A2%AB%E5%8F%8C%E5%BC%80+%E6%B9%96%E5%8C%97%E7%9C%81%E5%A7%94%E8%A1%A8%E6%80%81%22%7D&rank=&style_id=40132&topic_id=7718024519214170153"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "反腐",
+        "时政"
+      ]
+    },
+    {
+      "topic": "女子衣服被高铁门夹住遭拖行",
+      "category": "社会/民生",
+      "overview": "娄底南站一女子衣服被车门夹住遭高铁拖行滚落站台，警方回应，目击者称疑因抢上抢下导致，女子无大碍。",
+      "why": "高铁站台安全事件关系公共交通安全管理与乘客行为规范，易引发公众共鸣。",
+      "implication": "可能推动车站门禁与站台安全管理措施检视，也提醒乘客遵守上下车秩序；事故完整原因与责任认定现有材料不足，需核验调查结论。",
+      "next": "关注铁路部门调查结果与安全改进措施。",
+      "sources": [
+        {
+          "title": "女子衣服被高铁门夹住遭拖行",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%A5%B3%E5%AD%90%E8%A1%A3%E6%9C%8D%E8%A2%AB%E9%AB%98%E9%93%81%E9%97%A8%E5%A4%B9%E4%BD%8F%E9%81%AD%E6%8B%96%E8%A1%8C&sa=fyb_news"
+        },
+        {
+          "title": "女子衣服被车门夹住遭高铁拖行",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7717970126788641290/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717970126788641290%22%2C%22hot_board_impr_id%22%3A%22202612112227381D4BA9B85F37EB34244D%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A5%B3%E5%AD%90%E8%A1%A3%E6%9C%8D%E8%A2%AB%E8%BD%A6%E9%97%A8%E5%A4%B9%E4%BD%8F%E9%81%AD%E9%AB%98%E9%93%81%E6%8B%96%E8%A1%8C%22%7D&rank=&style_id=40132&topic_id=7717970126788641290"
+        },
+        {
+          "title": "一女子在娄底南站衣服被车门夹住，遭高铁拖行滚落站台，警方回应。 12月11日，有旅客反映一女子在娄底南站因衣服被车门夹住遭高铁拖行。目击者称，事发于11日，疑因女子抢上抢下导致事件发生，女子无大碍。 娄底南站工作人员表示，正对现场具体情况进",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304579.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "公共安全",
+        "铁路"
+      ]
+    },
+    {
+      "topic": "山东阳谷供暖延误超20天影响十余万居民",
+      "category": "社会/民生",
+      "overview": "知乎热榜聚焦山东阳谷供暖延误超20天、十余万居民受影响，讨论为何迟迟未能供暖及当地现状。",
+      "why": "冬季集中供暖是基本民生保障，大规模延误涉及居民生活与地方治理能力。",
+      "implication": "事件可能引发对供暖企业运营与地方监管责任的追问；具体延误原因与恢复时间现有材料不足，需核验当地通报。",
+      "next": "关注当地政府与供热企业的解决方案及补偿安排。",
       "sources": [
         {
           "title": "山东阳谷供暖延误超 20 天，十余万居民受影响，为何迟迟未能供暖？目前当地情况怎么样？",
@@ -377,75 +292,68 @@
       ],
       "insufficient": false,
       "tags": [
-        "供暖",
         "民生保障",
-        "地方治理"
+        "供暖"
       ]
     },
     {
-      "topic": "TGA 2026：《GTA 6》大满贯、《影之刃零》获最佳动作游戏",
-      "category": "文娱/体育",
-      "overview": "TGA 2026获奖名单公布，《GTA 6》大满贯，《影之刃零》摘得最佳动作游戏，国产游戏表现受关注，北京游戏产业被讨论如何托举原创精品。",
-      "why": "全球游戏行业风向标，国产作品获奖对产业信心与出海具有示范意义。",
-      "implication": "国产单机与动作游戏研发投入有望增加；获奖对商业表现的实际拉动现有材料不足，需核验销售数据。",
-      "next": "关注《影之刃零》发售节奏与国产游戏出海表现。",
+      "topic": "全国粮食单产首次突破400公斤",
+      "category": "健康/科学",
+      "overview": "快手热榜与B站热门关注全国粮食单产首次突破400公斤、粮食产量再创新高及大国粮仓话题。",
+      "why": "粮食安全是宏观稳定的基础议题，单产突破反映农业技术与政策成效。",
+      "implication": "有助于增强粮食供给保障预期，但产量结构与区域差异需进一步观察；具体统计口径与增产原因现有材料不足，需核验官方数据。",
+      "next": "关注农业农村部等部门的详细数据解读与明年粮食生产部署。",
       "sources": [
         {
-          "title": "影之刃零获TGA最佳动作游戏",
+          "title": "大国粮仓是如何交出高分答卷的",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%A4%A7%E5%9B%BD%E7%B2%AE%E4%BB%93%E6%98%AF%E5%A6%82%E4%BD%95%E4%BA%A4%E5%87%BA%E9%AB%98%E5%88%86%E7%AD%94%E5%8D%B7%E7%9A%84&sa=fyb_news"
+        },
+        {
+          "title": "全国粮食单产首次突破400公斤",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%85%A8%E5%9B%BD%E7%B2%AE%E9%A3%9F%E5%8D%95%E4%BA%A7%E9%A6%96%E6%AC%A1%E7%AA%81%E7%A0%B4400%E5%85%AC%E6%96%A4&rankType=1"
+        },
+        {
+          "title": "我国粮食产量为何能再创新高",
           "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E5%BD%B1%E4%B9%8B%E5%88%83%E9%9B%B6%E8%8E%B7TGA%E6%9C%80%E4%BD%B3%E5%8A%A8%E4%BD%9C%E6%B8%B8%E6%88%8F",
-          "original": {
-            "title": "《影之刃零》拿下TGA大奖，北京游戏产业如何托举原创精品？ - Sohu",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVkg3TlJQVC1qZUc3cTdGOHQ3ZDNQZXlRRHgzTDFpdHd4WHo3dFJIU0VnY1g4Y0Ixai1CbDBSRHBsb1gwemVuRW96MTJDbENWVEJXT2I1VXlUekNVWVRZR1lPMXYzaXRaVmN5cGxJbXpwZmFOVEpqZVlxRlZIOU5MdS0wQ2VnTVN0?oc=5"
-          }
-        },
-        {
-          "title": "TGA 2026 年度游戏完整获奖名单公布：《GTA 6》大满贯，《影之刃零》摘得最佳动作游戏",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1040372.htm"
-        },
-        {
-          "title": "GTA6获TGA年度游戏",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374329&topic_name=GTA6%E8%8E%B7TGA%E5%B9%B4%E5%BA%A6%E6%B8%B8%E6%88%8F",
-          "original": {
-            "title": "TGA2026：GTA6八奖封神，国产游戏同样闪耀 - 三易生活",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBsNkFXM2lxaG01OFI5eU5heUtjeTZNMm1yYU9sOGJnREdQMzQwSXVCdFpCYW9KQ3FtcHpVeG9WeG1nNFgtdkZXVGdXdnQyMjBHQWloSGhrN1JFZVpVbFlNTw?oc=5"
-          }
-        },
-        {
-          "title": "影之刃零获TGA最佳动作游戏",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374283&topic_name=%E5%BD%B1%E4%B9%8B%E5%88%83%E9%9B%B6%E8%8E%B7TGA%E6%9C%80%E4%BD%B3%E5%8A%A8%E4%BD%9C%E6%B8%B8%E6%88%8F",
-          "original": {
-            "title": "《影之刃零》拿下TGA大奖，北京游戏产业如何托举原创精品？ - Sohu",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVkg3TlJQVC1qZUc3cTdGOHQ3ZDNQZXlRRHgzTDFpdHd4WHo3dFJIU0VnY1g4Y0Ixai1CbDBSRHBsb1gwemVuRW96MTJDbENWVEJXT2I1VXlUekNVWVRZR1lPMXYzaXRaVmN5cGxJbXpwZmFOVEpqZVlxRlZIOU5MdS0wQ2VnTVN0?oc=5"
-          }
-        },
-        {
-          "title": "《影之刃零》拿下TGA大奖，北京游戏产业如何托举原创精品？ - Sohu",
-          "source": "社会学科/赛事 / 新游 / 行业",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVkg3TlJQVC1qZUc3cTdGOHQ3ZDNQZXlRRHgzTDFpdHd4WHo3dFJIU0VnY1g4Y0Ixai1CbDBSRHBsb1gwemVuRW96MTJDbENWVEJXT2I1VXlUekNVWVRZR1lPMXYzaXRaVmN5cGxJbXpwZmFOVEpqZVlxRlZIOU5MdS0wQ2VnTVN0?oc=5"
-        },
-        {
-          "title": "TGA2026：GTA6八奖封神，国产游戏同样闪耀 - 三易生活",
-          "source": "社会学科/赛事 / 新游 / 行业",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBsNkFXM2lxaG01OFI5eU5heUtjeTZNMm1yYU9sOGJnREdQMzQwSXVCdFpCYW9KQ3FtcHpVeG9WeG1nNFgtdkZXVGdXdnQyMjBHQWloSGhrN1JFZVpVbFlNTw?oc=5"
+          "url": "https://search.bilibili.com/all?keyword=%E6%88%91%E5%9B%BD%E7%B2%AE%E9%A3%9F%E4%BA%A7%E9%87%8F%E4%B8%BA%E4%BD%95%E8%83%BD%E5%86%8D%E5%88%9B%E6%96%B0%E9%AB%98"
         }
       ],
       "insufficient": false,
       "tags": [
-        "游戏产业",
-        "TGA",
-        "国产游戏"
+        "粮食安全",
+        "农业"
+      ]
+    },
+    {
+      "topic": "杨利伟透露航天员正为登月做准备",
+      "category": "科技/AI",
+      "overview": "快手热榜与腾讯新闻报道杨利伟透露航天员正为登月做准备，称2030年前中国人会上月球。",
+      "why": "载人登月是国家航天能力的标志性目标，涉及重大工程进度与公众期待。",
+      "implication": "释放载人登月按计划推进的信号，可能带动航天产业链关注；具体任务时间表与技术细节现有材料不足，需核验官方发布。",
+      "next": "关注中国载人航天工程办公室的正式任务安排与试验进展。",
+      "sources": [
+        {
+          "title": "杨利伟透露航天员正为登月做准备",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%9D%A8%E5%88%A9%E4%BC%9F%E9%80%8F%E9%9C%B2%E8%88%AA%E5%A4%A9%E5%91%98%E6%AD%A3%E4%B8%BA%E7%99%BB%E6%9C%88%E5%81%9A%E5%87%86%E5%A4%87&rankType=1"
+        },
+        {
+          "title": "杨利伟：2030年前中国人会上月球！",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261211V0C0IX00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "航天",
+        "载人登月"
       ]
     }
   ],
   "date": "2026-12-11",
-  "updatedAt": "2026-12-11T12:12:53.762Z",
-  "fingerprint": "36a597c75f5d4306",
+  "updatedAt": "2026-12-11T14:29:04.118Z",
+  "fingerprint": "a37bfd2e02abe5ba",
   "stale": false
 }
