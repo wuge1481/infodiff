@@ -1526,8 +1526,37 @@ async function fetchDshPlugins(prev) {
 }
 
 // ---------------- AI 模型榜 ----------------
+async function tryHfBoard(searchTerm, label) {
+  // 尽力从 HuggingFace 找公开的 arena 结果数据集(视频/音乐暂无免费官方接口)
+  try {
+    const j = JSON.parse(await fetchText(`https://huggingface.co/api/datasets?search=${encodeURIComponent(searchTerm)}&limit=8`, {
+      timeoutMs: 20000,
+      headers: { "User-Agent": "infodiff" },
+    }));
+    const pick = (Array.isArray(j) ? j : []).find((d) => /arena|leaderboard|result/i.test(d.id || ""));
+    if (!pick) return { items: [], note: `未找到 ${label} 公开数据集` };
+    const rows = JSON.parse(await fetchText(`https://datasets-server.huggingface.co/rows?dataset=${encodeURIComponent(pick.id)}&config=default&split=train&offset=0&length=50`, {
+      timeoutMs: 30000,
+      headers: { "User-Agent": "infodiff" },
+    }));
+    const features = (rows.features || []).map((f) => f.name);
+    const items = (rows.rows || []).map((r) => r.row).map((row, i) => ({
+      rank: i + 1,
+      name: row.model || row.name || row.model_name || row.Model || row["Model Name"] || "",
+      elo: row.elo || row.score || row.rating || row.Elo || null,
+      winRate: null,
+      open: null,
+      vendor: "",
+    })).filter((x) => x.name);
+    if (!items.length) return { items: [], note: `HF 数据集 ${pick.id} 结构不匹配(${features.slice(0, 8).join(",")})` };
+    return { items: items.slice(0, 20), note: `来源: HuggingFace ${pick.id}` };
+  } catch (e) {
+    return { items: [], note: `HuggingFace 不可达(${String(e && e.message || e).slice(0, 60)})` };
+  }
+}
+
 async function fetchAiRank() {
-  const out = { text: null, image: null, intelligence: null, livebench: null, summary: "" };
+  const out = { text: null, image: null, video: null, music: null, intelligence: null, livebench: null, domains: null, summary: "" };
   // 1) OpenRouter: 一次请求拿 Arena 文本/图像榜 + Artificial Analysis 指数 + 开闭源
   try {
     const j = JSON.parse(await fetchText("https://openrouter.ai/api/v1/models", {
@@ -1616,7 +1645,28 @@ async function fetchAiRank() {
     warn(`AI榜 LiveBench 抓取失败: ${e.message}`);
   }
 
-  // 3) AI 格局速览
+  // 3) 视频 / 音乐: 尽力从 HuggingFace 找公开结果(上游无免费官方接口)
+  const vid = await tryHfBoard("video arena leaderboard", "视频");
+  if (vid.items.length) out.video = { source: vid.note, items: vid.items };
+  const mus = await tryHfBoard("music arena leaderboard", "音乐");
+  if (mus.items.length) out.music = { source: mus.note, items: mus.items };
+
+  // 4) AI 领域版图(图像/视频/音乐, 由 AI 整理, 明确标注)
+  try {
+    const ann = await aiAnnotate(
+      "你是 AI 行业观察员。分别写「图像生成」「视频生成」「音乐生成」三个领域的模型版图速览: 每领域 2-3 句中文, 说出当前主要玩家/代表模型与各自特点(依据你的知识, 可能不是最新, 用词克制)。输出严格 JSON。",
+      `输出:{"image":"图像生成版图...","video":"视频生成版图...","music":"音乐生成版图..."}`
+    );
+    out.domains = {
+      image: String((ann && ann.image) || "").slice(0, 300),
+      video: String((ann && ann.video) || "").slice(0, 300),
+      music: String((ann && ann.music) || "").slice(0, 300),
+    };
+  } catch {
+    out.domains = null;
+  }
+
+  // 5) AI 格局速览
   try {
     const t = (out.text?.items || []).slice(0, 10).map((r) => `${r.rank}. ${r.name} (Elo ${r.elo})`).join("; ");
     const im = (out.image?.items || []).slice(0, 5).map((r) => `${r.rank}. ${r.name} (Elo ${r.elo})`).join("; ");
