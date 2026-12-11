@@ -755,6 +755,37 @@ function addIds(newsCategories, hotPlatforms) {
   for (const p of hotPlatforms) for (const it of p.items) if (!it.id) it.id = idOf(it.url);
 }
 
+// ---------------- AI 调用(可切换任意 OpenAI 兼容端点, 服务商不绑定) ----------------
+function aiConfig() {
+  const base = String(process.env.AI_BASE_URL || "https://api.deepseek.com").replace(/\/$/, "");
+  const key = process.env.AI_API_KEY || process.env.DEEPSEEK_API_KEY || "";
+  const model = process.env.AI_MODEL || "deepseek-chat";
+  return { base, key, model };
+}
+
+async function aiJson(system, user, maxTokens = 3000) {
+  const { base, key, model } = aiConfig();
+  if (!key) throw new Error("未配置 AI key");
+  const resp = await fetchText(`${base}/chat/completions`, {
+    method: "POST",
+    timeoutMs: 120000,
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      model,
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ],
+      temperature: 0.4,
+      max_tokens: maxTokens,
+      response_format: { type: "json_object" },
+    }),
+  });
+  const j = JSON.parse(resp);
+  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+  return JSON.parse(content.replace(/```(?:json)?/g, "").trim());
+}
+
 // ---------------- AI 每日解读 (DeepSeek) ----------------
 function digestFingerprint(newsCategories, hotPlatforms) {
   const parts = [];
@@ -831,37 +862,14 @@ function buildDataIndex(newsCategories, hotPlatforms) {
 }
 
 async function generateDigest(newsCategories, hotPlatforms) {
-  const key = process.env.DEEPSEEK_API_KEY || "";
-  if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过 AI 解读生成"); return null; }
+  const cfg = aiConfig();
+  if (!cfg.key) { warn("未配置 AI key, 跳过 AI 解读生成"); return null; }
   const { index, dataText } = buildDataIndex(newsCategories, hotPlatforms);
-
-  const resp = await fetchText("https://api.deepseek.com/chat/completions", {
-    method: "POST",
-    timeoutMs: 120000,
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-    body: JSON.stringify({
-      model: "deepseek-chat",
-      messages: [
-        {
-          role: "system",
-          content:
-            "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题(按重要性从高到低,前 4-6 条为当日最重要的核心话题),每个话题说明:发生了什么、为什么重要、意味着什么、接下来关注什么,并标注所属领域。硬性要求:①每个话题必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接;②只依据给定数据,数据中没有的信息不要写,重要影响或预测若无材料支持,明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
-        },
-        {
-          role: "user",
-          content:
-            `今天的数据(每条都有编号,引用依据时用编号):\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"整体形势 2-3 句","items":[{"topic":"话题","category":"领域(只能从以下选:科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["H3","N12"],"tags":["细分标签1"]}]}。items 按全局重要性从高到低排序, 共 10-12 条(前 4-6 条是最重要核心话题); sources 为依据编号数组, 每项 1-6 个编号。`,
-        },
-      ],
-      temperature: 0.4,
-      max_tokens: 5000,
-      response_format: { type: "json_object" },
-    }),
-  });
-  const j = JSON.parse(resp);
-  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
-  const clean = content.replace(/```(?:json)?/g, "").trim();
-  const digest = JSON.parse(clean);
+  const digest = await aiJson(
+    "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题(按重要性从高到低,前 4-6 条为当日最重要的核心话题),每个话题说明:发生了什么、为什么重要、意味着什么、接下来关注什么,并标注所属领域。硬性要求:①每个话题必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接;②只依据给定数据,数据中没有的信息不要写,重要影响或预测若无材料支持,明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
+    `今天的数据(每条都有编号,引用依据时用编号):\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"整体形势 2-3 句","items":[{"topic":"话题","category":"领域(只能从以下选:科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["H3","N12"],"tags":["细分标签1"]}]}。items 按全局重要性从高到低排序, 共 10-12 条(前 4-6 条是最重要核心话题); sources 为依据编号数组, 每项 1-6 个编号。`,
+    5000
+  );
   if (!digest || !Array.isArray(digest.items) || !digest.items.length) throw new Error("AI 解读返回格式无效");
   const idxMap = new Map(index.map((x) => [x.id, x]));
   digest.items = digest.items
@@ -1008,8 +1016,8 @@ async function selfHealDailies() {
 }
 
 async function generateWeekly() {
-  const key = process.env.DEEPSEEK_API_KEY || "";
-  if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过周榜生成"); return null; }
+  const cfg = aiConfig();
+  if (!cfg.key) { warn("未配置 AI key, 跳过周榜生成"); return null; }
   const histDir = join(__dirname, "site", "history");
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
   const days = [];
@@ -1033,33 +1041,11 @@ async function generateWeekly() {
   }
   if (lines.length < 5) { warn("周榜材料不足(历史归档尚未积累), 跳过"); return null; }
   const dataText = lines.slice(0, 80).join("\n");
-  const resp = await fetchText("https://api.deepseek.com/chat/completions", {
-    method: "POST",
-    timeoutMs: 120000,
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-    body: JSON.stringify({
-      model: "deepseek-chat",
-      messages: [
-        {
-          role: "system",
-          content:
-            "你是资深信息分析师,生成「每周信息总榜」。基于提供的近 7 天每日总榜话题,总结本周真正重要的事件。数量不固定(通常 5-10 个,大事多就多列)。每件给出 importance 评分(0-100),说明发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①sources 字段只能填给定话题的「依据来源」里出现过的来源名,严禁编造;②只依据给定材料,不足时写「现有材料不足,需核验原文」;③客观中立;④输出严格 JSON。",
-        },
-        {
-          role: "user",
-          content:
-            `近 7 天每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"本周总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["来源名1","来源名2"],"tags":["标签"]}]}。items 按 importance 降序, 5-10 个; sources 每项 1-4 个来源名。`,
-        },
-      ],
-      temperature: 0.4,
-      max_tokens: 4000,
-      response_format: { type: "json_object" },
-    }),
-  });
-  const j = JSON.parse(resp);
-  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
-  const clean = content.replace(/```(?:json)?/g, "").trim();
-  const weekly = JSON.parse(clean);
+  const weekly = await aiJson(
+    "你是资深信息分析师,生成「每周信息总榜」。基于提供的近 7 天每日总榜话题,总结本周真正重要的事件。数量不固定(通常 5-10 个,大事多就多列)。每件给出 importance 评分(0-100),说明发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①sources 字段只能填给定话题的「依据来源」里出现过的来源名,严禁编造;②只依据给定材料,不足时写「现有材料不足,需核验原文」;③客观中立;④输出严格 JSON。",
+    `近 7 天每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"本周总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["来源名1","来源名2"],"tags":["标签"]}]}。items 按 importance 降序, 5-10 个; sources 每项 1-4 个来源名。`,
+    4000
+  );
   if (!weekly || !Array.isArray(weekly.items) || !weekly.items.length) throw new Error("周榜返回格式无效");
   weekly.items = weekly.items
     .map((it) => {
@@ -1115,40 +1101,18 @@ function collectMonthMaterial(histDir, yearMonth) {
 }
 
 async function generateMonthly() {
-  const key = process.env.DEEPSEEK_API_KEY || "";
-  if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过月榜生成"); return null; }
+  const cfg = aiConfig();
+  if (!cfg.key) { warn("未配置 AI key, 跳过月榜生成"); return null; }
   const histDir = join(__dirname, "site", "history");
   const yearMonth = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 7);
   const { lines, evidenceMap } = collectMonthMaterial(histDir, yearMonth);
   if (lines.length < 5) { warn("月榜材料不足(本月归档尚少), 跳过"); return null; }
   const dataText = lines.slice(0, 150).join("\n");
-  const resp = await fetchText("https://api.deepseek.com/chat/completions", {
-    method: "POST",
-    timeoutMs: 120000,
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-    body: JSON.stringify({
-      model: "deepseek-chat",
-      messages: [
-        {
-          role: "system",
-          content:
-            "你是资深信息分析师,生成「每月信息总榜」。基于提供的本月每日总榜话题(每条带日期),总结本月真正重要的事件。数量不固定(通常 5-10 个)。每件给出 importance 评分(0-100),说明发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①sources 字段只能填给定话题的「依据来源」里出现过的来源名,严禁编造;②只依据给定材料,不足时写「现有材料不足,需核验原文」;③客观中立;④输出严格 JSON。",
-        },
-        {
-          role: "user",
-          content:
-            `本月每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"本月总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["来源名1","来源名2"],"tags":["标签"]}]}。items 按 importance 降序, 5-10 个; sources 每项 1-4 个来源名。`,
-        },
-      ],
-      temperature: 0.4,
-      max_tokens: 4000,
-      response_format: { type: "json_object" },
-    }),
-  });
-  const j = JSON.parse(resp);
-  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
-  const clean = content.replace(/```(?:json)?/g, "").trim();
-  const monthly = JSON.parse(clean);
+  const monthly = await aiJson(
+    "你是资深信息分析师,生成「每月信息总榜」。基于提供的本月每日总榜话题(每条带日期),总结本月真正重要的事件。数量不固定(通常 5-10 个)。每件给出 importance 评分(0-100),说明发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①sources 字段只能填给定话题的「依据来源」里出现过的来源名,严禁编造;②只依据给定材料,不足时写「现有材料不足,需核验原文」;③客观中立;④输出严格 JSON。",
+    `本月每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"本月总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["来源名1","来源名2"],"tags":["标签"]}]}。items 按 importance 降序, 5-10 个; sources 每项 1-4 个来源名。`,
+    4000
+  );
   if (!monthly || !Array.isArray(monthly.items) || !monthly.items.length) throw new Error("月榜返回格式无效");
   monthly.items = monthly.items
     .map((it) => {
@@ -1182,40 +1146,18 @@ async function generateMonthly() {
 }
 
 async function generateThreads() {
-  const key = process.env.DEEPSEEK_API_KEY || "";
-  if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过事件脉络生成"); return null; }
+  const cfg = aiConfig();
+  if (!cfg.key) { warn("未配置 AI key, 跳过事件脉络生成"); return null; }
   const histDir = join(__dirname, "site", "history");
   const yearMonth = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 7);
   const { lines, evidenceMap } = collectMonthMaterial(histDir, yearMonth);
   if (lines.length < 5) { warn("脉络材料不足(本月归档尚少), 跳过"); return null; }
   const dataText = lines.slice(0, 150).join("\n");
-  const resp = await fetchText("https://api.deepseek.com/chat/completions", {
-    method: "POST",
-    timeoutMs: 120000,
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-    body: JSON.stringify({
-      model: "deepseek-chat",
-      messages: [
-        {
-          role: "system",
-          content:
-            "你是资深信息分析师,生成「事件脉络」:从提供的本月每日总榜话题中,识别 4-8 条跨越时间的事件线索(同一事件或主题的持续发展,如某轮政策、某场风波、某场冲突)。每条线索给出:title(线索名)、category、importance(0-100)、development(该线索的发展脉络总结 2-3 句)、events(该线索涉及的关键节点,按时间升序,每节点含日期与该日期的话题,最多 6 个;日期必须写成 12-04 这样的格式)、sources(来源名,只能从给定话题的「依据来源」里选)。硬性要求:只依据给定材料,严禁编造,不要把无关事件硬合并;输出严格 JSON。",
-        },
-        {
-          role: "user",
-          content:
-            `本月每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"脉络总览 2 句","threads":[{"title":"线索名","category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","importance":85,"development":"发展脉络总结 2-3 句","events":[{"date":"12-04","topic":"当时的话题"}],"sources":["来源名1"]}]}。threads 按 importance 降序, 4-8 条; events 的 date 必须是 12-04 这样的两位月-两位日格式。`,
-        },
-      ],
-      temperature: 0.4,
-      max_tokens: 3500,
-      response_format: { type: "json_object" },
-    }),
-  });
-  const j = JSON.parse(resp);
-  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
-  const clean = content.replace(/```(?:json)?/g, "").trim();
-  const t = JSON.parse(clean);
+  const t = await aiJson(
+    "你是资深信息分析师,生成「事件脉络」:从提供的本月每日总榜话题中,识别 4-8 条跨越时间的事件线索(同一事件或主题的持续发展,如某轮政策、某场风波、某场冲突)。每条线索给出:title(线索名)、category、importance(0-100)、development(该线索的发展脉络总结 2-3 句)、events(该线索涉及的关键节点,按时间升序,每节点含日期与该日期的话题,最多 6 个;日期必须写成 12-04 这样的格式)、sources(来源名,只能从给定话题的「依据来源」里选)。硬性要求:只依据给定材料,严禁编造,不要把无关事件硬合并;输出严格 JSON。",
+    `本月每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"脉络总览 2 句","threads":[{"title":"线索名","category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","importance":85,"development":"发展脉络总结 2-3 句","events":[{"date":"12-04","topic":"当时的话题"}],"sources":["来源名1"]}]}。threads 按 importance 降序, 4-8 条; events 的 date 必须是 12-04 这样的两位月-两位日格式。`,
+    3500
+  );
   if (!t || !Array.isArray(t.threads) || !t.threads.length) throw new Error("事件脉络返回格式无效");
   t.threads = t.threads
     .map((th) => {
@@ -1254,36 +1196,14 @@ async function generateThreads() {
   return t;
 }
 async function generateDaily(newsCategories, hotPlatforms) {
-  const key = process.env.DEEPSEEK_API_KEY || "";
-  if (!key) { warn("未配置 DEEPSEEK_API_KEY, 跳过每日总榜生成"); return null; }
+  const cfg = aiConfig();
+  if (!cfg.key) { warn("未配置 AI key, 跳过每日总榜生成"); return null; }
   const { index, dataText } = buildDataIndex(newsCategories, hotPlatforms);
-  const resp = await fetchText("https://api.deepseek.com/chat/completions", {
-    method: "POST",
-    timeoutMs: 120000,
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-    body: JSON.stringify({
-      model: "deepseek-chat",
-      messages: [
-        {
-          role: "system",
-          content:
-            "你是资深信息分析师,生成「全天新闻总榜」。基于今天全天收集的热搜与新闻,列出今天真正重要的新闻事件。数量不固定:只挑真正重要的(通常 3-10 个,大事多就多列,大事少就少列,没有大事可只列 1-2 个)。每件给出 importance 重要性评分(0-100 整数,综合考虑影响面、深远程度、关注度),并说明:发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①每件必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接;②只依据给定数据,无材料支持时明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
-        },
-        {
-          role: "user",
-          content:
-            `今天的数据(每条都有编号,引用依据时用编号):\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"全天总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["H3","N12"],"tags":["标签"]}]}。items 按 importance 从高到低排序, 数量灵活(3-10 个)。`,
-        },
-      ],
-      temperature: 0.4,
-      max_tokens: 4000,
-      response_format: { type: "json_object" },
-    }),
-  });
-  const j = JSON.parse(resp);
-  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
-  const clean = content.replace(/```(?:json)?/g, "").trim();
-  const daily = JSON.parse(clean);
+  const daily = await aiJson(
+    "你是资深信息分析师,生成「全天新闻总榜」。基于今天全天收集的热搜与新闻,列出今天真正重要的新闻事件。数量不固定:只挑真正重要的(通常 3-10 个,大事多就多列,大事少就少列,没有大事可只列 1-2 个)。每件给出 importance 重要性评分(0-100 整数,综合考虑影响面、深远程度、关注度),并说明:发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①每件必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接;②只依据给定数据,无材料支持时明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
+    `今天的数据(每条都有编号,引用依据时用编号):\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"全天总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["H3","N12"],"tags":["标签"]}]}。items 按 importance 从高到低排序, 数量灵活(3-10 个)。`,
+    4000
+  );
   if (!daily || !Array.isArray(daily.items) || !daily.items.length) throw new Error("每日总榜返回格式无效");
   const idxMap = new Map(index.map((x) => [x.id, x]));
   daily.items = daily.items
@@ -1390,26 +1310,12 @@ async function fetchGitHubTrending() {
 }
 
 async function aiAnnotate(system, user) {
-  const key = process.env.DEEPSEEK_API_KEY || "";
-  if (!key) return null;
-  const resp = await fetchText("https://api.deepseek.com/chat/completions", {
-    method: "POST",
-    timeoutMs: 120000,
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-    body: JSON.stringify({
-      model: "deepseek-chat",
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-      temperature: 0.4,
-      max_tokens: 3000,
-      response_format: { type: "json_object" },
-    }),
-  });
-  const j = JSON.parse(resp);
-  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
-  return JSON.parse(content.replace(/```(?:json)?/g, "").trim());
+  if (!aiConfig().key) return null;
+  try {
+    return await aiJson(system, user, 3000);
+  } catch {
+    return null;
+  }
 }
 
 async function annotateGitHub(repos) {
