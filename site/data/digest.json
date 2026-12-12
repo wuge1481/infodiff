@@ -1,13 +1,13 @@
 {
-  "summary": "今日信息主线集中在中央经济工作会议后的宏观政策落地（扩内需、就业优先、货币与财政工具）以及AI产业的多点突破与风险暴露（GPT-6.3发布、AI数据中心债务、B站被约谈）。民生侧医保追回基金、辅助生殖进医保、强降雪与暴雪预警构成高频关注点，体育与文娱话题（NBA杯、TGA、四级考试）热度高但公共影响相对有限。",
+  "summary": "今日信息面由宏观政策与民生保障双主线主导：中央经济工作会议后的扩大内需、就业优先与货币财政协同成为多平台共同焦点，医保基金追回与辅助生殖进医保等民生数据同步释出；国际与安全侧则出现日本强军扩武、化学品泄漏、剧组违规调用警力等风险信号。科技侧AI模型迭代与就业结构冲击持续升温，文娱体育由NBA杯与TGA奖项占据热度。",
   "items": [
     {
-      "topic": "中央定调扩大内需与就业优先，多部门跟进政策工具",
+      "topic": "中央定调扩大内需与就业优先，多部委跟进政策工具",
       "category": "财经/市场",
-      "overview": "百度、快手热搜均出现「中央定调扩大内需和就业优先」，今日头条「明年经济怎么干」、腾讯「权威专家解读中央经济工作会议」同步上榜；发改委表态实施扩大内需战略，央行提出综合运用降准降息保持流动性充裕。",
-      "why": "这是定调明年经济工作的核心信号，直接决定财政、货币与就业政策的力度和节奏。",
-      "implication": "政策组合偏向稳增长与扩内需，市场对降准降息与消费刺激的预期升温；具体落地规模与节奏现有材料不足，需核验原文。",
-      "next": "关注后续部委细则、降准降息时点及消费/就业专项措施。",
+      "overview": "中央经济工作会议后，发改委表示将实施积极有为的宏观政策、深入实施扩大内需战略，央行提出综合运用降准降息等工具保持流动性充裕，相关解读海报与专家分析在多平台刷屏。",
+      "why": "这是定调明年经济工作方向的核心信号，直接关系财政货币力度、就业与消费预期。",
+      "implication": "政策组合偏向稳增长与扩内需，市场对降准降息及财政加力的预期升温；具体落地节奏与规模现有材料不足，需核验原文。",
+      "next": "关注后续降准降息落地时点、扩内需具体举措及就业优先的配套政策。",
       "sources": [
         {
           "title": "中央定调扩大内需和就业优先 怎么干",
@@ -43,17 +43,17 @@
       "insufficient": false,
       "tags": [
         "宏观政策",
-        "扩内需",
+        "扩大内需",
         "就业"
       ]
     },
     {
-      "topic": "国家医保局追回医保基金312亿，辅助生殖进医保引出生人口讨论",
+      "topic": "医保基金追回312亿，辅助生殖进医保一年多生30万个娃",
       "category": "健康/科学",
-      "overview": "今日头条称国家医保局已追回医保基金312亿元；百度热搜称「辅助生殖进医保 一年多生30万个娃」。",
-      "why": "医保基金监管与生育支持政策同时涉及公共资金安全与人口议题，社会关注度高。",
-      "implication": "反映医保基金严监管常态化，同时生育支持政策被作为稳人口工具讨论；「多生30万个娃」的归因与统计口径现有材料不足，需核验原文。",
-      "next": "关注追回资金的后续处置、辅助生殖医保覆盖范围与生育数据发布。",
+      "overview": "国家医保局披露已追回医保基金312亿元；同时有报道称辅助生殖纳入医保一年多带来约30万个新生儿增量。",
+      "why": "医保基金监管与生育支持政策同时成为民生焦点，涉及公共资金安全与人口政策效果。",
+      "implication": "反映医保监管趋严与生育支持扩围并行；辅助生殖与出生数的因果关系及统计口径现有材料不足，需核验原文。",
+      "next": "关注医保基金监管常态化举措及生育支持政策的后续扩围与评估。",
       "sources": [
         {
           "title": "辅助生殖进医保 一年多生30万个娃",
@@ -63,72 +63,83 @@
         {
           "title": "国家医保局：已追回医保基金312亿",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718224590463549961/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718224590463549961%22%2C%22hot_board_impr_id%22%3A%2220261212141914A1355A418D7993B8434E%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9B%BD%E5%AE%B6%E5%8C%BB%E4%BF%9D%E5%B1%80%EF%BC%9A%E5%B7%B2%E8%BF%BD%E5%9B%9E%E5%8C%BB%E4%BF%9D%E5%9F%BA%E9%87%91312%E4%BA%BF%22%7D&rank=&style_id=40132&topic_id=7718224590463549961"
+          "url": "https://www.toutiao.com/trending/7718224590463549961/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718224590463549961%22%2C%22hot_board_impr_id%22%3A%22202612121428499AADD52EBDB742AB6BF5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9B%BD%E5%AE%B6%E5%8C%BB%E4%BF%9D%E5%B1%80%EF%BC%9A%E5%B7%B2%E8%BF%BD%E5%9B%9E%E5%8C%BB%E4%BF%9D%E5%9F%BA%E9%87%91312%E4%BA%BF%22%7D&rank=&style_id=40132&topic_id=7718224590463549961"
         }
       ],
       "insufficient": false,
       "tags": [
         "医保",
-        "生育政策"
+        "生育支持",
+        "民生"
       ]
     },
     {
-      "topic": "GPT-6.3 Astra发布，AI竞争与风险同步升温",
-      "category": "科技/AI",
-      "overview": "36氪、极客公园、Hacker News均报道GPT-6.3 Astra发布，称解锁音频理解、审美在线、额度上涨；HN讨论其性能与成本对比Claude，另有Anthropic新模型与AI视频商业化竞争报道。",
-      "why": "头部模型迭代直接影响开发者选型、企业AI成本与全球AI竞争格局。",
-      "implication": "模型能力与性价比竞争加剧，应用层商业化窗口扩大；具体评测结论与基准数据来自媒体转述，需核验原文。",
-      "next": "关注官方基准、定价与开发者实际迁移情况。",
+      "topic": "河南等地强降雪，中央气象台发布暴雪蓝色预警",
+      "category": "社会/民生",
+      "overview": "河南出现强降雪，湖北最大积雪深度可达25厘米以上，中央气象台发布暴雪蓝色预警，多地直击降雪并开展清雪除冰。",
+      "why": "大范围雨雪直接影响交通、电力与居民安全，是当日最紧迫的公共安全议题之一。",
+      "implication": "需防范道路结冰、设施受损与低温健康风险；具体受灾与交通影响程度现有材料不足，需核验原文。",
+      "next": "关注预警升级情况、交通管制与供暖供电保障。",
       "sources": [
         {
-          "title": "刚刚，GPT-6.3 Astra 深夜掀桌！审美在线、额度爆涨，网友：该叫 GPT-7",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4108553687549700"
+          "title": "河南强降雪",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%B2%B3%E5%8D%97%E5%BC%BA%E9%99%8D%E9%9B%AA&sa=fyb_news"
         },
         {
-          "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375291"
+          "title": "直击多地降雪",
+          "source": "今日头条",
+          "url": "https://webcast-open.douyin.com/open/media_live/238099515779"
         },
         {
-          "title": "GPT-6.3 Astra",
-          "source": "Hacker News",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-          "original": {
-            "title": "Say Goodbye to a Major Streaming Service: Paramount Plus Is Officially Being Phased Out",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.polygon.com/paramount-plus-hbo-max-streaming-service-skydance-warner-bros/"
-          }
+          "title": "湖北最大积雪深度可达25厘米以上",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7718019476453212681/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718019476453212681%22%2C%22hot_board_impr_id%22%3A%22202612121428499AADD52EBDB742AB6BF5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B9%96%E5%8C%97%E6%9C%80%E5%A4%A7%E7%A7%AF%E9%9B%AA%E6%B7%B1%E5%BA%A6%E5%8F%AF%E8%BE%BE25%E5%8E%98%E7%B1%B3%E4%BB%A5%E4%B8%8A%22%7D&rank=&style_id=40132&topic_id=7718019476453212681"
         },
         {
-          "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
-          "source": "Hacker News",
-          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
-        },
-        {
-          "title": "视频模型杀红眼了",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4107317807826691",
-          "original": {
-            "title": "用视频模型玩宝可梦 AI自己生成整个游戏世界 首尔大学推出PokéWorld项目，让视频世界模型仅靠生成画面玩起宝可梦，连续生成31分钟游戏流程，并通过训练提升长程记忆能力，历史得分达到86%。#AI #宝可梦 #游戏 #视频模型 - So",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPQkxybi0zSzN6aktyaTJ4YkliTk55YmFCbHBRSkE0SC1BNGdvN29XdnNFMkVmazlqaHBJM0tfSUx6QUZvZHcxamZTRmQwcGlqbGhLWUMzQW9JT2pGamZwSGNtYjVNUTB3dzJHV2dZRWx6UEY0c1lBTDEtdVpQWl90RWpkNjFXUkZvRkhnUw?oc=5"
-          }
+          "title": "中央气象台发布暴雪蓝色预警",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261212A07MW700"
         }
       ],
       "insufficient": false,
       "tags": [
-        "大模型",
-        "AI竞争"
+        "极端天气",
+        "公共安全"
       ]
     },
     {
-      "topic": "B站因电诈问题被约谈，平台反诈责任受关注",
+      "topic": "《狂徒末路》剧组被指伪造文件违规调用警力",
       "category": "社会/民生",
-      "overview": "知乎热榜与36氪均提到B站因电诈问题被约谈，被指反诈主体责任落实不力、涉诈风险持续外溢。",
-      "why": "头部内容平台被点名，涉及用户财产安全与平台合规责任边界。",
-      "implication": "平台反诈治理压力上升，可能带动内容平台合规整改；诈骗具体手法与案件规模现有材料不足，需核验原文。",
-      "next": "关注B站整改公告与监管部门后续通报。",
+      "overview": "公安部新闻传媒中心声明称，电影《狂徒末路》剧组打其名义持虚假文件违规调用警力，将依法追究法律责任，相关话题登上热搜。",
+      "why": "涉及公权力被冒用与执法资源被违规调动，触及公共安全与行业规范底线。",
+      "implication": "若属实将引发对影视拍摄合规与警力调用审批的追责讨论；具体责任认定与调查结论现有材料不足，需核验原文。",
+      "next": "关注官方调查进展与涉事方的法律后果。",
+      "sources": [
+        {
+          "title": "狂徒末路剧组伪造文件违规调用警力",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%8B%82%E5%BE%92%E6%9C%AB%E8%B7%AF%E5%89%A7%E7%BB%84%E4%BC%AA%E9%80%A0%E6%96%87%E4%BB%B6%E8%BF%9D%E8%A7%84%E8%B0%83%E7%94%A8%E8%AD%A6%E5%8A%9B"
+        },
+        {
+          "title": "公安部新闻传媒中心发布声明：电影《狂徒末路》剧组打着我中心名义，持虚假文件，违规调用警力，将依法追究其法律责任。 12月12日，公安部新闻传媒中心发布声明： 近期获悉，电影《狂徒末路》剧组打着我中心名义，持《关于商请支持电影狂徒末路拍摄工作",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304667.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "执法规范",
+        "影视行业"
+      ]
+    },
+    {
+      "topic": "B站因电诈问题被约谈，反诈主体责任受质疑",
+      "category": "科技/AI",
+      "overview": "B站因电诈问题被约谈，被指反诈主体责任落实不力、涉诈风险持续外溢，相关讨论聚焦诈骗分子如何实施诈骗。",
+      "why": "大型内容平台的反诈治理直接关系用户财产安全，也是平台合规的重要风向。",
+      "implication": "平台或将面临更严格的内容与账号治理要求；具体约谈要求与整改措施现有材料不足，需核验原文。",
+      "next": "关注B站整改公告与监管对平台反诈的后续动作。",
       "sources": [
         {
           "title": "B 站因电诈问题被约谈，被指反诈主体责任落实不力、涉诈风险持续外溢，什么情况？诈骗分子是如何实施诈骗的？",
@@ -148,197 +159,57 @@
       ]
     },
     {
-      "topic": "河南强降雪与暴雪蓝色预警，多地雨雪影响出行",
-      "category": "社会/民生",
-      "overview": "百度热搜「河南强降雪」，今日头条称湖北最大积雪深度可达25厘米以上，中央气象台发布暴雪蓝色预警，B站热榜出现「广东或将下雪」。",
-      "why": "大范围雨雪直接关系交通、电力与人身安全，属于高时效公共信息。",
-      "implication": "相关地区需防范道路结冰与低温次生灾害；具体影响范围与灾情现有材料不足，需核验气象部门原文。",
-      "next": "关注预警升级、交通管制与农业防冻措施。",
+      "topic": "GPT-6.3 Astra发布引发模型竞争与成本讨论",
+      "category": "科技/AI",
+      "overview": "GPT-6.3 Astra发布，主打音频理解与审美、额度提升，社区讨论其与Claude等模型的性能与单位任务成本对比。",
+      "why": "头部模型迭代直接影响AI应用成本曲线与开发者选型，是科技产业的核心变量。",
+      "implication": "模型竞争转向性价比与多模态能力，应用侧落地门槛可能下降；具体评测结论与商业影响现有材料不足，需核验原文。",
+      "next": "关注第三方基准评测、定价策略与开发者迁移情况。",
       "sources": [
         {
-          "title": "河南强降雪",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%B2%B3%E5%8D%97%E5%BC%BA%E9%99%8D%E9%9B%AA&sa=fyb_news"
-        },
-        {
-          "title": "湖北最大积雪深度可达25厘米以上",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718019476453212681/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718019476453212681%22%2C%22hot_board_impr_id%22%3A%2220261212141914A1355A418D7993B8434E%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B9%96%E5%8C%97%E6%9C%80%E5%A4%A7%E7%A7%AF%E9%9B%AA%E6%B7%B1%E5%BA%A6%E5%8F%AF%E8%BE%BE25%E5%8E%98%E7%B1%B3%E4%BB%A5%E4%B8%8A%22%7D&rank=&style_id=40132&topic_id=7718019476453212681"
-        },
-        {
-          "title": "直击多地降雪",
-          "source": "今日头条",
-          "url": "https://webcast-open.douyin.com/open/media_live/238099515779"
-        },
-        {
-          "title": "中央气象台发布暴雪蓝色预警",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261212A07MW700"
-        },
-        {
-          "title": "广东或将下雪",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E5%B9%BF%E4%B8%9C%E6%88%96%E5%B0%86%E4%B8%8B%E9%9B%AA"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "气象",
-        "公共安全"
-      ]
-    },
-    {
-      "topic": "AI数据中心债务与「AI美元」风险被讨论",
-      "category": "财经/市场",
-      "overview": "新闻标题称马斯克表示「AI数据中心债务危机已至」，另有报道称全球央行将AI融资纳入观察。",
-      "why": "AI基建投资与融资规模快速膨胀，若债务风险累积可能传导至金融市场。",
-      "implication": "AI资本开支的金融稳定性问题进入政策视野；危机程度与数据支撑现有材料不足，需核验原文。",
-      "next": "关注央行与机构对AI融资敞口的评估报告。",
-      "sources": [
-        {
-          "title": "马斯克：AI数据中心债务危机已至 - 新浪网",
-          "source": "自然学科/AI / 人工智能",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNdEttdHR6aHZhRkxSMkU0eldFeDhhYmJvWnRRSFVKM0FLQzFjbjRQRy1GNjlLVjBNU25OOGMyX0JIeE40UVFoNDJPOWMtLXhha2k5UjY0NUJhNWM2RnJDaTRrNmJRV25DMkF5dWEtQnQ3UjBFUndrSlE5OEVUX2lBVmFB?oc=5"
-        },
-        {
-          "title": "AI美元讨论升温 全球央行将AI融资纳入观察 - 新浪网",
-          "source": "自然学科/AI / 人工智能",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQcmVaajc5ajk1UnJMVGJTcXBidkZST1hkbWROS0QxQVJpaDVuYW5rTnV1ZDBHTktrc1pvV1VEaUdUQ25uN0dlNUwzejlGUjFVN1VzS3czMVE0aXZuaFNqZDJqRS1LWlVNZ3lzaGxfSVJMcjVZS1NDMzFjTWEyeXZhQlJR?oc=5"
-        },
-        {
-          "title": "马斯克：AI数据中心债务危机已至 - 新浪网",
-          "source": "自然学科/研究 / 数据 / 核查",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNdEttdHR6aHZhRkxSMkU0eldFeDhhYmJvWnRRSFVKM0FLQzFjbjRQRy1GNjlLVjBNU25OOGMyX0JIeE40UVFoNDJPOWMtLXhha2k5UjY0NUJhNWM2RnJDaTRrNmJRV25DMkF5dWEtQnQ3UjBFUndrSlE5OEVUX2lBVmFB?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "AI投资",
-        "金融风险"
-      ]
-    },
-    {
-      "topic": "NBA杯凯尔特人夺冠，塔图姆获MVP",
-      "category": "文娱/体育",
-      "overview": "懂球帝、快手、B站、网易均报道凯尔特人94-84击败马刺夺得NBA杯冠军，塔图姆14+18+7获MVP，文班亚马30+14。",
-      "why": "跨平台高热体育赛事，是当日体育内容最大流量事件。",
-      "implication": "杯赛赛制与球星表现带动讨论，对联赛商业价值有正向作用；具体商业影响现有材料不足。",
-      "next": "关注常规赛走势与球员伤病情况。",
-      "sources": [
-        {
-          "title": "凯尔特人94-84马刺夺杯赛冠军，塔图姆14+18+7获MVP，文班30+14",
-          "source": "懂球帝",
-          "url": "https://www.dongqiudi.com/article/6750562"
-        },
-        {
-          "title": "凯尔特人夺NBA杯冠军",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%87%AF%E5%B0%94%E7%89%B9%E4%BA%BA%E5%A4%BANBA%E6%9D%AF%E5%86%A0%E5%86%9B&rankType=1"
-        },
-        {
-          "title": "绿军胜马刺夺NBA杯冠军",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E7%BB%BF%E5%86%9B%E8%83%9C%E9%A9%AC%E5%88%BA%E5%A4%BANBA%E6%9D%AF%E5%86%A0%E5%86%9B"
-        },
-        {
-          "title": "绿军力克马刺NBA杯首夺冠",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718258555874184767/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718258555874184767%22%2C%22hot_board_impr_id%22%3A%2220261212141914A1355A418D7993B8434E%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BB%BF%E5%86%9B%E5%8A%9B%E5%85%8B%E9%A9%AC%E5%88%BANBA%E6%9D%AF%E9%A6%96%E5%A4%BA%E5%86%A0%22%7D&rank=&style_id=40132&topic_id=7718258555874184767"
-        },
-        {
-          "title": "NBA杯：凯尔特人夺冠，马刺和76人麻烦大了，火箭队则是很开心",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDUTC7FE0556C2ZP.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "篮球",
-        "NBA"
-      ]
-    },
-    {
-      "topic": "《影之刃零》获TGA最佳动作游戏，《GTA6》获年度游戏",
-      "category": "文娱/体育",
-      "overview": "新闻称国产游戏《影之刃零》获TGA「最佳动作游戏」，贴吧与极客公园提到《GTA6》获TGA 2026年度游戏，同时贴吧出现「GTA6疑似全网禁播」。",
-      "why": "国产游戏国际获奖与头部作品传播受限并存，反映游戏产业出海与内容监管两条线。",
-      "implication": "国产单机游戏国际认可度提升；禁播传闻缺乏官方信息，现有材料不足，需核验原文。",
-      "next": "关注《影之刃零》发售安排与相关平台内容政策。",
-      "sources": [
-        {
-          "title": "国产游戏再出圈!《影之刃零》获TGA“最佳动作游戏”奖 - 新蓝网",
-          "source": "社会学科/赛事 / 新游 / 行业",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5IdHVYckFzMkM4ZUUyb3FvU2ZXWGNNMWFraEp0SDQ5YlhINGl6ejJmZ1B0eDZrYVM0MUhaMVpVSXJCb0dwM3dtVTRYd1NaUWs?oc=5"
-        },
-        {
-          "title": "GTA6获TGA年度游戏",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374329&topic_name=GTA6%E8%8E%B7TGA%E5%B9%B4%E5%BA%A6%E6%B8%B8%E6%88%8F"
-        },
-        {
-          "title": "GTA6疑似全网禁播",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374416&topic_name=GTA6%E7%96%91%E4%BC%BC%E5%85%A8%E7%BD%91%E7%A6%81%E6%92%AD"
+          "title": "刚刚，GPT-6.3 Astra 深夜掀桌！审美在线、额度爆涨，网友：该叫 GPT-7",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4108553687549700"
         },
         {
           "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
           "source": "极客公园",
           "url": "https://www.geekpark.net/news/375291"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "游戏",
-        "TGA"
-      ]
-    },
-    {
-      "topic": "网红喂老人西梅汁致腹泻并拍摄，责任问题引热议",
-      "category": "社会/民生",
-      "overview": "知乎热榜第一讨论网红因质疑老人是假乞丐，喂其三包西梅汁致腹泻并录下全程，追问该行为需承担哪些责任。",
-      "why": "涉及弱势群体权益、流量伦理与法律责任边界，舆论情绪强烈。",
-      "implication": "可能推动对「整蛊式」内容的法律与平台规则讨论；具体责任认定需依据司法与平台处理结果，现有材料不足。",
-      "next": "关注平台处置、当事人回应与警方是否介入。",
-      "sources": [
+        },
         {
-          "title": "网红因质疑老人是假乞丐，喂其三包西梅汁致腹泻并录下全程，该行为需承担哪些责任？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114125055009485037"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "网络伦理",
-        "法律责任"
-      ]
-    },
-    {
-      "topic": "「滴滴代孝」120元/小时引热议",
-      "category": "社会/民生",
-      "overview": "百度热搜称「滴滴代孝」120元/小时，创业者发声。",
-      "why": "折射老龄化背景下异地照护需求与新型服务模式的边界争议。",
-      "implication": "代探望、代陪伴类服务可能进入规范化讨论；服务合规性与实际效果现有材料不足，需核验原文。",
-      "next": "关注相关平台规则与养老服务监管表态。",
-      "sources": [
+          "title": "刚刚，GPT-6.3 Astra 深夜掀桌！审美在线、额度爆涨，网友：该叫 GPT-7",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4108553687549700"
+        },
         {
-          "title": "“滴滴代孝”120元/小时 创业者发声",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E2%80%9C%E6%BB%B4%E6%BB%B4%E4%BB%A3%E5%AD%9D%E2%80%9D120%E5%85%83%2F%E5%B0%8F%E6%97%B6+%E5%88%9B%E4%B8%9A%E8%80%85%E5%8F%91%E5%A3%B0&sa=fyb_news"
+          "title": "GPT-6.3 Astra",
+          "source": "Hacker News",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "original": {
+            "title": "Say Goodbye to a Major Streaming Service: Paramount Plus Is Officially Being Phased Out",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.polygon.com/paramount-plus-hbo-max-streaming-service-skydance-warner-bros/"
+          }
+        },
+        {
+          "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+          "source": "Hacker News",
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
         }
       ],
       "insufficient": false,
       "tags": [
-        "养老",
-        "新业态"
+        "大模型",
+        "AI竞争"
       ]
     },
     {
-      "topic": "年轻岗位缩水19%，AI时代雇主招聘标准变化",
+      "topic": "AI冲击就业结构：年轻岗位缩水19%",
       "category": "科技/AI",
-      "overview": "36氪报道称年轻岗位缩水19%，AI时代雇主只想要「能像资深员工一样工作的新人」，同期有大模型公司重金雇人省钱的报道。",
-      "why": "直接关系青年就业与AI对入门级岗位的替代效应。",
-      "implication": "初级岗位结构可能被压缩，技能门槛前移；数据来源与统计口径现有材料不足，需核验原文。",
-      "next": "关注后续就业数据与高校/职业培训调整。",
+      "overview": "有报道称年轻岗位缩水19%，AI时代雇主更倾向招聘“能像资深员工一样工作的新人”，同时大模型公司开始重金雇人省钱。",
+      "why": "AI对入门级岗位的替代效应关系到青年就业与人才培养路径。",
+      "implication": "就业市场可能进一步向经验型与AI协作能力倾斜；数据来源与统计范围现有材料不足，需核验原文。",
+      "next": "关注后续就业数据与企业在AI与人力配置上的调整。",
       "sources": [
         {
           "title": "年轻岗位缩水19%，AI时代雇主只想要“能像资深员工一样工作的新人”",
@@ -363,43 +234,153 @@
       ]
     },
     {
-      "topic": "四级、六级考试相关话题霸榜，考试服务信息需求集中",
-      "category": "社会/民生",
-      "overview": "微博热搜出现「四级翻译」「六级预测」「四级答案」，B站热榜有「六级听力考前30分钟急救」。",
-      "why": "四六级涉及大规模考生群体，是当日最集中的即时信息需求。",
-      "implication": "考试内容与答案类信息传播活跃，需警惕不实「答案」信息；具体试题内容与官方评述现有材料不足。",
-      "next": "关注官方成绩发布与考试违规信息通报。",
+      "topic": "日本强军扩武引发周边担忧，俄方就导弹问题放话",
+      "category": "军事/安全",
+      "overview": "日本政府强军扩武引发各界担忧，有声音称“战争的脚步声正在逼近”；俄方就导弹问题强烈抗议并放话打击日本基地。",
+      "why": "东亚安全态势与大国军事互动升温，直接关系地区稳定预期。",
+      "implication": "地区军备与外交摩擦可能加剧；具体军事部署与政策走向现有材料不足，需核验原文。",
+      "next": "关注日本防务政策文件、俄日互动及周边国家反应。",
       "sources": [
         {
-          "title": "四级翻译",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%9B%9B%E7%BA%A7%E7%BF%BB%E8%AF%91"
+          "title": "俄罗斯放话强烈抗议：若架导弹真敢动手打掉日本基地",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDOE2J7Q0556DQHQ.html"
         },
         {
-          "title": "六级预测",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%85%AD%E7%BA%A7%E9%A2%84%E6%B5%8B"
-        },
-        {
-          "title": "四级答案",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%9B%9B%E7%BA%A7%E7%AD%94%E6%A1%88"
-        },
-        {
-          "title": "六级听力考前30分钟急救",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E5%85%AD%E7%BA%A7%E5%90%AC%E5%8A%9B%E8%80%83%E5%89%8D30%E5%88%86%E9%92%9F%E6%80%A5%E6%95%91"
+          "title": "日本政府强军扩武引各界担忧：“战争的脚步声正在逼近” - 京报网",
+          "source": "社会学科/国际冲突 / 地缘 / 国防",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5uX3gwOVB4SEI5U05UNmhyTWE5U0htT0tCM21TQjZPcENsM05wX2FKVmtrN2VYY2FsTjBQcDBNU0N4YzdMdFRWQk9YeHFEc3pFRmFVU0ctZGhBalA4QVE?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "教育",
-        "考试"
+        "地缘安全",
+        "军备"
+      ]
+    },
+    {
+      "topic": "印度化工厂化学品泄漏致至少5人死亡",
+      "category": "健康/科学",
+      "overview": "印度马哈拉施特拉邦一家化工厂发生化学品泄漏，造成至少5人死亡、数人受伤，死者均为该厂工人。",
+      "why": "化工安全事故再次凸显工业风险防控与劳工保护问题。",
+      "implication": "可能推动当地化工安全监管收紧；事故原因与责任认定现有材料不足，需核验原文。",
+      "next": "关注事故调查结论与化工安全管理措施。",
+      "sources": [
+        {
+          "title": "印度一化工厂化学品泄漏，造成至少5人死亡。 据印度方面当地时间12日消息，印度马哈拉施特拉邦一家化工厂发生了化学品泄漏事故，造成至少5人死亡，另有数人受伤。据当地官方通报，死者均为该厂工人，初步信息显示事故发生在夜班值守期间。事件发生后，当",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304669.html",
+          "original": {
+            "title": "印度一化工厂化学品泄漏 造成至少5人死亡 - Sohu",
+            "source": "自然学科/化学 / 材料",
+            "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNcng4NXZoUC1MblVfRXk5MndtdjJ4ZEw5N0RTWjY3N1YwRDFhNEM3S0M3ZzlLOUVXQjVORUlKbThkY3AtLXRWaXhJdmJ4ZjZUdkF5aUx0UU9GMVpMdmZPRTV4N1VFcXZ2M2FlNEh4NWVCYVd3bG5DWkE3NE1Ndy0zV2JfekUxSTUtVmVHSg?oc=5"
+          }
+        },
+        {
+          "title": "印度一化工厂化学品泄漏 造成至少5人死亡 - Sohu",
+          "source": "自然学科/化学 / 材料",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNcng4NXZoUC1MblVfRXk5MndtdjJ4ZEw5N0RTWjY3N1YwRDFhNEM3S0M3ZzlLOUVXQjVORUlKbThkY3AtLXRWaXhJdmJ4ZjZUdkF5aUx0UU9GMVpMdmZPRTV4N1VFcXZ2M2FlNEh4NWVCYVd3bG5DWkE3NE1Ndy0zV2JfekUxSTUtVmVHSg?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "化工安全",
+        "事故"
+      ]
+    },
+    {
+      "topic": "NBA杯决赛凯尔特人夺冠，塔图姆获MVP",
+      "category": "文娱/体育",
+      "overview": "凯尔特人94-84击败马刺夺得NBA杯冠军，塔图姆14分18篮板7助攻获MVP，文班亚马30分14篮板。",
+      "why": "杯赛决赛是当日体育热度最高事件之一，横跨多个平台热榜。",
+      "implication": "凯尔特人阵容深度与塔图姆组织角色受关注；对赛季走势的影响现有材料不足，需核验原文。",
+      "next": "关注常规赛后续表现与球员状态。",
+      "sources": [
+        {
+          "title": "2627 赛季 NBA 杯决赛马刺 84:94 凯尔特人，如何评价这场比赛？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2115012359408316924"
+        },
+        {
+          "title": "凯尔特人夺NBA杯冠军",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%87%AF%E5%B0%94%E7%89%B9%E4%BA%BA%E5%A4%BANBA%E6%9D%AF%E5%86%A0%E5%86%9B&rankType=1"
+        },
+        {
+          "title": "塔图姆NBA杯MVP",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%A1%94%E5%9B%BE%E5%A7%86NBA%E6%9D%AFMVP&rankType=1"
+        },
+        {
+          "title": "绿军胜马刺夺NBA杯冠军",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E7%BB%BF%E5%86%9B%E8%83%9C%E9%A9%AC%E5%88%BA%E5%A4%BANBA%E6%9D%AF%E5%86%A0%E5%86%9B"
+        },
+        {
+          "title": "凯尔特人94-84马刺夺杯赛冠军，塔图姆14+18+7获MVP，文班30+14",
+          "source": "懂球帝",
+          "url": "https://www.dongqiudi.com/article/6750562"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "篮球",
+        "NBA"
+      ]
+    },
+    {
+      "topic": "《影之刃零》获TGA最佳动作游戏，《GTA6》获年度游戏",
+      "category": "文娱/体育",
+      "overview": "国产游戏《影之刃零》获TGA“最佳动作游戏”奖，《GTA6》获TGA 2026年度游戏，相关话题在贴吧与媒体端发酵。",
+      "why": "国产游戏国际获奖与年度游戏归属是游戏产业与玩家社群的高关注事件。",
+      "implication": "国产动作游戏出海与口碑有望提升；销量与产业带动效果现有材料不足，需核验原文。",
+      "next": "关注获奖后发售节奏与玩家评价。",
+      "sources": [
+        {
+          "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375291"
+        },
+        {
+          "title": "GTA6获TGA年度游戏",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374329&topic_name=GTA6%E8%8E%B7TGA%E5%B9%B4%E5%BA%A6%E6%B8%B8%E6%88%8F"
+        },
+        {
+          "title": "国产游戏再出圈!《影之刃零》获TGA“最佳动作游戏”奖 - 新蓝网",
+          "source": "社会学科/赛事 / 新游 / 行业",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5IdHVYckFzMkM4ZUUyb3FvU2ZXWGNNMWFraEp0SDQ5YlhINGl6ejJmZ1B0eDZrYVM0MUhaMVpVSXJCb0dwM3dtVTRYd1NaUWs?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "游戏",
+        "TGA"
+      ]
+    },
+    {
+      "topic": "网红喂老人西梅汁致腹泻并录像，责任问题引热议",
+      "category": "社会/民生",
+      "overview": "有网红因质疑老人是假乞丐，喂其三包西梅汁致腹泻并录下全程，知乎热榜讨论其需承担哪些责任。",
+      "why": "涉及弱势群体权益、网络内容伦理与法律责任边界。",
+      "implication": "可能引发对短视频摆拍与侵害他人权益的追责讨论；具体法律责任认定现有材料不足，需核验原文。",
+      "next": "关注平台处置与警方或司法层面的后续。",
+      "sources": [
+        {
+          "title": "网红因质疑老人是假乞丐，喂其三包西梅汁致腹泻并录下全程，该行为需承担哪些责任？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114125055009485037"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "网络伦理",
+        "法律责任"
       ]
     }
   ],
   "date": "2026-12-12",
-  "updatedAt": "2026-12-12T06:20:33.088Z",
-  "fingerprint": "dfc310445bb9ea4e",
+  "updatedAt": "2026-12-12T06:30:18.411Z",
+  "fingerprint": "049e174db3e23d55",
   "stale": false
 }
