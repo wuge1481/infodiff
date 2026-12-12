@@ -1,0 +1,21 @@
+// 仅由接管演练的子进程预加载。阻断外网与 Git 回填，不访问本机凭据。
+import childProcess from 'node:child_process';
+import { syncBuiltinESMExports } from 'node:module';
+import { writeFileSync } from 'node:fs';
+
+if (!['success','unavailable','no-key'].includes(process.env.DRILL)) throw new Error('仅由接管演练启动');
+childProcess.execSync = childProcess.execFileSync = () => { throw new Error('无 Git 历史'); };
+syncBuiltinESMExports();
+const timer = globalThis.setTimeout;
+globalThis.setTimeout = (fn, ms, ...args) => timer(fn, ms < 10000 ? 0 : ms, ...args);
+
+const models = [];
+globalThis.fetch = async (url, options = {}) => {
+  if (!String(url).endsWith('/chat/completions')) throw new Error('模拟信源不可达');
+  models.push(String(url));
+  if (process.env.DRILL !== 'success') return new Response(null, {status:503});
+  if (options.headers?.Authorization !== 'Bearer offline-test') return new Response(null, {status:401});
+  const content = JSON.stringify({summary:'离线演练',items:[{topic:'模拟解读',sources:['H1']}]});
+  return Response.json({choices:[{message:{content}}]});
+};
+process.on('exit', () => writeFileSync('model-calls.json', JSON.stringify(models)));

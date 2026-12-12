@@ -1,5 +1,7 @@
 # 每日信息差看板
 
+**单人接管**。所有者确认 Codex 或 Gemini 停用时，DeepSeek 可立即独立承担缺席方的开发、测试和维护，不必等待对方回复。先看 [DeepSeek 单独维护手册](docs/DEEPSEEK.md)，运行 `node check.mjs`。按用户授权和仓库实际权限发布。
+
 从当前 Git 分支和提交确认进度。先看 [交接记录](docs/HANDOFF.md)、[协作约定](docs/COLLABORATION.md) 以及 [最新 Issues](https://github.com/wuge1481/infodiff/issues)。若上下文是导入的副本，先确认副本是否与 main 同步。没有权限读取 Issues 时，可使用交接记录，并说明还未核对的部分。
 
 - 本站是零构建的 GitHub Pages 项目，发布目录为 `site/`。更新 main 会触发数据抓取与发布。

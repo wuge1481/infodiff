@@ -1,0 +1,63 @@
+# DeepSeek 单独维护手册
+
+[线上看板](https://wuge1481.github.io/infodiff/) · [更新与部署](https://github.com/wuge1481/infodiff/actions/workflows/update.yml) · [线上数据时间](https://wuge1481.github.io/infodiff/data/meta.json) · [待办](https://github.com/wuge1481/infodiff/issues) · [交接记录](HANDOFF.md)
+
+## 给新会话的接手指令
+
+> 请独立维护 wuge1481/infodiff。Codex 和 Gemini 可能长期不可用。先读 AGENTS.md、docs/DEEPSEEK.md、docs/HANDOFF.md 和 docs/COLLABORATION.md，核对远端 main、最近部署、Issues 和未合并 PR。从最新 main 新建 dsh/ 分支，先跑 node check.mjs，再复现和修复问题。你可以独立处理前端、数据、定时任务、代理和发布验证。按仓库权限和用户授权操作，保留定时生成的数据。报告改动、测试、发布状态、仍需处理的风险和回退方法。
+
+所有者确认其他助手停用时立即接管。无人明确通知时，沿用协作约定的 7 天缺席规则。单人期间可独立修复、测试和复核，不等待其他 AI 认领或批准。若分支保护要求其他人审批，交给仓库所有者处理。协作者回归时先同步最新提交和未完成任务。
+
+## 先分清三件事
+
+| 事项 | 由谁执行 | 需要保留的条件 |
+| --- | --- | --- |
+| 看板显示和定时更新 | GitHub Pages 托管 `site/`，Actions 运行 `fetch.mjs` 并部署 | 仓库、Actions、Pages、工作流写入及部署权限、可用信源。现有代码不调用 Codex 或 Gemini 来维护自身 |
+| 生成简报、榜单及在线问答 | 抓取脚本、可选 Worker、浏览器分别配置 | 在线生成需要可用 API。停用协作助手时无需移除前端中的可选服务 |
+| 看日志、写代码和修复 | 具备相应工具和仓库授权的 DeepSeek 会话或任务 | 能读写仓库、运行 Node 和 Git、查看 Actions。若仅能聊天，可产出补丁，执行和发布需要有权限的环境 |
+
+协作约定提到 DSH 北京时间 08:00 的巡查。请在 DSH 核实任务是否启用、最近一次执行时间、是否可读写本仓库。仓库中的 `update.yml` 只负责数据和发布，不会唤醒维护助手或自动改代码。没有巡查记录时由所有者主动发起上面的接手指令。
+
+## 第一次接管或收到故障报告
+
+1. 查看 [提交](https://github.com/wuge1481/infodiff/commits/main/) 和 [PR](https://github.com/wuge1481/infodiff/pulls)。先检查工作区，保留别人尚未提交的修改。有 Git 历史时可从仓库根目录执行以下命令，分支名按任务改动。
+
+```sh
+git status -sb
+git fetch origin main
+git log -5 --oneline origin/main
+git switch -c dsh/reader-fix origin/main
+node check.mjs
+node serve.mjs
+```
+
+2. 建议使用 Node.js 20 或更新版本，不需要安装 npm 包。`node check.mjs` 运行数据校验、全部回归测试和当前简报检查。测试只用临时副本、模拟响应和本机端口，包含仅 DeepSeek、无密钥、接口失败、Worker 自动选择和 PWA 缓存。非零退出时先看首个失败项。单跑接管演练可用 `node --test tests/continuity.test.mjs`。
+3. 打开 [本地预览](http://127.0.0.1:8787/)，用 320 像素窄屏和电脑宽屏查看简报、新闻、热搜。检查日夜主题、历史日期、分类复制、收藏、问答和详情。结束预览用 Ctrl+C。直接解压备份可从第二步开始。
+4. 对照最近一次 `update` 和 `deploy`，检查线上 `meta.json` 的 `updatedAt`、`newsCount`、`hotPlatforms`、`translation.untranslated`，再看 [简报](https://wuge1481.github.io/infodiff/data/digest.json) 的 `date`、`stale` 和内容条数。时间戳末尾 Z 表示 UTC，北京时间需加 8 小时。检查各来源的 `stale`，单凭任务成功或时间变新无法确定信源已恢复。
+
+## 只保留 DeepSeek 时怎么配置
+
+如果服务正常，不必因停订其他助手改设置。迁回 DeepSeek 时分三处检查，禁止把密钥值发到聊天、代码、日志或 Issues。
+
+- **定时生成**。在 Actions 的 Secrets 核对 `DEEPSEEK_API_KEY` 是否可用。默认使用 `https://api.deepseek.com` 和代码指定的模型。纯 DeepSeek 配置下，通用覆盖项 `AI_API_KEY`、`AI_BASE_URL`、`AI_MODEL` 应留空。通用密钥优先于专用密钥，换回时请一并检查三项，避免单独切换地址。自定义端点失败不会自动改用另一家。若模型不可用，先核对供应商当前可用模型及 JSON 输出支持。
+- **页面问答**。阅读设置可选本机检索或 DeepSeek。直连密钥只在当前页面内存中使用，浏览器跨域受限时可选自有代理。页面设置不改变全站定时任务。旧浏览器若还选着已停用的服务，手动切换即可。
+- **可选代理**。Worker 需要独立设置 `DEEPSEEK_API_KEY` 和允许的站点来源 `ALLOW_ORIGIN`。选择自动模式时优先 DeepSeek。用 `/providers` 核对服务名，获准后再用小请求验证 `/chat`、`/explain`。修改 `worker/worker.js` 后要在 Cloudflare 单独发布。Pages 部署不更新 Worker，代理失效时仍可切回本机检索。
+
+## 常见故障和修复入口
+
+| 现象 | 首查位置与处置 |
+| --- | --- |
+| 页面空白、手机仍显示旧版 | 看浏览器控制台和模块请求。核对 `site/index.html`、`app.js` 的版本化导入、`sw.js` 预缓存清单和缓存名、`manifest.webmanifest` 图标路径。发新版时同步递增相关版本。用新窗口比对，再关闭旧窗口重开 |
+| 界面、分类或复制异常 | 先查 `site/app.js` 路由和 `data.js` 的加载，再查 `brief.js`、`feeds.js`、`discover.js`。样式在 `styles.css`，问答在 `assistant.js`。模块清单见 [README](../README.md) |
+| 新闻变少、热搜或天气不变 | 查 `config.mjs` 与 `fetch.mjs` 的信源和日志，比较近期记录。确认是抓取失败、旧数据沿用还是过滤规则变化。译文按相同原文复用，见 `translation.mjs` |
+| 简报沿用旧版、空白或无日期 | 查 API 配置、响应格式和 `generateDigest`。失败时有有效旧版才可沿用，没有可读简报时首页会尝试热搜。还要检查模型返回的条目经过标题过滤后是否为空。若为空，自检报错，修复前保留最近有效简报及原日期，不能伪造当日内容 |
+| 跨日归档错位 | 检查 `archive.mjs`、`site/history/index.json` 和对应目录内的日期。北京时间 00:00 至 01:59 补跑的日榜可属于前一天，简报按生成日归档。用完整 Git 历史核验原件，`retro` 只补指定日期日榜 |
+| 工作流停滞或部署后仍是旧数据 | 分开查看抓取、校验、提交、上传和部署各步骤。推送冲突可能采用远端快照。核对分支、Pages 来源、权限和线上时间，再判断是否需要手动执行一次正常更新。勿反复触发付费调用 |
+
+## 发布、回退和备份
+
+- 做小范围修改并补回归测试。再跑 `node check.mjs`，预览后核对 `git diff --check` 和 `git diff --stat origin/main`。提交前重新获取 main，按文件检查差异，尤其留意自动更新的 `site/data/` 和 `site/history/`。改数据结构时同步核对所有消费者及旧数据兼容性。
+- 有发布授权时按分支规则合并。当前每次推送 main 都会触发抓取和部署，包括纯文档更新。检查任务、页面、数据时间及受影响功能后记录提交和结果。若只授权本地修改，就交付补丁并说明未上线。
+- 有问题时，从最新 main 新建修复分支。纯代码提交可用 `git revert <故障提交>` 生成反向提交。若混有数据或后续修改，先用 `git show <提交> -- <文件>` 定位，只反向修改出错部分。前端回退要再升缓存版本。复测后按原权限发布，禁止用旧整站覆盖新数据。Worker 需独立回退并复核。
+- 正常版本可用 `git archive --format=zip --output=../infodiff.zip HEAD` 备份源码和站点。需保留历史时另用 `git bundle create ../infodiff.bundle main`，先确认本地 main 已同步。如从备份恢复，可用 `git clone infodiff.bundle infodiff-restored`。压缩包与 bundle 不含托管平台的 Secrets、授权、定时任务或浏览器收藏，恢复发布前由所有者在新环境重新配置。
+- 网络或平台不可用时使用 `node serve.mjs` 阅读随附数据。抓取新内容需要联网，`node fetch.mjs` 会写入数据并可能调用收费 API，应在独立副本中按授权运行。迁移站点时核对 Worker 的 `DATA_BASE`、允许来源及 Pages 地址。

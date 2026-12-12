@@ -2,7 +2,7 @@
 
 一个**手机 + 电脑通用**的每日信息聚合看板:分类新闻 + 天气预报 + 全平台热搜,每天自动抓取更新,每条信息都带原文链接可溯源。
 
-[项目交接与复测说明](docs/HANDOFF.md) · [协作约定](docs/COLLABORATION.md)
+[DeepSeek 单独维护与恢复](docs/DEEPSEEK.md) · [项目交接与复测说明](docs/HANDOFF.md) · [协作约定](docs/COLLABORATION.md)
 
 ## 功能
 
@@ -49,11 +49,10 @@ infodiff/
 
 ## 本地预览
 
-使用 Node.js 18 或更新版本，仓库已包含数据时可直接预览。
+仓库已包含数据时可直接预览。建议用 Node.js 20 或更新版本进行完整自检，无需安装第三方依赖。
 
 ```bash
-node --test         # 运行本地测试，无需外部 API
-node validate.mjs   # 校验已有数据、图标与归档
+node check.mjs      # 数据校验、回归测试、单人接管演练和简报检查，无需 API 密钥
 node serve.mjs      # 启动预览, 打开 http://127.0.0.1:8787
 ```
 

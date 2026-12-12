@@ -9,13 +9,15 @@ const hot = {platforms:[{name:'测试榜', items:[{id:'h1', title:'热搜标题'
 const digest = {summary:'今日摘要', items:[]};
 
 // 所有请求均在内存中响应，无需网络或真实服务配置。
-async function run(t, body, data = {news, hot, digest}, path = 'explain') {
+async function run(t, body, data = {news, hot, digest}, path = 'explain',
+  services = {CUSTOM_BASE_URL:'https://model.invalid', CUSTOM_API_KEY:'mock'}) {
   const calls = [];
   let prompt;
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     const name = new URL(url).pathname.split('/').pop();
     calls.push(name);
     if (name === 'completions') {
+      if (services.DEEPSEEK_API_KEY) assert.equal(new URL(url).origin,'https://api.deepseek.com');
       prompt = JSON.parse(options.body).messages[1].content;
       return Response.json({choices:[{message:{content:'测试回答'}}]});
     }
@@ -27,10 +29,20 @@ async function run(t, body, data = {news, hot, digest}, path = 'explain') {
     method:'POST', headers:{Origin:'https://reader.invalid'}, body:JSON.stringify(body)
   });
   const response = await worker.fetch(request, {
-    ALLOW_ORIGIN:'https://reader.invalid', CUSTOM_BASE_URL:'https://model.invalid', CUSTOM_API_KEY:'mock'
+    ALLOW_ORIGIN:'https://reader.invalid', ...services
   });
   return {status:response.status, result:await response.json(), calls, prompt};
 }
+
+test('代理只配置 DeepSeek 时，自动模式仍能问答和详解', async t => {
+  const services = {DEEPSEEK_API_KEY:'offline-test'};
+  for (const [path,body] of [['chat',{question:'今日要点'}],['explain',{id:'n1'}]]) {
+    const {status,result} = await run(t,body,undefined,path,services);
+    assert.equal(status,200);
+    assert.deepEqual(result,{provider:'DeepSeek',answer:'测试回答'});
+    t.mock.restoreAll();
+  }
+});
 
 test('新闻命中后直接详解，跳过热搜和简报', async t => {
   const {status, result, calls, prompt} = await run(t, {id:'n1'}, {news});

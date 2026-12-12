@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-13 · 单人维护与阅读版 v8
+
+DeepSeek 独立接手时从 [单人维护手册](DEEPSEEK.md) 开始。先用 `node check.mjs` 验证本地副本，再核对线上数据和任务记录。只有协作助手离开时，无需更换运行中的服务或重新安装看板。
+
+- [阅读版 v8](https://github.com/wuge1481/infodiff/commit/e877773d261b58d2a7622a9bc02cd5d92f064268) 已完成 [抓取与 Pages 部署](https://github.com/wuge1481/infodiff/actions/runs/48960518974)。历史翻页、日期复制、收藏去重、热搜按需读取和译文复用已纳入测试。缓存版本为 v8。Worker 代码已入库，线上代理版本须单独核实。
+- 接管演练使用临时副本和模拟请求，覆盖仅有 DeepSeek、接口故障和无密钥情形。测试不检查真实 API 额度、DSH 巡查状态、GitHub 写入权限或手机安装。
+- 下方 v7 为历史记录。实际版本和分工以最新 main、Issues、PR 和所有者指示为准。
+
 ## 2026-12-12 · 阅读版 v7
 
 本次修复从 `46f347c` 开始。以最新 main、部署记录和 Issues 为准。工作分支为 `codex/repair-reader-v7`。

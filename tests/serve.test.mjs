@@ -1,6 +1,7 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { once } from "node:events";
+import { runInNewContext } from "node:vm";
 import { readFile } from "node:fs/promises";
 import { createPreviewServer } from "../serve.mjs";
 
@@ -14,6 +15,51 @@ before(async () => {
 after(() => {
   server.close();
   server.closeIdleConnections?.();
+});
+
+test("模拟 PWA 安装，核对入口、模块和图标都在预缓存内", async () => {
+  const sw = await (await fetch(base + "/sw.js")).text();
+  const events = {};
+  const files = new Map();
+  const self = {
+    registration: { scope: base + "/" },
+    addEventListener(name, fn) { events[name] = fn; },
+    skipWaiting() {},
+  };
+  const cache = {
+    async addAll(requests) {
+      for (const { url } of requests) {
+        assert.equal(new URL(url).origin, base);
+        const response = await fetch(url);
+        assert.equal(response.status, 200, url);
+        const body = await response.arrayBuffer();
+        assert.ok(body.byteLength, url);
+        files.set(url, new TextDecoder().decode(body));
+      }
+    }
+  };
+  let version;
+  const caches = { async open(key) { version = key.match(/-v(\d+)$/)?.[1]; return cache; } };
+  runInNewContext(sw, {self, caches, URL, Request});
+  let pending;
+  events.install({waitUntil(promise) { pending = promise; }});
+  await pending;
+  assert.ok(version, "缺少缓存版本");
+  const check = (path, parent) => {
+    const url = new URL(path, parent);
+    assert.ok(files.has(url.href), `未预缓存 ${url.href}`);
+    if (url.searchParams.has("v")) assert.equal(url.searchParams.get("v"), version, path);
+  };
+  const html = files.get(base + "/index.html");
+  assert.ok(html && html === files.get(base + "/"));
+  for (const [,path] of html.matchAll(/(?:href|src)=["'](\.\/[^"']+)["']/g)) check(path,base);
+  for (const [url,body] of files) {
+    if (new URL(url).pathname.endsWith(".js")) {
+      for (const [,path] of body.matchAll(/from\s+["'](\.\.?\/[^"']+)["']/g)) check(path,url);
+    } else if (new URL(url).pathname.endsWith(".webmanifest")) {
+      for (const icon of JSON.parse(body).icons) check(icon.src,url);
+    }
+  }
 });
 
 test("预览首页和带版本号的资源，HEAD 只发送响应头", async () => {
