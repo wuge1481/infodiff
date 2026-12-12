@@ -65,11 +65,12 @@ jobs:
                 echo "推送成功"
                 exit 0
               fi
-              echo "推送冲突, 第 ${i} 次重试…"
-              sleep 10
+              echo "第 ${i} 次冲突(并发运行的数据提交撞车): 放弃本地这份, 采用远端最新数据"
+              git rebase --abort 2>/dev/null || true
+              git reset --hard origin/main
+              echo "远端数据即为几分钟内的最新抓取, 本次运行结束"
+              exit 0
             done
-            echo "多次重试仍失败"
-            exit 1
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
