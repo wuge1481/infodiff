@@ -4,6 +4,7 @@
 // 产出: site/data/{meta,news,weather,hot}.json
 // 零依赖, 仅用 Node 原生 fetch (Node >= 18)
 // ============================================================
+import { beijingDate, boardDateAt, precedingDay, belongsTo, selectSnapshot } from "./archive.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync } from "node:fs";
@@ -50,7 +51,7 @@ async function fetchText(url, { timeoutMs = OPTIONS.fetchTimeoutMs, headers = {}
     const res = await fetch(url, {
       method, body, signal: ctrl.signal,
       headers: { "User-Agent": UA, Accept: "*/*", ...headers },
-      redirect: "follow",
+      redirect: headers.Authorization ? "error" : "follow",
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.text();
@@ -757,9 +758,15 @@ function addIds(newsCategories, hotPlatforms) {
 
 // ---------------- AI 调用(可切换任意 OpenAI 兼容端点, 服务商不绑定) ----------------
 function aiConfig() {
-  const base = String(process.env.AI_BASE_URL || "https://api.deepseek.com").replace(/\/$/, "");
-  const key = process.env.AI_API_KEY || process.env.DEEPSEEK_API_KEY || "";
-  const model = process.env.AI_MODEL || "deepseek-chat";
+  const deepseek = "https://api.deepseek.com";
+  const base = String(process.env.AI_BASE_URL || deepseek).trim().replace(/\/+$/, "");
+  const model = process.env.AI_MODEL || (base === deepseek ? "deepseek-chat" : "");
+  // 其他供应商必须使用独立配置，避免把原有 DeepSeek 密钥发送给自定义接口。
+  let key = process.env.AI_API_KEY || (base === deepseek ? process.env.DEEPSEEK_API_KEY : "") || "";
+  try {
+    const url = new URL(base);
+    if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash || !model) key = "";
+  } catch { key = ""; }
   return { base, key, model };
 }
 
@@ -917,16 +924,24 @@ function rebuildHistoryIndex(histDir) {
   return dates;
 }
 
-function archiveHistory(today) {
+function archiveHistory(today, snapshots) {
   const histDir = join(__dirname, "site", "history");
   mkdirSync(join(histDir, today), { recursive: true });
   for (const f of ["meta.json", "news.json", "hot.json", "weather.json", "digest.json", "daily.json"]) {
-    const src = join(DATA_DIR, f);
-    if (existsSync(src)) writeFileSync(join(histDir, today, f), readFileSync(src));
+    const target = join(histDir, today, f);
+    let prior;
+    try { if (existsSync(target)) prior = JSON.parse(readFileSync(target, "utf8")); }
+    catch { warn(`归档 ${today}/${f} 损坏，尝试恢复`); }
+    const chosen = selectSnapshot(today, f, snapshots[f] ?? readJson(f), prior, gitFileAt);
+    if (!chosen) {
+      warn(`缺少 ${today} 的 ${f}，跳过，避免错日写入`);
+    } else if (chosen !== prior) {
+      writeFileSync(target, JSON.stringify(chosen, null, 2));
+    }
   }
   const keep = new Set();
   for (let i = 0; i < 30; i++) {
-    keep.add(new Date(Date.now() - i * 86400000).toISOString().slice(0, 10));
+    keep.add(precedingDay(today, i));
   }
   for (const name of readdirSync(histDir)) {
     const p = join(histDir, name);
@@ -942,9 +957,9 @@ function backfillHistory(today) {
   try {
     const histDir = join(__dirname, "site", "history");
     mkdirSync(histDir, { recursive: true });
-    const since = "2026-12-04";
+    const since = [precedingDay(today, 29), "2026-12-04"].sort().at(-1);
     const dates = [];
-    for (let d = new Date(since + "T00:00:00Z"); ; d.setDate(d.getDate() + 1)) {
+    for (let d = new Date(since + "T00:00:00Z"); ; d.setUTCDate(d.getUTCDate() + 1)) {
       const ds = d.toISOString().slice(0, 10);
       if (ds >= today) break;
       dates.push(ds);
@@ -963,8 +978,7 @@ function backfillHistory(today) {
           const content = execSync(`git show "${sha}:site/data/${f}"`, { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
           const parsed = JSON.parse(content);
           // 校验内部日期与目录日期一致, 避免"当天没生成却沿用前一天"的张冠李戴
-          if ((f === "daily.json" || f === "digest.json") && parsed.date && parsed.date !== ds) continue;
-          if (f === "hot.json" && parsed.updatedAt && new Date(parsed.updatedAt).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" }) !== ds) continue;
+          if (!belongsTo(ds, f, parsed)) continue;
           mkdirSync(join(histDir, ds), { recursive: true });
           writeFileSync(target, content);
           filled++;
@@ -982,16 +996,17 @@ function gitFileAt(ds, file) {
   try {
     const sha = execSync(`git log --format=%H --before="${ds}T23:59:59+08:00" -1 -- site/data/${file}`, { encoding: "utf8" }).trim();
     if (!sha) return null;
-    return JSON.parse(execSync(`git show "${sha}:site/data/${file}"`, { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
+    const record = JSON.parse(execSync(`git show "${sha}:site/data/${file}"`, { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
+    return belongsTo(ds, file, record) ? record : null;
   } catch { return null; }
 }
 
 // 自愈: 为最近缺失的日期补生成总榜(定时任务漏跑时自动恢复)
-async function selfHealDailies() {
+async function selfHealDailies(boardDate) {
   const histDir = join(__dirname, "site", "history");
   const targets = [];
   for (let i = 1; i <= 3; i++) {
-    const d = new Date(Date.now() - i * 86400000).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+    const d = precedingDay(boardDate, i);
     if (!existsSync(join(histDir, d, "daily.json"))) targets.push(d);
   }
   for (const ds of targets) {
@@ -1015,14 +1030,13 @@ async function selfHealDailies() {
   }
 }
 
-async function generateWeekly() {
+async function generateWeekly(boardDate) {
   const cfg = aiConfig();
   if (!cfg.key) { warn("未配置 AI key, 跳过周榜生成"); return null; }
   const histDir = join(__dirname, "site", "history");
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
   const days = [];
   for (let i = 0; i < 7; i++) {
-    days.push(new Date(Date.now() - i * 86400000).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" }));
+    days.push(precedingDay(boardDate, i));
   }
   days.sort();
   const lines = [];
@@ -1100,11 +1114,11 @@ function collectMonthMaterial(histDir, yearMonth) {
   return { lines, evidenceMap };
 }
 
-async function generateMonthly() {
+async function generateMonthly(yearMonth) {
   const cfg = aiConfig();
   if (!cfg.key) { warn("未配置 AI key, 跳过月榜生成"); return null; }
   const histDir = join(__dirname, "site", "history");
-  const yearMonth = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 7);
+
   const { lines, evidenceMap } = collectMonthMaterial(histDir, yearMonth);
   if (lines.length < 5) { warn("月榜材料不足(本月归档尚少), 跳过"); return null; }
   const dataText = lines.slice(0, 150).join("\n");
@@ -1145,11 +1159,11 @@ async function generateMonthly() {
   return monthly;
 }
 
-async function generateThreads() {
+async function generateThreads(yearMonth) {
   const cfg = aiConfig();
   if (!cfg.key) { warn("未配置 AI key, 跳过事件脉络生成"); return null; }
   const histDir = join(__dirname, "site", "history");
-  const yearMonth = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 7);
+
   const { lines, evidenceMap } = collectMonthMaterial(histDir, yearMonth);
   if (lines.length < 5) { warn("脉络材料不足(本月归档尚少), 跳过"); return null; }
   const dataText = lines.slice(0, 150).join("\n");
@@ -1615,10 +1629,26 @@ async function main() {
   addIds(categories, platforms);
 
   log("== AI 解读 ==");
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+  const bjNow = new Date();
+  const today = beijingDate(bjNow);
+  const updatedAt = bjNow.toISOString();
+  const meta = {
+    updatedAt,
+    newsCount,
+    hotPlatforms: platforms.filter((p) => p.items.length).length,
+    translation: {
+      untranslated: (transStats.titleTotal - transStats.titleDone) + (transStats.summaryTotal - transStats.summaryDone),
+    },
+    generatedBy: "fetch.mjs",
+  };
+
+  const snapshots = {
+    "news.json": {updatedAt, categories}, "hot.json": {updatedAt, platforms},
+    "weather.json": weather, "meta.json": meta,
+  };
   const fp = digestFingerprint(categories, platforms);
   const oldDigest = readJson("digest.json");
-  const reuse = oldDigest && !oldDigest.stale && oldDigest.fingerprint === fp && oldDigest.items?.length;
+  const reuse = oldDigest && oldDigest.date === today && !oldDigest.stale && oldDigest.fingerprint === fp && oldDigest.items?.length;
   if (reuse) {
     log(`内容指纹未变 (${fp}), 复用已有解读`);
   } else {
@@ -1641,10 +1671,9 @@ async function main() {
   }
 
   log("== 每日总榜 ==");
-  const bjNow = new Date();
   const bjHour = parseInt(bjNow.toLocaleString("en-GB", { timeZone: "Asia/Shanghai", hour: "2-digit", hour12: false }), 10);
   // 榜单归属日期: 凌晨 0-1 点的运行归属前一天(覆盖定时任务延迟)
-  const boardDate = new Date(bjNow.getTime() - 2 * 3600000).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+  const boardDate = boardDateAt(bjNow);
   const inNightly = process.env.FORCE_NIGHTLY === "true" || bjHour >= 21 || bjHour <= 1;
 
   // 每次运行都回填缺失日期(自愈, 不依赖夜间窗口)
@@ -1674,19 +1703,23 @@ async function main() {
   }
 
   // 自愈: 补生成最近缺失日期的总榜(每次运行都检查)
-  await selfHealDailies();
+  await selfHealDailies(boardDate);
 
   if (inNightly) {
     const oldDaily = readJson("daily.json");
-    if (oldDaily && oldDaily.date === boardDate && oldDaily.fingerprint === fp) {
+    const late = today !== boardDate;
+    if (belongsTo(boardDate, "daily.json", oldDaily) && (late || oldDaily.fingerprint === fp)) {
       log("今日总榜已生成且数据未变, 跳过");
     } else {
       try {
-        const dl = await generateDaily(categories, platforms);
+        const sourceNews = late ? gitFileAt(boardDate, "news.json")?.categories : categories;
+        const sourceHot = late ? gitFileAt(boardDate, "hot.json")?.platforms : platforms;
+        if (!sourceNews || !sourceHot) throw new Error("补跑时缺少对应日期的新闻或热搜");
+        const dl = await generateDaily(sourceNews, sourceHot);
         if (dl) {
           dl.date = boardDate;
           dl.updatedAt = new Date().toISOString();
-          dl.fingerprint = fp;
+          dl.fingerprint = late ? digestFingerprint(sourceNews, sourceHot) : fp;
           dl.stale = false;
           writeFileSync(join(DATA_DIR, "daily.json"), JSON.stringify(dl, null, 2));
           log(`每日总榜已生成 (${dl.items.length} 个事件)`);
@@ -1705,7 +1738,7 @@ async function main() {
     }
 
     // 归档今天(回填已在每次运行时执行), 再生成周榜(让周榜看到完整一周材料)
-    archiveHistory(boardDate);
+    archiveHistory(boardDate, snapshots);
 
     // 周榜: 每晚随日榜滚动更新(覆盖近 7 天)
     const oldWeekly = readJson("weekly.json");
@@ -1713,7 +1746,7 @@ async function main() {
       log("周榜今日已生成, 跳过");
     } else {
       try {
-        const wk = await generateWeekly();
+        const wk = await generateWeekly(boardDate);
         if (wk) {
           wk.weekEnd = boardDate;
           wk.updatedAt = new Date().toISOString();
@@ -1735,13 +1768,13 @@ async function main() {
     }
 
     // 月榜(当月滚动, 每天夜间更新一次)
-    const yearMonth = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 7);
+    const yearMonth = boardDate.slice(0, 7);
     const oldMonthly = readJson("monthly.json");
     if (oldMonthly && oldMonthly.month === yearMonth && oldMonthly.updatedDay === boardDate && !oldMonthly.stale) {
       log("月榜今日已生成, 跳过");
     } else {
       try {
-        const mo = await generateMonthly();
+        const mo = await generateMonthly(yearMonth);
         if (mo) {
           mo.month = yearMonth;
           mo.updatedDay = boardDate;
@@ -1769,7 +1802,7 @@ async function main() {
       log("事件脉络今日已生成, 跳过");
     } else {
       try {
-        const th = await generateThreads();
+        const th = await generateThreads(yearMonth);
         if (th) {
           th.month = yearMonth;
           th.updatedDay = boardDate;
@@ -1842,21 +1875,10 @@ async function main() {
     }
   }
 
-  const updatedAt = new Date().toISOString();
-  const meta = {
-    updatedAt,
-    newsCount,
-    hotPlatforms: platforms.filter((p) => p.items.length).length,
-    translation: {
-      untranslated: (transStats.titleTotal - transStats.titleDone) + (transStats.summaryTotal - transStats.summaryDone),
-    },
-    generatedBy: "fetch.mjs",
-  };
-
   writeFileSync(join(DATA_DIR, "meta.json"), JSON.stringify(meta, null, 2));
-  writeFileSync(join(DATA_DIR, "news.json"), JSON.stringify({ updatedAt, categories }, null, 2));
+  writeFileSync(join(DATA_DIR, "news.json"), JSON.stringify(snapshots["news.json"], null, 2));
   writeFileSync(join(DATA_DIR, "weather.json"), JSON.stringify(weather, null, 2));
-  writeFileSync(join(DATA_DIR, "hot.json"), JSON.stringify({ updatedAt, platforms }, null, 2));
+  writeFileSync(join(DATA_DIR, "hot.json"), JSON.stringify(snapshots["hot.json"], null, 2));
 
   log(`完成, 耗时 ${((Date.now() - t0) / 1000).toFixed(1)}s: 新闻 ${newsCount} 条, 热搜 ${meta.hotPlatforms} 平台, 天气 ${weather.cities.length} 城`);
 }

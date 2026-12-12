@@ -1,6 +1,6 @@
 // 数据校验: 抓取结果写入前/后检查 schema 完整性, 防止脏数据破坏前端
 // 用法: node validate.mjs   (退出码 0=通过, 1=失败)
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -63,6 +63,32 @@ if (hot && Array.isArray(hot.platforms)) {
   }
 } else if (hot) {
   errors.push("hot.platforms 缺失或非数组");
+}
+
+// HTTP 200 仍可能是空文件。检查 PNG 文件头、像素尺寸、图像数据和结束符。
+for (const side of [192, 512]) {
+  const name = `icon-${side}.png`;
+  try {
+    const png = readFileSync(join(__dirname, "site", "icons", name));
+    check(png.length > 45 && png.toString("hex", 0, 8) === "89504e470d0a1a0a"
+      && png.toString("ascii", 12, 16) === "IHDR" && png.readUInt32BE(16) === side
+      && png.readUInt32BE(20) === side && png.includes("IDAT")
+      && png.toString("ascii", -8 + png.length, png.length - 4) === "IEND", `${name} 无效或尺寸不符`);
+  } catch { errors.push(`${name} 不可读`); }
+}
+
+const historyDir = join(__dirname,"site","history");
+if (existsSync(historyDir)) {
+  for (const day of readdirSync(historyDir).filter(s=>/^\d{4}-\d\d-\d\d$/.test(s))) {
+    for (const name of ["daily.json", "digest.json"]) {
+      const file = join(historyDir,day,name);
+      if (!existsSync(file)) continue;
+      try {
+        const data = JSON.parse(readFileSync(file,"utf8"));
+        check(data.date === day, `${day}/${name} 内部日期 ${data.date} 与目录不符`);
+      } catch { errors.push(`${day}/${name} 读取失败`); }
+    }
+  }
 }
 
 if (errors.length) {

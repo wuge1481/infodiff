@@ -7,7 +7,8 @@
   <meta name="description" content="每日信息差看板，汇集分类新闻、跨平台热搜、事件脉络、AI 简报和本地天气。">
   <title>每日信息差看板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%234359ee%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M8%2012%2024%207v6L8%2018zm0%209%2024-8v6L8%2027zm0%209%2017-6v6L11%2035z%22%2F%3E%3C%2Fsvg%3E">
-  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="manifest" href="./manifest.webmanifest?v=7">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=7">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="信息差">
   <script>
@@ -16,7 +17,7 @@
       document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
   <a class="skip" href="#main" id="skipLink">跳到正文</a>
@@ -73,10 +74,21 @@
         </select>
       </label>
       <h3>问答服务</h3>
-      <p class="note">默认在本机检索。填写代理后，问题或新闻编号会发送至该地址。代理不可用时，若已填密钥，则向 DeepSeek 发送问题和相关材料。</p>
-      <label>代理地址（可选）<input id="worker" type="url" placeholder="https://example.workers.dev" autocomplete="off"></label>
-      <label>DeepSeek API 密钥（可选）<input id="key" type="password" placeholder="留空使用本机检索或代理" autocomplete="off"></label>
-      <p class="note">密钥保存在此浏览器，清空后保存即可删除。请勿在公用设备上填写。</p>
+      <label>问答和新闻详解使用
+        <select id="connection">
+          <option value="local">本机检索</option>
+          <option value="worker">Worker 代理</option>
+          <option value="deepseek">DeepSeek 直连</option>
+          <option value="gemini">Gemini 直连</option>
+          <option value="custom">其他 OpenAI 兼容接口</option>
+        </select>
+      </label>
+      <label hidden>代理地址<input id="worker" type="url" placeholder="https://example.workers.dev" autocomplete="off"></label>
+      <label hidden>接口根地址<input id="endpoint" type="url" placeholder="https://example.com/v1" autocomplete="off"></label>
+      <label hidden>模型名称<input id="model" maxlength="150" placeholder="填写供应商提供的模型 ID" autocomplete="off"></label>
+      <label hidden>API 密钥<input id="key" type="password" placeholder="仅本页使用，刷新后失效" autocomplete="off"></label>
+      <p class="note" id="serviceHint"></p>
+      <label hidden><input type="checkbox" id="forgetKey" style="width:auto;justify-self:start">删除旧版保存在本机的 DeepSeek 密钥</label>
       <button class="solid">保存设置</button>
     </form>
   </dialog>
@@ -86,6 +98,6 @@
     <a id="detailLink" class="solid" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
   </dialog>
   <div id="toast" role="status" hidden></div>
-  <script type="module" src="./app.js?v=6"></script>
+  <script type="module" src="./app.js?v=7"></script>
 </body>
 </html>

@@ -1,0 +1,31 @@
+# 每日信息差 · 项目交接
+
+[线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
+
+## 2026-12-12 · 阅读版 v7
+
+本次修复从 `46f347c` 开始。以最新 main、部署记录和 Issues 为准。工作分支为 `codex/repair-reader-v7`。
+
+| 位置 | 修改与验收重点 |
+| --- | --- |
+| `site/icons/` | 从 `6d9d197e` 恢复原始 192 和 512 像素 PNG。检查图片非空、尺寸和安装后的图标。 |
+| `site/history/` | 12 月 7 日简报取自 `42b5e72d`，11 日取自 `0d615bba`。两份均为当日在 Git 中留存的真实简报。日榜单独保留。 |
+| `archive.mjs`、`fetch.mjs` | 简报按生成日期归档。北京时间 00:00 至 01:59 补跑的榜单归前一天。校验候选数据日期，避免错日覆盖。跨月按榜单日期取月份。 |
+| `validate.mjs`、`tests/archive.test.mjs` | 检查 PNG 头、尺寸、非空数据和归档内容日期。回归测试覆盖凌晨、跨年和缺失数据。 |
+| `site/assistant.js`、`site/index.html` | 问答和详情采用同一服务选择。支持本机检索、现有代理、DeepSeek、Gemini、其他 OpenAI 兼容地址。失败时只展示本地材料。 |
+| `site/sw.js`、`site/manifest.webmanifest` | 缓存与图标链接使用 v7。 |
+
+## 接手时优先检查
+
+1. 检查 GitHub Actions 最近一次的 update 和 deploy 结果，核对 `site/data/meta.json` 的时间。数据由定时任务生成，交接后可能继续变化。
+2. 手机窄屏打开日夜主题，切换速览、摘要、深读。打开 12 月 7 日和 11 日的历史解读，按分类复制后核对内容与日期。
+3. 本机检索、问答和新闻详解应可用。使用模拟请求检查服务选择、跨域错误与密钥隔离。实际调用需要目标供应商的 API 权限。真机安装和真实供应商联调应分别记录。
+4. 审查时列出可复现步骤、预期和实际结果，再安排改动。避免重复提交已合并的文件。
+
+## 三类 AI 使用场景
+
+- **协作审阅**。Codex 读取当前仓库和这份说明。Gemini 网页端可通过“添加文件 → 更多上传选项 → 导入代码”导入仓库。导入时拿到的是快照，后续提交需要重新导入。若无法读取 Issues，可由用户附上对应技术摘要。
+- **页面问答**。设置中选择服务。直连要用相应 API 密钥，新增密钥只存于当前页面内存，刷新后回到本机检索。旧版保存在浏览器中的 DeepSeek 密钥可勾选删除。首选自己维护的代理，尤其是服务端不接受浏览器跨域请求时。Worker 可沿用 `CUSTOM_BASE_URL`、`CUSTOM_MODEL` 和 `CUSTOM_API_KEY`。
+- **定时生成**。GitHub Actions 继续使用现有 Secrets。更换供应商需配套设置 `AI_BASE_URL`、`AI_MODEL`、`AI_API_KEY`。只改变浏览器设置不会改变全站生成任务。自定义端点缺少独立密钥时不会借用 DeepSeek 密钥。
+
+本次没有开通新的付费服务，没有把 API 凭据放入代码，也未修改部署频率。不要将任何人的会员登录信息作为 API 凭据。
