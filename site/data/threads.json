@@ -1,11 +1,11 @@
 {
-  "summary": "本月总榜呈现多条跨日延续线索：AI安全与加密算法争议从谷歌证书淘汰延伸至OpenAI与Anthropic联合声明及模型撤回；纽约华人厨师遇害案由个案发酵为华人社区安全与政治议题；珠海航展、字节AI组织调整、顺丰到付乱象等亦持续跟踪。",
+  "summary": "本月总榜呈现三条主线：AI模型能力跃升与加密安全争议相互交织，从P-256证书淘汰传闻到OpenAI与Anthropic联合声明，再到GPT-6.3发布；中央经济政策从政治局会议到中央经济工作会议持续定调，并延伸至对外开放新提法；纽约华人厨师遇害案与沈海高速隧道火灾等社会安全事件跨日发酵。此外，珠海航展、国防部涉台表态、顺丰到付乱象、字节AI组织调整等构成多条独立线索。",
   "threads": [
     {
-      "title": "AI安全与加密算法争议",
+      "title": "AI模型突破与加密安全争议",
       "category": "科技/AI",
       "importance": 92,
-      "development": "从谷歌淘汰P-256 CA证书引发AI攻破加密猜测开始，OpenAI与Anthropic联合声明称新模型发现互联网加密算法底层数学弱点，随后被曝叫停密码学研究并撤回最强模型，同期GPT-6.3、MiniMax、Gemini 4等模型密集突破，安全争议贯穿全月。",
+      "development": "从谷歌淘汰P-256 CA证书引发AI攻破加密猜测，到OpenAI与Anthropic联合声明称新模型发现互联网加密算法底层数学弱点，再到被曝叫停密码学研究并撤回最强模型，AI安全争议持续升级。同期GPT-6.3灰测流出、MiniMax开源模型刷新纪录、Gemini 4被称攻破数论难题，最终GPT-6.3 Astra正式发布，形成能力突破与安全风险并行的主线。",
       "events": [
         {
           "date": "2026-12-05",
@@ -22,28 +22,79 @@
         {
           "date": "2026-12-08",
           "topic": "AI模型密集突破与安全争议"
+        },
+        {
+          "date": "2026-12-12",
+          "topic": "GPT-6.3 Astra发布，AI模型竞争再升级"
         }
       ],
       "sources": [
         {
-          "title": "如何看待黄仁勋年薪被降至 1 美元，28 财年结束前无奖金？为啥英伟达给 4 名高管发巨额奖励却给黄仁勋降薪？",
+          "title": "B 站因电诈问题被约谈，被指反诈主体责任落实不力、涉诈风险持续外溢，什么情况？诈骗分子是如何实施诈骗的？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114269359904519905"
+          "url": "https://www.zhihu.com/question/2114786999534215368"
         },
         {
-          "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+          "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
           "source": "Hacker News",
-          "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
         },
         {
-          "title": "8点1氪丨英伟达将黄仁勋年薪降至1美元；顺丰回应部分网点配合发货骗局；Lululemon宣布退出鞋类业务并裁员",
+          "title": "9点1氪丨苹果推出托管式分期购iPhone机制，逾期未还款手机将受限；OpenAI或于2027年初IPO；B站因电诈问题被约谈",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4105648910255619"
+          "url": "https://www.36kr.com/p/4108550207473416"
         },
         {
-          "title": "顺丰回应“被曝明知骗局仍配合发货”：涉事人员全部停职配合调查，将在全网开展专项排查",
+          "title": "B站公布“AI 大肥鱼”智能体账号治理公告：已处置约 400 万 + 评论、2 万个账号被禁言",
           "source": "IT之家",
-          "url": "https://m.ithome.com/html/1039490.htm"
+          "url": "https://m.ithome.com/html/1040787.htm"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "中央经济政策定调与落地",
+      "category": "财经/市场",
+      "importance": 88,
+      "development": "中央政治局会议率先定调明年经济工作与货币政策，释放稳房稳股信号；随后政治局会议进一步明确2027年经济工作把扩大内需和就业优先摆在突出位置。中央经济工作会议后国常会部署贯彻落实，多平台解读明年经济工作与对外开放新提法，形成完整的政策传导链条。",
+      "events": [
+        {
+          "date": "2026-12-07",
+          "topic": "中央政治局会议定调明年经济与货币政策"
+        },
+        {
+          "date": "2026-12-08",
+          "topic": "政治局会议定调2027年经济工作与楼市"
+        },
+        {
+          "date": "2026-12-11",
+          "topic": "中央经济工作会议后政策密集落地：国常会部署、明年经济工作定调"
+        },
+        {
+          "date": "2026-12-12",
+          "topic": "2027年经济定调与对外开放新提法"
+        }
+      ],
+      "sources": [
+        {
+          "title": "电影《狂徒末路》剧组违规调用警力",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%94%B5%E5%BD%B1%E3%80%8A%E7%8B%82%E5%BE%92%E6%9C%AB%E8%B7%AF%E3%80%8B%E5%89%A7%E7%BB%84%E8%BF%9D%E8%A7%84%E8%B0%83%E7%94%A8%E8%AD%A6%E5%8A%9B&sa=fyb_news"
+        },
+        {
+          "title": "电影《狂徒末路》剧组违规调用警力，公安部新闻传媒中心严正声明",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261212A09GA000"
+        },
+        {
+          "title": "B 站因电诈问题被约谈，被指反诈主体责任落实不力、涉诈风险持续外溢，什么情况？诈骗分子是如何实施诈骗的？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114786999534215368"
+        },
+        {
+          "title": "电影《狂徒末路》剧组违规调用警力",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7718249305877856818/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718249305877856818%22%2C%22hot_board_impr_id%22%3A%2220261212180045307809C93E4EE10E5F83%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%94%B5%E5%BD%B1%E3%80%8A%E7%8B%82%E5%BE%92%E6%9C%AB%E8%B7%AF%E3%80%8B%E5%89%A7%E7%BB%84%E8%BF%9D%E8%A7%84%E8%B0%83%E7%94%A8%E8%AD%A6%E5%8A%9B%22%7D&rank=&style_id=40132&topic_id=7718249305877856818"
         }
       ],
       "insufficient": false
@@ -51,8 +102,8 @@
     {
       "title": "纽约华人厨师遇害案发酵",
       "category": "社会/民生",
-      "importance": 88,
-      "development": "42岁华人厨师在纽约地铁被未成年人围殴身亡，案件从嫌疑人指控升级为谋杀罪，到量刑争议、名人发声捐款、华人社区集会悼念，并延伸至在美华人安全自保讨论与政治反应。",
+      "importance": 82,
+      "development": "42岁华人厨师在纽约地铁被未成年人围殴踩踏身亡，嫌疑人母亲称其女仅轻踢受害者引发争议。此后案件持续发酵，12岁男孩量刑表述、法官言论引发众怒，吴彦祖、杨紫琼等发声捐款，捐款超630万美元，马斯克称将捐款，美众院议员集体默哀，并延伸至在美华人安全议题讨论。",
       "events": [
         {
           "date": "2026-12-05",
@@ -77,33 +128,72 @@
       ],
       "sources": [
         {
-          "title": "美联储加息落地金价跳水",
+          "title": "中国经济主动背后的三大趋势",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E4%B8%BB%E5%8A%A8%E8%83%8C%E5%90%8E%E7%9A%84%E4%B8%89%E5%A4%A7%E8%B6%8B%E5%8A%BF"
         },
         {
-          "title": "顺丰道歉：涉事人员全部停职",
+          "title": "电影《狂徒末路》剧组违规调用警力",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E7%94%B5%E5%BD%B1%E3%80%8A%E7%8B%82%E5%BE%92%E6%9C%AB%E8%B7%AF%E3%80%8B%E5%89%A7%E7%BB%84%E8%BF%9D%E8%A7%84%E8%B0%83%E7%94%A8%E8%AD%A6%E5%8A%9B&sa=fyb_news"
         },
         {
-          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
+          "title": "塞尔维亚一军工厂爆炸：700多人死伤，“像电影里原子弹爆炸”",
           "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
+          "url": "https://www.163.com/dy/article/LDVDRDFB0514R9P4.html"
         },
         {
-          "title": "顺丰发布涉事订单初步核查结果",
+          "title": "江西省委宣传部原部长被查",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A1%BA%E4%B8%B0%E5%8F%91%E5%B8%83%E6%B6%89%E4%BA%8B%E8%AE%A2%E5%8D%95%E5%88%9D%E6%AD%A5%E6%A0%B8%E6%9F%A5%E7%BB%93%E6%9E%9C&rankType=1"
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B1%9F%E8%A5%BF%E7%9C%81%E5%A7%94%E5%AE%A3%E4%BC%A0%E9%83%A8%E5%8E%9F%E9%83%A8%E9%95%BF%E8%A2%AB%E6%9F%A5&rankType=1"
         }
       ],
       "insufficient": false
     },
     {
-      "title": "珠海航展与海军新装备亮相",
+      "title": "沈海高速隧道火灾事故",
+      "category": "社会/民生",
+      "importance": 78,
+      "development": "沈海高速宁德福鼎段隧道内发生交通事故并起火，已致26人死亡，货车司机在车头撤离后留下起火挂车并被控制，现场监控画面曝光。次日事故细节进一步披露，吉坑隧道货车车轮起火引燃车载编织袋产生大量浓烟，亲历大巴司机发声，有司机逃离现场引发争议。",
+      "events": [
+        {
+          "date": "2026-12-05",
+          "topic": "沈海高速宁德福鼎隧道火灾致26人死亡"
+        },
+        {
+          "date": "2026-12-06",
+          "topic": "沈海高速吉坑隧道火灾致26人死亡"
+        }
+      ],
+      "sources": [
+        {
+          "title": "中国经济主动背后的三大趋势",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E4%B8%BB%E5%8A%A8%E8%83%8C%E5%90%8E%E7%9A%84%E4%B8%89%E5%A4%A7%E8%B6%8B%E5%8A%BF"
+        },
+        {
+          "title": "电影《狂徒末路》剧组违规调用警力",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%94%B5%E5%BD%B1%E3%80%8A%E7%8B%82%E5%BE%92%E6%9C%AB%E8%B7%AF%E3%80%8B%E5%89%A7%E7%BB%84%E8%BF%9D%E8%A7%84%E8%B0%83%E7%94%A8%E8%AD%A6%E5%8A%9B&sa=fyb_news"
+        },
+        {
+          "title": "B 站因电诈问题被约谈，被指反诈主体责任落实不力、涉诈风险持续外溢，什么情况？诈骗分子是如何实施诈骗的？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114786999534215368"
+        },
+        {
+          "title": "塞尔维亚一军工厂爆炸：700多人死伤，“像电影里原子弹爆炸”",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDVDRDFB0514R9P4.html"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "珠海航展与国防装备亮相",
       "category": "军事/安全",
-      "importance": 82,
-      "development": "珠海航展从40国军方代表齐聚、四川舰做好入列准备，到歼10女飞行员纪念与大国重器亮相，再到歼-35A与无人作战系统密集首展首飞，装备展示与军事话题持续霸榜。",
+      "importance": 76,
+      "development": "40国军方代表齐聚珠海航展，中国展示月壤样品、国产枪支与'南天门计划'科幻战机，四川舰被报道做好入列准备。航展话题持续霸榜，天山发动机首次亮相引发涡扇15猜测，福建舰航母三件套通场，C919签下210架订单，歼-35A与无人作战系统密集首展首飞。",
       "events": [
         {
           "date": "2026-12-06",
@@ -120,24 +210,106 @@
       ],
       "sources": [
         {
-          "title": "美联储加息落地金价跳水",
+          "title": "中国经济主动背后的三大趋势",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E4%B8%BB%E5%8A%A8%E8%83%8C%E5%90%8E%E7%9A%84%E4%B8%89%E5%A4%A7%E8%B6%8B%E5%8A%BF"
         },
         {
-          "title": "顺丰发布涉事订单初步核查结果",
+          "title": "江西省委宣传部原部长被查",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A1%BA%E4%B8%B0%E5%8F%91%E5%B8%83%E6%B6%89%E4%BA%8B%E8%AE%A2%E5%8D%95%E5%88%9D%E6%AD%A5%E6%A0%B8%E6%9F%A5%E7%BB%93%E6%9E%9C&rankType=1"
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B1%9F%E8%A5%BF%E7%9C%81%E5%A7%94%E5%AE%A3%E4%BC%A0%E9%83%A8%E5%8E%9F%E9%83%A8%E9%95%BF%E8%A2%AB%E6%9F%A5&rankType=1"
         },
         {
-          "title": "我军无人自主排首秀",
+          "title": "塞尔维亚爆炸致700多人受伤",
           "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E6%88%91%E5%86%9B%E6%97%A0%E4%BA%BA%E8%87%AA%E4%B8%BB%E6%8E%92%E9%A6%96%E7%A7%80"
+          "url": "https://search.bilibili.com/all?keyword=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E8%87%B4700%E5%A4%9A%E4%BA%BA%E5%8F%97%E4%BC%A4"
         },
         {
-          "title": "歼-35A亮相 解说激动到破音",
+          "title": "电影《狂徒末路》剧组违规调用警力",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716626913883635738/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716626913883635738%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%BC-35A%E4%BA%AE%E7%9B%B8+%E8%A7%A3%E8%AF%B4%E6%BF%80%E5%8A%A8%E5%88%B0%E7%A0%B4%E9%9F%B3%22%7D&rank=&style_id=40132&topic_id=7716626913883635738"
+          "url": "https://www.toutiao.com/trending/7718249305877856818/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718249305877856818%22%2C%22hot_board_impr_id%22%3A%2220261212180045307809C93E4EE10E5F83%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%94%B5%E5%BD%B1%E3%80%8A%E7%8B%82%E5%BE%92%E6%9C%AB%E8%B7%AF%E3%80%8B%E5%89%A7%E7%BB%84%E8%BF%9D%E8%A7%84%E8%B0%83%E7%94%A8%E8%AD%A6%E5%8A%9B%22%7D&rank=&style_id=40132&topic_id=7718249305877856818"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "国防部涉台表态与外部安全回应",
+      "category": "国际/时政",
+      "importance": 74,
+      "development": "国防部就美方称大陆要求解放军2027年具备攻台能力、美方称中方在太空使用武器等议题作出回应，反对渲染'中国太空威胁'。次日国防部再次回应'2027年攻台'说法，国台办同步就台陆委会'未统先治'等表态，外交部亦就美国《国防授权法案》涉华内容连续发声。",
+      "events": [
+        {
+          "date": "2026-12-08",
+          "topic": "国防部回应涉台、涉太空等军事议题"
+        },
+        {
+          "date": "2026-12-09",
+          "topic": "国防部回应'2027年攻台'说法，国台办同步就两岸议题表态"
+        },
+        {
+          "date": "2026-12-09",
+          "topic": "外交部就美国《国防授权法案》涉华内容、AI与情报问题连续表态"
+        }
+      ],
+      "sources": [
+        {
+          "title": "江西省委宣传部原部长被查",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B1%9F%E8%A5%BF%E7%9C%81%E5%A7%94%E5%AE%A3%E4%BC%A0%E9%83%A8%E5%8E%9F%E9%83%A8%E9%95%BF%E8%A2%AB%E6%9F%A5&rankType=1"
+        },
+        {
+          "title": "塞尔维亚一军工厂爆炸：700多人死伤，“像电影里原子弹爆炸”",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDVDRDFB0514R9P4.html"
+        },
+        {
+          "title": "黄仁勋，明年底前离职概率下降至42%。 预测平台Polymarket数据显示，在英伟达提交10-Q季度报告后至目前，黄仁勋在2027年12月31日前离职英伟达的概率已从50%下降至42%。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304070.html"
+        },
+        {
+          "title": "外交部：坚决反对美国国会借《国防授权法案》夹带涉华消极内容 - 东方财富网",
+          "source": "社会学科/国际冲突 / 地缘 / 国防",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1peDdVVWo2eDJXanpyMW44ZFVvVnVHckFSR1pZRkpSRjFWVU12U183WlBkU1o0dGRyNGt3aUpkSTdsSTVPYXpCcVlpTVdUbFJKaWRYLW14UmNaQ3l3WDNJZw?oc=5"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "顺丰到付骗局调查与整改",
+      "category": "社会/民生",
+      "importance": 68,
+      "development": "媒体曝光85岁老人半年收107个到付快递、4万多元养老钱几乎耗尽，调查指顺丰明知骗局仍配合发货、寄件信息可随意填写，多部门介入。顺丰随后回应称涉事人员全部停职配合调查，并将在全网开展专项排查，此前已发布初步核查结果并道歉。",
+      "events": [
+        {
+          "date": "2026-12-09",
+          "topic": "顺丰'货到付款'乱象被调查，多部门介入"
+        },
+        {
+          "date": "2026-12-10",
+          "topic": "顺丰回应'配合发货骗局'：涉事人员全部停职"
+        }
+      ],
+      "sources": [
+        {
+          "title": "中国经济主动背后的三大趋势",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E4%B8%BB%E5%8A%A8%E8%83%8C%E5%90%8E%E7%9A%84%E4%B8%89%E5%A4%A7%E8%B6%8B%E5%8A%BF"
+        },
+        {
+          "title": "黄仁勋，明年底前离职概率下降至42%。 预测平台Polymarket数据显示，在英伟达提交10-Q季度报告后至目前，黄仁勋在2027年12月31日前离职英伟达的概率已从50%下降至42%。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304070.html"
+        },
+        {
+          "title": "电影《狂徒末路》剧组违规调用警力",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%94%B5%E5%BD%B1%E3%80%8A%E7%8B%82%E5%BE%92%E6%9C%AB%E8%B7%AF%E3%80%8B%E5%89%A7%E7%BB%84%E8%BF%9D%E8%A7%84%E8%B0%83%E7%94%A8%E8%AD%A6%E5%8A%9B&sa=fyb_news"
+        },
+        {
+          "title": "江西省委宣传部原部长被查",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B1%9F%E8%A5%BF%E7%9C%81%E5%A7%94%E5%AE%A3%E4%BC%A0%E9%83%A8%E5%8E%9F%E9%83%A8%E9%95%BF%E8%A2%AB%E6%9F%A5&rankType=1"
         }
       ],
       "insufficient": false
@@ -145,8 +317,8 @@
     {
       "title": "字节跳动组织调整押注AI",
       "category": "科技/AI",
-      "importance": 80,
-      "development": "字节内部全员信与组织巨震消息热传，CEO出任大模型负责人，调整被解读为打破AI部门墙、指向“在AI上必须要赢”，随后张一鸣被指重仓，AI成为核心战场。",
+      "importance": 66,
+      "development": "字节内部全员信与组织巨震消息热传，报道称CEO任大模型负责人，调整指向'在AI上必须要赢'。次日更多细节披露，梁汝波内部信被解读为打破AI部门墙，张一鸣被指2800亿重仓，全面押注AI成为核心战场。",
       "events": [
         {
           "date": "2026-12-09",
@@ -159,14 +331,14 @@
       ],
       "sources": [
         {
-          "title": "美联储加息落地金价跳水",
+          "title": "中国经济主动背后的三大趋势",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E4%B8%BB%E5%8A%A8%E8%83%8C%E5%90%8E%E7%9A%84%E4%B8%89%E5%A4%A7%E8%B6%8B%E5%8A%BF"
         },
         {
-          "title": "8点1氪丨英伟达将黄仁勋年薪降至1美元；顺丰回应部分网点配合发货骗局；Lululemon宣布退出鞋类业务并裁员",
+          "title": "9点1氪丨苹果推出托管式分期购iPhone机制，逾期未还款手机将受限；OpenAI或于2027年初IPO；B站因电诈问题被约谈",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4105648910255619"
+          "url": "https://www.36kr.com/p/4108550207473416"
         },
         {
           "title": "字节组织调整，CEO 任大模型负责人；国内首推智驾险，覆盖小米理想赛力斯等公司；卢伟冰谈小米 18 定价，肯定高过 4899｜极客早知道",
@@ -175,166 +347,10 @@
         }
       ],
       "insufficient": false
-    },
-    {
-      "title": "中央政治局会议定调经济与楼市",
-      "category": "财经/市场",
-      "importance": 78,
-      "development": "中央政治局会议定调明年经济工作，释放稳房稳股信号并明确货币政策取向，随后进一步定调2027年经济工作，强调扩大内需与就业优先，楼市与高频词话题持续跟进。",
-      "events": [
-        {
-          "date": "2026-12-07",
-          "topic": "中央政治局会议定调明年经济与货币政策"
-        },
-        {
-          "date": "2026-12-08",
-          "topic": "政治局会议定调2027年经济工作与楼市"
-        }
-      ],
-      "sources": [
-        {
-          "title": "顺丰道歉：涉事人员全部停职",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
-        },
-        {
-          "title": "6组数据，看懂2026中国经济新态势",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261208A09B5S00"
-        },
-        {
-          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
-        },
-        {
-          "title": "如何看待黄仁勋年薪被降至 1 美元，28 财年结束前无奖金？为啥英伟达给 4 名高管发巨额奖励却给黄仁勋降薪？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114269359904519905"
-        }
-      ],
-      "insufficient": false
-    },
-    {
-      "title": "顺丰到付快递乱象调查",
-      "category": "社会/民生",
-      "importance": 72,
-      "development": "媒体曝光85岁老人半年收107个到付快递、养老钱耗尽，调查指顺丰明知骗局仍配合发货，多部门介入后顺丰回应涉事人员全部停职并开展专项排查。",
-      "events": [
-        {
-          "date": "2026-12-09",
-          "topic": "顺丰“货到付款”乱象被调查，多部门介入"
-        },
-        {
-          "date": "2026-12-10",
-          "topic": "顺丰回应“配合发货骗局”：涉事人员全部停职"
-        }
-      ],
-      "sources": [
-        {
-          "title": "美联储加息落地金价跳水",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
-        },
-        {
-          "title": "黄仁勋，明年底前离职概率下降至42%。 预测平台Polymarket数据显示，在英伟达提交10-Q季度报告后至目前，黄仁勋在2027年12月31日前离职英伟达的概率已从50%下降至42%。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1304070.html"
-        },
-        {
-          "title": "顺丰道歉：涉事人员全部停职",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
-        },
-        {
-          "title": "顺丰发布涉事订单初步核查结果",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%A1%BA%E4%B8%B0%E5%8F%91%E5%B8%83%E6%B6%89%E4%BA%8B%E8%AE%A2%E5%8D%95%E5%88%9D%E6%AD%A5%E6%A0%B8%E6%9F%A5%E7%BB%93%E6%9E%9C&rankType=1"
-        }
-      ],
-      "insufficient": false
-    },
-    {
-      "title": "黄仁勋与英伟达风波",
-      "category": "财经/市场",
-      "importance": 70,
-      "development": "黄仁勋听证会风波持续，美议员施压英伟达、手写笔记曝光及婚外情报道引发热议，随后英伟达将其年薪降至1美元并披露季度营收，离职概率预测同步受关注。",
-      "events": [
-        {
-          "date": "2026-12-04",
-          "topic": "黄仁勋听证会风波与美议员施压英伟达"
-        },
-        {
-          "date": "2026-12-10",
-          "topic": "英伟达将黄仁勋年薪降至1美元"
-        }
-      ],
-      "sources": [
-        {
-          "title": "美联储加息落地金价跳水",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
-        },
-        {
-          "title": "我军无人自主排首秀",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E6%88%91%E5%86%9B%E6%97%A0%E4%BA%BA%E8%87%AA%E4%B8%BB%E6%8E%92%E9%A6%96%E7%A7%80"
-        },
-        {
-          "title": "歼-35A亮相 解说激动到破音",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716626913883635738/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716626913883635738%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%BC-35A%E4%BA%AE%E7%9B%B8+%E8%A7%A3%E8%AF%B4%E6%BF%80%E5%8A%A8%E5%88%B0%E7%A0%B4%E9%9F%B3%22%7D&rank=&style_id=40132&topic_id=7716626913883635738"
-        },
-        {
-          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
-        }
-      ],
-      "insufficient": false
-    },
-    {
-      "title": "沈海高速隧道火灾事故",
-      "category": "社会/民生",
-      "importance": 68,
-      "development": "沈海高速宁德福鼎段隧道内交通事故起火致26人死亡，货车司机被控制、监控曝光，随后吉坑隧道起火原因与亲历司机发声进一步披露，逃离现场争议持续。",
-      "events": [
-        {
-          "date": "2026-12-05",
-          "topic": "沈海高速宁德福鼎隧道火灾致26人死亡"
-        },
-        {
-          "date": "2026-12-06",
-          "topic": "沈海高速吉坑隧道火灾致26人死亡"
-        }
-      ],
-      "sources": [
-        {
-          "title": "美联储加息落地金价跳水",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
-        },
-        {
-          "title": "顺丰道歉：涉事人员全部停职",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
-        },
-        {
-          "title": "如何看待黄仁勋年薪被降至 1 美元，28 财年结束前无奖金？为啥英伟达给 4 名高管发巨额奖励却给黄仁勋降薪？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114269359904519905"
-        },
-        {
-          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
-        }
-      ],
-      "insufficient": false
     }
   ],
   "month": "2026-12",
-  "updatedDay": "2026-12-11",
-  "updatedAt": "2026-12-10T23:40:06.793Z",
+  "updatedDay": "2026-12-12",
+  "updatedAt": "2026-12-12T16:12:27.428Z",
   "stale": false
 }

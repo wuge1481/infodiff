@@ -7,8 +7,8 @@
         "model": "google/gemini-nano-banana-3",
         "name": "Google: Nano Banana 3",
         "vendor": "Google",
-        "elo": 1363,
-        "winRate": 66.4,
+        "elo": 1366,
+        "winRate": 66.6,
         "open": false,
         "intelligence": null
       },
@@ -37,8 +37,8 @@
         "model": "anthropic/claude-fable-5.2",
         "name": "Anthropic: Claude Fable 5.2",
         "vendor": "Anthropic",
-        "elo": 1497,
-        "winRate": 74.1,
+        "elo": 1500,
+        "winRate": 74.2,
         "open": false,
         "intelligence": 65
       },
@@ -128,7 +128,7 @@
         "name": "Meta: Muse Spark 1.3",
         "vendor": "Meta",
         "elo": 1408,
-        "winRate": 59.2,
+        "winRate": 59.1,
         "open": false,
         "intelligence": 37
       },
@@ -187,7 +187,7 @@
         "model": "moonshotai/kimi-k3.1-pro",
         "name": "MoonshotAI: Kimi K3.1 Pro",
         "vendor": "MoonshotAI",
-        "elo": 1365,
+        "elo": 1364,
         "winRate": 60,
         "open": true,
         "intelligence": 47
@@ -197,7 +197,7 @@
         "model": "meta/muse-spark-open",
         "name": "Meta: Muse Spark Open",
         "vendor": "Meta",
-        "elo": 1339,
+        "elo": 1340,
         "winRate": 61.7,
         "open": true,
         "intelligence": 25
@@ -312,8 +312,8 @@
         "model": "google/gemini-nano-banana-3",
         "name": "Google: Nano Banana 3",
         "vendor": "Google",
-        "elo": 1371,
-        "winRate": 61.4,
+        "elo": 1367,
+        "winRate": 60.8,
         "open": false
       },
       {
@@ -1099,12 +1099,12 @@
     ]
   },
   "domains": {
-    "image": "图像生成领域目前以扩散模型为主流，Midjourney 以审美风格见长，Stable Diffusion 生态开放、可本地部署，OpenAI 的 DALL·E 系列与 GPT-4o 图像能力在语义理解和指令跟随上有优势。此外，Google 的 Imagen、Adobe Firefly 等也在商用与版权合规方向布局。",
-    "video": "视频生成仍处于快速演进阶段，OpenAI 的 Sora 展示了较长时长与场景一致性，Runway、Pika 等创业公司产品化较早，Google 的 Veo 与 Meta 的相关研究也在推进。整体上生成时长、物理合理性和可控性仍是主要挑战。",
-    "music": "音乐生成方面，Suno 与 Udio 以端到端歌曲生成（含人声）受到关注，Google 的 MusicLM/MusicGen 偏研究开源，Meta 的 AudioCraft 提供可复现工具。版权与训练数据合规是这一领域的主要争议点。"
+    "image": "图像生成领域目前以扩散模型为主流，Midjourney 以审美风格见长，Stable Diffusion 生态开放且可本地部署，OpenAI 的 DALL·E 系列在语义理解与指令跟随上较突出；此外 Flux 等新模型在细节与文字渲染上有所改进。整体呈现闭源产品与开源权重并行的格局。",
+    "video": "视频生成仍处于快速演进阶段，OpenAI 的 Sora 展示了较长时长与场景一致性，Runway、Pika 等产品侧重可控编辑与短片创作，国内可灵、即梦等也在跟进；生成时长、物理合理性与一致性仍是主要瓶颈。",
+    "music": "音乐生成方面，Suno 与 Udio 可依据文本提示生成带人声的完整歌曲，在旋律与编曲完整度上较成熟；开源侧有 MusicGen 等模型支持片段式生成。版权与训练数据合规仍是该领域的主要争议点。"
   },
-  "summary": "文本 Arena 榜前 10 由 Google、Anthropic、OpenAI、Meta 与 Z.ai 多强分占，Anthropic 的 Claude Fable 5.2 以 Elo 1497 居首，Google 上榜型号最多；图像 Arena 前 5 中可见席位全部为 Google 的 Nano Banana 系列，其中 Nano Banana 3 以 Elo 1371 领先。能力指数前 5 由 Anthropic、OpenAI、Google 包揽，Claude Fable 5.2 以 65 居首，OpenAI 的 GPT-6.3 Astra 以 64 紧随。值得注意的变化是开源模型 Z.ai GLM 5.1 进入文本前 10，而图像榜前列未见非 Google 模型。",
-  "date": "2026-12-12",
-  "updatedAt": "2026-12-12T06:20:43.339Z",
+  "summary": "文本Arena榜前10由Anthropic的Claude Fable 5.2（Elo 1500）领跑，Google以多款Gemini 4系列模型占据多数席位，OpenAI的GPT-6.1 Sol与Z.ai的GLM 5.1也进入前列。图像Arena榜前5中Google的Nano Banana系列占据全部上榜位置，其中Nano Banana 3以Elo 1367居首。能力指数前5由Anthropic的Claude Fable 5.2（指数65）居首，OpenAI与Google紧随其后。整体看闭源模型在文本与图像榜单中均占主导，开源模型仅Z.ai的GLM 5.1在文本前10中露面。",
+  "date": "2026-12-13",
+  "updatedAt": "2026-12-12T16:12:35.199Z",
   "stale": false
 }

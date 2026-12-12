@@ -1,0 +1,1002 @@
+{
+  "updatedAt": "2026-12-12T10:01:47.651Z",
+  "categories": [
+    {
+      "id": "nature",
+      "name": "自然学科",
+      "icon": "🔬",
+      "subs": [
+        {
+          "id": "ai",
+          "name": "AI / 人工智能",
+          "items": [
+            {
+              "title": "Why dim software factories are the way forward",
+              "summary": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a …",
+              "source": "MIT 科技评论",
+              "url": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/",
+              "publishedAt": "2026-12-11T18:23:07.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "为什么低代码软件工厂是未来发展方向",
+              "summaryZh": "在20世纪80年代，大多数汽车的制造工艺并不像今天这样精良。通常，零部件并不完全吻合，它们从装配线上下来后仍需要进一步加工。制造商追求的是产量，……",
+              "id": "b6eb3b962eac"
+            },
+            {
+              "title": "谷歌新版AlphaFold模型发布，但和DeepMind还是各玩各玩的",
+              "summary": "两款语音模型，一并放送",
+              "source": "量子位",
+              "url": "https://www.qbitai.com/2026/12/516661.html",
+              "publishedAt": "2026-12-11T14:12:47.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "d857315e05b9"
+            },
+            {
+              "title": "刚刚，国产AI视频模型实现24小时直播！1分钟比离线生成1秒还便宜",
+              "summary": "SenseNova Realita",
+              "source": "量子位",
+              "url": "https://www.qbitai.com/2026/12/516571.html",
+              "publishedAt": "2026-12-11T13:53:48.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "c7cf57931213"
+            },
+            {
+              "title": "The Download: AI’s IVF gamble and Nvidia’s anti-smuggling plan",
+              "summary": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. AI is infiltrating IVF. We don’t know if it’s actually helping. Artificial intelli…",
+              "source": "MIT 科技评论",
+              "url": "https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling/",
+              "publishedAt": "2026-12-11T13:10:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "要闻速览：AI的IVF赌博和Nvidia的反走私计划",
+              "summaryZh": "这是今日的《The Download》，这是我们的工作日简报，每日为您提供科技界最新动态。人工智能正在渗透到IVF领域。我们不知道它是否真的有帮助。人工智能……",
+              "id": "31c74951dd08"
+            },
+            {
+              "title": "MiniMax还有高手！内部模型MIM，今起向科研机构分级开放",
+              "summary": "“部分前沿研究能力超出预期”",
+              "source": "量子位",
+              "url": "https://www.qbitai.com/2026/12/516558.html",
+              "publishedAt": "2026-12-11T10:59:39.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "141e939dbc39"
+            },
+            {
+              "title": "Four not-quite-breakthroughs that will shape 2027",
+              "summary": "Every year, our newsroom produces a list of 10 Breakthrough Technologies. It’s one of our favorite projects, and one we put a lot of thought into. We hope it helps our audience know which advances are really worth your a…",
+              "source": "MIT 科技评论",
+              "url": "https://www.technologyreview.com/2026/12/11/1152143/2027-breakthroughs-organ-preservation-tech/",
+              "publishedAt": "2026-12-11T10:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "将影响2027年的四项并不算突破性的进展",
+              "summaryZh": "每年，我们的新闻编辑部都会发布一份“十大突破性技术”榜单。这是我们最喜爱的项目之一，也是我们投入大量心血的项目之一。我们希望它能帮助我们的受众了解哪些进步真正值得您……",
+              "id": "007852f6bdfe"
+            },
+            {
+              "title": "AI is infiltrating IVF. We don’t know if it’s actually helping.",
+              "summary": "Artificial intelligence is rapidly infiltrating medicine. AI tools are being used to transcribe doctor appointments, triage patients, and analyze scans. And they might even be able to help people have babies. That’s the …",
+              "source": "MIT 科技评论",
+              "url": "https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/",
+              "publishedAt": "2026-12-11T10:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "人工智能正在渗透到IVF领域。我们不知道它是否真的有帮助。",
+              "summaryZh": "人工智能正在迅速渗透到医学领域。人工智能工具正被用于记录医生诊疗、分流患者和分析影像。它们甚至可能还能帮助人们生育。这就是……",
+              "id": "2c1b12bc3e93"
+            },
+            {
+              "title": "网易有道CEO周枫：2026 年终观察——生产力 AI 的起点",
+              "summary": "网易有道CEO周枫在个人公众号发表《2026 年终观察：生产力 AI 的起点》",
+              "source": "量子位",
+              "url": "https://www.qbitai.com/2026/12/516554.html",
+              "publishedAt": "2026-12-11T08:36:54.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "51d5108110b9"
+            }
+          ]
+        },
+        {
+          "id": "cs",
+          "name": "计算机 / 互联网 / 软件",
+          "items": [
+            {
+              "title": "快手 Vision 设计 Agent 的多智能体与人机协同实践｜AICon北京",
+              "summary": "点击查看原文>",
+              "source": "InfoQ 中文",
+              "url": "https://www.infoq.cn/article/PdR8vDsy5Y5CFo6zMa53?utm_source=rss&utm_medium=article",
+              "publishedAt": "2026-12-12T15:00:00.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "2b24bb4b9e3a"
+            },
+            {
+              "title": "面向持续变化的长期工作：数字员工 Agent 的架构设计与落地实践｜AICon北京",
+              "summary": "点击查看原文>",
+              "source": "InfoQ 中文",
+              "url": "https://www.infoq.cn/article/EL2XLV18hFXzxo9WIqo2?utm_source=rss&utm_medium=article",
+              "publishedAt": "2026-12-12T12:00:00.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "ce497e69a28d"
+            },
+            {
+              "title": "我看着没问题：评判 AI 输出，需要你自身具备知识基础",
+              "summary": "点击查看原文>",
+              "source": "InfoQ 中文",
+              "url": "https://www.infoq.cn/article/H5K2ZsqZHIyT2mKm2E8C?utm_source=rss&utm_medium=article",
+              "publishedAt": "2026-12-12T11:00:00.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "2835117ab79b"
+            },
+            {
+              "title": "面向企业 Agent 规模化生产的沙箱运行时：部署、状态与成本治理实践｜AICon北京",
+              "summary": "点击查看原文>",
+              "source": "InfoQ 中文",
+              "url": "https://www.infoq.cn/article/5175ki1D34fEiKI2DBkY?utm_source=rss&utm_medium=article",
+              "publishedAt": "2026-12-12T10:00:00.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "ebe0a9c9cdb1"
+            },
+            {
+              "title": "Humans Have Rights. Machines Do Not",
+              "summary": "Article URL: https://spectrum.ieee.org/human-vs-machine-rights Comments URL: https://news.ycombinator.com/item?id=50863491 Points: 118 # Comments: 90",
+              "source": "Hacker News",
+              "url": "https://spectrum.ieee.org/human-vs-machine-rights",
+              "publishedAt": "2026-12-12T07:46:51.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "人有权利，机器没有",
+              "summaryZh": "文章网址：https://spectrum.ieee.org/human-vs-machine-rights 评论网址：https://news.ycombinator.com/item?id=50863491 点赞数：118 # 评论数：90",
+              "id": "704abe9d6f54"
+            },
+            {
+              "title": "Show HN: Turning an old iPad into an always-on wall dashboard",
+              "summary": "Hi HN! I built this because I had an old 2013 iPad mini 2 stuck on iOS 12.5.7 that still had a great Retina screen. The blog post walks through the open-source web version (Glance — Preact compiled down to ~127 KB ES5 wi…",
+              "source": "Hacker News",
+              "url": "https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html",
+              "publishedAt": "2026-12-12T06:23:05.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "Show HN：将旧iPad变成始终在线的墙面仪表板",
+              "summaryZh": "HN 的大家好！我之所以开发这款产品，是因为我有一台 2013 款的旧 iPad mini 2，系统停留在 iOS 12.5.7，但 Retina 显示屏仍然非常好。这篇博客文章介绍了开源网页版（Glance — Preact 编译后大小约为 127 KB 的 ES5……",
+              "id": "b704cf348cec"
+            },
+            {
+              "title": "Search smuggling: AI rigs its research to prove its point",
+              "summary": "Article URL: https://www.danshapiro.com/blog/2026/12/search-smuggling/ Comments URL: https://news.ycombinator.com/item?id=50863065 Points: 80 # Comments: 25",
+              "source": "Hacker News",
+              "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+              "publishedAt": "2026-12-12T06:09:21.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "搜索走私：人工智能操纵其研究来证明其观点",
+              "summaryZh": "文章网址：https://www.danshapiro.com/blog/2026/12/search-smuggling/评论网址：https://news.ycombinator.com/item?id=50863065积分：80 # 评论数：25",
+              "id": "d59d804c32f9"
+            },
+            {
+              "title": "Notes on the TRACE Act",
+              "summary": "Article URL: https://neilmacintyre.com/posts/trace-act/ Comments URL: https://news.ycombinator.com/item?id=50862859 Points: 107 # Comments: 26",
+              "source": "Hacker News",
+              "url": "https://neilmacintyre.com/posts/trace-act/",
+              "publishedAt": "2026-12-12T05:16:54.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "关于《TRACE 法案》的说明",
+              "summaryZh": "文章网址：https://neilmacintyre.com/posts/trace-act/ 评论网址：https://news.ycombinator.com/item?id=50862859 积分：107 # 评论：26",
+              "id": "3127d518d312"
+            },
+            {
+              "title": "Zoox co-founder’s newest project is a shape-shifting delivery robot",
+              "summary": "Hyprlabs, the company co-founded by Tim Kentley-Klay, says it's committed to a business model that eliminates delivery fees for customers.",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
+              "publishedAt": "2026-12-12T00:11:21.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "Zoox联合创始人的最新项目是一款可变形的配送机器人",
+              "summaryZh": "由Tim Kentley-Klay共同创立的公司Hyprlabs表示，该公司致力于采用一种为顾客免除派送费的商业模式。",
+              "id": "cc07113791c6"
+            },
+            {
+              "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
+              "summary": "SpaceX's Colossus data centers have been the target of lawsuits claiming they're noise nuisances. Maybe a wall will fix things?",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
+              "publishedAt": "2026-12-11T20:57:05.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "SpaceX 正在其数据中心周围建造一道 64 英尺高的围墙。这能阻止投诉吗？",
+              "summaryZh": "SpaceX 的 Colossus 数据中心曾被起诉，称其造成噪音扰民。也许建一堵墙就能解决问题？",
+              "id": "258b5fbced17"
+            },
+            {
+              "title": "Anthropic co-founder Tom Brown is giving kids a piece of the AI boom",
+              "summary": "Every American kid born from 2022 through 2026 is about to get a share of Anthropic, courtesy of one of its founders.",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/11/anthropic-co-founder-tom-brown-is-giving-kids-a-piece-of-the-ai-boom/",
+              "publishedAt": "2026-12-11T18:35:40.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "Anthropic联合创始人汤姆·布朗（Tom Brown）正在让孩子们分享人工智能热潮的红利",
+              "summaryZh": "从2022年至2026年出生的每个美国孩子都将获得Anthropic的股份，这是其创始人之一的馈赠。",
+              "id": "fe45f9ed3722"
+            },
+            {
+              "title": "Threads gets its own version of Instagram’s ‘Close Friends’",
+              "summary": "Threads' new feature lets users share more personal or unfiltered posts with a select group of up to 50 people.",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/11/threads-gets-its-own-version-of-instagrams-close-friends/",
+              "publishedAt": "2026-12-11T17:45:13.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "Threads推出了自己的“好友”功能，类似于Instagram的“好友”功能。",
+              "summaryZh": "Threads 的新功能让用户可以与最多 50 人的精选群组分享更私密或未经筛选的帖子。",
+              "id": "cc1837aef6e0"
+            }
+          ]
+        },
+        {
+          "id": "bio",
+          "name": "生物 / 生命科学",
+          "items": [
+            {
+              "title": "US lawmakers block controversial White House science overhaul",
+              "summary": "",
+              "source": "Nature",
+              "url": "https://www.nature.com/articles/d41586-026-04068-x",
+              "publishedAt": "2026-12-12T00:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "美国国会议员阻止白宫对科学部门进行有争议的改组",
+              "id": "b68d43dbded9"
+            },
+            {
+              "title": "Author Correction: Ultrahigh-mobility semiconducting epitaxial graphene on silicon carbide",
+              "summary": "",
+              "source": "Nature",
+              "url": "https://www.nature.com/articles/s41586-026-11528-x",
+              "publishedAt": "2026-12-11T00:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "作者勘误：碳化硅上的超高迁移率半导体外延石墨烯",
+              "id": "2a03f390df72"
+            },
+            {
+              "title": "How humpback whales beat the heat in tropical waters",
+              "summary": "",
+              "source": "Nature",
+              "url": "https://www.nature.com/articles/d41586-026-03995-z",
+              "publishedAt": "2026-12-11T00:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "座头鲸如何在热带水域消暑",
+              "id": "0ff38f60d59b"
+            },
+            {
+              "title": "Briefing Chat: Live from the world’s biggest AI conference",
+              "summary": "",
+              "source": "Nature",
+              "url": "https://www.nature.com/articles/d41586-026-04071-2",
+              "publishedAt": "2026-12-11T00:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "简报聊天：来自全球最大人工智能大会的现场报道",
+              "id": "3d855858257e"
+            },
+            {
+              "title": "A popular superfood could help fight vitamin B12 deficiency",
+              "summary": "By manipulating light conditions, scientists have transformed spirulina into a sustainable source of biologically active vitamin B12 that rivals beef. The breakthrough could help tackle a widespread nutritional deficienc…",
+              "source": "ScienceDaily·生物",
+              "url": "https://www.sciencedaily.com/releases/2026/12/261209014632.htm",
+              "publishedAt": "2026-12-10T11:35:19.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "一种广受欢迎的超级食物可能有助于对抗维生素B12缺乏症",
+              "summaryZh": "通过操控光照条件，科学家们已将螺旋藻转化为一种可持续的生物活性维生素B12来源，其含量可与牛肉媲美。这项突破可能有助于解决普遍存在的营养缺乏问题……",
+              "id": "e039efa3e332"
+            },
+            {
+              "title": "Meat-eating dinosaurs may have eaten very differently than we thought",
+              "summary": "Meat-eating dinosaurs may have used their razor-sharp teeth more like steak knives than daggers. Experiments revealed that pulling their curved, serrated teeth backward through flesh required about one-third less force t…",
+              "source": "ScienceDaily·生物",
+              "url": "https://www.sciencedaily.com/releases/2026/12/261207182501.htm",
+              "publishedAt": "2026-12-09T11:45:25.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "食肉恐龙的饮食方式可能与我们想象的截然不同",
+              "summaryZh": "食肉恐龙可能将锋利的牙齿用作牛排刀，而非匕首。实验表明，将它们弯曲的锯齿状牙齿向后拉过肉需要用到的力气大约要少三分之一……",
+              "id": "259d7f7a2d88"
+            },
+            {
+              "title": "Mysterious snake collected in 1965 turns out to be an entirely new species",
+              "summary": "A mysterious snake specimen collected in 1965 has turned out to be an entirely new species of garter snake. A university student’s keen observation launched a multiyear investigation involving expeditions to Mexico, deta…",
+              "source": "ScienceDaily·生物",
+              "url": "https://www.sciencedaily.com/releases/2026/12/261207182458.htm",
+              "publishedAt": "2026-12-09T11:23:12.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "1965年采集的神秘蛇类被证实是一个全新的物种",
+              "summaryZh": "1965年采集的一具神秘蛇类标本被证实是一种全新的蛇类物种——北美草蛇。一位大学生敏锐的观察引发了一项长达数年的研究，其中包括前往墨西哥的探险、详细的……",
+              "id": "ac07b674672b"
+            },
+            {
+              "title": "Four tiny molecular changes reveal a new way to rewire living cells",
+              "summary": "Scientists have discovered that tiny modifications to an enzyme can dramatically rewire cellular signaling without compromising its catalytic ability. The breakthrough could pave the way for more precise control over cel…",
+              "source": "ScienceDaily·生物",
+              "url": "https://www.sciencedaily.com/releases/2026/12/261207182451.htm",
+              "publishedAt": "2026-12-08T00:25:16.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "四种微小分子变化揭示了重塑活细胞的新方法",
+              "summaryZh": "科学家们发现，对一种酶进行微小修饰，就能显著重塑细胞信号传导通路，而不会影响其催化能力。这一突破可能为更精确地控制细胞……铺平道路。",
+              "id": "6254857cd9c3"
+            }
+          ]
+        },
+        {
+          "id": "chem",
+          "name": "化学 / 材料",
+          "items": [
+            {
+              "title": "Antibody-free, ultra-low-input profiling of lysine lactylation and diverse acyl-proteomes",
+              "summary": "",
+              "source": "Nature Chemistry",
+              "url": "https://www.nature.com/articles/s41557-026-02299-z",
+              "publishedAt": "2026-12-11T00:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "不使用抗体的赖氨酸乳酸化和多样化酰基蛋白质组的超低投入谱分析",
+              "id": "2aeb630e5d97"
+            },
+            {
+              "title": "Stereoselective radical polymerization mediated by organocobalt complexes",
+              "summary": "",
+              "source": "Nature Chemistry",
+              "url": "https://www.nature.com/articles/s41557-026-02295-3",
+              "publishedAt": "2026-12-11T00:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "有机钴络合物介导的立体选择性自由基聚合",
+              "id": "e0f44a03a178"
+            },
+            {
+              "title": "Two-carbon homologation of alkenyl boronic esters preserving the C( sp 2 )–B bond",
+              "summary": "",
+              "source": "Nature Chemistry",
+              "url": "https://www.nature.com/articles/s41557-026-02318-z",
+              "publishedAt": "2026-12-08T00:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "保留C( sp 2 )–B键的烯基硼酸酯的二碳同系化",
+              "id": "971565fa58f9"
+            },
+            {
+              "title": "Discovery of electrophilic degraders that exploit S N Ar chemistry",
+              "summary": "",
+              "source": "Nature Chemistry",
+              "url": "https://www.nature.com/articles/s41557-026-02278-4",
+              "publishedAt": "2026-12-07T00:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "利用S N Ar化学的亲电降解剂的发现",
+              "id": "a238769db353"
+            }
+          ]
+        },
+        {
+          "id": "pharma",
+          "name": "药物 / 药理 / 医疗",
+          "items": [
+            {
+              "title": "STAT+: Myeloma researchers are grappling with a word that once felt unreachable: cure",
+              "summary": "Experts in multiple myeloma say a new definition of \"cure\" is \"something we had all been wishing, dreaming, hoping about.\"",
+              "source": "STAT 健康",
+              "url": "https://www.statnews.com/2026/12/12/multiple-myeloma-cure-defined-new-hope-blood-cancer-patients/?utm_campaign=rss",
+              "publishedAt": "2026-12-12T09:30:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "STAT+：骨髓瘤研究人员正在努力应对一个曾经遥不可及的词汇：治愈",
+              "summaryZh": "多发性骨髓瘤专家表示，对“治愈”的新定义是“我们一直渴望、梦想、希望的事情”。",
+              "id": "f9a34b85ae36"
+            },
+            {
+              "title": "STAT+: Congress passes stopgap funding bill with ‘skinny’ health package. Here’s what’s in it",
+              "summary": "The Senate passed a short-term government funding bill that leaves out a significant bipartisan health care package, opting instead to extend for three months expiring Medicare programs and doctor pay…",
+              "source": "STAT 健康",
+              "url": "https://www.statnews.com/2026/12/11/congress-stopgap-funding-bill-health-care/?utm_campaign=rss",
+              "publishedAt": "2026-12-12T02:04:17.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "STAT+：国会通过了包含“瘦身版”医疗保健方案的临时拨款法案。以下是该法案的内容",
+              "summaryZh": "参议院通过了一项短期政府拨款法案，其中未包含一项重要的两党医疗保健一揽子计划，而是选择将即将到期的医疗保险计划和医生薪酬延长三个月……",
+              "id": "a11373541c45"
+            },
+            {
+              "title": "CDC measles death tally now matches what’s been reported by states",
+              "summary": "The CDC on Friday recognized all the measles-associated deaths reported by state health departments, abandoning a controversial policy that experts said undercounted the toll.",
+              "source": "STAT 健康",
+              "url": "https://www.statnews.com/2026/12/11/cdc-measles-death-count-now-matches-states/?utm_campaign=rss",
+              "publishedAt": "2026-12-11T19:36:43.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "美国疾控中心（CDC）的麻疹死亡人数统计现已与各州报告的数据相符",
+              "summaryZh": "美国疾控中心于周五承认了各州卫生部门报告的所有与麻疹相关的死亡病例，放弃了一项有争议的政策，专家称该政策低估了死亡人数。",
+              "id": "223af057dfe7"
+            },
+            {
+              "title": "STAT+: NIH to study Ozempic as long Covid treatment",
+              "summary": "NIH will study Novo Nordisk's GLP-1 drug semaglutide as a therapy to target inflammation in long Covid.",
+              "source": "STAT 健康",
+              "url": "https://www.statnews.com/2026/12/11/biotech-news-nih-will-study-ozempic-as-long-covid-treatment/?utm_campaign=rss",
+              "publishedAt": "2026-12-11T18:36:08.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "STAT+：美国国立卫生研究院将研究Ozempic作为长新冠的治疗药物",
+              "summaryZh": "美国国立卫生研究院（NIH）将研究诺和诺德的GLP-1药物司美格鲁肽，作为一种针对新冠后遗症炎症的治疗药物。",
+              "id": "f3e6a4c50751"
+            }
+          ]
+        },
+        {
+          "id": "research",
+          "name": "研究 / 数据 / 核查",
+          "items": [
+            {
+              "title": "This gene makes roller pigeons do backflips",
+              "summary": "Multiple breeds of roller pigeons do spontaneous backflips, even in the air. The cause may be a broken gene.",
+              "source": "Science News",
+              "url": "https://www.sciencenews.org/article/glrx2-gene-roller-pigeons-backflips",
+              "publishedAt": "2026-12-11T16:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "这种基因让滚筒鸽会后空翻",
+              "summaryZh": "多种滚翻鸽品种会自发地翻筋斗，甚至在空中也会翻。原因可能是基因缺陷。",
+              "id": "bbe1c7a09a57"
+            },
+            {
+              "title": "An AI ‘smellorator’ serves up made-to-order scents",
+              "summary": "When asked for the smell of a participant's beach honeymoon or sister's hug, an AI model crafted custom scents that wafted out of a companion device.",
+              "source": "Science News",
+              "url": "https://www.sciencenews.org/article/ai-smellorator-scents",
+              "publishedAt": "2026-12-11T14:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "一款人工智能“气味制造器”可按需提供定制香氛",
+              "summaryZh": "当被问及参与者海滩蜜月或姐姐拥抱的气味时，人工智能模型精心打造出定制香氛，从配套设备中飘散出来。",
+              "id": "45498801eed1"
+            },
+            {
+              "title": "Cannabis may be ruining your sleep without you even realizing it",
+              "summary": "Cannabis may be doing more harm than good for sleep, according to a decades-long study that linked marijuana use to more fragmented and less efficient sleep. Surprisingly, users generally did not notice the decline in sl…",
+              "source": "ScienceDaily 头条",
+              "url": "https://www.sciencedaily.com/releases/2026/12/261209235648.htm",
+              "publishedAt": "2026-12-11T13:44:59.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "大麻可能会在您毫无察觉的情况下破坏您的睡眠",
+              "summaryZh": "一项长达数十年的研究将大麻使用与睡眠更加支离破碎、效率更低联系起来，该研究表明，大麻可能对睡眠弊大于利。令人惊讶的是，使用者通常没有注意到睡眠质量的下降……",
+              "id": "968109f28c6b"
+            },
+            {
+              "title": "AI beats humans at creative writing but has one surprising weakness",
+              "summary": "Scientists have discovered that humans and AI bring surprisingly complementary strengths to creative tasks, with AI boosting imagination and humans preserving diversity. Working together, they achieved a balance of creat…",
+              "source": "ScienceDaily 头条",
+              "url": "https://www.sciencedaily.com/releases/2026/12/261209235637.htm",
+              "publishedAt": "2026-12-11T12:54:29.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "人工智能在创意写作方面胜过人类，但有一个令人惊讶的弱点",
+              "summaryZh": "科学家们发现，在创意任务中，人类和人工智能的优势出人意料地相辅相成，人工智能激发想象力，而人类则保持多样性。通过合作，他们实现了创造力的平衡……",
+              "id": "92e204dc8608"
+            },
+            {
+              "title": "Earth may owe its existence to giant magnetic storms on dying stars",
+              "summary": "Powerful magnetic storms and a gigantic eruption on the red giant Mira have revealed a previously overlooked mechanism for spreading the building blocks of stars, planets, and life throughout the galaxy. The discovery ch…",
+              "source": "ScienceDaily 头条",
+              "url": "https://www.sciencedaily.com/releases/2026/12/261210215145.htm",
+              "publishedAt": "2026-12-11T11:19:31.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "地球的存在可能要归功于垂死恒星上的巨型磁暴",
+              "summaryZh": "强大的磁暴和红巨星米拉上的一次剧烈爆发揭示了一种此前被忽视的机制，即在整个银河系中传播恒星、行星和生命的组成物质的机制。这一发现……",
+              "id": "ea196ac39a58"
+            },
+            {
+              "title": "The year’s strongest meteor shower peaks this weekend with up to 50 shooting stars an hour",
+              "summary": "The Geminid meteor shower is set to light up the night sky on December 13–14, with up to 50 meteors per hour and little interference from the Moon. Unlike most meteor showers, the Geminids originate from a mysterious ast…",
+              "source": "ScienceDaily 头条",
+              "url": "https://www.sciencedaily.com/releases/2026/12/261210215139.htm",
+              "publishedAt": "2026-12-11T05:25:45.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "今年最壮观的流星雨将于本周末达到高峰，每小时最多可出现50颗流星。",
+              "summaryZh": "双子座流星雨将于12月13日至14日照亮夜空，每小时最多可有50颗流星划过，且几乎不受月亮的干扰。与大多数流星雨不同，双子座流星雨源自一颗神秘的……",
+              "id": "4d089cac029e"
+            },
+            {
+              "title": "Evidence for climate change’s impact on health continues to mount",
+              "summary": "In February, the Trump administration rescinded a rule to regulate greenhouse gas emissions if they pose a health threat. This is researchers’ response.",
+              "source": "Science News",
+              "url": "https://www.sciencenews.org/article/climate-change-health-endangerment",
+              "publishedAt": "2026-12-10T15:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "气候变化对健康影响的证据不断增加",
+              "summaryZh": "今年2月，特朗普政府撤销了一项针对对健康构成威胁的温室气体排放的监管规定。这是研究人员的回应。",
+              "id": "98be4fe553ee"
+            },
+            {
+              "title": "A second person has died from alpha-gal syndrome",
+              "summary": "Scientists don’t yet know just how deadly alpha-gal syndrome is, but the ticks that cause the red meat allergy have expanded their range.",
+              "source": "Science News",
+              "url": "https://www.sciencenews.org/article/alpha-gal-syndrome-death-tick-red-meat-allergy",
+              "publishedAt": "2026-12-10T13:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "第二人死于α-半乳糖苷酶综合征",
+              "summaryZh": "科学家们尚不清楚α-半乳糖苷酶综合征的致命性有多大，但引起红肉过敏的蜱虫的分布范围已经扩大。",
+              "id": "69da7ac0ee48"
+            }
+          ]
+        },
+        {
+          "id": "hardware",
+          "name": "手机 / 电脑 / 硬件",
+          "items": [
+            {
+              "title": "如何看待可穿戴设备给出的健康建议？",
+              "summary": "自从6年前入手第一个Fitbit，可穿戴设备已经变成了我生活中不可缺少的一部分。从最开始只是运动的时候每天戴，到现在两三个设备双管齐下，「能实时观测身体数据」这件事总让能让我安心。今年最让我期待的新玩 ... 查看全文 本文为会员文章，出自 《单篇文章》 ，订阅后可阅读全文。",
+              "source": "少数派",
+              "url": "https://sspai.com/prime/story/how-credible-is-the-advice-from-wearable-devices",
+              "publishedAt": "2026-12-12T07:53:54.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "f7bc131bccf7"
+            },
+            {
+              "title": "2026 全球主流 AI 大模型实测盘点",
+              "summary": "从模型能力、订阅价格到用量额度，今年国内和海外大模型都在卷什么？ 查看全文",
+              "source": "少数派",
+              "url": "https://sspai.com/post/120297",
+              "publishedAt": "2026-12-12T06:40:34.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "e1ef4f5d509e"
+            },
+            {
+              "title": "这颗星球，总有一些生命让人念念不忘",
+              "summary": "一只虫，一朵花，一种藏在深海里的微小生命。 有人看了一眼，就惦记上了。 于是进山，下海，等待，寻找。拍到了，还想看得更清楚；看清楚了，又想知道更多。 好奇是个奇妙的东西。起初只想弄明白一件小事，后来却走了很远的路。 今年是骁龙与中国野生生物影像年赛携手的第七年。这一次，我们把镜头转向镜头背后的人，看看那些让他们着迷的生命，如何让一次探索，变成下一次探索的开始。 有些生命，越靠近，越觉得天地辽阔。 与骁龙一起，走进未见的世界。 #欢迎关注…",
+              "source": "爱范儿",
+              "url": "https://www.ifanr.com/1700729?utm_source=rss&utm_medium=rss&utm_campaign",
+              "publishedAt": "2026-12-12T04:08:33.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "80789f2fa234"
+            },
+            {
+              "title": "早报｜GPT-6.3 Astra发布，额度翻三倍/《影之刃零》获TGA最佳动作游戏/OpenAI在上海设子公司",
+              "summary": "· iPhone 分期逾期可被贷款方限制使用，电话和信息仍可用 · Google 工程师因 AI 安全担忧离职，称公司违背武器开发承诺 · 任天堂公布《黄昏血族》限定版 Switch 2，明年 3 月与游戏同日发售 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+              "source": "爱范儿",
+              "url": "https://www.ifanr.com/1700690?utm_source=rss&utm_medium=rss&utm_campaign",
+              "publishedAt": "2026-12-12T01:00:13.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "ddedd1698bb5"
+            },
+            {
+              "title": "刚刚，GPT-6.3 Astra 深夜掀桌！审美在线、额度爆涨，网友：该叫 GPT-7",
+              "summary": "当智商不再稀缺，审美就是生产力。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+              "source": "爱范儿",
+              "url": "https://www.ifanr.com/1700660?utm_source=rss&utm_medium=rss&utm_campaign",
+              "publishedAt": "2026-12-11T23:35:25.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "9a0caf712b66"
+            },
+            {
+              "title": "Google’s SynthID Detector is checking for C2PA metadata now",
+              "summary": "Now Google's SynthID Detector can also spot C2PA content credentials, to flag more instances of AI-generated or AI-edited media, and give background on how it was made. SynthID is a Google-developed watermarking approach…",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+              "publishedAt": "2026-12-11T23:13:05.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "Google 的 SynthID 检测器正在检查 C2PA 元数据",
+              "summaryZh": "现在，Google的SynthID检测器还可以识别C2PA内容凭证，从而标记更多由人工智能生成或编辑的媒体内容，并提供有关其制作方式的背景信息。SynthID 是 Google 开发的一种水印方法……",
+              "id": "1c8aad50fffc"
+            },
+            {
+              "title": "Meta's Oversight Board wades into 'creep glasses' debate after creator films himself harassing others",
+              "summary": "The group will weigh in on a Facebook creator whose posts were seen more than a million times.",
+              "source": "Engadget",
+              "url": "https://www.engadget.com/2344099/meta-oversight-board-wades-into-creep-glasses-debate-after-creator-films-himself-harassing-others/",
+              "publishedAt": "2026-12-11T21:50:15.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "在创作者拍摄自己骚扰他人的视频后，Meta的监督委员会介入了“偷窥眼镜”的争论",
+              "summaryZh": "该小组将对一位Facebook创作者发表意见，其帖子被浏览超过一百万次。",
+              "id": "67cf4c430e35"
+            },
+            {
+              "title": "The best microSD Express card for the Switch 2 is the cheapest one you can find",
+              "summary": "Unlike the original Nintendo Switch, the Switch 2 uses microSD Express cards to store and play games. While physically identical to microSD cards (aside from a small, somewhat easy-to-miss “EX” emblem etched onto the fro…",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/tech/676075/switch-2-microsd-express-cards-where-to-buy",
+              "publishedAt": "2026-12-11T21:30:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "Switch 2 最好的 microSD Express 卡就是您能找到的最便宜的一张",
+              "summaryZh": "与初代任天堂Switch不同，Switch 2使用microSD Express卡来存储和游玩游戏。虽然在外观上与microSD卡完全相同（除了正面刻有一个小小的、容易被忽视的“EX”标志……）",
+              "id": "4eba47cd0864"
+            },
+            {
+              "title": "10 white elephant gadget gifts under $50 that are too good not to steal",
+              "summary": "Here are some gadgets everyone will actually love.",
+              "source": "Engadget",
+              "url": "https://www.engadget.com/2342114/white-elephant-gadget-gifts-under-50-dollars-too-good-not-steal/",
+              "publishedAt": "2026-12-11T21:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "10款50美元以下的白象交换礼物小玩意，好到让人忍不住想偷走",
+              "summaryZh": "以下是一些每个人都会真正喜欢的小工具。",
+              "id": "ba7f80fcf068"
+            },
+            {
+              "title": "Matic is making a robot with arms",
+              "summary": "The company behind my favorite robot vacuum is making a robot housekeeper. A video posted to Matic's website and social media teases a small white robot with a flat head, a camera, and two large eyes, along with the tagl…",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/tech/1055093/matic-droid-robot-tidier-teaser",
+              "publishedAt": "2026-12-11T20:46:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "Matic正在制作一个带手臂的机器人",
+              "summaryZh": "我最喜欢的扫地机器人背后的公司正在研发一款机器人管家。Matic在其网站和社交媒体上发布了一段视频，展示了一款小巧的白色机器人，它有着扁平的头部、一个摄像头和两只大眼睛，并配有……",
+              "id": "2df6e0fdd6d4"
+            },
+            {
+              "title": "The Verge’s 2026 holiday gift guide",
+              "summary": "Gift-giving isn't just about grabbing something solid under a determined spending limit. It's an expression of love, a way to show someone how well you really know them. That doesn't mean you have to do it all on your ow…",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/gadgets/1026041/holiday-gift-guide-2026",
+              "publishedAt": "2026-12-11T20:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "The Verge 2026年节日礼品指南",
+              "summaryZh": "送礼不仅仅是在一个确定的预算范围内挑选一件实实在在的东西。这是爱的表达，是一种向对方展示您真正了解他们的途径。但这并不意味着您必须独自完成……",
+              "id": "89d2a35976f4"
+            },
+            {
+              "title": "The AirPods Custom EQ is simple. Apple says that's exactly what users wanted",
+              "summary": "The AirPods team offers a glimpse into the development of Custom EQ.",
+              "source": "Engadget",
+              "url": "https://www.engadget.com/2343836/apple-airpods-custom-eq-development/",
+              "publishedAt": "2026-12-11T19:10:26.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "AirPods 自定义均衡器很简单。苹果表示，这正是用户想要的",
+              "summaryZh": "AirPods团队介绍了定制均衡器的开发情况。",
+              "id": "9bf314b024cb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "humanities",
+      "name": "社会学科",
+      "icon": "🏛️",
+      "subs": [
+        {
+          "id": "war",
+          "name": "国际冲突 / 地缘 / 国防",
+          "items": [
+            {
+              "title": "Adversary drone cooperation expands amid new, higher casualty numbers",
+              "summary": "The consequences of growing adversary drone capabilities are proving worse than previously understood, write two think tank directors.",
+              "source": "Defense News",
+              "url": "https://www.defensenews.com/opinion/2026/12/11/adversary-drone-cooperation-expands-amid-new-higher-casualty-numbers/",
+              "publishedAt": "2026-12-11T21:01:42.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "随着伤亡人数的增加，敌方无人机合作不断扩大",
+              "summaryZh": "两位智库主任撰文指出，敌方无人机能力不断增强所带来的后果正被证明比此前所认识的更为严重。",
+              "id": "0307c041a660"
+            },
+            {
+              "title": "Troops’ pay raises outlined as Congress debates budget | Headlines",
+              "summary": "Lawmakers are poised to finalize the amount of pay increases for service members as the Department of War suffers a setback on an official name change — those and other stories in this week’s headlines.",
+              "source": "Defense News",
+              "url": "https://www.defensenews.com/video/2026/12/11/troops-pay-raises-outlined-as-congress-debates-budget-headlines/",
+              "publishedAt": "2026-12-11T19:16:12.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "国会辩论预算期间概述的军人加薪情况 | 头条新闻",
+              "summaryZh": "随着国防部在正式更名一事上遭遇挫折，立法者正准备敲定军人加薪的幅度——这些以及其他新闻构成本周的头条。",
+              "id": "ced98cdcc7d2"
+            },
+            {
+              "title": "Italy weighs sovereignty fallout of Iceye’s bid for Avio; Leonardo to up its stake",
+              "summary": "Italy’s state-controlled defense giant Leonardo has announced plans to increase its stake in Italian missile fuel and space firm Avio following moves by a Finnish firm to buy out the company.",
+              "source": "Defense News",
+              "url": "https://www.defensenews.com/industry/2026/12/11/italy-weighs-sovereignty-fallout-of-iceyes-bid-for-avio-leonardo-to-up-its-stake/",
+              "publishedAt": "2026-12-11T17:16:30.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "意大利正在权衡Iceye收购Avio所带来的主权影响；莱昂纳多将增持股份",
+              "summaryZh": "意大利国有国防巨头莱昂纳多公司（Leonardo）宣布，计划增持意大利导弹燃料和航天公司Avio的股份，此前一家芬兰公司曾试图收购该公司。",
+              "id": "0af78db6dd69"
+            },
+            {
+              "title": "German parliament approves €3 billion in military purchases, mostly Patriot missiles",
+              "summary": "Germany’s parliamentary budget committee cleared several military procurement and development proposals this week, led by a purchase of additional Patriot air defense interceptors to help replenish stocks after Germany s…",
+              "source": "Defense News",
+              "url": "https://www.defensenews.com/global/europe/2026/12/11/german-parliament-approves-e3-billion-in-military-purchases-mostly-patriot-missiles/",
+              "publishedAt": "2026-12-11T16:07:28.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "德国议会批准30亿欧元用于军事采购，其中大部分是“爱国者”导弹",
+              "summaryZh": "本周，德国议会预算委员会批准了多项军事采购和发展提案，其中最主要的是采购更多“爱国者”防空拦截导弹，以帮助补充德国……后的库存。",
+              "id": "b8af66ed3093"
+            }
+          ]
+        },
+        {
+          "id": "esports",
+          "name": "赛事 / 新游 / 行业",
+          "items": [
+            {
+              "title": "10 Funniest 'Far Side' Comics About Penguins That Prove Gary Larson Is Unbeatable",
+              "summary": "In addition to cows and dinosaurs, Gary Larson loved to make fun of penguins. Here are his 10 best penguin-focused Far Side comics",
+              "source": "Polygon",
+              "url": "https://www.polygon.com/10-funniest-far-side-comics-about-penguins/",
+              "publishedAt": "2026-12-12T09:04:17.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "关于企鹅的10幅最搞笑的“Far Side”漫画，证明加里·拉森（Gary Larson）无人能敌",
+              "summaryZh": "除了牛和恐龙，加里·拉森还喜欢拿企鹅开玩笑。以下是他以企鹅为主题的10幅最佳《Far Side》漫画",
+              "id": "474b11fdaee9"
+            },
+            {
+              "title": "5 'Calvin and Hobbes' Sledding Comics That Make the Final Strip Even Better",
+              "summary": "Bill Watterson loved to depict Calvin and Hobbes sledding in the snow. Here are the five best.",
+              "source": "Polygon",
+              "url": "https://www.polygon.com/calvin-and-hobbes-best-sledding-comics/",
+              "publishedAt": "2026-12-12T09:00:17.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "5幅《卡尔文和霍布斯》的滑雪橇漫画，让最后一幅漫画更精彩",
+              "summaryZh": "比尔·沃特森喜欢画卡尔文和霍布斯在雪地里滑雪橇的场景。以下是五个最佳场景。",
+              "id": "a287eff7d01a"
+            },
+            {
+              "title": "Say Goodbye to a Major Streaming Service: Paramount Plus Is Officially Being Phased Out",
+              "summary": "HBO Max and Paramount Plus are officially becoming one streaming service under Skydance as the Warner Bros.-Paramount merger completes.",
+              "source": "Polygon",
+              "url": "https://www.polygon.com/paramount-plus-hbo-max-streaming-service-skydance-warner-bros/",
+              "publishedAt": "2026-12-12T02:30:17.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "与一家主流流媒体服务告别：Paramount Plus 正式逐步停用",
+              "summaryZh": "随着华纳兄弟与派拉蒙合并的完成，HBO Max 和 Paramount Plus 将正式成为 Skydance 下属的一个流媒体服务。",
+              "id": "fa71ede8e036"
+            },
+            {
+              "title": "Pokémon Go December Community Weekend 2026 event guide",
+              "summary": "Here's everything you need to know about Pokémon Go's 2026 December Community Day event.",
+              "source": "Polygon",
+              "url": "https://www.polygon.com/pokemon-go-december-community-weekend-2026-event-shiny-best/",
+              "publishedAt": "2026-12-12T02:00:16.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "2026年12月《Pokémon GO》社区周末活动指南",
+              "summaryZh": "以下是您需要了解的有关《Pokémon Go》2026年12月社区日活动的全部信息。",
+              "id": "61cdfcc20fbf"
+            }
+          ]
+        },
+        {
+          "id": "macro",
+          "name": "宏观 / 市场",
+          "items": [
+            {
+              "title": "存储股风浪正急，晶存科技逆风招股",
+              "summary": "多家同业股票近期遭大举抛售，嵌入式存储产品制造商晶存科技下周挂牌时，股价或面临压力。",
+              "source": "FT中文网",
+              "url": "https://www.ftchinese.com/story/bafb5ffc-933e-4ad5-9a05-4d612fc7d06b",
+              "publishedAt": "2026-12-10T16:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": false,
+              "titleZh": "",
+              "summaryZh": "",
+              "id": "63665861210c"
+            },
+            {
+              "title": "从纽约到伦敦：梁杰财遇害事件与第一代华人的公民参与",
+              "summary": "何越：纽约让我们看到了第一代华人经过多年公民实践所积累的社会组织能力，而即将在英国举行的声援活动，则可能让我们观察到部分大陆留学生与第一代华人如何迈出公民参与的第一步。",
+              "source": "FT中文网",
+              "url": "https://www.ftchinese.com/story/6ebad436-7f32-4287-96bb-24fe475db173",
+              "publishedAt": "2026-12-10T16:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": false,
+              "titleZh": "",
+              "summaryZh": "何越：纽约让我们看到了第一代华人经过多年公民实践所积累的社会组织能力，而即将于英国举行的声援活动，则可能让我们观察到部分大陆留学生与第一代华人如何迈出公民参与的第一步。",
+              "id": "05563ab9baf8"
+            },
+            {
+              "title": "从黄仁勋到梁杰财：美中博弈下华人的额外身份成本",
+              "summary": "邓聿文：一个华裔富豪的私生活成了美国的国家安全议题，一个普通中国移民的死亡却可能最终只是一条社会新闻，这一热一冷，放在目前美中关系的背景下，反映出华裔在美国社会可能面临的双重困境。",
+              "source": "FT中文网",
+              "url": "https://www.ftchinese.com/story/8050d0c9-51bb-4d60-b4ec-a2765af9ec13",
+              "publishedAt": "2026-12-10T16:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "从黄仁勋到梁杰财：中美博弈下华人的额外身份成本",
+              "summaryZh": "邓聿文：一位华裔富豪的私生活成了美国的国家安全议题，而一位普通中国移民的死亡却可能最终只是一条社会新闻。这种冷热对比，放在当前中美关系的背景下，反映出华裔在美国社会可能面临的双重困境。",
+              "id": "d98a3db64e59"
+            },
+            {
+              "title": "《悲惨世界》：当欧洲人试图理解沙威",
+              "summary": "影片中冉·阿让对沙威说：“一味追求秩序，就只会制造混乱”，此话显然另有指涉，然而对于许多欧洲人而言，秩序与混乱的讨论恐怕比这更复杂：如今欧洲的问题，是沙威太多，还是沙威太少了？",
+              "source": "FT中文网",
+              "url": "https://www.ftchinese.com/story/844403a4-825f-44b7-a624-9913683085e2",
+              "publishedAt": "2026-12-10T16:00:00.000Z",
+              "lang": "en",
+              "machineTranslated": false,
+              "titleZh": "",
+              "summaryZh": "在电影中，冉·阿让对沙威说：“一味追求秩序，就只会制造混乱。”这句话显然另有所指，但对于许多欧洲人来说，关于秩序与混乱的讨论恐怕要比这复杂得多：如今欧洲的问题，是沙威太多，还是沙威太少？",
+              "id": "4280f6b2e56f"
+            }
+          ]
+        },
+        {
+          "id": "people",
+          "name": "民生 / 热点",
+          "items": [
+            {
+              "title": "饭后胃胀胃疼反复的人，身上常有2个共同点，医生提醒知道了早改 - ThePaper.cn",
+              "summary": "饭后胃胀胃疼反复的人，身上常有2个共同点，医生提醒知道了早改 ThePaper.cn",
+              "source": "澎湃新闻",
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAweWtLZ09YSmZGSTZubGVDV09qaGxqd21wZnhHVXZ0Zl9ic01NeXQtcFhIUlE1ZU1NTWxDN3FwOV84ZFg5YkhBQWFCZTVqQVZicmpyR0tXLVgwSTVqaHRqcQ?oc=5",
+              "publishedAt": "2026-12-12T07:10:08.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "1d5acdacbffb"
+            },
+            {
+              "title": "胃不好，不要盲目进补! - ThePaper.cn",
+              "summary": "胃不好，不要盲目进补! ThePaper.cn",
+              "source": "澎湃新闻",
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1VUkJMd1NQdy01WnNwQlcxZWNSb3VhdTU1MWljQ05FZjBtaDVLN3J6X05Bc0Y2OFFnVEdjUGVtbGM1Y2U4Z2l3QjB0ODc1NkRQTXN4U29uR05lZ3dSaGF1Mw?oc=5",
+              "publishedAt": "2026-12-12T07:10:08.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "dc6729c3ed51"
+            },
+            {
+              "title": "这不起眼的1件事，会加速萎缩性胃炎加重，快提醒家里人别疏忽了 - ThePaper.cn",
+              "summary": "这不起眼的1件事，会加速萎缩性胃炎加重，快提醒家里人别疏忽了 ThePaper.cn",
+              "source": "澎湃新闻",
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE01MjJTS2NxQktNZmdBUjJkMnFPTm5IVWJLbHlrTEh6SWpBMU5PeUVacVpVLXM3bVdYVEl0clFVQ1VkYk1xeWZsTE5TdjMzSUhaamdxdERGQnZIRWt6VV9NVg?oc=5",
+              "publishedAt": "2026-12-12T07:10:07.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "ef0b3f1b2fdc"
+            },
+            {
+              "title": "26意大利Censis国家社会状况报告出炉，国际化进程稳步提速中！ - 新浪网",
+              "summary": "26意大利Censis国家社会状况报告出炉，国际化进程稳步提速中！ 新浪网",
+              "source": "谷歌新闻·民生",
+              "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1XcUQzOVZWM19rS2w2dmplWnM3ZHVKX2ljcXp4VTJxZGpic2ZrSjFfTkNkR1hyMGNKTnZUeng1NVJybWlGU3BVcFE3SEl0WUhHckNFRTAxZ3VIdUlYU2J4WFhGYzNvcGJBX0lrMmVHa3E?oc=5",
+              "publishedAt": "2026-12-12T06:46:07.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "a17fad53d580"
+            },
+            {
+              "title": "25岁女子确诊癌症，切除卵巢在-196℃的液氮中冻存两年后移回体内，术后4个月复查显示内分泌活性已恢复：我皮肤变好了，血糖也稳定了 - ThePaper.cn",
+              "summary": "25岁女子确诊癌症，切除卵巢在-196℃的液氮中冻存两年后移回体内，术后4个月复查显示内分泌活性已恢复：我皮肤变好了，血糖也稳定了 ThePaper.cn",
+              "source": "澎湃新闻",
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9LZjN5VFFSNjM3azdCVzN1WktZc3g2XzJXWVF5WG1EMzF3cS1nTGpNOHhuQ3FlQ1JMaG15cUZkWUtsaWJQRTVLeW1MbmVxTU10LXNLR1lSM0NVOUhQa1hwaA?oc=5",
+              "publishedAt": "2026-12-12T06:23:36.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "1e1de09227b3"
+            },
+            {
+              "title": "首破100亿！汕尾全社会用电量创新高，这条上扬曲线藏着发展密码 - 21财经",
+              "summary": "首破100亿！汕尾全社会用电量创新高，这条上扬曲线藏着发展密码 21财经",
+              "source": "谷歌新闻·民生",
+              "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQU05nRlExS2Zvd3FvZVR0SHAyRXFvVFk4X2F1OXI1clJvcUJLU0FQemlISUdXclFqaVBMLTZtUVhEbVJ4bG5fT2NtZ0tYZ3NyOVp4b1RfM0F2MHNQeS0zYzBuenF1c1NaRTRpVi1RVUZ4S2JjVnFDVlhmRnA0Sjg0QzRqQzhaNlVhaHRCZQ?oc=5",
+              "publishedAt": "2026-12-12T05:54:00.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "7a5a96bfb0bb"
+            },
+            {
+              "title": "这种天真不是纯粹，是缺少被社会毒打的阅历 人民的名义 - 新浪网",
+              "summary": "这种天真不是纯粹，是缺少被社会毒打的阅历 人民的名义 新浪网",
+              "source": "谷歌新闻·民生",
+              "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1MaGhzS3NtNDI0eEZNS2RvR0xUQnVJSUtLaWpLRWhLd1ozanpWb3liMWw0WGhiMDd6cWszZVhrdXR3Q2RTNGpTRk85WVpieTFyX0ZzZU1KVTNjR0lWcGZiVi1pbW1waWJsMHFNcnQ3aGhnMjQ?oc=5",
+              "publishedAt": "2026-12-12T05:49:43.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "e2af8f34b443"
+            },
+            {
+              "title": "西藏：举行检察开放日活动凝聚守护民生合力 - www.jcrb.com",
+              "summary": "西藏：举行检察开放日活动凝聚守护民生合力 www.jcrb.com",
+              "source": "谷歌新闻·民生",
+              "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9oZXMtXzNOenQ3RkdaTkFsT1F4eHJFOGhRMHRIaHF2UTI4LVhpS3ZMcTFJLUhhUzNVLWVpV21KNEdxWWhJQ196RERaVUpfNmhmQ1FzdU9NVWxNVUJQeF9rc0VBVQ?oc=5",
+              "publishedAt": "2026-12-12T05:15:00.000Z",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "9a93a8908e26"
+            }
+          ],
+          "stale": true
+        },
+        {
+          "id": "current",
+          "name": "时政 / 要闻",
+          "items": [
+            {
+              "title": "加迪·艾森科特：成功取代內塔尼亞胡的以色列新總理",
+              "summary": "曾經的軍隊指揮官，加迪·艾森科特（Gadi Eisenkot）終結了本雅明·內塔尼亞胡（Benjamin Netanyahu）的長期執政，實現以色列久違的政治輪替。",
+              "source": "BBC 中文",
+              "url": "https://www.bbc.com/zhongwen/articles/cq1k9y90we1ro/trad?at_medium=RSS&at_campaign=rss",
+              "publishedAt": "2026-12-11T15:35:19.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "加迪·艾森科特：成功取代内塔尼亚胡的以色列新总理",
+              "summaryZh": "曾经的军队指挥官加迪·艾森科特（Gadi Eisenkot）终结了本雅明·内塔尼亚胡（Benjamin Netanyahu）的长期执政，实现了以色列久违的政治轮替。",
+              "id": "8b52193e3e02"
+            },
+            {
+              "title": "特朗普稱曾就梁傑財案致電習近平 市長曼達尼就回應遲緩致歉",
+              "summary": "據與會人士表示，紐約市長曼達尼承認自己對中國籍廚師梁傑財遭毆打致死一案的回應過慢。",
+              "source": "BBC 中文",
+              "url": "https://www.bbc.com/zhongwen/articles/cmz7458q9z0qo/trad?at_medium=RSS&at_campaign=rss",
+              "publishedAt": "2026-12-11T13:53:26.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "特朗普称曾就梁杰财案致电习近平，市长曼达尼就回应迟缓致歉",
+              "summaryZh": "据与会人士表示，纽约市长曼达尼承认自己对中国籍厨师梁杰财遭殴打致死一案的反应过慢。",
+              "id": "2f3222a2d1c6"
+            },
+            {
+              "title": "紐約地鐵有多少罪案？",
+              "summary": "中國移民梁傑財在紐約地鐵遇襲身亡，讓外界再次關注當地公共交通系統的治安問題。資料顯示，當地公共交通系統內的謀殺案同比增加了一倍多，今年截止目前共有10宗。",
+              "source": "BBC 中文",
+              "url": "https://www.bbc.com/zhongwen/articles/cmdx1dggpe92o/trad?at_medium=RSS&at_campaign=rss",
+              "publishedAt": "2026-12-11T13:49:05.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "纽约地铁发生了多少起犯罪案件？",
+              "summaryZh": "中国移民梁杰财在纽约地铁遇袭身亡，让外界再次关注当地公共交通系统的治安问题。资料显示，当地公共交通系统内的谋杀案同比增加了一倍多，今年截止目前共有10宗。",
+              "id": "aaaf43b94c1d"
+            },
+            {
+              "title": "哈里、梅根、馬克龍全遭殃 道德黑客曝光護照資料外洩事件",
+              "summary": "這名處於此次資料外洩事件核心的安全研究員表示，他揭露了六個國家出入境與移民管理系統中的漏洞，這些漏洞讓他能夠存取數百萬本護照和簽證資料。",
+              "source": "BBC 中文",
+              "url": "https://www.bbc.com/zhongwen/articles/c5gm3d0gx9kko/trad?at_medium=RSS&at_campaign=rss",
+              "publishedAt": "2026-12-11T13:34:06.000Z",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "哈里、梅根、马克龙全遭殃 道德黑客曝光护照资料外泄事件",
+              "summaryZh": "这名处于此次数据外泄事件核心的安全研究员表示，他揭露了六个国家出入境与移民管理系统中的漏洞，这些漏洞让他能够访问数百万本护照和签证数据。",
+              "id": "a5b7aec34ec2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

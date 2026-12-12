@@ -4,31 +4,22 @@
       "name": "珠海",
       "current": {
         "temp": 22,
-        "apparent": 22,
-        "humidity": 84,
-        "wind": 18,
+        "apparent": 23,
+        "humidity": 87,
+        "wind": 20,
         "code": 51,
         "text": "毛毛雨",
         "icon": "🌦️"
       },
       "daily": [
         {
-          "date": "2026-12-12",
-          "code": 53,
-          "text": "毛毛雨",
-          "icon": "🌦️",
-          "tmax": 23,
-          "tmin": 17,
-          "precipProb": 75
-        },
-        {
           "date": "2026-12-13",
-          "code": 80,
-          "text": "阵雨",
-          "icon": "🌦️",
-          "tmax": 26,
+          "code": 95,
+          "text": "雷雨",
+          "icon": "⛈️",
+          "tmax": 27,
           "tmin": 20,
-          "precipProb": 88
+          "precipProb": 95
         },
         {
           "date": "2026-12-14",
@@ -36,8 +27,8 @@
           "text": "阴",
           "icon": "☁️",
           "tmax": 22,
-          "tmin": 16,
-          "precipProb": 2
+          "tmin": 15,
+          "precipProb": 0
         },
         {
           "date": "2026-12-15",
@@ -45,35 +36,44 @@
           "text": "阴",
           "icon": "☁️",
           "tmax": 22,
-          "tmin": 17,
-          "precipProb": 16
+          "tmin": 16,
+          "precipProb": 20
         },
         {
           "date": "2026-12-16",
           "code": 53,
           "text": "毛毛雨",
           "icon": "🌦️",
-          "tmax": 22,
+          "tmax": 23,
           "tmin": 14,
-          "precipProb": 56
+          "precipProb": 33
         },
         {
           "date": "2026-12-17",
-          "code": 3,
-          "text": "阴",
-          "icon": "☁️",
-          "tmax": 21,
+          "code": 51,
+          "text": "毛毛雨",
+          "icon": "🌦️",
+          "tmax": 20,
           "tmin": 14,
-          "precipProb": 27
+          "precipProb": 33
         },
         {
           "date": "2026-12-18",
           "code": 51,
           "text": "毛毛雨",
           "icon": "🌦️",
-          "tmax": 21,
+          "tmax": 23,
           "tmin": 18,
-          "precipProb": 29
+          "precipProb": 35
+        },
+        {
+          "date": "2026-12-19",
+          "code": 80,
+          "text": "阵雨",
+          "icon": "🌦️",
+          "tmax": 22,
+          "tmin": 10,
+          "precipProb": 75
         }
       ],
       "stale": false
@@ -81,32 +81,23 @@
     {
       "name": "澳门",
       "current": {
-        "temp": 22,
-        "apparent": 22,
-        "humidity": 84,
-        "wind": 22,
+        "temp": 23,
+        "apparent": 23,
+        "humidity": 87,
+        "wind": 24,
         "code": 51,
         "text": "毛毛雨",
         "icon": "🌦️"
       },
       "daily": [
         {
-          "date": "2026-12-12",
-          "code": 53,
-          "text": "毛毛雨",
-          "icon": "🌦️",
-          "tmax": 23,
-          "tmin": 17,
-          "precipProb": 75
-        },
-        {
           "date": "2026-12-13",
           "code": 95,
           "text": "雷雨",
           "icon": "⛈️",
-          "tmax": 26,
-          "tmin": 21,
-          "precipProb": 88
+          "tmax": 27,
+          "tmin": 20,
+          "precipProb": 95
         },
         {
           "date": "2026-12-14",
@@ -115,7 +106,7 @@
           "icon": "☁️",
           "tmax": 22,
           "tmin": 16,
-          "precipProb": 2
+          "precipProb": 0
         },
         {
           "date": "2026-12-15",
@@ -123,39 +114,48 @@
           "text": "阴",
           "icon": "☁️",
           "tmax": 22,
-          "tmin": 18,
-          "precipProb": 16
+          "tmin": 17,
+          "precipProb": 20
         },
         {
           "date": "2026-12-16",
-          "code": 53,
+          "code": 55,
           "text": "毛毛雨",
           "icon": "🌦️",
-          "tmax": 22,
+          "tmax": 23,
           "tmin": 14,
-          "precipProb": 56
+          "precipProb": 33
         },
         {
           "date": "2026-12-17",
-          "code": 3,
-          "text": "阴",
-          "icon": "☁️",
-          "tmax": 21,
+          "code": 51,
+          "text": "毛毛雨",
+          "icon": "🌦️",
+          "tmax": 20,
           "tmin": 14,
-          "precipProb": 27
+          "precipProb": 33
         },
         {
           "date": "2026-12-18",
           "code": 51,
           "text": "毛毛雨",
           "icon": "🌦️",
-          "tmax": 21,
+          "tmax": 22,
           "tmin": 18,
-          "precipProb": 29
+          "precipProb": 35
+        },
+        {
+          "date": "2026-12-19",
+          "code": 80,
+          "text": "阵雨",
+          "icon": "🌦️",
+          "tmax": 23,
+          "tmin": 10,
+          "precipProb": 75
         }
       ],
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-12T10:01:29.884Z"
+  "updatedAt": "2026-12-12T16:11:33.776Z"
 }

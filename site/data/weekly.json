@@ -1,136 +1,97 @@
 {
-  "summary": "本周信息主线集中在三条：一是AI安全与能力边界同时成为焦点，OpenAI与Anthropic称新模型发现互联网加密算法底层数学弱点，谷歌淘汰P-256 CA证书，引发对后量子密码迁移的紧迫讨论；二是国内政策与产业动向密集，中央政治局会议连续定调明年及2027年经济工作与楼市，字节跳动组织巨震全面押注AI，美联储加息与金价跳水扰动市场；三是社会与安全事件持续发酵，沈海高速隧道火灾致26人死亡、纽约华人厨师遇害案引发跨国舆论与华人安全议题。此外，珠海航展新装备密集亮相、国防部涉台表态、顺丰到付骗局等亦构成重要关注点。",
+  "summary": "本周信息主线集中在三条：中央经济工作会议及政治局会议定调2027年经济与楼市、货币政策，并带动稳房稳股、住房以旧换新等配套政策；AI领域出现模型密集发布、字节全面押注AI，以及OpenAI与Anthropic围绕加密算法安全的争议性消息；社会与安全层面，纽约华人厨师遇害案持续发酵，沈海高速隧道火灾、顺丰到付骗局、B站被约谈等事件引发广泛关注。国际方面，美联储加息与金价大跌、习近平将赴美出席G20峰会、国防部与外交部就涉台涉美议题连续表态构成主要外部变量。",
   "items": [
     {
-      "topic": "沈海高速隧道火灾致26人死亡",
+      "topic": "中央经济工作会议与政治局会议定调2027年经济工作",
       "importance": 92,
-      "category": "社会/民生",
-      "overview": "沈海高速宁德福鼎段吉坑隧道内发生交通事故并起火，货车车轮起火引燃车载编织袋产生大量浓烟，事故已致26人死亡，货车司机已被控制，现场监控画面曝光，亲历大巴司机发声。",
-      "why": "单起事故造成26人死亡，属近年罕见的重大伤亡事件，直接暴露隧道火灾逃生与危化品运输监管短板。",
-      "implication": "隧道消防设施、事故应急疏散与货运装载管理将面临追责与整改压力，公众对高速隧道安全关注度显著上升。",
-      "next": "关注官方事故调查报告、责任认定及隧道安全整治措施是否落地。",
+      "category": "财经/市场",
+      "overview": "政治局会议与中央经济工作会议先后定调2027年经济工作，强调扩大内需与就业优先，释放稳房稳股更积极有效信号并明确货币政策取向；会后国常会部署落实，审议通过修改和废止部分行政法规决定草案。",
+      "why": "这是决定明年宏观政策取向的最高层会议，直接关系财政、货币、楼市与就业安排。",
+      "implication": "稳增长信号明确，住房以旧换新等地方政策有望加码，市场对政策落地节奏的预期升温。",
+      "next": "关注各部委与地方的具体落实文件、赤字率与货币政策工具的实际操作。",
       "sources": [
         {
-          "title": "美联储加息落地金价跳水",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
-        },
-        {
-          "title": "顺丰道歉：涉事人员全部停职",
+          "title": "国家医保局：追回医保基金312亿元",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%9B%BD%E5%AE%B6%E5%8C%BB%E4%BF%9D%E5%B1%80%EF%BC%9A%E8%BF%BD%E5%9B%9E%E5%8C%BB%E4%BF%9D%E5%9F%BA%E9%87%91312%E4%BA%BF%E5%85%83&sa=fyb_news"
         },
         {
-          "title": "《流浪地球 3》中，为什么 MOSS 选择将人类文明数据存到黑洞上？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114002529172452326"
+          "title": "电影《狂徒末路》剧组违规调用警力，公安部新闻传媒中心严正声明",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261212A09GA000"
         },
         {
-          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
+          "title": "职工医保个人账户结余超1.5万亿",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7718225091737387530/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718225091737387530%22%2C%22hot_board_impr_id%22%3A%2220261212180045307809C93E4EE10E5F83%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%81%8C%E5%B7%A5%E5%8C%BB%E4%BF%9D%E4%B8%AA%E4%BA%BA%E8%B4%A6%E6%88%B7%E7%BB%93%E4%BD%99%E8%B6%851.5%E4%B8%87%E4%BA%BF%22%7D&rank=&style_id=40132&topic_id=7718225091737387530"
+        },
+        {
+          "title": "午间要闻：戴尔、慧与股价因英伟达商业模式调整而下跌；Anthropic称人工智能的灾难性风险已加剧 - 富途牛牛",
+          "source": "社会学科/时政 / 要闻",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPN0VIZzQtRldsbmFzempza0doYU5OaEo5czI5VTA2SXJkcUZDRHNMdzhyX1E0NTJ3ZnpsVGpGQk1kbnc5bWd5X0pOMmh3dE5qWk03MlJsbnVKMFNicFBWN3huaVoyN3EyZ1d5V2NBcHJJcmtGOV8zcjZlb3ZjS29mSXFxYXJST0VNSm5pRjAydi1GODZHaDcw?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "交通事故",
-        "隧道火灾",
-        "公共安全"
+        "中央经济工作会议",
+        "宏观政策",
+        "楼市"
       ],
       "rank": 1,
       "tier": "S"
     },
     {
-      "topic": "OpenAI与Anthropic称新模型发现互联网加密算法重大缺陷",
+      "topic": "AI模型密集突破与加密算法安全争议",
       "importance": 90,
       "category": "科技/AI",
-      "overview": "OpenAI与Anthropic联合声明称尚未发布的新模型发现互联网加密算法的底层数学弱点，强烈支持加快转向后量子密码学；随后有报道称两家叫停密码学研究并紧急撤回最强模型，谷歌亦宣布淘汰P-256 CA证书仅留三个多月迁移时间。",
-      "why": "若加密算法底层弱点被证实，将动摇现有互联网信任体系，涉及金融、政务与个人数据安全。",
-      "implication": "后量子密码迁移从远期规划变为紧迫任务，AI能力边界与安全管控的矛盾公开化，开源模型安全落地难度上升。",
-      "next": "关注相关算法弱点的技术核验、厂商撤回模型的后续说明及各国密码迁移时间表。",
+      "overview": "OpenAI与Anthropic联合声明称新模型发现互联网加密算法底层数学弱点，支持加快转向后量子密码学；随后又传出两家叫停密码学研究、紧急撤回模型，同期GPT-6.3 Astra发布、MiniMax开源模型刷新纪录。",
+      "why": "若加密算法弱点属实，将冲击P-256等广泛使用的基础安全设施；相关撤回与叫停消息也使事件真实性存疑。",
+      "implication": "后量子密码迁移可能提速，AI安全与科研伦理争议加剧，但关键结论仍需权威核验。",
+      "next": "关注两家公司的正式技术说明、密码学界评估以及NIST等机构的后量子迁移动向。",
       "sources": [
         {
-          "title": "8点1氪丨英伟达将黄仁勋年薪降至1美元；顺丰回应部分网点配合发货骗局；Lululemon宣布退出鞋类业务并裁员",
+          "title": "9点1氪丨苹果推出托管式分期购iPhone机制，逾期未还款手机将受限；OpenAI或于2027年初IPO；B站因电诈问题被约谈",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4105648910255619"
+          "url": "https://www.36kr.com/p/4108550207473416"
         },
         {
-          "title": "华为官宣成为电影《流浪地球 3》「手机行业独家合作伙伴」，Mate 90 RS 联动海报发布",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1039112.htm"
-        },
-        {
-          "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+          "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
           "source": "Hacker News",
-          "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
         },
         {
           "title": "英伟达将 CEO 黄仁勋的年薪降至 1 美元；《流浪地球 3》首支片段发布：华为成独家手机合作伙伴；李飞飞出任 AMD 首席科学家｜极客早知道",
           "source": "极客公园",
           "url": "https://www.geekpark.net/news/375151"
+        },
+        {
+          "title": "9点1氪丨苹果推出托管式分期购iPhone机制，逾期未还款手机将受限；OpenAI或于2027年初IPO；B站因电诈问题被约谈",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4108550207473416"
         }
       ],
       "insufficient": false,
       "tags": [
-        "加密安全",
+        "AI安全",
         "后量子密码",
-        "AI风险"
+        "模型发布"
       ],
       "rank": 2,
       "tier": "S"
     },
     {
-      "topic": "中央政治局会议连续定调明年及2027年经济工作与楼市",
-      "importance": 88,
-      "category": "财经/市场",
-      "overview": "中央政治局会议定调明年经济工作，释放更加积极有效的稳房稳股信号并明确货币政策取向；随后会议定调2027年经济工作，强调把扩大内需战略和就业优先战略摆在突出位置，多地同步加码住房以旧换新。",
-      "why": "高层会议连续定调为明年及中期宏观政策定下基调，直接影响楼市、股市与就业预期。",
-      "implication": "稳增长政策有望加码，住房以旧换新与内需扩张成为抓手，市场对政策落地节奏敏感。",
-      "next": "关注中央经济工作会议具体部署、货币政策操作及地方稳楼市细则。",
-      "sources": [
-        {
-          "title": "顺丰道歉：涉事人员全部停职",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
-        },
-        {
-          "title": "中国航展·组图｜最新型空降装备首次亮相，为何说是“空降利刃”？",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261209A08H3Z00"
-        },
-        {
-          "title": "《流浪地球 3》中，为什么 MOSS 选择将人类文明数据存到黑洞上？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114002529172452326"
-        },
-        {
-          "title": "美方称大陆要求解放军2027年具备攻台能力 国防部回应",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDKUS60M05345ARG.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "政治局会议",
-        "宏观经济",
-        "楼市"
-      ],
-      "rank": 3,
-      "tier": "S"
-    },
-    {
       "topic": "字节跳动组织巨震，全面押注AI",
-      "importance": 84,
+      "importance": 85,
       "category": "科技/AI",
-      "overview": "字节跳动进行组织调整，CEO任大模型负责人，梁汝波内部信被解读为打破AI部门墙，媒体称一切指向“在AI上必须要赢”，张一鸣被指2800亿重仓。",
-      "why": "头部互联网公司最高层直接接管大模型业务，反映AI竞争已上升为公司存亡级战略。",
-      "implication": "国内大模型竞争进入资源集中与组织重构阶段，可能引发人才与算力争夺进一步加剧。",
-      "next": "关注字节后续模型发布节奏、组织调整落地效果及同业跟进动作。",
+      "overview": "字节跳动进行组织调整，CEO出任大模型负责人，内部信被解读为打破AI部门墙，媒体称一切指向“在AI上必须要赢”。",
+      "why": "头部互联网公司最高层直接接管大模型业务，反映AI竞争已上升为公司战略核心。",
+      "implication": "国内大模型人才与资源争夺将进一步加剧，组织架构调整可能带动产品与商业化节奏变化。",
+      "next": "关注调整后模型发布节奏、团队变动及对行业人才流动的影响。",
       "sources": [
         {
-          "title": "8点1氪丨英伟达将黄仁勋年薪降至1美元；顺丰回应部分网点配合发货骗局；Lululemon宣布退出鞋类业务并裁员",
+          "title": "9点1氪丨苹果推出托管式分期购iPhone机制，逾期未还款手机将受限；OpenAI或于2027年初IPO；B站因电诈问题被约谈",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4105648910255619"
+          "url": "https://www.36kr.com/p/4108550207473416"
         },
         {
           "title": "英伟达将 CEO 黄仁勋的年薪降至 1 美元；《流浪地球 3》首支片段发布：华为成独家手机合作伙伴；李飞飞出任 AMD 首席科学家｜极客早知道",
@@ -138,9 +99,9 @@
           "url": "https://www.geekpark.net/news/375151"
         },
         {
-          "title": "美联储加息落地金价跳水",
+          "title": "金价60多年来罕见大跌",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+          "url": "https://s.weibo.com/weibo?q=%E9%87%91%E4%BB%B760%E5%A4%9A%E5%B9%B4%E6%9D%A5%E7%BD%95%E8%A7%81%E5%A4%A7%E8%B7%8C"
         }
       ],
       "insufficient": false,
@@ -149,37 +110,37 @@
         "大模型",
         "组织调整"
       ],
-      "rank": 4,
-      "tier": "A"
+      "rank": 3,
+      "tier": "S"
     },
     {
-      "topic": "美联储三个月内第二次加息，金价跳水",
-      "importance": 82,
+      "topic": "美联储三个月内第二次加息，金价大幅跳水",
+      "importance": 85,
       "category": "财经/市场",
-      "overview": "美联储宣布加息25个基点，为三个月内第二次加息，主席称美国经济正强劲扩张；现货黄金跌破3800美元/盎司，日内跌1.2%，白银跌破46美元，此前金价已较前期高点回撤超37.5%。",
-      "why": "连续加息与贵金属大幅回撤改变全球资产定价逻辑，对汇率、资本流动与国内政策空间形成外溢影响。",
-      "implication": "贵金属牛市预期受挫，新兴市场资金面承压，国内货币政策需兼顾内外平衡。",
-      "next": "关注后续美国通胀与就业数据、美联储官员表态及金价能否企稳。",
+      "overview": "美联储宣布加息25个基点，为三个月内第二次加息，主席称美国经济正强劲扩张；现货黄金跌破3800美元/盎司，白银同步下跌，本周另有金价60多年来罕见大跌的讨论。",
+      "why": "连续加息改变全球流动性预期，直接冲击贵金属与风险资产定价。",
+      "implication": "美元走强压力上升，新兴市场资本流动与国内货币政策空间受到间接影响。",
+      "next": "关注后续通胀与就业数据、美联储官员表态及金价能否企稳。",
       "sources": [
         {
-          "title": "美联储加息落地金价跳水",
+          "title": "金价60多年来罕见大跌",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+          "url": "https://s.weibo.com/weibo?q=%E9%87%91%E4%BB%B760%E5%A4%9A%E5%B9%B4%E6%9D%A5%E7%BD%95%E8%A7%81%E5%A4%A7%E8%B7%8C"
         },
         {
-          "title": "顺丰道歉：涉事人员全部停职",
+          "title": "国家医保局：追回医保基金312亿元",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%9B%BD%E5%AE%B6%E5%8C%BB%E4%BF%9D%E5%B1%80%EF%BC%9A%E8%BF%BD%E5%9B%9E%E5%8C%BB%E4%BF%9D%E5%9F%BA%E9%87%91312%E4%BA%BF%E5%85%83&sa=fyb_news"
         },
         {
-          "title": "《流浪地球 3》中，为什么 MOSS 选择将人类文明数据存到黑洞上？",
+          "title": "B 站因电诈问题被约谈，被指反诈主体责任落实不力、涉诈风险持续外溢，什么情况？诈骗分子是如何实施诈骗的？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114002529172452326"
+          "url": "https://www.zhihu.com/question/2114786999534215368"
         },
         {
-          "title": "歼-35A亮相 解说激动到破音",
+          "title": "职工医保个人账户结余超1.5万亿",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716626913883635738/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716626913883635738%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%BC-35A%E4%BA%AE%E7%9B%B8+%E8%A7%A3%E8%AF%B4%E6%BF%80%E5%8A%A8%E5%88%B0%E7%A0%B4%E9%9F%B3%22%7D&rank=&style_id=40132&topic_id=7716626913883635738"
+          "url": "https://www.toutiao.com/trending/7718225091737387530/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718225091737387530%22%2C%22hot_board_impr_id%22%3A%2220261212180045307809C93E4EE10E5F83%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%81%8C%E5%B7%A5%E5%8C%BB%E4%BF%9D%E4%B8%AA%E4%BA%BA%E8%B4%A6%E6%88%B7%E7%BB%93%E4%BD%99%E8%B6%851.5%E4%B8%87%E4%BA%BF%22%7D&rank=&style_id=40132&topic_id=7718225091737387530"
         }
       ],
       "insufficient": false,
@@ -188,206 +149,240 @@
         "加息",
         "黄金"
       ],
-      "rank": 5,
+      "rank": 4,
       "tier": "A"
     },
     {
       "topic": "纽约华人厨师遇害案持续发酵",
-      "importance": 80,
+      "importance": 82,
       "category": "社会/民生",
-      "overview": "42岁华人厨师梁杰财在纽约地铁被围殴踩踏后身亡，两名嫌疑人指控升级为谋杀罪，但法官言论与量刑争议引发众怒；吴彦祖、杨紫琼等发声，捐款超630万美元，美众院议员集体默哀，特朗普亦就纽约治安喊话。",
-      "why": "案件叠加量刑争议，成为在美华人安全议题的标志性事件，引发跨国舆论与政治反应。",
-      "implication": "华人社区安全诉求上升，可能推动当地治安政策讨论，并影响中美民间舆论氛围。",
-      "next": "关注案件审理进展、量刑结果及华人社区后续维权与安全倡议。",
+      "overview": "42岁华人厨师梁杰财在纽约遇袭身亡，两名嫌疑人指控升级为谋杀罪，法官言论与量刑争议引发众怒；吴彦祖、杨紫琼等发声，捐款超630万美元，纽约等地举行集会悼念。",
+      "why": "案件触及海外华人安全与司法公正议题，跨平台持续高热并引发政治层面反应。",
+      "implication": "华人社区安全议题升温，可能推动当地治安与司法讨论，中美舆论场互动明显。",
+      "next": "关注案件审理进展、捐款去向及当地针对亚裔仇恨犯罪的应对措施。",
       "sources": [
         {
-          "title": "美联储加息落地金价跳水",
+          "title": "金价60多年来罕见大跌",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+          "url": "https://s.weibo.com/weibo?q=%E9%87%91%E4%BB%B760%E5%A4%9A%E5%B9%B4%E6%9D%A5%E7%BD%95%E8%A7%81%E5%A4%A7%E8%B7%8C"
         },
         {
-          "title": "顺丰道歉：涉事人员全部停职",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
-        },
-        {
-          "title": "《流浪地球 3》中，为什么 MOSS 选择将人类文明数据存到黑洞上？",
+          "title": "B 站因电诈问题被约谈，被指反诈主体责任落实不力、涉诈风险持续外溢，什么情况？诈骗分子是如何实施诈骗的？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114002529172452326"
+          "url": "https://www.zhihu.com/question/2114786999534215368"
         },
         {
-          "title": "歼-35A亮相 解说激动到破音",
+          "title": "职工医保个人账户结余超1.5万亿",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716626913883635738/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716626913883635738%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%BC-35A%E4%BA%AE%E7%9B%B8+%E8%A7%A3%E8%AF%B4%E6%BF%80%E5%8A%A8%E5%88%B0%E7%A0%B4%E9%9F%B3%22%7D&rank=&style_id=40132&topic_id=7716626913883635738"
+          "url": "https://www.toutiao.com/trending/7718225091737387530/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718225091737387530%22%2C%22hot_board_impr_id%22%3A%2220261212180045307809C93E4EE10E5F83%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%81%8C%E5%B7%A5%E5%8C%BB%E4%BF%9D%E4%B8%AA%E4%BA%BA%E8%B4%A6%E6%88%B7%E7%BB%93%E4%BD%99%E8%B6%851.5%E4%B8%87%E4%BA%BF%22%7D&rank=&style_id=40132&topic_id=7718225091737387530"
+        },
+        {
+          "title": "国家医保局：追回医保基金312亿元",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%9B%BD%E5%AE%B6%E5%8C%BB%E4%BF%9D%E5%B1%80%EF%BC%9A%E8%BF%BD%E5%9B%9E%E5%8C%BB%E4%BF%9D%E5%9F%BA%E9%87%91312%E4%BA%BF%E5%85%83&sa=fyb_news"
         }
       ],
       "insufficient": false,
       "tags": [
-        "华人安全",
-        "纽约",
-        "司法争议"
+        "海外华人安全",
+        "司法争议",
+        "社会舆情"
       ],
-      "rank": 6,
-      "tier": "B"
+      "rank": 5,
+      "tier": "A"
     },
     {
-      "topic": "国防部回应“2027年攻台”说法，外交部连续就涉华议题表态",
-      "importance": 78,
-      "category": "军事/安全",
-      "overview": "国防部就解放军2027年攻台相关说法作出回应，国台办同步回应台陆委会“未统先治”等说法；外交部坚决反对美国国会借《国防授权法案》夹带涉华消极内容，并就美情报机构窃取商业机密等答问。",
-      "why": "涉台与涉美表态集中释放，反映台海与中美关系处于高敏感窗口期。",
-      "implication": "军事与外交信号叠加，区域安全预期趋紧，相关议题将持续占据舆论高位。",
-      "next": "关注美方《国防授权法案》落地内容及台海周边军事动态。",
+      "topic": "习近平将赴美出席G20峰会，外交密集表态",
+      "importance": 82,
+      "category": "国际/时政",
+      "overview": "多平台热搜显示习近平将赴美出席迈阿密G20峰会；外交部就美国《国防授权法案》涉华内容、美情报机构窃取商业机密等连续表态，中方并回应普京涉华表态。",
+      "why": "元首外交与G20行程关系中美关系走向及全球治理议程。",
+      "implication": "中美互动窗口打开，但涉华法案与情报争议显示摩擦仍存，外交博弈将同步进行。",
+      "next": "关注峰会日程、双边会晤安排及《国防授权法案》涉华条款的后续处理。",
       "sources": [
         {
-          "title": "美联储加息落地金价跳水",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+          "title": "江西省委宣传部原部长被查",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B1%9F%E8%A5%BF%E7%9C%81%E5%A7%94%E5%AE%A3%E4%BC%A0%E9%83%A8%E5%8E%9F%E9%83%A8%E9%95%BF%E8%A2%AB%E6%9F%A5&rankType=1"
         },
         {
-          "title": "中纪委连打三“虎”",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%AD%E7%BA%AA%E5%A7%94%E8%BF%9E%E6%89%93%E4%B8%89%E2%80%9C%E8%99%8E%E2%80%9D&rankType=1"
+          "title": "国家医保局：追回医保基金312亿元",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%9B%BD%E5%AE%B6%E5%8C%BB%E4%BF%9D%E5%B1%80%EF%BC%9A%E8%BF%BD%E5%9B%9E%E5%8C%BB%E4%BF%9D%E5%9F%BA%E9%87%91312%E4%BA%BF%E5%85%83&sa=fyb_news"
+        },
+        {
+          "title": "塞尔维亚一军工厂爆炸：700多人死伤，“像电影里原子弹爆炸”",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDVDRDFB0514R9P4.html"
         },
         {
           "title": "外交部：坚决反对美国国会借《国防授权法案》夹带涉华消极内容 - 东方财富网",
           "source": "社会学科/国际冲突 / 地缘 / 国防",
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1peDdVVWo2eDJXanpyMW44ZFVvVnVHckFSR1pZRkpSRjFWVU12U183WlBkU1o0dGRyNGt3aUpkSTdsSTVPYXpCcVlpTVdUbFJKaWRYLW14UmNaQ3l3WDNJZw?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "G20",
+        "中美关系",
+        "外交"
+      ],
+      "rank": 6,
+      "tier": "B"
+    },
+    {
+      "topic": "国防部、国台办就“2027年攻台”等议题表态",
+      "importance": 80,
+      "category": "军事/安全",
+      "overview": "国防部就美方称大陆要求解放军2027年具备攻台能力作出回应，国台办回应台陆委会“未统先治”等说法；国防部同时反对渲染“中国太空威胁”。",
+      "why": "涉台表述与美方评估直接关系台海局势判断与地区安全预期。",
+      "implication": "官方回应意在划定红线并反驳外部叙事，台海议题将持续处于高关注状态。",
+      "next": "关注美方后续评估报告、台海周边军事动态及两岸官方表态变化。",
+      "sources": [
+        {
+          "title": "金价60多年来罕见大跌",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E9%87%91%E4%BB%B760%E5%A4%9A%E5%B9%B4%E6%9D%A5%E7%BD%95%E8%A7%81%E5%A4%A7%E8%B7%8C"
         },
         {
-          "title": "黄仁勋，明年底前离职概率下降至42%。 预测平台Polymarket数据显示，在英伟达提交10-Q季度报告后至目前，黄仁勋在2027年12月31日前离职英伟达的概率已从50%下降至42%。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1304070.html"
+          "title": "江西省委宣传部原部长被查",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B1%9F%E8%A5%BF%E7%9C%81%E5%A7%94%E5%AE%A3%E4%BC%A0%E9%83%A8%E5%8E%9F%E9%83%A8%E9%95%BF%E8%A2%AB%E6%9F%A5&rankType=1"
+        },
+        {
+          "title": "国家医保局：追回医保基金312亿元",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%9B%BD%E5%AE%B6%E5%8C%BB%E4%BF%9D%E5%B1%80%EF%BC%9A%E8%BF%BD%E5%9B%9E%E5%8C%BB%E4%BF%9D%E5%9F%BA%E9%87%91312%E4%BA%BF%E5%85%83&sa=fyb_news"
+        },
+        {
+          "title": "午间要闻：戴尔、慧与股价因英伟达商业模式调整而下跌；Anthropic称人工智能的灾难性风险已加剧 - 富途牛牛",
+          "source": "社会学科/时政 / 要闻",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPN0VIZzQtRldsbmFzempza0doYU5OaEo5czI5VTA2SXJkcUZDRHNMdzhyX1E0NTJ3ZnpsVGpGQk1kbnc5bWd5X0pOMmh3dE5qWk03MlJsbnVKMFNicFBWN3huaVoyN3EyZ1d5V2NBcHJJcmtGOV8zcjZlb3ZjS29mSXFxYXJST0VNSm5pRjAydi1GODZHaDcw?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
         "台海",
-        "中美关系",
-        "国防"
+        "国防部",
+        "国台办"
       ],
       "rank": 7,
       "tier": "B"
     },
     {
-      "topic": "珠海航展新装备密集亮相",
-      "importance": 76,
-      "category": "军事/安全",
-      "overview": "珠海航展上歼-35A亮相、运-20B换装国产发动机进行飞行展示，福建舰航母三件套通场，月球正背面月壤同框展出，C919签下合计210架订单，“南天门计划”新机型与无人作战系统受关注。",
-      "why": "航展集中展示航空与国防工业成果，兼具军事信号与产业订单双重意义。",
-      "implication": "国产装备与民航制造信心提升，军工与航空产业链关注度上升。",
-      "next": "关注展后订单落地与装备列装进展。",
+      "topic": "沈海高速吉坑隧道火灾致26人死亡",
+      "importance": 78,
+      "category": "社会/民生",
+      "overview": "沈海高速吉坑隧道发生车祸，货车车轮起火引燃车载编织袋产生大量浓烟，事故造成26人身亡，亲历大巴司机发声，有司机逃离现场引发争议。",
+      "why": "重大伤亡事故暴露隧道火灾应急与车辆装载安全隐患。",
+      "implication": "隧道消防、危化品与货物运输监管可能收紧，事故责任与应急处置将受审视。",
+      "next": "关注官方事故调查报告、责任认定及隧道安全整改措施。",
       "sources": [
         {
-          "title": "顺丰道歉：涉事人员全部停职",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+          "title": "B 站因电诈问题被约谈，被指反诈主体责任落实不力、涉诈风险持续外溢，什么情况？诈骗分子是如何实施诈骗的？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114786999534215368"
         },
         {
-          "title": "中纪委连打三“虎”",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%AD%E7%BA%AA%E5%A7%94%E8%BF%9E%E6%89%93%E4%B8%89%E2%80%9C%E8%99%8E%E2%80%9D&rankType=1"
+          "title": "塞尔维亚一军工厂爆炸：700多人死伤，“像电影里原子弹爆炸”",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LDVDRDFB0514R9P4.html"
         },
         {
-          "title": "流浪地球3预告逐帧解析",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%833%E9%A2%84%E5%91%8A%E9%80%90%E5%B8%A7%E8%A7%A3%E6%9E%90"
-        },
-        {
-          "title": "歼-35A亮相 解说激动到破音",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7716626913883635738/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716626913883635738%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%BC-35A%E4%BA%AE%E7%9B%B8+%E8%A7%A3%E8%AF%B4%E6%BF%80%E5%8A%A8%E5%88%B0%E7%A0%B4%E9%9F%B3%22%7D&rank=&style_id=40132&topic_id=7716626913883635738"
+          "title": "马航MH370重启搜寻",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28373284&topic_name=%E9%A9%AC%E8%88%AAMH370%E9%87%8D%E5%90%AF%E6%90%9C%E5%AF%BB"
         }
       ],
       "insufficient": false,
       "tags": [
-        "珠海航展",
-        "国防装备",
-        "航空工业"
+        "交通事故",
+        "隧道安全",
+        "公共安全"
       ],
       "rank": 8,
       "tier": "B"
     },
     {
-      "topic": "顺丰“货到付款”乱象被调查并回应",
-      "importance": 70,
+      "topic": "顺丰“货到付款”骗局被调查并回应",
+      "importance": 74,
       "category": "社会/民生",
-      "overview": "媒体调查称85岁老人半年收107个到付快递、4万多元养老钱几乎耗尽，指顺丰明知骗局仍配合发货、寄件信息可随意填写；顺丰回应涉事人员全部停职配合调查，并将在全网开展专项排查，多部门已介入。",
-      "why": "头部快递企业卷入针对老年人的到付骗局，暴露物流环节风控与审核漏洞。",
-      "implication": "快递行业到付业务审核与寄件实名管理面临整改，老年群体消费保护议题升温。",
-      "next": "关注多部门调查结论、顺丰专项排查结果及行业监管新规。",
+      "overview": "媒体调查称85岁老人半年收107个到付快递、4万多元养老钱几乎耗尽，指顺丰明知骗局仍配合发货；顺丰回应涉事人员全部停职配合调查，并开展专项排查。",
+      "why": "头部物流企业卷入针对老年人的到付诈骗，涉及平台责任与消费者保护。",
+      "implication": "快递到付业务审核与寄件信息管理可能被监管强化，企业合规压力上升。",
+      "next": "关注多部门调查结论、顺丰整改方案及行业到付业务规则调整。",
       "sources": [
         {
-          "title": "美联储加息落地金价跳水",
+          "title": "金价60多年来罕见大跌",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
+          "url": "https://s.weibo.com/weibo?q=%E9%87%91%E4%BB%B760%E5%A4%9A%E5%B9%B4%E6%9D%A5%E7%BD%95%E8%A7%81%E5%A4%A7%E8%B7%8C"
         },
         {
-          "title": "黄仁勋，明年底前离职概率下降至42%。 预测平台Polymarket数据显示，在英伟达提交10-Q季度报告后至目前，黄仁勋在2027年12月31日前离职英伟达的概率已从50%下降至42%。",
+          "title": "国家医保局：医疗机构医疗服务收入占比持续提升，手术、护理、康复等技术劳务为主的项目价格涨幅明显，检查检验项目价格有所下调。 今天（12日）召开的2026年全国医疗保障工作会议信息显示，近年来，我国持续优化调整医疗服务价格，全国医疗服务价格持",
           "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1304070.html"
+          "url": "https://www.huxiu.com/moment/1304700.html"
         },
         {
-          "title": "顺丰道歉：涉事人员全部停职",
+          "title": "国家医保局：追回医保基金312亿元",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%A1%BA%E4%B8%B0%E9%81%93%E6%AD%89%EF%BC%9A%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E5%85%A8%E9%83%A8%E5%81%9C%E8%81%8C&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%9B%BD%E5%AE%B6%E5%8C%BB%E4%BF%9D%E5%B1%80%EF%BC%9A%E8%BF%BD%E5%9B%9E%E5%8C%BB%E4%BF%9D%E5%9F%BA%E9%87%91312%E4%BA%BF%E5%85%83&sa=fyb_news"
         },
         {
-          "title": "华为官宣成为电影《流浪地球 3》「手机行业独家合作伙伴」，Mate 90 RS 联动海报发布",
+          "title": "B站公布“AI 大肥鱼”智能体账号治理公告：已处置约 400 万 + 评论、2 万个账号被禁言",
           "source": "IT之家",
-          "url": "https://m.ithome.com/html/1039112.htm"
+          "url": "https://m.ithome.com/html/1040787.htm"
         }
       ],
       "insufficient": false,
       "tags": [
-        "快递乱象",
-        "老年权益",
-        "企业风控"
+        "到付诈骗",
+        "快递行业",
+        "消费者权益"
       ],
       "rank": 9,
       "tier": "B"
     },
     {
-      "topic": "AI冲击就业与程序员转型讨论升温",
-      "importance": 66,
-      "category": "科技/AI",
-      "overview": "段永平称Claude已写99%代码、码农基本会失业，同时有报道称AI掀起SaaS裁员风暴或波及1.5万人，掘金等平台大量讨论程序员转行与时代拐点；同期GPT-6.3灰测、MiniMax开源模型刷新纪录等密集发布。",
-      "why": "AI编程能力快速提升，直接冲击软件从业者就业预期，成为产业与社会交叉议题。",
-      "implication": "就业结构调整压力上升，技能转型与AI协作能力成为从业者关注焦点。",
-      "next": "关注AI编程工具实际替代率、企业裁员数据及职业教育应对。",
+      "topic": "珠海航展新装备密集亮相",
+      "importance": 72,
+      "category": "军事/安全",
+      "overview": "珠海航展上歼-35A、运-20B换装国产发动机、无人作战系统与“南天门计划”新机型等密集亮相，C919签下合计210架订单，40国军方代表参会。",
+      "why": "航展集中展示航空装备与国产发动机进展，兼具军事与产业信号。",
+      "implication": "国产航空产业链与军贸关注度提升，装备出口与订单落地值得跟踪。",
+      "next": "关注订单交付节奏、国产发动机装机进展及后续军贸动向。",
       "sources": [
         {
-          "title": "《流浪地球 3》中，为什么 MOSS 选择将人类文明数据存到黑洞上？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114002529172452326"
+          "title": "国家医保局：追回医保基金312亿元",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%9B%BD%E5%AE%B6%E5%8C%BB%E4%BF%9D%E5%B1%80%EF%BC%9A%E8%BF%BD%E5%9B%9E%E5%8C%BB%E4%BF%9D%E5%9F%BA%E9%87%91312%E4%BA%BF%E5%85%83&sa=fyb_news"
         },
         {
-          "title": "8点1氪丨英伟达将黄仁勋年薪降至1美元；顺丰回应部分网点配合发货骗局；Lululemon宣布退出鞋类业务并裁员",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4105648910255619"
+          "title": "江西省委宣传部原部长被查",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B1%9F%E8%A5%BF%E7%9C%81%E5%A7%94%E5%AE%A3%E4%BC%A0%E9%83%A8%E5%8E%9F%E9%83%A8%E9%95%BF%E8%A2%AB%E6%9F%A5&rankType=1"
         },
         {
-          "title": "AI会让程序员失业吗？200年前的手工织工已经给出了答案",
-          "source": "掘金文章榜",
-          "url": "https://juejin.cn/post/7685276242113019938"
+          "title": "塞尔维亚爆炸致700多人受伤",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E8%87%B4700%E5%A4%9A%E4%BA%BA%E5%8F%97%E4%BC%A4"
         },
         {
-          "title": "华为官宣成为电影《流浪地球 3》「手机行业独家合作伙伴」，Mate 90 RS 联动海报发布",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1039112.htm"
+          "title": "职工医保个人账户结余超1.5万亿",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7718225091737387530/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718225091737387530%22%2C%22hot_board_impr_id%22%3A%2220261212180045307809C93E4EE10E5F83%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%81%8C%E5%B7%A5%E5%8C%BB%E4%BF%9D%E4%B8%AA%E4%BA%BA%E8%B4%A6%E6%88%B7%E7%BB%93%E4%BD%99%E8%B6%851.5%E4%B8%87%E4%BA%BF%22%7D&rank=&style_id=40132&topic_id=7718225091737387530"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI就业",
-        "程序员",
-        "产业冲击"
+        "珠海航展",
+        "航空装备",
+        "军贸"
       ],
       "rank": 10,
       "tier": "B"
     }
   ],
-  "weekEnd": "2026-12-11",
-  "updatedAt": "2026-12-10T23:21:21.781Z",
+  "weekEnd": "2026-12-12",
+  "updatedAt": "2026-12-12T16:12:11.158Z",
   "stale": false
 }
