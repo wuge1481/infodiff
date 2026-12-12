@@ -60,7 +60,16 @@ jobs:
             echo "数据无变化, 跳过提交"
           else
             git commit -m "chore: 每日数据更新 $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git push
+            for i in 1 2 3 4 5; do
+              if git pull --rebase origin main && git push; then
+                echo "推送成功"
+                exit 0
+              fi
+              echo "推送冲突, 第 ${i} 次重试…"
+              sleep 10
+            done
+            echo "多次重试仍失败"
+            exit 1
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
