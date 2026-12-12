@@ -1,9 +1,9 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v7';
+const CACHE = 'infodiff-reader-v8';
 const scope = self.registration.scope;
-const shell = ['./', './index.html', './styles.css?v=7', './app.js?v=7',
-  './manifest.webmanifest?v=7', './icons/icon-192.png?v=7', './icons/icon-512.png?v=7',
-  './ui.js', './brief.js', './data.js', './discover.js', './feeds.js', './assistant.js', './landscape.js'];
+const shell = ['./', './index.html', './styles.css?v=8', './app.js?v=8',
+  './manifest.webmanifest?v=8', './icons/icon-192.png?v=8', './icons/icon-512.png?v=8',
+  './ui.js', './brief.js?v=8', './data.js', './discover.js', './feeds.js?v=8', './assistant.js', './landscape.js'];
 
 self.addEventListener('install', event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(shell.map(path=>new Request(new URL(path,scope),{cache:'reload'})))).then(()=>self.skipWaiting()));

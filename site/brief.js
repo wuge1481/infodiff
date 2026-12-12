@@ -12,12 +12,21 @@ function selectedItems(data, state) {
       it.sources?.map(s=>[s.title,s.source,s.original?.title].join(' '))));
 }
 
+// 归档路径用于导航，简报自身的日期才是正文日期。复制时也要带上异常提示。
+function dateWarning(data, state) {
+  const mismatch = state.date && data.date && state.date !== data.date;
+  return [
+    mismatch && `归档于 ${state.date}，简报标注日期为 ${data.date}`,
+    data.stale && '沿用旧版'
+  ].filter(Boolean).join(' · ');
+}
+
 function copyText(data, state) {
   const items = selectedItems(data, state);
-  const date = state.date || data.date || '';
+  const date = data.date || state.date || '';
   const summary = !state.query && state.category==='all' ? clean(data.summary) : '';
-  return [`【每日信息差 · ${date}】`, summary, ...items.map((it,i) =>
-    [`${i+1}. ${it.topic}`, clean(it.overview), it.why && '为什么重要　'+clean(it.why),
+  return [`【每日信息差 · ${date}】`, dateWarning(data,state), summary, ...items.map((it,i) =>
+    [`${i+1}. ${it.topic || it.title}`, clean(it.overview || it.development), it.why && '为什么重要　'+clean(it.why),
       it.implication && '可能影响　'+clean(it.implication), it.next && '后续关注　'+clean(it.next),
       it.insufficient && '材料有限，请核对原文。',
       ...(it.sources||[]).map(s=>`[${s.source}] ${s.title} ${s.url}`+
@@ -26,39 +35,52 @@ function copyText(data, state) {
   )].filter(Boolean).join('\n\n');
 }
 
-function archive(data, state) {
-  const dates = state.data.history?.dates || [];
-  const current = state.date || data.date;
-  const label = dayLabel(current).replace('日星期','日　星期') || '最新一期';
-  const options = [['', '最新一期'], ...dates.map(date=>[date,date])];
-  if (state.date && !dates.includes(state.date)) options.push([state.date,state.date]);
-  return `<label class="archive">${icon('calendar',16)}${esc(label)}${icon('down',14)}
-    <select id="archive" aria-label="选择简报日期">
-      ${options.map(([v,l])=>`<option value="${esc(v)}" ${state.date===v?'selected':''}>${esc(l)}</option>`).join('')}
-    </select></label>`;
+function archiveNavigation({data, date, view}) {
+  const days = new Set((data.history?.dates || []).filter(day=>/^\d{4}-\d\d-\d\d$/.test(day)));
+  if (date) days.add(date);
+  const dates = [...days].sort().reverse();
+  const index = dates.indexOf(date);
+  // 最新日榜可能已经归档。保留日期直链，但连续翻阅时跳过同一天。
+  const latest = data[view]?.date;
+  const older = date ? dates[index+1] : dates.find(day=>day!==latest);
+  // 空字符串指向最新一期，undefined 表示没有相邻期。
+  const nextDate = dates[index-1];
+  const newer = !date ? undefined : (!nextDate || nextDate===latest ? '' : nextDate);
+  return {dates, older, newer};
+}
+
+function archive(state) {
+  const label = dayLabel(state.date || state.data[state.view]?.date).replace('日星期','日 周') || '最新一期';
+  const kind = state.view==='daily' ? '日榜' : '简报';
+  return `<nav class="archive-nav" aria-label="${kind}日期">
+    <a id="older" aria-label="上一期">${icon('right',16)}</a>
+    <label class="archive">${icon('calendar',15)}${esc(label)}${icon('down',14)}
+      <select id="archive" aria-label="选择${kind}日期"></select>
+    </label>
+    <a id="newer" aria-label="下一期">${icon('right',16)}</a>
+  </nav>`;
 }
 function status(data, state) {
   const at = stamp(data.updatedAt);
-  const mismatch = state.date && data.date && state.date !== data.date;
-  const note = mismatch ? `归档于 ${state.date}，简报标注日期为 ${data.date}` :
-    state.date ? '历史存档' : data.stale ? '沿用旧版' : '';
-  return `${note ? `<span class="warn">${esc(note)}</span>`:''}
-    ${at ? `<span class="update" title="北京时间 ${esc(at)}">${at.slice(-5)} 更新</span>`:''}`;
+  const note = dateWarning(data,state);
+  return `${at ? `<span class="update" title="北京时间 ${esc(at)}">${at.slice(-5)} 更新</span>`:''}
+    ${note ? `<span class="warn">${esc(note)}</span>`:''}`;
 }
 function hero(data, state, count) {
   const full = state.view === 'digest';
-  const label = state.date ? '历史简报' : '今日简报';
+  const label = full ? (state.date ? '历史简报' : '今日简报') : (state.date ? '历史日榜' : '每日总榜');
   return `<section class="hero${state.query?' searching':''}${full?'':' small'}">
     ${panorama}
     <div class="hero-info">
-      <div class="hero-meta">${archive(data,state)}${status(data,state)}</div>
+      ${archive(state)}
+      ${status(data,state)}
       <div class="hero-title">
-        <h1>${full?label:'每日总榜'}</h1>
+        <h1>${label}</h1>
         <span class="ai">${icon('sparkle',15)}AI ${full?'生成':'评分'}</span>
-        ${full && count ? `<button class="copy" data-copy>${icon('copy',15)}${state.query||state.category!=='all'?'复制筛选结果':'复制简报'}</button>`:''}
       </div>
       ${data.summary && !state.query ? `<p id="summary">${esc(clean(data.summary))}</p>
         <button class="read-summary" aria-expanded="false" aria-controls="summary">展开摘要 ${icon('down',14)}</button>`:''}
+      ${full && count ? `<button class="copy" data-copy>${icon('copy',15)}${state.query||state.category!=='all'?'复制筛选结果':'复制简报'}</button>`:''}
     </div>
   </section>`;
 }
@@ -142,4 +164,4 @@ function renderBrief(data, state, empty) {
     </div>`;
 }
 
-export { renderBrief, copyText };
+export { renderBrief, copyText, archive, archiveNavigation };

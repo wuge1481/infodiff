@@ -1,7 +1,7 @@
 import { icon, esc, prefs } from './ui.js';
 import { createLoader, readJson } from './data.js';
-import { renderBrief, copyText } from './brief.js';
-import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=8';
+import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=8';
 import { renderDiscover } from './discover.js';
 import { initAssistant } from './assistant.js';
 
@@ -62,13 +62,35 @@ async function extras() {
   if (!$('#rail') || !wide.matches) return;
   await Promise.all(['weather','hot'].map(async key=>{await loadData([key]);drawRail();}));
 }
+// 索引可能晚于正文到达。只更新日期选项和相邻链接，保留正文展开状态与键盘焦点。
+function updateArchive() {
+  const select=$('#archive');
+  if (!select) return;
+  const {dates,older,newer}=archiveNavigation(state);
+  select.replaceChildren(...['',...dates].map(day=>new Option(day||'最新一期',day,false,day===state.date)));
+  for (const [link,day] of [[$('#older'),older],[$('#newer'),newer]]) {
+    link.setAttribute('aria-disabled',String(day===undefined));
+    if (day===undefined) {
+      link.removeAttribute('href');
+      link.removeAttribute('title');
+    } else {
+      link.href='#'+state.view+(day?'/'+day:'');
+      link.title=day||'最新一期';
+    }
+  }
+}
 function render() {
   const data=current();
-  if (!data) return;
+  if (!data) {
+    const fallback=$('#fallbackHot');
+    if (fallback) fallback.innerHTML=renderHot(state.data.hot,state,empty);
+    return;
+  }
   const tabs=navigation();
   if (state.category!=='all' && ![...(data.items||data.threads||[])].some(i=>(i.category||'其他')===state.category)) state.category='all';
   const body=renderers[state.view](data,state,empty);
   main.innerHTML=tabs+body;
+  updateArchive();
   drawRail();
   summarySize.disconnect();
   if ($('#summary')) summarySize.observe($('#summary'));
@@ -120,15 +142,10 @@ async function show(refresh=false) {
   if (!refresh && !current()) main.innerHTML=navigation()+'<div class="loading" role="status">正在加载…</div>';
   $('#refreshBtn').classList.toggle('busy',refresh);
   const isHistory=['digest','daily'].includes(state.view);
+  const history=state.data.history;
   if (isHistory) loadData(['history']).then(()=>{
-    if (ticket===n && $('#archive') && state.data.history) {
-      const sel=$('#archive');
-      for (const date of state.data.history.dates) {
-        if (![...sel.options].some(o=>o.value===date)) sel.add(new Option(date,date));
-      }
-    }
+    if (ticket===n && history!==state.data.history) updateArchive();
   });
-  if (state.view==='hot') loadData(['meta','news']).then(()=>{if(n===ticket && current()) render();});
   try {
     const data=await loader.load(key);
     if (n!==ticket) return;
@@ -140,12 +157,18 @@ async function show(refresh=false) {
     if (n!==ticket) return;
     if (current() && refresh) { notify('刷新失败，已保留现有内容'); return; }
     const message=state.date?'未能读取该日存档':'暂时无法加载这个板块';
-    main.innerHTML=navigation()+`<div class="panel empty">${message}
+    main.innerHTML=navigation()+`<div class="panel empty">
+      ${state.date?archive(state):''}
+      <p>${message}</p>
       <button class="more" data-retry>重新加载</button>
       ${state.date?`<a href="#${state.view}">返回最新一期</a>`:'<a href="#hot">查看热搜</a>'}</div>`;
+    updateArchive();
     if (state.view==='digest' && !state.date) {
       const {hot}=await loadData(['hot']);
-      if (n===ticket && hot) main.insertAdjacentHTML('beforeend',renderHot(hot,state,empty));
+      if (n===ticket && hot) {
+        main.insertAdjacentHTML('beforeend','<div id="fallbackHot"></div>');
+        render();
+      }
     }
   } finally {
     if (ticket===n) $('#refreshBtn').classList.remove('busy');
@@ -195,6 +218,17 @@ function storeList(key) {
 main.addEventListener('change',e=>{
   if (e.target.id==='archive') location.hash=state.view+(e.target.value?'/'+e.target.value:'');
 });
+// 只有展开状态说明时才需要整份新闻数据，加载完成后不重绘榜单。
+main.addEventListener('toggle',async e=>{
+  if (e.target.id!=='sourceStatus' || !e.target.open) return;
+  const note=e.target.querySelector('.note');
+  note.textContent='正在读取翻译状态…';
+  const {meta,news}=await loadData(['meta','news']);
+  const stale=news?.categories.flatMap(c=>c.subs).filter(s=>s.stale).length;
+  const count=meta?.translation?.untranslated;
+  note.textContent=[count!=null?`未翻译 ${count} 条`:'暂时无法读取翻译状态',
+    stale!=null && `${stale} 个新闻子类沿用旧数据`].filter(Boolean).join(' · ');
+},true);
 main.addEventListener('click', async e=>{
   const row=e.target.closest('[data-url]');
   if (row && e.target.closest('.news-link')) {
@@ -245,6 +279,7 @@ main.addEventListener('click', async e=>{
     if (!prop) return;
     state[prop]=ds[prop];
     if (prop==='group') state.sub='all';
+    if (prop==='platform') state.expansions.delete('platforms');
   }
   render();
   const key=Object.keys(ds)[0];

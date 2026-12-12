@@ -7,8 +7,8 @@
   <meta name="description" content="每日信息差看板，汇集分类新闻、跨平台热搜、事件脉络、AI 简报和本地天气。">
   <title>每日信息差看板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%234359ee%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M8%2012%2024%207v6L8%2018zm0%209%2024-8v6L8%2027zm0%209%2017-6v6L11%2035z%22%2F%3E%3C%2Fsvg%3E">
-  <link rel="manifest" href="./manifest.webmanifest?v=7">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=7">
+  <link rel="manifest" href="./manifest.webmanifest?v=8">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="信息差">
   <script>
@@ -17,7 +17,7 @@
       document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body>
   <a class="skip" href="#main" id="skipLink">跳到正文</a>
@@ -35,6 +35,7 @@
         <button class="icon-btn" id="refreshBtn" data-icon="refresh" title="刷新数据" aria-label="刷新数据"></button>
         <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题"></button>
         <button class="icon-btn" id="settingsBtn" data-icon="settings" title="刷新与问答设置" aria-label="刷新与问答设置"></button>
+        <button id="qaFab" aria-controls="qaPanel" aria-expanded="false"><span data-icon="sparkle"></span>问 AI</button>
       </div>
     </div>
   </header>
@@ -45,7 +46,6 @@
   </footer>
   <div class="floating">
     <button id="toTop" class="icon-btn" data-icon="back" aria-label="回到顶部" hidden></button>
-    <button id="qaFab" aria-controls="qaPanel" aria-expanded="false"><span data-icon="sparkle"></span>问 AI</button>
   </div>
   <aside id="qaPanel" aria-label="问 AI" hidden>
     <div class="bar">
@@ -98,6 +98,6 @@
     <a id="detailLink" class="solid" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
   </dialog>
   <div id="toast" role="status" hidden></div>
-  <script type="module" src="./app.js?v=7"></script>
+  <script type="module" src="./app.js?v=8"></script>
 </body>
 </html>

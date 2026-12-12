@@ -5,11 +5,12 @@
 // 零依赖, 仅用 Node 原生 fetch (Node >= 18)
 // ============================================================
 import { beijingDate, boardDateAt, precedingDay, belongsTo, selectSnapshot } from "./archive.mjs";
+import { applyTranslation } from "./translation.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { gunzipSync } from "node:zlib";
 import {
   CITIES, WEATHER_CODES, CATEGORIES, HOT_PLATFORMS, OPTIONS,
@@ -652,8 +653,22 @@ function readJson(name) {
   try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; }
 }
 
-function mergeNews(fresh) {
-  const old = readJson("news.json");
+// 上一轮译文全部丢失时，只回看再前一次数据提交。没有本地历史时照常翻译。
+function priorTranslations() {
+  const git = (...args) => execFileSync("git", args, {
+    cwd: __dirname, encoding: "utf8", timeout: 5000, maxBuffer: 16 * 1024 * 1024,
+    stdio: ["ignore", "pipe", "ignore"], windowsHide: true,
+  });
+  try {
+    const [, sha] = git("log", "-2", "--format=%H", "--", "site/data/news.json", "site/data/hot.json").trim().split(/\s+/);
+    if (!sha) return null;
+    const { categories } = JSON.parse(git("show", sha + ":site/data/news.json"));
+    const { platforms } = JSON.parse(git("show", sha + ":site/data/hot.json"));
+    return { categories, platforms };
+  } catch { return null; }
+}
+
+function mergeNews(fresh, old) {
   if (!old) return fresh;
   const oldSubs = new Map();
   for (const c of old.categories) for (const s of c.subs) oldSubs.set(`${c.id}/${s.id}`, s.items);
@@ -670,8 +685,7 @@ function mergeNews(fresh) {
   return fresh;
 }
 
-function mergeHot(fresh) {
-  const old = readJson("hot.json");
+function mergeHot(fresh, old) {
   if (!old) return fresh;
   const oldMap = new Map(old.platforms.map((p) => [p.id, p]));
   for (const p of fresh) {
@@ -696,57 +710,6 @@ function mergeWeather(fresh) {
     }
   }
   return fresh;
-}
-
-// ---------------- 翻译国外内容 ----------------
-async function applyTranslation(newsCategories, hotPlatforms) {
-  const titles = [];
-  const summaries = [];
-  for (const cat of newsCategories) {
-    for (const sub of cat.subs) {
-      for (const it of sub.items) {
-        if (it.lang === "en" && it.title) titles.push(it.title);
-        if (it.lang === "en" && it.summary && it.summary.length >= 20) summaries.push(it.summary);
-      }
-    }
-  }
-  for (const p of hotPlatforms) {
-    if (p.kind !== "intl") continue;
-    for (const it of p.items) if (it.title) titles.push(it.title);
-  }
-  const titleSet = [...new Set(titles)];
-  const summarySet = [...new Set(summaries)].slice(0, 60); // 摘要翻译限量, 控制免费额度
-  if (!titleSet.length && !summarySet.length) {
-    return { titleTotal: 0, titleDone: 0, summaryTotal: 0, summaryDone: 0 };
-  }
-  let titleDone = 0, summaryDone = 0;
-  const tMap = titleSet.length ? await translateMany(titleSet) : new Map();
-  for (const v of tMap.values()) if (v) titleDone++;
-  log(`标题翻译成功 ${titleDone}/${titleSet.length} 条`);
-  const sMap = summarySet.length ? await translateMany(summarySet) : new Map();
-  for (const v of sMap.values()) if (v) summaryDone++;
-  log(`摘要翻译成功 ${summaryDone}/${summarySet.length} 条`);
-  const tl = (t) => tMap.get(t) || "";
-  const sl = (t) => sMap.get(t) || "";
-  for (const cat of newsCategories) {
-    for (const sub of cat.subs) {
-      for (const it of sub.items) {
-        if (it.lang === "en") {
-          it.titleZh = tl(it.title);
-          if (it.titleZh) it.machineTranslated = true;
-          if (it.summary) it.summaryZh = sl(it.summary);
-        }
-      }
-    }
-  }
-  for (const p of hotPlatforms) {
-    if (p.kind !== "intl") continue;
-    for (const it of p.items) {
-      it.titleZh = tl(it.title);
-      if (it.titleZh) it.machineTranslated = true;
-    }
-  }
-  return { titleTotal: titleSet.length, titleDone, summaryTotal: summarySet.length, summaryDone };
 }
 
 // 给所有条目加稳定 ID(单条详解/引用用)
@@ -1609,7 +1572,8 @@ async function main() {
   log("开始抓取…");
 
   log("== 新闻 ==");
-  const categories = mergeNews(await fetchNews());
+  const oldNews = readJson("news.json");
+  const categories = mergeNews(await fetchNews(), oldNews);
   const newsCount = categories.reduce(
     (n, c) => n + c.subs.reduce((m, s) => m + s.items.length, 0), 0);
 
@@ -1619,13 +1583,20 @@ async function main() {
     platforms.push(await fetchHotPlatform(p));
     await sleep(OPTIONS.requestDelayMs);
   }
-  platforms = mergeHot(platforms);
+  const oldHot = readJson("hot.json");
+  platforms = mergeHot(platforms, oldHot);
 
   log("== 天气 ==");
   const weather = mergeWeather(await fetchWeather());
 
   log("== 翻译 ==");
-  const transStats = await applyTranslation(categories, platforms);
+  const { titles, summaries } = await applyTranslation(
+    { categories, platforms },
+    { categories: oldNews?.categories, platforms: oldHot?.platforms },
+    translateMany, priorTranslations
+  );
+  log(`标题翻译成功 ${titles.done}/${titles.total} 条，其中复用 ${titles.reused} 条`);
+  log(`摘要翻译成功 ${summaries.done}/${summaries.total} 条，其中复用 ${summaries.reused} 条`);
   addIds(categories, platforms);
 
   log("== AI 解读 ==");
@@ -1637,7 +1608,7 @@ async function main() {
     newsCount,
     hotPlatforms: platforms.filter((p) => p.items.length).length,
     translation: {
-      untranslated: (transStats.titleTotal - transStats.titleDone) + (transStats.summaryTotal - transStats.summaryDone),
+      untranslated: (titles.total - titles.done) + (summaries.total - summaries.done),
     },
     generatedBy: "fetch.mjs",
   };

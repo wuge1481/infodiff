@@ -66,11 +66,17 @@ async function aiChat(env, provider, system, user, maxTokens) {
   return ans;
 }
 
+async function readDataFile(name, signal) {
+  const response = await fetch(`${DATA_BASE}/${name}.json`, { cache: "no-store", signal });
+  if (!response.ok) throw new Error(`读取 ${name} 失败 HTTP ${response.status}`);
+  return response.json();
+}
+
 async function loadData() {
   const [news, hot, digest] = await Promise.all([
-    fetch(DATA_BASE + "/news.json", { cache: "no-store" }).then((r) => r.json()),
-    fetch(DATA_BASE + "/hot.json", { cache: "no-store" }).then((r) => r.json()),
-    fetch(DATA_BASE + "/digest.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+    readDataFile("news"),
+    readDataFile("hot"),
+    readDataFile("digest").catch(() => null),
   ]);
   return { news, hot, digest };
 }
@@ -94,17 +100,31 @@ function buildContext(data) {
   return parts.join("\n").slice(0, 9000);
 }
 
-function findItemById(data, id) {
-  for (const c of (data.news && data.news.categories) || []) {
-    for (const s of c.subs || []) {
-      const it = (s.items || []).find((x) => x.id === id);
-      if (it) return it;
+// 详解以新闻为主。未命中或新闻暂时不可用时再查热搜，给生成回答留出时间。
+async function findItemById(id) {
+  let incomplete = false;
+  for (const name of ["news", "hot"]) {
+    try {
+      const data = await readDataFile(name, AbortSignal.timeout(5000));
+      const groups = name === "news" ? data.categories.flatMap(c => c.subs) : data.platforms;
+      if (!Array.isArray(groups)) {
+        incomplete = true;
+        continue;
+      }
+      for (const group of groups) {
+        if (!Array.isArray(group?.items)) {
+          incomplete = true;
+          continue;
+        }
+        const item = group.items.find(x => x?.id === id);
+        if (item) return name === "news" ? item : { ...item, source: group.name };
+      }
+    } catch {
+      incomplete = true;
     }
   }
-  for (const p of (data.hot && data.hot.platforms) || []) {
-    const it = (p.items || []).find((x) => x.id === id);
-    if (it) return Object.assign({}, it, { source: p.name });
-  }
+  // 只有两份数据均可用时才能确认条目不存在。
+  if (incomplete) throw new Error("新闻或热搜暂时不可用，请稍后重试");
   return null;
 }
 
@@ -143,8 +163,7 @@ export default {
         // 单条新闻详解: 前端只提交新闻 ID, 由服务器重新查找材料
         const id = String(body.id || "");
         if (!id) return Response.json({ error: "缺少 id" }, { status: 400, headers });
-        const data = await loadData();
-        const item = findItemById(data, id);
+        const item = await findItemById(id);
         if (!item) return Response.json({ error: "找不到该新闻" }, { status: 404, headers });
         const sys =
           "你是「每日信息差看板」的编辑助手。基于给定的单条新闻材料,生成简短、准确的中文详解,分点说明:事件本身、背景、为什么值得关注、接下来看什么。只依据材料,材料不足时明确写「现有材料不足,需核验原文」,不要编造。";
