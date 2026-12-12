@@ -59,5 +59,6 @@ node serve.mjs
 - 做小范围修改并补回归测试。再跑 `node check.mjs`，预览后核对 `git diff --check` 和 `git diff --stat origin/main`。提交前重新获取 main，按文件检查差异，尤其留意自动更新的 `site/data/` 和 `site/history/`。改数据结构时同步核对所有消费者及旧数据兼容性。
 - 有发布授权时按分支规则合并。当前每次推送 main 都会触发抓取和部署，包括纯文档更新。检查任务、页面、数据时间及受影响功能后记录提交和结果。若只授权本地修改，就交付补丁并说明未上线。
 - 有问题时，从最新 main 新建修复分支。纯代码提交可用 `git revert <故障提交>` 生成反向提交。若混有数据或后续修改，先用 `git show <提交> -- <文件>` 定位，只反向修改出错部分。前端回退要再升缓存版本。复测后按原权限发布，禁止用旧整站覆盖新数据。Worker 需独立回退并复核。
-- 正常版本可用 `git archive --format=zip --output=../infodiff.zip HEAD` 备份源码和站点。需保留历史时另用 `git bundle create ../infodiff.bundle main`，先确认本地 main 已同步。如从备份恢复，可用 `git clone infodiff.bundle infodiff-restored`。压缩包与 bundle 不含托管平台的 Secrets、授权、定时任务或浏览器收藏，恢复发布前由所有者在新环境重新配置。
+- 确认当前分支是已同步的 main，再用 `git archive --format=zip --output=../infodiff.zip HEAD` 备份源码和站点。完整历史可用 `git bundle create ../infodiff.bundle main HEAD` 备份，在仓库内执行 `git bundle verify ../infodiff.bundle` 检查。恢复时进入备份文件所在目录，运行 `git clone --branch main infodiff.bundle infodiff-restored`，再进入新目录运行 `node check.mjs`。明确指定 main 可兼容缺少默认分支指针的旧包。恢复后的 origin 指向本地文件，重新连接线上仓库前先核对远端地址和提交差异。
+- 压缩包与 bundle 不含托管平台的 Secrets、授权、DSH 巡查任务或浏览器收藏，恢复发布前由所有者在新环境重新配置。
 - 网络或平台不可用时使用 `node serve.mjs` 阅读随附数据。抓取新内容需要联网，`node fetch.mjs` 会写入数据并可能调用收费 API，应在独立副本中按授权运行。迁移站点时核对 Worker 的 `DATA_BASE`、允许来源及 Pages 地址。
