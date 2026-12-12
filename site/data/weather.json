@@ -3,13 +3,13 @@
     {
       "name": "珠海",
       "current": {
-        "temp": 23,
-        "apparent": 23,
-        "humidity": 78,
+        "temp": 22,
+        "apparent": 22,
+        "humidity": 84,
         "wind": 18,
-        "code": 3,
-        "text": "阴",
-        "icon": "☁️"
+        "code": 51,
+        "text": "毛毛雨",
+        "icon": "🌦️"
       },
       "daily": [
         {
@@ -81,13 +81,13 @@
     {
       "name": "澳门",
       "current": {
-        "temp": 23,
-        "apparent": 23,
-        "humidity": 79,
-        "wind": 21,
-        "code": 3,
-        "text": "阴",
-        "icon": "☁️"
+        "temp": 22,
+        "apparent": 22,
+        "humidity": 84,
+        "wind": 22,
+        "code": 51,
+        "text": "毛毛雨",
+        "icon": "🌦️"
       },
       "daily": [
         {
@@ -157,5 +157,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-12T07:48:26.637Z"
+  "updatedAt": "2026-12-12T10:01:29.884Z"
 }
