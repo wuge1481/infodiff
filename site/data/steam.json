@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T01:54:04.557Z",
+  "updatedAt": "2026-12-13T02:03:23.834Z",
   "specials": [
     {
       "name": "Grand Theft Auto V 增强版",
@@ -32,16 +32,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/subs/129576/bb99b9529e0585181f0c09fa6b9eff324dba0675/capsule_616x353_schinese.jpg?t=1738590788"
     },
     {
-      "name": "ASTRONEER",
-      "appid": 361420,
-      "url": "https://store.steampowered.com/app/361420/",
-      "discount": 90,
-      "price": 10.8,
-      "original": 108,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/4b8222a2811a517ba750e0515a1f3c15f2945223/capsule_616x353.jpg?t=1796940557"
-    },
-    {
       "name": "Hollow Knight: Silksong",
       "appid": 1030300,
       "url": "https://store.steampowered.com/app/1030300/",
@@ -50,6 +40,16 @@
       "original": 76,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/0af0738a69eb4d07967944805033efc5b38f8595/capsule_616x353.jpg?t=1797001238"
+    },
+    {
+      "name": "ASTRONEER",
+      "appid": 361420,
+      "url": "https://store.steampowered.com/app/361420/",
+      "discount": 90,
+      "price": 10.8,
+      "original": 108,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/4b8222a2811a517ba750e0515a1f3c15f2945223/capsule_616x353.jpg?t=1796940557"
     },
     {
       "name": "Project Zomboid",
@@ -408,35 +408,25 @@
   ],
   "myGames": null,
   "brief": {
-    "summary": "今日Steam折扣力度不小，多款大作和新作打折；新品区以独立小体量作品为主，圈内动态材料有限。",
+    "summary": "今日 Steam 折扣力度不小，《消逝的光芒2》和《异星探险家》都打到 90% off；新品区则有六款新作上架，但材料有限，暂无更多圈内动态。",
     "items": [
       {
-        "topic": "《GTA V 增强版》半价，《生化危机：安魂曲》也打折",
+        "topic": "《消逝的光芒2》90% off 仅 19.8 元",
         "category": "折扣",
-        "overview": "GTA V 增强版 -50% 到手 ¥74.5；Resident Evil Requiem -43% 到手 ¥198.36，两款大作同时进入特价名单。",
-        "sources": [
-          {
-            "title": "Grand Theft Auto V 增强版 折扣 50%",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
-          },
-          {
-            "title": "Resident Evil Requiem 折扣 43%",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3764200/"
-          }
-        ]
-      },
-      {
-        "topic": "《消逝的光芒2》《异星探险家》双双 -90%",
-        "category": "折扣",
-        "overview": "Dying Light 2: Reloaded Edition 仅 ¥19.8，ASTRONEER 仅 ¥10.8，是今日折扣幅度最大的两款。",
+        "overview": "Reloaded Edition 打到原价一折，19.8 元入手，是今日折扣里力度最大的一档。",
         "sources": [
           {
             "title": "Dying Light 2: Reloaded Edition 折扣 90%",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/129576/"
-          },
+          }
+        ]
+      },
+      {
+        "topic": "《异星探险家》同样 90% off，10.8 元",
+        "category": "折扣",
+        "overview": "ASTRONEER 从 108 元降到 10.8 元，和《消逝的光芒2》并列今日最大折扣。",
+        "sources": [
           {
             "title": "ASTRONEER 折扣 90%",
             "source": "Steam 特价",
@@ -445,10 +435,15 @@
         ]
       },
       {
-        "topic": "《丝之歌》与《空洞骑士》同场打折",
+        "topic": "《GTA V》增强版半价 74.5 元，《丝之歌》25% off",
         "category": "折扣",
-        "overview": "Hollow Knight: Silksong -25% 到手 ¥57，初代 Hollow Knight -50% 到手 ¥29，适合补票。",
+        "overview": "GTA V 增强版 -50% 售 74.5 元；《空洞骑士：丝之歌》-25% 售 57 元，前作《空洞骑士》也半价 29 元。",
         "sources": [
+          {
+            "title": "Grand Theft Auto V 增强版 折扣 50%",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/3240220/"
+          },
           {
             "title": "Hollow Knight: Silksong 折扣 25%",
             "source": "Steam 特价",
@@ -462,9 +457,9 @@
         ]
       },
       {
-        "topic": "《骑马与砍杀2》《僵尸毁灭工程》加入特价",
+        "topic": "《骑马与砍杀2：霸主》-60%，《僵尸毁灭工程》-40%",
         "category": "折扣",
-        "overview": "Mount & Blade II: Bannerlord -60% 到手 ¥99.2，Project Zomboid -40% 到手 ¥55.8。",
+        "overview": "Bannerlord 降到 99.2 元，Project Zomboid 55.8 元，都是中幅折扣里的常见面孔。",
         "sources": [
           {
             "title": "Mount & Blade II: Bannerlord 折扣 60%",
@@ -479,9 +474,9 @@
         ]
       },
       {
-        "topic": "Steam新品区上新六款小体量作品",
+        "topic": "Steam 新品区上架六款新作",
         "category": "新品",
-        "overview": "Tricolore: Learn French、Roomy、Ash of the Covenant、Swarmkeeper、Scrap Horizon、Pawns Revenge 同日出现在新品列表，具体玩法与评价材料有限。",
+        "overview": "Tricolore: Learn French、Roomy、Ash of the Covenant、Swarmkeeper、Scrap Horizon、Pawns Revenge 同日出现在新品列表，具体玩法与发售信息材料有限。",
         "sources": [
           {
             "title": "Steam 新品 Tricolore: Learn French",
@@ -506,24 +501,19 @@
         ]
       },
       {
-        "topic": "《空战奇兵8》与《Big Walk》也在折扣名单",
+        "topic": "《皇牌空战8 希孚之翼》-30% 售 208.6 元",
         "category": "折扣",
-        "overview": "ACE COMBAT 8: WINGS OF THEVE -30% 到手 ¥208.6，Big Walk -25% 到手 ¥58.5；圈内动态与瓜暂无材料。",
+        "overview": "ACE COMBAT 8: WINGS OF THEVE 打折后 208.6 元，是今日折扣中单价较高的一款。",
         "sources": [
           {
             "title": "空战奇兵8 希孚之翼 (ACE COMBAT 8: WINGS OF THEVE) 折扣 30%",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/2288340/"
-          },
-          {
-            "title": "Big Walk 折扣 25%",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1478500/"
           }
         ]
       }
     ]
   },
   "note": "未配置 STEAM_ID, 「我的游戏」板块暂缺(可选)",
-  "fp": "1dc3ccab2bbc18e1"
+  "fp": "104ac0593a6cc83a"
 }

@@ -1,13 +1,13 @@
 {
-  "summary": "12月13日热搜由三条主线交织：南京大屠杀死难者国家公祭日形成跨平台集中关注，中央经济工作会议与G20前瞻构成政策与外交焦点，GPT-6.3 Astra发布引发AI圈密集讨论。此外，塞尔维亚军工厂爆炸及全国哀悼、小米SU7智驾事故、华为营收与昇腾进展等也进入前列。",
+  "summary": "今日信息场由三条主线主导：一是南京大屠杀死难者国家公祭日相关纪念与历史实证内容在多平台集中出现；二是中央经济工作会议解读、财政政策信号与G20前瞻构成宏观政策主线；三是GPT-6.3 Astra发布引发AI能力与产业格局讨论。此外，塞尔维亚爆炸与全国哀悼、充电宝乘机新规、华为营收与昇腾进展等也受到较高关注。",
   "items": [
     {
       "topic": "南京大屠杀死难者国家公祭日：多平台集中纪念与历史实证披露",
       "category": "社会/民生",
-      "overview": "12月13日为国家公祭日，南京举行升国旗和下半旗仪式，为30余万遇难同胞致哀；多平台热搜与热榜集中出现相关话题，并有新发现的美国摄影记者亚瑟·门肯拍摄的历史影像披露。",
-      "why": "这是当日跨平台覆盖面最广的公共议题，兼具历史记忆、爱国主义教育与中日关系敏感度。",
-      "implication": "官方纪念活动与民间传播形成合力，历史实证的持续发掘为相关叙事提供材料支撑；具体舆论走向现有材料不足，需核验原文。",
-      "next": "关注新发现影像的鉴定与公开进展、幸存者离世后的史料抢救情况。",
+      "overview": "12月13日为国家公祭日，纪念馆举行升国旗和下半旗仪式，微博、百度、快手、B站、头条等多平台热搜均聚焦公祭与南京大屠杀记忆；同时有报道称发现南京大屠杀前后新动态影像，拍摄者为美国摄影记者亚瑟·门肯。",
+      "why": "这是当日跨平台热度最高、覆盖面最广的公共议题，兼具历史记忆与公共教育意义。",
+      "implication": "多平台同步聚焦显示纪念活动具有高度社会共识；新影像等实证材料的披露有助于历史研究与传播，但具体学术价值现有材料不足，需核验原文。",
+      "next": "关注新发现影像的鉴定、公开与史料研究进展，以及幸存者离世背景下的记忆传承安排。",
       "sources": [
         {
           "title": "国家公祭日",
@@ -25,14 +25,14 @@
           "url": "https://s.weibo.com/weibo?q=%E5%8D%97%E4%BA%AC%E5%A4%A7%E5%B1%A0%E6%9D%80"
         },
         {
-          "title": "19371213 一刻也不敢忘",
+          "title": "国家公祭日：铭记历史 砥砺前行",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=19371213+%E4%B8%80%E5%88%BB%E4%B9%9F%E4%B8%8D%E6%95%A2%E5%BF%98&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%9B%BD%E5%AE%B6%E5%85%AC%E7%A5%AD%E6%97%A5%EF%BC%9A%E9%93%AD%E8%AE%B0%E5%8E%86%E5%8F%B2+%E7%A0%A5%E7%A0%BA%E5%89%8D%E8%A1%8C&sa=fyb_news"
         },
         {
-          "title": "南京为30余万遇难同胞下半旗",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%8D%97%E4%BA%AC%E4%B8%BA30%E4%BD%99%E4%B8%87%E9%81%87%E9%9A%BE%E5%90%8C%E8%83%9E%E4%B8%8B%E5%8D%8A%E6%97%97&sa=fyb_news"
+          "title": "南京大屠杀惨案 89 周年，12 月 13 日是国家公祭日，我们该如何铭记这段历史？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2115360759978972207"
         },
         {
           "title": "南京大屠杀前后新动态影像被发现：有日本飞机在空中盘旋、被炸毁的城门等画面，拍摄者为美国摄影记者亚瑟·门肯，专家：很罕见、很有价值。 最近，荔枝新闻中心观澜工作室记者发现一段由美国摄影记者亚瑟·门肯拍摄的8分55秒视频。 1937年12月13",
@@ -42,17 +42,17 @@
       ],
       "insufficient": false,
       "tags": [
-        "公祭日",
+        "国家公祭日",
         "历史记忆"
       ]
     },
     {
-      "topic": "中央经济工作会议解读：财政更积极、聚焦内需与民生",
+      "topic": "中央经济工作会议解读与财政政策信号",
       "category": "财经/市场",
-      "overview": "热搜与新闻端集中出现专家解读中央经济工作会议的内容，财政部表态明年实施更加积极有效的财政政策，保持适当赤字、债务规模和支出强度，并加强民生保障。",
-      "why": "会议定调明年宏观政策方向，直接影响财政、内需与市场预期。",
-      "implication": "政策信号偏向扩张性财政与提振内需，具体力度与落地节奏现有材料不足，需核验原文。",
-      "next": "关注后续财政赤字安排、专项债与促消费具体措施的公布。",
+      "overview": "微博热搜出现专家解读中央经济工作会议，腾讯新闻以“字解中央经济工作会议”梳理中国经济三大趋势；财政部表示明年要实施更加积极有效的财政政策，保持适当财政赤字、债务规模和财政支出强度，加强民生保障。",
+      "why": "会议定调来年宏观政策方向，直接影响财政、内需与市场预期。",
+      "implication": "政策表述指向积极财政与扩内需，但具体力度与落地节奏现有材料不足，需核验原文。",
+      "next": "关注后续财政赤字安排、专项债与促消费扩内需的具体政策文件。",
       "sources": [
         {
           "title": "专家解读中央经济工作会议",
@@ -63,11 +63,6 @@
             "source": "社会学科/时政 / 要闻",
             "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5KMnplNTJLc3Nkejg2QjV2X1pBeEh3NWxZQm1ybFNKZWhnVTd3M013bFZJbHlYZktxM2dxd3lfTzRSSmNySUhGbWNCWDE2TnlYLWlPWGxHLWZPQldZR2NsTW40V0NfaEs5RGttSXFsLWl1WVB5a0I5eA?oc=5"
           }
-        },
-        {
-          "title": "培育和激发内需潜力，我们有底气",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/article/7718303967981912586"
         },
         {
           "title": "视频丨字解中央经济工作会议 从主动看中国经济三大趋势",
@@ -87,17 +82,62 @@
       ],
       "insufficient": false,
       "tags": [
-        "宏观政策",
-        "财政"
+        "中央经济工作会议",
+        "财政政策"
       ]
     },
     {
-      "topic": "习近平主席赴美出席G20峰会前瞻",
+      "topic": "GPT-6.3 Astra发布：能力展示与“与国模差距”讨论",
+      "category": "科技/AI",
+      "overview": "GPT-6.3 Astra发布相关话题在微博、百度、B站、V2EX、36氪、Product Hunt等多平台出现，内容包括“5分钟搓出王者荣耀”、数学能力、音频理解与实测拆解；V2EX有帖子称其“真正拉开了与国模的差距”。",
+      "why": "头部模型迭代牵动AI应用、开发者生态与中美模型竞争叙事。",
+      "implication": "多平台集中讨论显示其关注度高，但“差距拉大”等判断来自社区观点，实际能力对比现有材料不足，需核验原文与基准测试。",
+      "next": "关注第三方基准评测、开发者实测反馈及国内模型厂商的应对动作。",
+      "sources": [
+        {
+          "title": "GPT6.3 5分钟搓出王者荣耀",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=GPT6.3%205%E5%88%86%E9%92%9F%E6%90%93%E5%87%BA%E7%8E%8B%E8%80%85%E8%8D%A3%E8%80%80"
+        },
+        {
+          "title": "GPT6.3用5分钟搓出王者荣耀",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=GPT6.3%E7%94%A85%E5%88%86%E9%92%9F%E6%90%93%E5%87%BA%E7%8E%8B%E8%80%85%E8%8D%A3%E8%80%80&sa=fyb_news"
+        },
+        {
+          "title": "GPT-6.3 Astra 这一波 直接真正拉开了与国模的差距",
+          "source": "V2EX 热榜",
+          "url": "https://www.v2ex.com/t/1264108"
+        },
+        {
+          "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375291"
+        },
+        {
+          "title": "刚刚，GPT-6.3 Astra 深夜掀桌！审美在线、额度爆涨，网友：该叫 GPT-7",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4108553687549700"
+        },
+        {
+          "title": "Qwen-SVG离大谱，连声音都能Coding了",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://www.qbitai.com/2026/12/516721.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大模型",
+        "AI竞争"
+      ]
+    },
+    {
+      "topic": "习近平主席出席G20峰会前瞻与“中国声音”",
       "category": "国际/时政",
-      "overview": "热搜与新闻端出现习近平主席赴美国出席二十国集团领导人峰会的前瞻报道，同时有“G20时间”的中国声音、国际社会期待等话题。",
-      "why": "G20是大国协调关键平台，中美互动与多边秩序走向受高度关注。",
-      "implication": "外界关注中国在多边框架下的主张与中美沟通空间；具体议程与成果现有材料不足，需核验原文。",
-      "next": "关注峰会期间双边会晤安排与联合声明内容。",
+      "overview": "腾讯新闻热搜出现习近平主席赴美国出席二十国集团领导人峰会前瞻，百度热搜聚焦“G20时间”的中国声音；另有报道称国际社会期待习近平主席出席G20领导人第二十一次峰会。",
+      "why": "G20是多边经济治理核心平台，中方参与姿态与议题主张受国际关注。",
+      "implication": "相关报道显示外界关注中国在G20的政策表达，但峰会具体议程与成果现有材料不足，需核验原文。",
+      "next": "关注峰会期间中方表态、双边会晤及多边经贸议题进展。",
       "sources": [
         {
           "title": "聚焦发展 “G20时间”的中国声音",
@@ -118,71 +158,21 @@
           "title": "国际社会热切期待习近平主席出席二十国集团领导人第二十一次峰会 - www.gzastv.cn",
           "source": "社会学科/民生 / 热点",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE91S2RRaVU1SDRURjZRUWNpeWQweG9xbm4tWlRUTUFHTkpjcHg0WnZITkRuU1N1bmJrNHkyc3FZOFlqRjM1ZXdhWHZFY29DNjFVaTd1QS1zdC1yMW9V?oc=5"
-        },
-        {
-          "title": "国际特稿：特朗普掌舵G20 美国能否主导多边新秩序？ - 联合早报",
-          "source": "社会学科/时政 / 要闻",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1jTGR4QVBlWUhOcHV5MkNRUFRLR09CcWxlRVdySW05RFJaMnNJWkJCOFZVbU5uNjZ6UWVwT2JzN1RsQzhIOHczRVdZSHVEcE1BVWY4dE9nQjVZekI0TVZVLUR1cmE4b3k0QzZ3?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
         "G20",
-        "大国外交"
+        "多边外交"
       ]
     },
     {
-      "topic": "GPT-6.3 Astra发布：能力、额度与国产模型差距讨论",
-      "category": "科技/AI",
-      "overview": "GPT-6.3 Astra在多个平台刷屏，被称解锁音频理解、审美在线、额度上涨，V2EX与36氪出现“拉开与国模差距”的讨论，同时有深度实测内容。",
-      "why": "头部模型迭代直接影响AI应用生态、开发者选型与国内外模型竞争格局。",
-      "implication": "若相关评测属实，将加剧国产模型追赶压力并推动应用层加速；具体性能结论现有材料不足，需核验原文。",
-      "next": "关注第三方基准评测、API定价与国内厂商的应对发布。",
-      "sources": [
-        {
-          "title": "GPT6.3 5分钟搓出王者荣耀",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=GPT6.3%205%E5%88%86%E9%92%9F%E6%90%93%E5%87%BA%E7%8E%8B%E8%80%85%E8%8D%A3%E8%80%80"
-        },
-        {
-          "title": "GPT6.3用5分钟搓出王者荣耀",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=GPT6.3%E7%94%A85%E5%88%86%E9%92%9F%E6%90%93%E5%87%BA%E7%8E%8B%E8%80%85%E8%8D%A3%E8%80%80&sa=fyb_news"
-        },
-        {
-          "title": "GPT-6.3 Astra 这一波 直接真正拉开了与国模的差距",
-          "source": "V2EX 热榜",
-          "url": "https://www.v2ex.com/t/1264108"
-        },
-        {
-          "title": "GPT-6.3 Astra 到底咋样啊",
-          "source": "V2EX 热榜",
-          "url": "https://www.v2ex.com/t/1264062"
-        },
-        {
-          "title": "GPT-6.3 Astra深度实测拆解：从Unity 3D清明上河图、GEnx-1B发动机到圣家堂光影的六大高难任务",
-          "source": "CSDN博客",
-          "url": "https://blog.csdn.net/loulanyue_/article/details/172317106"
-        },
-        {
-          "title": "刚刚，GPT-6.3 Astra 深夜掀桌！审美在线、额度爆涨，网友：该叫 GPT-7",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4108553687549700"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "大模型",
-        "AI竞争"
-      ]
-    },
-    {
-      "topic": "塞尔维亚军工厂爆炸与全国哀悼",
+      "topic": "塞尔维亚军工厂爆炸、全国哀悼与选举暂停",
       "category": "国际/时政",
-      "overview": "塞尔维亚军工厂发生爆炸致超1000人受伤，武契奇称爆炸存疑，全国哀悼三天；有报道称爆炸波及中资企业，欧洲监测到相当于2.8级地震的震动。",
-      "why": "事件涉及国防工业安全、人员伤亡与中资企业海外利益。",
-      "implication": "爆炸原因存疑可能引发安全审查与地缘猜测；具体原因与责任现有材料不足，需核验原文。",
-      "next": "关注官方调查结论、伤亡更新及中资企业受影响情况。",
+      "overview": "知乎热榜称塞尔维亚军工厂爆炸致超1000人受伤，武契奇称爆炸存疑；快手、头条称塞尔维亚全国哀悼三天，百度热搜称塞尔维亚选举暂停、全国哀悼，另有报道称爆炸波及中资企业。",
+      "why": "事件同时涉及人员伤亡、国防工业与政治进程，区域影响较大。",
+      "implication": "爆炸原因与责任归属尚存疑问，选举暂停与哀悼安排显示事件政治影响上升；具体伤亡与原因现有材料不足，需核验原文。",
+      "next": "关注官方调查结论、伤亡核实及对中资企业与当地项目的影响。",
       "sources": [
         {
           "title": "塞尔维亚选举暂停 全国哀悼",
@@ -205,6 +195,11 @@
           "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E5%86%9B%E5%B7%A5%E5%8E%82%E7%88%86%E7%82%B8%E6%B3%A2%E5%8F%8A%E4%B8%AD%E8%B5%84%E4%BC%81%E4%B8%9A&rankType=1"
         },
         {
+          "title": "现场直击塞尔维亚爆炸现场",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E7%8E%B0%E5%9C%BA%E7%9B%B4%E5%87%BB%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E7%8E%B0%E5%9C%BA"
+        },
+        {
           "title": "欧洲一声巨响炸出2.8级地震 塞尔维亚正猜测是谁干的",
           "source": "网易新闻热点",
           "url": "https://www.163.com/dy/article/LE055JIE0556DQHQ.html"
@@ -213,36 +208,41 @@
       "insufficient": false,
       "tags": [
         "塞尔维亚",
-        "安全事故"
+        "突发事件"
       ]
     },
     {
-      "topic": "小米SU7智驾变道撞车，门店回应",
-      "category": "科技/AI",
-      "overview": "热搜显示小米SU7智驾变道发生撞车，门店作出回应。",
-      "why": "智能驾驶安全直接关系消费者信任与车企责任界定。",
-      "implication": "事件可能推动对智驾功能边界与宣传口径的讨论；事故细节与责任认定现有材料不足，需核验原文。",
-      "next": "关注官方事故说明、智驾系统数据披露与监管表态。",
+      "topic": "民航局拟禁止飞机上使用充电宝：安全与便利之争",
+      "category": "社会/民生",
+      "overview": "微博热搜称“坐飞机带充电宝要求再升级”，知乎热榜讨论民航局公开征求意见拟禁止在飞机上使用充电宝，关注安全与出行便利如何平衡。",
+      "why": "涉及航空安全规则与大量旅客日常出行习惯，公众覆盖面广。",
+      "implication": "若落地将改变机上充电行为规范，但具体条款范围与生效时间现有材料不足，需核验征求意见稿原文。",
+      "next": "关注征求意见反馈、最终规则文本及机场与航司的执行细则。",
       "sources": [
         {
-          "title": "小米SU7智驾变道撞车 门店回应",
+          "title": "坐飞机带充电宝要求再升级",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B3SU7%E6%99%BA%E9%A9%BE%E5%8F%98%E9%81%93%E6%92%9E%E8%BD%A6%20%E9%97%A8%E5%BA%97%E5%9B%9E%E5%BA%94"
+          "url": "https://s.weibo.com/weibo?q=%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7"
+        },
+        {
+          "title": "民航局公开征求意见，拟禁止在飞机上使用充电宝，如何看待这项调整？安全和出行便利该如何平衡？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114768718823679989"
         }
       ],
       "insufficient": false,
       "tags": [
-        "智能驾驶",
-        "汽车安全"
+        "航空安全",
+        "公共政策"
       ]
     },
     {
       "topic": "华为营收有望首破万亿、昇腾发货超百万",
       "category": "科技/AI",
-      "overview": "华为称今年营收有望首破万亿元，徐直军称昇腾发货已超百万；同时知乎热榜讨论昇腾UBL128与竞品推理效率差距。",
-      "why": "国产算力与ICT龙头的规模突破，关系AI基础设施自主化进程。",
-      "implication": "若数据成立，国产算力生态规模上台阶；与竞品的效率差距讨论仍需技术核验。",
-      "next": "关注昇腾后续产品路线与第三方性能评测。",
+      "overview": "极客公园与IT之家报道，华为今年营收有望首破万亿元，徐直军称昇腾发货已超百万；知乎热榜讨论华为昇腾UBL128与疑似英伟达NVL72的推理效率差距。",
+      "why": "营收与算力产品出货数据反映国产算力供给能力与AI基础设施竞争。",
+      "implication": "若数据属实，显示国产算力规模上量，但推理效率对比属社区讨论，现有材料不足，需核验原文与实测。",
+      "next": "关注华为官方营收确认、昇腾生态适配进展及第三方性能评测。",
       "sources": [
         {
           "title": "如何看待华为昇腾 UBL128 与某竞品（疑似为英伟达 NVL72）的推理效率差距？",
@@ -267,67 +267,92 @@
       ]
     },
     {
-      "topic": "AI影视与短剧：低成本产出与审美、创作门槛之争",
-      "category": "文娱/体育",
-      "overview": "知乎热榜讨论AI影视快速产出低成本短剧，长期是拉低观众审美还是降低小众创作者门槛；另有央视曝光AI短剧课程骗局、字节为故事下注等报道。",
-      "why": "AI正在重塑内容生产成本结构，涉及创作者生态与消费者权益。",
-      "implication": "门槛下降与内容质量分化可能同时出现，骗局风险提示监管需求；行业规模影响现有材料不足，需核验原文。",
-      "next": "关注平台AI内容标识规则与相关培训乱象治理。",
-      "sources": [
-        {
-          "title": "AI 影视能快速产出低成本短剧，长期来看，是拉低观众审美，还是给小众创作者更低门槛的创作机会？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2104229786180645670"
-        },
-        {
-          "title": "当字节开始为故事下注",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4108622370539010"
-        },
-        {
-          "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375291"
-        },
-        {
-          "title": "字节、阿里、Sand.ai，AI 视频打响新一轮商业化战争",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375235"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "AI短剧",
-        "内容生态"
-      ]
-    },
-    {
-      "topic": "民航局拟禁止飞机上使用充电宝征求意见",
-      "category": "社会/民生",
-      "overview": "民航局公开征求意见，拟禁止在飞机上使用充电宝，引发安全与出行便利如何平衡的讨论。",
-      "why": "涉及航空安全规则与数亿旅客出行习惯。",
-      "implication": "若落地将改变机上充电行为规范，并可能带动替代充电方案；最终条款现有材料不足，需核验原文。",
-      "next": "关注征求意见截止后的正式规定与航司执行细则。",
-      "sources": [
-        {
-          "title": "民航局公开征求意见，拟禁止在飞机上使用充电宝，如何看待这项调整？安全和出行便利该如何平衡？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114768718823679989"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "民航",
-        "安全监管"
-      ]
-    },
-    {
-      "topic": "金山软件：雷军与求伯君终止投票同意协议",
+      "topic": "AI交易退潮、资金回流价值股",
       "category": "财经/市场",
-      "overview": "金山软件公告雷军与求伯君终止投票同意协议，知乎热榜讨论其对公司治理的实际影响。",
-      "why": "一致行动安排变化可能影响公司控制权结构与治理透明度。",
-      "implication": "市场关注表决权格局是否变化；实际影响现有材料不足，需核验公告原文。",
-      "next": "关注后续权益披露与股东大会相关安排。",
+      "overview": "有报道称AI交易退潮，资金重回“旧经济”，美股价值股创2000年以来最大领先优势；同时深交所等指数样本股将实施定期调整。",
+      "why": "风格切换关系全球资金配置与A股指数产品跟踪标的。",
+      "implication": "报道指向市场对AI高估值的再定价，但持续性现有材料不足，需核验原文与后续数据。",
+      "next": "关注美股风格轮动延续性、AI板块财报与A股指数调整生效影响。",
+      "sources": [
+        {
+          "title": "AI交易退潮，资金重回“旧经济”：美股价值股创2000年以来最大领先优势 - Sohu",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOW5wRVBod2RpejdFUVljQmg5c082YXJpTzZ5ZXBBVFhqWGcwZEk2Y093M3VWQjZ6S1RTV0VVTkFsd2pueXk3azJqYl9nWmVfekRndFhINjEyNnI4LXRRU254c0IzRVRPemlZd0NVUnVMcXlwa093SVUwUlFBRmMwTHc2STA3Njd3?oc=5"
+        },
+        {
+          "title": "A股重要调整明起要实施。 据中新经纬，深圳证券交易所和深圳证券信息有限公司决定于12月14日对深证成指、创业板指、深证100、创业板50等指数实施样本股定期调整。其中，深证成指更换30只样本，调入冰轮环境、东方钽业、金安国纪、大普微等；创业",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304774.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "美股",
+        "风格切换"
+      ]
+    },
+    {
+      "topic": "王楚钦孙颖莎混双夺冠、孙颖莎晋级总决赛四强",
+      "category": "文娱/体育",
+      "overview": "快手热榜称王楚钦孙颖莎混双夺冠，抖音热点称孙颖莎4比1桥本帆乃香晋级总决赛女单四强，头条有王楚钦回应与孙颖莎配合默契。",
+      "why": "国乒组合赛事表现是当日体育领域热度最高的话题之一。",
+      "implication": "显示乒乓球赛事关注度持续，运动员组合话题性强；具体赛果与赛程现有材料不足，需核验赛事官方信息。",
+      "next": "关注后续单打与混双赛程、决赛对阵及运动员状态。",
+      "sources": [
+        {
+          "title": "孙颖莎原地起飞，孙颖莎4比1桥本帆乃香晋级总决赛女单四强，赛后邱指笑着听莎莎复盘！#香港总决赛",
+          "source": "抖音热点",
+          "url": "https://www.douyin.com/video/7718308756585690963"
+        },
+        {
+          "title": "王楚钦孙颖莎混双夺冠",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%AD%99%E9%A2%96%E8%8E%8E%E6%B7%B7%E5%8F%8C%E5%A4%BA%E5%86%A0&rankType=1"
+        },
+        {
+          "title": "王楚钦回应与孙颖莎配合默契",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7718550856601177638/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718550856601177638%22%2C%22hot_board_impr_id%22%3A%222026121310024385D9416D5E21D172046C%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%9B%9E%E5%BA%94%E4%B8%8E%E5%AD%99%E9%A2%96%E8%8E%8E%E9%85%8D%E5%90%88%E9%BB%98%E5%A5%91%22%7D&rank=&style_id=40132&topic_id=7718550856601177638"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "乒乓球",
+        "赛事"
+      ]
+    },
+    {
+      "topic": "全球最长寿老人离世，享年117岁",
+      "category": "健康/科学",
+      "overview": "百度热搜与虎嗅报道，全球有记录在世最长寿老人离世，享年117岁零111天，生于1909年，历经两次世界大战。",
+      "why": "长寿纪录更替是人口与健康研究领域受关注的信息点。",
+      "implication": "个案纪录本身具象征意义，对长寿研究的直接推论现有材料不足，需核验原文。",
+      "next": "关注长寿纪录认证机构后续认定与相关老龄化研究讨论。",
+      "sources": [
+        {
+          "title": "全球有记录最长寿老人离世 享年117岁",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%85%A8%E7%90%83%E6%9C%89%E8%AE%B0%E5%BD%95%E6%9C%80%E9%95%BF%E5%AF%BF%E8%80%81%E4%BA%BA%E7%A6%BB%E4%B8%96+%E4%BA%AB%E5%B9%B4117%E5%B2%81&sa=fyb_news"
+        },
+        {
+          "title": "全球有记录在世最长寿老人卡特哈姆离世，享年117岁零111天：她生于1909年，比“泰坦尼克”号沉没事件早3年出生，一生历经2次世界大战。 世界长寿纪录研究机构朗维奎斯特12日发布消息称，此前被认定为全球有记录在世最长寿者的英国女性埃塞尔·",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304769.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "长寿",
+        "人口"
+      ]
+    },
+    {
+      "topic": "金山软件终止雷军与求伯君投票同意协议",
+      "category": "财经/市场",
+      "overview": "知乎热榜讨论金山软件公告雷军与求伯君终止投票同意协议，关注对公司治理的实际影响。",
+      "why": "涉及上市公司控制权安排与治理结构，影响投资者判断。",
+      "implication": "协议终止可能改变表决权安排，但具体治理影响现有材料不足，需核验公告原文。",
+      "next": "关注公司后续公告、股权与表决权结构变化及市场反应。",
       "sources": [
         {
           "title": "金山软件公告雷军与求伯君终止投票同意协议，此举对公司治理有哪些实际影响？",
@@ -342,68 +367,38 @@
       ]
     },
     {
-      "topic": "王楚钦孙颖莎WTT混双夺冠",
-      "category": "文娱/体育",
-      "overview": "王楚钦与孙颖莎在WTT香港总决赛混双夺冠，孙颖莎女单4比1晋级四强，王楚钦回应配合默契。",
-      "why": "国乒主力组合的竞技状态与赛事热度居高。",
-      "implication": "夺冠强化组合信心与关注度；对后续赛程影响现有材料不足，需核验原文。",
-      "next": "关注单打后续赛程与总决赛最终结果。",
+      "topic": "暴雪大风双预警与今冬冷暖交替",
+      "category": "社会/民生",
+      "overview": "腾讯新闻热搜显示中央气象台发布暴雪、大风双预警；B站热门称今冬预计大回暖和大寒潮交替出现，多地出现降雪与追雪航线走热。",
+      "why": "极端天气预警直接影响交通、出行与生产生活安排。",
+      "implication": "冷暖交替可能加大天气波动，具体影响区域现有材料不足，需核验气象部门原文。",
+      "next": "关注预警升级情况、交通管制与供暖保障措施。",
       "sources": [
         {
-          "title": "孙颖莎原地起飞，孙颖莎4比1桥本帆乃香晋级总决赛女单四强，赛后邱指笑着听莎莎复盘！#香港总决赛",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7718308756585690963"
+          "title": "追雪航线火了",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E8%BF%BD%E9%9B%AA%E8%88%AA%E7%BA%BF%E7%81%AB%E4%BA%86&sa=fyb_news"
         },
         {
-          "title": "王楚钦孙颖莎混双夺冠",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%AD%99%E9%A2%96%E8%8E%8E%E6%B7%B7%E5%8F%8C%E5%A4%BA%E5%86%A0&rankType=1"
-        },
-        {
-          "title": "王楚钦孙颖莎WTT混双夺冠",
+          "title": "今冬预计大回暖和大寒潮交替出现",
           "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%AD%99%E9%A2%96%E8%8E%8EWTT%E6%B7%B7%E5%8F%8C%E5%A4%BA%E5%86%A0"
+          "url": "https://search.bilibili.com/all?keyword=%E4%BB%8A%E5%86%AC%E9%A2%84%E8%AE%A1%E5%A4%A7%E5%9B%9E%E6%9A%96%E5%92%8C%E5%A4%A7%E5%AF%92%E6%BD%AE%E4%BA%A4%E6%9B%BF%E5%87%BA%E7%8E%B0"
         },
         {
-          "title": "王楚钦回应与孙颖莎配合默契",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718550856601177638/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718550856601177638%22%2C%22hot_board_impr_id%22%3A%2220261213095327AA489ED8E04BD9DF28CA%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%9B%9E%E5%BA%94%E4%B8%8E%E5%AD%99%E9%A2%96%E8%8E%8E%E9%85%8D%E5%90%88%E9%BB%98%E5%A5%91%22%7D&rank=&style_id=40132&topic_id=7718550856601177638"
+          "title": "中央气象台发布暴雪、大风双预警",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261213A04QDK00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "乒乓球",
-        "WTT"
-      ]
-    },
-    {
-      "topic": "2027年“国补”新变化与高标准农田建设部署",
-      "category": "财经/市场",
-      "overview": "快手热榜出现2027“国补”有新变化，同时中央部署明年高标准农田建设。",
-      "why": "补贴政策与农业基础设施投资关系消费与粮食安全。",
-      "implication": "政策调整方向受关注，具体补贴范围与标准现有材料不足，需核验原文。",
-      "next": "关注相关部门正式文件与地方实施细则。",
-      "sources": [
-        {
-          "title": "2027“国补”有新变化",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=2027%E2%80%9C%E5%9B%BD%E8%A1%A5%E2%80%9D%E6%9C%89%E6%96%B0%E5%8F%98%E5%8C%96&rankType=1"
-        },
-        {
-          "title": "中央部署明年高标准农田建设",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%AD%E5%A4%AE%E9%83%A8%E7%BD%B2%E6%98%8E%E5%B9%B4%E9%AB%98%E6%A0%87%E5%87%86%E5%86%9C%E7%94%B0%E5%BB%BA%E8%AE%BE&rankType=1"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "补贴政策",
-        "农业"
+        "气象预警",
+        "民生"
       ]
     }
   ],
   "date": "2026-12-13",
-  "updatedAt": "2026-12-13T01:54:04.345Z",
-  "fingerprint": "1dc3ccab2bbc18e1",
+  "updatedAt": "2026-12-13T02:03:23.269Z",
+  "fingerprint": "104ac0593a6cc83a",
   "stale": false
 }
