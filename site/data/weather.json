@@ -3,12 +3,12 @@
     {
       "name": "珠海",
       "current": {
-        "temp": 22,
+        "temp": 23,
         "apparent": 26,
-        "humidity": 96,
-        "wind": 6,
-        "code": 80,
-        "text": "阵雨",
+        "humidity": 95,
+        "wind": 7,
+        "code": 51,
+        "text": "毛毛雨",
         "icon": "🌦️"
       },
       "daily": [
@@ -83,10 +83,10 @@
       "current": {
         "temp": 23,
         "apparent": 27,
-        "humidity": 97,
-        "wind": 7,
-        "code": 80,
-        "text": "阵雨",
+        "humidity": 95,
+        "wind": 8,
+        "code": 51,
+        "text": "毛毛雨",
         "icon": "🌦️"
       },
       "daily": [
@@ -157,5 +157,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-13T01:12:07.402Z"
+  "updatedAt": "2026-12-13T01:19:23.620Z"
 }
