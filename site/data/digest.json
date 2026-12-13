@@ -1,19 +1,14 @@
 {
-  "summary": "今日信息主线集中在G20迈阿密峰会与中国外交议程、AI在数学与科研工具上的突破性进展，以及医保支付、国补、生育等民生政策信号。同时，山东地震、暴雪天气与WTT赛事等突发和体育话题占据热搜。整体呈现国际时政与AI科技双热、民生政策密集释放的格局。",
+  "summary": "今日信息主线集中在习近平抵达迈阿密出席G20峰会及配套的中美AI会谈受阻，同时中央经济工作会议定调2027年政策与国补延续构成国内宏观焦点；科技侧OpenAI发布GPT-6.3 Astra并宣称在数学难题上取得进展，引发学界与开发者密集讨论。社会民生方面医保控费、暴雪天气、体育赛事等话题热度较高。",
   "items": [
     {
-      "topic": "习近平抵达迈阿密出席G20峰会，中国方案成焦点",
+      "topic": "习近平抵达迈阿密出席G20峰会",
       "category": "国际/时政",
-      "overview": "习近平抵达美国迈阿密出席G20峰会，礼兵红毯欢迎；多平台聚焦从APEC到G20的中国方案，特朗普称将在海湖庄园为与会政要举行晚宴。",
-      "why": "G20是大国协调全球经济与安全议题的核心场合，中美互动与中方主张直接影响国际市场预期。",
-      "implication": "中方借APEC到G20延续议程设置，展现多边合作姿态；美方晚宴安排显示东道主外交运作，但具体成果现有材料不足，需核验原文。",
-      "next": "关注峰会联合声明、中美是否举行双边会晤及AI会谈进展。",
+      "overview": "习近平抵达美国迈阿密出席G20峰会，礼兵在红毯两侧欢迎；特朗普表示将在海湖庄园为与会政要举行晚宴。多平台热搜与新闻聚焦“从APEC到G20，中国方案汇聚发展合力”。",
+      "why": "这是当日跨平台热度最高的时政事件，涉及中美互动与全球经济治理议程。",
+      "implication": "峰会议题与双边接触将影响外界对中美关系走向的判断；具体成果现有材料不足，需核验原文。",
+      "next": "关注峰会联合声明内容及中美是否安排双边会晤。",
       "sources": [
-        {
-          "title": "一起“秒懂”G20 迈阿密峰会谈什么",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%80%E8%B5%B7%E2%80%9C%E7%A7%92%E6%87%82%E2%80%9DG20+%E8%BF%88%E9%98%BF%E5%AF%86%E5%B3%B0%E4%BC%9A%E8%B0%88%E4%BB%80%E4%B9%88&sa=fyb_news"
-        },
         {
           "title": "习近平抵达美国迈阿密出席G20峰会",
           "source": "百度热搜",
@@ -25,56 +20,104 @@
           "url": "https://m.baidu.com/s?word=%E7%A4%BC%E5%85%B5%E5%88%86%E5%88%97%E7%BA%A2%E6%AF%AF%E4%B8%A4%E4%BE%A7%E6%AC%A2%E8%BF%8E%E4%B9%A0%E4%B8%BB%E5%B8%AD&sa=fyb_news"
         },
         {
-          "title": "从APEC到G20 中国方案汇聚发展合力",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%BB%8EAPEC%E5%88%B0G20+%E4%B8%AD%E5%9B%BD%E6%96%B9%E6%A1%88%E6%B1%87%E8%81%9A%E5%8F%91%E5%B1%95%E5%90%88%E5%8A%9B&sa=fyb_news"
-        },
-        {
           "title": "特朗普：将为G20与会政要举行晚宴",
           "source": "百度热搜",
           "url": "https://m.baidu.com/s?word=%E7%89%B9%E6%9C%97%E6%99%AE%EF%BC%9A%E5%B0%86%E4%B8%BAG20%E4%B8%8E%E4%BC%9A%E6%94%BF%E8%A6%81%E4%B8%BE%E8%A1%8C%E6%99%9A%E5%AE%B4&sa=fyb_news"
         },
         {
-          "title": "特朗普：将在海湖庄园举行G20晚宴",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718718671086079515/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718718671086079515%22%2C%22hot_board_impr_id%22%3A%2220261214015602EA0890D2D6A6D39F7335%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%89%B9%E6%9C%97%E6%99%AE%EF%BC%9A%E5%B0%86%E5%9C%A8%E6%B5%B7%E6%B9%96%E5%BA%84%E5%9B%AD%E4%B8%BE%E8%A1%8CG20%E6%99%9A%E5%AE%B4%22%7D&rank=&style_id=40132&topic_id=7718718671086079515"
+          "title": "一起“秒懂”G20 迈阿密峰会谈什么",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%80%E8%B5%B7%E2%80%9C%E7%A7%92%E6%87%82%E2%80%9DG20+%E8%BF%88%E9%98%BF%E5%AF%86%E5%B3%B0%E4%BC%9A%E8%B0%88%E4%BB%80%E4%B9%88&sa=fyb_news"
+        },
+        {
+          "title": "从习近平主席G20时间读懂全球发展中的中国担当",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261212A0G1LR00"
+        },
+        {
+          "title": "特稿｜从APEC到G20，中国方案汇聚发展合力",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261213A09FBJ00"
         }
       ],
       "insufficient": false,
       "tags": [
         "G20",
-        "中美关系",
-        "多边外交"
+        "中美关系"
       ]
     },
     {
-      "topic": "中美AI会谈据报在G20期间陷入停滞",
+      "topic": "中美AI会谈在G20期间陷入停滞",
       "category": "科技/AI",
-      "overview": "消息人士称原定G20期间的中美人工智能会谈停滞，美方未事先就芯片远程访问新规通知中方，北京质疑会谈价值。",
-      "why": "AI与芯片是中美科技竞争核心，会谈停滞意味着技术管制摩擦可能升级。",
-      "implication": "芯片远程访问新规或加剧供应链与算力合作不确定性；对具体影响范围现有材料不足，需核验原文。",
-      "next": "关注中方是否正式回应、美方新规细则及后续磋商安排。",
+      "overview": "消息人士称原定G20期间的中美人工智能会谈陷入停滞，美方未就芯片远程访问新规事先通知中方，北京因此质疑会谈价值。",
+      "why": "AI与芯片已成为中美博弈核心议题，会谈停摆直接关系技术管制与产业预期。",
+      "implication": "短期或加剧半导体与AI领域的不确定性；后续是否重启现有材料不足，需核验原文。",
+      "next": "关注双方是否就芯片新规作出正式回应及会谈是否重新安排。",
       "sources": [
         {
           "title": "消息人士：原定在迈阿密二十国集团（G20）峰会期间举行的中美人工智能会谈陷入停滞。美国未事先就芯片远程访问新规通知中方，北京因此质疑会谈的价值。",
           "source": "虎嗅24小时",
           "url": "https://www.huxiu.com/moment/1304887.html"
+        },
+        {
+          "title": "中美AI对话因美国晶片出口新限制及黄仁勋事件陷入停滞 - 香港電台",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeEdoaldTN29Bd0U0V0UyYjJySms1VnRTclRQT3U3RUtOaDdPZnYzRC04S1ZmR2VsU3hFclAyV2pLaE9kbnB4Qm1mZ19QaC1fNFJ2X3dodjhKa1FoTGJqOXJOcTcxS2lBczJEeGZkaTBuZjhYSW5QLUk4cEJLMy1Ib3dRakEySVZjdWx0TXJrZV9QMWpYM09xOWtpVE9lTmdEVXln?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI治理",
         "芯片管制",
         "中美科技"
       ]
     },
     {
-      "topic": "OpenAI数学突破引热议：AI证明升级版黎曼猜想等难题",
+      "topic": "中央经济工作会议定调2027年政策与国补延续",
+      "category": "财经/市场",
+      "overview": "热搜与新闻显示中央定调2027年继续“国补”，专家建议将家政、养老、文旅纳入补贴范围；财政部提出优化财政金融协同促内需政策。",
+      "why": "这是明年宏观政策与消费刺激的主线信号，直接影响内需与相关行业预期。",
+      "implication": "补贴范围若扩围将利好服务消费领域，但具体力度与清单尚未公布，现有材料不足，需核验原文。",
+      "next": "关注国补具体品类清单与财政资金规模落地。",
+      "sources": [
+        {
+          "title": "2027年中国经济这样干",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=2027%E5%B9%B4%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E8%BF%99%E6%A0%B7%E5%B9%B2"
+        },
+        {
+          "title": "中央定调 2027 年继续「国补」，专家建议将家政、养老、文旅纳入补贴范围，补贴范围和力度可能有哪些变化？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114450159992160268"
+        },
+        {
+          "title": "2027年你关心的都有安排",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=2027%E5%B9%B4%E4%BD%A0%E5%85%B3%E5%BF%83%E7%9A%84%E9%83%BD%E6%9C%89%E5%AE%89%E6%8E%92&rankType=1"
+        },
+        {
+          "title": "财政部：​优化财政金融协同促内需政策 - 证券日报",
+          "source": "社会学科/时政 / 要闻",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5CRzBqNlUwVlVNU3BlaENydzBVZjA0TTVYZHhuZ1hQQTF2cm1vMU9HYWlFdWhGb0dLR0p3QkRrNkxlSGlxXzA4T0VsbUxHZ2RoQWlZbURseXBkQ3dKYm9odW44S0NxazFnd2YwT2ltbEFCUjlhTk1iVmRB?oc=5"
+        },
+        {
+          "title": "点“经”之笔丨中央经济工作会议：五个不可忽略的深意",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261213A08HXF00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "宏观政策",
+        "促消费"
+      ]
+    },
+    {
+      "topic": "OpenAI发布GPT-6.3 Astra并宣称攻克数学难题",
       "category": "科技/AI",
-      "overview": "知乎与36氪热议OpenAI提出算术张量几何、连发论文攻向数学难题，MIT数学家火速核验；B站与HN同步讨论ABC猜想、扩展黎曼猜想。",
-      "why": "若获数学界确认，将是AI辅助基础科学的标志性事件，影响科研范式与AI能力边界认知。",
-      "implication": "AI从工具走向理论发现者角色，但证明是否成立仍需同行评议；现有材料不足，需核验原文与论文。",
-      "next": "关注MIT等机构核验结论、数学界正式评议及OpenAI论文细节。",
+      "overview": "OpenAI发布GPT-6.3 Astra，解锁音频理解等能力；多篇报道称其证明升级版黎曼猜想、提出“算术张量几何”，MIT数学家火速核验，知乎与B站围绕“AI能否建立数学理论”热议。",
+      "why": "若数学成果经核验成立，将是AI参与基础科研的标志性事件，同时引发学术署名与可信度争议。",
+      "implication": "AI在科研中的角色从工具向“共同发现者”推进；成果真实性与同行评议结论现有材料不足，需核验原文。",
+      "next": "关注数学界正式评审结论及OpenAI论文细节披露。",
       "sources": [
         {
           "title": "如何评价 OpenAI 提出「算术张量几何」，解决了包括 ABC 、 ERH 、沙努尔猜想等一众难题？",
@@ -92,40 +135,34 @@
           "url": "https://www.36kr.com/p/4110135068083969"
         },
         {
-          "title": "升级版黎曼猜想被AI证明！OpenAI连甩12篇论文攻向数学圣杯，MIT数学家火速核验",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4109996474893827"
-        },
-        {
-          "title": "The abc conjecture [pdf]",
-          "source": "Hacker News",
-          "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
-        },
-        {
-          "title": "The extended Riemann hypothesis",
-          "source": "Hacker News",
-          "url": "https://math.mit.edu/~drew/erh/",
+          "title": "GPT-6.3 Astra",
+          "source": "Product Hunt",
+          "url": "https://www.producthunt.com/products/openai",
           "original": {
-            "title": "'The era of NDAs is over': Tech companies retrench under pressure",
-            "source": "自然学科/计算机 / 互联网 / 软件",
-            "url": "https://www.politico.com/news/2026/12/12/ndas-tech-companies-no-more-01204006"
+            "title": "炸场！OpenAI发布新款人工智能模型GPT-6.3 Astra - 新浪网",
+            "source": "自然学科/AI / 人工智能",
+            "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8yWVAzNjg1OERpRmdyeVdDM3hIemkxQVV4MnBtSy1rclp0bWdDQlp2bGFEZXItNXh6X3NVYldDZ1MwS3pJVU1xWVM3c3REUkpLZ01kb1JrTFY0cHl5V3Y0amtaOWJiQUdqTkNqM0RlR0lrc3RaekpGdnA2WXBUZw?oc=5"
           }
+        },
+        {
+          "title": "数学家如何应对AI发明新工具",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E6%95%B0%E5%AD%A6%E5%AE%B6%E5%A6%82%E4%BD%95%E5%BA%94%E5%AF%B9AI%E5%8F%91%E6%98%8E%E6%96%B0%E5%B7%A5%E5%85%B7"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI数学",
-        "基础科学",
-        "OpenAI"
+        "大模型",
+        "AI科研"
       ]
     },
     {
-      "topic": "医保不再为价高药多付费，支付机制调整",
+      "topic": "医保不再为价高药多付费",
       "category": "健康/科学",
-      "overview": "百度热搜显示医保不再为价高药多付费；快手回顾28年前中国人有了医保。",
-      "why": "医保支付规则直接关系药品可及性、创新药定价与患者负担。",
-      "implication": "高价药支付空间收窄，或倒逼药企调整定价策略；具体政策口径与实施范围现有材料不足，需核验原文。",
-      "next": "关注国家医保局正式文件、创新药目录调整及地方落地细则。",
+      "overview": "百度热搜显示“医保不再为价高药多付费”，同期快手热榜回顾“28年前的今天中国人有了医保”。",
+      "why": "医保支付规则调整直接关系药品定价、创新药准入与患者负担。",
+      "implication": "高价药支付空间或收窄，药企定价策略面临调整；具体政策口径与实施范围现有材料不足，需核验原文。",
+      "next": "关注医保局正式文件及对创新药目录的影响。",
       "sources": [
         {
           "title": "医保不再为价高药多付费",
@@ -140,44 +177,17 @@
       ],
       "insufficient": false,
       "tags": [
-        "医保支付",
-        "药品定价",
-        "民生"
+        "医保",
+        "医药政策"
       ]
     },
     {
-      "topic": "中央定调2027年继续国补，补贴范围或扩围",
-      "category": "财经/市场",
-      "overview": "知乎与快手热议中央定调2027年继续国补，专家建议将家政、养老、文旅纳入补贴范围。",
-      "why": "国补延续与扩围直接影响消费、养老家政产业及财政支出结构。",
-      "implication": "补贴向服务消费延伸有望拉动内需，但力度与范围仍待官方明确，现有材料不足，需核验原文。",
-      "next": "关注财政部等部门正式方案及补贴目录。",
-      "sources": [
-        {
-          "title": "中央定调 2027 年继续「国补」，专家建议将家政、养老、文旅纳入补贴范围，补贴范围和力度可能有哪些变化？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114450159992160268"
-        },
-        {
-          "title": "2027年你关心的都有安排",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=2027%E5%B9%B4%E4%BD%A0%E5%85%B3%E5%BF%83%E7%9A%84%E9%83%BD%E6%9C%89%E5%AE%89%E6%8E%92&rankType=1"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "国补",
-        "促消费",
-        "财政政策"
-      ]
-    },
-    {
-      "topic": "徐直军称华为终端明后年可能遇暂时困难",
+      "topic": "华为终端预警明后年可能遇到困难",
       "category": "科技/AI",
-      "overview": "徐直军表示华为终端明后年可能遇到暂时困难；同期华为称2026营收望超万亿、昇腾发货破百万。",
-      "why": "华为终端与昇腾是国产芯片与消费电子风向标，困难表态牵动供应链预期。",
-      "implication": "或与芯片供应、生态切换节奏有关，具体原因现有材料不足，需核验原文；昇腾数据则显示企业业务支撑增强。",
-      "next": "关注华为终端新品节奏、鸿蒙生态进展及供应链反应。",
+      "overview": "徐直军表示华为终端明后年可能遇到暂时困难；同期极客公园称华为2026营收望超万亿、昇腾发货破百万。",
+      "why": "终端业务是华为消费者侧核心，管理层公开预警具有风向标意义。",
+      "implication": "或与芯片供应、生态迁移节奏相关，具体原因材料未展开，需核验原文；对产业链预期形成扰动。",
+      "next": "关注华为后续产品发布节奏与供应链动向。",
       "sources": [
         {
           "title": "徐直军表示华为终端明后年可能遇到困难，背后的原因是什么？将如何应对？",
@@ -185,66 +195,59 @@
           "url": "https://www.zhihu.com/question/2115366102150681869"
         },
         {
-          "title": "华为：2026 营收望超万亿，昇腾发货破百万；比尔·盖茨：黄仁勋并非无可替代；国际汽联：F1 需要中国车队，已有多家意向",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375295"
-        },
-        {
           "title": "徐直军：明后年华为终端可能遇到暂时困难",
           "source": "IT之家",
           "url": "https://m.ithome.com/html/1041066.htm"
+        },
+        {
+          "title": "华为：2026 营收望超万亿，昇腾发货破百万；比尔·盖茨：黄仁勋并非无可替代；国际汽联：F1 需要中国车队，已有多家意向",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375295"
         }
       ],
       "insufficient": false,
       "tags": [
         "华为",
-        "终端",
-        "昇腾"
+        "终端业务"
       ]
     },
     {
-      "topic": "山东发生地震，多地暴雪天气来袭",
+      "topic": "8省区部分地区大到暴雪与寒潮天气",
       "category": "社会/民生",
-      "overview": "微博热搜显示山东地震；百度与快手显示8省区部分地区大到暴雪，河南驻马店暴雪如约而至，湖北西北角大雪。",
-      "why": "地震与极端天气直接关系人员安全、交通与能源保供。",
-      "implication": "需关注震级与灾损官方通报，暴雪或影响出行与农业；具体震情现有材料不足，需核验原文。",
-      "next": "关注应急管理部门震情通报与暴雪预警升级。",
+      "overview": "百度热搜显示8省区部分地区有大到暴雪，多地出现降雪相关话题，如北京初雪、堆雪人上央视。",
+      "why": "大范围暴雪直接影响交通出行、农业生产与能源保供。",
+      "implication": "需关注道路结冰与供暖压力；具体影响范围与灾情现有材料不足，需核验原文。",
+      "next": "关注气象部门后续预警等级与交通管制信息。",
       "sources": [
-        {
-          "title": "山东地震",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%B1%B1%E4%B8%9C%E5%9C%B0%E9%9C%87"
-        },
         {
           "title": "8省区部分地区有大到暴雪",
           "source": "百度热搜",
           "url": "https://m.baidu.com/s?word=8%E7%9C%81%E5%8C%BA%E9%83%A8%E5%88%86%E5%9C%B0%E5%8C%BA%E6%9C%89%E5%A4%A7%E5%88%B0%E6%9A%B4%E9%9B%AA&sa=fyb_news"
         },
         {
-          "title": "河南驻马店暴雪如约而至",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B2%B3%E5%8D%97%E9%A9%BB%E9%A9%AC%E5%BA%97%E6%9A%B4%E9%9B%AA%E5%A6%82%E7%BA%A6%E8%80%8C%E8%87%B3&rankType=1"
+          "title": "吧友堆的雪人上央视了",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374327&topic_name=%E5%90%A7%E5%8F%8B%E5%A0%86%E7%9A%84%E9%9B%AA%E4%BA%BA%E4%B8%8A%E5%A4%AE%E8%A7%86%E4%BA%86"
         },
         {
-          "title": "湖北西北角的这个乡大片雪花飘落！这里是省内降雪最早、次数最多的地区之一，乡干部全员在岗，提醒村民非必要不外出",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LE2MLVTM053469LG.html"
+          "title": "北京初雪后的家",
+          "source": "豆瓣小组热议",
+          "url": "https://www.douban.com/group/topic/508312968/?_spm_id=NDY2NzIxOA"
         }
       ],
       "insufficient": false,
       "tags": [
-        "地震",
-        "暴雪",
-        "应急"
+        "极端天气",
+        "民生"
       ]
     },
     {
-      "topic": "孙颖莎WTT总决赛4-3胜王艺迪夺冠",
+      "topic": "孙颖莎WTT总决赛女单夺冠",
       "category": "文娱/体育",
-      "overview": "孙颖莎4比3战胜王艺迪夺得WTT香港总决赛女单冠军，第四次斩获该赛事女单冠军；此前4比1胜桥本帆乃香晋级。",
-      "why": "国乒核心对决热度高，反映女单竞争格局与运动员状态。",
-      "implication": "孙颖莎延续统治力，王艺迪表现亦受关注；对奥运周期影响现有材料不足，需核验原文。",
-      "next": "关注后续赛事签表与国乒奥运选拔动态。",
+      "overview": "孙颖莎在WTT总决赛女单决赛4比3战胜王艺迪，第四次斩获女单冠军，并加冕双冠；此前半决赛4比1晋级。",
+      "why": "国乒核心赛事跨热搜、抖音、B站、腾讯多平台高热，关注度居体育类首位。",
+      "implication": "巩固其女单竞争地位，也为后续大赛阵容讨论提供话题。",
+      "next": "关注后续国际赛事赛程与选手状态。",
       "sources": [
         {
           "title": "孙颖莎4比3王艺迪夺得女单冠军",
@@ -252,9 +255,14 @@
           "url": "https://m.baidu.com/s?word=%E5%AD%99%E9%A2%96%E8%8E%8E4%E6%AF%943%E7%8E%8B%E8%89%BA%E8%BF%AA%E5%A4%BA%E5%BE%97%E5%A5%B3%E5%8D%95%E5%86%A0%E5%86%9B&sa=fyb_news"
         },
         {
-          "title": "WTT 香港总决赛女单决赛，孙颖莎 4-3 王艺迪，赢得女单冠军，如何评价这场比赛？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2115547109021837034"
+          "title": "WTT总决赛：孙颖莎加冕2冠！决赛4-3胜王艺迪 第4次斩获女单冠军",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261213A0C78T00"
+        },
+        {
+          "title": "孙颖莎夺WTT女单冠军",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E5%AD%99%E9%A2%96%E8%8E%8E%E5%A4%BAWTT%E5%A5%B3%E5%8D%95%E5%86%A0%E5%86%9B"
         },
         {
           "title": "孙颖莎原地起飞，孙颖莎4比1桥本帆乃香晋级总决赛女单四强，赛后邱指笑着听莎莎复盘！#香港总决赛",
@@ -262,149 +270,125 @@
           "url": "https://www.douyin.com/video/7718308756585690963"
         },
         {
-          "title": "孙颖莎夺WTT总决赛女单冠军",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718780084202507802/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718780084202507802%22%2C%22hot_board_impr_id%22%3A%2220261214015602EA0890D2D6A6D39F7335%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%AD%99%E9%A2%96%E8%8E%8E%E5%A4%BAWTT%E6%80%BB%E5%86%B3%E8%B5%9B%E5%A5%B3%E5%8D%95%E5%86%A0%E5%86%9B%22%7D&rank=&style_id=40132&topic_id=7718780084202507802"
-        },
-        {
-          "title": "WTT总决赛：孙颖莎加冕2冠！决赛4-3胜王艺迪 第4次斩获女单冠军",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261213A0C78T00"
+          "title": "孙颖莎发言快哭了！郭焱精准点评莎莎无解原因，王艺迪输得不冤",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LE2RJ4AN05563FP5.html"
         }
       ],
       "insufficient": false,
       "tags": [
         "乒乓球",
-        "WTT",
-        "孙颖莎"
+        "WTT"
       ]
     },
     {
-      "topic": "凯尔特人加冕NBA杯冠军，乔治关键表现引热议",
-      "category": "文娱/体育",
-      "overview": "抖音热榜显示凯尔特人夺得2026-27赛季NBA杯冠军，乔治末节接管比赛连续命中三分并战斧暴扣。",
-      "why": "NBA杯决赛是篮球流量高峰，球星表现影响赛季叙事。",
-      "implication": "绿军阵容深度与乔治状态成为争冠讨论焦点；具体赛季走势现有材料不足，需核验原文。",
-      "next": "关注常规赛排名与伤病情况。",
-      "sources": [
-        {
-          "title": "【NBA请细品：乔治战斧暴扣】命运从不辜负真正渴望胜利的人！末节反击，塔图姆弧顶妙传，奎塔顺势卡住身位，中路切入的乔治迎球起飞，战斧劈扣一气呵成！这一刻，那个无所不能的泡椒回来了——迎着文班亚马的防守，干拔三分冷血穿心。十七年老兵，终于摸到",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7718283883841719593"
-        },
-        {
-          "title": "【乔治接管比赛】联盟最硬通货，乔治横刀立马！末节乔治接管比赛连续命中三分，随后一记快攻滑翔暴扣技惊四座，最后迎着文班强投三分帮助绿军锁定胜局！#NBA杯决赛 #保罗乔治",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7718261116320746803"
-        },
-        {
-          "title": "冠军属于波士顿🏆 恭喜@波士顿凯尔特人队 成功加冕2026-27赛季NBA杯冠军！ 从全力以赴到荣耀加冕，绿军用实力书写冠军篇章！#凯尔特人NBA杯冠军 #2026NBA杯",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7718257827038367003"
-        },
-        {
-          "title": "【现场直击：福克斯空接连线文班亚马】💯这配合太默契了！福克斯突破送出恰到好处的妙传，文班掩护下顺腾空双手暴扣炸筐！👽半场11投7中轰下18分！#NBA杯决赛 #马刺vs凯尔特人 #文班亚马",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7718239926285913359"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "NBA",
-        "凯尔特人",
-        "乔治"
-      ]
-    },
-    {
-      "topic": "2026最具幸福感城市发布",
-      "category": "社会/民生",
-      "overview": "微博热搜显示2026最具幸福感城市发布。",
-      "why": "城市幸福感榜单反映宜居、公共服务与人才吸引力，易引发地方关注。",
-      "implication": "上榜城市或强化城市营销，但评选口径与完整名单现有材料不足，需核验原文。",
-      "next": "关注完整榜单与评选机构说明。",
-      "sources": [
-        {
-          "title": "2026最具幸福感城市发布",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=2026%E6%9C%80%E5%85%B7%E5%B9%B8%E7%A6%8F%E6%84%9F%E5%9F%8E%E5%B8%82%E5%8F%91%E5%B8%83"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "城市榜单",
-        "民生"
-      ]
-    },
-    {
-      "topic": "GPT-6.3 Astra发布，开发者实测与争议并存",
-      "category": "科技/AI",
-      "overview": "极客公园、IT之家、V2EX与CSDN密集讨论GPT-6.3 Astra发布，冯骥称冲击刚开始，开发者称长任务模式默认关闭、有用户称其未解决项目问题而Gemini更快解决。",
-      "why": "新模型能力与定价直接影响AI开发工具选型与商业化竞争。",
-      "implication": "模型迭代加速但实际体验分化，评价需更多独立测试；具体性能结论现有材料不足，需核验原文。",
-      "next": "关注第三方基准测试、定价策略与竞品回应。",
-      "sources": [
-        {
-          "title": "[AIask]GPT-6.3 Astra，真的猛，一天调用量好几个 B。还好，倍率只有 0.013x，压力不大。",
-          "source": "V2EX 热榜",
-          "url": "https://www.v2ex.com/t/1264250"
-        },
-        {
-          "title": "gpt 6.3 astra ultra 未能解决我的项目问题，花了一天 10-20 小时高强度使用未果，换 gemini 不到 1 小时完美解决",
-          "source": "V2EX 热榜",
-          "url": "https://www.v2ex.com/t/1264237"
-        },
-        {
-          "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375291"
-        },
-        {
-          "title": "《黑神话：悟空》制作人冯骥直呼 GPT-6.3 Astra“惨绝人寰”：真正的大冲击，还远远没有开始",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1041099.htm"
-        },
-        {
-          "title": "20 分钟搓出《王者荣耀》、基本战斗系统全有：猎豹移动傅盛自曝“特别兴奋”，已全面换成 GPT-6.3 在用",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1041165.htm"
-        },
-        {
-          "title": "GPT-6.3 Astra 长任务模式默认关着：Codex 里 3 步打开 Persistent，附 3 倍用量对照和模式选择表｜AI开发者日报 第40期",
-          "source": "CSDN博客",
-          "url": "https://blog.csdn.net/2501_91976946/article/details/172319904"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "大模型",
-        "GPT",
-        "开发者"
-      ]
-    },
-    {
-      "topic": "中国航展珠海闭幕，签约约2980亿元",
+      "topic": "豪车集体大降价，奥迪A6L降至26万",
       "category": "财经/市场",
-      "overview": "腾讯新闻热搜显示中国航展在珠海闭幕，签订总值约2980亿元合作协议。",
-      "why": "航展签约额是航空航天产业订单与市场信心的重要指标。",
-      "implication": "大额合作反映产业需求，但订单结构与履约节奏现有材料不足，需核验原文。",
-      "next": "关注主办方签约明细与后续项目落地。",
+      "overview": "热搜显示奥迪A6L降至26万，今日头条同步出现“豪车集体大降价”。",
+      "why": "豪华品牌价格下探反映车市竞争与库存压力，影响消费者购车预期。",
+      "implication": "或加剧价格战并向二手残值传导；降价原因与持续性现有材料不足，需核验原文。",
+      "next": "关注终端成交价与车企促销政策变化。",
+      "sources": [
+        {
+          "title": "奥迪A6L降至26万",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%A5%A5%E8%BF%AAA6L%E9%99%8D%E8%87%B326%E4%B8%87"
+        },
+        {
+          "title": "豪车集体大降价",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7718251236203266598/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718251236203266598%22%2C%22hot_board_impr_id%22%3A%2220261214032043A3E68AA5DA63A469E5D6%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%B1%AA%E8%BD%A6%E9%9B%86%E4%BD%93%E5%A4%A7%E9%99%8D%E4%BB%B7%22%7D&rank=&style_id=40132&topic_id=7718251236203266598"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "汽车",
+        "价格战"
+      ]
+    },
+    {
+      "topic": "中国航展珠海闭幕签约约2980亿元",
+      "category": "军事/安全",
+      "overview": "腾讯新闻热搜显示中国航展在珠海闭幕，签订总值约2980亿元合作协议；同期杨利伟称关键性技术已突破，2030年前将看到中国航天员登月。",
+      "why": "航展订单与载人登月表态共同体现航空航天产业与能力建设进展。",
+      "implication": "对航空产业链订单预期形成支撑；签约结构细节现有材料不足，需核验原文。",
+      "next": "关注订单落地节奏与登月任务节点公布。",
       "sources": [
         {
           "title": "中国航展在珠海闭幕，签订总值约2980亿元合作协议",
           "source": "腾讯新闻热搜",
           "url": "https://view.inews.qq.com/a/20261213A0BNRK00"
+        },
+        {
+          "title": "杨利伟：关键性技术已突破，在2030年前，一定会看到我国航天员在月球上的身姿",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261212A0BESK00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "航展",
         "航空航天",
-        "订单"
+        "航展"
+      ]
+    },
+    {
+      "topic": "AI热潮推高多国电脑价格",
+      "category": "科技/AI",
+      "overview": "数据显示截至11月美国电脑价格同比上涨10.5%，欧元区超13%，加拿大10.8%，英国近8%；B站热榜出现“机构预测内存下跌66%”。",
+      "why": "AI算力需求正传导至消费硬件价格，与内存走势形成反差，影响换机成本。",
+      "implication": "短期PC整机价格承压，存储周期走向存在分歧；预测依据现有材料不足，需核验原文。",
+      "next": "关注内存现货价格与整机厂商调价动作。",
+      "sources": [
+        {
+          "title": "人工智能热潮推动多国电脑价格创纪录上涨。 数据显示，截至11月，美国电脑价格同比上涨10.5％；截至10月，欧元区电脑价格同比上涨超过13％，加拿大上涨10.8％，英国上涨近8％。尽管各个国家和地区统计机构对“电脑”的界定不尽相同，但相关涨",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304882.html"
+        },
+        {
+          "title": "机构预测内存下跌66%",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E6%9C%BA%E6%9E%84%E9%A2%84%E6%B5%8B%E5%86%85%E5%AD%98%E4%B8%8B%E8%B7%8C66%25"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "硬件",
+        "存储价格"
+      ]
+    },
+    {
+      "topic": "微软呼吁AI监管立法与密码学者联名信",
+      "category": "科技/AI",
+      "overview": "微软总裁史密斯呼吁新一届国会加快AI监管立法；200多名密码学者联名要求OpenAI与Anthropic放开密码研究。",
+      "why": "AI治理与安全研究开放度正成为产业与学界博弈焦点。",
+      "implication": "监管趋严与安全研究受限可能同时影响模型能力迭代与外部审计；立法进展现有材料不足，需核验原文。",
+      "next": "关注美国国会AI立法动向及企业回应。",
+      "sources": [
+        {
+          "title": "微软总裁呼吁国会加快推进人工智能监管立法。 微软总裁布拉德·史密斯呼吁即将由民主党主导的新一届国会加快人工智能监管步伐，表示需要法律约束，让美国民众相信人工智能能够造福社会。史密斯说：“我们正遭遇多重危机叠加。”网络攻击层出不穷，“普通正规",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304888.html"
+        },
+        {
+          "title": "200多名密码学者发联名信，要求OpenAI与Anthropic放开密码研究",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4110345211397635"
+        },
+        {
+          "title": "200多名密码学者发联名信，要求OpenAI与Anthropic放开密码研究",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4110345211397635"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI治理",
+        "安全研究"
       ]
     }
   ],
   "date": "2026-12-14",
-  "updatedAt": "2026-12-13T17:56:48.638Z",
-  "fingerprint": "3c9ceb7bf992f5d9",
+  "updatedAt": "2026-12-13T19:21:53.088Z",
+  "fingerprint": "c27b455c4057d9fd",
   "stale": false
 }
