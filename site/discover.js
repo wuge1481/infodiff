@@ -1,7 +1,7 @@
 import { esc, external, matches, stamp } from './ui.js';
 
 const title = {github:'GitHub 热门项目',plugins:'DSH 插件榜',airank:'AI 模型榜'};
-const domains = {text:'文本综合榜',image:'图像生成榜',video:'视频生成榜',music:'音乐生成榜',intelligence:'能力指数榜',livebench:'LiveBench 综合分'};
+const domains = {text:'文本综合榜',image:'图像生成榜',video:'视频生成榜',music:'音乐生成榜',intelligence:'能力指数榜',livebench:'LiveBench 综合分',benchlm:'BenchLM 综合',epoch:'Epoch 能力指数'};
 
 function models(data,query) {
   return Object.entries(domains).map(([key,name])=>{
@@ -17,7 +17,7 @@ function models(data,query) {
       <small>${esc(board.source)} ${esc(board.date)}</small>
       ${rows.map(r=>{
         const metrics = [r.elo!=null && `Elo ${r.elo}`, r.winRate!=null && `胜率 ${r.winRate}%`,
-          r.intelligence!=null && `指数 ${r.intelligence}`, r.overall!=null && `综合 ${r.overall}`].filter(Boolean);
+          r.intelligence!=null && `指数 ${r.intelligence}`, r.overall!=null && `综合 ${r.overall}`, r.score!=null && `分数 ${r.score}`, r.eci!=null && `ECI ${r.eci}`].filter(Boolean);
         return `<div class="model"><i>${esc(r.rank)}</i><b>${r.flag?esc(r.flag)+' ':''}${esc(r.name||r.model)}</b>
           <small>${esc(metrics.join(' · '))}</small>
           ${r.company?`<small>${esc(r.company)} · ${esc(r.country||'')}</small>`:""}

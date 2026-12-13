@@ -1409,7 +1409,7 @@ async function fetchDshPlugins(prev) {
 }
 
 // ---------------- AI 模型榜 ----------------
-const AIRANK_VERSION = 3; // 数据结构版本: 变更榜单结构时 +1 以强制重新生成
+const AIRANK_VERSION = 4; // 数据结构版本: 变更榜单结构时 +1 以强制重新生成
 async function tryHfBoard(searchTerm, label) {
   // 尽力从 HuggingFace 找公开的 arena 结果数据集(视频/音乐暂无免费官方接口)
   try {
@@ -1479,7 +1479,7 @@ function vendorMeta(vendor) {
 }
 
 async function fetchAiRank() {
-  const out = { text: null, image: null, video: null, music: null, intelligence: null, livebench: null, domains: null, landscape: null, summary: "" };
+  const out = { text: null, image: null, video: null, music: null, intelligence: null, livebench: null, benchlm: null, epoch: null, domains: null, landscape: null, summary: "" };
   // 1) OpenRouter: 一次请求拿 Arena 文本/图像榜 + Artificial Analysis 指数 + 开闭源
   try {
     const j = JSON.parse(await fetchText("https://openrouter.ai/api/v1/models", {
@@ -1580,6 +1580,59 @@ async function fetchAiRank() {
   const mus = await tryHfBoard("music arena leaderboard", "音乐");
   if (mus.items.length) out.music = { source: mus.note, items: mus.items };
 
+  // 3.5) BenchLM 综合聚合榜(免 Key JSON, CC BY-NC)
+  try {
+    const bl = JSON.parse(await fetchText("https://benchlm.ai/data/leaderboard.json", {
+      timeoutMs: 60000,
+      headers: { "User-Agent": "infodiff" },
+    }));
+    const items = (bl.items || []).slice(0, 30).map((x, i) => ({
+      rank: i + 1,
+      name: String(x.name || x.slug || "").slice(0, 60),
+      score: x.score != null ? +(Number(x.score).toFixed(1)) : null,
+      vendor: String(x.name || x.slug || "").split(/[\/:]/)[0].trim(),
+      open: null,
+    }));
+    for (const it of items) {
+      const m = vendorMeta(it.vendor);
+      it.company = m.company === "未知" ? it.vendor : m.company;
+      it.country = m.country;
+      it.flag = m.flag;
+    }
+    if (items.length) out.benchlm = { source: "BenchLM 聚合榜", items };
+  } catch (e) {
+    warn(`AI榜 BenchLM 抓取失败: ${e.message}`);
+  }
+
+  // 3.6) Epoch AI 能力指数(官方 CSV, 含国家/机构)
+  try {
+    const csv = await fetchText("https://epoch.ai/data/eci_scores.csv", {
+      timeoutMs: 30000,
+      headers: { "User-Agent": "infodiff" },
+    });
+    const lines = csv.trim().split("\n");
+    const head = lines[0].split(",").map((s) => s.trim());
+    const iModel = head.indexOf("Model"), iDisp = head.indexOf("Display name"), iEci = head.indexOf("eci"),
+      iOrg = head.indexOf("Organization"), iCtry = head.indexOf("Country");
+    const rows = [];
+    for (const l of lines.slice(1)) {
+      if (!l.includes(",")) continue;
+      const c = l.split(",");
+      const eci = parseFloat(c[iEci]);
+      if (Number.isNaN(eci) || eci <= 0) continue;
+      rows.push({
+        name: String(c[iDisp] || c[iModel] || "").slice(0, 60),
+        eci: +eci.toFixed(1),
+        company: String(c[iOrg] || "").slice(0, 30),
+        country: String(c[iCtry] || "").slice(0, 20),
+      });
+    }
+    rows.sort((a, b) => b.eci - a.eci);
+    if (rows.length) out.epoch = { source: "Epoch AI · ECI 能力指数", items: rows.slice(0, 20).map((r, i) => ({ rank: i + 1, ...r })) };
+  } catch (e) {
+    warn(`AI榜 Epoch 抓取失败: ${e.message}`);
+  }
+
   // 4) 功能/架构标签: AI 给每个上榜模型打 purpose(用途)与 arch(实现架构)
   try {
     const tagPool = [...(out.text?.items || []).slice(0, 20).map((r) => ({ name: r.name, company: r.company, board: "文本" })),
@@ -1592,8 +1645,14 @@ async function fetchAiRank() {
         `模型列表:\n${uniq.map((m, i) => `[${i + 1}] ${m.name} (厂商 ${m.company}, 榜单: ${m.board})`).join("\n")}\n\n输出:{"items":[{"name":"模型名","purpose":["..."],"arch":"..."}]}`
       );
       const tagMap = new Map(((ann && ann.items) || []).map((x) => [String(x.name).trim(), x]));
+      const normN = (s) => String(s || "").toLowerCase().split(": ").pop().trim();
+      const tagEntries = [...tagMap.entries()];
       const apply = (row) => {
-        const t = [...tagMap.entries()].find(([n]) => row.name === n || row.name.startsWith(n + " ") || n.startsWith(row.name))?.[1];
+        const n = normN(row.name);
+        const t = tagEntries.find(([k]) => {
+          const kn = normN(k);
+          return kn === n || kn.includes(n) || n.includes(kn);
+        })?.[1];
         if (t) {
           row.purpose = (Array.isArray(t.purpose) ? t.purpose : [String(t.purpose || "")]).slice(0, 2).join("/");
           row.arch = String(t.arch || "").slice(0, 40);
