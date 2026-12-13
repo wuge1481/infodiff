@@ -22,6 +22,7 @@ function models(data,query) {
           <small>${esc(metrics.join(' · '))}</small>
           ${r.company?`<small>${esc(r.company)} · ${esc(r.country||'')}</small>`:""}
           ${r.purpose?`<em>${esc(r.purpose)}</em>`:""}${r.arch?`<em>${esc(r.arch)}</em>`:""}
+          ${r.free!=null?`<span>${r.free?'免费':'付费'}${r.priceIn!=null?` ${r.priceIn}/${r.priceOut}`:""}</span>`:""}
           <span>${r.open==null?'未知':r.open?'开源':'闭源'}</span></div>`;
       }).join('')}</section>`;
   }).join('');

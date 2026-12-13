@@ -1494,16 +1494,20 @@ async function fetchAiRank() {
       const vendor = String(m.name || m.id || "").split(":")[0].trim();
       const open = !!m.is_open_weight || !!m.hugging_face_id;
       const meta = metaOf(vendor);
+      const pr = m.pricing || {};
+      const priceIn = pr.prompt != null && Number.isFinite(parseFloat(pr.prompt)) ? +(parseFloat(pr.prompt) * 1e6).toFixed(2) : null;
+      const priceOut = pr.completion != null && Number.isFinite(parseFloat(pr.completion)) ? +(parseFloat(pr.completion) * 1e6).toFixed(2) : null;
+      const free = priceIn === 0 && priceOut === 0;
       const intIdx = m.benchmarks && m.benchmarks.artificial_analysis ? m.benchmarks.artificial_analysis.intelligence_index : null;
       if (intIdx != null && intIdx > 0) {
-        intRows.push({ model: m.id, name: m.name || m.id, vendor, intelligence: intIdx, open, ...meta });
+        intRows.push({ model: m.id, name: m.name || m.id, vendor, intelligence: intIdx, open, free, priceIn, priceOut, ...meta });
       }
       for (const b of (m.benchmarks && m.benchmarks.design_arena) || []) {
         if (b.arena === "models" && b.rank != null && b.rank <= 30) {
-          textRows.push({ rank: b.rank, model: m.id, name: m.name || m.id, vendor, elo: b.elo, winRate: b.win_rate, open, intelligence: intIdx, ...meta });
+          textRows.push({ rank: b.rank, model: m.id, name: m.name || m.id, vendor, elo: b.elo, winRate: b.win_rate, open, free, priceIn, priceOut, intelligence: intIdx, ...meta });
         }
         if (b.category === "image" && b.rank != null && b.rank <= 20) {
-          imageRows.push({ rank: b.rank, model: m.id, name: m.name || m.id, vendor, elo: b.elo, winRate: b.win_rate, open, ...meta });
+          imageRows.push({ rank: b.rank, model: m.id, name: m.name || m.id, vendor, elo: b.elo, winRate: b.win_rate, open, free, priceIn, priceOut, ...meta });
         }
       }
     }
