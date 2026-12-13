@@ -7,8 +7,8 @@
         "model": "openai/gpt-6.3-astra",
         "name": "OpenAI: GPT-6.3 Astra",
         "vendor": "OpenAI",
-        "elo": 1651,
-        "winRate": 88.7,
+        "elo": 1639,
+        "winRate": 87.8,
         "open": false,
         "free": false,
         "priceIn": 8,
@@ -19,7 +19,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 1,
@@ -27,7 +27,7 @@
         "name": "Google: Nano Banana 3",
         "vendor": "Google",
         "elo": 1369,
-        "winRate": 67,
+        "winRate": 66.9,
         "open": false,
         "free": false,
         "priceIn": 1.5,
@@ -38,7 +38,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "图像生成/图像编辑",
-        "arch": "扩散模型(DiT)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 1,
@@ -57,7 +57,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/多模态理解",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 1,
@@ -76,7 +76,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/多模态理解",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 1,
@@ -95,7 +95,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(稠密)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 1,
@@ -114,7 +114,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 1,
@@ -133,7 +133,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(稠密)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 2,
@@ -152,7 +152,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/多模态理解",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 2,
@@ -171,7 +171,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 2,
@@ -190,7 +190,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(稠密)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 2,
@@ -201,15 +201,15 @@
         "winRate": 67,
         "open": true,
         "free": false,
-        "priceIn": 0.94,
-        "priceOut": 2.95,
+        "priceIn": 0.9394,
+        "priceOut": 2.9524,
         "intelligence": null,
         "company": "智谱AI",
         "country": "中国",
         "flag": "🇨🇳",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(稠密)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 2,
@@ -228,14 +228,14 @@
         "flag": "🇨🇳",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(稠密)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 3,
         "model": "google/gemini-4-argon",
         "name": "Google: Gemini 4 Argon",
         "vendor": "Google",
-        "elo": 1400,
+        "elo": 1401,
         "winRate": 61.7,
         "open": false,
         "free": false,
@@ -247,14 +247,14 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/多模态理解",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 3,
         "model": "meta/muse-spark-1.3",
         "name": "Meta: Muse Spark 1.3",
         "vendor": "Meta",
-        "elo": 1408,
+        "elo": 1407,
         "winRate": 59.1,
         "open": false,
         "free": false,
@@ -266,7 +266,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 4,
@@ -285,7 +285,7 @@
         "flag": "🇨🇳",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 4,
@@ -304,7 +304,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "图像生成/图像编辑",
-        "arch": "扩散模型(DiT)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 5,
@@ -323,18 +323,18 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 5,
         "model": "moonshotai/kimi-k3.1-pro",
         "name": "MoonshotAI: Kimi K3.1 Pro",
         "vendor": "MoonshotAI",
-        "elo": 1365,
+        "elo": 1366,
         "winRate": 60,
         "open": true,
         "free": false,
-        "priceIn": 0.25,
+        "priceIn": 0.253,
         "priceOut": 8.1,
         "intelligence": 47,
         "company": "月之暗面",
@@ -342,7 +342,7 @@
         "flag": "🇨🇳",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 5,
@@ -361,7 +361,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(稠密)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 5,
@@ -380,7 +380,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "图像生成/图像编辑",
-        "arch": "扩散模型(DiT)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 6,
@@ -417,7 +417,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(稠密)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 10,
@@ -428,7 +428,7 @@
         "winRate": 58.9,
         "open": true,
         "free": false,
-        "priceIn": 0.43,
+        "priceIn": 0.435,
         "priceOut": 0.87,
         "intelligence": 30,
         "company": "小米",
@@ -454,7 +454,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(稠密)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 10,
@@ -473,7 +473,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "图像生成/图像编辑",
-        "arch": "扩散模型(DiT)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "rank": 11,
@@ -502,8 +502,8 @@
         "winRate": 52.1,
         "open": false,
         "free": false,
-        "priceIn": 0.83,
-        "priceOut": 4.13,
+        "priceIn": 0.825,
+        "priceOut": 4.125,
         "intelligence": 31,
         "company": "Google",
         "country": "美国",
@@ -520,7 +520,7 @@
         "winRate": 54.2,
         "open": true,
         "free": false,
-        "priceIn": 0.07,
+        "priceIn": 0.074,
         "priceOut": 0.24,
         "intelligence": 28,
         "company": "智谱AI",
@@ -575,7 +575,7 @@
         "model": "google/gemini-nano-banana-3",
         "name": "Google: Nano Banana 3",
         "vendor": "Google",
-        "elo": 1369,
+        "elo": 1368,
         "winRate": 60.8,
         "open": false,
         "free": false,
@@ -586,7 +586,7 @@
         "flag": "🇺🇸",
         "board": "图像",
         "purpose": "图像生成/图像编辑",
-        "arch": "扩散模型(DiT)"
+        "arch": "扩散/原生多模态(推断)"
       },
       {
         "rank": 7,
@@ -604,7 +604,7 @@
         "flag": "🇺🇸",
         "board": "图像",
         "purpose": "图像生成/图像编辑",
-        "arch": "扩散模型(DiT)"
+        "arch": "扩散/原生多模态(推断)"
       },
       {
         "rank": 8,
@@ -622,7 +622,7 @@
         "flag": "🇺🇸",
         "board": "图像",
         "purpose": "图像生成/图像编辑",
-        "arch": "扩散模型(DiT)"
+        "arch": "扩散/原生多模态(推断)"
       },
       {
         "rank": 13,
@@ -640,7 +640,7 @@
         "flag": "🇺🇸",
         "board": "图像",
         "purpose": "图像生成/图像编辑",
-        "arch": "扩散模型(DiT)"
+        "arch": "扩散/原生多模态(推断)"
       }
     ]
   },
@@ -663,7 +663,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(稠密)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "model": "openai/gpt-6.3-astra",
@@ -679,7 +679,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "model": "google/gemini-4-neon",
@@ -695,7 +695,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/多模态理解",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "model": "openai/gpt-6.2-astra",
@@ -726,7 +726,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/多模态理解",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "model": "anthropic/claude-opus-5.5",
@@ -742,7 +742,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(稠密)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "model": "openai/gpt-6.2-sol",
@@ -788,7 +788,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "model": "anthropic/claude-sonnet-5.5",
@@ -804,7 +804,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(稠密)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "model": "google/gemini-4-hydrogen",
@@ -820,7 +820,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/多模态理解",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "model": "openai/gpt-6.1-terra",
@@ -851,7 +851,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/多模态理解",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "model": "anthropic/claude-fable-5.1",
@@ -867,7 +867,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(稠密)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "model": "minimax/minimax-m4",
@@ -891,14 +891,14 @@
         "intelligence": 47,
         "open": true,
         "free": false,
-        "priceIn": 0.25,
+        "priceIn": 0.253,
         "priceOut": 8.1,
         "company": "月之暗面",
         "country": "中国",
         "flag": "🇨🇳",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "model": "meta/muse-wonder",
@@ -914,7 +914,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话",
-        "arch": "自回归Transformer(MoE)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "model": "openai/gpt-6-sol",
@@ -945,7 +945,7 @@
         "flag": "🇺🇸",
         "board": "文本",
         "purpose": "综合对话/代码开发",
-        "arch": "自回归Transformer(稠密)"
+        "arch": "自回归Transformer(推断)"
       },
       {
         "model": "qwen/qwen4-max",
@@ -954,8 +954,8 @@
         "intelligence": 43,
         "open": false,
         "free": false,
-        "priceIn": 1.42,
-        "priceOut": 4.27,
+        "priceIn": 1.425,
+        "priceOut": 4.275,
         "company": "阿里云",
         "country": "中国",
         "flag": "🇨🇳",
@@ -964,612 +964,7 @@
       }
     ]
   },
-  "livebench": {
-    "date": "2026-06-25",
-    "source": "LiveBench",
-    "items": [
-      {
-        "rank": 1,
-        "model": "gpt-5.5-xhigh",
-        "overall": 80.5,
-        "scores": {
-          "AMPS_Hard": 97,
-          "code_completion": 82.609,
-          "code_generation": 81.69,
-          "connections": 100,
-          "consecutive_events": 88.823,
-          "integrals_with_game": 99,
-          "javascript": 54.545,
-          "logic_with_navigation": 76,
-          "math_comp": 96.078,
-          "olympiad": 91.351,
-          "paraphrase": 71.733,
-          "plot_unscrambling": 74.089,
-          "python": 55,
-          "simplify": 66.317,
-          "spatial": 98,
-          "story_generation": 72.55,
-          "summarize": 72.317,
-          "tablejoin": 55.904,
-          "tablereformat": 100,
-          "theory_of_mind": 84.615,
-          "typescript": 46.667,
-          "typos": 88,
-          "zebra_puzzle": 100
-        }
-      },
-      {
-        "rank": 2,
-        "model": "claude-fable-5-xhigh-effort",
-        "overall": 80.1,
-        "scores": {
-          "AMPS_Hard": 99,
-          "code_completion": 84.783,
-          "code_generation": 80.282,
-          "connections": 100,
-          "consecutive_events": 83.252,
-          "integrals_with_game": 96,
-          "javascript": 63.636,
-          "logic_with_navigation": 72,
-          "math_comp": 95.098,
-          "olympiad": 92.674,
-          "paraphrase": 70.183,
-          "plot_unscrambling": 76.373,
-          "python": 55,
-          "simplify": 63.233,
-          "spatial": 100,
-          "story_generation": 76.05,
-          "summarize": 78.517,
-          "tablejoin": 54.788,
-          "tablereformat": 98.039,
-          "theory_of_mind": 78.846,
-          "typescript": 33.333,
-          "typos": 92,
-          "zebra_puzzle": 100
-        }
-      },
-      {
-        "rank": 3,
-        "model": "claude-opus-4-8-xhigh-effort",
-        "overall": 79.8,
-        "scores": {
-          "AMPS_Hard": 98,
-          "code_completion": 78.261,
-          "code_generation": 80.282,
-          "connections": 97.833,
-          "consecutive_events": 89.205,
-          "integrals_with_game": 95,
-          "javascript": 68.182,
-          "logic_with_navigation": 82,
-          "math_comp": 97.059,
-          "olympiad": 91.207,
-          "paraphrase": 69.917,
-          "plot_unscrambling": 70.419,
-          "python": 60,
-          "simplify": 70.517,
-          "spatial": 98,
-          "story_generation": 74.5,
-          "summarize": 74.55,
-          "tablejoin": 47.788,
-          "tablereformat": 98.039,
-          "theory_of_mind": 78.846,
-          "typescript": 40,
-          "typos": 76,
-          "zebra_puzzle": 100
-        }
-      },
-      {
-        "rank": 4,
-        "model": "gpt-5.5-high",
-        "overall": 79.6,
-        "scores": {
-          "AMPS_Hard": 98,
-          "code_completion": 82.609,
-          "code_generation": 77.465,
-          "connections": 100,
-          "consecutive_events": 87.637,
-          "integrals_with_game": 95,
-          "javascript": 63.636,
-          "logic_with_navigation": 78,
-          "math_comp": 96.078,
-          "olympiad": 91.682,
-          "paraphrase": 72.117,
-          "plot_unscrambling": 75.28,
-          "python": 50,
-          "simplify": 71.35,
-          "spatial": 98,
-          "story_generation": 68.933,
-          "summarize": 73.1,
-          "tablejoin": 53.692,
-          "tablereformat": 100,
-          "theory_of_mind": 82.692,
-          "typescript": 26.667,
-          "typos": 88,
-          "zebra_puzzle": 100
-        }
-      },
-      {
-        "rank": 5,
-        "model": "gpt-5.4-xhigh",
-        "overall": 78.8,
-        "scores": {
-          "AMPS_Hard": 98,
-          "code_completion": 80.435,
-          "code_generation": 74.648,
-          "connections": 100,
-          "consecutive_events": 86.19,
-          "integrals_with_game": 93,
-          "javascript": 68.182,
-          "logic_with_navigation": 68,
-          "math_comp": 94.118,
-          "olympiad": 91.474,
-          "paraphrase": 63.433,
-          "plot_unscrambling": 65.901,
-          "python": 50,
-          "simplify": 70,
-          "spatial": 98,
-          "story_generation": 79.017,
-          "summarize": 68.417,
-          "tablejoin": 51.75,
-          "tablereformat": 100,
-          "theory_of_mind": 88.462,
-          "typescript": 43.333,
-          "typos": 82,
-          "zebra_puzzle": 98
-        }
-      },
-      {
-        "rank": 6,
-        "model": "gemini-3.1-pro-preview-high",
-        "overall": 78.2,
-        "scores": {
-          "AMPS_Hard": 98,
-          "code_completion": 78.261,
-          "code_generation": 74.648,
-          "connections": 100,
-          "consecutive_events": 85.239,
-          "integrals_with_game": 78,
-          "javascript": 54.545,
-          "logic_with_navigation": 72,
-          "math_comp": 96.078,
-          "olympiad": 92.102,
-          "paraphrase": 79.867,
-          "plot_unscrambling": 74.128,
-          "python": 55,
-          "simplify": 71.05,
-          "spatial": 98,
-          "story_generation": 77.25,
-          "summarize": 88.233,
-          "tablejoin": 52.346,
-          "tablereformat": 98.039,
-          "theory_of_mind": 80.769,
-          "typescript": 26.667,
-          "typos": 82,
-          "zebra_puzzle": 85.25
-        }
-      },
-      {
-        "rank": 7,
-        "model": "claude-opus-4-7-xhigh-effort",
-        "overall": 77,
-        "scores": {
-          "AMPS_Hard": 98,
-          "code_completion": 78.261,
-          "code_generation": 85.915,
-          "connections": 92.333,
-          "consecutive_events": 89.521,
-          "integrals_with_game": 84,
-          "javascript": 63.636,
-          "logic_with_navigation": 70,
-          "math_comp": 98.039,
-          "olympiad": 91.376,
-          "paraphrase": 65.767,
-          "plot_unscrambling": 61.409,
-          "python": 45,
-          "simplify": 65.5,
-          "spatial": 100,
-          "story_generation": 69.4,
-          "summarize": 66.283,
-          "tablejoin": 47.231,
-          "tablereformat": 98.039,
-          "theory_of_mind": 80.769,
-          "typescript": 43.333,
-          "typos": 80,
-          "zebra_puzzle": 98
-        }
-      },
-      {
-        "rank": 8,
-        "model": "claude-sonnet-5-xhigh-effort",
-        "overall": 75.5,
-        "scores": {
-          "AMPS_Hard": 98,
-          "code_completion": 78.261,
-          "code_generation": 83.099,
-          "connections": 95.5,
-          "consecutive_events": 74.741,
-          "integrals_with_game": 88,
-          "javascript": 68.182,
-          "logic_with_navigation": 86,
-          "math_comp": 95.098,
-          "olympiad": 90.671,
-          "paraphrase": 61.25,
-          "plot_unscrambling": 53.411,
-          "python": 55,
-          "simplify": 60.65,
-          "spatial": 100,
-          "story_generation": 62.317,
-          "summarize": 71.217,
-          "tablejoin": 42.442,
-          "tablereformat": 98.039,
-          "theory_of_mind": 80.769,
-          "typescript": 30,
-          "typos": 76,
-          "zebra_puzzle": 88
-        }
-      },
-      {
-        "rank": 9,
-        "model": "gemini-3.5-flash-high",
-        "overall": 75.4,
-        "scores": {
-          "AMPS_Hard": 98,
-          "code_completion": 76.087,
-          "code_generation": 80.282,
-          "connections": 100,
-          "consecutive_events": 47.994,
-          "integrals_with_game": 68,
-          "javascript": 63.636,
-          "logic_with_navigation": 74,
-          "math_comp": 95.098,
-          "olympiad": 91.877,
-          "paraphrase": 75.517,
-          "plot_unscrambling": 67.753,
-          "python": 50,
-          "simplify": 69.1,
-          "spatial": 96,
-          "story_generation": 75.2,
-          "summarize": 82.583,
-          "tablejoin": 50.5,
-          "tablereformat": 96.078,
-          "theory_of_mind": 80.769,
-          "typescript": 33.333,
-          "typos": 86,
-          "zebra_puzzle": 77.25
-        }
-      },
-      {
-        "rank": 10,
-        "model": "gpt-5.2-2025-12-11-high",
-        "overall": 75.2,
-        "scores": {
-          "AMPS_Hard": 97,
-          "code_completion": 76.087,
-          "code_generation": 76.056,
-          "connections": 99,
-          "consecutive_events": 88.913,
-          "integrals_with_game": 92,
-          "javascript": 59.091,
-          "logic_with_navigation": 74,
-          "math_comp": 95.098,
-          "olympiad": 88.566,
-          "paraphrase": 64.1,
-          "plot_unscrambling": 58.427,
-          "python": 55,
-          "simplify": 54.083,
-          "spatial": 96,
-          "story_generation": 65.7,
-          "summarize": 63.2,
-          "tablejoin": 45.577,
-          "tablereformat": 100,
-          "theory_of_mind": 78.846,
-          "typescript": 36.667,
-          "typos": 82,
-          "zebra_puzzle": 84
-        }
-      },
-      {
-        "rank": 11,
-        "model": "claude-opus-4-6-thinking-auto-high-effort",
-        "overall": 75.1,
-        "scores": {
-          "AMPS_Hard": 97,
-          "code_completion": 76.087,
-          "code_generation": 80.282,
-          "connections": 99.333,
-          "consecutive_events": 63.467,
-          "integrals_with_game": 73,
-          "javascript": 63.636,
-          "logic_with_navigation": 80,
-          "math_comp": 95.098,
-          "olympiad": 92.17,
-          "paraphrase": 62.817,
-          "plot_unscrambling": 66.476,
-          "python": 50,
-          "simplify": 59.15,
-          "spatial": 98,
-          "story_generation": 66.133,
-          "summarize": 65.15,
-          "tablejoin": 48.173,
-          "tablereformat": 98.039,
-          "theory_of_mind": 82.692,
-          "typescript": 33.333,
-          "typos": 84,
-          "zebra_puzzle": 94
-        }
-      },
-      {
-        "rank": 12,
-        "model": "qwen3.7-max",
-        "overall": 74.1,
-        "scores": {
-          "AMPS_Hard": 98,
-          "code_completion": 69.565,
-          "code_generation": 78.873,
-          "connections": 96.5,
-          "consecutive_events": 71.8,
-          "integrals_with_game": 59,
-          "javascript": 59.091,
-          "logic_with_navigation": 84,
-          "math_comp": 97.059,
-          "olympiad": 86.934,
-          "paraphrase": 72,
-          "plot_unscrambling": 58.717,
-          "python": 45,
-          "simplify": 64.083,
-          "spatial": 96,
-          "story_generation": 76.283,
-          "summarize": 83.8,
-          "tablejoin": 45.519,
-          "tablereformat": 98.039,
-          "theory_of_mind": 78.846,
-          "typescript": 26.667,
-          "typos": 84,
-          "zebra_puzzle": 74.5
-        }
-      },
-      {
-        "rank": 13,
-        "model": "gpt-5.2-codex",
-        "overall": 74,
-        "scores": {
-          "AMPS_Hard": 98,
-          "code_completion": 86.957,
-          "code_generation": 80.282,
-          "connections": 95,
-          "consecutive_events": 89.016,
-          "integrals_with_game": 75,
-          "javascript": 68.182,
-          "logic_with_navigation": 68,
-          "math_comp": 95.098,
-          "olympiad": 86.997,
-          "paraphrase": 67.05,
-          "plot_unscrambling": 56.035,
-          "python": 60,
-          "simplify": 60.567,
-          "spatial": 94,
-          "story_generation": 74.783,
-          "summarize": 63.383,
-          "tablejoin": 45.596,
-          "tablereformat": 100,
-          "theory_of_mind": 78.846,
-          "typescript": 20,
-          "typos": 70,
-          "zebra_puzzle": 70
-        }
-      },
-      {
-        "rank": 14,
-        "model": "claude-sonnet-4-6-thinking-auto-medium-effort",
-        "overall": 73.4,
-        "scores": {
-          "AMPS_Hard": 76,
-          "code_completion": 78.261,
-          "code_generation": 80.282,
-          "connections": 99.333,
-          "consecutive_events": 92.683,
-          "integrals_with_game": 90,
-          "javascript": 54.545,
-          "logic_with_navigation": 70,
-          "math_comp": 94.118,
-          "olympiad": 87.858,
-          "paraphrase": 59.4,
-          "plot_unscrambling": 56.975,
-          "python": 50,
-          "simplify": 62.933,
-          "spatial": 100,
-          "story_generation": 68.9,
-          "summarize": 61.65,
-          "tablejoin": 45.077,
-          "tablereformat": 96.078,
-          "theory_of_mind": 73.077,
-          "typescript": 23.333,
-          "typos": 72,
-          "zebra_puzzle": 96
-        }
-      },
-      {
-        "rank": 15,
-        "model": "glm-5.2",
-        "overall": 73.4,
-        "scores": {
-          "AMPS_Hard": 98,
-          "code_completion": 80.435,
-          "code_generation": 78.873,
-          "connections": 94,
-          "consecutive_events": 79.276,
-          "integrals_with_game": 76,
-          "javascript": 59.091,
-          "logic_with_navigation": 80,
-          "math_comp": 96.078,
-          "olympiad": 89.047,
-          "paraphrase": 62.25,
-          "plot_unscrambling": 60.725,
-          "python": 50,
-          "simplify": 55.667,
-          "spatial": 94,
-          "story_generation": 62.883,
-          "summarize": 68.367,
-          "tablejoin": 45.865,
-          "tablereformat": 96.078,
-          "theory_of_mind": 75,
-          "typescript": 46.667,
-          "typos": 74,
-          "zebra_puzzle": 65.5
-        }
-      },
-      {
-        "rank": 16,
-        "model": "claude-opus-4-5-20251101-thinking-64k-high-effort",
-        "overall": 72.9,
-        "scores": {
-          "AMPS_Hard": 99,
-          "code_completion": 80.435,
-          "code_generation": 78.873,
-          "connections": 99.333,
-          "consecutive_events": 79.363,
-          "integrals_with_game": 78,
-          "javascript": 59.091,
-          "logic_with_navigation": 68,
-          "math_comp": 95.098,
-          "olympiad": 89.458,
-          "paraphrase": 65.667,
-          "plot_unscrambling": 66.45,
-          "python": 40,
-          "simplify": 54.95,
-          "spatial": 96,
-          "story_generation": 65.85,
-          "summarize": 63.717,
-          "tablejoin": 45.923,
-          "tablereformat": 98.039,
-          "theory_of_mind": 78.846,
-          "typescript": 20,
-          "typos": 78,
-          "zebra_puzzle": 77.5
-        }
-      },
-      {
-        "rank": 17,
-        "model": "deepseek-v4-pro",
-        "overall": 72.6,
-        "scores": {
-          "AMPS_Hard": 98,
-          "code_completion": 69.565,
-          "code_generation": 70.423,
-          "connections": 98,
-          "consecutive_events": 75.421,
-          "integrals_with_game": 78,
-          "javascript": 54.545,
-          "logic_with_navigation": 64,
-          "math_comp": 96.078,
-          "olympiad": 90.624,
-          "paraphrase": 56.217,
-          "plot_unscrambling": 56.391,
-          "python": 50,
-          "simplify": 55.933,
-          "spatial": 94,
-          "story_generation": 67.75,
-          "summarize": 69.5,
-          "tablejoin": 48.192,
-          "tablereformat": 100,
-          "theory_of_mind": 80.769,
-          "typescript": 23.333,
-          "typos": 80,
-          "zebra_puzzle": 92
-        }
-      },
-      {
-        "rank": 18,
-        "model": "gpt-5.5",
-        "overall": 72.1,
-        "scores": {
-          "AMPS_Hard": 98,
-          "code_completion": 82.609,
-          "code_generation": 74.648,
-          "connections": 100,
-          "consecutive_events": 78.23,
-          "integrals_with_game": 85,
-          "javascript": 50,
-          "logic_with_navigation": 76,
-          "math_comp": 96.078,
-          "olympiad": 0,
-          "paraphrase": 63.6,
-          "plot_unscrambling": 70.711,
-          "python": 50,
-          "simplify": 58.733,
-          "spatial": 98,
-          "story_generation": 67.2,
-          "summarize": 73.417,
-          "tablejoin": 52.731,
-          "tablereformat": 100,
-          "theory_of_mind": 78.846,
-          "typescript": 23.333,
-          "typos": 86,
-          "zebra_puzzle": 96.25
-        }
-      },
-      {
-        "rank": 19,
-        "model": "kimi-k2.6-thinking",
-        "overall": 70.9,
-        "scores": {
-          "AMPS_Hard": 97,
-          "code_completion": 78.261,
-          "code_generation": 78.873,
-          "connections": 89.333,
-          "consecutive_events": 51.268,
-          "integrals_with_game": 54,
-          "javascript": 59.091,
-          "logic_with_navigation": 70,
-          "math_comp": 96.078,
-          "olympiad": 90.027,
-          "paraphrase": 61.633,
-          "plot_unscrambling": 58.091,
-          "python": 55,
-          "simplify": 61.417,
-          "spatial": 94,
-          "story_generation": 66.883,
-          "summarize": 67.5,
-          "tablejoin": 46.096,
-          "tablereformat": 98.039,
-          "theory_of_mind": 75,
-          "typescript": 26.667,
-          "typos": 78,
-          "zebra_puzzle": 78.5
-        }
-      },
-      {
-        "rank": 20,
-        "model": "gpt-5.4-nano-xhigh",
-        "overall": 70.8,
-        "scores": {
-          "AMPS_Hard": 98,
-          "code_completion": 67.391,
-          "code_generation": 74.286,
-          "connections": 94.388,
-          "consecutive_events": 54.301,
-          "integrals_with_game": 82.828,
-          "javascript": 63.636,
-          "logic_with_navigation": 64,
-          "math_comp": 95.098,
-          "olympiad": 87.982,
-          "paraphrase": 66.649,
-          "plot_unscrambling": 39.133,
-          "python": 50,
-          "simplify": 62.75,
-          "spatial": 82,
-          "story_generation": 67.653,
-          "summarize": 71.767,
-          "tablejoin": 50.588,
-          "tablereformat": 98.039,
-          "theory_of_mind": 80.769,
-          "typescript": 26.667,
-          "typos": 54,
-          "zebra_puzzle": 97.619
-        }
-      }
-    ]
-  },
+  "livebench": null,
   "benchlm": {
     "source": "BenchLM 聚合榜",
     "items": [
@@ -1586,7 +981,7 @@
       {
         "rank": 2,
         "name": "gpt-6-3-astra",
-        "score": 93.1,
+        "score": 93,
         "vendor": "gpt-6-3-astra",
         "open": null,
         "company": "gpt-6-3-astra",
@@ -2021,9 +1416,9 @@
     ]
   },
   "domains": {
-    "image": "图像生成领域主要由扩散模型与自回归路线构成：Stable Diffusion 系列（Stability AI）以开源生态和可微调性见长，Midjourney 以审美风格和易用性著称，OpenAI 的 DALL·E 系列与 Google 的 Imagen 侧重文本理解与指令遵循；此外 Flux 等新模型在开源社区受到关注。整体上闭源模型在提示词遵循和细节质量上较强，开源模型在定制与部署上更灵活。",
-    "video": "视频生成领域以扩散架构为主，OpenAI 的 Sora 展示了较长时长与场景一致性，Runway 的 Gen 系列和 Pika 偏向创作者工具与短片段生成，Google 的 Veo 与 Luma 的 Dream Machine 也在推进；国内可灵、即梦等亦有布局。当前共性挑战仍是时序一致性、物理合理性与可控性，生成时长和分辨率普遍有限。",
-    "music": "音乐生成领域，Suno 与 Udio 以端到端歌曲生成（含人声与编曲）较为突出，Meta 的 MusicGen 和 Google 的 MusicLM 偏研究导向、支持文本到音乐生成，Stability 的 Audio 系列也涉及音频生成。整体上人声自然度与结构可控性仍在提升，版权与训练数据合规是主要争议点。"
+    "image": "图像生成领域目前以扩散模型为主流，Midjourney 以审美风格见长，Stable Diffusion 生态开放、可本地部署，OpenAI 的 DALL·E 系列与 GPT-4o 图像能力在指令遵循和文本渲染上较突出；此外 Flux、Imagen 等模型也在质量与可控性上持续迭代。",
+    "video": "视频生成领域，OpenAI 的 Sora 展示了较长时长与场景一致性，Runway、Pika 侧重创作者工具与可控编辑，国内可灵、即梦等也在快速跟进；整体仍处于生成时长、物理合理性与成本之间的权衡阶段。",
+    "music": "音乐生成领域，Suno 与 Udio 以端到端歌曲生成（人声、编曲、歌词）为代表，Meta 的 MusicGen 等开源模型更偏研究与小片段生成；版权与训练数据合规仍是该领域的主要争议点。"
   },
   "landscape": {
     "tiers": [
@@ -2038,7 +1433,7 @@
             "flag": "🇺🇸",
             "open": false,
             "score": 97,
-            "note": "Elo 1651 与能力指数 64 双料顶尖，断层领跑全球。"
+            "note": "Elo 1639 与能力指数 64 双榜第一，断层领先的绝对王者。"
           },
           {
             "name": "Anthropic: Claude Fable 5.2",
@@ -2046,8 +1441,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 96,
-            "note": "能力指数 65 居首、Elo 1495 稳居前列，综合实力与 GPT 并肩。"
+            "score": 95,
+            "note": "能力指数 65 居首、Elo 1495 次席，综合实力与 GPT-6.3 并驾齐驱。"
           },
           {
             "name": "Google: Gemini 4 Neon",
@@ -2055,8 +1450,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 93,
-            "note": "Elo 1472、指数 62，Google 旗舰中综合表现最均衡的一款。"
+            "score": 92,
+            "note": "Elo 1472、指数 62，Google 阵营最强主力，稳居第一梯队。"
           }
         ]
       },
@@ -2070,17 +1465,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 90,
-            "note": "Elo 1467、指数 60，与 Neon 形成 Google 双主力。"
-          },
-          {
-            "name": "Anthropic: Claude Opus 5.5",
-            "company": "Anthropic",
-            "country": "美国",
-            "flag": "🇺🇸",
-            "open": false,
-            "score": 88,
-            "note": "指数 59 支撑其顶级定位，Elo 1377 略低于同门 Fable。"
+            "score": 89,
+            "note": "Elo 1467、指数 60，与 Neon 形成 Google 双核。"
           },
           {
             "name": "Google: Gemini 4 Hydrogen",
@@ -2088,17 +1474,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 85,
-            "note": "Elo 1445、指数 54，Google 中坚主力之一。"
-          },
-          {
-            "name": "OpenAI: GPT-6.1 Sol",
-            "company": "OpenAI",
-            "country": "美国",
-            "flag": "🇺🇸",
-            "open": false,
-            "score": 84,
-            "note": "Elo 1410、指数 55，OpenAI 上一代主力仍具顶级战力。"
+            "score": 86,
+            "note": "Elo 1445、指数 54，中坚力量支撑 Gemini 4 家族厚度。"
           },
           {
             "name": "Meta: Muse Wonder",
@@ -2106,17 +1483,35 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 82,
-            "note": "Elo 1427 为 Meta 最高，指数 44 显示能力维度仍有差距。"
+            "score": 84,
+            "note": "Elo 1427 位列 Meta 之首，闭源旗舰跻身顶级主力。"
           },
           {
-            "name": "Anthropic: Claude Sonnet 5.5",
-            "company": "Anthropic",
+            "name": "OpenAI: GPT-6.1 Sol",
+            "company": "OpenAI",
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 81,
-            "note": "指数 55、Elo 1367，Anthropic 高性价比主力型号。"
+            "score": 83,
+            "note": "Elo 1410、指数 55，OpenAI 上一代主力仍具顶级战力。"
+          },
+          {
+            "name": "Meta: Muse Spark 1.3",
+            "company": "Meta",
+            "country": "美国",
+            "flag": "🇺🇸",
+            "open": false,
+            "score": 82,
+            "note": "Elo 1407，Meta Muse 系列第二梯队核心。"
+          },
+          {
+            "name": "Google: Gemini 4 Argon",
+            "company": "Google",
+            "country": "美国",
+            "flag": "🇺🇸",
+            "open": false,
+            "score": 80,
+            "note": "Elo 1401、指数 51，Gemini 4 家族入门级闭源代表。"
           }
         ]
       },
@@ -2131,7 +1526,7 @@
             "flag": "🇨🇳",
             "open": true,
             "score": 76,
-            "note": "Elo 1366 领跑中国开源阵营，与闭源顶级差距持续收窄。"
+            "note": "Elo 1366，中国开源阵营最高分，逼近美国中端闭源模型。"
           },
           {
             "name": "MoonshotAI: Kimi K3.1 Pro",
@@ -2140,7 +1535,7 @@
             "flag": "🇨🇳",
             "open": true,
             "score": 75,
-            "note": "指数 47、Elo 1365，月之暗面开源旗舰逼近 GLM。"
+            "note": "Elo 1366、指数 47，月之暗面开源旗舰，长文本与综合能力兼备。"
           },
           {
             "name": "MoonshotAI: Kimi K3",
@@ -2148,8 +1543,8 @@
             "country": "中国",
             "flag": "🇨🇳",
             "open": true,
-            "score": 73,
-            "note": "Elo 1361，Kimi 系列开源主力，长文本场景代表。"
+            "score": 74,
+            "note": "Elo 1361，Kimi 系列开源主力，中国追赶阵营代表。"
           },
           {
             "name": "Xiaomi: MiMo-V2.6-Pro",
@@ -2157,8 +1552,8 @@
             "country": "中国",
             "flag": "🇨🇳",
             "open": true,
-            "score": 71,
-            "note": "Elo 1332，小米开源模型首次进入主力追赶梯队。"
+            "score": 72,
+            "note": "Elo 1332，小米开源模型首次进入主流梯队。"
           },
           {
             "name": "MiniMax: MiniMax M4",
@@ -2167,7 +1562,7 @@
             "flag": "🇨🇳",
             "open": false,
             "score": 70,
-            "note": "能力指数 47，中国闭源阵营中能力维度表现突出。"
+            "note": "能力指数 47，中国闭源阵营中坚，综合实力稳步提升。"
           },
           {
             "name": "Qwen: Qwen4 Max",
@@ -2175,8 +1570,17 @@
             "country": "中国",
             "flag": "🇨🇳",
             "open": false,
-            "score": 68,
-            "note": "指数 43，阿里云闭源旗舰，生态与落地能力见长。"
+            "score": 69,
+            "note": "指数 43，阿里云闭源旗舰，中国大厂代表之一。"
+          },
+          {
+            "name": "Z.ai: GLM 5.3 Flash",
+            "company": "智谱AI",
+            "country": "中国",
+            "flag": "🇨🇳",
+            "open": true,
+            "score": 66,
+            "note": "Elo 1248，智谱轻量开源线，覆盖高性价比场景。"
           }
         ]
       },
@@ -2185,40 +1589,49 @@
         "name": "其他地区代表",
         "models": [
           {
-            "name": "Meta: Muse Spark 1.3",
-            "company": "Meta",
-            "country": "美国",
-            "flag": "🇺🇸",
-            "open": false,
-            "score": 66,
-            "note": "Elo 1408，Meta 中端闭源型号，承接 Wonder 之下需求。"
-          },
-          {
             "name": "Meta: Muse Spark Open",
             "company": "Meta",
             "country": "美国",
             "flag": "🇺🇸",
             "open": true,
-            "score": 60,
-            "note": "Elo 1340，Meta 开源代表，与 Muse 闭源线并行。"
+            "score": 64,
+            "note": "Elo 1340，Meta 开源尝试，为闭源主导格局提供开源补充。"
           },
           {
-            "name": "Meta: Muse Ember",
-            "company": "Meta",
+            "name": "Google: Nano Banana 3",
+            "company": "Google",
+            "country": "美国",
+            "flag": "🇺🇸",
+            "open": false,
+            "score": 62,
+            "note": "Elo 1369，Google 图像生成线最强代表，多模态专精。"
+          },
+          {
+            "name": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview)",
+            "company": "Google",
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
             "score": 58,
-            "note": "Elo 1392，Meta 细分场景型号，综合分受能力指数拖累。"
+            "note": "Elo 1309，图像生成中坚，支撑 Google 多模态生态。"
+          },
+          {
+            "name": "Google: Gemini 3.8 Flash",
+            "company": "Google",
+            "country": "美国",
+            "flag": "🇺🇸",
+            "open": false,
+            "score": 55,
+            "note": "Elo 1248，轻量闭源模型，覆盖低成本高频场景。"
           }
         ]
       }
     ],
-    "summary": "全球大模型格局仍由美国闭源巨头主导，OpenAI、Google、Anthropic 三家在文本与能力双榜上占据绝对优势，T0 与 T1 几乎被其包揽。中国阵营以开源为主力，智谱 GLM、月之暗面 Kimi、小米 MiMo、阿里 Qwen、MiniMax 在 Elo 与能力指数上稳步逼近，构成追赶主力。Meta 凭借 Muse 系列成为美国开源与闭源并行的第二梯队代表。整体呈现「美国领跑、中国开源追赶、其他地区缺位」的三层结构。"
+    "summary": "全球大模型格局仍由美国闭源巨头主导，OpenAI、Anthropic、Google 在文本与能力双榜上占据绝对头部，Elo 与能力指数高度一致。T0 由 GPT-6.3 Astra 与 Claude Fable 5.2 领跑，Gemini 4 Neon 紧随，形成三强争霸。中国阵营以开源为主力，智谱 GLM 5.1、月之暗面 Kimi K3.1 Pro 与小米 MiMo 在 Elo 上逼近美国中端闭源模型，但能力指数仍有差距。Meta 的 Muse 系列与 Google 的 Nano Banana 图像线构成第二梯队，整体呈现「美国领跑、中国追赶、开源加速」的态势。"
   },
-  "summary": "文本Arena榜由OpenAI的GPT-6.3 Astra以Elo 1651领跑，Anthropic的Claude Fable 5.2（1495）与Google的Gemini 4 Neon（1472）紧随，前三名分属三家。图像Arena榜前五席位全部由Google的Nano Banana系列占据，其中Nano Banana 3（Elo 1369）居首，图像领域呈明显单家主导。能力指数方面Anthropic的Claude Fable 5.2（65）略高于GPT-6.3 Astra（64），与文本Arena排名顺序相反，显示不同评测维度下领先者存在差异。整体看闭源模型占据各榜前列，开源模型未进入给定榜单头部。",
+  "summary": "文本Arena榜由OpenAI的GPT-6.3 Astra以Elo 1639领跑，Anthropic的Claude Fable 5.2（1495）与Google的Gemini 4 Neon（1472）紧随其后，前三名分属三家不同厂商，头部竞争胶着。图像Arena榜前五席位全部由Google的Nano Banana系列占据，其中Nano Banana 3以Elo 1368居首，Google在图像侧优势明显。能力指数方面，Claude Fable 5.2以65略高于GPT-6.3 Astra的64，与文本榜排名形成微妙差异，说明不同评测维度下领先者并不一致。整体看，OpenAI、Google、Anthropic三足鼎立，Google在图像领域形成垄断式领先，而文本与综合能力榜首仍由闭源模型把持。",
   "schemaVersion": 4,
-  "date": "2026-12-13",
-  "updatedAt": "2026-12-13T01:34:07.777Z",
+  "date": "2026-12-14",
+  "updatedAt": "2026-12-13T17:57:44.184Z",
   "stale": false
 }
