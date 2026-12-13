@@ -229,6 +229,7 @@ main>h2 {margin:22px 0 12px}
 .project .actions {font-size:.9rem}
 .model {display:grid;grid-template-columns:32px 1fr auto 50px;gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .model:first-of-type {margin-top:16px}
+.model em { font-style: normal; font-size: 10px; color: var(--blue); background: var(--tint); border-radius: 6px; padding: 1px 6px; margin-right: 4px; white-space: nowrap; }
 .model span {text-align:center;font-size:.8rem;background:var(--inset);border-radius:6px;color:var(--soft)}
 
 /* 问答和设置 */
