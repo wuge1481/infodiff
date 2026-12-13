@@ -1409,6 +1409,7 @@ async function fetchDshPlugins(prev) {
 }
 
 // ---------------- AI 模型榜 ----------------
+const AIRANK_VERSION = 3; // 数据结构版本: 变更榜单结构时 +1 以强制重新生成
 async function tryHfBoard(searchTerm, label) {
   // 尽力从 HuggingFace 找公开的 arena 结果数据集(视频/音乐暂无免费官方接口)
   try {
@@ -1440,20 +1441,20 @@ async function tryHfBoard(searchTerm, label) {
 
 // ---------------- 厂商元数据(国家/公司, 手动维护) ----------------
 const VENDOR_META = [
-  [/^google:/i, { company: "Google", country: "美国", flag: "🇺🇸" }],
-  [/^openai:/i, { company: "OpenAI", country: "美国", flag: "🇺🇸" }],
-  [/^anthropic:/i, { company: "Anthropic", country: "美国", flag: "🇺🇸" }],
-  [/^meta:/i, { company: "Meta", country: "美国", flag: "🇺🇸" }],
-  [/^x-ai|^xai:/i, { company: "xAI", country: "美国", flag: "🇺🇸" }],
-  [/^microsoft:/i, { company: "Microsoft", country: "美国", flag: "🇺🇸" }],
-  [/^amazon:|^nova:/i, { company: "Amazon", country: "美国", flag: "🇺🇸" }],
-  [/^nvidia:/i, { company: "NVIDIA", country: "美国", flag: "🇺🇸" }],
+  [/^google/i, { company: "Google", country: "美国", flag: "🇺🇸" }],
+  [/^openai/i, { company: "OpenAI", country: "美国", flag: "🇺🇸" }],
+  [/^anthropic/i, { company: "Anthropic", country: "美国", flag: "🇺🇸" }],
+  [/^meta/i, { company: "Meta", country: "美国", flag: "🇺🇸" }],
+  [/^x-ai|^xai/i, { company: "xAI", country: "美国", flag: "🇺🇸" }],
+  [/^microsoft/i, { company: "Microsoft", country: "美国", flag: "🇺🇸" }],
+  [/^amazon|^nova/i, { company: "Amazon", country: "美国", flag: "🇺🇸" }],
+  [/^nvidia/i, { company: "NVIDIA", country: "美国", flag: "🇺🇸" }],
   [/^midjourney/i, { company: "Midjourney", country: "美国", flag: "🇺🇸" }],
   [/^inflection/i, { company: "Inflection", country: "美国", flag: "🇺🇸" }],
   [/^perplexity/i, { company: "Perplexity", country: "美国", flag: "🇺🇸" }],
-  [/^deepseek:/i, { company: "深度求索", country: "中国", flag: "🇨🇳" }],
-  [/^qwen:/i, { company: "阿里云", country: "中国", flag: "🇨🇳" }],
-  [/^z\.ai:|^glm/i, { company: "智谱AI", country: "中国", flag: "🇨🇳" }],
+  [/^deepseek/i, { company: "深度求索", country: "中国", flag: "🇨🇳" }],
+  [/^qwen/i, { company: "阿里云", country: "中国", flag: "🇨🇳" }],
+  [/^z\.ai|^glm/i, { company: "智谱AI", country: "中国", flag: "🇨🇳" }],
   [/^moonshot|^kimi/i, { company: "月之暗面", country: "中国", flag: "🇨🇳" }],
   [/^minimax/i, { company: "MiniMax", country: "中国", flag: "🇨🇳" }],
   [/^bytedance|^seedance|^seedream/i, { company: "字节跳动", country: "中国", flag: "🇨🇳" }],
@@ -1597,11 +1598,15 @@ async function fetchAiRank() {
           row.purpose = (Array.isArray(t.purpose) ? t.purpose : [String(t.purpose || "")]).slice(0, 2).join("/");
           row.arch = String(t.arch || "").slice(0, 40);
         }
+        // 架构兜底: AI 不认识的新模型按赛道给默认推断
+        if (!row.arch || row.arch === "未知") {
+          row.arch = row.board === "图像" ? "扩散/原生多模态(推断)" : "自回归Transformer(推断)";
+        }
         return row;
       };
-      if (out.text) out.text.items = out.text.items.map(apply);
-      if (out.image) out.image.items = out.image.items.map(apply);
-      if (out.intelligence) out.intelligence.items = out.intelligence.items.map(apply);
+      if (out.text) out.text.items = out.text.items.map((r) => apply({ ...r, board: "文本" }));
+      if (out.image) out.image.items = out.image.items.map((r) => apply({ ...r, board: "图像" }));
+      if (out.intelligence) out.intelligence.items = out.intelligence.items.map((r) => apply({ ...r, board: "文本" }));
     }
   } catch (e) {
     warn(`AI榜 标签标注失败: ${e.message}`);
@@ -1617,21 +1622,34 @@ async function fetchAiRank() {
         `榜单数据:\n文本榜: ${tList.join("; ")}\n能力指数: ${iList.join("; ")}\n\n输出:{"summary":"...","tiers":[{"tier":"T0","name":"绝对巅峰","models":[{"name":"...","company":"...","country":"...","open":true,"score":95,"note":"..."}]}]}`
       );
       const liveNames = new Set([...(out.text?.items || []).map((r) => r.name), ...(out.intelligence?.items || []).map((r) => r.name)]);
-      const validName = (n) => [...liveNames].some((x) => x === n || x.startsWith(n + " ") || n.startsWith(x));
+      const norm = (s) => String(s || "").toLowerCase().split(": ").pop().trim();
+      const liveByNorm = new Map();
+      for (const n of liveNames) liveByNorm.set(norm(n), n);
+      const validName = (n) => {
+        const nn = norm(n);
+        if (liveByNorm.has(nn)) return true;
+        return [...liveByNorm.keys()].some((k) => k.includes(nn) || nn.includes(k));
+      };
+      const lookup = (n) => liveByNorm.get(norm(n)) || [...liveByNorm.entries()].find(([k]) => k.includes(norm(n)) || norm(n).includes(k))?.[1] || n;
       const tiers = (ann?.tiers || [])
         .map((t) => ({
           tier: String(t.tier || "").slice(0, 4),
           name: String(t.name || "").slice(0, 20),
           models: (Array.isArray(t.models) ? t.models : [])
             .filter((m) => validName(String(m.name || "")))
-            .map((m) => ({
-              name: String(m.name || "").slice(0, 60),
-              company: String(m.company || "").slice(0, 30),
-              country: String(m.country || "").slice(0, 20),
-              open: !!m.open,
-              score: Math.max(0, Math.min(100, parseInt(m.score, 10) || 0)),
-              note: String(m.note || "").slice(0, 120),
-            }))
+            .map((m) => {
+              const liveName = lookup(String(m.name || ""));
+              const liveRow = [...(out.text?.items || []), ...(out.intelligence?.items || [])].find((r) => r.name === liveName) || {};
+              return {
+                name: liveName,
+                company: String(m.company || liveRow.company || "").slice(0, 30),
+                country: String(m.country || liveRow.country || "").slice(0, 20),
+                flag: liveRow.flag || "",
+                open: typeof m.open === "boolean" ? m.open : !!liveRow.open,
+                score: Math.max(0, Math.min(100, parseInt(m.score, 10) || 0)),
+                note: String(m.note || "").slice(0, 120),
+              };
+            })
             .slice(0, 8),
         }))
         .filter((t) => t.models.length);
@@ -1934,11 +1952,12 @@ async function main() {
     warn(`DSH 插件榜抓取失败: ${e.message}`);
   }
   const oldAi = readJson("airank.json");
-  if (oldAi && oldAi.date === today && !oldAi.stale) {
+  if (oldAi && oldAi.schemaVersion === AIRANK_VERSION && oldAi.date === today && !oldAi.stale) {
     log("AI 榜今日已抓取, 跳过");
   } else {
     try {
       const ai = await fetchAiRank();
+      ai.schemaVersion = AIRANK_VERSION;
       ai.date = today;
       ai.updatedAt = new Date().toISOString();
       ai.stale = false;

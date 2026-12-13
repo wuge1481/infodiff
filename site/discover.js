@@ -55,7 +55,7 @@ function landscapeHtml(data) {
   if (!data.landscape?.tiers?.length) return '';
   const tiers = data.landscape.tiers.map(t => `
     <section class="panel block"><h2>${esc(t.tier)} · ${esc(t.name)}</h2>
-    ${t.models.map(m => `<div class="model"><i>${esc(m.score)}</i><b>${esc(m.name)}</b>
+    ${t.models.map(m => `<div class="model"><i>${esc(m.score)}</i><b>${m.flag?esc(m.flag)+' ':''}${esc(m.name)}</b>
       <small>${esc(m.company||'')} · ${esc(m.country||'')}</small>
       ${m.note?`<small>${esc(m.note)}</small>`:""}
       <span>${m.open?'开源':'闭源'}</span></div>`).join('')}</section>`).join('');
