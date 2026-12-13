@@ -1438,8 +1438,47 @@ async function tryHfBoard(searchTerm, label) {
   }
 }
 
+// ---------------- 厂商元数据(国家/公司, 手动维护) ----------------
+const VENDOR_META = [
+  [/^google:/i, { company: "Google", country: "美国", flag: "🇺🇸" }],
+  [/^openai:/i, { company: "OpenAI", country: "美国", flag: "🇺🇸" }],
+  [/^anthropic:/i, { company: "Anthropic", country: "美国", flag: "🇺🇸" }],
+  [/^meta:/i, { company: "Meta", country: "美国", flag: "🇺🇸" }],
+  [/^x-ai|^xai:/i, { company: "xAI", country: "美国", flag: "🇺🇸" }],
+  [/^microsoft:/i, { company: "Microsoft", country: "美国", flag: "🇺🇸" }],
+  [/^amazon:|^nova:/i, { company: "Amazon", country: "美国", flag: "🇺🇸" }],
+  [/^nvidia:/i, { company: "NVIDIA", country: "美国", flag: "🇺🇸" }],
+  [/^midjourney/i, { company: "Midjourney", country: "美国", flag: "🇺🇸" }],
+  [/^inflection/i, { company: "Inflection", country: "美国", flag: "🇺🇸" }],
+  [/^perplexity/i, { company: "Perplexity", country: "美国", flag: "🇺🇸" }],
+  [/^deepseek:/i, { company: "深度求索", country: "中国", flag: "🇨🇳" }],
+  [/^qwen:/i, { company: "阿里云", country: "中国", flag: "🇨🇳" }],
+  [/^z\.ai:|^glm/i, { company: "智谱AI", country: "中国", flag: "🇨🇳" }],
+  [/^moonshot|^kimi/i, { company: "月之暗面", country: "中国", flag: "🇨🇳" }],
+  [/^minimax/i, { company: "MiniMax", country: "中国", flag: "🇨🇳" }],
+  [/^bytedance|^seedance|^seedream/i, { company: "字节跳动", country: "中国", flag: "🇨🇳" }],
+  [/^kling|^kuaishou/i, { company: "快手", country: "中国", flag: "🇨🇳" }],
+  [/^tencent|^hunyuan|^hy4/i, { company: "腾讯", country: "中国", flag: "🇨🇳" }],
+  [/^baidu|^ernie/i, { company: "百度", country: "中国", flag: "🇨🇳" }],
+  [/^stepfun|^step[- ]/i, { company: "阶跃星辰", country: "中国", flag: "🇨🇳" }],
+  [/^xiaomi|^mimo/i, { company: "小米", country: "中国", flag: "🇨🇳" }],
+  [/^mistral/i, { company: "Mistral AI", country: "法国", flag: "🇫🇷" }],
+  [/^black-forest|^flux/i, { company: "黑森林实验室", country: "德国", flag: "🇩🇪" }],
+  [/^upstage/i, { company: "Upstage", country: "韩国", flag: "🇰🇷" }],
+  [/^cohere/i, { company: "Cohere", country: "加拿大", flag: "🇨🇦" }],
+  [/^ai21/i, { company: "AI21", country: "以色列", flag: "🇮🇱" }],
+  [/^falcon|^tii/i, { company: "TII", country: "阿联酋", flag: "🇦🇪" }],
+  [/^sakana/i, { company: "Sakana AI", country: "日本", flag: "🇯🇵" }],
+];
+
+function vendorMeta(vendor) {
+  const v = String(vendor || "");
+  for (const [re, m] of VENDOR_META) if (re.test(v)) return { ...m };
+  return { company: v.split(":")[0] || "未知", country: "未知", flag: "🌐" };
+}
+
 async function fetchAiRank() {
-  const out = { text: null, image: null, video: null, music: null, intelligence: null, livebench: null, domains: null, summary: "" };
+  const out = { text: null, image: null, video: null, music: null, intelligence: null, livebench: null, domains: null, landscape: null, summary: "" };
   // 1) OpenRouter: 一次请求拿 Arena 文本/图像榜 + Artificial Analysis 指数 + 开闭源
   try {
     const j = JSON.parse(await fetchText("https://openrouter.ai/api/v1/models", {
@@ -1450,19 +1489,21 @@ async function fetchAiRank() {
     let textRows = [];
     let imageRows = [];
     let intRows = [];
+    const metaOf = (vendor) => vendorMeta(vendor);
     for (const m of models) {
       const vendor = String(m.name || m.id || "").split(":")[0].trim();
       const open = !!m.is_open_weight || !!m.hugging_face_id;
+      const meta = metaOf(vendor);
       const intIdx = m.benchmarks && m.benchmarks.artificial_analysis ? m.benchmarks.artificial_analysis.intelligence_index : null;
       if (intIdx != null && intIdx > 0) {
-        intRows.push({ model: m.id, name: m.name || m.id, vendor, intelligence: intIdx, open });
+        intRows.push({ model: m.id, name: m.name || m.id, vendor, intelligence: intIdx, open, ...meta });
       }
       for (const b of (m.benchmarks && m.benchmarks.design_arena) || []) {
         if (b.arena === "models" && b.rank != null && b.rank <= 30) {
-          textRows.push({ rank: b.rank, model: m.id, name: m.name || m.id, vendor, elo: b.elo, winRate: b.win_rate, open, intelligence: intIdx });
+          textRows.push({ rank: b.rank, model: m.id, name: m.name || m.id, vendor, elo: b.elo, winRate: b.win_rate, open, intelligence: intIdx, ...meta });
         }
         if (b.category === "image" && b.rank != null && b.rank <= 20) {
-          imageRows.push({ rank: b.rank, model: m.id, name: m.name || m.id, vendor, elo: b.elo, winRate: b.win_rate, open });
+          imageRows.push({ rank: b.rank, model: m.id, name: m.name || m.id, vendor, elo: b.elo, winRate: b.win_rate, open, ...meta });
         }
       }
     }
@@ -1534,7 +1575,69 @@ async function fetchAiRank() {
   const mus = await tryHfBoard("music arena leaderboard", "音乐");
   if (mus.items.length) out.music = { source: mus.note, items: mus.items };
 
-  // 4) AI 领域版图(图像/视频/音乐, 由 AI 整理, 明确标注)
+  // 4) 功能/架构标签: AI 给每个上榜模型打 purpose(用途)与 arch(实现架构)
+  try {
+    const tagPool = [...(out.text?.items || []).slice(0, 20).map((r) => ({ name: r.name, company: r.company, board: "文本" })),
+      ...(out.image?.items || []).slice(0, 10).map((r) => ({ name: r.name, company: r.company, board: "图像" }))];
+    const seen = new Set();
+    const uniq = tagPool.filter((x) => !seen.has(x.name) && seen.add(x.name));
+    if (uniq.length && aiConfig().key) {
+      const ann = await aiAnnotate(
+        "你是 AI 模型专家。对给定的每个模型输出两项标注:①purpose 功能用途(从「综合对话,代码开发,数学/科学推理,图像生成,图像编辑,视频生成,音乐/音频生成,语音合成,多模态理解,Agent/工具调用」选 1-2 个,用数组);②arch 实现架构(从「自回归Transformer(MoE),自回归Transformer(稠密),扩散模型(DiT),原生多模态自回归,流匹配音频,其他」选 1 个)。不确定就写「未知」。只依据你的知识,不要编造分数。输出严格 JSON。",
+        `模型列表:\n${uniq.map((m, i) => `[${i + 1}] ${m.name} (厂商 ${m.company}, 榜单: ${m.board})`).join("\n")}\n\n输出:{"items":[{"name":"模型名","purpose":["..."],"arch":"..."}]}`
+      );
+      const tagMap = new Map(((ann && ann.items) || []).map((x) => [String(x.name).trim(), x]));
+      const apply = (row) => {
+        const t = [...tagMap.entries()].find(([n]) => row.name === n || row.name.startsWith(n + " ") || n.startsWith(row.name))?.[1];
+        if (t) {
+          row.purpose = (Array.isArray(t.purpose) ? t.purpose : [String(t.purpose || "")]).slice(0, 2).join("/");
+          row.arch = String(t.arch || "").slice(0, 40);
+        }
+        return row;
+      };
+      if (out.text) out.text.items = out.text.items.map(apply);
+      if (out.image) out.image.items = out.image.items.map(apply);
+      if (out.intelligence) out.intelligence.items = out.intelligence.items.map(apply);
+    }
+  } catch (e) {
+    warn(`AI榜 标签标注失败: ${e.message}`);
+  }
+
+  // 5) 全球格局榜: AI 基于真实榜单数据分梯队(国家/公司/开闭源)
+  try {
+    const tList = (out.text?.items || []).slice(0, 30).map((r) => `${r.name}(Elo ${r.elo}, ${r.open ? "开源" : "闭源"}, ${r.company}/${r.country})`);
+    const iList = (out.intelligence?.items || []).slice(0, 20).map((r) => `${r.name}(指数 ${r.intelligence}, ${r.open ? "开源" : "闭源"}, ${r.company}/${r.country})`);
+    if (tList.length && aiConfig().key) {
+      const ann = await aiAnnotate(
+        "你是 AI 行业观察员。基于给定的真实榜单数据(只允许使用其中出现的模型,严禁编造),输出「全球大模型格局榜」:按综合实力分梯队 T0(绝对巅峰, 2-4 个)、T1(顶级主力, 3-6 个)、T2(中国及追赶阵营, 4-8 个)、T3(其他地区代表, 1-5 个)。每个模型给: name(必须与给定名称完全一致)、company、country、open(true/false)、score(综合分 0-100,参考 Elo 与指数换算)、note(一句话点评)。最后 summary 写 3-4 句中文格局总结。输出严格 JSON。",
+        `榜单数据:\n文本榜: ${tList.join("; ")}\n能力指数: ${iList.join("; ")}\n\n输出:{"summary":"...","tiers":[{"tier":"T0","name":"绝对巅峰","models":[{"name":"...","company":"...","country":"...","open":true,"score":95,"note":"..."}]}]}`
+      );
+      const liveNames = new Set([...(out.text?.items || []).map((r) => r.name), ...(out.intelligence?.items || []).map((r) => r.name)]);
+      const validName = (n) => [...liveNames].some((x) => x === n || x.startsWith(n + " ") || n.startsWith(x));
+      const tiers = (ann?.tiers || [])
+        .map((t) => ({
+          tier: String(t.tier || "").slice(0, 4),
+          name: String(t.name || "").slice(0, 20),
+          models: (Array.isArray(t.models) ? t.models : [])
+            .filter((m) => validName(String(m.name || "")))
+            .map((m) => ({
+              name: String(m.name || "").slice(0, 60),
+              company: String(m.company || "").slice(0, 30),
+              country: String(m.country || "").slice(0, 20),
+              open: !!m.open,
+              score: Math.max(0, Math.min(100, parseInt(m.score, 10) || 0)),
+              note: String(m.note || "").slice(0, 120),
+            }))
+            .slice(0, 8),
+        }))
+        .filter((t) => t.models.length);
+      out.landscape = { tiers, summary: String(ann?.summary || "").slice(0, 500) };
+    }
+  } catch (e) {
+    warn(`AI榜 全球格局生成失败: ${e.message}`);
+  }
+
+  // 6) AI 领域版图(图像/视频/音乐, 由 AI 整理, 明确标注)
   try {
     const ann = await aiAnnotate(
       "你是 AI 行业观察员。分别写「图像生成」「视频生成」「音乐生成」三个领域的模型版图速览: 每领域 2-3 句中文, 说出当前主要玩家/代表模型与各自特点(依据你的知识, 可能不是最新, 用词克制)。输出严格 JSON。",
