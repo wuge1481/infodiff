@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T02:03:23.834Z",
+  "updatedAt": "2026-12-13T03:06:29.063Z",
   "specials": [
     {
       "name": "Grand Theft Auto V 增强版",
@@ -22,14 +22,14 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/0731e32e73a1311c20a71199f4e4fd78ee9e9411/capsule_616x353.jpg?t=1779840172"
     },
     {
-      "name": "Dying Light 2: Reloaded Edition",
-      "appid": 129576,
-      "url": "https://store.steampowered.com/app/129576/",
+      "name": "ASTRONEER",
+      "appid": 361420,
+      "url": "https://store.steampowered.com/app/361420/",
       "discount": 90,
-      "price": 19.8,
-      "original": 198,
+      "price": 10.8,
+      "original": 108,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/subs/129576/bb99b9529e0585181f0c09fa6b9eff324dba0675/capsule_616x353_schinese.jpg?t=1738590788"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/4b8222a2811a517ba750e0515a1f3c15f2945223/capsule_616x353.jpg?t=1796940557"
     },
     {
       "name": "Hollow Knight: Silksong",
@@ -42,34 +42,24 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/0af0738a69eb4d07967944805033efc5b38f8595/capsule_616x353.jpg?t=1797001238"
     },
     {
-      "name": "ASTRONEER",
-      "appid": 361420,
-      "url": "https://store.steampowered.com/app/361420/",
+      "name": "Dying Light 2: Reloaded Edition",
+      "appid": 129576,
+      "url": "https://store.steampowered.com/app/129576/",
       "discount": 90,
-      "price": 10.8,
-      "original": 108,
+      "price": 19.8,
+      "original": 198,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/4b8222a2811a517ba750e0515a1f3c15f2945223/capsule_616x353.jpg?t=1796940557"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/subs/129576/bb99b9529e0585181f0c09fa6b9eff324dba0675/capsule_616x353_schinese.jpg?t=1738590788"
     },
     {
-      "name": "Project Zomboid",
-      "appid": 108600,
-      "url": "https://store.steampowered.com/app/108600/",
-      "discount": 40,
-      "price": 55.8,
-      "original": 93,
+      "name": "空战奇兵8 希孚之翼 (ACE COMBAT 8: WINGS OF THEVE)",
+      "appid": 2288340,
+      "url": "https://store.steampowered.com/app/2288340/",
+      "discount": 30,
+      "price": 208.6,
+      "original": 298,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_616x353.jpg?t=1794338497"
-    },
-    {
-      "name": "Big Walk",
-      "appid": 1478500,
-      "url": "https://store.steampowered.com/app/1478500/",
-      "discount": 25,
-      "price": 58.5,
-      "original": 78,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1478500/fdcb59d7679058d65e9d5200ef696ffa6070c9a2/capsule_616x353.jpg?t=1785911674"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/3bd993fa9f94ebd60c1b05dd61a4315cde829830/capsule_616x353.jpg?t=1796699261"
     },
     {
       "name": "Mount & Blade II: Bannerlord",
@@ -82,14 +72,24 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_616x353.jpg?t=1797001968"
     },
     {
-      "name": "空战奇兵8 希孚之翼 (ACE COMBAT 8: WINGS OF THEVE)",
-      "appid": 2288340,
-      "url": "https://store.steampowered.com/app/2288340/",
-      "discount": 30,
-      "price": 208.6,
-      "original": 298,
+      "name": "Big Walk",
+      "appid": 1478500,
+      "url": "https://store.steampowered.com/app/1478500/",
+      "discount": 25,
+      "price": 58.5,
+      "original": 78,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/3bd993fa9f94ebd60c1b05dd61a4315cde829830/capsule_616x353.jpg?t=1796699261"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1478500/fdcb59d7679058d65e9d5200ef696ffa6070c9a2/capsule_616x353.jpg?t=1785911674"
+    },
+    {
+      "name": "Project Zomboid",
+      "appid": 108600,
+      "url": "https://store.steampowered.com/app/108600/",
+      "discount": 40,
+      "price": 55.8,
+      "original": 93,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_616x353.jpg?t=1794338497"
     },
     {
       "name": "Hollow Knight",
@@ -366,16 +366,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5143690/9b31119a06cc9569019148a7093536e9af7aa69d/capsule_616x353_schinese.jpg?t=1796974342"
     },
     {
-      "name": "Los Cuentos de Frox",
-      "appid": 4894120,
-      "url": "https://store.steampowered.com/app/4894120/",
-      "discount": 0,
-      "price": 0,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4894120/16e42935faafdcce618639c563f0280a87510d00/capsule_616x353.jpg?t=1794673933"
-    },
-    {
       "name": "RoRiOS",
       "appid": 5553090,
       "url": "https://store.steampowered.com/app/5553090/",
@@ -396,6 +386,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5617040/2c7c6aed8bc0c30356d14b6313ddbd6d56f28fcc/capsule_616x353.jpg?t=1796839618"
     },
     {
+      "name": "Los Cuentos de Frox",
+      "appid": 4894120,
+      "url": "https://store.steampowered.com/app/4894120/",
+      "discount": 0,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4894120/16e42935faafdcce618639c563f0280a87510d00/capsule_616x353.jpg?t=1794673933"
+    },
+    {
       "name": "Fih🥀🥀",
       "appid": 5303380,
       "url": "https://store.steampowered.com/app/5303380/",
@@ -408,12 +408,24 @@
   ],
   "myGames": null,
   "brief": {
-    "summary": "今日 Steam 折扣力度不小，《消逝的光芒2》和《异星探险家》都打到 90% off；新品区则有六款新作上架，但材料有限，暂无更多圈内动态。",
+    "summary": "今日 Steam 折扣力度不小，多款大作迎来史低或接近史低；新品区则以中小体量作品为主，圈内暂无重大动态。",
     "items": [
       {
-        "topic": "《消逝的光芒2》90% off 仅 19.8 元",
+        "topic": "《GTA V 增强版》半价 74.5 元",
         "category": "折扣",
-        "overview": "Reloaded Edition 打到原价一折，19.8 元入手，是今日折扣里力度最大的一档。",
+        "overview": "增强版直接砍到五折，原价 149 元现价 74.5 元，属于常青款补票或回坑的好时机。",
+        "sources": [
+          {
+            "title": "Grand Theft Auto V 增强版 折扣 50%",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/3240220/"
+          }
+        ]
+      },
+      {
+        "topic": "《消逝的光芒2 重装上阵版》一折 19.8 元",
+        "category": "折扣",
+        "overview": "原价 198 元现价 19.8 元，90% 折扣是今日折扣池里力度最大的一档之一。",
         "sources": [
           {
             "title": "Dying Light 2: Reloaded Edition 折扣 90%",
@@ -423,9 +435,9 @@
         ]
       },
       {
-        "topic": "《异星探险家》同样 90% off，10.8 元",
+        "topic": "《ASTRONEER》一折 10.8 元",
         "category": "折扣",
-        "overview": "ASTRONEER 从 108 元降到 10.8 元，和《消逝的光芒2》并列今日最大折扣。",
+        "overview": "同样打到 90% off，10.8 元即可入手，适合想尝试太空沙盒生存的玩家。",
         "sources": [
           {
             "title": "ASTRONEER 折扣 90%",
@@ -435,15 +447,10 @@
         ]
       },
       {
-        "topic": "《GTA V》增强版半价 74.5 元，《丝之歌》25% off",
+        "topic": "《空洞骑士：丝之歌》与初代同步打折",
         "category": "折扣",
-        "overview": "GTA V 增强版 -50% 售 74.5 元；《空洞骑士：丝之歌》-25% 售 57 元，前作《空洞骑士》也半价 29 元。",
+        "overview": "丝之歌 25% off 售 57 元，初代半价 29 元，两作一起收成本不高。",
         "sources": [
-          {
-            "title": "Grand Theft Auto V 增强版 折扣 50%",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
-          },
           {
             "title": "Hollow Knight: Silksong 折扣 25%",
             "source": "Steam 特价",
@@ -457,26 +464,21 @@
         ]
       },
       {
-        "topic": "《骑马与砍杀2：霸主》-60%，《僵尸毁灭工程》-40%",
+        "topic": "《骑马与砍杀2：霸主》六折 99.2 元",
         "category": "折扣",
-        "overview": "Bannerlord 降到 99.2 元，Project Zomboid 55.8 元，都是中幅折扣里的常见面孔。",
+        "overview": "原价 248 元现价 99.2 元，是本次折扣中少见的百元内大型策略动作游戏。",
         "sources": [
           {
             "title": "Mount & Blade II: Bannerlord 折扣 60%",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/261550/"
-          },
-          {
-            "title": "Project Zomboid 折扣 40%",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/108600/"
           }
         ]
       },
       {
-        "topic": "Steam 新品区上架六款新作",
+        "topic": "Steam 新品区上新六款小体量作品",
         "category": "新品",
-        "overview": "Tricolore: Learn French、Roomy、Ash of the Covenant、Swarmkeeper、Scrap Horizon、Pawns Revenge 同日出现在新品列表，具体玩法与发售信息材料有限。",
+        "overview": "Tricolore: Learn French、Roomy、Ash of the Covenant、Swarmkeeper、Scrap Horizon、Pawns Revenge 同日上架，具体玩法与评价材料有限。",
         "sources": [
           {
             "title": "Steam 新品 Tricolore: Learn French",
@@ -499,21 +501,9 @@
             "url": "https://store.steampowered.com/app/5094090/"
           }
         ]
-      },
-      {
-        "topic": "《皇牌空战8 希孚之翼》-30% 售 208.6 元",
-        "category": "折扣",
-        "overview": "ACE COMBAT 8: WINGS OF THEVE 打折后 208.6 元，是今日折扣中单价较高的一款。",
-        "sources": [
-          {
-            "title": "空战奇兵8 希孚之翼 (ACE COMBAT 8: WINGS OF THEVE) 折扣 30%",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/2288340/"
-          }
-        ]
       }
     ]
   },
   "note": "未配置 STEAM_ID, 「我的游戏」板块暂缺(可选)",
-  "fp": "104ac0593a6cc83a"
+  "fp": "aca80104b808ab08"
 }
