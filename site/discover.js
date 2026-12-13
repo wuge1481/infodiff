@@ -18,8 +18,11 @@ function models(data,query) {
       ${rows.map(r=>{
         const metrics = [r.elo!=null && `Elo ${r.elo}`, r.winRate!=null && `胜率 ${r.winRate}%`,
           r.intelligence!=null && `指数 ${r.intelligence}`, r.overall!=null && `综合 ${r.overall}`].filter(Boolean);
-        return `<div class="model"><i>${esc(r.rank)}</i><b>${esc(r.name||r.model)}</b>
-          <small>${esc(metrics.join(' · '))}</small><span>${r.open==null?'未知':r.open?'开源':'闭源'}</span></div>`;
+        return `<div class="model"><i>${esc(r.rank)}</i><b>${r.flag?esc(r.flag)+' ':''}${esc(r.name||r.model)}</b>
+          <small>${esc(metrics.join(' · '))}</small>
+          ${r.company?`<small>${esc(r.company)} · ${esc(r.country||'')}</small>`:""}
+          ${r.purpose?`<em>${esc(r.purpose)}</em>`:""}${r.arch?`<em>${esc(r.arch)}</em>`:""}
+          <span>${r.open==null?'未知':r.open?'开源':'闭源'}</span></div>`;
       }).join('')}</section>`;
   }).join('');
 }
@@ -47,6 +50,16 @@ function projects(data,query,plugins) {
     return cards ? `${group?`<h2>${headings[group]}</h2>`:''}<div class="project-grid">${cards}</div>`:'';
   }).join('');
 }
+function landscapeHtml(data) {
+  if (!data.landscape?.tiers?.length) return '';
+  const tiers = data.landscape.tiers.map(t => `
+    <section class="panel block"><h2>${esc(t.tier)} · ${esc(t.name)}</h2>
+    ${t.models.map(m => `<div class="model"><i>${esc(m.score)}</i><b>${esc(m.name)}</b>
+      <small>${esc(m.company||'')} · ${esc(m.country||'')}</small>
+      ${m.note?`<small>${esc(m.note)}</small>`:""}
+      <span>${m.open?'开源':'闭源'}</span></div>`).join('')}</section>`).join('');
+  return `<section class="panel block"><h2>🗺️ 全球格局</h2>${data.landscape.summary?`<p>${esc(data.landscape.summary)}</p>`:""}</section>` + tiers;
+}
 function renderDiscover(data,state,empty) {
   const {view,query} = state;
   const notes = {
@@ -54,7 +67,7 @@ function renderDiscover(data,state,empty) {
     airank:'保留各数据源的原始名次，不同榜单的分数不可直接比较。',
     plugins:`目录收录 ${data.total} 个插件。热度按社区星数 60% 与 npm 月下载量 40% 加权计算，均速考虑了发布时间。`
   };
-  const cards = view==='airank'? models(data,query):projects(data,query,view==='plugins');
+  const cards = view==='airank'? landscapeHtml(data)+models(data,query):projects(data,query,view==='plugins');
   return `<h1>${title[view]}</h1>
     <p class="note">${esc(notes[view])}　${esc(stamp(data.updatedAt))} ${data.stale?'· 沿用旧版':''}</p>
     ${!query && data.summary?`<p class="panel block">${esc(data.summary)}</p>`:''}
