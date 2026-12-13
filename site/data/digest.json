@@ -1,28 +1,63 @@
 {
-  "summary": "今日信息面由三条主线交织：中央经济工作会议精神进入部委落实阶段，财政与内需政策信号密集释放；塞尔维亚军工厂爆炸造成重大伤亡并波及中企，地缘与海外安全风险上升；AI领域GPT-6.3 Astra发布引发技术圈集中讨论，同时AI对就业与密码安全的冲击被反复提及。此外，民航充电宝新规、华为营收破万亿预期、国际油价大跌等构成次级热点。",
+  "summary": "今日信息面由三条主线交织：一是国家公祭日与南京大屠杀相关纪念内容在多个平台集中出现，历史记忆与相关史料争议同步升温；二是中央经济工作会议解读、G20 前瞻与 2027 年金融工作定调构成宏观政策主线；三是塞尔维亚军工厂爆炸及全国哀悼成为跨平台国际突发焦点。科技侧 GPT-6.3 Astra 发布、华为营收有望破万亿、充电宝新规征求意见等议题热度较高。",
   "items": [
     {
-      "topic": "中央经济工作会议精神落地：财政加力与内需优先",
-      "category": "财经/市场",
-      "overview": "中央经济工作会议闭幕后，财政部党组会议提出明年实施更加积极有效的财政政策、保持适当财政赤字与债务规模；新华社评论员文章强调把内需潜力变为发展势能，快手热榜亦出现“中央定调扩大内需和就业优先”。",
-      "why": "这是定调明年宏观政策方向的最权威信号，直接关系财政支出强度、就业与消费环境。",
-      "implication": "政策重心偏向扩内需与稳就业，财政端或维持较高支出强度；具体工具与规模现有材料不足，需核验原文。",
-      "next": "关注后续部委细则、赤字率与专项债安排等官方披露。",
+      "topic": "国家公祭日与南京大屠杀纪念",
+      "category": "社会/民生",
+      "overview": "第十三个国家公祭日相关话题占据微博、百度、快手多平台热搜首位，配套内容提到今年有 5 位南京大屠杀幸存者离世，另有“19371213”等纪念性话题上榜。",
+      "why": "这是年度固定节点中社会关注度最高的公共议题之一，且与幸存者凋零、史料争议等长期议题叠加。",
+      "implication": "显示历史记忆传承正从亲历者口述向公共纪念与史料研究转移；相关史料篡改话题（侵华日军日记被大面积篡改）同日出现，可能强化对史料真实性的讨论。",
+      "next": "关注公祭日官方活动安排、幸存者口述史保存进展，以及日记篡改争议的后续回应。",
       "sources": [
         {
-          "title": "中央经济工作会议民生看点",
+          "title": "国家公祭日",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%A4%AE%E7%BB%8F%E6%B5%8E%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E6%B0%91%E7%94%9F%E7%9C%8B%E7%82%B9",
-          "original": {
-            "title": "新华社评论员：把内需潜力变为发展势能——论学习贯彻中央经济工作会议精神 - ThePaper.cn",
-            "source": "社会学科/时政 / 要闻",
-            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1lbzhySTFfLU9qNTR2d1NVNy1keVZwc0dzS1IyYjVXUWFPMXAwVTVlZjBrRlp2djRXOXZ4ZF9kWVJzUml0emRQUmIyY0V5R2FZSC1DVm9hY3RXUDVUd3d5QQ?oc=5"
-          }
+          "url": "https://s.weibo.com/weibo?q=%E5%9B%BD%E5%AE%B6%E5%85%AC%E7%A5%AD%E6%97%A5"
         },
         {
-          "title": "中央定调扩大内需和就业优先",
+          "title": "南京大屠杀",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%8D%97%E4%BA%AC%E5%A4%A7%E5%B1%A0%E6%9D%80"
+        },
+        {
+          "title": "国家公祭日",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%9B%BD%E5%AE%B6%E5%85%AC%E7%A5%AD%E6%97%A5&sa=fyb_news"
+        },
+        {
+          "title": "19371213 一刻也不敢忘",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=19371213+%E4%B8%80%E5%88%BB%E4%B9%9F%E4%B8%8D%E6%95%A2%E5%BF%98&sa=fyb_news"
+        },
+        {
+          "title": "第十三个国家公祭日",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%83%E6%89%A9%E5%A4%A7%E5%86%85%E9%9C%80%E5%92%8C%E5%B0%B1%E4%B8%9A%E4%BC%98%E5%85%88&rankType=1"
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%AC%AC%E5%8D%81%E4%B8%89%E4%B8%AA%E5%9B%BD%E5%AE%B6%E5%85%AC%E7%A5%AD%E6%97%A5&rankType=1"
+        },
+        {
+          "title": "今年有5位南京大屠杀幸存者离世",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%BB%8A%E5%B9%B4%E6%9C%895%E4%BD%8D%E5%8D%97%E4%BA%AC%E5%A4%A7%E5%B1%A0%E6%9D%80%E5%B9%B8%E5%AD%98%E8%80%85%E7%A6%BB%E4%B8%96&rankType=1"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "国家公祭",
+        "历史记忆"
+      ]
+    },
+    {
+      "topic": "中央经济工作会议解读与 2027 年政策定调",
+      "category": "财经/市场",
+      "overview": "专家解读中央经济工作会议登上微博热搜，腾讯新闻同步推出“2027 年金融工作定调”“字解中央经济工作会议”等内容，头条侧强调培育和激发内需潜力。",
+      "why": "会议是来年宏观政策的总纲，直接关系财政、货币、内需与金融监管取向。",
+      "implication": "释放的信号集中在内需与金融工作定调两条线；具体政策力度与工具组合，现有材料不足，需核验原文。",
+      "next": "关注各部门落实会议精神的配套文件、金融工作会议表述及内需刺激细则。",
+      "sources": [
+        {
+          "title": "专家解读中央经济工作会议",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%93%E5%AE%B6%E8%A7%A3%E8%AF%BB%E4%B8%AD%E5%A4%AE%E7%BB%8F%E6%B5%8E%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE"
         },
         {
           "title": "培育和激发内需潜力，我们有底气",
@@ -30,45 +65,34 @@
           "url": "https://www.toutiao.com/article/7718303967981912586"
         },
         {
-          "title": "财政部：保持适当的财政赤字、债务规模和财政支出强度。 财政部党组书记、部长蓝佛安12月11日主持召开党组会议，传达学习中央经济工作会议精神，研究财政部门贯彻落实工作。 会议指出，做好明年财政工作，要深入贯彻党的二十大和二十届历次全会精神，完",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1304736.html"
+          "title": "财经老王丨2027年金融工作定调！三个信号关系你我钱袋子",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261212A0BYWG00"
         },
         {
-          "title": "新华社评论员：把内需潜力变为发展势能——论学习贯彻中央经济工作会议精神 - ThePaper.cn",
-          "source": "社会学科/时政 / 要闻",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1lbzhySTFfLU9qNTR2d1NVNy1keVZwc0dzS1IyYjVXUWFPMXAwVTVlZjBrRlp2djRXOXZ4ZF9kWVJzUml0emRQUmIyY0V5R2FZSC1DVm9hY3RXUDVUd3d5QQ?oc=5"
-        },
-        {
-          "title": "财政部：明年要实施更加积极有效的财政政策；国家电网​​通报“招考撞题”；塞尔维亚爆炸事故已致11人死亡丨每经晚参 - https://www.mrjjxw.com/",
-          "source": "社会学科/时政 / 要闻",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5sUWhXdGhXOGJQUHJndVdHOVNQS2xtRTNHZHJwOWIzVGxOZ2RJOHhWVnowNnN4a0E1R3VGeGhqRVRiSW5GRDQ4bnJEUXJhR1NzLUh0VElIUHlMaXdJd0RjMTBtTnJDdw?oc=5"
+          "title": "视频丨字解中央经济工作会议 从主动看中国经济三大趋势",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261212A08GJ600"
         }
       ],
       "insufficient": false,
       "tags": [
         "宏观政策",
-        "财政",
         "内需"
       ]
     },
     {
-      "topic": "塞尔维亚军工厂爆炸致超千人伤亡并波及中企",
+      "topic": "塞尔维亚军工厂爆炸与全国哀悼",
       "category": "国际/时政",
-      "overview": "塞尔维亚一处军工厂发生爆炸，多方报道称已超1000人受伤、多人死亡，14名中国公民留院治疗、20余名中企员工受伤；塞国防部长称不排除蓄意破坏，塞方取消总统竞选活动。",
-      "why": "事件同时涉及重大人员伤亡、中企海外人员安全与地区政治进程，冲击面广。",
-      "implication": "中企海外项目与人员安全风险再度凸显；爆炸原因（事故或破坏）尚无定论，现有材料不足，需核验原文。",
-      "next": "关注伤亡与中方人员救治进展、爆炸原因调查结论及塞政局变化。",
+      "overview": "塞尔维亚军工厂爆炸致超 1000 人受伤、多人死亡，宣布全国哀悼三天；武契奇称爆炸事件存疑，报道称爆炸波及中资企业并卷入俄乌战局讨论。",
+      "why": "这是当日跨平台热度最高的国际突发事件，涉及重大伤亡、国防工业与地缘背景。",
+      "implication": "事件已从安全事故延伸至国防工业与地缘政治解读；爆炸原因与“存疑”说法的依据，现有材料不足，需核验原文。",
+      "next": "关注官方调查结论、伤亡数字更新及对当地中资企业和供应链的影响。",
       "sources": [
         {
-          "title": "塞尔维亚爆炸已超1000人受伤",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%B7%B2%E8%B6%851000%E4%BA%BA%E5%8F%97%E4%BC%A4"
-        },
-        {
-          "title": "塞尔维亚爆炸波及中企 20余人受伤",
+          "title": "塞尔维亚选举暂停 全国哀悼",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E6%B3%A2%E5%8F%8A%E4%B8%AD%E4%BC%81+20%E4%BD%99%E4%BA%BA%E5%8F%97%E4%BC%A4&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E9%80%89%E4%B8%BE%E6%9A%82%E5%81%9C+%E5%85%A8%E5%9B%BD%E5%93%80%E6%82%BC&sa=fyb_news"
         },
         {
           "title": "塞尔维亚军工厂爆炸致超 1000 人受伤，武契奇称爆炸事件存疑，给国防工业造成沉重打击，哪些信息值得关注？",
@@ -76,190 +100,39 @@
           "url": "https://www.zhihu.com/question/2115113467040617268"
         },
         {
-          "title": "塞尔维亚爆炸致14名中国公民留院治疗",
+          "title": "塞尔维亚爆炸已致超1000人受伤",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%B7%B2%E8%87%B4%E8%B6%851000%E4%BA%BA%E5%8F%97%E4%BC%A4&rankType=1"
+        },
+        {
+          "title": "塞尔维亚军工厂爆炸波及中资企业",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E5%86%9B%E5%B7%A5%E5%8E%82%E7%88%86%E7%82%B8%E6%B3%A2%E5%8F%8A%E4%B8%AD%E8%B5%84%E4%BC%81%E4%B8%9A&rankType=1"
+        },
+        {
+          "title": "塞尔维亚全国哀悼三天",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718384026360221220/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718384026360221220%22%2C%22hot_board_impr_id%22%3A%22202612130011108AB3D1C05F94F9F97CC2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E8%87%B414%E5%90%8D%E4%B8%AD%E5%9B%BD%E5%85%AC%E6%B0%91%E7%95%99%E9%99%A2%E6%B2%BB%E7%96%97%22%7D&rank=&style_id=40132&topic_id=7718384026360221220"
+          "url": "https://www.toutiao.com/trending/7716844462827376170/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716844462827376170%22%2C%22hot_board_impr_id%22%3A%2220261213080432D4110E7EFF7C95962DEE%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E5%85%A8%E5%9B%BD%E5%93%80%E6%82%BC%E4%B8%89%E5%A4%A9%22%7D&rank=&style_id=40132&topic_id=7716844462827376170"
         },
         {
-          "title": "20余名中企员工在塞军工厂爆炸中受伤",
+          "title": "武契奇称军工厂爆炸事件存疑",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718428390415404585/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718428390415404585%22%2C%22hot_board_impr_id%22%3A%22202612130011108AB3D1C05F94F9F97CC2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2220%E4%BD%99%E5%90%8D%E4%B8%AD%E4%BC%81%E5%91%98%E5%B7%A5%E5%9C%A8%E5%A1%9E%E5%86%9B%E5%B7%A5%E5%8E%82%E7%88%86%E7%82%B8%E4%B8%AD%E5%8F%97%E4%BC%A4%22%7D&rank=&style_id=40132&topic_id=7718428390415404585"
-        },
-        {
-          "title": "军工厂爆炸造成逾千人死伤 塞尔维亚取消总统竞选活动",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDVIQAE30534A4SC.html"
+          "url": "https://www.toutiao.com/trending/7718551140757032474/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718551140757032474%22%2C%22hot_board_impr_id%22%3A%2220261213080432D4110E7EFF7C95962DEE%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%A6%E5%A5%91%E5%A5%87%E7%A7%B0%E5%86%9B%E5%B7%A5%E5%8E%82%E7%88%86%E7%82%B8%E4%BA%8B%E4%BB%B6%E5%AD%98%E7%96%91%22%7D&rank=&style_id=40132&topic_id=7718551140757032474"
         }
       ],
       "insufficient": false,
       "tags": [
-        "海外安全",
-        "地缘",
-        "突发事件"
+        "突发事件",
+        "地缘"
       ]
     },
     {
-      "topic": "GPT-6.3 Astra发布引发技术圈集中讨论",
-      "category": "科技/AI",
-      "overview": "GPT-6.3 Astra在多个平台同步登上热榜，被描述为审美在线、额度上涨、解锁音频理解，V2EX与Hacker News、Product Hunt均有集中讨论，36氪称其“深夜掀桌”。",
-      "why": "头部模型迭代直接影响开发者工具选择与AI应用成本结构，是技术生态的风向标。",
-      "implication": "模型能力与配额变化可能重塑国内外模型竞争叙事；实际性能与差距判断多为社区观点，需核验原文与实测。",
-      "next": "关注官方评测、开发者实测反馈及国内模型的应对节奏。",
-      "sources": [
-        {
-          "title": "GPT-6.3 Astra 这一波 直接真正拉开了与国模的差距",
-          "source": "V2EX 热榜",
-          "url": "https://www.v2ex.com/t/1264108"
-        },
-        {
-          "title": "GPT-6.3 Astra 发布，全面升级",
-          "source": "V2EX 热榜",
-          "url": "https://www.v2ex.com/t/1264041"
-        },
-        {
-          "title": "刚刚，GPT-6.3 Astra 深夜掀桌！审美在线、额度爆涨，网友：该叫 GPT-7",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4108553687549700"
-        },
-        {
-          "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375291"
-        },
-        {
-          "title": "刚刚，GPT-6.3 Astra 深夜掀桌！审美在线、额度爆涨，网友：该叫 GPT-7",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4108553687549700"
-        },
-        {
-          "title": "GPT-6.3 Astra",
-          "source": "Hacker News",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-          "original": {
-            "title": "STAT+: Beam Therapeutics’ CRISPR therapy for sickle cell disease post strong results",
-            "source": "自然学科/药物 / 药理 / 医疗",
-            "url": "https://www.statnews.com/2026/12/12/beam-therapeutics-crispr-therapy-sickle-cell-disease/?utm_campaign=rss"
-          }
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "大模型",
-        "AI竞争"
-      ]
-    },
-    {
-      "topic": "AI冲击就业结构与密码安全",
-      "category": "科技/AI",
-      "overview": "36氪报道年轻岗位缩水19%、雇主更想要“能像资深员工一样工作的新人”；京报网等讨论AI威胁传统密码、互联网是否需提前换“锁”。",
-      "why": "一端是就业市场的结构性变化，一端是基础安全体系的潜在风险，均具广泛外溢性。",
-      "implication": "入门级岗位竞争加剧、技能门槛上移；密码体系应对方案尚在讨论阶段，现有材料不足，需核验原文。",
-      "next": "关注后续就业数据、企业招聘口径变化及密码迁移的官方技术路线。",
-      "sources": [
-        {
-          "title": "年轻岗位缩水19%，AI时代雇主只想要“能像资深员工一样工作的新人”",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4069716460000134"
-        },
-        {
-          "title": "年轻岗位缩水19%，AI时代雇主只想要“能像资深员工一样工作的新人”",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4069716460000134"
-        },
-        {
-          "title": "一问到底丨AI威胁传统密码 互联网需提前换“锁”？ - 京报网",
-          "source": "自然学科/计算机 / 互联网 / 软件",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9rWi1WOXV3Rkd2WGY5OEwxNC1JelRVUXZyd0RmOHBGN1AySFhLNVNTc3hnRHFYaWtDT09JRlZzcXg3VDJycWd5eHY3LUFFclhaUjhnaXhZWlpWUzUwZVk0enNBV05nS1doNzNFTHlRajYtUQ?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "就业",
-        "网络安全"
-      ]
-    },
-    {
-      "topic": "民航充电宝新规征求意见：机上禁用、禁托运",
-      "category": "社会/民生",
-      "overview": "中国民航局就旅客携带充电宝乘机规定公开征求意见，拟规定不得在机上使用充电宝、严禁在托运行李中携带，相关话题登上热搜第一并带出“充电宝新国标”讨论。",
-      "why": "涉及所有航空旅客的日常出行规则，且与锂电池安全风险直接相关。",
-      "implication": "若落地将改变旅客机上充电习惯，并可能推动充电宝产品标准调整；正式条款以最终发布为准。",
-      "next": "关注征求意见截止后的正式规定文本与生效时间。",
-      "sources": [
-        {
-          "title": "坐飞机带充电宝要求再升级",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7"
-        },
-        {
-          "title": "充电宝 新国标",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%85%85%E7%94%B5%E5%AE%9D%20%E6%96%B0%E5%9B%BD%E6%A0%87"
-        },
-        {
-          "title": "中国民航局拟规定：不得在机上使用充电宝，严禁在托运行李中携带。 中国民航局在征求有关单位意见的基础上，形成了《中国民航局关于旅客携带充电宝乘机的规定（征求意见稿）》，现向社会公开征求意见。征求意见指出： 一、充电宝只能在手提行李中携带或随身",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1304739.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "民航",
-        "公共安全"
-      ]
-    },
-    {
-      "topic": "华为今年营收有望首破万亿元",
-      "category": "财经/市场",
-      "overview": "IT之家等报道华为今年营收有望首次突破万亿元、创历史最高值，徐直军称昇腾发货已超百万；知乎热榜讨论其发展迅速的原因。",
-      "why": "万亿营收是国产科技企业规模的标志性节点，也反映算力与终端业务的恢复力度。",
-      "implication": "国产算力供应链景气度获侧面印证；具体财务数据仍待官方年报确认，现有材料不足，需核验原文。",
-      "next": "关注华为官方年度业绩披露与昇腾生态进展。",
-      "sources": [
-        {
-          "title": "如何看待华为今年营收有望首次突破万亿元，为何这几年华为发展如此迅速?",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2115033746873247321"
-        },
-        {
-          "title": "历史最高值！华为今年营收有望首破万亿元，徐直军称昇腾发货已超百万",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1040831.htm"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "华为",
-        "算力"
-      ]
-    },
-    {
-      "topic": "国际油价单日跌超7%",
-      "category": "财经/市场",
-      "overview": "知乎热榜讨论国际油价跳水、单日跌超7%，并追问受哪些因素影响。",
-      "why": "油价大幅波动直接传导至通胀、运输成本与能源板块资产定价。",
-      "implication": "短期或缓解部分输入性成本压力，但驱动因素在给定材料中未展开，现有材料不足，需核验原文。",
-      "next": "关注后续油价走势与主要产油方表态。",
-      "sources": [
-        {
-          "title": "国际油价跳水，单日跌超 7%，受哪些因素影响？哪些信息值得关注？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114861969903769230"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "能源",
-        "大宗商品"
-      ]
-    },
-    {
-      "topic": "G20峰会前瞻：中国声音受关注",
+      "topic": "G20 峰会前瞻与中国声音",
       "category": "国际/时政",
-      "overview": "腾讯新闻与百度热搜均聚焦习近平主席赴美出席二十国集团领导人峰会的前瞻，主题为世界期待中国声音、“G20时间”的中国声音。",
-      "why": "G20是多边经济治理的主要平台，中方表态关系全球贸易与宏观政策协调预期。",
-      "implication": "峰会期间的双边互动与议题设置可能影响外部经贸环境；具体成果须以官方发布为准。",
-      "next": "关注峰会期间中方发言与双边会晤安排。",
+      "overview": "百度热搜与腾讯新闻聚焦“G20 时间”的中国声音及习近平主席赴美出席二十国集团领导人峰会前瞻，另有报道称特朗普将在迈阿密设晚宴招待。",
+      "why": "G20 是年内重要多边外交场合，中美互动安排受到高度关注。",
+      "implication": "舆论预期集中在多边场合的中方表态与双边接触；具体议程与成果，现有材料不足，需核验原文。",
+      "next": "关注峰会期间的双边会晤安排、联合声明措辞及经贸议题进展。",
       "sources": [
         {
           "title": "聚焦发展 “G20时间”的中国声音",
@@ -275,26 +148,171 @@
           "title": "G20峰会在即，世界期待中国声音",
           "source": "腾讯新闻热搜",
           "url": "https://view.inews.qq.com/a/20261212V0DK4800"
+        },
+        {
+          "title": "白宫：特朗普下周二晚设宴款待习近平 - 联合早报",
+          "source": "社会学科/时政 / 要闻",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5LMWljQWNQY0NxTmtPbk9qLS1JTlVtRFd3OWFtNjRSTkRtdnh4bkRVQkExbmhMTmE2UlJ2YXByc2NyT24zOGVpaERuQm5aRWg0UTBSYzUtT1VROEdITmstODlic0NhQTNxVFdr?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
         "多边外交",
-        "G20"
+        "中美关系"
       ]
     },
     {
-      "topic": "“莎头”首夺WTT总决赛混双冠军",
-      "category": "文娱/体育",
-      "overview": "王楚钦/孙颖莎在WTT总决赛混双决赛连扳3局逆转，首夺该项冠军，赛后冠军奖杯自拍与颁奖画面在多平台刷屏。",
-      "why": "国乒核心组合的夺冠兼具竞技与高关注度传播效应，是当日体育领域最热话题。",
-      "implication": "巩固组合在混双项目上的竞争位置，带动赛事关注度；对后续赛程影响需以赛程信息为准。",
-      "next": "关注后续国际赛事参赛安排与组合状态。",
+      "topic": "民航拟禁止机上使用充电宝与新国标",
+      "category": "社会/民生",
+      "overview": "“坐飞机带充电宝要求再升级”“充电宝新国标”同时登上微博与百度热搜，知乎热榜讨论民航局公开征求意见拟禁止在飞机上使用充电宝。",
+      "why": "涉及航空安全与数亿旅客出行便利的直接平衡，且与充电宝产品标准联动。",
+      "implication": "监管方向趋向更严格的安全约束，可能带动充电宝产品标准与机场安检流程调整；具体实施时间与豁免范围，现有材料不足，需核验原文。",
+      "next": "关注征求意见截止后的正式规定文本及新国标落地节奏。",
       "sources": [
         {
-          "title": "孙颖莎王楚钦冠军奖杯自拍",
+          "title": "坐飞机带充电宝要求再升级",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%AD%99%E9%A2%96%E8%8E%8E%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%86%A0%E5%86%9B%E5%A5%96%E6%9D%AF%E8%87%AA%E6%8B%8D"
+          "url": "https://s.weibo.com/weibo?q=%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7"
+        },
+        {
+          "title": "充电宝 新国标",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%85%85%E7%94%B5%E5%AE%9D%20%E6%96%B0%E5%9B%BD%E6%A0%87"
+        },
+        {
+          "title": "坐飞机带充电宝要求再升级",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7&sa=fyb_news"
+        },
+        {
+          "title": "民航局公开征求意见，拟禁止在飞机上使用充电宝，如何看待这项调整？安全和出行便利该如何平衡？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114768718823679989"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "航空安全",
+        "消费电子"
+      ]
+    },
+    {
+      "topic": "GPT-6.3 Astra 发布与 AI 竞争",
+      "category": "科技/AI",
+      "overview": "36 氪、V2EX、Product Hunt、极客公园等多平台集中讨论 GPT-6.3 Astra 发布，称其解锁音频理解、审美与额度提升，V2EX 讨论其与国产模型的差距。",
+      "why": "头部模型迭代直接影响开发者工具选择与 AI 应用商业化节奏。",
+      "implication": "舆论呈现“能力跃升”与“差距拉大”两种叙事；实际性能对比缺乏统一评测，现有材料不足，需核验原文。",
+      "next": "关注第三方基准评测、API 定价与国产模型的应对发布。",
+      "sources": [
+        {
+          "title": "GPT-6.3 Astra 这一波 直接真正拉开了与国模的差距",
+          "source": "V2EX 热榜",
+          "url": "https://www.v2ex.com/t/1264108"
+        },
+        {
+          "title": "GPT-6.3 Astra 到底咋样啊",
+          "source": "V2EX 热榜",
+          "url": "https://www.v2ex.com/t/1264062"
+        },
+        {
+          "title": "刚刚，GPT-6.3 Astra 深夜掀桌！审美在线、额度爆涨，网友：该叫 GPT-7",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4108553687549700"
+        },
+        {
+          "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375291"
+        },
+        {
+          "title": "GPT-6.3 Astra",
+          "source": "Product Hunt",
+          "url": "https://www.producthunt.com/products/openai"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大模型",
+        "开发者生态"
+      ]
+    },
+    {
+      "topic": "华为营收有望首破万亿与昇腾进展",
+      "category": "科技/AI",
+      "overview": "IT 之家与知乎热榜关注华为今年营收有望首次突破万亿元，徐直军称昇腾发货已超百万，另有鸿蒙电脑侧载能力开放等消息。",
+      "why": "营收里程碑与算力产品出货量是观察国产算力与终端生态的关键指标。",
+      "implication": "若数据成立，反映其在制裁环境下业务结构修复；营收口径与盈利情况，现有材料不足，需核验原文。",
+      "next": "关注年度财报正式披露、昇腾生态伙伴进展及鸿蒙 PC 策略。",
+      "sources": [
+        {
+          "title": "如何看待华为今年营收有望首次突破万亿元，为何这几年华为发展如此迅速?",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2115033746873247321"
+        },
+        {
+          "title": "历史最高值！华为今年营收有望首破万亿元，徐直军称昇腾发货已超百万",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1040831.htm"
+        },
+        {
+          "title": "消息称华为鸿蒙电脑侧载能力已开放",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041010.htm"
+        },
+        {
+          "title": "华为张熙伟：昇腾将加速原生创新，支撑下一代10T级模型预训练。 在2026昇腾开源软件大会上，华为副总裁、计算产品线总裁张熙伟表示，昇腾将加速原生创新，进一步提升软件生态易用性，围绕融合算子、并行加速、系统稳定性等方面持续构筑能力，支撑下一",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304756.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "国产算力",
+        "终端生态"
+      ]
+    },
+    {
+      "topic": "国际油价与金价大幅波动",
+      "category": "财经/市场",
+      "overview": "知乎热榜讨论国际油价单日跌超 7%，今日头条关注国际金价或将创下十多年来最大跌幅。",
+      "why": "大宗商品剧烈波动会传导至通胀、央行政策与资产配置。",
+      "implication": "市场对供需与政策预期的重新定价；具体驱动因素与后市判断，现有材料不足，需核验原文。",
+      "next": "关注 OPEC 表态、主要央行利率决议及下周通胀数据。",
+      "sources": [
+        {
+          "title": "国际油价跳水，单日跌超 7%，受哪些因素影响？哪些信息值得关注？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114861969903769230"
+        },
+        {
+          "title": "国际金价或将创下十多年来最大跌幅",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7718105694150951451/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718105694150951451%22%2C%22hot_board_impr_id%22%3A%2220261213080432D4110E7EFF7C95962DEE%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9B%BD%E9%99%85%E9%87%91%E4%BB%B7%E6%88%96%E5%B0%86%E5%88%9B%E4%B8%8B%E5%8D%81%E5%A4%9A%E5%B9%B4%E6%9D%A5%E6%9C%80%E5%A4%A7%E8%B7%8C%E5%B9%85%22%7D&rank=&style_id=40132&topic_id=7718105694150951451"
+        },
+        {
+          "title": "环球下周看点：多家央行料宣布加息，甲骨文、美光财报考验AI行情。 ①G20领导人峰会将在美国迈阿密举行；②多国央行将在下周公布利率决议，美国通胀、消费数据牵动加息预期；③美光科技料将再迎创纪录财报，投资者更关心“红包厚度”；④两部好莱坞大片",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1304755.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大宗商品",
+        "市场波动"
+      ]
+    },
+    {
+      "topic": "WTT 总决赛王楚钦/孙颖莎夺冠",
+      "category": "文娱/体育",
+      "overview": "王楚钦/孙颖莎首夺 WTT 混双冠军，决赛连扳三局逆转，相关颁奖、自拍与配合默契话题在微博、百度、快手、头条多平台上榜。",
+      "why": "国乒核心组合的赛事表现是当日体育类热度最高的话题之一。",
+      "implication": "混双组合的稳定性受到关注，为后续大赛配对提供参考；对赛程与排名的影响，现有材料不足，需核验原文。",
+      "next": "关注单打四强赛果及后续国际赛事参赛安排。",
+      "sources": [
+        {
+          "title": "王楚钦孙颖莎颁奖笑料不断",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%AD%99%E9%A2%96%E8%8E%8E%E9%A2%81%E5%A5%96%E7%AC%91%E6%96%99%E4%B8%8D%E6%96%AD"
         },
         {
           "title": "王楚钦与孙颖莎冠军自拍",
@@ -307,95 +325,105 @@
           "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%AD%99%E9%A2%96%E8%8E%8E%E6%B7%B7%E5%8F%8C%E5%A4%BA%E5%86%A0&rankType=1"
         },
         {
-          "title": "“莎头”首夺WTT总决赛混双冠军",
+          "title": "王楚钦回应与孙颖莎配合默契",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718190392105992730/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718190392105992730%22%2C%22hot_board_impr_id%22%3A%22202612130011108AB3D1C05F94F9F97CC2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E2%80%9C%E8%8E%8E%E5%A4%B4%E2%80%9D%E9%A6%96%E5%A4%BAWTT%E6%80%BB%E5%86%B3%E8%B5%9B%E6%B7%B7%E5%8F%8C%E5%86%A0%E5%86%9B%22%7D&rank=&style_id=40132&topic_id=7718190392105992730"
+          "url": "https://www.toutiao.com/trending/7718550856601177638/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718550856601177638%22%2C%22hot_board_impr_id%22%3A%2220261213080432D4110E7EFF7C95962DEE%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%9B%9E%E5%BA%94%E4%B8%8E%E5%AD%99%E9%A2%96%E8%8E%8E%E9%85%8D%E5%90%88%E9%BB%98%E5%A5%91%22%7D&rank=&style_id=40132&topic_id=7718550856601177638"
         },
         {
           "title": "WTT总决赛：王楚钦/孙颖莎首夺混双冠军！决赛连扳3局逆转称王",
           "source": "腾讯新闻热搜",
           "url": "https://view.inews.qq.com/a/20261212A0FM8100"
+        },
+        {
+          "title": "孙颖莎原地起飞，孙颖莎4比1桥本帆乃香晋级总决赛女单四强，赛后邱指笑着听莎莎复盘！#香港总决赛",
+          "source": "抖音热点",
+          "url": "https://www.douyin.com/video/7718308756585690963"
         }
       ],
       "insufficient": false,
       "tags": [
         "乒乓球",
-        "WTT"
+        "赛事"
       ]
     },
     {
-      "topic": "康养水骗局被央视曝光",
-      "category": "社会/民生",
-      "overview": "百度热搜显示央视曝光康养水骗局，指向以健康概念包装的水产品营销乱象。",
-      "why": "涉老健康消费是骗局高发领域，权威媒体曝光具有警示与治理推动意义。",
-      "implication": "相关营销模式或面临监管关注；涉事主体与处理结果在给定材料中未披露，需核验原文。",
-      "next": "关注监管部门是否跟进查处及涉事企业回应。",
+      "topic": "AI 对就业与内容生产的冲击讨论",
+      "category": "科技/AI",
+      "overview": "36 氪报道年轻岗位缩水 19%、雇主更想要“能像资深员工一样工作的新人”，知乎讨论 AI 短剧低成本产出对审美与创作门槛的影响，央视曝光 AI 短剧课程骗局。",
+      "why": "AI 同时改变招聘结构与内容供给，涉及就业与创作生态两个层面。",
+      "implication": "岗位结构变化与内容供给扩张可能并行；具体就业数据口径，现有材料不足，需核验原文。",
+      "next": "关注后续就业统计、平台对 AI 生成内容的标注与治理规则。",
       "sources": [
         {
-          "title": "央视曝光康养水骗局",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A4%AE%E8%A7%86%E6%9B%9D%E5%85%89%E5%BA%B7%E5%85%BB%E6%B0%B4%E9%AA%97%E5%B1%80&sa=fyb_news"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "消费维权",
-        "养老"
-      ]
-    },
-    {
-      "topic": "侵华日军日记出版本被指大面积篡改",
-      "category": "社会/民生",
-      "overview": "腾讯新闻热搜称侵华日军日记出版本遭大面积篡改，此前松井石根日记被指篡改900多处；同期有对日本南京大屠杀问题研究专家的专访。",
-      "why": "涉及历史史料的真实性与公共记忆，容易引发学界与舆论的持续争论。",
-      "implication": "或推动对相关出版物的史料核校与讨论；篡改的具体范围与责任方在给定材料中不足，需核验原文。",
-      "next": "关注出版方回应与学界考证结论。",
-      "sources": [
-        {
-          "title": "侵华日军日记出版本遭大面积篡改，此前松井石根日记被篡改900多处",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261212A0917800"
+          "title": "AI 影视能快速产出低成本短剧，长期来看，是拉低观众审美，还是给小众创作者更低门槛的创作机会？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2104229786180645670"
         },
         {
-          "title": "专访丨让更多人了解日本侵华战争历史——访日本南京大屠杀问题研究专家笠原十九司 - 旅日侨网",
-          "source": "社会学科/国际冲突 / 地缘 / 国防",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPUDhuMmJ1bmpQNWNuTVliUUNqNGFuYnBvd1dFdUtPbGx6QmVSa0RJZEszMHFINWtUX2dJbG9WdFF0NlVkUUtreWVhd0ZPTy1Pd3BCai0tX1dXbjN5NmpjYjRpUEtQSjIyd2FKZUJ2SF9xM3MxMUY2di1qRjdGRnYzNFZPSzBjN3hDRnc?oc=5"
+          "title": "年轻岗位缩水19%，AI时代雇主只想要“能像资深员工一样工作的新人”",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4069716460000134"
+        },
+        {
+          "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375291"
+        },
+        {
+          "title": "年轻岗位缩水19%，AI时代雇主只想要“能像资深员工一样工作的新人”",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4069716460000134"
         }
       ],
       "insufficient": false,
       "tags": [
-        "历史",
-        "出版"
+        "就业",
+        "AIGC 治理"
+      ]
+    },
+    {
+      "topic": "金山软件投票同意协议终止与公司治理",
+      "category": "财经/市场",
+      "overview": "金山软件公告雷军与求伯君终止投票同意协议，知乎热榜讨论其对公司治理的实际影响。",
+      "why": "涉及主要股东表决权安排变化，关系公司控制结构与治理透明度。",
+      "implication": "可能改变股东大会表决格局；具体股权比例与影响程度，现有材料不足，需核验公告原文。",
+      "next": "关注后续权益披露、董事会构成变化及股价反应。",
+      "sources": [
+        {
+          "title": "金山软件公告雷军与求伯君终止投票同意协议，此举对公司治理有哪些实际影响？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2112238324408640253"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "公司治理",
+        "港股"
       ]
     },
     {
       "topic": "商务部约谈通用汽车等美国车企",
       "category": "财经/市场",
-      "overview": "商务部约谈通用汽车等美国车企并作出提醒，相关报道与反对美国加快推动网联汽车安全法案的立场并列出现。",
-      "why": "网联汽车数据与安全议题正成为中美经贸摩擦的新触点，牵动车企在华经营预期。",
-      "implication": "车企合规与数据安排可能面临更明确的监管要求；约谈具体内容与提醒事项现有材料不足，需核验原文。",
-      "next": "关注商务部后续表态与车企公开回应。",
+      "overview": "腾讯新闻热搜显示商务部约谈通用汽车等美国车企并作出提醒。",
+      "why": "这是中美经贸摩擦在汽车产业的具体落点，涉及外资车企在华经营预期。",
+      "implication": "监管沟通信号可能影响相关企业在华投资与合规安排；约谈具体内容与诉求，现有材料不足，需核验原文。",
+      "next": "关注商务部后续表态及涉事企业回应。",
       "sources": [
         {
           "title": "商务部约谈通用汽车等美国车企，作出一个提醒",
           "source": "腾讯新闻热搜",
           "url": "https://view.inews.qq.com/a/20261212A0DV2200"
-        },
-        {
-          "title": "反对美国加快推动网联汽车安全法案 中国商务部约谈美车企 - 联合早报",
-          "source": "社会学科/时政 / 要闻",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE15M29wVXhILXdQUVhCNXZNazVvU0ZNdXdZMGZBd05FSmtGdnRoeFNmdGdUTEdsU2ZjWHdUMXl4M3ZoWlg2dFQ0U3JjTTE1cWl4ZDI5b25zZ3Mtc1dWMWtnTkhQb2JwbmJZOFVB?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "汽车",
-        "经贸"
+        "经贸摩擦",
+        "汽车产业"
       ]
     }
   ],
   "date": "2026-12-13",
-  "updatedAt": "2026-12-12T16:11:52.089Z",
-  "fingerprint": "f385694f43cc9e05",
+  "updatedAt": "2026-12-13T00:05:26.537Z",
+  "fingerprint": "a3cafbb20862591f",
   "stale": false
 }
