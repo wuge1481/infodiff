@@ -37,3 +37,16 @@ DeepSeek 独立接手时从 [单人维护手册](DEEPSEEK.md) 开始。先用 `n
 - **定时生成**。GitHub Actions 继续使用现有 Secrets。更换供应商需配套设置 `AI_BASE_URL`、`AI_MODEL`、`AI_API_KEY`。只改变浏览器设置不会改变全站生成任务。自定义端点缺少独立密钥时不会借用 DeepSeek 密钥。
 
 本次没有开通新的付费服务，没有把 API 凭据放入代码，也未修改部署频率。不要将任何人的会员登录信息作为 API 凭据。
+
+
+## 2026-12-13 DeepSeek 新增(Steam 模块与 AI 榜扩展)
+
+| 文件 | 内容 |
+|---|---|
+| `site/data/steam.json` | 每日生成: Steam 特价/新品/即将推出(官方免 Key 接口, 国区人民币)+ `brief`(AI 游戏简报, 引用编号防编造)+ `myGames`(需 Secrets `STEAM_ID`, 资料公开时拉取拥有游戏与官方新闻)。 |
+| `site/steam.js` | `renderSteam`: 简报 / 特价卡片网格 / 新品 / 即将推出 / 我的游戏动态。 |
+| `site/app.js` / `site/data.js` / `site/styles.css` | 发现子导航新增「🎮 游戏」入口; `checks.steam`; `.deal-grid` 卡片样式。 |
+| `site/data/airank.json` | 新增字段: 每个模型带 `company/country/flag/open/free/priceIn/priceOut/purpose/arch`; 新增 `landscape`(AI 生成的 T0-T3 全球格局, 名称归一防编造)、`benchlm`(BenchLM 聚合榜)、`epoch`(Epoch 官方 ECI CSV)。 |
+| `fetch.mjs` | `fetchSteam` / `generateGameBrief` / `fetchAiRank` 扩展; `AIRANK_VERSION` 结构版本号(变更结构 +1 强制重生成)。 |
+
+缓存版本已从 v8 升到 v9(样式与 steam.js 预缓存)。协作流程见 docs/COLLABORATION.md;Gemini 入伙模板见 docs/ONBOARD-GEMINI.md。
