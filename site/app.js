@@ -3,6 +3,7 @@ import { createLoader, readJson } from './data.js';
 import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=8';
 import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=8';
 import { renderDiscover } from './discover.js';
+import { renderSteam } from './steam.js';
 import { initAssistant } from './assistant.js';
 
 const $ = id=>document.querySelector(id);
@@ -11,10 +12,10 @@ const sections = [
   ['digest','今日解读'],['news','新闻'],['hot','热搜'],['daily','榜单'],['threads','事件脉络'],['github','发现']
 ];
 const boards = {daily:'日榜',weekly:'周榜',monthly:'月榜'};
-const tools = {github:'GitHub 项目',plugins:'DSH 插件',airank:'AI 模型',weather:'天气'};
+const tools = {github:'GitHub 项目',plugins:'DSH 插件',airank:'AI 模型',weather:'天气',steam:'游戏'};
 const renderers = {
   digest:renderBrief, daily:renderBrief, weekly:renderBrief, monthly:renderBrief, threads:renderBrief,
-  news:renderNews, weather:renderWeather, hot:renderHot, plugins:renderDiscover, github:renderDiscover, airank:renderDiscover
+  news:renderNews, weather:renderWeather, hot:renderHot, plugins:renderDiscover, github:renderDiscover, airank:renderDiscover, steam:renderSteam
 };
 const state = {
   view:'digest', date:'', query:'', category:'all', filter:'all', group:'all', sub:'all', platform:'', peek:'',
