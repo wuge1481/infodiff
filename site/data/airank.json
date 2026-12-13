@@ -18,7 +18,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "rank": 1,
@@ -36,7 +37,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "图像生成/图像编辑",
+        "arch": "扩散模型(DiT)"
       },
       {
         "rank": 1,
@@ -54,7 +56,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/多模态理解",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "rank": 1,
@@ -72,7 +75,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/多模态理解",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "rank": 1,
@@ -90,7 +94,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(稠密)"
       },
       {
         "rank": 1,
@@ -108,7 +113,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "rank": 1,
@@ -126,7 +132,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(稠密)"
       },
       {
         "rank": 2,
@@ -144,7 +151,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/多模态理解",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "rank": 2,
@@ -162,7 +170,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "rank": 2,
@@ -180,7 +189,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(稠密)"
       },
       {
         "rank": 2,
@@ -198,7 +208,8 @@
         "country": "中国",
         "flag": "🇨🇳",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(稠密)"
       },
       {
         "rank": 2,
@@ -216,7 +227,8 @@
         "country": "中国",
         "flag": "🇨🇳",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(稠密)"
       },
       {
         "rank": 3,
@@ -234,7 +246,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/多模态理解",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "rank": 3,
@@ -252,7 +265,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "rank": 4,
@@ -270,7 +284,8 @@
         "country": "中国",
         "flag": "🇨🇳",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "rank": 4,
@@ -288,7 +303,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "图像生成/图像编辑",
+        "arch": "扩散模型(DiT)"
       },
       {
         "rank": 5,
@@ -306,7 +322,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "rank": 5,
@@ -324,7 +341,8 @@
         "country": "中国",
         "flag": "🇨🇳",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "rank": 5,
@@ -342,7 +360,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(稠密)"
       },
       {
         "rank": 5,
@@ -360,7 +379,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "图像生成/图像编辑",
+        "arch": "扩散模型(DiT)"
       },
       {
         "rank": 6,
@@ -396,7 +416,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(稠密)"
       },
       {
         "rank": 10,
@@ -432,7 +453,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(稠密)"
       },
       {
         "rank": 10,
@@ -450,7 +472,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "图像生成/图像编辑",
+        "arch": "扩散模型(DiT)"
       },
       {
         "rank": 11,
@@ -562,7 +585,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "图像",
-        "arch": "扩散/原生多模态(推断)"
+        "purpose": "图像生成/图像编辑",
+        "arch": "扩散模型(DiT)"
       },
       {
         "rank": 7,
@@ -579,7 +603,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "图像",
-        "arch": "扩散/原生多模态(推断)"
+        "purpose": "图像生成/图像编辑",
+        "arch": "扩散模型(DiT)"
       },
       {
         "rank": 8,
@@ -596,7 +621,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "图像",
-        "arch": "扩散/原生多模态(推断)"
+        "purpose": "图像生成/图像编辑",
+        "arch": "扩散模型(DiT)"
       },
       {
         "rank": 13,
@@ -613,7 +639,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "图像",
-        "arch": "扩散/原生多模态(推断)"
+        "purpose": "图像生成/图像编辑",
+        "arch": "扩散模型(DiT)"
       }
     ]
   },
@@ -635,7 +662,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(稠密)"
       },
       {
         "model": "openai/gpt-6.3-astra",
@@ -650,7 +678,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "model": "google/gemini-4-neon",
@@ -665,7 +694,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/多模态理解",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "model": "openai/gpt-6.2-astra",
@@ -695,7 +725,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/多模态理解",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "model": "anthropic/claude-opus-5.5",
@@ -710,7 +741,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(稠密)"
       },
       {
         "model": "openai/gpt-6.2-sol",
@@ -755,7 +787,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "model": "anthropic/claude-sonnet-5.5",
@@ -770,7 +803,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(稠密)"
       },
       {
         "model": "google/gemini-4-hydrogen",
@@ -785,7 +819,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/多模态理解",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "model": "openai/gpt-6.1-terra",
@@ -815,7 +850,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/多模态理解",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "model": "anthropic/claude-fable-5.1",
@@ -830,7 +866,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(稠密)"
       },
       {
         "model": "minimax/minimax-m4",
@@ -860,7 +897,8 @@
         "country": "中国",
         "flag": "🇨🇳",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "model": "meta/muse-wonder",
@@ -875,7 +913,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话",
+        "arch": "自回归Transformer(MoE)"
       },
       {
         "model": "openai/gpt-6-sol",
@@ -905,7 +944,8 @@
         "country": "美国",
         "flag": "🇺🇸",
         "board": "文本",
-        "arch": "自回归Transformer(推断)"
+        "purpose": "综合对话/代码开发",
+        "arch": "自回归Transformer(稠密)"
       },
       {
         "model": "qwen/qwen4-max",
@@ -1530,10 +1570,460 @@
       }
     ]
   },
+  "benchlm": {
+    "source": "BenchLM 聚合榜",
+    "items": [
+      {
+        "rank": 1,
+        "name": "claude-fable-5-2",
+        "score": 93.3,
+        "vendor": "claude-fable-5-2",
+        "open": null,
+        "company": "claude-fable-5-2",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 2,
+        "name": "gpt-6-3-astra",
+        "score": 93.1,
+        "vendor": "gpt-6-3-astra",
+        "open": null,
+        "company": "gpt-6-3-astra",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 3,
+        "name": "gemini-4-neon",
+        "score": 92.5,
+        "vendor": "gemini-4-neon",
+        "open": null,
+        "company": "gemini-4-neon",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 4,
+        "name": "gpt-6-2-astra",
+        "score": 91.3,
+        "vendor": "gpt-6-2-astra",
+        "open": null,
+        "company": "gpt-6-2-astra",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 5,
+        "name": "gemini-4-carbon",
+        "score": 88.6,
+        "vendor": "gemini-4-carbon",
+        "open": null,
+        "company": "gemini-4-carbon",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 6,
+        "name": "gpt-6-2-sol",
+        "score": 85.5,
+        "vendor": "gpt-6-2-sol",
+        "open": null,
+        "company": "gpt-6-2-sol",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 7,
+        "name": "gpt-6-astra",
+        "score": 83.8,
+        "vendor": "gpt-6-astra",
+        "open": null,
+        "company": "gpt-6-astra",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 8,
+        "name": "claude-opus-5-5",
+        "score": 82.4,
+        "vendor": "claude-opus-5-5",
+        "open": null,
+        "company": "claude-opus-5-5",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 9,
+        "name": "gpt-6-1-sol",
+        "score": 81,
+        "vendor": "gpt-6-1-sol",
+        "open": null,
+        "company": "gpt-6-1-sol",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 10,
+        "name": "gpt-6-1-terra",
+        "score": 80.7,
+        "vendor": "gpt-6-1-terra",
+        "open": null,
+        "company": "gpt-6-1-terra",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 11,
+        "name": "gemini-4-argon",
+        "score": 79.4,
+        "vendor": "gemini-4-argon",
+        "open": null,
+        "company": "gemini-4-argon",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 12,
+        "name": "gemini-4-hydrogen",
+        "score": 79.1,
+        "vendor": "gemini-4-hydrogen",
+        "open": null,
+        "company": "gemini-4-hydrogen",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 13,
+        "name": "claude-fable-5-1",
+        "score": 78.6,
+        "vendor": "claude-fable-5-1",
+        "open": null,
+        "company": "claude-fable-5-1",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 14,
+        "name": "claude-sonnet-5-5",
+        "score": 77.5,
+        "vendor": "claude-sonnet-5-5",
+        "open": null,
+        "company": "claude-sonnet-5-5",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 15,
+        "name": "muse-wonder-full",
+        "score": 77.3,
+        "vendor": "muse-wonder-full",
+        "open": null,
+        "company": "muse-wonder-full",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 16,
+        "name": "claude-opus-5",
+        "score": 74.9,
+        "vendor": "claude-opus-5",
+        "open": null,
+        "company": "claude-opus-5",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 17,
+        "name": "claude-fable",
+        "score": 74.8,
+        "vendor": "claude-fable",
+        "open": null,
+        "company": "claude-fable",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 18,
+        "name": "gpt-6-sol",
+        "score": 73.8,
+        "vendor": "gpt-6-sol",
+        "open": null,
+        "company": "gpt-6-sol",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 19,
+        "name": "gpt-5-6-sol",
+        "score": 73.5,
+        "vendor": "gpt-5-6-sol",
+        "open": null,
+        "company": "gpt-5-6-sol",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 20,
+        "name": "step-5",
+        "score": 72.4,
+        "vendor": "step-5",
+        "open": null,
+        "company": "阶跃星辰",
+        "country": "中国",
+        "flag": "🇨🇳"
+      },
+      {
+        "rank": 21,
+        "name": "muse-wonder",
+        "score": 71.4,
+        "vendor": "muse-wonder",
+        "open": null,
+        "company": "muse-wonder",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 22,
+        "name": "amazon-ergo",
+        "score": 71.2,
+        "vendor": "amazon-ergo",
+        "open": null,
+        "company": "Amazon",
+        "country": "美国",
+        "flag": "🇺🇸"
+      },
+      {
+        "rank": 23,
+        "name": "qwen4-max",
+        "score": 70.7,
+        "vendor": "qwen4-max",
+        "open": null,
+        "company": "阿里云",
+        "country": "中国",
+        "flag": "🇨🇳"
+      },
+      {
+        "rank": 24,
+        "name": "deepseek-v4-1-flash",
+        "score": 70.7,
+        "vendor": "deepseek-v4-1-flash",
+        "open": null,
+        "company": "深度求索",
+        "country": "中国",
+        "flag": "🇨🇳"
+      },
+      {
+        "rank": 25,
+        "name": "gpt-5-5-pro",
+        "score": 70.2,
+        "vendor": "gpt-5-5-pro",
+        "open": null,
+        "company": "gpt-5-5-pro",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 26,
+        "name": "kimi-3-1-pro",
+        "score": 70.1,
+        "vendor": "kimi-3-1-pro",
+        "open": null,
+        "company": "月之暗面",
+        "country": "中国",
+        "flag": "🇨🇳"
+      },
+      {
+        "rank": 27,
+        "name": "hy4",
+        "score": 69.5,
+        "vendor": "hy4",
+        "open": null,
+        "company": "腾讯",
+        "country": "中国",
+        "flag": "🇨🇳"
+      },
+      {
+        "rank": 28,
+        "name": "gpt-5-5",
+        "score": 69.3,
+        "vendor": "gpt-5-5",
+        "open": null,
+        "company": "gpt-5-5",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 29,
+        "name": "gpt-5-4-pro",
+        "score": 68.3,
+        "vendor": "gpt-5-4-pro",
+        "open": null,
+        "company": "gpt-5-4-pro",
+        "country": "未知",
+        "flag": "🌐"
+      },
+      {
+        "rank": 30,
+        "name": "hy4-preview",
+        "score": 68.1,
+        "vendor": "hy4-preview",
+        "open": null,
+        "company": "腾讯",
+        "country": "中国",
+        "flag": "🇨🇳"
+      }
+    ]
+  },
+  "epoch": {
+    "source": "Epoch AI · ECI 能力指数",
+    "items": [
+      {
+        "rank": 1,
+        "name": "Claude Fable 5.2",
+        "eci": 172.3,
+        "company": "Anthropic",
+        "country": ""
+      },
+      {
+        "rank": 2,
+        "name": "GPT-6.2 Astra",
+        "eci": 170.8,
+        "company": "OpenAI",
+        "country": ""
+      },
+      {
+        "rank": 3,
+        "name": "Gemini 4 Neon",
+        "eci": 170.8,
+        "company": "Google DeepMind",
+        "country": ""
+      },
+      {
+        "rank": 4,
+        "name": "GPT-6 Astra",
+        "eci": 168.5,
+        "company": "OpenAI",
+        "country": ""
+      },
+      {
+        "rank": 5,
+        "name": "Gemini 4 Carbon",
+        "eci": 168.4,
+        "company": "Google DeepMind",
+        "country": ""
+      },
+      {
+        "rank": 6,
+        "name": "GPT-6.1 Sol",
+        "eci": 168,
+        "company": "OpenAI",
+        "country": ""
+      },
+      {
+        "rank": 7,
+        "name": "Claude Opus 5.5",
+        "eci": 167.9,
+        "company": "Anthropic",
+        "country": ""
+      },
+      {
+        "rank": 8,
+        "name": "GPT-6.2 Sol",
+        "eci": 167.6,
+        "company": "OpenAI",
+        "country": ""
+      },
+      {
+        "rank": 9,
+        "name": "GPT-6.1 Terra",
+        "eci": 166.8,
+        "company": "OpenAI",
+        "country": ""
+      },
+      {
+        "rank": 10,
+        "name": "Claude Fable 5.1",
+        "eci": 166.4,
+        "company": "Anthropic",
+        "country": ""
+      },
+      {
+        "rank": 11,
+        "name": "Gemini 4 Hydrogen",
+        "eci": 166.1,
+        "company": "Google DeepMind",
+        "country": ""
+      },
+      {
+        "rank": 12,
+        "name": "Gemini 4 Argon",
+        "eci": 165.9,
+        "company": "Google DeepMind",
+        "country": ""
+      },
+      {
+        "rank": 13,
+        "name": "Claude Sonnet 5.5",
+        "eci": 165.9,
+        "company": "Anthropic",
+        "country": ""
+      },
+      {
+        "rank": 14,
+        "name": "Claude Opus 5",
+        "eci": 164.2,
+        "company": "Anthropic",
+        "country": ""
+      },
+      {
+        "rank": 15,
+        "name": "Claude Fable 5",
+        "eci": 163.8,
+        "company": "Anthropic",
+        "country": ""
+      },
+      {
+        "rank": 16,
+        "name": "GPT-6 Sol",
+        "eci": 163.5,
+        "company": "OpenAI",
+        "country": ""
+      },
+      {
+        "rank": 17,
+        "name": "GPT-5.6 Sol",
+        "eci": 162.7,
+        "company": "OpenAI",
+        "country": ""
+      },
+      {
+        "rank": 18,
+        "name": "GPT-5.5 Pro",
+        "eci": 162.7,
+        "company": "OpenAI",
+        "country": ""
+      },
+      {
+        "rank": 19,
+        "name": "Muse Wonder",
+        "eci": 161.6,
+        "company": "Meta AI",
+        "country": ""
+      },
+      {
+        "rank": 20,
+        "name": "Kimi K3.1 Pro",
+        "eci": 160.9,
+        "company": "Moonshot",
+        "country": ""
+      }
+    ]
+  },
   "domains": {
-    "image": "图像生成领域目前以扩散模型为主流，Midjourney 以审美风格见长，Stable Diffusion 生态开放、可本地部署，DALL·E 与 Imagen 在语义对齐上较稳，国内可灵、通义万相等也在跟进。整体呈现闭源产品与开源权重并行、风格化与可控性各有侧重的格局。",
-    "video": "视频生成领域 Sora 展示了较长时长与场景一致性，Runway、Pika 偏向创作者工具化，可灵、即梦等国内模型在短视频场景迭代较快。当前普遍受限于时长、物理一致性与算力成本，尚未形成稳定标准。",
-    "music": "音乐生成领域 Suno、Udio 以端到端歌曲生成为代表，可输出人声与编曲，Meta 的 MusicGen 等开源模型偏重片段与可控生成。版权与训练数据争议仍是该领域的主要不确定性。"
+    "image": "图像生成领域主要由扩散模型与自回归路线构成：Stable Diffusion 系列（Stability AI）以开源生态和可微调性见长，Midjourney 以审美风格和易用性著称，OpenAI 的 DALL·E 系列与 Google 的 Imagen 侧重文本理解与指令遵循；此外 Flux 等新模型在开源社区受到关注。整体上闭源模型在提示词遵循和细节质量上较强，开源模型在定制与部署上更灵活。",
+    "video": "视频生成领域以扩散架构为主，OpenAI 的 Sora 展示了较长时长与场景一致性，Runway 的 Gen 系列和 Pika 偏向创作者工具与短片段生成，Google 的 Veo 与 Luma 的 Dream Machine 也在推进；国内可灵、即梦等亦有布局。当前共性挑战仍是时序一致性、物理合理性与可控性，生成时长和分辨率普遍有限。",
+    "music": "音乐生成领域，Suno 与 Udio 以端到端歌曲生成（含人声与编曲）较为突出，Meta 的 MusicGen 和 Google 的 MusicLM 偏研究导向、支持文本到音乐生成，Stability 的 Audio 系列也涉及音频生成。整体上人声自然度与结构可控性仍在提升，版权与训练数据合规是主要争议点。"
   },
   "landscape": {
     "tiers": [
@@ -1547,8 +2037,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 98,
-            "note": "文本榜Elo 1651遥遥领先，能力指数64，综合实力顶尖。"
+            "score": 97,
+            "note": "Elo 1651 与能力指数 64 双料顶尖，断层领跑全球。"
           },
           {
             "name": "Anthropic: Claude Fable 5.2",
@@ -1556,8 +2046,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 97,
-            "note": "能力指数65最高，Elo 1495，综合表现卓越。"
+            "score": 96,
+            "note": "能力指数 65 居首、Elo 1495 稳居前列，综合实力与 GPT 并肩。"
           },
           {
             "name": "Google: Gemini 4 Neon",
@@ -1565,8 +2055,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 95,
-            "note": "Elo 1472，能力指数62，谷歌旗舰模型。"
+            "score": 93,
+            "note": "Elo 1472、指数 62，Google 旗舰中综合表现最均衡的一款。"
           }
         ]
       },
@@ -1580,8 +2070,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 92,
-            "note": "Elo 1467，能力指数60，性能均衡。"
+            "score": 90,
+            "note": "Elo 1467、指数 60，与 Neon 形成 Google 双主力。"
           },
           {
             "name": "Anthropic: Claude Opus 5.5",
@@ -1589,17 +2079,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 90,
-            "note": "能力指数59，Elo 1377，Anthropic主力。"
-          },
-          {
-            "name": "OpenAI: GPT-6.1 Sol",
-            "company": "OpenAI",
-            "country": "美国",
-            "flag": "🇺🇸",
-            "open": false,
             "score": 88,
-            "note": "Elo 1410，能力指数55，OpenAI次旗舰。"
+            "note": "指数 59 支撑其顶级定位，Elo 1377 略低于同门 Fable。"
           },
           {
             "name": "Google: Gemini 4 Hydrogen",
@@ -1607,17 +2088,17 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 87,
-            "note": "Elo 1445，能力指数54，谷歌中坚。"
+            "score": 85,
+            "note": "Elo 1445、指数 54，Google 中坚主力之一。"
           },
           {
-            "name": "Anthropic: Claude Sonnet 5.5",
-            "company": "Anthropic",
+            "name": "OpenAI: GPT-6.1 Sol",
+            "company": "OpenAI",
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 86,
-            "note": "Elo 1367，能力指数55，性价比之选。"
+            "score": 84,
+            "note": "Elo 1410、指数 55，OpenAI 上一代主力仍具顶级战力。"
           },
           {
             "name": "Meta: Muse Wonder",
@@ -1625,8 +2106,17 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 85,
-            "note": "Elo 1427，能力指数44，Meta最强闭源。"
+            "score": 82,
+            "note": "Elo 1427 为 Meta 最高，指数 44 显示能力维度仍有差距。"
+          },
+          {
+            "name": "Anthropic: Claude Sonnet 5.5",
+            "company": "Anthropic",
+            "country": "美国",
+            "flag": "🇺🇸",
+            "open": false,
+            "score": 81,
+            "note": "指数 55、Elo 1367，Anthropic 高性价比主力型号。"
           }
         ]
       },
@@ -1640,8 +2130,8 @@
             "country": "中国",
             "flag": "🇨🇳",
             "open": true,
-            "score": 82,
-            "note": "Elo 1366，开源模型，中国开源代表。"
+            "score": 76,
+            "note": "Elo 1366 领跑中国开源阵营，与闭源顶级差距持续收窄。"
           },
           {
             "name": "MoonshotAI: Kimi K3.1 Pro",
@@ -1649,8 +2139,17 @@
             "country": "中国",
             "flag": "🇨🇳",
             "open": true,
-            "score": 81,
-            "note": "Elo 1365，能力指数47，长上下文见长。"
+            "score": 75,
+            "note": "指数 47、Elo 1365，月之暗面开源旗舰逼近 GLM。"
+          },
+          {
+            "name": "MoonshotAI: Kimi K3",
+            "company": "月之暗面",
+            "country": "中国",
+            "flag": "🇨🇳",
+            "open": true,
+            "score": 73,
+            "note": "Elo 1361，Kimi 系列开源主力，长文本场景代表。"
           },
           {
             "name": "Xiaomi: MiMo-V2.6-Pro",
@@ -1658,8 +2157,8 @@
             "country": "中国",
             "flag": "🇨🇳",
             "open": true,
-            "score": 80,
-            "note": "Elo 1332，开源模型，小米生态支持。"
+            "score": 71,
+            "note": "Elo 1332，小米开源模型首次进入主力追赶梯队。"
           },
           {
             "name": "MiniMax: MiniMax M4",
@@ -1667,8 +2166,8 @@
             "country": "中国",
             "flag": "🇨🇳",
             "open": false,
-            "score": 79,
-            "note": "能力指数47，闭源模型，中国AI新锐。"
+            "score": 70,
+            "note": "能力指数 47，中国闭源阵营中能力维度表现突出。"
           },
           {
             "name": "Qwen: Qwen4 Max",
@@ -1676,17 +2175,8 @@
             "country": "中国",
             "flag": "🇨🇳",
             "open": false,
-            "score": 78,
-            "note": "能力指数43，闭源模型，阿里云旗舰。"
-          },
-          {
-            "name": "Z.ai: GLM 5.3 Flash",
-            "company": "智谱AI",
-            "country": "中国",
-            "flag": "🇨🇳",
-            "open": true,
-            "score": 77,
-            "note": "Elo 1248，轻量开源，高效推理。"
+            "score": 68,
+            "note": "指数 43，阿里云闭源旗舰，生态与落地能力见长。"
           }
         ]
       },
@@ -1700,8 +2190,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 75,
-            "note": "Elo 1408，Meta中端闭源模型。"
+            "score": 66,
+            "note": "Elo 1408，Meta 中端闭源型号，承接 Wonder 之下需求。"
           },
           {
             "name": "Meta: Muse Spark Open",
@@ -1709,26 +2199,26 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": true,
-            "score": 74,
-            "note": "Elo 1340，Meta开源模型，生态友好。"
+            "score": 60,
+            "note": "Elo 1340，Meta 开源代表，与 Muse 闭源线并行。"
           },
           {
-            "name": "Google: Nano Banana 3",
-            "company": "Google",
+            "name": "Meta: Muse Ember",
+            "company": "Meta",
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 73,
-            "note": "Elo 1369，图像生成模型，多模态能力。"
+            "score": 58,
+            "note": "Elo 1392，Meta 细分场景型号，综合分受能力指数拖累。"
           }
         ]
       }
     ],
-    "summary": "全球大模型格局呈现美国主导、中国追赶的态势。T0梯队由OpenAI、Anthropic和Google的顶尖闭源模型占据，综合实力领先。T1梯队包括美国主要厂商的次旗舰模型，竞争激烈。中国模型在T2梯队表现突出，以开源为主，逐步缩小差距。其他地区如Meta等代表在T3梯队，整体实力稍逊。"
+    "summary": "全球大模型格局仍由美国闭源巨头主导，OpenAI、Google、Anthropic 三家在文本与能力双榜上占据绝对优势，T0 与 T1 几乎被其包揽。中国阵营以开源为主力，智谱 GLM、月之暗面 Kimi、小米 MiMo、阿里 Qwen、MiniMax 在 Elo 与能力指数上稳步逼近，构成追赶主力。Meta 凭借 Muse 系列成为美国开源与闭源并行的第二梯队代表。整体呈现「美国领跑、中国开源追赶、其他地区缺位」的三层结构。"
   },
-  "summary": "文本榜前10由Google、OpenAI、Anthropic三强主导，GPT-6.3 Astra以Elo 1651居首，Claude Fable 5.2在能力指数上以65略胜一筹。图像榜前5则全部为Google的Nano Banana系列，形成明显垄断。开源模型未出现在各榜前列，闭源阵营全面领先。值得注意的变化是Google在文本与图像双线同时占据多数席位，而OpenAI与Anthropic在文本端紧咬头部。",
-  "schemaVersion": 3,
+  "summary": "文本Arena榜由OpenAI的GPT-6.3 Astra以Elo 1651领跑，Anthropic的Claude Fable 5.2（1495）与Google的Gemini 4 Neon（1472）紧随，前三名分属三家。图像Arena榜前五席位全部由Google的Nano Banana系列占据，其中Nano Banana 3（Elo 1369）居首，图像领域呈明显单家主导。能力指数方面Anthropic的Claude Fable 5.2（65）略高于GPT-6.3 Astra（64），与文本Arena排名顺序相反，显示不同评测维度下领先者存在差异。整体看闭源模型占据各榜前列，开源模型未进入给定榜单头部。",
+  "schemaVersion": 4,
   "date": "2026-12-13",
-  "updatedAt": "2026-12-13T01:27:12.330Z",
+  "updatedAt": "2026-12-13T01:34:07.777Z",
   "stale": false
 }
