@@ -14,12 +14,14 @@ function drill(t, mode) {
   const dir = mkdtempSync(join(tmpdir(), 'infodiff-drill-'));
   t.after(() => rmSync(dir, {recursive:true, force:true}));
   mkdirSync(join(dir,'site/data'), {recursive:true});
-  for (const file of ['fetch.mjs','config.mjs','archive.mjs','translation.mjs',
+  for (const file of ['fetch.mjs','config.mjs','archive.mjs','translation.mjs','steam.mjs',
     'site/data/news.json','site/data/hot.json','site/data/weather.json']) {
     copyFileSync(join(root,file), join(dir,file));
   }
   const previous = {date:'2020-01-01', items:[{topic:'历史解读'}], stale:false};
   writeFileSync(join(dir,'site/data/digest.json'), JSON.stringify(previous));
+  const rankings = {date:'2020-01-01',epoch:{items:[{name:'旧模型'}]}};
+  writeFileSync(join(dir,'site/data/airank.json'), JSON.stringify(rankings));
   const env = {DRILL:mode};
   if (mode !== 'no-key') env.DEEPSEEK_API_KEY = 'offline-test';
   const result = spawnSync(process.execPath, ['--import',fixture,'fetch.mjs'], {
@@ -34,6 +36,14 @@ function drill(t, mode) {
   assert.ok(read('site/data/meta.json').newsCount > 0, '信源中断后应保留已有新闻');
   assert.ok(read('site/data/hot.json').platforms.some(p=>p.stale && p.items.length));
   const digest = read('site/data/digest.json');
+  const ai = read('site/data/airank.json');
+  if (mode === 'no-key') {
+    assert.deepEqual(ai.text.items.map(r=>[r.priceIn,r.priceOut,r.free]),[
+      [null,null,null], [0,0,true], [0.001,0,false], [null,null,null]
+    ]);
+  } else {
+    assert.deepEqual(ai,{...rankings,stale:true},'全部榜单来源失败时保留原日期与内容');
+  }
   if (mode === 'success') {
     assert.equal(digest.items[0].topic,'模拟解读');
     assert.equal(digest.stale,false);

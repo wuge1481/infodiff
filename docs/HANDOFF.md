@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-13 · 发现页 v10
+
+从 `0c8d56e` 的 v9 继续，工作分支为 `codex/discover-v10`。发布提交及部署结果见 [协作记录 #4](https://github.com/wuge1481/infodiff/issues/4)。
+
+- 游戏页按栏目筛选，搜索覆盖全部新品、简报来源和个人动态。卡片保留封面位置，明确区分价格待定、免费和限免。AI 模型榜可切换榜单，搜索覆盖全球格局和模型标签。
+- `fetch.mjs` 调用同目录的 `steam.mjs`。特价、新品和即将推出可独立沿用上次结果，全部失败时保留原更新时间。游戏简报仅在北京时间同日且所用材料一致时复用。个人动态仍取决于 Steam 接口权限，游戏名、时长与动态会在配置成功后公开，账号和原始错误不写入新快照。
+- 运行 `node check.mjs` 复测分栏回退、价格、搜索和离线接管。用 `node serve.mjs` 访问 `#steam` 和 `#airank`，确认 v10 缓存生效后重载这两个页面，再断网重开。外部封面不进入离线缓存。手机窄屏用浏览器模拟，未验证真机安装或私人游戏库。
+
 ## 2026-12-13 · 单人维护与阅读版 v8
 
 DeepSeek 独立接手时从 [单人维护手册](DEEPSEEK.md) 开始。先用 `node check.mjs` 验证本地副本，再核对线上数据和任务记录。只有协作助手离开时，无需更换运行中的服务或重新安装看板。

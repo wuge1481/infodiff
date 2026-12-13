@@ -227,13 +227,6 @@ main>h2 {margin:22px 0 12px}
 .project h3 {display:flex;align-items:baseline;gap:12px}
 .project p+p {margin-top:8px}
 .project .actions {font-size:.9rem}
-.model {display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:14px 0;border-top:1px solid var(--line)}
-.model:first-of-type {margin-top:16px}
-.model i {flex:0 0 26px;font-style:normal;color:var(--soft);font-weight:600;text-align:right}
-.model b {flex:1 1 190px;font-weight:600;min-width:0}
-.model small {color:var(--soft);font-size:.78rem;white-space:nowrap}
-.model em { font-style: normal; font-size: 10px; color: var(--blue); background: var(--tint); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
-.model span {text-align:center;font-size:.75rem;background:var(--inset);border-radius:6px;color:var(--soft);padding:2px 8px;white-space:nowrap}
 
 /* 问答和设置 */
 .floating {position:fixed;z-index:13;right:24px;bottom:max(24px,env(safe-area-inset-bottom));display:grid;justify-items:end;gap:10px}
@@ -364,10 +357,6 @@ dialog input,dialog select,#qaInput,#qaProvider {width:100%;border-radius:9px;pa
   .day svg {width:30px}
   .day b {min-width:65px}
   .forecast p {font-size:.8rem}
-  .model {grid-template-columns:24px 1fr 44px;gap:3px 10px}
-  .model i {grid-row:span 2}
-  .model small {grid-area:2/2}
-  .model span {grid-area:1/3/3/4}
   .floating {right:14px;bottom:max(12px,env(safe-area-inset-bottom))}
   #qaPanel {right:3%;padding:14px}
   #qaQuicks {max-height:85px;overflow:auto;flex-shrink:0}
@@ -400,12 +389,111 @@ dialog input,dialog select,#qaInput,#qaProvider {width:100%;border-radius:9px;pa
   * {animation:none!important;scroll-behavior:auto!important}
 }
 
-.deal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-.deal { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); text-decoration: none; }
-.deal img { width: 100%; aspect-ratio: 460/215; object-fit: cover; background: var(--inset); }
-.deal-info { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px; }
-.deal-info b { font-size: 13px; line-height: 1.4; }
-.deal-prices { display: flex; align-items: center; gap: 8px; }
-.deal-prices .off { background: #16a34a; color: #fff; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 1px 7px; }
-.deal-prices .price { font-weight: 700; color: var(--ink); }
-.deal-prices s { color: var(--soft); font-size: 12px; }
+/* 发现 · 游戏 */
+.game-banner {
+  position:relative;isolation:isolate;overflow:hidden;border-radius:18px;padding:24px 28px;
+  background:radial-gradient(ellipse at 93% 120%,#1cbcb8,transparent 53%),linear-gradient(115deg,#19274f,#384aab 65%,#277bb8);
+  color:#fff;box-shadow:var(--shadow)
+}
+.game-banner p {margin-top:5px;color:#e4ecff;font-size:.875rem;font-variant-numeric:tabular-nums}
+.game-banner::before,.game-banner::after {content:"";position:absolute;z-index:-1;pointer-events:none}
+.game-banner::before {inset:0;background:radial-gradient(#ccfaff66 1px,transparent 1.6px) 0 0/16px 16px;mask-image:linear-gradient(100deg,transparent 36%,black 100%)}
+.game-banner::after {width:40%;height:150%;right:0;bottom:-90%;border-radius:50%;border:1px solid #d1fbff61;box-shadow:0 0 0 24px #c2edff17,0 0 0 48px #c2edff10;transform:rotate(-18deg)}
+.controller {position:absolute;right:9%;top:50%;width:120px;transform:translateY(-50%) rotate(-13deg);color:#253879;--pad:#dff8ff;filter:drop-shadow(1px 5px #94c3ec) drop-shadow(0 8px 9px #17246e55)}
+.controller svg {width:100%}
+.controller::before,.controller::after {content:"✦";position:absolute;color:#9bfff0;font-size:25px;top:26%;left:-36%}
+.controller::after {top:5%;left:110%;font-size:18px}
+.game-filters {margin-top:18px}
+.game-brief,.rank-summary {margin-top:16px;padding:0 22px}
+.game-brief>summary,.rank-summary>summary {display:flex;justify-content:flex-start;gap:9px;min-height:54px;color:var(--ink);font-size:1rem;font-weight:600}
+.game-brief>summary svg,.rank-summary>summary svg,.shelf h2 svg {color:var(--blue)}
+.game-brief>summary svg:last-child,.rank-summary>summary svg:last-child {margin-left:auto}
+.game-brief>summary:hover,.rank-summary>summary:hover {color:var(--blue)}
+.game-brief>summary small,.shelf h2 small {font-weight:400}
+.game-brief>p,.rank-summary>p {padding-bottom:16px}
+.game-brief article {padding:16px 0 10px;border-top:1px solid var(--line)}
+.game-brief h3 {font-size:1rem;margin-bottom:5px}
+.game-brief .topic-tag {margin-right:9px}
+.game-brief .sources>summary {max-width:100%}
+.shelf {margin-top:24px}
+.shelf h2 {display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.deal-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.deal {display:flex;flex-direction:column;overflow:hidden;border-radius:14px}
+.deal-cover {
+  display:grid;position:relative;place-items:center;aspect-ratio:616/353;overflow:hidden;
+  --pad:transparent;color:#e7f2ffb8;background:radial-gradient(ellipse at top right,#748dd6,transparent 65%),#324582
+}
+.deal:nth-child(3n+2) .deal-cover {background:linear-gradient(130deg,#234065,#2b9895)}
+.deal:nth-child(3n+3) .deal-cover {background:linear-gradient(130deg,#413677,#896cb2)}
+.deal-cover svg {width:26%;transform:rotate(-10deg)}
+.deal-cover img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.deal-cover img.ready {opacity:1}
+.off {position:absolute;left:9px;bottom:8px;border-radius:6px;background:#b6f7c1;color:#0a4b34;padding:1px 7px;font-weight:750;font-size:.8125rem;box-shadow:0 1px 7px #0003}
+.deal-info {display:flex;flex:1;flex-direction:column;gap:6px;padding:12px 14px}
+.deal-info b {font-size:.96rem;line-height:1.45}
+.deal-info small svg {margin-right:5px}
+.deal-prices {display:flex;align-items:center;flex-wrap:wrap;gap:2px 7px;margin-top:auto;font-variant-numeric:tabular-nums}
+.deal-prices strong {color:var(--blue);font-size:1.05rem}
+.deal-prices s {color:var(--soft);font-size:.8125rem}
+.deal-prices svg {margin-left:auto;color:var(--soft)}
+@media(hover:hover) {
+  a.deal:hover {border-color:var(--blue);box-shadow:0 6px 20px #2938931c}
+  a.deal:hover .deal-prices svg {color:var(--blue)}
+}
+@media(max-width:1080px) {.deal-grid {grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:820px) {.deal-grid {grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 发现 · 模型榜 */
+.rank-board h2 {display:flex;align-items:center;gap:10px}
+.rank-tier {padding:2px 10px;background:var(--tint);color:var(--blue);font-size:.875rem;border-radius:8px;font-variant-numeric:tabular-nums}
+.rank-board>small {display:block;margin-top:5px}
+.model {display:grid;grid-template-columns:32px minmax(0,1fr) fit-content(38%);align-items:center;gap:6px 14px;padding:16px 0;border-top:1px solid var(--line)}
+.model:first-of-type {margin-top:16px}
+.model:last-child {padding-bottom:0}
+.model.unranked .model-info {grid-column:1/3}
+.model .rank {text-align:center;background:var(--inset);color:var(--soft);border-radius:8px;font-size:.875rem;padding:3px 0}
+.model-info b,.model-info small {display:block}
+.model-info small {margin-top:3px}
+.model-note {color:var(--body);font-size:.91rem;line-height:1.65}
+.model-value {display:flex;align-items:center;gap:5px 8px;justify-content:flex-end;text-align:right;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.model-value strong {color:var(--blue)}
+.model-value span {font-size:.76rem;background:var(--inset);border-radius:6px;color:var(--body);padding:2px 8px}
+@media(max-width:680px) {
+  .subnav:has(a[href="#steam"]) {justify-content:space-between;gap:5px;margin-bottom:14px}
+  .game-banner {padding:17px 16px;border-radius:14px}
+  .game-banner p {font-size:.78rem}
+  .controller {width:min(19%,84px);right:7%}
+  .controller::before {font-size:16px;left:-24%;top:-6%}
+  .controller::after {font-size:13px}
+  .game-brief,.rank-summary {padding:0 14px;margin-top:12px}
+  .game-brief>summary,.rank-summary>summary {min-height:47px;font-size:.94rem}
+  .game-brief p,.rank-summary>p {font-size:.91rem}
+  .game-filters {margin-top:14px}
+  .game-filters .chip,.rank-filters .chip {min-height:36px;padding-inline:8px}
+  .shelf {margin-top:18px}
+  .shelf h2 {margin-bottom:10px;font-size:1.05rem}
+  .deal-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .deal {border-radius:12px}
+  .deal-info {padding:8px 10px;gap:5px}
+  .deal-info b {font-size:.875rem}
+  .deal-prices strong {font-size:.95rem}
+  .deal-prices s,.deal-info small {font-size:.75rem}
+  .off {left:6px;bottom:6px;font-size:.75rem;padding-inline:6px}
+  .rank-board {margin-top:12px;padding:14px}
+  .rank-board h2 {font-size:1.03rem}
+  .model {grid-template-columns:25px minmax(0,1fr);gap:6px 9px;padding:13px 0;align-items:start}
+  .model .rank {font-size:.77rem;padding:2px 0}
+  .model-info b {font-size:.94rem}
+  .model-note {font-size:.86rem}
+  .model-value {grid-column:2;justify-content:flex-start;text-align:left;font-size:.86rem}
+  .unranked .model-value {grid-column:1/3}
+  .model-value span {padding:1px 6px}
+}
+@media(max-width:360px) {
+  .subnav:has(a[href="#steam"]) a {font-size:.78rem}
+  .controller {right:5%;width:17%;top:38%}
+  .game-banner p {font-size:.74rem}
+  .game-filters .chip,.rank-filters .chip {padding-inline:7px}
+  .deal-prices {column-gap:5px}
+  .deal-info {padding:8px}
+}

@@ -6,6 +6,7 @@
 // ============================================================
 import { beijingDate, boardDateAt, precedingDay, belongsTo, selectSnapshot } from "./archive.mjs";
 import { applyTranslation } from "./translation.mjs";
+import { fetchSteam } from "./steam.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync } from "node:fs";
@@ -1478,6 +1479,17 @@ function vendorMeta(vendor) {
   return { company: v.split(":")[0] || "未知", country: "未知", flag: "🌐" };
 }
 
+function pricePerMillion(raw) {
+  if (typeof raw !== "number" && (typeof raw !== "string" || !raw.trim())) return null;
+  const price = Number(raw) * 1e6;
+  return Number.isFinite(price) && price >= 0 ? Number(price.toPrecision(8)) : null;
+}
+
+function hasRankings(data) {
+  return ["text","image","video","music","intelligence","livebench","benchlm","epoch"]
+    .some(key => data?.[key]?.items?.length);
+}
+
 async function fetchAiRank() {
   const out = { text: null, image: null, video: null, music: null, intelligence: null, livebench: null, benchlm: null, epoch: null, domains: null, landscape: null, summary: "" };
   // 1) OpenRouter: 一次请求拿 Arena 文本/图像榜 + Artificial Analysis 指数 + 开闭源
@@ -1496,9 +1508,9 @@ async function fetchAiRank() {
       const open = !!m.is_open_weight || !!m.hugging_face_id;
       const meta = metaOf(vendor);
       const pr = m.pricing || {};
-      const priceIn = pr.prompt != null && Number.isFinite(parseFloat(pr.prompt)) ? +(parseFloat(pr.prompt) * 1e6).toFixed(2) : null;
-      const priceOut = pr.completion != null && Number.isFinite(parseFloat(pr.completion)) ? +(parseFloat(pr.completion) * 1e6).toFixed(2) : null;
-      const free = priceIn === 0 && priceOut === 0;
+      const priceIn = pricePerMillion(pr.prompt);
+      const priceOut = pricePerMillion(pr.completion);
+      const free = priceIn > 0 || priceOut > 0 ? false : priceIn === 0 && priceOut === 0 ? true : null;
       const intIdx = m.benchmarks && m.benchmarks.artificial_analysis ? m.benchmarks.artificial_analysis.intelligence_index : null;
       if (intIdx != null && intIdx > 0) {
         intRows.push({ model: m.id, name: m.name || m.id, vendor, intelligence: intIdx, open, free, priceIn, priceOut, ...meta });
@@ -1633,6 +1645,9 @@ async function fetchAiRank() {
     warn(`AI榜 Epoch 抓取失败: ${e.message}`);
   }
 
+  // 各来源分别容错，全部失败时保留上次的有效榜单，跳过空材料的模型调用。
+  if (!hasRankings(out)) throw new Error("本轮没有可用的模型榜单");
+
   // 4) 功能/架构标签: AI 给每个上榜模型打 purpose(用途)与 arch(实现架构)
   try {
     const tagPool = [...(out.text?.items || []).slice(0, 20).map((r) => ({ name: r.name, company: r.company, board: "文本" })),
@@ -1747,116 +1762,6 @@ async function fetchAiRank() {
     out.summary = "";
   }
   return out;
-}
-
-// ---------------- Steam 游戏 ----------------
-async function fetchSteam() {
-  const out = { updatedAt: null, specials: [], newReleases: [], comingSoon: [], myGames: null, brief: null, note: "" };
-  try {
-    const j = JSON.parse(await fetchText("https://store.steampowered.com/api/featuredcategories/?cc=cn&l=schinese", {
-      timeoutMs: 30000,
-      headers: { "User-Agent": "infodiff" },
-    }));
-    const mapItem = (it) => ({
-      name: String(it.name || "").slice(0, 80),
-      appid: it.id,
-      url: `https://store.steampowered.com/app/${it.id}/`,
-      discount: it.discount_percent != null ? it.discount_percent : null,
-      price: it.final_price != null ? +(it.final_price / 100).toFixed(2) : null,
-      original: it.original_price != null ? +(it.original_price / 100).toFixed(2) : null,
-      release: it.release_date ? String(it.release_date).slice(0, 80) : "",
-      image: String(it.large_capsule_image || it.capsule_image || ""),
-    });
-    out.specials = (j.specials?.items || []).slice(0, 30).map(mapItem);
-    out.newReleases = (j.new_releases?.items || []).slice(0, 20).map(mapItem);
-    out.comingSoon = (j.coming_soon?.items || []).slice(0, 20).map(mapItem);
-  } catch (e) {
-    warn(`Steam 特价抓取失败: ${e.message}`);
-  }
-  const steamId = String(process.env.STEAM_ID || "").trim();
-  if (steamId) {
-    try {
-      const owned = JSON.parse(await fetchText(
-        `https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?steamid=${encodeURIComponent(steamId)}&include_played_free_games=1&format=json`,
-        { timeoutMs: 30000 }
-      ));
-      const games = ((owned.response && owned.response.games) || [])
-        .sort((a, b) => (b.playtime_forever || 0) - (a.playtime_forever || 0))
-        .slice(0, 10);
-      const withNews = [];
-      for (const g of games) {
-        let name = String(g.appid);
-        try {
-          const d = JSON.parse(await fetchText(`https://store.steampowered.com/api/appdetails?appids=${g.appid}&filters=basic&cc=cn&l=schinese`, { timeoutMs: 20000 }));
-          const detail = d[String(g.appid)] && d[String(g.appid)].data;
-          if (detail && detail.name) name = String(detail.name).slice(0, 80);
-        } catch { /* 名字拿不到就用 appid */ }
-        let news = [];
-        try {
-          const n = JSON.parse(await fetchText(`https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=${g.appid}&count=3&maxlength=180`, { timeoutMs: 20000 }));
-          news = ((n.appnews && n.appnews.newsitems) || []).map((x) => ({
-            title: String(x.title).slice(0, 120),
-            url: String(x.url || `https://store.steampowered.com/news/app/${g.appid}`),
-            date: new Date(x.date * 1000).toISOString().slice(0, 10),
-          }));
-        } catch { /* 新闻拿不到就空 */ }
-        withNews.push({ appid: g.appid, name, playtime: +(g.playtime_forever / 60).toFixed(1), news });
-      }
-      out.myGames = { steamId, games: withNews };
-    } catch (e) {
-      warn(`我的游戏抓取失败: ${e.message}`);
-      out.myGames = { steamId, error: String(e.message).slice(0, 100), games: [] };
-    }
-  } else {
-    out.note = "未配置 STEAM_ID, 「我的游戏」板块暂缺(可选)";
-  }
-  out.updatedAt = new Date().toISOString();
-  return out;
-}
-
-async function generateGameBrief(newsCategories, steam) {
-  if (!aiConfig().key) return null;
-  const index = [];
-  const lines = [];
-  for (const cat of newsCategories) {
-    for (const sub of cat.subs) {
-      if (!/(游戏|电竞)/.test(sub.name)) continue;
-      for (const it of sub.items.slice(0, 6)) {
-        const id = `N${index.length + 1}`;
-        index.push({ id, title: it.title, source: `${cat.name}/${sub.name}`, url: it.url });
-        lines.push(`[${id}] ${it.title}`);
-      }
-    }
-  }
-  for (const d of (steam.specials || []).slice(0, 10)) {
-    const id = `D${index.length + 1}`;
-    index.push({ id, title: `${d.name} 折扣 ${d.discount}%`, source: "Steam 特价", url: d.url });
-    lines.push(`[${id}] Steam特价: ${d.name} -${d.discount}% ¥${d.price}(原价¥${d.original})`);
-  }
-  for (const d of (steam.newReleases || []).slice(0, 6)) {
-    const id = `D${index.length + 1}`;
-    index.push({ id, title: `Steam 新品 ${d.name}`, source: "Steam 新品", url: d.url });
-    lines.push(`[${id}] Steam新品: ${d.name}`);
-  }
-  if (lines.length < 5) return null;
-  const brief = await aiJson(
-    "你是游戏圈观察员。基于给定的游戏新闻标题与 Steam 特价/新品数据,写今日游戏简报: 3-6 条,覆盖「值得买的折扣 / 新品与即将上线 / 圈内动态与瓜」。每条: topic(一句话标题)、category(从 折扣/新品/动态/瓜 选)、overview(1-2 句人话说明,只依据给定材料,不足就写「材料有限」)、sources(引用给定编号数组,严禁编造)。输出严格 JSON。",
-    `今日数据:\n${lines.join("\n")}\n\n输出:{"summary":"游戏圈速览 1-2 句","items":[{"topic":"...","category":"折扣","overview":"...","sources":["N1","D5"]}]}`,
-    2500
-  );
-  const idxMap = new Map(index.map((x) => [x.id, x]));
-  const items = (brief.items || [])
-    .map((it) => ({
-      topic: String(it.topic || "").slice(0, 80),
-      category: String(it.category || "动态").slice(0, 10),
-      overview: String(it.overview || "").slice(0, 220),
-      sources: (Array.isArray(it.sources) ? it.sources : [])
-        .map(String).map((s) => idxMap.get(s)).filter(Boolean)
-        .slice(0, 4)
-        .map((x) => ({ title: String(x.title).slice(0, 100), source: x.source, url: x.url })),
-    }))
-    .filter((x) => x.topic && x.overview);
-  return { summary: String(brief.summary || "").slice(0, 300), items: items.slice(0, 8) };
 }
 
 // ---------------- 主流程 ----------------
@@ -2134,7 +2039,7 @@ async function main() {
       log(`AI 榜已更新 (文本 ${(ai.text && ai.text.items && ai.text.items.length) || 0}, 图像 ${(ai.image && ai.image.items && ai.image.items.length) || 0}, LiveBench ${(ai.livebench && ai.livebench.items && ai.livebench.items.length) || 0})`);
     } catch (e) {
       warn(`AI 榜抓取失败: ${e.message}`);
-      if (oldAi && oldAi.text) {
+      if (hasRankings(oldAi)) {
         oldAi.stale = true;
         writeFileSync(join(DATA_DIR, "airank.json"), JSON.stringify(oldAi, null, 2));
       }
@@ -2143,22 +2048,14 @@ async function main() {
 
   log("== Steam 游戏 ==");
   try {
-    const oldSteam = readJson("steam.json");
-    const steam = await fetchSteam();
-    if (steam.specials.length || steam.newReleases.length) {
-      if (oldSteam && oldSteam.fp === fp && oldSteam.brief) {
-        steam.brief = oldSteam.brief;
-      } else {
-        steam.brief = await generateGameBrief(categories, steam);
-      }
-      steam.fp = fp;
-      writeFileSync(join(DATA_DIR, "steam.json"), JSON.stringify(steam, null, 2));
-      log(`Steam 数据已更新 (特价 ${steam.specials.length}, 新品 ${steam.newReleases.length}, 即将推出 ${steam.comingSoon.length}, 简报 ${(steam.brief && steam.brief.items && steam.brief.items.length) || 0} 条)`);
-    } else if (oldSteam && oldSteam.specials?.length) {
-      oldSteam.stale = true;
-      writeFileSync(join(DATA_DIR, "steam.json"), JSON.stringify(oldSteam, null, 2));
-      warn("Steam 抓取为空, 沿用旧数据并标注");
-    }
+    const steam = await fetchSteam({
+      read: fetchJSON, generate: aiConfig().key ? aiJson : null,
+      steamId: String(process.env.STEAM_ID || "").trim(),
+      categories, previous: readJson("steam.json"),
+    });
+    writeFileSync(join(DATA_DIR, "steam.json"), JSON.stringify(steam, null, 2));
+    if (steam.note) warn(steam.note);
+    log(`Steam 数据已更新 (特价 ${steam.specials.length}, 新品 ${steam.newReleases.length}, 即将推出 ${steam.comingSoon.length}, 简报 ${steam.brief?.items?.length || 0} 条)`);
   } catch (e) {
     warn(`Steam 抓取失败: ${e.message}`);
   }

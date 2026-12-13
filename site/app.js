@@ -1,9 +1,9 @@
 import { icon, esc, prefs } from './ui.js';
-import { createLoader, readJson } from './data.js';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=8';
-import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=8';
-import { renderDiscover } from './discover.js';
-import { renderSteam } from './steam.js';
+import { createLoader, readJson } from './data.js?v=10';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=10';
+import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=10';
+import { renderDiscover } from './discover.js?v=10';
+import { renderSteam } from './steam.js?v=10';
 import { initAssistant } from './assistant.js';
 
 const $ = id=>document.querySelector(id);
@@ -102,7 +102,7 @@ function markMatches() {
   if (!state.query) return;
   const terms = state.query.split(/\s+/).filter(Boolean).slice(0,10);
   const pattern = new RegExp(terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gi');
-  const nodes=main.querySelectorAll('.story, .quick-row, .news-item, .block, .project, .forecast, .overview');
+  const nodes=main.querySelectorAll('.story, .quick-row, .news-item, .block, .project, .forecast, .overview, .deal, .game-brief');
   for (const root of nodes) {
     const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
     const hits=[];
@@ -196,7 +196,7 @@ function route() {
   state.date=['digest','daily'].includes(page) && /^\d{4}-\d\d-\d\d$/.test(param)?param:'';
   state.platform=page==='hot'?param:'';
   reset();
-  search.placeholder=page==='hot'?'搜索所有平台':'搜索当前板块';
+  search.placeholder=({hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型'})[state.view] || '搜索当前板块';
   closeSearch();
   window.scrollTo(0,0);
   show();
@@ -216,6 +216,10 @@ function toggleSet(set,key) {
 function storeList(key) {
   if (!prefs.set(key,JSON.stringify([...state[key]]))) notify('浏览器存储不可用，操作仅本次有效');
 }
+// 封面成功载入后再盖住占位图，断网或加载失败时保留卡片尺寸。
+main.addEventListener('load',e=>{
+  if (e.target.matches('.deal-cover img')) e.target.classList.add('ready');
+},true);
 main.addEventListener('change',e=>{
   if (e.target.id==='archive') location.hash=state.view+(e.target.value?'/'+e.target.value:'');
 });
@@ -243,7 +247,7 @@ main.addEventListener('click', async e=>{
   const button=e.target.closest('button');
   if (!button) return;
   const ds=button.dataset;
-  if ('retry' in ds) return show();
+  if ('retry' in ds) return refresh();
   if ('reset' in ds) reset();
   else if ('copy' in ds) {
     const text=copyText(current(),state);

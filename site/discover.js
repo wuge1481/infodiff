@@ -1,31 +1,74 @@
-import { esc, external, matches, stamp } from './ui.js';
+import { chip, esc, external, icon, matches, stamp } from './ui.js';
 
 const title = {github:'GitHub 热门项目',plugins:'DSH 插件榜',airank:'AI 模型榜'};
-const domains = {text:'文本综合榜',image:'图像生成榜',video:'视频生成榜',music:'音乐生成榜',intelligence:'能力指数榜',livebench:'LiveBench 综合分',benchlm:'BenchLM 综合',epoch:'Epoch 能力指数'};
+const domains = {
+  text:['文本','文本综合榜'], image:['图像','图像生成榜'], video:['视频','视频生成榜'],
+  music:['音乐','音乐生成榜'], intelligence:['能力指数','能力指数榜'],
+  livebench:['LiveBench','LiveBench 综合分'], benchlm:['BenchLM','BenchLM 综合'], epoch:['Epoch','Epoch 能力指数']
+};
 
-function models(data,query) {
-  return Object.entries(domains).map(([key,name])=>{
+// 仅展示来源提供的名次。梯队的 AI 评分和无名次的指数都放在数值栏。
+function modelRow(row,query,board) {
+  const name = row.name || row.model;
+  const metrics = [row.elo!=null && `Elo ${row.elo}`, row.overall!=null && `综合 ${row.overall}`,
+    row.score!=null && `评分 ${row.score}`, row.eci!=null && `ECI ${row.eci}`,
+    row.intelligence!=null && `指数 ${row.intelligence}`, row.winRate!=null && `胜率 ${row.winRate}%`].filter(Boolean);
+  const company = row.company || row.vendor;
+  const info = [company && name!==company && !name.startsWith(company+':') && company,
+    row.country && row.country!=='未知' && [row.flag,row.country].filter(Boolean).join(' '), row.purpose, row.arch, ...metrics.slice(1)].filter(Boolean);
+  const tags = [row.free!=null && (row.free?'免费':'付费'), row.open!=null && (row.open?'开源':'闭源')].filter(Boolean);
+  const price = value => value==null ? '—' : '$'+value;
+  const prices = row.priceIn!=null || row.priceOut!=null ? `${price(row.priceIn)} / ${price(row.priceOut)}` : '';
+  if (!matches(query,board,name,row.vendor,row.model,row.note,info,metrics,tags,prices)) return '';
+  return `<div class="model${row.rank==null?' unranked':''}">
+    ${row.rank==null?'':`<i class="rank">${esc(row.rank)}</i>`}
+    <div class="model-info"><b>${esc(name)}</b>
+      ${info.length?`<small>${esc(info.join(' · '))}</small>`:''}
+      ${row.note?`<small class="model-note">${esc(row.note)}</small>`:''}
+    </div>
+    <div class="model-value">
+      ${metrics.length?`<strong>${esc(metrics[0])}</strong>`:''}
+      ${prices?`<small>${esc(prices)}</small>`:''}
+      ${tags.map(tag=>`<span>${tag}</span>`).join('')}
+    </div></div>`;
+}
+
+function rankBoard({label,name,tier,rows,source,date,overview},query) {
+  const hasPrice = rows.some(row=>row.priceIn!=null || row.priceOut!=null);
+  const meta = [source,date,hasPrice && '输入 / 输出价格（美元／百万 token）'].filter(Boolean).join(' · ');
+  const context = [label,name,tier,source,date];
+  const body = rows.length ? rows.map(row=>modelRow(row,query,context)).join('')
+    : matches(query,context,overview) ? `<p>${esc(overview)}</p>` : '';
+  if (!body) return '';
+  return `<section class="panel block rank-board">
+    <h2>${tier?`<span class="rank-tier">${esc(tier)}</span> `:''}${esc(name)}</h2>
+    ${meta?`<small>${esc(meta)}</small>`:''}${body}</section>`;
+}
+
+function rankings(data,{group,query},empty) {
+  const boards = [];
+  const validRows = items => Array.isArray(items) ? items.filter(row=>typeof (row?.name || row?.model)==='string') : [];
+  for (const tier of Array.isArray(data.landscape?.tiers) ? data.landscape.tiers : []) {
+    const rows = validRows(tier?.models);
+    if (rows.length) boards.push({key:'landscape',label:'全球格局',name:tier.name || '全球格局',
+      tier:tier.tier,rows,source:'全球格局 · AI 综合评估'});
+  }
+  for (const [key,[label,name]] of Object.entries(domains)) {
     const board = data[key];
-    if (!board?.items?.length) {
-      const text = data.domains?.[key];
-      return text && matches(query,name,text) ? `<section class="panel block">
-        <h2>${name} · 领域概览</h2><p>${esc(text)}</p><small>AI 整理，仅供参考</small></section>` : '';
-    }
-    const rows = board.items.filter(r=>matches(query,name,r.name,r.vendor,r.model,board.source));
-    if (!rows.length) return '';
-    return `<section class="panel block"><h2>${name}</h2>
-      <small>${esc(board.source)} ${esc(board.date)}</small>
-      ${rows.map(r=>{
-        const metrics = [r.elo!=null && `Elo ${r.elo}`, r.winRate!=null && `胜率 ${r.winRate}%`,
-          r.intelligence!=null && `指数 ${r.intelligence}`, r.overall!=null && `综合 ${r.overall}`, r.score!=null && `分数 ${r.score}`, r.eci!=null && `ECI ${r.eci}`].filter(Boolean);
-        return `<div class="model"><i>${esc(r.rank)}</i><b>${r.flag?esc(r.flag)+' ':''}${esc(r.name||r.model)}</b>
-          <small>${esc(metrics.join(' · '))}</small>
-          ${r.company?`<small>${esc(r.company)} · ${esc(r.country||'')}</small>`:""}
-          ${r.purpose?`<em>${esc(r.purpose)}</em>`:""}${r.arch?`<em>${esc(r.arch)}</em>`:""}
-          ${r.free!=null?`<span>${r.free?'免费':'付费'}${r.priceIn!=null?` ${r.priceIn}/${r.priceOut}`:""}</span>`:""}
-          <span>${r.open==null?'未知':r.open?'开源':'闭源'}</span></div>`;
-      }).join('')}</section>`;
-  }).join('');
+    const rows = validRows(board?.items);
+    if (rows.length) boards.push({key,label,name,rows,source:board.source,date:board.date});
+    else if (data.domains?.[key]) boards.push({key,label,name:name+' · 领域概览',rows,
+      overview:data.domains[key],source:'AI 整理，仅供参考'});
+  }
+  if (!boards.length) return empty('暂无模型榜单，请稍后再试。');
+  const groups = new Map([['all','全部'],...boards.map(b=>[b.key,b.label])]);
+  const current = groups.has(group) ? group : 'all';
+  const filters = Array.from(groups,([key,label])=>chip('group',key,label,key===current)).join('');
+  const summary = current==='all' ? data.summary : current==='landscape' ? data.landscape?.summary : '';
+  const cards = boards.filter(b=>current==='all'||b.key===current).map(b=>rankBoard(b,query)).join('');
+  return `<div class="chips rank-filters" role="group" aria-label="选择模型榜单">${filters}</div>
+    ${!query && summary ? `<details class="rank-summary panel"><summary>${current==='all'?'榜单速览':'全球格局概览'} ${icon('down',16)}</summary><p>${esc(summary)}</p></details>`:''}
+    ${cards||empty()}`;
 }
 function projects(data,query,plugins) {
   const headings = {T1:'第一梯队',T2:'第二梯队',T3:'值得关注'};
@@ -51,16 +94,6 @@ function projects(data,query,plugins) {
     return cards ? `${group?`<h2>${headings[group]}</h2>`:''}<div class="project-grid">${cards}</div>`:'';
   }).join('');
 }
-function landscapeHtml(data) {
-  if (!data.landscape?.tiers?.length) return '';
-  const tiers = data.landscape.tiers.map(t => `
-    <section class="panel block"><h2>${esc(t.tier)} · ${esc(t.name)}</h2>
-    ${t.models.map(m => `<div class="model"><i>${esc(m.score)}</i><b>${m.flag?esc(m.flag)+' ':''}${esc(m.name)}</b>
-      <small>${esc(m.company||'')} · ${esc(m.country||'')}</small>
-      ${m.note?`<small>${esc(m.note)}</small>`:""}
-      <span>${m.open?'开源':'闭源'}</span></div>`).join('')}</section>`).join('');
-  return `<section class="panel block"><h2>🗺️ 全球格局</h2>${data.landscape.summary?`<p>${esc(data.landscape.summary)}</p>`:""}</section>` + tiers;
-}
 function renderDiscover(data,state,empty) {
   const {view,query} = state;
   const notes = {
@@ -68,10 +101,10 @@ function renderDiscover(data,state,empty) {
     airank:'保留各数据源的原始名次，不同榜单的分数不可直接比较。',
     plugins:`目录收录 ${data.total} 个插件。热度按社区星数 60% 与 npm 月下载量 40% 加权计算，均速考虑了发布时间。`
   };
-  const cards = view==='airank'? landscapeHtml(data)+models(data,query):projects(data,query,view==='plugins');
+  const cards = view==='airank'? rankings(data,state,empty):projects(data,query,view==='plugins');
   return `<h1>${title[view]}</h1>
     <p class="note">${esc(notes[view])}　${esc(stamp(data.updatedAt))} ${data.stale?'· 沿用旧版':''}</p>
-    ${!query && data.summary?`<p class="panel block">${esc(data.summary)}</p>`:''}
+    ${view!=='airank' && !query && data.summary?`<p class="panel block">${esc(data.summary)}</p>`:''}
     ${cards||empty()}`;
 }
 
