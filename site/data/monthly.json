@@ -1,36 +1,46 @@
 {
-  "summary": "本月信息总榜由重大公共安全事件、中央经济政策定调、AI与密码学安全冲击、外交与国防表态、社会民生治理等多条主线交织构成。南京大屠杀死难者国家公祭日、沈海高速隧道火灾、中央经济工作会议与G20行程等事件热度与重要性居前，AI巨头关于加密算法缺陷的联合声明及模型竞争持续升温，成为贯穿全月的科技焦点。",
+  "summary": "本月信息主线集中在三方面：一是中央经济工作会议及政治局会议定调2027年经济工作，稳增长、扩内需、财政货币政策与消费税调整密集落地；二是甘肃会宁地震、沈海高速隧道火灾、南京大屠杀死难者国家公祭日等重大社会与安全事件；三是AI领域竞争与安全争议同步升温，OpenAI、Anthropic称发现加密算法缺陷，GPT-6.3 Astra、DeepSeek新模型密集发布，字节跳动全面押注AI。此外，习近平赴美出席G20峰会、美联储加息、塞尔维亚军工厂爆炸等国际事件亦受高度关注。",
   "items": [
     {
-      "topic": "第十三个南京大屠杀死难者国家公祭日举行",
+      "topic": "甘肃会宁5.8级地震致62人遇难",
       "importance": 95,
       "category": "社会/民生",
-      "overview": "12月13日南京举行南京大屠杀死难者国家公祭仪式，纪念馆下半旗，南京为30余万遇难同胞致哀，防空警报响彻全城；报道称幸存者仅剩19人，中日韩民间人士共同发声。",
-      "why": "国家公祭日是最高规格的历史记忆与和平教育仪式，涉及历史认知与民族情感。",
-      "implication": "幸存者人数持续减少，历史记忆传承压力上升；中日韩民间共同发声显示历史议题仍是区域关系敏感面。",
-      "next": "关注幸存者口述史保存、相关纪念活动后续安排及中日韩民间交流动向。",
+      "overview": "甘肃白银市会宁县发生5.8级地震，已致62人遇难、百余人受伤，习近平作出重要指示，中国地震局启动四级应急响应，第二轮排查搜救完成、搜救任务基本结束。",
+      "why": "重大自然灾害造成大量人员伤亡，是本月最严重的社会安全事件之一。",
+      "implication": "将推动地震预警、农村房屋抗震与应急响应体系的检视，救援与灾后安置成为短期焦点。",
+      "next": "关注伤亡与失联人数最终核定、灾后重建安排及抗震设防标准调整。",
       "sources": [
         {
-          "title": "坐飞机带充电宝要求再升级",
+          "title": "国际社会期待G20峰会中国声音",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7"
+          "url": "https://s.weibo.com/weibo?q=%E5%9B%BD%E9%99%85%E7%A4%BE%E4%BC%9A%E6%9C%9F%E5%BE%85G20%E5%B3%B0%E4%BC%9A%E4%B8%AD%E5%9B%BD%E5%A3%B0%E9%9F%B3"
         },
         {
-          "title": "塞尔维亚爆炸军工厂卷入俄乌战局",
+          "title": "多家跨界车企退出造车",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%86%9B%E5%B7%A5%E5%8E%82%E5%8D%B7%E5%85%A5%E4%BF%84%E4%B9%8C%E6%88%98%E5%B1%80&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%A4%9A%E5%AE%B6%E8%B7%A8%E7%95%8C%E8%BD%A6%E4%BC%81%E9%80%80%E5%87%BA%E9%80%A0%E8%BD%A6&sa=fyb_news"
         },
         {
-          "title": "民航局公开征求意见，拟禁止在飞机上使用充电宝，如何看待这项调整？安全和出行便利该如何平衡？",
+          "title": "如何评价 Deepseek V4.1-Flash-1214？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114768718823679989"
+          "url": "https://www.zhihu.com/question/2115879674416981763",
+          "original": {
+            "title": "DeepSeek-v4.1-Flash-1214",
+            "source": "自然学科/计算机 / 互联网 / 软件",
+            "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+          }
+        },
+        {
+          "title": "G20峰会在即世界期待中国声音",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=G20%E5%B3%B0%E4%BC%9A%E5%9C%A8%E5%8D%B3%E4%B8%96%E7%95%8C%E6%9C%9F%E5%BE%85%E4%B8%AD%E5%9B%BD%E5%A3%B0%E9%9F%B3&rankType=1"
         }
       ],
       "insufficient": false,
       "tags": [
-        "国家公祭日",
-        "历史记忆",
-        "南京"
+        "地震",
+        "自然灾害",
+        "应急救援"
       ],
       "rank": 1,
       "tier": "S"
@@ -39,25 +49,30 @@
       "topic": "沈海高速宁德福鼎隧道火灾致26人死亡",
       "importance": 95,
       "category": "社会/民生",
-      "overview": "沈海高速宁德福鼎段一隧道内发生交通事故并起火，已致26人死亡；货车司机在车头撤离后留下起火挂车，目前已被控制，现场监控画面曝光，亲历大巴司机发声。",
-      "why": "单起事故造成26人死亡，属特别重大伤亡，直接暴露隧道交通与危化品运输安全短板。",
-      "implication": "隧道火灾逃生、货车装载与应急处置机制将面临追责与整改压力，公众对交通安全的关注度显著上升。",
-      "next": "关注事故调查结论、责任认定及隧道安全设施与运输监管的整改措施。",
+      "overview": "沈海高速宁德福鼎段一隧道内发生交通事故并起火，货车车轮起火引燃车载编织袋产生大量浓烟，事故造成26人死亡，涉事货车司机已被控制。",
+      "why": "隧道火灾致死人数高，暴露隧道事故处置与逃生救援短板。",
+      "implication": "将引发对隧道消防设施、危化与货运车辆管控、事故应急疏散的全面排查。",
+      "next": "关注事故调查结论、责任认定及全国隧道安全专项整治。",
       "sources": [
         {
-          "title": "坐飞机带充电宝要求再升级",
+          "title": "国际社会期待G20峰会中国声音",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7"
+          "url": "https://s.weibo.com/weibo?q=%E5%9B%BD%E9%99%85%E7%A4%BE%E4%BC%9A%E6%9C%9F%E5%BE%85G20%E5%B3%B0%E4%BC%9A%E4%B8%AD%E5%9B%BD%E5%A3%B0%E9%9F%B3"
         },
         {
-          "title": "塞尔维亚爆炸军工厂卷入俄乌战局",
+          "title": "多家跨界车企退出造车",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%86%9B%E5%B7%A5%E5%8E%82%E5%8D%B7%E5%85%A5%E4%BF%84%E4%B9%8C%E6%88%98%E5%B1%80&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%A4%9A%E5%AE%B6%E8%B7%A8%E7%95%8C%E8%BD%A6%E4%BC%81%E9%80%80%E5%87%BA%E9%80%A0%E8%BD%A6&sa=fyb_news"
         },
         {
-          "title": "民航局公开征求意见，拟禁止在飞机上使用充电宝，如何看待这项调整？安全和出行便利该如何平衡？",
+          "title": "如何评价 Deepseek V4.1-Flash-1214？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114768718823679989"
+          "url": "https://www.zhihu.com/question/2115879674416981763",
+          "original": {
+            "title": "DeepSeek-v4.1-Flash-1214",
+            "source": "自然学科/计算机 / 互联网 / 软件",
+            "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+          }
         },
         {
           "title": "塞尔维亚一军工厂爆炸：700多人死伤，“像电影里原子弹爆炸”",
@@ -69,166 +84,217 @@
       "tags": [
         "交通事故",
         "隧道火灾",
-        "公共安全"
+        "安全生产"
       ],
       "rank": 2,
       "tier": "S"
     },
     {
-      "topic": "中央经济工作会议与明年经济政策定调",
-      "importance": 92,
-      "category": "财经/市场",
-      "overview": "中央政治局会议与中央经济工作会议先后定调明年经济工作，强调扩大内需战略和就业优先战略，释放稳房稳股信号；国常会部署贯彻落实，财政部表示实施更加积极有效的财政政策，更加注重惠民生、促消费、增后劲。",
-      "why": "中央经济工作会议是年度最高级别经济部署，直接决定明年宏观政策取向与市场预期。",
-      "implication": "财政与货币政策组合更趋积极，扩内需、稳楼市股市与促消费成为主线，地方与部门将进入政策落地期。",
-      "next": "关注具体财政赤字安排、消费刺激细则及楼市股市配套政策的出台节奏。",
+      "topic": "第十三个南京大屠杀死难者国家公祭日",
+      "importance": 95,
+      "category": "社会/民生",
+      "overview": "12月13日南京举行南京大屠杀死难者国家公祭仪式，纪念馆下半旗，南京为30余万遇难同胞致哀，防空警报响彻全城，幸存者仅剩19人。",
+      "why": "国家级纪念活动，兼具历史记忆与对外表态意义。",
+      "implication": "强化历史记忆传承，幸存者减少使史料保存与代际传播更显紧迫。",
+      "next": "关注幸存者口述史抢救、相关纪念与教育安排。",
       "sources": [
         {
-          "title": "塞尔维亚爆炸军工厂卷入俄乌战局",
+          "title": "国际社会期待G20峰会中国声音",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%9B%BD%E9%99%85%E7%A4%BE%E4%BC%9A%E6%9C%9F%E5%BE%85G20%E5%B3%B0%E4%BC%9A%E4%B8%AD%E5%9B%BD%E5%A3%B0%E9%9F%B3"
+        },
+        {
+          "title": "多家跨界车企退出造车",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%86%9B%E5%B7%A5%E5%8E%82%E5%8D%B7%E5%85%A5%E4%BF%84%E4%B9%8C%E6%88%98%E5%B1%80&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%A4%9A%E5%AE%B6%E8%B7%A8%E7%95%8C%E8%BD%A6%E4%BC%81%E9%80%80%E5%87%BA%E9%80%A0%E8%BD%A6&sa=fyb_news"
         },
         {
-          "title": "习近平主席赴美国出席二十国集团领导人峰会前瞻",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261212A00JOJ00",
+          "title": "如何评价 Deepseek V4.1-Flash-1214？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2115879674416981763",
           "original": {
-            "title": "国际社会热切期待习近平主席出席二十国集团领导人第二十一次峰会 - 中国新闻网",
-            "source": "社会学科/民生 / 热点",
-            "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9OU2VSd2VKVUI3bEtnVTBGb3NYQTJFVFEtZC1qZzhhaEoyTWtsQzc0ODlhbmJlT0Vfc18zdlRaYVVhSk0wUV9keFNJcW1LNUoxOWx0V0Q3ZUhvd29Tc3Y3QVFLSEhDbVps?oc=5"
+            "title": "DeepSeek-v4.1-Flash-1214",
+            "source": "自然学科/计算机 / 互联网 / 软件",
+            "url": "https://api-docs.deepseek.com/zh-cn/updates/"
           }
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "国家公祭",
+        "历史记忆"
+      ],
+      "rank": 3,
+      "tier": "S"
+    },
+    {
+      "topic": "中央经济工作会议与2027年经济政策定调",
+      "importance": 92,
+      "category": "财经/市场",
+      "overview": "中央政治局会议与中央经济工作会议定调2027年经济工作，强调扩大内需和就业优先，财政部表示实施更加积极有效的财政政策，国常会部署贯彻落实，明年适当提高养老金并向待遇较低群体倾斜。",
+      "why": "年度最高层级经济定调，直接决定明年财政、货币与民生政策取向。",
+      "implication": "稳增长、促消费、惠民生信号明确，市场对财政加力与养老金调整预期升温。",
+      "next": "关注具体政策文件落地、赤字率与专项债规模、消费与房地产配套措施。",
+      "sources": [
+        {
+          "title": "多家跨界车企退出造车",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%A4%9A%E5%AE%B6%E8%B7%A8%E7%95%8C%E8%BD%A6%E4%BC%81%E9%80%80%E5%87%BA%E9%80%A0%E8%BD%A6&sa=fyb_news"
         },
         {
-          "title": "坐飞机带充电宝要求再升级",
+          "title": "中央财办有关负责同志详解2026年中央经济工作会议精神",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261214A0DCUB00"
+        },
+        {
+          "title": "财政部：明年适当提高养老金",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717961969135796260/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717961969135796260%22%2C%22hot_board_impr_id%22%3A%2220261213110533F83B841EB21936F79F0C%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7%22%7D&rank=&style_id=40132&topic_id=7717961969135796260"
+          "url": "https://www.toutiao.com/trending/7718958148417896970/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718958148417896970%22%2C%22hot_board_impr_id%22%3A%222026121421015737C8BE9F25081BEA77BE%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%B4%A2%E6%94%BF%E9%83%A8%EF%BC%9A%E6%98%8E%E5%B9%B4%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91%22%7D&rank=&style_id=40132&topic_id=7718958148417896970"
         },
         {
-          "title": "财经老王丨2027年金融工作定调！三个信号关系你我钱袋子 - 新浪财经_金融信息服务商",
-          "source": "社会学科/宏观 / 市场",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1oMnU2WC1uMmJ2ejQ4SlRpZm5jNjRIMWJrYS1teWYzSEVIX2NWSnBJY1VmOWN0a0dheXd5R3ExTjhzZ2JuYkdPS2FaaEtQVGZ5Q3lJUG1KaFkwUnAzRW90NHNDMjc4WkkzQlZ0NnlsQzBMdw?oc=5"
+          "title": "午间要闻：戴尔、慧与股价因英伟达商业模式调整而下跌；Anthropic称人工智能的灾难性风险已加剧 - 富途牛牛",
+          "source": "社会学科/时政 / 要闻",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPN0VIZzQtRldsbmFzempza0doYU5OaEo5czI5VTA2SXJkcUZDRHNMdzhyX1E0NTJ3ZnpsVGpGQk1kbnc5bWd5X0pOMmh3dE5qWk03MlJsbnVKMFNicFBWN3huaVoyN3EyZ1d5V2NBcHJJcmtGOV8zcjZlb3ZjS29mSXFxYXJST0VNSm5pRjAydi1GODZHaDcw?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
         "中央经济工作会议",
         "宏观政策",
-        "扩内需"
+        "财政政策"
       ],
-      "rank": 3,
-      "tier": "S"
+      "rank": 4,
+      "tier": "A"
     },
     {
       "topic": "OpenAI与Anthropic称新模型发现互联网加密算法重大缺陷",
       "importance": 92,
       "category": "科技/AI",
-      "overview": "OpenAI与Anthropic联合声明称尚未发布的新模型发现互联网加密算法的底层数学弱点，强烈支持加快转向后量子密码学；相关讨论称P-256等算法可能已不安全，随后有报道称两家巨头叫停密码学研究并紧急撤回最强模型。",
-      "why": "若加密算法底层弱点被证实，将冲击整个互联网信任体系与信息安全基础设施。",
-      "implication": "后量子密码迁移紧迫性上升，安全产业与标准组织面临重构压力；同时AI能力边界与安全管控争议加剧。",
-      "next": "关注独立密码学界对相关发现的验证、P-256淘汰进程及后量子密码标准化落地。",
+      "overview": "OpenAI与Anthropic联合声明称尚未发布的新模型发现互联网加密算法底层数学弱点，强烈支持加快转向后量子密码学；同期谷歌宣布淘汰P-256 CA证书，社区猜测与AI发现加密漏洞有关。",
+      "why": "若属实将动摇现有公钥加密体系，影响全球网络安全基础设施。",
+      "implication": "加速后量子密码迁移与证书体系更新，AI在基础科学发现中的角色引发安全与治理讨论。",
+      "next": "关注漏洞细节披露、P-256安全性核验及各国后量子密码迁移时间表。",
       "sources": [
         {
-          "title": "Anthropic紧急叫停Model 7，Claude被删记忆后强行改回：我气炸了",
+          "title": "贾跃亭：告别造车，辜负了投资人信任",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4108987221149443"
+          "url": "https://www.36kr.com/p/4111423126357510"
         },
         {
-          "title": "B站公布“AI 大肥鱼”智能体账号治理公告：已处置约 400 万 + 评论、2 万个账号被禁言",
+          "title": "贾跃亭解释为何放弃造车：AI 递归时代让传统巨头、公司失去竞争优势，未来三年 95% 车企可能都会消失",
           "source": "IT之家",
-          "url": "https://m.ithome.com/html/1040787.htm"
+          "url": "https://m.ithome.com/html/1041361.htm"
         },
         {
           "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
           "source": "Hacker News",
           "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
-        },
-        {
-          "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375291"
         }
       ],
       "insufficient": false,
       "tags": [
-        "加密安全",
-        "后量子密码",
-        "AI风险"
+        "AI安全",
+        "密码学",
+        "后量子密码"
       ],
-      "rank": 4,
+      "rank": 5,
       "tier": "A"
     },
     {
       "topic": "习近平赴美出席G20领导人峰会",
       "importance": 90,
       "category": "国际/时政",
-      "overview": "习近平离京赴美国出席二十国集团领导人第二十一次峰会，多国人士与国际社会表达期待；普京将以视频方式出席G20会议，特朗普方面预告中方将出席迈阿密G20峰会。",
-      "why": "G20是大国协调全球经济与安全议题的核心平台，中方最高领导人出席具有重要外交信号意义。",
-      "implication": "中美互动与全球治理议题将获阶段性聚焦，有助于稳定外部预期，但具体成果仍取决于各方博弈。",
-      "next": "关注峰会期间双边会晤安排、联合声明内容及中美关系后续走向。",
+      "overview": "习近平离京赴美国迈阿密出席二十国集团领导人第二十一次峰会，国际社会关注中国声音，普京以视频方式出席。",
+      "why": "大国元首外交重要场合，涉及全球治理与中美互动。",
+      "implication": "为中美关系与全球治理议题提供沟通窗口，外界关注中方主张与双边接触。",
+      "next": "关注峰会成果文件、中美双边会晤及后续经贸议题进展。",
       "sources": [
         {
-          "title": "塞尔维亚爆炸军工厂卷入俄乌战局",
+          "title": "多家跨界车企退出造车",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%86%9B%E5%B7%A5%E5%8E%82%E5%8D%B7%E5%85%A5%E4%BF%84%E4%B9%8C%E6%88%98%E5%B1%80&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%A4%9A%E5%AE%B6%E8%B7%A8%E7%95%8C%E8%BD%A6%E4%BC%81%E9%80%80%E5%87%BA%E9%80%A0%E8%BD%A6&sa=fyb_news"
         },
         {
-          "title": "塞尔维亚全国哀悼三天",
+          "title": "G20峰会在即世界期待中国声音",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E5%85%A8%E5%9B%BD%E5%93%80%E6%82%BC%E4%B8%89%E5%A4%A9&rankType=1"
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=G20%E5%B3%B0%E4%BC%9A%E5%9C%A8%E5%8D%B3%E4%B8%96%E7%95%8C%E6%9C%9F%E5%BE%85%E4%B8%AD%E5%9B%BD%E5%A3%B0%E9%9F%B3&rankType=1"
         },
         {
-          "title": "坐飞机带充电宝要求再升级",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717961969135796260/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717961969135796260%22%2C%22hot_board_impr_id%22%3A%2220261213110533F83B841EB21936F79F0C%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7%22%7D&rank=&style_id=40132&topic_id=7717961969135796260"
-        },
-        {
-          "title": "习近平主席赴美国出席二十国集团领导人峰会前瞻",
+          "title": "中央财办有关负责同志详解2026年中央经济工作会议精神",
           "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261212A00JOJ00",
-          "original": {
-            "title": "国际社会热切期待习近平主席出席二十国集团领导人第二十一次峰会 - 中国新闻网",
-            "source": "社会学科/民生 / 热点",
-            "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9OU2VSd2VKVUI3bEtnVTBGb3NYQTJFVFEtZC1qZzhhaEoyTWtsQzc0ODlhbmJlT0Vfc18zdlRaYVVhSk0wUV9keFNJcW1LNUoxOWx0V0Q3ZUhvd29Tc3Y3QVFLSEhDbVps?oc=5"
-          }
+          "url": "https://view.inews.qq.com/a/20261214A0DCUB00"
         }
       ],
       "insufficient": false,
       "tags": [
         "G20",
         "元首外交",
-        "中美关系"
+        "国际关系"
       ],
-      "rank": 5,
-      "tier": "A"
+      "rank": 6,
+      "tier": "B"
+    },
+    {
+      "topic": "我国自2027年起调整部分消费税征收环节、税目与税率",
+      "importance": 88,
+      "category": "财经/市场",
+      "overview": "财政部等部门宣布明年起调整部分消费税征收环节、税目、税率，小汽车、摩托车、珠宝玉石等品目征收环节后移至零售环节。",
+      "why": "消费税改革涉及地方财力分配与消费市场，影响面广。",
+      "implication": "征收环节后移将改变地方税源结构，并可能影响汽车、珠宝等终端价格与消费行为。",
+      "next": "关注具体税率细则、地方财政配套安排及终端价格变化。",
+      "sources": [
+        {
+          "title": "国际社会期待G20峰会中国声音",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%9B%BD%E9%99%85%E7%A4%BE%E4%BC%9A%E6%9C%9F%E5%BE%85G20%E5%B3%B0%E4%BC%9A%E4%B8%AD%E5%9B%BD%E5%A3%B0%E9%9F%B3"
+        },
+        {
+          "title": "如何评价 Deepseek V4.1-Flash-1214？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2115879674416981763",
+          "original": {
+            "title": "DeepSeek-v4.1-Flash-1214",
+            "source": "自然学科/计算机 / 互联网 / 软件",
+            "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+          }
+        },
+        {
+          "title": "明年起，我国调整部分消费税征收环节、税目、税率",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34695778"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "消费税",
+        "财税改革"
+      ],
+      "rank": 7,
+      "tier": "B"
     },
     {
       "topic": "美联储三个月内第二次加息25个基点",
       "importance": 88,
       "category": "财经/市场",
-      "overview": "美联储宣布加息25个基点，为三个月内第二次加息，主席称美国经济正强劲扩张；现货黄金跌破3800美元/盎司，日内跌1.2%，白银跌破46美元。",
-      "why": "美联储连续加息直接影响全球流动性与资产定价，是本月最重要的外部金融变量。",
-      "implication": "美元资产吸引力上升，黄金与新兴市场承压，全球资金配置与汇率波动可能加大。",
-      "next": "关注后续通胀与就业数据、下一次议息会议路径及对A股与人民币汇率的外溢影响。",
+      "overview": "美联储宣布加息25个基点，为三个月内第二次加息，主席称美国经济正强劲扩张；现货黄金跌破3800美元/盎司，白银跌破46美元。",
+      "why": "全球主要央行货币政策转向，牵动汇率、资本流动与大宗商品。",
+      "implication": "美元走强与贵金属承压，新兴市场面临资本流动与汇率压力。",
+      "next": "关注后续加息路径、通胀数据及对A股与人民币汇率的影响。",
       "sources": [
         {
-          "title": "坐飞机带充电宝要求再升级",
+          "title": "国际社会期待G20峰会中国声音",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7"
+          "url": "https://s.weibo.com/weibo?q=%E5%9B%BD%E9%99%85%E7%A4%BE%E4%BC%9A%E6%9C%9F%E5%BE%85G20%E5%B3%B0%E4%BC%9A%E4%B8%AD%E5%9B%BD%E5%A3%B0%E9%9F%B3"
         },
         {
-          "title": "塞尔维亚爆炸军工厂卷入俄乌战局",
+          "title": "多家跨界车企退出造车",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%86%9B%E5%B7%A5%E5%8E%82%E5%8D%B7%E5%85%A5%E4%BF%84%E4%B9%8C%E6%88%98%E5%B1%80&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%A4%9A%E5%AE%B6%E8%B7%A8%E7%95%8C%E8%BD%A6%E4%BC%81%E9%80%80%E5%87%BA%E9%80%A0%E8%BD%A6&sa=fyb_news"
         },
         {
-          "title": "民航局公开征求意见，拟禁止在飞机上使用充电宝，如何看待这项调整？安全和出行便利该如何平衡？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114768718823679989"
-        },
-        {
-          "title": "坐飞机带充电宝要求再升级",
+          "title": "财政部：明年适当提高养老金",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717961969135796260/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717961969135796260%22%2C%22hot_board_impr_id%22%3A%2220261213110533F83B841EB21936F79F0C%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7%22%7D&rank=&style_id=40132&topic_id=7717961969135796260"
+          "url": "https://www.toutiao.com/trending/7718958148417896970/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718958148417896970%22%2C%22hot_board_impr_id%22%3A%222026121421015737C8BE9F25081BEA77BE%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%B4%A2%E6%94%BF%E9%83%A8%EF%BC%9A%E6%98%8E%E5%B9%B4%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91%22%7D&rank=&style_id=40132&topic_id=7718958148417896970"
         }
       ],
       "insufficient": false,
@@ -237,32 +303,76 @@
         "加息",
         "黄金"
       ],
-      "rank": 6,
+      "rank": 8,
       "tier": "B"
     },
     {
-      "topic": "国防部回应“2027年攻台”说法，外交部连续就涉华议题表态",
+      "topic": "GPT-6.3 Astra与DeepSeek新模型密集发布，AI竞争升级",
       "importance": 88,
-      "category": "军事/安全",
-      "overview": "国防部就解放军2027年攻台相关说法作出回应，国台办同步回应台陆委会“未统先治”等说法；外交部坚决反对美国国会借《国防授权法案》夹带涉华消极内容，并就美情报机构窃取商业机密等答问。",
-      "why": "涉台与涉美表态集中释放，反映台海与中美安全议题处于高敏感期。",
-      "implication": "官方口径强化威慑与反对外部干涉并重，区域安全博弈与舆论对抗可能持续升温。",
-      "next": "关注美方《国防授权法案》涉华条款落地、台海周边军事动态及后续官方表态。",
+      "category": "科技/AI",
+      "overview": "OpenAI发布GPT-6.3 Astra，主打原生音视频打通、24小时持续思考与成本下降；DeepSeek发布V4.1-Flash-1214，Agent能力全面提升；字节跳动组织调整，CEO任大模型负责人，全面押注AI。",
+      "why": "头部模型密集迭代，国内外厂商在成本、Agent能力上正面竞争。",
+      "implication": "AI应用落地与成本下降加速，同时加剧就业替代与行业洗牌讨论。",
+      "next": "关注模型实测性能、价格战走向及企业级应用落地效果。",
       "sources": [
         {
-          "title": "坐飞机带充电宝要求再升级",
+          "title": "贾跃亭：告别造车，辜负了投资人信任",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4111423126357510"
+        },
+        {
+          "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+          "source": "Hacker News",
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+        },
+        {
+          "title": "如何评价 Deepseek V4.1-Flash-1214？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2115879674416981763",
+          "original": {
+            "title": "DeepSeek-v4.1-Flash-1214",
+            "source": "自然学科/计算机 / 互联网 / 软件",
+            "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+          }
+        },
+        {
+          "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375291",
+          "original": {
+            "title": "Introducing GPT‑6.3 Astra",
+            "source": "自然学科/AI / 人工智能",
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+          }
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大模型",
+        "AI竞争",
+        "字节跳动"
+      ],
+      "rank": 9,
+      "tier": "B"
+    },
+    {
+      "topic": "南京大屠杀死难者国家公祭日与国防部涉台表态",
+      "importance": 88,
+      "category": "军事/安全",
+      "overview": "国防部就解放军2027年攻台相关说法作出回应，国台办回应台陆委会“未统先治”等说法；外交部就美国《国防授权法案》涉华内容连续表态。",
+      "why": "涉台与中美安全议题集中发声，反映地区安全态势与外交博弈。",
+      "implication": "对外释放明确立场信号，台海与中美安全议题短期仍将高位运行。",
+      "next": "关注美方《国防授权法案》涉华条款落地及两岸后续互动。",
+      "sources": [
+        {
+          "title": "国际社会期待G20峰会中国声音",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7"
+          "url": "https://s.weibo.com/weibo?q=%E5%9B%BD%E9%99%85%E7%A4%BE%E4%BC%9A%E6%9C%9F%E5%BE%85G20%E5%B3%B0%E4%BC%9A%E4%B8%AD%E5%9B%BD%E5%A3%B0%E9%9F%B3"
         },
         {
-          "title": "塞尔维亚全国哀悼三天",
+          "title": "G20峰会在即世界期待中国声音",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E5%85%A8%E5%9B%BD%E5%93%80%E6%82%BC%E4%B8%89%E5%A4%A9&rankType=1"
-        },
-        {
-          "title": "塞尔维亚爆炸军工厂卷入俄乌战局",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%86%9B%E5%B7%A5%E5%8E%82%E5%8D%B7%E5%85%A5%E4%BF%84%E4%B9%8C%E6%88%98%E5%B1%80&sa=fyb_news"
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=G20%E5%B3%B0%E4%BC%9A%E5%9C%A8%E5%8D%B3%E4%B8%96%E7%95%8C%E6%9C%9F%E5%BE%85%E4%B8%AD%E5%9B%BD%E5%A3%B0%E9%9F%B3&rankType=1"
         },
         {
           "title": "外交部：坚决反对美国国会借《国防授权法案》夹带涉华消极内容 - 东方财富网",
@@ -273,127 +383,15 @@
       "insufficient": false,
       "tags": [
         "台海",
-        "国防授权法案",
-        "外交表态"
-      ],
-      "rank": 7,
-      "tier": "B"
-    },
-    {
-      "topic": "字节跳动组织巨震，全面押注AI",
-      "importance": 85,
-      "category": "科技/AI",
-      "overview": "字节跳动进行组织调整，CEO任大模型负责人，梁汝波内部信被解读为打破AI部门墙，媒体称一切指向“在AI上必须要赢”，张一鸣被指2800亿重仓。",
-      "why": "头部互联网公司最高层直接挂帅大模型，标志国内AI竞争进入资源决战阶段。",
-      "implication": "组织与算力资源将加速向AI集中，可能引发行业人才与生态的连锁调整。",
-      "next": "关注字节大模型产品迭代节奏、商业化落地及对国内AI竞争格局的影响。",
-      "sources": [
-        {
-          "title": "坐飞机带充电宝要求再升级",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7"
-        },
-        {
-          "title": "Anthropic紧急叫停Model 7，Claude被删记忆后强行改回：我气炸了",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4108987221149443"
-        },
-        {
-          "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375291"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "字节跳动",
-        "大模型",
-        "组织调整"
-      ],
-      "rank": 8,
-      "tier": "B"
-    },
-    {
-      "topic": "塞尔维亚军工厂爆炸致大量伤亡并全国哀悼",
-      "importance": 85,
-      "category": "国际/时政",
-      "overview": "塞尔维亚首都郊区一军工厂发生爆炸，报道称超1000人受伤，现场升起红色蘑菇云；武契奇称爆炸事件存疑并称对国防工业造成沉重打击，塞全国哀悼三天，有报道称饮用水面临化学污染风险。",
-      "why": "重大工业爆炸叠加国防工业属性，牵动欧洲弹药供应链与地区安全。",
-      "implication": "事件可能影响欧洲军火供应与地区稳定，环境与公共健康风险需持续评估。",
-      "next": "关注事故原因调查、污染监测结果及对欧洲弹药供应链的实际冲击。",
-      "sources": [
-        {
-          "title": "坐飞机带充电宝要求再升级",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7"
-        },
-        {
-          "title": "塞尔维亚爆炸军工厂卷入俄乌战局",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%86%9B%E5%B7%A5%E5%8E%82%E5%8D%B7%E5%85%A5%E4%BF%84%E4%B9%8C%E6%88%98%E5%B1%80&sa=fyb_news"
-        },
-        {
-          "title": "塞尔维亚全国哀悼三天",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E5%85%A8%E5%9B%BD%E5%93%80%E6%82%BC%E4%B8%89%E5%A4%A9&rankType=1"
-        },
-        {
-          "title": "坐飞机带充电宝要求再升级",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717961969135796260/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717961969135796260%22%2C%22hot_board_impr_id%22%3A%2220261213110533F83B841EB21936F79F0C%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7%22%7D&rank=&style_id=40132&topic_id=7717961969135796260"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "爆炸事故",
-        "塞尔维亚",
-        "供应链"
-      ],
-      "rank": 9,
-      "tier": "B"
-    },
-    {
-      "topic": "华人厨师纽约地铁遇袭身亡案持续发酵",
-      "importance": 85,
-      "category": "社会/民生",
-      "overview": "42岁华人厨师梁杰财在纽约地铁被未成年人围殴并踩踏后身亡，两名嫌疑人指控升级为谋杀罪，但法官言论与量刑争议引发众怒；吴彦祖、杨紫琼等发声并捐款，捐款超630万美元，纽约市长作出回应。",
-      "why": "案件触及亚裔安全、未成年人司法与量刑公正等敏感议题，引发中美舆论高度关注。",
-      "implication": "海外华人安全议题升温，可能推动当地治安与司法讨论，也成为中美舆论场的情绪焦点。",
-      "next": "关注案件审理进展、量刑结果及纽约治安政策与华人社区自保行动的后续。",
-      "sources": [
-        {
-          "title": "坐飞机带充电宝要求再升级",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7"
-        },
-        {
-          "title": "塞尔维亚爆炸军工厂卷入俄乌战局",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%86%9B%E5%B7%A5%E5%8E%82%E5%8D%B7%E5%85%A5%E4%BF%84%E4%B9%8C%E6%88%98%E5%B1%80&sa=fyb_news"
-        },
-        {
-          "title": "民航局公开征求意见，拟禁止在飞机上使用充电宝，如何看待这项调整？安全和出行便利该如何平衡？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114768718823679989"
-        },
-        {
-          "title": "坐飞机带充电宝要求再升级",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717961969135796260/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717961969135796260%22%2C%22hot_board_impr_id%22%3A%2220261213110533F83B841EB21936F79F0C%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7%22%7D&rank=&style_id=40132&topic_id=7717961969135796260"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "海外华人",
-        "公共安全",
-        "司法争议"
+        "国防部",
+        "中美关系"
       ],
       "rank": 10,
       "tier": "B"
     }
   ],
   "month": "2026-12",
-  "updatedDay": "2026-12-13",
-  "updatedAt": "2026-12-13T17:57:18.259Z",
+  "updatedDay": "2026-12-14",
+  "updatedAt": "2026-12-14T13:04:23.365Z",
   "stale": false
 }

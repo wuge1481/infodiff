@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-14T12:30:38.584Z",
+  "updatedAt": "2026-12-14T13:04:34.757Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam 多款游戏大幅折扣",
+        "topic": "Steam多款游戏大幅打折",
         "category": "折扣",
-        "overview": "Steam 特价活动中，ASTRONEER、Overcooked 和 Dying Light 2: Reloaded Edition 均降价 90%，现价分别为 ¥10.8、¥6.8 和 ¥19.8；Mount & Blade II: Bannerlord 降价 60% 至 ¥99.2，Grand Theft Auto V 增强版降价 50% 至 ¥74.5。",
+        "overview": "Steam特价活动中，ASTRONEER与Overcooked均降价90%，现价分别为¥10.8和¥6.8；Dying Light 2: Reloaded Edition同样降价90%，现价¥19.8。",
         "sources": [
           {
             "title": "ASTRONEER 降价 90% 现价 ¥10.8 原价 ¥108",
@@ -23,35 +23,35 @@
             "title": "Dying Light 2: Reloaded Edition 降价 90% 现价 ¥19.8 原价 ¥198",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/129576/"
+          }
+        ]
+      },
+      {
+        "topic": "Steam多款游戏半价促销",
+        "category": "折扣",
+        "overview": "Grand Theft Auto V 增强版与Hollow Knight均降价50%，现价分别为¥74.5和¥29；Mount & Blade II: Bannerlord降价60%，现价¥99.2。",
+        "sources": [
+          {
+            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/3240220/"
           },
           {
             "title": "Mount & Blade II: Bannerlord 降价 60% 现价 ¥99.2 原价 ¥248",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/261550/"
-          }
-        ]
-      },
-      {
-        "topic": "Hollow Knight 系列折扣",
-        "category": "折扣",
-        "overview": "Hollow Knight 降价 50% 至 ¥29，Hollow Knight: Silksong 降价 25% 至 ¥57。",
-        "sources": [
+          },
           {
             "title": "Hollow Knight 降价 50% 现价 ¥29 原价 ¥58",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/367520/"
-          },
-          {
-            "title": "Hollow Knight: Silksong 降价 25% 现价 ¥57 原价 ¥76",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1030300/"
           }
         ]
       },
       {
-        "topic": "Steam 新品上架",
+        "topic": "Steam新品上架",
         "category": "新品",
-        "overview": "Steam 新品包括《太空守卫者》（¥6）、《Secret of Circadia》（¥57）、《Demidoff Corp Pico》和《MineSweeper::HardMode》；其中《考试院：3厘米门缝》降价 40% 至 ¥11.4，《Early Birds》降价 30% 至 ¥17.5。",
+        "overview": "Steam新品列表中，太空守卫者现价¥6，Secret of Circadia现价¥57；考试院：3厘米门缝降价40%，现价¥11.4。",
         "sources": [
           {
             "title": "太空守卫者 现价 ¥6",
@@ -59,26 +59,21 @@
             "url": "https://store.steampowered.com/app/2382210/"
           },
           {
+            "title": "考试院：3厘米门缝 降价 40% 现价 ¥11.4 原价 ¥19",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5108090/"
+          },
+          {
             "title": "Secret of Circadia 现价 ¥57",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/4683730/"
-          },
-          {
-            "title": "Demidoff Corp Pico",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5326090/"
-          },
-          {
-            "title": "MineSweeper::HardMode",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5568820/"
           }
         ]
       },
       {
-        "topic": "Steam 即将推出游戏",
+        "topic": "Steam即将推出游戏",
         "category": "新品",
-        "overview": "Steam 即将推出《Kingdom of Embers》《Crown Tactics》《Handymen Together》《Siblings Rivalry》《Grey Havok's Crystal War》和《Crawlers》。",
+        "overview": "Steam即将推出列表包含Kingdom of Embers、Handymen Together、Siblings Rivalry等多款游戏，其中Crown Tactics降价20%，现价¥33.6。",
         "sources": [
           {
             "title": "Kingdom of Embers",
@@ -86,7 +81,7 @@
             "url": "https://store.steampowered.com/app/5568180/"
           },
           {
-            "title": "Crown Tactics",
+            "title": "Crown Tactics 降价 20% 现价 ¥33.6 原价 ¥42",
             "source": "Steam 即将推出",
             "url": "https://store.steampowered.com/app/4699370/"
           },
@@ -103,38 +98,26 @@
         ]
       },
       {
-        "topic": "Garry's Mod 续作本周免费游玩",
+        "topic": "Path of Exile 2上线后玩家数近百万",
         "category": "动态",
-        "overview": "Garry's Mod 的续作本周将转为免费游玩。",
+        "overview": "Path of Exile 2在1.0版本上线后，在线玩家数接近一百万。",
         "sources": [
           {
-            "title": "Garry's Mod Successor Goes Free-To-Play This Week",
+            "title": "Path of Exile 2 Sees Nearly a Million Players Online After 1.0 Launch",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.polygon.com/sbox-free-to-play-garrys-mod-sequel-garry-newman-interview/"
+            "url": "https://www.polygon.com/path-of-exile-2-steam-players-launch/"
           }
         ]
       },
       {
-        "topic": "Rocksteady 新蝙蝠侠游戏或临近",
+        "topic": "宏碁首款Predator游戏掌机日本上市",
         "category": "动态",
-        "overview": "报道称 Rocksteady 的新《Batman: Arkham》游戏可能比预期更近。",
+        "overview": "宏碁首款Predator游戏掌机Atlas 8将于12月21日在日本上市。",
         "sources": [
           {
-            "title": "Rocksteady's New Batman: Arkham Game Could Be Closer Than You Think",
+            "title": "宏碁首款Predator游戏掌机Atlas 8将于12月21日在日本上市- 游戏主机 - cnBeta.COM",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.polygon.com/batman-arkham-rocksteady-rumors/"
-          }
-        ]
-      },
-      {
-        "topic": "万智牌最大赛事被指“付费获胜”",
-        "category": "瓜",
-        "overview": "万智牌玩家抱怨该游戏最大的赛事正变成“付费获胜”。",
-        "sources": [
-          {
-            "title": "Magic Fans Complain About the Game's Biggest Tournament Becoming 'Pay to Win'",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.polygon.com/magic-arena-pro-tour-qualifiers-best-of-one-pay-to-win/"
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5LMW9Ya2lVOVJBbVlVUVFNS1Z0VnFLQkY4WDJOWndtUzBNcm1BTVBIZW5TQXRxNTdSMDBvdThhVjIybXhIQWc3cERvZVdCdXBzM0FBb3Z3U2c1Wmxvd1I4YQ?oc=5"
           }
         ]
       }
@@ -459,11 +442,11 @@
       "name": "Crown Tactics",
       "appid": 4699370,
       "url": "https://store.steampowered.com/app/4699370/",
-      "discount": null,
-      "price": null,
-      "original": null,
+      "discount": 20,
+      "price": 33.6,
+      "original": 42,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4699370/8dd8e391b166a1502c061db8abad8461e28f1564/capsule_616x353.jpg?t=1796325710"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4699370/8dd8e391b166a1502c061db8abad8461e28f1564/capsule_616x353.jpg?t=1797251419"
     },
     {
       "name": "Handymen Together",
@@ -509,21 +492,21 @@
       "name": "City Bus Manager - Tram Expansion",
       "appid": 5685220,
       "url": "https://store.steampowered.com/app/5685220/",
-      "discount": null,
-      "price": null,
-      "original": null,
+      "discount": 10,
+      "price": 63,
+      "original": 70,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5685220/3115b7d23add467e98d36b3bafb860fe890b2e36/capsule_616x353.jpg?t=1797000509"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5685220/3115b7d23add467e98d36b3bafb860fe890b2e36/capsule_616x353.jpg?t=1797253172"
     },
     {
       "name": "BIGGER BEASTS!",
       "appid": 5375270,
       "url": "https://store.steampowered.com/app/5375270/",
-      "discount": null,
-      "price": null,
-      "original": null,
+      "discount": 40,
+      "price": 25.2,
+      "original": 42,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5375270/bbde923efa4ca6a122d4ad1148dcf288656f6336/capsule_616x353.jpg?t=1797189842"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5375270/bbde923efa4ca6a122d4ad1148dcf288656f6336/capsule_616x353.jpg?t=1797253234"
     },
     {
       "name": "A Place for Hue",
@@ -539,14 +522,14 @@
       "name": "干活，小矮人！圣诞工厂",
       "appid": 4447620,
       "url": "https://store.steampowered.com/app/4447620/",
-      "discount": null,
-      "price": null,
-      "original": null,
+      "discount": 20,
+      "price": 19.2,
+      "original": 24,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4447620/5305020b6f08061933285c1562846f6ec5fdbc74/capsule_616x353.jpg?t=1797251247"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4447620/5305020b6f08061933285c1562846f6ec5fdbc74/capsule_616x353.jpg?t=1797253227"
     }
   ],
   "myGames": null,
-  "fp": "feed053501e6bf2a",
+  "fp": "f23449f77f416481",
   "note": ""
 }
