@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseRSS,chooseArticles,readFeed,collectNews} from '../rss.mjs';
+import {pacedReader,parseRSS,chooseArticles,readFeed,collectNews} from '../rss.mjs';
 import {mergeHot,platformResult,redditMentions,trendRows} from '../hot-sources.mjs';
 import {renderNews,renderHot} from '../site/feeds.js';
 import {CATEGORIES,HOT_PLATFORMS} from '../config.mjs';
@@ -102,4 +102,37 @@ test('新闻按来源筛选，状态与署名不插入外部 HTML',()=>{
   const html=renderNews(data,state,()=>'-');
   assert.match(html,/新闻1/);
   assert.doesNotMatch(html,/新闻2|<script>|javascript:foo/);
+});
+
+test('同站索引限速、遵循 Retry-After 且不阻塞独立来源',async()=>{
+  let now=0;
+  const records=[];
+  const read=pacedReader(async url=>{
+    if(!url.includes('news.google.com')) return '其他';
+    records.push(now);
+    if(records.length===1) throw Object.assign(new Error('HTTP 429'),{retryAfter:'5'});
+    return '新闻';
+  },2200,{clock:()=>now,sleep:async ms=>{now+=ms}});
+  const news='https://news.google.com/rss/';
+  const result=await Promise.all([read(news),read(news+'b'),read('https://example.org')]);
+  assert.deepEqual(records,[0,5000,7200]);
+  assert.deepEqual(result,['新闻','新闻','其他']);
+  let requests=0;
+  const blocked=pacedReader(async()=>{requests++;throw Object.assign(new Error('HTTP 429'),{retryAfter:'300'})},2000);
+  await assert.rejects(blocked(news),/429/);
+  await assert.rejects(blocked(news),/429/);
+  assert.equal(requests,1);
+});
+
+test('华尔街见闻接口失败时仅解析原站内嵌 JSON',async()=>{
+  const feed={name:'华尔街见闻',format:'wallstreet',url:'https://example.com/api',mirror:'https://wallstreetcn.com/news/global'};
+  const data={items:[{resource_type:'article',resource:{display_time:now/1000,title:'消息',uri:'https://wallstreetcn.com/articles/123'}}]};
+  const state={state:{default:{children:{default:{data}}}}};
+  const r=await readFeed(feed,async u=>{
+    if(u===feed.url) throw Error('timeout');
+    return '<script>__SSR__ = '+JSON.stringify(state)+';</script>';
+  },now);
+  assert.equal(r.items.length,1);
+  assert.equal(r.report.via,'原站网页');
+  assert.equal(r.report.backup,true);
 });

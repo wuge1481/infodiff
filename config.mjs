@@ -66,7 +66,7 @@ export const CATEGORIES = [
         id: "cs", name: "计算机 / 互联网 / 软件",
         feeds: [
           { name: "开源中国", url: "https://www.oschina.net/news/rss" },
-          { name: "极客公园", url: "https://www.geekpark.net/rss" },
+          { name: "极客公园", url: "https://www.geekpark.net/rss", fallback: "geekpark.net" },
           { name: "InfoQ 中文", url: "https://www.infoq.cn/feed" },
           { name: "36氪", gnews: "site:36kr.com" },
           { name: "Hacker News", url: "https://hnrss.org/frontpage" },
@@ -178,11 +178,11 @@ export const CATEGORIES = [
         id: "macro", name: "宏观 / 市场",
         feeds: [
           { name: "中新网财经", url: "https://www.chinanews.com.cn/rss/finance.xml" },
-          { name: "经济观察网", url: "https://www.eeo.com.cn/rss.xml" },
+          { name: "经济观察网", url: "https://www.eeo.com.cn/rss.xml", fallback: "eeo.com.cn" },
           { name: "MarketWatch", url: "https://www.marketwatch.com/rss/topstories" },
           { name: "FT 全球经济", url: "https://www.ft.com/global-economy?format=rss" },
           { name: "第一财经", gnews: "site:yicai.com" },
-          { name: "华尔街见闻", format: "wallstreet", url: "https://api-one-wscn.awtmt.com/apiv1/content/information-flow?channel=global&accept=article&limit=10" },
+          { name: "华尔街见闻", format: "wallstreet", mirror: "https://wallstreetcn.com/news/global", url: "https://api-one-wscn.awtmt.com/apiv1/content/information-flow?channel=global&accept=article&limit=10" },
           { name: "财新网", gnews: "site:caixin.com" },
           { name: "FT中文网", url: "https://www.ftchinese.com/rss/feed" },
           { name: "谷歌新闻·财经", gnews: "财经 OR 宏观经济 OR 市场", hl: "zh-CN", gl: "CN" },

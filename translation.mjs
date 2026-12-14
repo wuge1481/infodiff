@@ -1,7 +1,7 @@
 // 标题允许新闻和国际热搜共享，摘要单独匹配。只复用完全相同的原文。
 function targets({ categories = [], platforms = [] }) {
   const news = categories.flatMap(c => c.subs.flatMap(s => s.items)).filter(it => it.lang === "en");
-  const hot = platforms.filter(p => p.kind === "intl").flatMap(p => p.items);
+  const hot = platforms.filter(p => p.kind === "intl" && p.id !== "hf-models").flatMap(p => p.items);
   return { titles: news.concat(hot), summaries: news.filter(it => it.summary) };
 }
 

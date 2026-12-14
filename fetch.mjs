@@ -48,7 +48,11 @@ async function fetchText(url, { timeoutMs = OPTIONS.fetchTimeoutMs, headers = {}
       headers: { "User-Agent": UA, Accept: "*/*", ...headers },
       redirect: headers.Authorization || headers.Cookie ? "error" : "follow",
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) {
+      const error=new Error(`HTTP ${res.status}`);
+      error.retryAfter=res.headers.get('retry-after');
+      throw error;
+    }
     const charset=encoding||res.headers.get('content-type')?.match(/charset=["']?([\w-]+)/i)?.[1];
     if(/^gb(?:2312|k|18030)$/i.test(charset)) return new TextDecoder('gb18030').decode(await res.arrayBuffer());
     return await res.text();

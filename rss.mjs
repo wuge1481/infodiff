@@ -59,7 +59,8 @@ function fromDomain(url,domain) {
 }
 const maxAge=30*86400000;
 function wallstreet(text) {
-  const list=JSON.parse(text)?.data?.items;
+  const state=text.match(/<script[^>]*>\s*__SSR__\s*=\s*([\s\S]*?)\s*;?\s*<\/script>/i);
+  const list=state?JSON.parse(state[1])?.state?.default?.children?.default?.data?.items:JSON.parse(text)?.data?.items;
   if(!Array.isArray(list)) return [];
   return list.flatMap(({resource_type,resource:r})=>{
     const url=publicLink(r?.uri);
@@ -91,15 +92,16 @@ export async function readFeed(feed,readText,now=Date.now()) {
   const url=feed.url||gnewsUrl(feed);
   const report={name:feed.name,url,via:feed.format==='wallstreet'?'原站接口':feed.url?'RSS':'Google 新闻',count:0};
   const attempts=[{url,domain:feed.gnews?.match(/^site:([\w.-]+)(?:\s|$)/)?.[1]}];
+  if(feed.mirror) attempts.push({url:feed.mirror,mirror:true});
   if(feed.fallback) attempts.push({url:gnewsUrl({...feed,gnews:'site:'+feed.fallback}),domain:feed.fallback});
   for(const [index,attempt] of attempts.entries()) {
     let message;
     try {
       const xml=await readText(attempt.url,{timeoutMs:10000,encoding:feed.encoding});
-      const list=readList(xml,attempt.url,attempt.domain,now,index?null:feed.format);
+      const list=readList(xml,attempt.url,attempt.domain,now,index&&!attempt.mirror?null:feed.format);
       if(list.length) {
         report.count=list.length;
-        if(index) {report.via='Google 新闻';report.backup=true;report.url=attempt.url}
+        if(index) {report.via=attempt.mirror?'原站网页':'Google 新闻';report.backup=true;report.url=attempt.url}
         const items=list.slice(0,12).map(({title,url,summary,publishedAt})=>({
           title,url,summary,publishedAt,source:feed.name,
           lang:feed.lang||(/[\u3400-\u9fff]/.test(title)?'zh':'en'),machineTranslated:false,
@@ -135,8 +137,38 @@ export function chooseArticles(results,limit) {
   }
   return items;
 }
+// Google 新闻的所有栏目共享一个请求队列，避免并发突发。遵守 Retry-After，
+// 等待过长时本轮停止向该主机请求。其余原站订阅不受此队列影响。
+export function pacedReader(readText,gapMs,{clock=Date.now,sleep=ms=>new Promise(r=>setTimeout(r,ms))}={}) {
+  let pending=Promise.resolve(), next=0, retries=2;
+  const limited=async(url,opts)=>{
+    for(let attempt=0;;attempt++) {
+      const wait=next-clock();
+      if(wait>30000) throw new Error('HTTP 429');
+      if(wait>0) await sleep(wait);
+      next=clock()+gapMs;
+      try {return await readText(url,opts)}
+      catch(e) {
+        if(e.message!=='HTTP 429') throw e;
+        const header=e.retryAfter;
+        const after=header&&/^\d+$/.test(header)?Number(header)*1000:Date.parse(header)-clock();
+        next=clock()+Math.max(gapMs,Number.isFinite(after)?after:6000);
+        if(attempt||retries<=0) throw e;
+        retries--;
+      }
+    }
+  };
+  return (url,opts)=>{
+    if(!url.startsWith('https://news.google.com/')) return readText(url,opts);
+    const task=pending.then(()=>limited(url,opts));
+    pending=task.catch(()=>{});
+    return task;
+  };
+}
+
 export async function collectNews(categories,{readText,limit,delay=0,log=()=>{},warn=()=>{}}) {
   const output=[];
+  const reader=delay?pacedReader(readText,2200):readText;
   const now=Date.now();
   for(const {id,name,icon,subs} of categories) {
     const dest={id,name,icon,subs:[]};
@@ -146,7 +178,7 @@ export async function collectNews(categories,{readText,limit,delay=0,log=()=>{},
       // 限制每批请求数，保留配置顺序。单源异常不阻塞其余分类。
       for(let i=0;i<sub.feeds.length;i+=3) {
         const chunk=sub.feeds.slice(i,i+3);
-        results.push(...await Promise.all(chunk.map(f=>readFeed(f,readText,now))));
+        results.push(...await Promise.all(chunk.map(f=>readFeed(f,reader,now))));
         if(delay) await new Promise(resolve=>setTimeout(resolve,delay));
       }
       const items=chooseArticles(results,limit);

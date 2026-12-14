@@ -58,6 +58,31 @@ function anime(html) {
   return rows;
 }
 
+// 两个同站入口提供同一期数据。只在它们都不可用时读取公开首页的正文链接。
+async function zhihuDaily(readJSON,readText) {
+  for(const host of ['daily.zhihu.com','news-at.zhihu.com']) {
+    try {
+      const issue=await readJSON('https://'+host+'/api/4/news/latest',options);
+      if(!Array.isArray(issue?.stories)||!/^\d{8}$/.test(issue.date)) continue;
+      const date=String(issue.date).replace(/(\d{4})(\d{2})(\d{2})/,'$1-$2-$3');
+      if(!Number.isFinite(Date.parse(date))||!new Date(date).toISOString().startsWith(date)) continue;
+      const rows=issue.stories.filter(r=>idOK(r?.id)&&titleText(r.title)).map(r=>({
+        title:r.title,url:'https://daily.zhihu.com/story/'+r.id,hot:date+' 选文'
+      }));
+      if(rows.length) return rows;
+    } catch { /* 尝试下一个公开入口 */ }
+  }
+  if(!readText) return [];
+  const html=await readText('https://daily.zhihu.com/',options);
+  if(typeof html!=='string'||html.length>2_000_000) return [];
+  const rows=[];
+  for(const [,id,body] of html.matchAll(/<a\b[^>]*href="\/story\/(\d+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const title=body.match(/<span class="title">([^<]+)<\/span>/)?.[1];
+    if(idOK(id)&&title) rows.push({title,url:'https://daily.zhihu.com/story/'+id,hot:'官网首页选文'});
+  }
+  return rows;
+}
+
 export async function cnItems(id, { readJSON, readText, limit = 15 }) {
   const platform = cnPlatforms.find(p => p.id === id);
   if (!platform || !Number.isSafeInteger(limit) || limit < 1) return [];
@@ -70,13 +95,7 @@ export async function cnItems(id, { readJSON, readText, limit = 15 }) {
       hot:number(n.praiseTimes) ? n.praiseTimes+' 赞' : '',
     }));
   } else if (id === 'zhihu-daily') {
-    const issue = await readJSON('https://news-at.zhihu.com/api/4/news/latest', options);
-    if (!Array.isArray(issue?.stories) || !/^\d{8}$/.test(issue.date)) return [];
-    const date = String(issue.date).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3');
-    if (!Number.isFinite(Date.parse(date)) || !new Date(date).toISOString().startsWith(date)) return [];
-    rows = issue.stories.filter(r => idOK(r?.id)).map(r => ({
-      title:r.title, url:'https://daily.zhihu.com/story/'+r.id, hot:date+' 选文',
-    }));
+    rows=await zhihuDaily(readJSON,readText);
   } else {
     const html = await readText(platform.url, options);
     if (typeof html !== 'string' || html.length > 2_000_000) return [];

@@ -51,3 +51,19 @@ test('异常响应不拼造条目，网络异常交由抓取入口回退', async
   assert.deepEqual(await cnItems('unknown',{}), []);
   await assert.rejects(cnItems('cnblogs',{readText:async()=>{throw Error('timeout');}}), /timeout/);
 });
+
+test('知乎日报接口未响应时尝试第二个同站入口和官网首页',async()=>{
+  const seen=[];
+  const issues=await cnItems('zhihu-daily',{readJSON:async u=>{
+    seen.push(u);
+    if(seen.length===1) throw Error('timeout');
+    return {date:'20261214',stories:[{title:'第二入口',id:981}]};
+  }});
+  assert.equal(issues[0].title,'第二入口');
+  assert.equal(seen.length,2);
+  const home=await cnItems('zhihu-daily',{readJSON:async()=>null,readText:async()=>
+    '<a href="/story/321" class="link-button"><img><span class="title">日报</span></a><a href="/author/2"><span class="title">作者</span></a>'});
+  assert.equal(home.length,1);
+  assert.equal(home[0].url,'https://daily.zhihu.com/story/321');
+  assert.equal(home[0].hot,'官网首页选文');
+});

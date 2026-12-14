@@ -11,6 +11,8 @@
 - 热榜沿用时保留原采集时间、名称与来源。Reddit 原榜不可用时，展示 HN 索引中的近期真实 Reddit 链接并明确标记备用。HN 分数不可解读为 Reddit 点赞数。谷歌趋势按查询词生成独立链接。
 - 在 `node serve.mjs` 查看 #hot/reddit、#hot/gtrends、#hot/hf-papers、#news。已在本地浏览器核对 44 个平台入口、来源筛选与小屏布局，未使用实体手机。
 
+首轮正式抓取遇到同站限流和知乎日报连接失败。后续修复将 Google 新闻请求串行并遵守 Retry-After，知乎日报依次使用同站接口和官网首页，华尔街见闻可从公开原站页面读取同一栏目。Hugging Face 模型 ID 保持原文。
+
 ## 2026-12-14 · v12 昼夜场景
 
 `codex/daylight-v12` 从 `5062e66` 开始，发布记录见 [#4](https://github.com/wuge1481/infodiff/issues/4)。只涉及前端与测试文档，数据与抓取流程沿用 v11。
