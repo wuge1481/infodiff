@@ -3,8 +3,8 @@
     {
       "name": "珠海",
       "current": {
-        "temp": 20,
-        "apparent": 20,
+        "temp": 19,
+        "apparent": 19,
         "humidity": 75,
         "wind": 13,
         "code": 0,
@@ -37,7 +37,7 @@
           "icon": "🌦️",
           "tmax": 21,
           "tmin": 15,
-          "precipProb": 59
+          "precipProb": 69
         },
         {
           "date": "2026-12-17",
@@ -64,7 +64,7 @@
           "icon": "🌧️",
           "tmax": 22,
           "tmin": 10,
-          "precipProb": 79
+          "precipProb": 63
         },
         {
           "date": "2026-12-20",
@@ -73,7 +73,7 @@
           "icon": "☁️",
           "tmax": 16,
           "tmin": 9,
-          "precipProb": 32
+          "precipProb": 35
         }
       ],
       "stale": false
@@ -81,9 +81,9 @@
     {
       "name": "澳门",
       "current": {
-        "temp": 20,
-        "apparent": 20,
-        "humidity": 75,
+        "temp": 19,
+        "apparent": 19,
+        "humidity": 76,
         "wind": 13,
         "code": 0,
         "text": "晴",
@@ -115,7 +115,7 @@
           "icon": "🌦️",
           "tmax": 21,
           "tmin": 15,
-          "precipProb": 59
+          "precipProb": 69
         },
         {
           "date": "2026-12-17",
@@ -142,7 +142,7 @@
           "icon": "🌦️",
           "tmax": 22,
           "tmin": 10,
-          "precipProb": 79
+          "precipProb": 63
         },
         {
           "date": "2026-12-20",
@@ -151,11 +151,11 @@
           "icon": "☁️",
           "tmax": 16,
           "tmin": 9,
-          "precipProb": 32
+          "precipProb": 35
         }
       ],
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-14T10:54:29.804Z"
+  "updatedAt": "2026-12-14T11:33:00.339Z"
 }
