@@ -55,9 +55,12 @@ function validBase(value) {
 }
 function initialConnection() {
   const saved=prefs.get('connection');
+  let conn=null;
+  if (saved && saved.startsWith('{')) { try { conn=JSON.parse(saved); } catch { conn=null; } }
+  if (conn && conn.kind && conn.base) return conn;
   const worker=validBase(prefs.get('worker'));
   if (worker && (!saved || saved==='worker')) return {kind:'worker',base:worker};
-  if (!saved && prefs.get('dskey')) return {kind:'deepseek',...presets.deepseek,key:prefs.get('dskey')};
+  if (prefs.get('dskey')) return {kind:'deepseek',...presets.deepseek,key:prefs.get('dskey')};
   return {kind:'local'};
 }
 let connection=initialConnection();
@@ -134,13 +137,13 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
     $('#key').value=preset && active ? connection.key : '';
     $('#serviceHint').textContent=kind==='local' ? '只查本地新闻与简报，不会向 AI 服务提交问题。' :
       kind==='worker' ? '只向所填代理发送问题或新闻编号。请使用自己的可信代理，在问答窗口切换已配置的服务。' :
-      `问题和相关材料将直发至${preset.base||'所填服务'}。请使用自己的 API 密钥，可能产生费用。新密钥只在本页内存中使用，刷新后恢复本机检索。接口需要支持浏览器跨域请求。`;
+      `问题和相关材料将直发至${preset.base||'所填服务'}。请使用自己的 API 密钥，可能产生费用。密钥保存在当前浏览器(仅本机)，可在设置中勾选删除。接口需要支持浏览器跨域请求。`;
   }
   mode.onchange=fields;
   const showSettings=()=>{
     mode.value=connection.kind;
     $('#forgetKey').checked=false;
-    $('#forgetKey').closest('label').hidden=!prefs.get('dskey');
+    $('#forgetKey').closest('label').hidden=!(prefs.get('dskey')||String(prefs.get('connection')||'').startsWith('{'));
     $('#refreshSel').value=prefs.get('refresh','0');
     fields();
     settings.showModal();
@@ -164,9 +167,19 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
       if (base!==prefs.get('worker')) writes.push(prefs.set('provider','auto'));
       writes.push(prefs.set('worker',base));
     }
-    connection=preset?{kind,name:preset.name,base,model,key}:{kind,base};
-    if ($('#forgetKey').checked) writes.push(prefs.set('dskey',''));
-    writes.push(prefs.set('connection',preset?'local':kind),prefs.set('refresh',$('#refreshSel').value));
+    if ($('#forgetKey').checked) {
+      writes.push(prefs.set('dskey',''));
+      writes.push(prefs.set('connection','local'));
+      connection={kind:'local'};
+    } else if (preset) {
+      connection={kind,name:preset.name,base,model,key};
+      writes.push(prefs.set('connection',JSON.stringify(connection)));
+      if (kind==='deepseek') writes.push(prefs.set('dskey',key));
+    } else {
+      connection={kind,base};
+      writes.push(prefs.set('connection',kind));
+    }
+    writes.push(prefs.set('refresh',$('#refreshSel').value));
     generation++;
     settings.close();
     configureRefresh();

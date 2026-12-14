@@ -1,10 +1,10 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v13';
+const CACHE = 'infodiff-reader-v14';
 const scope = self.registration.scope;
-const shell = ['./', './index.html', './styles.css?v=13', './app.js?v=13',
-  './manifest.webmanifest?v=13', './icons/icon-192.png?v=13', './icons/icon-512.png?v=13',
-  './studio.css?v=13', './daylight.js?v=13', './appearance.js?v=13', './artwork.js?v=13', './cosmos.js?v=13',
-  './atlas.css?v=13', './atlas.js?v=13', './catalog.js?v=13', './ui.js', './brief.js?v=13', './data.js?v=13', './discover.js?v=13', './feeds.js?v=13', './assistant.js', './landscape.js?v=13', './steam.js?v=13'];
+const shell = ['./', './index.html', './styles.css?v=14', './app.js?v=14',
+  './manifest.webmanifest?v=14', './icons/icon-192.png?v=14', './icons/icon-512.png?v=14',
+  './studio.css?v=14', './daylight.js?v=14', './appearance.js?v=14', './artwork.js?v=14', './cosmos.js?v=14',
+  './atlas.css?v=14', './atlas.js?v=14', './catalog.js?v=14', './ui.js', './brief.js?v=14', './data.js?v=14', './discover.js?v=14', './feeds.js?v=14', './assistant.js', './landscape.js?v=14', './steam.js?v=14'];
 
 self.addEventListener('install', event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(shell.map(path=>new Request(new URL(path,scope),{cache:'reload'})))).then(()=>self.skipWaiting()));
