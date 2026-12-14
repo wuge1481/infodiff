@@ -53,3 +53,28 @@ body:has(#studio[open]) {overflow:hidden}
   .sgrid {gap:8px}
   .sart {grid-template-columns:repeat(4,1fr)}
 }
+
+/* 昼夜管理独立于配色和封面。 */
+.sday {padding:12px 14px;margin-bottom:16px;border:1px solid var(--line);border-radius:15px;background:var(--inset)}
+.sswitch {margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:650;cursor:pointer;min-height:32px}
+.sswitch small {display:block;font-size:12px;line-height:1.55;font-weight:400;color:var(--soft)}
+.sswitch input {appearance:none;flex:none;width:42px;height:25px;border-radius:22px;padding:3px;border:0;background:color-mix(in srgb,var(--soft) 66%,var(--card));cursor:pointer}
+.sswitch input:checked {background:var(--blue)}
+.sswitch input::after {content:"";display:block;width:19px;height:19px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px #05142e35}
+.sswitch input:checked::after {transform:translateX(17px)}
+.sswitch input:disabled {opacity:.5;cursor:default}
+.sswitch input:focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference) {
+ .sswitch input::after {transition:transform .2s}
+}
+#smodes {margin-top:10px;padding:3px;border:1px solid var(--line)}
+#smovement {margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.shours {display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.shours label {margin:0;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 6px;background:var(--card);border-radius:10px;padding:8px 11px;font-size:12px;font-weight:600;min-width:0}
+.shours svg {color:var(--blue)}
+.shours input {grid-column:1/-1;color:var(--ink);background:transparent;padding:0;font:600 16px/1.7 "Segoe UI",sans-serif;min-width:0;width:100%;border:0;min-height:32px;cursor:pointer}
+.shours input:focus-visible {outline:2px solid var(--blue)}
+#stimeError {display:block;color:var(--ink);margin-top:7px}
+.sfoot button:disabled {opacity:.5;cursor:not-allowed}
+@media(max-width:370px) { .sday {padding-inline:9px} .shours label {padding:6px} .shours input {font-size:14px} }
+@media(forced-colors:active) { .sswitch input {appearance:auto} .sswitch input::after {display:none} }

@@ -1,5 +1,5 @@
 import { esc, matches, icon, external, stamp } from './ui.js';
-import { localModels } from './catalog.js?v=11';
+import { localModels } from './catalog.js?v=12';
 
 const labels = {all:'综合',text:'对话',code:'编程',image:'图像',video:'视频',voice:'语音',music:'音乐',research:'专业',local:'本地模型'};
 const names = {benchlm:'BenchLM 综合',intelligence:'智能指数',epoch:'Epoch ECI',livebench:'LiveBench',text:'网页生成',image:'图像生成'};
@@ -132,27 +132,45 @@ function filterPanel(b,a) {
 }
 
 // 仅作封面插图。线条与榜单数值无关。
-const terrain=(()=>{
+function atlasArt(night=false,motion=false) {
   const curves=Array.from({length:36},(_,i)=>{
     const y=76+i*4.9;
     return `<path d="M0 ${y+62} Q137 ${y-38} 234 ${y+10} T404 ${y+9} C510 ${y-33} 519 ${y-113+i*1.6} 640 ${y-13} S765 ${y+120} 890 ${y-20}"/>`;
   }).join('');
   const stars=Array.from({length:39},(_,i)=>`<circle cx="${(i*373)%838}" cy="${(i*53)%155}" r="${i%4===1?1.5:.7}"/>`).join('');
-  return `<svg class="contours" viewBox="0 0 840 228" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="peaks"><stop stop-color="#82ffd8" stop-opacity="0"/><stop offset=".38" stop-color="#74e4bc"/><stop offset=".77" stop-color="#dff9a6"/><stop offset="1" stop-color="#8bb7fb"/></linearGradient>
-    <linearGradient id="sol" x2=".33" y2="1"><stop stop-color="#fff5c4"/><stop offset=".62" stop-color="#ffc171"/><stop offset="1" stop-color="#fe7756"/></linearGradient></defs>
-    <g fill="#dbffdf" opacity=".74">${stars}</g>
-    <g transform="translate(425 102)" fill="none" stroke="#d4ffec" stroke-width=".6">
-      <circle r="92" opacity=".36"/><circle r="118" stroke-dasharray="3 6" opacity=".4"/>
-      <ellipse rx="252" ry="54" transform="rotate(-19)" opacity=".55"/>
-      <circle r="66" fill="url(#sol)" stroke="none"/>
-      <path d="M-84 0h10m5-76v15M84 0h-10M0-86v10"/>
-    </g>
-    <path fill="#104742" d="M0 138Q137 38 234 86T404 85C510 43 519 -37 640 63S765 196 890 56V300H0Z"/>
-    <g stroke="url(#peaks)" stroke-width="1" fill="none" opacity=".82">${curves}</g>
-    <g fill="#f9ffbc"><circle cx="296" cy="95" r="3"/><circle cx="640" cy="63" r="3"/><circle cx="655" cy="32" r="3"/></g>
+  const shift=(values,seconds)=>motion?`<animateTransform attributeName="transform" type="translate" values="${values}" dur="${seconds}s" repeatCount="indefinite"/>`:'';
+  const twinkle=motion?'<animate attributeName="opacity" values=".28;.94;.28" dur="5s" repeatCount="indefinite"/>':'';
+  const body=night?
+    `<g fill="#cff8ff" opacity=".78">${twinkle}${stars}</g>
+      <path d="m250 50 36 -9 26 21 53 -32" stroke="#aecfff" stroke-opacity=".45" fill="none"/>
+      <g fill="#e0fdff"><circle cx="250" cy="50" r="2"/><circle cx="286" cy="41" r="1.5"/><circle cx="312" cy="62" r="2"/><circle cx="365" cy="30" r="1.5"/></g>
+      <g transform="translate(430 64)"><circle r="106" fill="url(#halo)"/>
+        <path d="M14 -43A45 45 0 1 0 44 8A37 37 0 0 1 14 -43" fill="#dcfbff"/></g>
+      ${motion?'<g opacity="0"><path d="M0 0l80 -28" stroke="url(#trail)" stroke-width="2"/><circle r="2" fill="#fff"/><animateTransform attributeName="transform" type="translate" values="590 -15;336 85;336 85" keyTimes="0;.16;1" dur="12s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.06;.16;1" dur="12s" repeatCount="indefinite"/></g>':''}`:
+    `<g transform="translate(425 100)"><circle r="174" fill="url(#halo)"/>
+        <g>${shift('0 0;0 -9;0 0',16)}<circle r="66" fill="url(#sol)"/></g></g>
+     <g stroke="#fff8ce" stroke-width="2" stroke-linecap="round" fill="none">
+        ${shift('-44 10;32 -4;-44 10',24)}
+        <path d="M277 29q7 -1 12 6q4 -6 12 -7m-46 18q5 0 8 4q3 -5 9 -5m36 -27q5 0 8 5q3 -5 9 -6"/>
+     </g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 228" preserveAspectRatio="xMidYMid slice">
+   <defs>
+    <linearGradient id="peaks"><stop stop-color="#82ffd8" stop-opacity="0"/><stop offset=".38" stop-color="${night?'#5c9fff':'#74e4bc'}"/><stop offset=".77" stop-color="${night?'#a5e6fd':'#dff9a6'}"/><stop offset="1" stop-color="#8bb7fb"/></linearGradient>
+    <linearGradient id="sol" x2=".33" y2="1"><stop stop-color="#fff5c4"/><stop offset=".62" stop-color="#ffc171"/><stop offset="1" stop-color="#fe7756"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="${night?'#7ac2ff':'#ffd681'}" stop-opacity=".52"/><stop offset="1" stop-color="#92e5d1" stop-opacity="0"/></radialGradient>
+    <linearGradient id="trail"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+   </defs>
+   ${body}
+   <g transform="translate(425 102)" fill="none" stroke="#d4ffec" stroke-width=".65">
+    <circle r="92" opacity=".36"/><circle r="118" stroke-dasharray="3 6" opacity=".58">${motion?'<animate attributeName="stroke-dashoffset" values="0;-45" dur="9s" repeatCount="indefinite"/>':''}</circle>
+    <ellipse rx="252" ry="54" transform="rotate(-19)" opacity=".55"/>
+   </g>
+   <path fill="${night?'#102947':'#104742'}" d="M0 138Q137 38 234 86T404 85C510 43 519 -37 640 63S765 196 890 56V300H0Z"/>
+   <g stroke="url(#peaks)" stroke-width="1" fill="none" opacity=".82">${curves}</g>
+   <g fill="#f9ffbc"><circle cx="296" cy="95" r="3"/><circle cx="640" cy="63" r="3"/>
+     <circle r="3" transform="translate(655 32)">${twinkle}</circle></g>
   </svg>`;
-})();
+}
 const symbols={
   all:'M4 20v-7h4v7m2 0V4h4v16m2 0V9h4v11H4',
   text:'M5 4h14q2 0 2 2v10q0 2-2 2H9l-5 3v-3q-1 0-1-2V6q0-2 2-2M7 9h10M7 13h6',
@@ -262,7 +280,7 @@ function renderAtlas(data,state,empty) {
   const detailsOpen=a.filters;
   const refs=[[b.url,'原榜'],[b.methodUrl,'计分方法'],[b.dataUrl,'数据']].filter(([url],i,arr)=>url&&arr.findIndex(([v])=>v===url)===i);
   return `<div class="atlas">
-    <header class="ahead">${terrain}<div class="atitle">
+    <header class="ahead"><span class="contours" aria-hidden="true"></span><div class="atitle">
       <div class="akicker"><i></i> MODEL ATLAS <span>/</span> ${esc(data.date||stamp(data.updatedAt)||'模型图谱')}</div>
       <h1>AI 模型榜</h1>
       <div class="alede"><span>${n} 个榜单</span><span>${count.toLocaleString('zh-CN')} 条评测记录</span>${action('guide','',`来源与规则 ${icon('arrow',15)}`)}</div>
@@ -328,4 +346,4 @@ function atlasAction(data,state,button,render,notify) {
   match?.focus({preventScroll:true});
 }
 
-export { terrain, atlasState, atlasAction, atlasSelect, renderAtlas, makeBoards, selectRows, tierFor };
+export { atlasArt, atlasState, atlasAction, atlasSelect, renderAtlas, makeBoards, selectRows, tierFor };

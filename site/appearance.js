@@ -1,7 +1,8 @@
-import { icon, esc, prefs } from './ui.js';
-import { scenes } from './artwork.js?v=11';
-import { vistas } from './cosmos.js?v=11';
-import { terrain } from './atlas.js?v=11';
+import { icon, prefs } from './ui.js';
+import { defaults, readSchedule, nightAt, validSchedule, nextMinute } from './daylight.js?v=12';
+import { scenes, sceneArt } from './artwork.js?v=12';
+import { vistas, vistaArt } from './cosmos.js?v=12';
+import { atlasArt } from './atlas.js?v=12';
 
 const presets = {
   atlas:['松石山岚','#086454','system','sans',18,'none'],
@@ -13,7 +14,7 @@ const presets = {
   sakura:['春日花信','#a42e66','light','serif',25,'none'],
   classic:['经典 v10','#4359ee','system','sans',18,'none']
 };
-const art = {atlas:terrain,...scenes,...vistas};
+const art = {atlas:atlasArt(),...scenes,...vistas};
 const modes={system:'跟随系统',light:'浅色',dark:'深色'};
 const fonts={sans:'现代黑体',serif:'人文宋体',mono:'等宽数字'};
 const patterns={none:'纯色',dots:'星点',grid:'方格',paper:'纸纹'};
@@ -22,11 +23,12 @@ const hex = /^#[0-9a-f]{6}$/i;
 const validPhoto = uri=>typeof uri==='string' && /^data:image\/(?:webp|jpeg|png);base64,[a-zA-Z0-9+/=]+$/.test(uri);
 function preset(name='atlas') {
   const [,accent,mode,font,round,pattern]=presets[name];
-  return {name,accent,mode,font,round,pattern,cover:name==='classic'?'atlas':name,size:100,density:'normal'};
+  return {...defaults,name,accent,mode,font,round,pattern,cover:name==='classic'?'atlas':name,size:100,density:'normal'};
 }
 function settings(d={},photo=false) {
   const base=preset(Object.hasOwn(presets,d?.name)?d.name:'atlas');
   if(!d || typeof d!=='object') return base;
+  Object.assign(base,readSchedule(d));
   if(Object.hasOwn(modes,d.mode)) base.mode=d.mode;
   if(base.name==='classic') return base;
   for (const [key,options] of Object.entries({font:fonts,pattern:patterns,density,cover:art})) {
@@ -38,9 +40,15 @@ function settings(d={},photo=false) {
   if(Number.isInteger(d.round)) base.round=Math.max(0,Math.min(28,d.round));
   return base;
 }
-function coverURI(k) {
-  const svg=art[k].includes('xmlns=')?art[k]:art[k].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');
-  return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+const sceneCache=new Map();
+function coverURI(k,night=false,motion=false) {
+  const key=[k,night,motion].join('/');
+  if(!sceneCache.has(key)) {
+    const svg=k==='atlas'?atlasArt(night,motion):Object.hasOwn(scenes,k)?
+      sceneArt(k,night,motion):vistaArt(k,night,motion);
+    sceneCache.set(key,'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');
+  }
+  return sceneCache.get(key);
 }
 function identity() {
   let config;
@@ -48,12 +56,14 @@ function identity() {
   if(!config) {
     config=preset(prefs.get('edition')==='classic'?'classic':'atlas');
     config.mode=prefs.get('theme')||'system';
+    if(prefs.get('theme') || config.name==='classic') config.scheduled=false;
   }
   const saved=prefs.get('wallpaper');
   return {value:settings(config,validPhoto(saved)),photo:validPhoto(saved)?saved:''};
 }
 function initStudio({state,render,theme,notify}) {
   const root=document.documentElement;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const light=matchMedia('(prefers-color-scheme: dark)');
   const panel=document.getElementById('studio');
   const get=key=>panel.querySelector(key);
@@ -63,12 +73,28 @@ function initStudio({state,render,theme,notify}) {
   key.title='外观与背景';
   key.setAttribute('aria-label',key.title);
   key.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c4 0 0-5 3.5-5H18c6 0 3-13-6-13Z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="12" r="1.45"/><circle cx="10" cy="7.8" r="1.45"/><circle cx="15.4" cy="8.4" r="1.45"/></g></svg>';
+  let boundary, busy=false;
+  function wake() {
+    const d=panel.open?draft:current;
+    if(document.hidden) return;
+    const night=nightAt(d,light.matches);
+    if((root.dataset.theme==='dark')!==night) {
+      if(panel.open) preview();
+      else draw(current,photo);
+    } else arm(d);
+  }
+  function arm(d) {
+    clearTimeout(boundary);
+    if(d.scheduled && !document.hidden) boundary=setTimeout(wake,nextMinute());
+  }
   function draw(d,uri) {
     const was=state.classic;
     state.classic=d.name==='classic';
     root.dataset.edition=state.classic?'classic':'atlas';
     document.getElementById('editionCss').media=state.classic?'not all':'all';
-    const night=d.mode==='system'?light.matches:d.mode==='dark';
+    const night=nightAt(d,light.matches);
+    const motion=!!(d.motion && !reduce.matches && !state.classic && d.cover!=='photo' && !document.hidden);
+    root.dataset.motion=motion?'on':'off';
     root.dataset.theme=night?'dark':'light';
     root.dataset.skin=d.name;
     root.dataset.cover=d.cover;
@@ -78,8 +104,13 @@ function initStudio({state,render,theme,notify}) {
     root.style.setProperty('--custom',d.accent);
     root.style.setProperty('--radius',d.round+'px');
     root.style.setProperty('--scale',d.size+'%');
-    root.style.setProperty('--cover-art',d.cover==='photo'&&uri?'url("'+uri+'")':coverURI(d.cover));
+    const background=d.cover==='photo'&&uri?'url("'+uri+'")':coverURI(d.cover,night,motion);
+    root.style.setProperty('--cover-art',background);
+    arm(d);
     theme();
+    const toggle=document.getElementById('themeBtn');
+    toggle.title=(night?'切换为白天':'切换为夜间')+(d.scheduled?'并关闭定时切换':'');
+    toggle.setAttribute('aria-label',toggle.title);
     if(was!==state.classic && document.querySelector('main h1')) render();
     document.getElementById('editionText').textContent='外观与背景';
   }
@@ -90,14 +121,30 @@ function initStudio({state,render,theme,notify}) {
     return ok;
   }
   const choices=(k,dict)=>Object.entries(dict).map(([id,label])=>`<button data-choose="${k}" value="${id}">${label}</button>`).join('');
-  const swatch=(id)=>`<span class="spaint" style="background-image:${id==='classic'?'linear-gradient(135deg,#b4d4ff,#455aeb)':esc(coverURI(id))}"></span>`;
+  const swatch=id=>`<span class="spaint" data-paint="${id}"></span>`;
   const slider=(name,label,min,max,step)=>`<label class="slider">${label}<input type="range" name="${name}" min="${min}" max="${max}" step="${step}"><output></output></label>`;
   function fill() {
     panel.innerHTML=`<div class="shead"><div><small>APPEARANCE</small><h2 id="studioTitle">外观与背景</h2></div>
       <button data-dismiss aria-label="关闭外观面板">${icon('close',21)}</button></div>
       <div class="sbody">
+      <section class="sday" aria-label="昼夜与动态">
+        <label class="sswitch">
+          <span>按时间切换<small id="phase"></small></span>
+          <input name="scheduled" type="checkbox" role="switch" aria-label="按时间切换" aria-controls="stimes">
+        </label>
+        <div id="stimes">
+          <div class="shours">
+            <label>${icon('sun',17)}白天<input name="dayStart" type="time" required aria-label="白天开始时间"></label>
+            <label>${icon('moon',17)}夜间<input name="nightStart" type="time" required aria-label="夜间开始时间"></label>
+          </div>
+          <small id="stimeError" role="alert" hidden>请设置两个不同的有效时间。</small>
+        </div>
+        <div class="srow" id="smodes">${choices('mode',modes)}</div>
+        <label class="sswitch" id="smovement"><span>动态插画<small id="motionNote"></small></span>
+          <input name="motion" type="checkbox" role="switch" aria-label="动态插画" aria-describedby="motionNote">
+        </label>
+      </section>
       <div class="sgrid">${Object.entries(presets).map(([k,[name]])=>`<button data-choose="name" value="${k}">${swatch(k)}${name}</button>`).join('')}</div>
-      <h3>明暗模式</h3><div class="srow">${choices('mode',modes)}</div>
       <div class="customize">
       <h3>封面插画</h3><div class="sart">${Object.keys(art).map(k=>`<button title="${presets[k][0]}" aria-label="${presets[k][0]}" data-choose="cover" value="${k}">${swatch(k)}</button>`).join('')}</div>
       <div class="sfile"><label>选择本机图片<input aria-label="自选封面" id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
@@ -109,15 +156,32 @@ function initStudio({state,render,theme,notify}) {
       <h3>内容密度</h3><div class="srow">${choices('density',density)}</div>
       ${slider('size','字号',90,120,5)}${slider('round','圆角',0,28,1)}
       </div><p class="sclassic">经典版保留 v10 布局。选择其他风格可单独调整字体、底纹和封面。</p>
-      </div><div class="sfoot"><button data-choose="name" value="atlas">恢复默认</button><button data-dismiss>取消</button><button class="solid" data-save>保存外观</button></div>`;
+      </div><div class="sfoot"><button data-defaults>恢复默认</button><button data-dismiss>取消</button><button class="solid" data-save>保存外观</button></div>`;
   }
   function preview() {
     draw(draft,draftPhoto);
+    const night=root.dataset.theme==='dark';
+    const valid=validSchedule(draft);
+    get('#phase').textContent=(night?'当前夜间':'当前白天')+(draft.scheduled?' · 设备当地时间':'');
+    get('#smodes').hidden=draft.scheduled;
+    get('#stimes').hidden=!draft.scheduled;
+    get('#stimeError').hidden=!draft.scheduled||valid;
+    get('[data-save]').disabled=busy || (draft.scheduled&&!valid);
+    get('#smovement').hidden=state.classic;
+    const note=draft.cover==='photo'?'自选照片保持静态':reduce.matches?'系统已要求减少动态效果，动画已暂停':'';
+    get('#motionNote').textContent=note;
+    get('[name=motion]').disabled=!!note;
+    for(const item of panel.querySelectorAll('[data-paint]')) {
+      const k=item.dataset.paint;
+      const active=k===draft.cover && root.dataset.motion==='on' && item.closest('.sgrid');
+      item.style.backgroundImage=k==='classic'?'linear-gradient(135deg,#b4d4ff,#455aeb)':coverURI(k,night,!!active);
+    }
     for(const btn of panel.querySelectorAll('[data-choose]')) btn.setAttribute('aria-pressed',String(draft[btn.dataset.choose]===btn.value));
     get('.customize').hidden=state.classic;
     get('.sclassic').hidden=!state.classic;
     for(const input of panel.querySelectorAll('input[name]')) {
-      input.value=draft[input.name];
+      if(input.type==='checkbox') input.checked=draft[input.name];
+      else if(input.value!==String(draft[input.name])) input.value=draft[input.name];
       if(input.type==='range') input.nextElementSibling.textContent=input.value+(input.name==='size'?'%':'px');
     }
     get('[value=photo]').hidden=get('[data-forget]').hidden=!draftPhoto;
@@ -142,6 +206,7 @@ function initStudio({state,render,theme,notify}) {
     const ds=button.dataset;
     if('dismiss' in ds) return cancel();
     if('save' in ds) {
+      if(!validSchedule(draft)) Object.assign(draft,readSchedule(draft));
       current=draft;
       const photoOk=draftPhoto===photo || prefs.set('wallpaper',draftPhoto);
       photo=draftPhoto;
@@ -154,14 +219,18 @@ function initStudio({state,render,theme,notify}) {
       draftPhoto='';
       if(draft.cover==='photo') draft.cover=draft.name;
     }
-    if(ds.choose==='name') draft=preset(button.value);
+    if('defaults' in ds) draft=preset();
+    if(ds.choose==='name') {
+      const {scheduled,dayStart,nightStart,motion,mode}=draft;
+      draft={...preset(button.value),scheduled,dayStart,nightStart,motion,mode};
+    }
     else if(ds.choose) draft[ds.choose]=button.value;
     preview();
   };
   panel.oninput=e=>{
     const input=e.target;
     if(!input.name) return;
-    draft[input.name]=input.type==='range'?Number(input.value):input.value;
+    draft[input.name]=input.type==='range'?Number(input.value):input.type==='checkbox'?input.checked:input.value;
     preview();
   };
   panel.onchange=async e=>{
@@ -170,6 +239,7 @@ function initStudio({state,render,theme,notify}) {
     if(!file) return;
     e.target.value='';
     const msg=get('#sinfo');
+    busy=true;
     get('[data-save]').disabled=true;
     try {
       if (!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>12*1024*1024) throw new Error();
@@ -186,10 +256,17 @@ function initStudio({state,render,theme,notify}) {
       msg.textContent='图片仅存本机，保存外观后生效。';
       preview();
     } catch { msg.textContent='请选择 12 MB 以内可读取的 JPG、PNG 或 WebP 图片。'; }
-    finally {get('[data-save]').disabled=false}
+    finally {busy=false;if(panel.open) preview()}
   };
-  light.addEventListener('change',()=>panel.open?preview():draw(current,photo));
+  const refresh=()=>panel.open?preview():draw(current,photo);
+  light.addEventListener('change',refresh);
+  reduce.addEventListener('change',refresh);
+  document.addEventListener('visibilitychange',refresh);
+  window.addEventListener('pageshow',wake);
+  window.addEventListener('focus',wake);
   document.getElementById('themeBtn').onclick=()=>{
+    if(current.scheduled) notify('已改为手动明暗，可在外观设置中恢复定时切换');
+    current.scheduled=false;
     current.mode=root.dataset.theme==='dark'?'light':'dark';
     draw(current,photo);
     save();

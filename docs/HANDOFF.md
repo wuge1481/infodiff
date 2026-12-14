@@ -2,6 +2,13 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-14 · v12 昼夜场景
+
+`codex/daylight-v12` 从 `5062e66` 开始，发布记录见 [#4](https://github.com/wuge1481/infodiff/issues/4)。只涉及前端与测试文档，数据与抓取流程沿用 v11。
+
+- `site/daylight.js` 按设备的本地分钟判断日夜，白天与夜间开始时刻都包含当分钟。默认 06:30 和 18:30，时间允许反向，不能相同。调整默认值时同步核对 `index.html` 的首屏预设。`site/appearance.js` 管理定时器、系统偏好、后台暂停和预览取消，在原有 look 配置中保存两个开关与时间。v11 老用户可在外观中开启定时。
+- `site/artwork.js`、`cosmos.js` 和 `atlas.js` 生成日夜 SVG。静态版不输出动画元素。简报的内联山水图在 `landscape.js`，由根元素的 data-theme 与 data-motion 控制。无新增远端依赖。
+- 运行 `node check.mjs`，再通过 `node serve.mjs` 打开 #airank 和 #digest。检查换日、恢复前台、手动切换和系统减少动态效果。浏览器已模拟跨午夜及多种手机宽度，未使用实体手机。
 ## 2026-12-14 · v11 外观与 AI 模型榜
 
 分支 `codex/atlas-v11` 从 `f6a4fae` 开始，发布提交和部署记录见 [协作留言 #4](https://github.com/wuge1481/infodiff/issues/4)。本次只改源码、文档和测试，榜单 JSON 由原工作流生成。

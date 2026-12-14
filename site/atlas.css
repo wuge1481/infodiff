@@ -87,7 +87,7 @@ main.wrap {padding-top:24px}
 .atlas {--mono:"Cascadia Mono",Consolas,monospace;--agrid:80px minmax(160px,1.4fr) minmax(120px,.86fr) minmax(130px,1fr) minmax(116px,.85fr) 65px}
 .ahead {position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(108deg,#092d30 10%,#104742 65%,#28665a);border-radius:22px;min-height:206px;display:flex;align-items:center}
 .ahead::before {content:"";position:absolute;inset:0;background-image:linear-gradient(#88dfcc15 1px,transparent 1px),linear-gradient(90deg,#88dfcc15 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(85deg,transparent,#000)}
-.contours {z-index:-1;position:absolute;inset:0 0 0 auto;width:68%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.contours {background:var(--cover-art) center/cover no-repeat;z-index:-1;position:absolute;inset:0 0 0 auto;width:68%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 26%)}
 .atitle {isolation:isolate;padding:26px 36px}
 .akicker {display:flex;align-items:center;gap:12px;font:600 .76rem/1.5 var(--mono);letter-spacing:.13em;color:#c6e5d9}
 .akicker i {width:7px;height:7px;border-radius:50%;background:#d4f887;box-shadow:0 0 0 5px #c8ef8730}
@@ -271,6 +271,16 @@ html[data-cover=orbit] {--hero:#141326;--signal:#c4beff}
 html[data-cover=pixel] {--hero:#171933;--signal:#ffcf76}
 html[data-cover=sunset] {--hero:#351c37;--signal:#ffca8d}
 html[data-cover=photo] {--hero:#142331}
+html[data-theme=dark]:is([data-cover=ink],[data-cover=ocean],[data-cover=sakura]) {--type:#fbfbff;--muted:#dddff3;--signal:#ffe4a4}
+html[data-cover=ink][data-theme=dark] {--hero:#162e38}
+html[data-cover=ocean][data-theme=dark] {--hero:#102844}
+html[data-cover=sakura][data-theme=dark] {--hero:#32243e;--signal:#ffcee6}
+html[data-cover=orbit][data-theme=light] {--hero:#b5dcfa;--type:#151d48;--muted:#293560;--signal:#472a86}
+html[data-cover=pixel][data-theme=light] {--hero:#b6daf3;--type:#151839;--muted:#303556;--signal:#542484}
+html[data-cover=sunset][data-theme=light] {--hero:#ffe2ad;--type:#46212a;--muted:#5c3533;--signal:#7d252a}
+html[data-cover=sunset][data-theme=dark] {--hero:#281938}
+html[data-cover=atlas][data-theme=dark] {--hero:#0b1b33;--signal:#b4ebfe}
+html[data-cover=atlas][data-theme=dark] .ahead {background:linear-gradient(108deg,#0c1931,#102947 65%,#204168)}
 :root[data-edition=atlas] {
  --bg:var(--base);--card:var(--panel);--ink:var(--surface);
  --body:color-mix(in srgb,var(--ink) 85%,var(--card));--soft:color-mix(in srgb,var(--ink) 72%,var(--card));
