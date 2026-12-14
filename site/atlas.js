@@ -1,0 +1,331 @@
+import { esc, matches, icon, external, stamp } from './ui.js';
+import { localModels } from './catalog.js?v=11';
+
+const labels = {all:'综合',text:'对话',code:'编程',image:'图像',video:'视频',voice:'语音',music:'音乐',research:'专业',local:'本地模型'};
+const names = {benchlm:'BenchLM 综合',intelligence:'智能指数',epoch:'Epoch ECI',livebench:'LiveBench',text:'网页生成',image:'图像生成'};
+const metrics = {score:'分数',elo:'Elo',eci:'ECI',overall:'综合分',intelligence:'智能指数',catalog:'参数规模'};
+const links = [
+  ['Artificial Analysis','https://artificialanalysis.ai/leaderboards/models','语言模型智能指数、推理速度与成本。本站智能指数经 OpenRouter 获取。'],
+  ['BenchLM','https://benchlm.ai/methodology','多项基准聚合。点估计和区间一起看，分数接近不代表有显著差距。'],
+  ['Arena','https://arena.ai/leaderboard','匿名模型对战，人类偏好与客观任务分开解读。'],
+  ['Design Arena','https://www.designarena.ai/','按任务比较设计产物，网页和图像属于不同赛道。'],
+  ['OpenRouter','https://openrouter.ai/models','模型版本、模态、上下文和路由报价。'],
+  ['LiveBench','https://livebench.ai/','按题目类别看推理、数学、指令遵循与代码能力。'],
+  ['Epoch AI','https://epoch.ai/benchmarks/eci','跨基准能力指数与估计区间。'],
+  ['Vals AI','https://www.vals.ai/','金融、法律及科研等实际任务的专业表现。'],
+  ['SWE-bench','https://www.swebench.com/','真实仓库问题解决率。工具环境与代理配置也影响成绩。'],
+  ['Hugging Face','https://huggingface.co/models','发布者的权重、模型卡和许可协议。'],
+  ['AI 图像盲测','https://artificialanalysis.ai/image/leaderboard','图像生成和编辑的外部参照。'],
+  ['AI 视频盲测','https://artificialanalysis.ai/video/leaderboard','视频生成的外部参照。'],
+  ['语音合成盲测','https://artificialanalysis.ai/text-to-speech/leaderboard','合成语音的人类听感偏好。']
+];
+function atlasState() {
+  return {board:'',tier:'',region:'',access:'',cost:'',task:'',arch:'',order:'',compare:[],limit:30};
+}
+function domainFor(key,b) {
+  if (key==='text') return 'code';
+  if (['benchlm','epoch','intelligence','livebench'].includes(key)) return 'all';
+  if (/^benchlm_/.test(key)) return /coding|agentic/.test(key)?'code':'text';
+  if (key.startsWith('aa_')) return 'research';
+  if (key.startsWith('arena_')) return /image|logo|graphicdesign/.test(key)?'image':'code';
+  if (Object.hasOwn(labels,b.domain)) return b.domain;
+  const hint=key+' '+b.title;
+  if (/voice|tts|配音|语音/i.test(hint)) return 'voice';
+  if (/music|音乐/i.test(hint)) return 'music';
+  if (/video|视频/i.test(hint)) return 'video';
+  if (/image|图像/i.test(hint)) return 'image';
+  if (/code|web|编程|网页/i.test(hint)) return 'code';
+  return 'text';
+}
+const known = v=>Number.isFinite(v);
+function tierFor(rank) {
+  return !known(rank)||rank<=0 ? '' : rank<=3?'T0':rank<=10?'T1':rank<=20?'T2':'T3';
+}
+const access = r=>r.open===true?'开放权重':r.open===false?'闭源':'开放性未知';
+const cost = r=>r.freeUrl?'另有免费 API':r.free===true?'免费 API':r.free===false?'付费 API':r.task?'本地运行':'价格未知';
+const price = v=>known(v)?'$'+v:'—';
+const money = r=>known(r.priceIn)||known(r.priceOut)?`${price(r.priceIn)} / ${price(r.priceOut)}`:cost(r);
+const context = n=>known(n)?new Intl.NumberFormat('zh-CN').format(n)+' tokens':'';
+const tokens = v=>Array.isArray(v)?v.join(' / '):String(v||'');
+const str = values=>values.filter(v=>v!==undefined&&v!==null&&v!=='').join(' · ');
+const cleanName = r=>String(r.name||r.model||'').replace(/^([^:]+):\s+/, (m,org)=>[r.company,r.vendor].includes(org)?'':m);
+const rowID=(b,r)=>JSON.stringify([b.key,r.url||'',r.model||'',r.name||'',r.agent||'']);
+const boardCache=new WeakMap();
+function makeBoards(data) {
+  if (boardCache.has(data)) return boardCache.get(data);
+  const out=[];
+  const raw={};
+  for(const key of Object.keys(names)) if(data[key]) raw[key]=data[key];
+  for(const [key,b] of Object.entries(data.boards||{})) raw[key]=b;
+  for(const key of ['video','music']) if(data[key]) raw[key]=data[key];
+  raw.local=localModels;
+  for (const [key,b] of Object.entries(raw)) {
+    if (!Array.isArray(b?.items)) continue;
+    // v10 的 models 含多个不同类别，无法恢复每条的原赛道。
+    if (key==='text' && !b.title && data.schemaVersion<5) continue;
+    const metric=b.metric||Object.keys(metrics).find(k=>known(b.items[0]?.[k]))||'score';
+    const rows=b.items.filter(r=>(r?.name||r?.model) && (metric==='catalog'||known(r[metric])));
+    if (!rows.length) continue;
+    const board={...b,key,metric,title:b.title||names[key]||b.source,domain:domainFor(key,b)};
+    board.items=rows.map(r=>{
+      const rank=known(r.rank)?r.rank:null;
+      const row={...r,rank,name:cleanName(r),tier:tierFor(rank),value:r[metric],purpose:tokens(r.purpose)||labels[board.domain]};
+      return {...row,id:rowID(board,row)};
+    });
+    out.push(board);
+  }
+  const leading=['benchlm','intelligence','epoch','livebench','arenaText','arenaWebdev','imageGen','imageEdit','textToVideo','imageToVideo','tts','musicGen','valsIndex'];
+  const priority=b=>leading.includes(b.key)?leading.indexOf(b.key):100;
+  out.sort((x,y)=>priority(x)-priority(y));
+  const profiles=new Map();
+  for (const b of out.filter(t=>t.key.startsWith('benchlm_'))) {
+    for (const item of b.items) {
+      if (!item.model || !item.rank) continue;
+      if (!profiles.has(item.model)) profiles.set(item.model,[]);
+      profiles.get(item.model).push({label:b.title.split('·').at(-1).trim(),rank:item.rank,score:item.value,url:b.url});
+    }
+  }
+  const general=out.find(t=>t.key==='benchlm');
+  for (const item of general?.items||[]) {
+    item.profile=profiles.get(item.model)?.sort((x,y)=>x.rank-y.rank);
+  }
+  boardCache.set(data,out);
+  return out;
+}
+const tests = {tier:r=>r.tier,region:r=>r.country,access,cost,task:r=>r.task?[labels[r.task]]:r.purpose.split(/\s*[/、]\s*/),arch:r=>r.arch};
+function selectRows(b,filters,query) {
+  const rows=b.items.filter(r=>Object.entries(tests).every(([k,get])=>!filters[k]||(k==='task'?get(r).includes(filters[k]):get(r)===filters[k])) &&
+    matches(query,r.name,r.company,r.country,r.model,r.purpose,r.arch,r.license,r.tier,access(r),cost(r),r.open===true?'开源':'',r.hfId,
+      b.title,b.source,labels[b.domain],r.task && labels[r.task],r.profile?.map(p=>p.label),tokens(r.inputModalities),tokens(r.outputModalities)));
+  if (filters.order) {
+    const key=filters.order;
+    const value=r=>known(r[key]) ? r[key]*(key==='contextLength'?-1:1) : Infinity;
+    rows.sort((a,b)=>value(a)-value(b));
+  }
+  return rows;
+}
+function modelSet(data,state) {
+  const all=makeBoards(data), a=state.atlas;
+  const selected=all.find(b=>b.key===a.board)||all[0];
+  const boards=all.filter(b=>b.domain===selected.domain);
+  const pool=all.flatMap(b=>b.items.map(r=>({b,r})));
+  const compare=a.compare.map(id=>pool.find(x=>id===x.r.id)).filter(Boolean);
+  return {all,selected,boards,compare};
+}
+function option(value,label,chosen) {
+  return `<option value="${esc(value)}"${value===chosen?' selected':''}>${esc(label)}</option>`;
+}
+function select(label,key,values,a) {
+  if(!values.length) return '';
+  return `<label><span>${label}</span><select data-dimension="${key}" aria-label="${label}">${option('','全部',a[key])}${values.map(v=>option(v,v,a[key])).join('')}</select></label>`;
+}
+function filterPanel(b,a) {
+  const list=k=>[...new Set(b.items.flatMap(tests[k]).filter(Boolean))];
+  const order=[['priceIn','输入价格从低到高'],['priceOut','输出价格从低到高'],['contextLength','上下文从长到短']]
+    .filter(([k])=>b.items.some(r=>known(r[k])));
+  return `<div class="afields">
+    ${select('梯队','tier',list('tier'),a)}${select('地区','region',list('region'),a)}
+    ${select('开放性','access',list('access'),a)}${select('使用成本','cost',list('cost'),a)}
+    ${select('功能','task',list('task'),a)}${select('架构','arch',list('arch'),a)}
+    ${order.length?`<label><span>排列</span><select data-dimension="order" aria-label="排列">${option('','原榜顺序',a.order)}${order.map(([v,t])=>option(v,t,a.order)).join('')}</select></label>`:''}
+    <button data-atlas="clear">重置筛选</button></div>`;
+}
+
+// 仅作封面插图。线条与榜单数值无关。
+const terrain=(()=>{
+  const curves=Array.from({length:36},(_,i)=>{
+    const y=76+i*4.9;
+    return `<path d="M0 ${y+62} Q137 ${y-38} 234 ${y+10} T404 ${y+9} C510 ${y-33} 519 ${y-113+i*1.6} 640 ${y-13} S765 ${y+120} 890 ${y-20}"/>`;
+  }).join('');
+  const stars=Array.from({length:39},(_,i)=>`<circle cx="${(i*373)%838}" cy="${(i*53)%155}" r="${i%4===1?1.5:.7}"/>`).join('');
+  return `<svg class="contours" viewBox="0 0 840 228" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="peaks"><stop stop-color="#82ffd8" stop-opacity="0"/><stop offset=".38" stop-color="#74e4bc"/><stop offset=".77" stop-color="#dff9a6"/><stop offset="1" stop-color="#8bb7fb"/></linearGradient>
+    <linearGradient id="sol" x2=".33" y2="1"><stop stop-color="#fff5c4"/><stop offset=".62" stop-color="#ffc171"/><stop offset="1" stop-color="#fe7756"/></linearGradient></defs>
+    <g fill="#dbffdf" opacity=".74">${stars}</g>
+    <g transform="translate(425 102)" fill="none" stroke="#d4ffec" stroke-width=".6">
+      <circle r="92" opacity=".36"/><circle r="118" stroke-dasharray="3 6" opacity=".4"/>
+      <ellipse rx="252" ry="54" transform="rotate(-19)" opacity=".55"/>
+      <circle r="66" fill="url(#sol)" stroke="none"/>
+      <path d="M-84 0h10m5-76v15M84 0h-10M0-86v10"/>
+    </g>
+    <path fill="#104742" d="M0 138Q137 38 234 86T404 85C510 43 519 -37 640 63S765 196 890 56V300H0Z"/>
+    <g stroke="url(#peaks)" stroke-width="1" fill="none" opacity=".82">${curves}</g>
+    <g fill="#f9ffbc"><circle cx="296" cy="95" r="3"/><circle cx="640" cy="63" r="3"/><circle cx="655" cy="32" r="3"/></g>
+  </svg>`;
+})();
+const symbols={
+  all:'M4 20v-7h4v7m2 0V4h4v16m2 0V9h4v11H4',
+  text:'M5 4h14q2 0 2 2v10q0 2-2 2H9l-5 3v-3q-1 0-1-2V6q0-2 2-2M7 9h10M7 13h6',
+  image:'M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 5M16 8h.01',
+  video:'M3 6h12v12H3zM15 10l6-3v10l-6-3',
+  code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  voice:'M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4',music:'M9 17V6l11-2v12M9 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0m11-1a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 10l11-2',
+  research:'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 15h8',
+  local:'M3 4h18v13H3zM8 21h8m-4-4v4'
+};
+function symbol(k) {
+  return `<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${symbols[k]}"/></svg>`;
+}
+const action=(what,val,label,attr='')=>`<button data-atlas="${what}" data-value="${esc(val)}" ${attr}>${label}</button>`;
+const mark = t=>`<span class="atier" data-tier="${t}">${t}</span>`;
+function metric(r,b) {
+  return b.metric==='catalog'?esc(r.params||'—'):esc(r.value)+esc(b.unit||'');
+}
+function interval(r) {
+  if (known(r.lower)&&known(r.upper)) return '区间 '+r.lower+'–'+r.upper;
+  const range=r.scoreInterval90;
+  if (known(range?.lower)&&known(range?.upper)) return `90% 区间 ${range.lower}–${range.upper}`;
+  if (known(r.eciLow)&&known(r.eciHigh)) return `ECI 区间 ${r.eciLow}–${r.eciHigh}`;
+  return '';
+}
+function evidence(r) {
+  const label=({supported:'多源支持',estimated:'估算'})[String(r.evidenceStatus).toLowerCase()];
+  return str([label,known(r.trustedBenchmarkCount)?`${r.trustedBenchmarkCount} 项基准`:'']);
+}
+const shortOrg=r=>str([r.company,r.country]);
+function row(r,b,selected,extent) {
+  const org=r.company||r.name;
+  const tone=Array.from(org).reduce((sum,c)=>sum+c.codePointAt(0),0)%6;
+  const tag=Array.from(org.replace(/^[^a-zA-Z0-9\u4e00-\u9fa5]+/,''))[0]||org[0]||'·';
+  const fraction=extent>0?Math.max(0,Math.min(100,100*r.value/extent)):0;
+  const label=`${r.name} ${selected?'移出对比':'添加对比'}`;
+  const hint=interval(r)||evidence(r)||(known(r.votes)?r.votes.toLocaleString('zh-CN')+' 票':'')||(known(r.winRate)?`胜率 ${r.winRate}%`:r.releaseDate);
+  return `<div class="atlas-line">
+    <div class="apos">${r.rank?`<b>${esc(String(r.rank).padStart(2,'0'))}</b>`:''}${r.tier?mark(r.tier):symbol(b.domain)}</div>
+    <div class="aname"><span aria-hidden="true" class="monogram tone${tone}">${esc(tag.toUpperCase())}</span>
+      <div>${action('inspect',r.id,esc(r.name))}<small>${esc(shortOrg(r))}</small></div></div>
+    <div class="ascore"><strong>${metric(r,b)}</strong>
+      ${b.metric!=='catalog'?`<i aria-hidden="true"><span style="width:${fraction.toFixed(2)}%"></span></i>`:''}
+      ${hint?`<small>${esc(hint)}</small>`:''}</div>
+    <div class="apurpose">${esc(r.purpose)}<small>${esc(r.arch||context(r.contextLength)||evidence(r)||r.agent||'')}</small></div>
+    <div class="aprice"><span class="${r.open===true?'unlocked':''}">${esc(access(r))}</span>${r.license?`<small>${esc(r.license)}</small>`:''}<small>${esc(money(r))}${r.tieredPrice?' 起':''}</small></div>
+    <div class="aright">${action('pin',r.id,selected?'✓':'+',`aria-label="${esc(label)}" title="${esc(label)}" aria-pressed="${selected}"`)}
+      ${action('inspect',r.id,icon('right',16),`aria-label="查看 ${esc(r.name)} 详情"`)}</div>
+  </div>`;
+}
+function details(r,b) {
+  const stats=[
+    ['评测',b.title],['名次与分数',str([r.rank?'#'+r.rank:'',r.tier,b.metric==='catalog'?r.params:`${b.metricLabel||metrics[b.metric]||'分数'} ${r.value}${b.unit||''}`])],
+    ['证据',str([evidence(r),r.preliminary?'初步结果':''])],['估计区间',interval(r)],['发布者',shortOrg(r)],['功能',r.purpose],['架构',r.arch||'未公开或未核实'],
+    ['输入',tokens(r.inputModalities)],['输出',tokens(r.outputModalities)],['上下文',context(r.contextLength)],
+    ['开放性',str([access(r),r.license])],['调用价格',money(r)+(known(r.priceIn)||known(r.priceOut)?' 美元／百万 token（输入 / 输出）'+(r.tieredPrice?'，阶梯起价':''):'')],
+    ['版本',r.model!==r.name?r.model:''],['发布日期',r.releaseDate],['有效票数',r.votes],['不确定性',r.uncertainty],['评测样本',r.samples],['系统开放性',typeof r.systemOpen==='boolean'?(r.systemOpen?'开放':'未开放'):''],['提交日',r.date],['耗时',r.duration],['代理',r.agent],['代理机构',r.agentCompany],['推理配置',r.effort||r.reasoningType],
+    ['单次成本',known(r.costPerTest)?price(r.costPerTest):''],['补充说明',r.note],['评测日期',b.date]
+  ];
+  const profile=r.profile?.length?'<h3>BenchLM 专项表现</h3>'+r.profile.map(p=>'<div class="apart">'+external(p.url,esc(p.label)+' ↗')+'<meter max="100" value="'+p.score+'"></meter><b>'+p.score+' <small>#'+p.rank+'</small></b></div>').join(''):'';
+  const breakdown=Object.entries(r.categories||r.scores||{}).filter(([,v])=>known(v));
+  const refs=[[r.url,'模型详情'],[r.priceUrl,'报价'],[r.freeUrl,'免费端点'],[r.hfId?'https://huggingface.co/'+r.hfId:'','模型卡'],[b.url,'原榜'],[b.dataUrl,'数据文件']].filter(([url],i,all)=>url&&all.findIndex(([v])=>url===v)===i);
+  return `<dl>${stats.filter(([,v])=>v!=null && v!=='').map(([key,v])=>`<dt>${key}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    ${profile}
+    ${breakdown.length?`<h3>分项成绩</h3>${breakdown.map(([k,v])=>`<div class="apart"><span>${esc(k)}</span><meter max="100" value="${v}"></meter><b>${esc(v)}</b></div>`).join('')}`:''}
+    <p class="arefs">${refs.map(([url,label])=>external(url,label+icon('arrow',15))).join('')}</p>`;
+}
+function comparison(list) {
+  const entries=[['原榜',(r,b)=>b.title],['原始成绩',(r,b)=>metric(r,b)],['名次',r=>r.rank?'#'+r.rank:''],['梯队',r=>r.tier],['得分区间',interval],
+    ['证据',evidence],['机构与地区',shortOrg],['用途',r=>r.purpose],['架构',r=>r.arch],['上下文',r=>context(r.contextLength)],
+    ['开放性',access],['权重许可',r=>r.license],['费用',money],
+    ['示例成本',r=>known(r.priceIn)&&known(r.priceOut)&&!r.tieredPrice?'$'+Number((r.priceIn+r.priceOut*.25).toFixed(6)):'']];
+  return `<p class="note">各榜量纲不同，请在同一评测内比较成绩。示例成本按 100 万输入和 25 万输出 token 估算，不含折扣。</p>
+    <div class="aversus"><table><thead><tr><th>模型</th>${list.map(({r})=>`<th>${esc(r.name)}</th>`).join('')}</tr></thead>
+    <tbody>${entries.map(([label,fn])=>`<tr><th>${label}</th>${list.map(({r,b})=>`<td>${label==='原始成绩'?fn(r,b):esc(fn(r,b)||'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+function guide(boards) {
+  return `<h3>梯队怎么算</h3>
+    <p>按各榜原始名次分组，${mark('T0')} 前 3 名，${mark('T1')} 第 4–10 名，${mark('T2')} 第 11–20 名，${mark('T3')} 第 21 名起。并列继承相同梯队。没有名次的记录不分级。</p>
+    <p>筛选和价格排序都不会改变梯队。条形长度表示原始分与本榜最高分的比例。分组只帮助浏览，不能证明差距显著，也不能跨赛道比较。</p>
+    <h3>开放权重和费用</h3><p>可下载的权重仍受具体许可约束。免费 API 仅指该路由的输入与输出单价均为零。托管费、订阅和本机运行成本各自独立。价格按每百万 token 的输入 / 输出美元计。</p>
+    <h3>数据来源</h3><p>每张榜的原始链接都在表头。下面也收录了未直接接入的外部评测入口。</p>
+    ${links.map(([name,url,info])=>`<div class="alink">${external(url,esc(name)+icon('arrow',15))}<small>${esc(info)}</small></div>`).join('')}
+    <h3>本期收录</h3>${boards.map(b=>`<div class="alink">${external(b.url,esc(b.title)+icon('arrow',14))}<small>${esc(str([b.source,b.items.length+' 条',b.date,b.stale?'沿用旧版':'',b.attribution,b.license]))}</small></div>`).join('')}`;
+}
+const attrs=Object.keys(tests).concat('order');
+function atlasSelect(state,k,v) {
+  if(!['board',...attrs].includes(k)) return;
+  if(k==='board') state.atlas={...atlasState(),compare:state.atlas.compare};
+  state.atlas[k]=v;
+  state.atlas.limit=30;
+}
+function renderAtlas(data,state,empty) {
+  const {all,selected:b,boards,compare}=modelSet(data,state);
+  const a=state.atlas, active=attrs.filter(k=>a[k]).length;
+  const domains=Object.keys(labels).filter(d=>all.some(t=>t.domain===d));
+  const rows=selectRows(b,a,state.query);
+  const isLocal=b.key==='local';
+  const n=all.filter(x=>x.key!=='local').length;
+  const count=all.filter(x=>x.key!=='local').reduce((sum,t)=>sum+t.items.length,0);
+  const max=Math.max(...b.items.map(r=>r.value||0));
+  const menu=Object.entries(labels).map(([key,label])=>domains.includes(key)?
+    action('board',all.find(t=>t.domain===key).key,symbol(key)+label,`aria-pressed="${key===b.domain}"`):'').join('');
+  const match=state.query?all.filter(t=>t!==b).map(t=>[t,selectRows(t,{},state.query).length]).filter(([,n])=>n):[];
+  const next=match.length?`<div class="asearch"><span>其他榜单也有匹配</span>${match.slice(0,a.moreMatches?undefined:5).map(([t,n])=>action('board',t.key,esc(t.title)+' · '+n)).join('')}${match.length>5?action('matches','',a.moreMatches?'收起':'展开全部 '+match.length+' 榜'):''}</div>`:'';
+  const detailsOpen=a.filters;
+  const refs=[[b.url,'原榜'],[b.methodUrl,'计分方法'],[b.dataUrl,'数据']].filter(([url],i,arr)=>url&&arr.findIndex(([v])=>v===url)===i);
+  return `<div class="atlas">
+    <header class="ahead">${terrain}<div class="atitle">
+      <div class="akicker"><i></i> MODEL ATLAS <span>/</span> ${esc(data.date||stamp(data.updatedAt)||'模型图谱')}</div>
+      <h1>AI 模型榜</h1>
+      <div class="alede"><span>${n} 个榜单</span><span>${count.toLocaleString('zh-CN')} 条评测记录</span>${action('guide','',`来源与规则 ${icon('arrow',15)}`)}</div>
+    </div>${action('edition','','外观设置','class="aedition" aria-label="外观设置，可切换经典版"')}</header>
+    ${data.stale?'<p class="warn">本期更新失败，当前沿用上一份有效数据。</p>':''}
+    <div class="adomains" role="group" aria-label="模型领域">${menu}</div>
+    <div class="atable panel">
+      <div class="atools">
+        <div class="achoose"><select aria-label="选择评测榜单" data-dimension="board">${boards.map(t=>option(t.key,t.title,b.key)).join('')}</select>${icon('down',17)}</div>
+        <small>${rows.length} / ${b.items.length} 条</small>
+        ${action('filters','',icon('settings',16)+'筛选'+(active?' '+active:''),`aria-expanded="${!!detailsOpen}"`)}
+        ${action('compare','',`对比${compare.length?' · '+compare.length:''}`,`class="aprimary"`)}
+      </div>
+      ${detailsOpen?filterPanel(b,a):''}
+      <div class="abyline"><span>${esc(str([b.attribution||b.source,b.stale?'沿用旧版':'',b.date||stamp(b.updatedAt)]))}</span>
+        ${refs.map(([url,label])=>external(url,label+icon('arrow',13))).join('')}
+        ${b.licenseUrl?external(b.licenseUrl,esc(b.license)):esc(b.license||'')}
+      </div>
+      ${b.description?`<p class="adesc">${esc(b.description)}</p>`:''}
+      ${next}
+      ${rows.length?`<div class="atable-head"><span>${isLocal?'类别':'排名'}</span><span>${isLocal?'模型与发布者':'模型 / 机构'}</span><span>${esc(b.metricLabel||metrics[b.metric]||'原始分')}</span><span>功能 / 架构与上下文</span><span>开放性 / 费用</span><span>对比</span></div>
+        ${rows.slice(0,a.limit).map(r=>row(r,b,a.compare.includes(r.id),max)).join('')}
+        ${rows.length>a.limit?action('more','','再看 '+Math.min(30,rows.length-a.limit)+' 条 '+icon('down',16),'class="aload"'):''}`
+        :empty('当前榜单没有符合条件的记录')}
+      <p class="afine">${isLocal?'本地运行的硬件与用电成本另计。':'梯队按原榜名次分组。美元报价依次为每百万输入 / 输出 token，未知项不参与成本估算。'} ${action('guide','','查看来源与规则')}</p>
+    </div>
+    ${compare.length?`<div class="atray">${compare.map(({r})=>action('pin',r.id,`<span>${esc(r.name)}</span>${icon('close',14)}`,`aria-label="移除 ${esc(r.name)}"`)).join('')}${action('compare','',`对比 ${compare.length} / 3`,'class="aprimary"')}</div>`:''}
+    <dialog id="atlasDialog" aria-labelledby="atlasDialogTitle"></dialog>
+  </div>`;
+}
+function atlasAction(data,state,button,render,notify) {
+  const {atlas:act,value}=button.dataset;
+  const dialog=document.querySelector('#atlasDialog');
+  if (!dialog) return;
+  const a=state.atlas;
+  if (act==='edition') return document.querySelector('#editionBtn').click();
+  if (act==='close') return dialog.close();
+  if (['inspect','compare','guide'].includes(act)) {
+    const {all,selected,compare}=modelSet(data,state);
+    const r=selected.items.find(it=>it.id===value);
+    if (act==='inspect' && !r) return;
+    const title=act==='inspect'?r.name:act==='compare'?'模型对比':'来源与分级规则';
+    const content=act==='inspect'?details(r,selected):act==='guide'?guide(all):
+      compare.length>=2?comparison(compare):'<p>点击模型旁的「＋」选取 2 至 3 项。可以切换榜单继续添加。</p>';
+    dialog.innerHTML=`<div class="adialogtop"><h2 id="atlasDialogTitle">${esc(title)}</h2>${action('close','',icon('close'),'aria-label="关闭" autofocus')}</div><div class="adialogbody">${content}</div>`;
+    dialog.showModal();
+    return;
+  }
+  if (act==='pin') {
+    if (a.compare.includes(value)) a.compare=a.compare.filter(v=>v!==value);
+    else if(a.compare.length<3) a.compare.push(value);
+    else return notify('最多对比 3 项，请先移除一项');
+  }
+  if (act==='board') atlasSelect(state,'board',value);
+  if (act==='filters') {
+    a.filters=!a.filters;
+  }
+  if (act==='clear') state.atlas={...atlasState(),board:a.board,compare:a.compare};
+  if (act==='more') a.limit+=30;
+  if (act==='matches') a.moreMatches=!a.moreMatches;
+  render();
+  const match=document.querySelector(`[data-atlas="${act}"][data-value="${CSS.escape(value)}"]`);
+  match?.focus({preventScroll:true});
+}
+
+export { terrain, atlasState, atlasAction, atlasSelect, renderAtlas, makeBoards, selectRows, tierFor };

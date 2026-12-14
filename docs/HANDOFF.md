@@ -2,6 +2,15 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-14 · v11 外观与 AI 模型榜
+
+分支 `codex/atlas-v11` 从 `f6a4fae` 开始，发布提交和部署记录见 [协作留言 #4](https://github.com/wuge1481/infodiff/issues/4)。本次只改源码、文档和测试，榜单 JSON 由原工作流生成。
+
+- 顶栏调色盘由 `site/appearance.js` 和 `site/studio.css` 控制。插画在 `site/artwork.js`、`site/cosmos.js` 与原有山景模块。经典 v10 沿用原版布局和 `site/discover.js`，继续读取最新数据。自选图片不出浏览器。更新静态资源要同时检查首页、模块引用和 SW 缓存。
+- `fetch.mjs` 使用 `model-rank.mjs`、`livebench.mjs`、`lab-rank.mjs` 和 `media-rank.mjs` 整理 schemaVersion 5 榜单。按来源和任务分拆网页、图像和其他测评，保留来源的名次、分数和时间。公开数据抓取不要求新增密钥。有效分榜数取决于上游可用性，沿用数据须保留旧日期。音乐为研究快照，语音为英文盲测，SWE-bench 的系统配置和局限见榜内说明。
+- `site/atlas.js` 原榜第 1–3 名为 T0，4–10 为 T1，11–20 为 T2，其余已排名为 T3。无原始名次则不标梯队。未核实的架构、开放性和价格留空或标未知。`site/catalog.js` 为人工核对的本地模型卡，更新需核对原模型页和许可，卡片不计入评测条数。
+- 先跑 `node check.mjs`，再用 `node serve.mjs` 检查 #airank。浏览器已验证多宽度、分榜切换、对比、外观预览与取消、保存和清除封面，未使用真机。请同时检查经典版、重载和离线模式。
+
 ## 2026-12-14 · LiveBench 单独恢复
 
 发现页 v10 的 [首次部署](https://github.com/wuge1481/infodiff/actions/runs/49143451471) 成功，LiveBench 请求返回 HTTP 403。后续遇到相同情况会保留上一版结果和原测评日期，并标注沿用。当前快照已为空时最多再回查一个 Git 数据版本。同日定时任务可单独重试该榜，不重做 AI 榜解读。只复制抓取程序时请一并带上 `livebench.mjs`。

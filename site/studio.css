@@ -1,0 +1,55 @@
+/* 外观面板对两个版本均可用。面板固定字号，避免拖动时控件位移。 */
+body:has(#studio[open]) {overflow:hidden}
+#studio {margin:12px 12px 12px auto;width:min(425px,calc(100vw - 24px));max-width:none;max-height:none;height:calc(100dvh - 24px);padding:0;border-radius:20px;color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;background:var(--card)}
+#studio[open] {display:flex;flex-direction:column;overflow:hidden}
+#studio::backdrop {background:#0a242427;backdrop-filter:none}
+#studio button {font-size:14px}
+.shead,.sfoot,.srow,.sfile,.spalette,.slider {display:flex;align-items:center;gap:8px}
+.shead,.sfoot {padding:14px 20px;border-bottom:1px solid var(--line);justify-content:space-between}
+.shead small {font:600 11px/1.5 monospace;color:var(--blue);letter-spacing:.14em}
+.shead h2 {font-size:20px}
+.shead button {width:36px;background:var(--inset);border-radius:50%}
+.sbody {padding:16px 20px;overflow:auto;overscroll-behavior:contain;flex:1;scrollbar-width:thin}
+.sbody h3,.slider {font-size:14px;font-weight:650;margin:18px 0 8px}
+.sgrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#studio .sgrid button,.sart button {background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:4px;gap:3px;flex-direction:column;font-weight:550;font-size:13px}
+.spaint {width:100%;height:56px;border-radius:8px;background-color:#0e393b;background-size:cover;background-position:center}
+.sgrid button[aria-pressed=true],.sart button[aria-pressed=true] {outline:2px solid var(--blue);color:var(--blue)}
+.srow {background:var(--inset);border-radius:10px;padding:4px;gap:3px}
+.srow button {flex:1;border-radius:7px;color:var(--soft)}
+.srow button[aria-pressed=true] {background:var(--card);color:var(--blue);box-shadow:var(--shadow);font-weight:600}
+.sart {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.sart button {padding:2px;border-radius:9px}
+.sart .spaint {height:42px;background-position:58% center}
+.spalette {gap:9px;flex-wrap:wrap}
+.spalette button {border-radius:50%;width:26px;min-height:26px}
+.spalette button[aria-pressed=true] {outline:2px solid var(--ink);outline-offset:2px}
+.spalette label {display:flex;align-items:center;gap:5px;font-size:13px;margin-left:auto}
+.spalette input {width:32px;height:32px;cursor:pointer}
+.slider {gap:14px}
+.slider input {flex:1;accent-color:var(--blue)}
+.slider output {width:40px;text-align:right;color:var(--soft);font-weight:400}
+.sfile {margin:9px 0 3px;flex-wrap:wrap}
+.sfile label {color:var(--blue);display:inline-flex;position:relative;overflow:hidden;border-radius:6px;font-size:13px;font-weight:600;background:var(--tint);padding:6px 11px}
+.sfile label:focus-within {outline:2px solid var(--blue)}
+.sfile input {position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+#studio .sfile button {font-size:12px;color:var(--blue)}
+#studio .sfile button[aria-pressed=true] {text-decoration:underline}
+#sinfo {font-size:12px}
+.sclassic {margin-top:16px;font-size:14px}
+.sfoot {border:0;border-top:1px solid var(--line);gap:16px}
+.sfoot button:first-child {margin-right:auto;color:var(--soft)}
+.sfoot .solid {padding:8px 16px}
+@media(max-width:680px) {
+  #studio {margin:auto 0 0;width:100%;border-radius:22px 22px 0 0;height:min(78dvh,740px)}
+  .shead,.sfoot {padding:10px 16px}
+  .sbody {padding:14px 16px}
+  .sfoot {padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .shead h2 {font-size:18px}
+  #editionBtn {display:inline-flex;margin-left:auto}
+  #showSearch {margin-left:0}
+  #themeBtn {display:none}
+  .srow button {font-size:12px!important}
+  .sgrid {gap:8px}
+  .sart {grid-template-columns:repeat(4,1fr)}
+}

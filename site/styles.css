@@ -497,3 +497,6 @@ dialog input,dialog select,#qaInput,#qaProvider {width:100%;border-radius:9px;pa
   .deal-prices {column-gap:5px}
   .deal-info {padding:8px}
 }
+
+#editionText {display:inline-flex;margin:0;font-size:inherit}
+@media(max-width:680px){#editionBtn {display:none}}

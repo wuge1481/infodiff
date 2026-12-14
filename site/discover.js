@@ -16,10 +16,10 @@ function modelRow(row,query,board) {
   const company = row.company || row.vendor;
   const info = [company && name!==company && !name.startsWith(company+':') && company,
     row.country && row.country!=='未知' && [row.flag,row.country].filter(Boolean).join(' '), row.purpose, row.arch, ...metrics.slice(1)].filter(Boolean);
-  const tags = [row.free!=null && (row.free?'免费':'付费'), row.open!=null && (row.open?'开源':'闭源')].filter(Boolean);
+  const tags = [row.free!=null && (row.free?'免费':'付费'), row.open!=null && (row.open?'开放权重':'闭源')].filter(Boolean);
   const price = value => value==null ? '—' : '$'+value;
   const prices = row.priceIn!=null || row.priceOut!=null ? `${price(row.priceIn)} / ${price(row.priceOut)}` : '';
-  if (!matches(query,board,name,row.vendor,row.model,row.note,info,metrics,tags,prices)) return '';
+  if (!matches(query,board,name,row.vendor,row.model,row.note,info,metrics,tags,prices,row.open===true?'开源':'')) return '';
   return `<div class="model${row.rank==null?' unranked':''}">
     ${row.rank==null?'':`<i class="rank">${esc(row.rank)}</i>`}
     <div class="model-info"><b>${esc(name)}</b>
@@ -56,17 +56,26 @@ function rankings(data,{group,query},empty) {
   for (const [key,[label,name]] of Object.entries(domains)) {
     const board = data[key];
     const rows = validRows(board?.items);
-    if (rows.length) boards.push({key,label,name,rows,source:board.source,date:board.date});
+    if (rows.length) boards.push({key,label:board.title||label,name:board.title||name,rows,source:board.source,date:board.date});
     else if (data.domains?.[key]) boards.push({key,label,name:name+' · 领域概览',rows,
       overview:data.domains[key],source:'AI 整理，仅供参考'});
   }
+  const mainCount=boards.length;
+  for (const [key,board] of Object.entries(data.boards||{})) {
+    const rows=validRows(board?.items);
+    if (rows.length) boards.push({key,label:board.title,name:board.title,rows,source:board.source,date:board.date});
+  }
   if (!boards.length) return empty('暂无模型榜单，请稍后再试。');
-  const groups = new Map([['all','全部'],...boards.map(b=>[b.key,b.label])]);
-  const current = groups.has(group) ? group : 'all';
+  const extra=mainCount?boards.slice(mainCount):[];
+  const primary=mainCount?boards.slice(0,mainCount):boards;
+  const groups = new Map([['all',extra.length?'主要榜单':'全部'],...primary.map(b=>[b.key,b.label])]);
+  const current = boards.some(b=>b.key===group) ? group : 'all';
   const filters = Array.from(groups,([key,label])=>chip('group',key,label,key===current)).join('');
   const summary = current==='all' ? data.summary : current==='landscape' ? data.landscape?.summary : '';
-  const cards = boards.filter(b=>current==='all'||b.key===current).map(b=>rankBoard(b,query)).join('');
-  return `<div class="chips rank-filters" role="group" aria-label="选择模型榜单">${filters}</div>
+  const visible=current==='all'?(query?boards:primary):boards.filter(b=>b.key===current);
+  const cards=visible.map(b=>rankBoard(b,query)).join('');
+  const more=extra.length?`<select data-extra-board aria-label="更多分榜" style="max-width:100%"><option value="all">更多分榜（${extra.length}）</option>${extra.map(b=>`<option value="${esc(b.key)}"${b.key===current?' selected':''}>${esc(b.label)}</option>`).join('')}</select>`:'';
+  return `<button class="more" data-switch-edition>选择外观与新版模型榜</button><div class="chips rank-filters" role="group" aria-label="选择模型榜单">${filters}</div>${more}
     ${!query && summary ? `<details class="rank-summary panel"><summary>${current==='all'?'榜单速览':'全球格局概览'} ${icon('down',16)}</summary><p>${esc(summary)}</p></details>`:''}
     ${cards||empty()}`;
 }

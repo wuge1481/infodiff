@@ -1,9 +1,11 @@
 import { icon, esc, prefs } from './ui.js';
-import { createLoader, readJson } from './data.js?v=10';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=10';
-import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=10';
-import { renderDiscover } from './discover.js?v=10';
-import { renderSteam } from './steam.js?v=10';
+import { createLoader, readJson } from './data.js?v=11';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=11';
+import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=11';
+import { renderDiscover } from './discover.js?v=11';
+import { renderSteam } from './steam.js?v=11';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=11';
+import { initStudio } from './appearance.js?v=11';
 import { initAssistant } from './assistant.js';
 
 const $ = id=>document.querySelector(id);
@@ -18,6 +20,7 @@ const renderers = {
   news:renderNews, weather:renderWeather, hot:renderHot, plugins:renderDiscover, github:renderDiscover, airank:renderDiscover, steam:renderSteam
 };
 const state = {
+  classic: prefs.get('edition')==='classic', atlas: atlasState(),
   view:'digest', date:'', query:'', category:'all', filter:'all', group:'all', sub:'all', platform:'', peek:'',
   favs:new Set(prefs.list('favs')), read:new Set(prefs.list('read')), mode:['scan','summary','deep'].includes(prefs.get('mode')) ? prefs.get('mode') : 'summary', expansions:new Set(), data:{}
 };
@@ -38,8 +41,10 @@ function empty(message='') {
     <button class="more" data-reset>清除筛选</button></div>`;
 }
 function navigation() {
-  const section=Object.hasOwn(boards,state.view)?'daily':Object.hasOwn(tools,state.view)?'github':state.view;
-  $('#nav').innerHTML=sections.map(([id,label])=>
+  const inAtlas=state.view==='airank' && !state.classic;
+  const section=inAtlas?'airank':Object.hasOwn(boards,state.view)?'daily':Object.hasOwn(tools,state.view)?'github':state.view;
+  const menu=state.classic ? sections : [...sections.slice(0,5),['airank','AI 榜'],sections[5]];
+  $('#nav').innerHTML=menu.map(([id,label])=>
     `<a href="#${id}" ${id===section?'aria-current="page"':''}>${label}</a>`).join('');
   const group=section==='daily'?boards:section==='github'?tools:null;
   return group?`<nav class="subnav" aria-label="子板块">${Object.entries(group).map(([key,label])=>
@@ -89,8 +94,17 @@ function render() {
   }
   const tabs=navigation();
   if (state.category!=='all' && ![...(data.items||data.threads||[])].some(i=>(i.category||'其他')===state.category)) state.category='all';
-  const body=renderers[state.view](data,state,empty);
+  const body=state.view==='airank' && !state.classic ? renderAtlas(data,state,empty) : renderers[state.view](data,state,empty);
   main.innerHTML=tabs+body;
+  if (!state.classic) {
+    const heading=main.querySelector(':scope > h1');
+    if (heading) {
+      const header=document.createElement('header');
+      header.className='page-cover';
+      heading.replaceWith(header);
+      header.append(heading);
+    }
+  }
   updateArchive();
   drawRail();
   summarySize.disconnect();
@@ -102,7 +116,7 @@ function markMatches() {
   if (!state.query) return;
   const terms = state.query.split(/\s+/).filter(Boolean).slice(0,10);
   const pattern = new RegExp(terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gi');
-  const nodes=main.querySelectorAll('.story, .quick-row, .news-item, .block, .project, .forecast, .overview, .deal, .game-brief');
+  const nodes=main.querySelectorAll('.atlas-line,.story, .quick-row, .news-item, .block, .project, .forecast, .overview, .deal, .game-brief');
   for (const root of nodes) {
     const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
     const hits=[];
@@ -189,6 +203,7 @@ function reset() {
   state.query=search.value='';
   state.group=state.category=state.filter=state.sub='all';
   state.expansions.clear();
+  state.atlas=atlasState();
 }
 function route() {
   const [page,param='']=location.hash.slice(1).split('/');
@@ -221,6 +236,18 @@ main.addEventListener('load',e=>{
   if (e.target.matches('.deal-cover img')) e.target.classList.add('ready');
 },true);
 main.addEventListener('change',e=>{
+  if (e.target.matches('[data-extra-board]')) {
+    state.group=e.target.value;
+    render();
+    main.querySelector('[data-extra-board]')?.focus({preventScroll:true});
+    return;
+  }
+  if (e.target.matches('[data-dimension]')) {
+    atlasSelect(state,e.target.dataset.dimension,e.target.value);
+    render();
+    main.querySelector('[data-dimension="'+e.target.dataset.dimension+'"]')?.focus({preventScroll:true});
+    return;
+  }
   if (e.target.id==='archive') location.hash=state.view+(e.target.value?'/'+e.target.value:'');
 });
 // 只有展开状态说明时才需要整份新闻数据，加载完成后不重绘榜单。
@@ -247,6 +274,11 @@ main.addEventListener('click', async e=>{
   const button=e.target.closest('button');
   if (!button) return;
   const ds=button.dataset;
+  if ('switchEdition' in ds) return $('#editionBtn').click();
+  if ('atlas' in ds) {
+    atlasAction(current(),state,button,render,notify);
+    return;
+  }
   if ('retry' in ds) return refresh();
   if ('reset' in ds) reset();
   else if ('copy' in ds) {
@@ -327,16 +359,11 @@ document.addEventListener('keydown',e=>{
 function theme() {
   const dark=document.documentElement.dataset.theme==='dark';
   $('#themeBtn').innerHTML=icon(dark?'sun':'moon',20);
-  $('meta[name="theme-color"]').content=dark?'#101522':'#f5f7fb';
+  $('meta[name="theme-color"]').content=state.classic?(dark?'#101522':'#f5f7fb'):(dark?'#0c1919':'#f5f6f1');
 }
-$('#themeBtn').onclick=()=>{
-  const root=document.documentElement;
-  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
-  prefs.set('theme',root.dataset.theme);
-  theme();
-};
+
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon,20));
 if ('serviceWorker' in navigator && location.protocol!=='file:') navigator.serviceWorker.register('./sw.js').catch(()=>{});
-theme();
+initStudio({state,render,theme,notify});
 configureRefresh();
 route();

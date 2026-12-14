@@ -1,9 +1,10 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v10';
+const CACHE = 'infodiff-reader-v11';
 const scope = self.registration.scope;
-const shell = ['./', './index.html', './styles.css?v=10', './app.js?v=10',
-  './manifest.webmanifest?v=10', './icons/icon-192.png?v=10', './icons/icon-512.png?v=10',
-  './ui.js', './brief.js?v=10', './data.js?v=10', './discover.js?v=10', './feeds.js?v=10', './assistant.js', './landscape.js', './steam.js?v=10'];
+const shell = ['./', './index.html', './styles.css?v=11', './app.js?v=11',
+  './manifest.webmanifest?v=11', './icons/icon-192.png?v=11', './icons/icon-512.png?v=11',
+  './studio.css?v=11', './appearance.js?v=11', './artwork.js?v=11', './cosmos.js?v=11',
+  './atlas.css?v=11', './atlas.js?v=11', './catalog.js?v=11', './ui.js', './brief.js?v=11', './data.js?v=11', './discover.js?v=11', './feeds.js?v=11', './assistant.js', './landscape.js', './steam.js?v=11'];
 
 self.addEventListener('install', event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(shell.map(path=>new Request(new URL(path,scope),{cache:'reload'})))).then(()=>self.skipWaiting()));

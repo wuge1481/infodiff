@@ -66,3 +66,14 @@ test('空榜与异常行可跳过，外部数据作为文本显示',()=>{
   assert.match(html,/ECI 0/);
   assert.match(html,/&lt;script&gt;/);
 });
+
+test('经典版不一次铺开所有分榜，可切换或跨榜查找',()=>{
+  const more={...data,boards:{voice:{title:'语音测评',items:[{name:'Lyra',rank:3,elo:1090}]}}};
+  const html=render('all','',more);
+  assert.match(html,/data-extra-board/);
+  assert.doesNotMatch(html,/Lyra/);
+  const picked=render('voice','',more);
+  assert.match(picked,/Lyra/);
+  assert.doesNotMatch(picked,/Aster/);
+  assert.match(render('all','Lyra',more),/Lyra/);
+});

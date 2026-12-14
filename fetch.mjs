@@ -6,7 +6,9 @@
 // ============================================================
 import { beijingDate, boardDateAt, precedingDay, belongsTo, selectSnapshot } from "./archive.mjs";
 import { applyTranslation } from "./translation.mjs";
-import { loadLiveBench } from "./livebench.mjs";
+import { labBoards } from "./lab-rank.mjs";
+import { mediaBoards } from "./media-rank.mjs";
+import { AIRANK_VERSION, fetchModelRank, hasRankings, vendorMeta } from "./model-rank.mjs";
 import { fetchSteam } from "./steam.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -1422,320 +1424,36 @@ async function fetchDshPlugins(prev) {
 }
 
 // ---------------- AI 模型榜 ----------------
-const AIRANK_VERSION = 4; // 数据结构版本: 变更榜单结构时 +1 以强制重新生成
-async function tryHfBoard(searchTerm, label) {
-  // 尽力从 HuggingFace 找公开的 arena 结果数据集(视频/音乐暂无免费官方接口)
-  try {
-    const j = JSON.parse(await fetchText(`https://huggingface.co/api/datasets?search=${encodeURIComponent(searchTerm)}&limit=8`, {
-      timeoutMs: 20000,
-      headers: { "User-Agent": "infodiff" },
-    }));
-    const pick = (Array.isArray(j) ? j : []).find((d) => /arena|leaderboard|result/i.test(d.id || ""));
-    if (!pick) return { items: [], note: `未找到 ${label} 公开数据集` };
-    const rows = JSON.parse(await fetchText(`https://datasets-server.huggingface.co/rows?dataset=${encodeURIComponent(pick.id)}&config=default&split=train&offset=0&length=50`, {
-      timeoutMs: 30000,
-      headers: { "User-Agent": "infodiff" },
-    }));
-    const features = (rows.features || []).map((f) => f.name);
-    const items = (rows.rows || []).map((r) => r.row).map((row, i) => ({
-      rank: i + 1,
-      name: row.model || row.name || row.model_name || row.Model || row["Model Name"] || "",
-      elo: row.elo || row.score || row.rating || row.Elo || null,
-      winRate: null,
-      open: null,
-      vendor: "",
-    })).filter((x) => x.name);
-    if (!items.length) return { items: [], note: `HF 数据集 ${pick.id} 结构不匹配(${features.slice(0, 8).join(",")})` };
-    return { items: items.slice(0, 20), note: `来源: HuggingFace ${pick.id}` };
-  } catch (e) {
-    return { items: [], note: `HuggingFace 不可达(${String(e && e.message || e).slice(0, 60)})` };
-  }
-}
+const labKeys = ['arenaText','arenaWebdev','valsIndex','valsFinance','valsLegal','valsScience','sweVerified','sweBash'];
+const mediaKeys = ['imageGen','imageEdit','multiImageEdit','textToVideo','imageToVideo','videoEdit','tts','musicGen'];
+const missingBoard = b => !b?.items?.length || b.stale;
 
-// ---------------- 厂商元数据(国家/公司, 手动维护) ----------------
-const VENDOR_META = [
-  [/^google/i, { company: "Google", country: "美国", flag: "🇺🇸" }],
-  [/^openai/i, { company: "OpenAI", country: "美国", flag: "🇺🇸" }],
-  [/^anthropic/i, { company: "Anthropic", country: "美国", flag: "🇺🇸" }],
-  [/^meta/i, { company: "Meta", country: "美国", flag: "🇺🇸" }],
-  [/^x-ai|^xai/i, { company: "xAI", country: "美国", flag: "🇺🇸" }],
-  [/^microsoft/i, { company: "Microsoft", country: "美国", flag: "🇺🇸" }],
-  [/^amazon|^nova/i, { company: "Amazon", country: "美国", flag: "🇺🇸" }],
-  [/^nvidia/i, { company: "NVIDIA", country: "美国", flag: "🇺🇸" }],
-  [/^midjourney/i, { company: "Midjourney", country: "美国", flag: "🇺🇸" }],
-  [/^inflection/i, { company: "Inflection", country: "美国", flag: "🇺🇸" }],
-  [/^perplexity/i, { company: "Perplexity", country: "美国", flag: "🇺🇸" }],
-  [/^deepseek/i, { company: "深度求索", country: "中国", flag: "🇨🇳" }],
-  [/^qwen/i, { company: "阿里云", country: "中国", flag: "🇨🇳" }],
-  [/^z\.ai|^glm/i, { company: "智谱AI", country: "中国", flag: "🇨🇳" }],
-  [/^moonshot|^kimi/i, { company: "月之暗面", country: "中国", flag: "🇨🇳" }],
-  [/^minimax/i, { company: "MiniMax", country: "中国", flag: "🇨🇳" }],
-  [/^bytedance|^seedance|^seedream/i, { company: "字节跳动", country: "中国", flag: "🇨🇳" }],
-  [/^kling|^kuaishou/i, { company: "快手", country: "中国", flag: "🇨🇳" }],
-  [/^tencent|^hunyuan|^hy4/i, { company: "腾讯", country: "中国", flag: "🇨🇳" }],
-  [/^baidu|^ernie/i, { company: "百度", country: "中国", flag: "🇨🇳" }],
-  [/^stepfun|^step[- ]/i, { company: "阶跃星辰", country: "中国", flag: "🇨🇳" }],
-  [/^xiaomi|^mimo/i, { company: "小米", country: "中国", flag: "🇨🇳" }],
-  [/^mistral/i, { company: "Mistral AI", country: "法国", flag: "🇫🇷" }],
-  [/^black-forest|^flux/i, { company: "黑森林实验室", country: "德国", flag: "🇩🇪" }],
-  [/^upstage/i, { company: "Upstage", country: "韩国", flag: "🇰🇷" }],
-  [/^cohere/i, { company: "Cohere", country: "加拿大", flag: "🇨🇦" }],
-  [/^ai21/i, { company: "AI21", country: "以色列", flag: "🇮🇱" }],
-  [/^falcon|^tii/i, { company: "TII", country: "阿联酋", flag: "🇦🇪" }],
-  [/^sakana/i, { company: "Sakana AI", country: "日本", flag: "🇯🇵" }],
-];
-
-function vendorMeta(vendor) {
-  const v = String(vendor || "");
-  for (const [re, m] of VENDOR_META) if (re.test(v)) return { ...m };
-  return { company: v.split(":")[0] || "未知", country: "未知", flag: "🌐" };
-}
-
-function pricePerMillion(raw) {
-  if (typeof raw !== "number" && (typeof raw !== "string" || !raw.trim())) return null;
-  const price = Number(raw) * 1e6;
-  return Number.isFinite(price) && price >= 0 ? Number(price.toPrecision(8)) : null;
-}
-
-function hasRankings(data) {
-  return ["text","image","video","music","intelligence","livebench","benchlm","epoch"]
-    .some(key => data?.[key]?.items?.length && !data[key].stale);
-}
-
-async function fetchAiRank(oldAi) {
-  const out = { text: null, image: null, video: null, music: null, intelligence: null, livebench: null, benchlm: null, epoch: null, domains: null, landscape: null, summary: "" };
-  // 1) OpenRouter: 一次请求拿 Arena 文本/图像榜 + Artificial Analysis 指数 + 开闭源
-  try {
-    const j = JSON.parse(await fetchText("https://openrouter.ai/api/v1/models", {
-      timeoutMs: 60000,
-      headers: { "User-Agent": "infodiff" },
-    }));
-    const models = j.data || [];
-    let textRows = [];
-    let imageRows = [];
-    let intRows = [];
-    const metaOf = (vendor) => vendorMeta(vendor);
-    for (const m of models) {
-      const vendor = String(m.name || m.id || "").split(":")[0].trim();
-      const open = !!m.is_open_weight || !!m.hugging_face_id;
-      const meta = metaOf(vendor);
-      const pr = m.pricing || {};
-      const priceIn = pricePerMillion(pr.prompt);
-      const priceOut = pricePerMillion(pr.completion);
-      const free = priceIn > 0 || priceOut > 0 ? false : priceIn === 0 && priceOut === 0 ? true : null;
-      const intIdx = m.benchmarks && m.benchmarks.artificial_analysis ? m.benchmarks.artificial_analysis.intelligence_index : null;
-      if (intIdx != null && intIdx > 0) {
-        intRows.push({ model: m.id, name: m.name || m.id, vendor, intelligence: intIdx, open, free, priceIn, priceOut, ...meta });
-      }
-      for (const b of (m.benchmarks && m.benchmarks.design_arena) || []) {
-        if (b.arena === "models" && b.rank != null && b.rank <= 30) {
-          textRows.push({ rank: b.rank, model: m.id, name: m.name || m.id, vendor, elo: b.elo, winRate: b.win_rate, open, free, priceIn, priceOut, intelligence: intIdx, ...meta });
-        }
-        if (b.category === "image" && b.rank != null && b.rank <= 20) {
-          imageRows.push({ rank: b.rank, model: m.id, name: m.name || m.id, vendor, elo: b.elo, winRate: b.win_rate, open, free, priceIn, priceOut, ...meta });
+async function fetchAiRank(oldAi, retry = false) {
+  const previous = oldAi?.boards || {};
+  async function supplement(keys, load) {
+    const saved = Object.fromEntries(keys.filter(k=>previous[k]?.items?.length).map(k=>[k,previous[k]]));
+    if (retry && keys.every(k=>!missingBoard(saved[k]))) return saved;
+    try {
+      const next = await load(fetchText,previous,warn);
+      for (const board of Object.values(next)) {
+        if (board.stale) continue;
+        for (const row of board.items) {
+          if (!row.company || row.country) continue;
+          const meta = vendorMeta(row.company);
+          if (meta.country !== "未知") Object.assign(row,meta);
         }
       }
+      return next;
+    } catch {
+      warn("专题暂不可用，沿用上次有效数据");
+      return Object.fromEntries(Object.entries(saved).map(([k,b])=>[k,{...b,stale:true}]));
     }
-    textRows.sort((a, b) => a.rank - b.rank);
-    imageRows.sort((a, b) => a.rank - b.rank);
-    intRows.sort((a, b) => b.intelligence - a.intelligence);
-    // 去重: 同一模型的 (batch) 变体只保留一个
-    const dedupe = (rows) => {
-      const seen = new Set();
-      return rows.filter((r) => {
-        const base = String(r.name || r.model).replace(/ \(batch\)$/, "");
-        if (seen.has(base)) return false;
-        seen.add(base);
-        return true;
-      });
-    };
-    textRows = dedupe(textRows);
-    imageRows = dedupe(imageRows);
-    intRows = dedupe(intRows);
-    out.text = { source: "OpenRouter · design_arena(models)", items: textRows.slice(0, 30) };
-    out.image = { source: "OpenRouter · design_arena(image)", items: imageRows.slice(0, 20) };
-    out.intelligence = { source: "Artificial Analysis · Intelligence Index", items: intRows.slice(0, 20) };
-  } catch (e) {
-    warn(`AI榜 OpenRouter 抓取失败: ${e.message}`);
   }
-
-  out.livebench = await loadLiveBench(fetchJSON, oldAi?.livebench, priorLiveBench, warn);
-
-  // 3) 视频 / 音乐: 尽力从 HuggingFace 找公开结果(上游无免费官方接口)
-  const vid = await tryHfBoard("video arena leaderboard", "视频");
-  if (vid.items.length) out.video = { source: vid.note, items: vid.items };
-  const mus = await tryHfBoard("music arena leaderboard", "音乐");
-  if (mus.items.length) out.music = { source: mus.note, items: mus.items };
-
-  // 3.5) BenchLM 综合聚合榜(免 Key JSON, CC BY-NC)
-  try {
-    const bl = JSON.parse(await fetchText("https://benchlm.ai/data/leaderboard.json", {
-      timeoutMs: 60000,
-      headers: { "User-Agent": "infodiff" },
-    }));
-    const items = (bl.items || []).slice(0, 30).map((x, i) => ({
-      rank: i + 1,
-      name: String(x.name || x.slug || "").slice(0, 60),
-      score: x.score != null ? +(Number(x.score).toFixed(1)) : null,
-      vendor: String(x.name || x.slug || "").split(/[\/:]/)[0].trim(),
-      open: null,
-    }));
-    for (const it of items) {
-      const m = vendorMeta(it.vendor);
-      it.company = m.company === "未知" ? it.vendor : m.company;
-      it.country = m.country;
-      it.flag = m.flag;
-    }
-    if (items.length) out.benchlm = { source: "BenchLM 聚合榜", items };
-  } catch (e) {
-    warn(`AI榜 BenchLM 抓取失败: ${e.message}`);
-  }
-
-  // 3.6) Epoch AI 能力指数(官方 CSV, 含国家/机构)
-  try {
-    const csv = await fetchText("https://epoch.ai/data/eci_scores.csv", {
-      timeoutMs: 30000,
-      headers: { "User-Agent": "infodiff" },
-    });
-    const lines = csv.trim().split("\n");
-    const head = lines[0].split(",").map((s) => s.trim());
-    const iModel = head.indexOf("Model"), iDisp = head.indexOf("Display name"), iEci = head.indexOf("eci"),
-      iOrg = head.indexOf("Organization"), iCtry = head.indexOf("Country");
-    const rows = [];
-    for (const l of lines.slice(1)) {
-      if (!l.includes(",")) continue;
-      const c = l.split(",");
-      const eci = parseFloat(c[iEci]);
-      if (Number.isNaN(eci) || eci <= 0) continue;
-      rows.push({
-        name: String(c[iDisp] || c[iModel] || "").slice(0, 60),
-        eci: +eci.toFixed(1),
-        company: String(c[iOrg] || "").slice(0, 30),
-        country: String(c[iCtry] || "").slice(0, 20),
-      });
-    }
-    rows.sort((a, b) => b.eci - a.eci);
-    if (rows.length) out.epoch = { source: "Epoch AI · ECI 能力指数", items: rows.slice(0, 20).map((r, i) => ({ rank: i + 1, ...r })) };
-  } catch (e) {
-    warn(`AI榜 Epoch 抓取失败: ${e.message}`);
-  }
-
-  // 各来源分别容错，全部失败时保留上次的有效榜单，跳过空材料的模型调用。
-  if (!hasRankings(out)) throw new Error("本轮没有可用的模型榜单");
-
-  // 4) 功能/架构标签: AI 给每个上榜模型打 purpose(用途)与 arch(实现架构)
-  try {
-    const tagPool = [...(out.text?.items || []).slice(0, 20).map((r) => ({ name: r.name, company: r.company, board: "文本" })),
-      ...(out.image?.items || []).slice(0, 10).map((r) => ({ name: r.name, company: r.company, board: "图像" }))];
-    const seen = new Set();
-    const uniq = tagPool.filter((x) => !seen.has(x.name) && seen.add(x.name));
-    if (uniq.length && aiConfig().key) {
-      const ann = await aiAnnotate(
-        "你是 AI 模型专家。对给定的每个模型输出两项标注:①purpose 功能用途(从「综合对话,代码开发,数学/科学推理,图像生成,图像编辑,视频生成,音乐/音频生成,语音合成,多模态理解,Agent/工具调用」选 1-2 个,用数组);②arch 实现架构(从「自回归Transformer(MoE),自回归Transformer(稠密),扩散模型(DiT),原生多模态自回归,流匹配音频,其他」选 1 个)。不确定就写「未知」。只依据你的知识,不要编造分数。输出严格 JSON。",
-        `模型列表:\n${uniq.map((m, i) => `[${i + 1}] ${m.name} (厂商 ${m.company}, 榜单: ${m.board})`).join("\n")}\n\n输出:{"items":[{"name":"模型名","purpose":["..."],"arch":"..."}]}`
-      );
-      const tagMap = new Map(((ann && ann.items) || []).map((x) => [String(x.name).trim(), x]));
-      const normN = (s) => String(s || "").toLowerCase().split(": ").pop().trim();
-      const tagEntries = [...tagMap.entries()];
-      const apply = (row) => {
-        const n = normN(row.name);
-        const t = tagEntries.find(([k]) => {
-          const kn = normN(k);
-          return kn === n || kn.includes(n) || n.includes(kn);
-        })?.[1];
-        if (t) {
-          row.purpose = (Array.isArray(t.purpose) ? t.purpose : [String(t.purpose || "")]).slice(0, 2).join("/");
-          row.arch = String(t.arch || "").slice(0, 40);
-        }
-        // 架构兜底: AI 不认识的新模型按赛道给默认推断
-        if (!row.arch || row.arch === "未知") {
-          row.arch = row.board === "图像" ? "扩散/原生多模态(推断)" : "自回归Transformer(推断)";
-        }
-        return row;
-      };
-      if (out.text) out.text.items = out.text.items.map((r) => apply({ ...r, board: "文本" }));
-      if (out.image) out.image.items = out.image.items.map((r) => apply({ ...r, board: "图像" }));
-      if (out.intelligence) out.intelligence.items = out.intelligence.items.map((r) => apply({ ...r, board: "文本" }));
-    }
-  } catch (e) {
-    warn(`AI榜 标签标注失败: ${e.message}`);
-  }
-
-  // 5) 全球格局榜: AI 基于真实榜单数据分梯队(国家/公司/开闭源)
-  try {
-    const tList = (out.text?.items || []).slice(0, 30).map((r) => `${r.name}(Elo ${r.elo}, ${r.open ? "开源" : "闭源"}, ${r.company}/${r.country})`);
-    const iList = (out.intelligence?.items || []).slice(0, 20).map((r) => `${r.name}(指数 ${r.intelligence}, ${r.open ? "开源" : "闭源"}, ${r.company}/${r.country})`);
-    if (tList.length && aiConfig().key) {
-      const ann = await aiAnnotate(
-        "你是 AI 行业观察员。基于给定的真实榜单数据(只允许使用其中出现的模型,严禁编造),输出「全球大模型格局榜」:按综合实力分梯队 T0(绝对巅峰, 2-4 个)、T1(顶级主力, 3-6 个)、T2(中国及追赶阵营, 4-8 个)、T3(其他地区代表, 1-5 个)。每个模型给: name(必须与给定名称完全一致)、company、country、open(true/false)、score(综合分 0-100,参考 Elo 与指数换算)、note(一句话点评)。最后 summary 写 3-4 句中文格局总结。输出严格 JSON。",
-        `榜单数据:\n文本榜: ${tList.join("; ")}\n能力指数: ${iList.join("; ")}\n\n输出:{"summary":"...","tiers":[{"tier":"T0","name":"绝对巅峰","models":[{"name":"...","company":"...","country":"...","open":true,"score":95,"note":"..."}]}]}`
-      );
-      const liveNames = new Set([...(out.text?.items || []).map((r) => r.name), ...(out.intelligence?.items || []).map((r) => r.name)]);
-      const norm = (s) => String(s || "").toLowerCase().split(": ").pop().trim();
-      const liveByNorm = new Map();
-      for (const n of liveNames) liveByNorm.set(norm(n), n);
-      const validName = (n) => {
-        const nn = norm(n);
-        if (liveByNorm.has(nn)) return true;
-        return [...liveByNorm.keys()].some((k) => k.includes(nn) || nn.includes(k));
-      };
-      const lookup = (n) => liveByNorm.get(norm(n)) || [...liveByNorm.entries()].find(([k]) => k.includes(norm(n)) || norm(n).includes(k))?.[1] || n;
-      const tiers = (ann?.tiers || [])
-        .map((t) => ({
-          tier: String(t.tier || "").slice(0, 4),
-          name: String(t.name || "").slice(0, 20),
-          models: (Array.isArray(t.models) ? t.models : [])
-            .filter((m) => validName(String(m.name || "")))
-            .map((m) => {
-              const liveName = lookup(String(m.name || ""));
-              const liveRow = [...(out.text?.items || []), ...(out.intelligence?.items || [])].find((r) => r.name === liveName) || {};
-              return {
-                name: liveName,
-                company: String(m.company || liveRow.company || "").slice(0, 30),
-                country: String(m.country || liveRow.country || "").slice(0, 20),
-                flag: liveRow.flag || "",
-                open: typeof m.open === "boolean" ? m.open : !!liveRow.open,
-                score: Math.max(0, Math.min(100, parseInt(m.score, 10) || 0)),
-                note: String(m.note || "").slice(0, 120),
-              };
-            })
-            .slice(0, 8),
-        }))
-        .filter((t) => t.models.length);
-      out.landscape = { tiers, summary: String(ann?.summary || "").slice(0, 500) };
-    }
-  } catch (e) {
-    warn(`AI榜 全球格局生成失败: ${e.message}`);
-  }
-
-  // 6) AI 领域版图(图像/视频/音乐, 由 AI 整理, 明确标注)
-  try {
-    const ann = await aiAnnotate(
-      "你是 AI 行业观察员。分别写「图像生成」「视频生成」「音乐生成」三个领域的模型版图速览: 每领域 2-3 句中文, 说出当前主要玩家/代表模型与各自特点(依据你的知识, 可能不是最新, 用词克制)。输出严格 JSON。",
-      `输出:{"image":"图像生成版图...","video":"视频生成版图...","music":"音乐生成版图..."}`
-    );
-    out.domains = {
-      image: String((ann && ann.image) || "").slice(0, 300),
-      video: String((ann && ann.video) || "").slice(0, 300),
-      music: String((ann && ann.music) || "").slice(0, 300),
-    };
-  } catch {
-    out.domains = null;
-  }
-
-  // 5) AI 格局速览
-  try {
-    const t = (out.text?.items || []).slice(0, 10).map((r) => `${r.rank}. ${r.name} (Elo ${r.elo})`).join("; ");
-    const im = (out.image?.items || []).slice(0, 5).map((r) => `${r.rank}. ${r.name} (Elo ${r.elo})`).join("; ");
-    const it = (out.intelligence?.items || []).slice(0, 5).map((r) => `${r.name} (指数 ${r.intelligence})`).join("; ");
-    const ann = await aiAnnotate(
-      "你是 AI 行业观察员。基于给定的当前各榜单数据,写一段 3-4 句的中文「AI 格局速览」:目前文本/图像各自谁领先、开源与闭源格局、有什么值得注意的变化。客观中立,只依据给定数据。输出严格 JSON。",
-      `文本Arena榜前10: ${t}\n图像Arena榜前5: ${im}\n能力指数前5: ${it}\n输出:{"summary":"..."}`
-    );
-    out.summary = (ann && ann.summary) ? String(ann.summary).slice(0, 400) : "";
-  } catch {
-    out.summary = "";
-  }
+  const extra = Promise.all([supplement(labKeys,labBoards),supplement(mediaKeys,mediaBoards)]);
+  const out = await fetchModelRank({
+    readJSON:fetchJSON, readText:fetchText, previous:oldAi, recover:priorLiveBench, warn, retry,
+  });
+  Object.assign(out.boards, ...await extra);
   return out;
 }
 
@@ -2001,28 +1719,26 @@ async function main() {
     warn(`DSH 插件榜抓取失败: ${e.message}`);
   }
   const oldAi = readJson("airank.json");
-  if (oldAi && oldAi.schemaVersion === AIRANK_VERSION && oldAi.date === today && !oldAi.stale) {
-    if (!oldAi.livebench?.items?.length || oldAi.livebench.stale) {
-      // 同日重试不重新调用模型，不改其他榜单、解读和更新时间。
-      const board = await loadLiveBench(fetchJSON, oldAi.livebench, priorLiveBench, warn);
-      if (board && (!board.stale || !oldAi.livebench?.stale)) {
-        writeFileSync(join(DATA_DIR, "airank.json"), JSON.stringify({...oldAi, livebench:board}, null, 2));
-        log("AI 榜单独更新 LiveBench，共 " + board.items.length + " 条");
-      }
-    } else {
-      log("AI 榜今日已抓取, 跳过");
-    }
+  const sameDay = oldAi?.schemaVersion === AIRANK_VERSION && oldAi.date === today && !oldAi.stale;
+  const needsRetry = sameDay && (
+    ["text","image","intelligence","benchlm","epoch","livebench"].some(k => !oldAi[k]?.items?.length || oldAi[k].stale)
+    || [...labKeys,...mediaKeys].some(k=>missingBoard(oldAi.boards?.[k]))
+    || Object.values(oldAi.boards || {}).some(board => board.stale)
+  );
+  if (sameDay && !needsRetry) {
+    log("AI 榜今日已抓取, 跳过");
   } else {
     try {
-      const ai = await fetchAiRank(oldAi);
+      const ai = await fetchAiRank(oldAi, sameDay);
+      if (!hasRankings(ai)) throw new Error("本轮没有可用的模型榜单");
       ai.schemaVersion = AIRANK_VERSION;
       ai.date = today;
       ai.updatedAt = new Date().toISOString();
       ai.stale = false;
       writeFileSync(join(DATA_DIR, "airank.json"), JSON.stringify(ai, null, 2));
-      log(`AI 榜已更新 (文本 ${(ai.text && ai.text.items && ai.text.items.length) || 0}, 图像 ${(ai.image && ai.image.items && ai.image.items.length) || 0}, LiveBench ${(ai.livebench && ai.livebench.items && ai.livebench.items.length) || 0})`);
+      log("AI 榜更新，BenchLM " + (ai.benchlm?.items.length || 0) + " 条，专题 " + Object.keys(ai.boards).length + " 个");
     } catch (e) {
-      warn(`AI 榜抓取失败: ${e.message}`);
+      warn("AI 榜抓取失败: " + e.message);
       if (hasRankings(oldAi) || oldAi?.livebench?.items?.length) {
         oldAi.stale = true;
         writeFileSync(join(DATA_DIR, "airank.json"), JSON.stringify(oldAi, null, 2));

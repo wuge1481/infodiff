@@ -14,7 +14,7 @@ globalThis.fetch = async (url, options = {}) => {
   if (process.env.DRILL === 'no-key' && String(url) === 'https://openrouter.ai/api/v1/models') {
     const prices = [{}, {prompt:'0',completion:'0'}, {prompt:'0.000000001',completion:'0'}, {prompt:'-1',completion:''}];
     return Response.json({data:prices.map((pricing,i)=>({
-      id:'example/'+i,pricing,benchmarks:{design_arena:[{arena:'models',rank:i+1}]}
+      id:'example/'+i,pricing,benchmarks:{design_arena:[{arena:'models',category:'website',rank:i+1,elo:1200-i}]}
     }))});
   }
   if (!String(url).endsWith('/chat/completions')) throw new Error('模拟信源不可达');
