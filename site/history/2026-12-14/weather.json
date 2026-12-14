@@ -37,7 +37,7 @@
           "icon": "🌦️",
           "tmax": 20,
           "tmin": 14,
-          "precipProb": 69
+          "precipProb": 51
         },
         {
           "date": "2026-12-17",
@@ -46,7 +46,7 @@
           "icon": "🌦️",
           "tmax": 17,
           "tmin": 14,
-          "precipProb": 50
+          "precipProb": 35
         },
         {
           "date": "2026-12-18",
@@ -55,7 +55,7 @@
           "icon": "🌦️",
           "tmax": 22,
           "tmin": 17,
-          "precipProb": 39
+          "precipProb": 32
         },
         {
           "date": "2026-12-19",
@@ -64,7 +64,7 @@
           "icon": "🌦️",
           "tmax": 23,
           "tmin": 11,
-          "precipProb": 63
+          "precipProb": 69
         },
         {
           "date": "2026-12-20",
@@ -73,7 +73,7 @@
           "icon": "🌦️",
           "tmax": 16,
           "tmin": 9,
-          "precipProb": 35
+          "precipProb": 49
         }
       ],
       "stale": false
@@ -85,9 +85,9 @@
         "apparent": 16,
         "humidity": 76,
         "wind": 16,
-        "code": 0,
-        "text": "晴",
-        "icon": "☀️"
+        "code": 1,
+        "text": "大部晴",
+        "icon": "🌤️"
       },
       "daily": [
         {
@@ -115,7 +115,7 @@
           "icon": "🌦️",
           "tmax": 21,
           "tmin": 14,
-          "precipProb": 69
+          "precipProb": 51
         },
         {
           "date": "2026-12-17",
@@ -124,7 +124,7 @@
           "icon": "🌦️",
           "tmax": 18,
           "tmin": 14,
-          "precipProb": 50
+          "precipProb": 35
         },
         {
           "date": "2026-12-18",
@@ -133,7 +133,7 @@
           "icon": "🌦️",
           "tmax": 22,
           "tmin": 17,
-          "precipProb": 39
+          "precipProb": 32
         },
         {
           "date": "2026-12-19",
@@ -142,7 +142,7 @@
           "icon": "🌦️",
           "tmax": 23,
           "tmin": 11,
-          "precipProb": 63
+          "precipProb": 69
         },
         {
           "date": "2026-12-20",
@@ -151,11 +151,11 @@
           "icon": "🌦️",
           "tmax": 16,
           "tmin": 9,
-          "precipProb": 35
+          "precipProb": 49
         }
       ],
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-14T15:16:21.938Z"
+  "updatedAt": "2026-12-14T15:39:39.791Z"
 }
