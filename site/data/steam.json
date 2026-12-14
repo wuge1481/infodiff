@@ -1,64 +1,45 @@
 {
-  "updatedAt": "2026-12-14T12:08:16.839Z",
+  "updatedAt": "2026-12-14T12:30:38.584Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Garry's Mod 续作本周转为免费游玩",
-        "category": "新品",
-        "overview": "Garry's Mod 的续作将于本周以免费游玩形式推出。",
-        "sources": [
-          {
-            "title": "Garry's Mod Successor Goes Free-To-Play This Week",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.polygon.com/sbox-free-to-play-garrys-mod-sequel-garry-newman-interview/"
-          }
-        ]
-      },
-      {
-        "topic": "Rocksteady 新《蝙蝠侠：阿卡姆》游戏或已临近",
-        "category": "新品",
-        "overview": "报道称 Rocksteady 的新《蝙蝠侠：阿卡姆》游戏可能比预期更近。",
-        "sources": [
-          {
-            "title": "Rocksteady's New Batman: Arkham Game Could Be Closer Than You Think",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.polygon.com/batman-arkham-rocksteady-rumors/"
-          }
-        ]
-      },
-      {
-        "topic": "《万智牌》玩家抱怨最大赛事变成“付费即赢”",
-        "category": "瓜",
-        "overview": "《万智牌》玩家对该游戏最大赛事变成“付费即赢”表示不满。",
-        "sources": [
-          {
-            "title": "Magic Fans Complain About the Game's Biggest Tournament Becoming 'Pay to Win'",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.polygon.com/magic-arena-pro-tour-qualifiers-best-of-one-pay-to-win/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam 多款游戏特价促销",
+        "topic": "Steam 多款游戏大幅折扣",
         "category": "折扣",
-        "overview": "Steam 特价包括《Grand Theft Auto V》增强版降价 50% 现价 ¥74.5（原价 ¥149）、《ASTRONEER》降价 90% 现价 ¥10.8（原价 ¥108）、《Project Zomboid》降价 40% 现价 ¥55.8（原价 ¥93）、《Hollow Knight: Silksong》降价 25% 现价 ¥57（原价 ¥76）。",
+        "overview": "Steam 特价活动中，ASTRONEER、Overcooked 和 Dying Light 2: Reloaded Edition 均降价 90%，现价分别为 ¥10.8、¥6.8 和 ¥19.8；Mount & Blade II: Bannerlord 降价 60% 至 ¥99.2，Grand Theft Auto V 增强版降价 50% 至 ¥74.5。",
         "sources": [
-          {
-            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
-          },
           {
             "title": "ASTRONEER 降价 90% 现价 ¥10.8 原价 ¥108",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/361420/"
           },
           {
-            "title": "Project Zomboid 降价 40% 现价 ¥55.8 原价 ¥93",
+            "title": "Overcooked 降价 90% 现价 ¥6.8 原价 ¥68",
             "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/108600/"
+            "url": "https://store.steampowered.com/app/448510/"
+          },
+          {
+            "title": "Dying Light 2: Reloaded Edition 降价 90% 现价 ¥19.8 原价 ¥198",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/129576/"
+          },
+          {
+            "title": "Mount & Blade II: Bannerlord 降价 60% 现价 ¥99.2 原价 ¥248",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/261550/"
+          }
+        ]
+      },
+      {
+        "topic": "Hollow Knight 系列折扣",
+        "category": "折扣",
+        "overview": "Hollow Knight 降价 50% 至 ¥29，Hollow Knight: Silksong 降价 25% 至 ¥57。",
+        "sources": [
+          {
+            "title": "Hollow Knight 降价 50% 现价 ¥29 原价 ¥58",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/367520/"
           },
           {
             "title": "Hollow Knight: Silksong 降价 25% 现价 ¥57 原价 ¥76",
@@ -68,56 +49,92 @@
         ]
       },
       {
-        "topic": "Steam 更多特价游戏",
-        "category": "折扣",
-        "overview": "《Overcooked》降价 90% 现价 ¥6.8（原价 ¥68）、《Mount & Blade II: Bannerlord》降价 60% 现价 ¥99.2（原价 ¥248）、《Dying Light 2: Reloaded Edition》降价 90% 现价 ¥19.8（原价 ¥198）、《Hollow Knight》降价 50% 现价 ¥29（原价 ¥58）。",
+        "topic": "Steam 新品上架",
+        "category": "新品",
+        "overview": "Steam 新品包括《太空守卫者》（¥6）、《Secret of Circadia》（¥57）、《Demidoff Corp Pico》和《MineSweeper::HardMode》；其中《考试院：3厘米门缝》降价 40% 至 ¥11.4，《Early Birds》降价 30% 至 ¥17.5。",
         "sources": [
           {
-            "title": "Overcooked 降价 90% 现价 ¥6.8 原价 ¥68",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/448510/"
+            "title": "太空守卫者 现价 ¥6",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/2382210/"
           },
           {
-            "title": "Mount & Blade II: Bannerlord 降价 60% 现价 ¥99.2 原价 ¥248",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/261550/"
+            "title": "Secret of Circadia 现价 ¥57",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/4683730/"
           },
           {
-            "title": "Dying Light 2: Reloaded Edition 降价 90% 现价 ¥19.8 原价 ¥198",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/129576/"
+            "title": "Demidoff Corp Pico",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5326090/"
           },
           {
-            "title": "Hollow Knight 降价 50% 现价 ¥29 原价 ¥58",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/367520/"
+            "title": "MineSweeper::HardMode",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5568820/"
           }
         ]
       },
       {
-        "topic": "Steam 新品上架",
+        "topic": "Steam 即将推出游戏",
         "category": "新品",
-        "overview": "Steam 新品包括《Decision Maker》《JOOCOURT》《榜一模拟器》（降价 30% 现价 ¥17.5，原价 ¥25）、《Tribes of the Ridge》（现价 ¥42）、《修勾逃生搜打撤》（现价 ¥32）和《美好时光照相馆》（降价 30% 现价 ¥21.7，原价 ¥31）。",
+        "overview": "Steam 即将推出《Kingdom of Embers》《Crown Tactics》《Handymen Together》《Siblings Rivalry》《Grey Havok's Crystal War》和《Crawlers》。",
         "sources": [
           {
-            "title": "Decision Maker",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5633640/"
+            "title": "Kingdom of Embers",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5568180/"
           },
           {
-            "title": "JOOCOURT",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5277530/"
+            "title": "Crown Tactics",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/4699370/"
           },
           {
-            "title": "榜一模拟器 降价 30% 现价 ¥17.5 原价 ¥25",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/4933740/"
+            "title": "Handymen Together",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/3860370/"
           },
           {
-            "title": "Tribes of the Ridge 现价 ¥42",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/2413370/"
+            "title": "Siblings Rivalry",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5627370/"
+          }
+        ]
+      },
+      {
+        "topic": "Garry's Mod 续作本周免费游玩",
+        "category": "动态",
+        "overview": "Garry's Mod 的续作本周将转为免费游玩。",
+        "sources": [
+          {
+            "title": "Garry's Mod Successor Goes Free-To-Play This Week",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.polygon.com/sbox-free-to-play-garrys-mod-sequel-garry-newman-interview/"
+          }
+        ]
+      },
+      {
+        "topic": "Rocksteady 新蝙蝠侠游戏或临近",
+        "category": "动态",
+        "overview": "报道称 Rocksteady 的新《Batman: Arkham》游戏可能比预期更近。",
+        "sources": [
+          {
+            "title": "Rocksteady's New Batman: Arkham Game Could Be Closer Than You Think",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.polygon.com/batman-arkham-rocksteady-rumors/"
+          }
+        ]
+      },
+      {
+        "topic": "万智牌最大赛事被指“付费获胜”",
+        "category": "瓜",
+        "overview": "万智牌玩家抱怨该游戏最大的赛事正变成“付费获胜”。",
+        "sources": [
+          {
+            "title": "Magic Fans Complain About the Game's Biggest Tournament Becoming 'Pay to Win'",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.polygon.com/magic-arena-pro-tour-qualifiers-best-of-one-pay-to-win/"
           }
         ]
       }
@@ -185,16 +202,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1478500/fdcb59d7679058d65e9d5200ef696ffa6070c9a2/capsule_616x353.jpg?t=1785911674"
     },
     {
-      "name": "Hollow Knight",
-      "appid": 367520,
-      "url": "https://store.steampowered.com/app/367520/",
-      "discount": 50,
-      "price": 29,
-      "original": 58,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/f30cc19e25cce7e46cd7dfe89f3ee7852e634232/capsule_616x353.jpg?t=1776125684"
-    },
-    {
       "name": "Stuck On Me",
       "appid": 5589670,
       "url": "https://store.steampowered.com/app/5589670/",
@@ -203,6 +210,16 @@
       "original": 19,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5589670/52899160227988b47caa4b55594b29220958ca20/capsule_616x353.jpg?t=1797114468"
+    },
+    {
+      "name": "Dying Light 2: Reloaded Edition",
+      "appid": 129576,
+      "url": "https://store.steampowered.com/app/129576/",
+      "discount": 90,
+      "price": 19.8,
+      "original": 198,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/subs/129576/bb99b9529e0585181f0c09fa6b9eff324dba0675/capsule_616x353_schinese.jpg?t=1738590788"
     },
     {
       "name": "Mount & Blade II: Bannerlord",
@@ -215,17 +232,77 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_616x353.jpg?t=1797001968"
     },
     {
-      "name": "Dying Light 2: Reloaded Edition",
-      "appid": 129576,
-      "url": "https://store.steampowered.com/app/129576/",
-      "discount": 90,
-      "price": 19.8,
-      "original": 198,
+      "name": "Hollow Knight",
+      "appid": 367520,
+      "url": "https://store.steampowered.com/app/367520/",
+      "discount": 50,
+      "price": 29,
+      "original": 58,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/subs/129576/bb99b9529e0585181f0c09fa6b9eff324dba0675/capsule_616x353_schinese.jpg?t=1738590788"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/f30cc19e25cce7e46cd7dfe89f3ee7852e634232/capsule_616x353.jpg?t=1776125684"
     }
   ],
   "newReleases": [
+    {
+      "name": "太空守卫者",
+      "appid": 2382210,
+      "url": "https://store.steampowered.com/app/2382210/",
+      "discount": null,
+      "price": 6,
+      "original": 6,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2382210/capsule_616x353.jpg?t=1797250312"
+    },
+    {
+      "name": "Demidoff Corp Pico",
+      "appid": 5326090,
+      "url": "https://store.steampowered.com/app/5326090/",
+      "discount": null,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5326090/7aed5abb36fd8114283287e36b9b1f85392e4387/capsule_616x353.jpg?t=1797249636"
+    },
+    {
+      "name": "考试院：3厘米门缝",
+      "appid": 5108090,
+      "url": "https://store.steampowered.com/app/5108090/",
+      "discount": 40,
+      "price": 11.4,
+      "original": 19,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5108090/7b3964d37104d555cefe5e644b9d4ebe814b9296/capsule_616x353.jpg?t=1797249052"
+    },
+    {
+      "name": "Secret of Circadia",
+      "appid": 4683730,
+      "url": "https://store.steampowered.com/app/4683730/",
+      "discount": null,
+      "price": 57,
+      "original": 57,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4683730/d6cef727b26060d80884a0fb15b3d0868eab0275/capsule_616x353.jpg?t=1797248587"
+    },
+    {
+      "name": "Early Birds",
+      "appid": 5611200,
+      "url": "https://store.steampowered.com/app/5611200/",
+      "discount": 30,
+      "price": 17.5,
+      "original": 25,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5611200/82c508617ac3681a01c431d408abaff854c5bd35/capsule_616x353.jpg?t=1797248017"
+    },
+    {
+      "name": "MineSweeper::HardMode",
+      "appid": 5568820,
+      "url": "https://store.steampowered.com/app/5568820/",
+      "discount": null,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5568820/9bff144bf80fb2faed582fa61f03ac5260c14e7a/capsule_616x353.jpg?t=1797247963"
+    },
     {
       "name": "Decision Maker",
       "appid": 5633640,
@@ -245,6 +322,16 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5277530/986d43a53dc1b3c8112ee1f0a4c6ecc18e098c5a/capsule_616x353.jpg?t=1797245341"
+    },
+    {
+      "name": "Tank Mechanic Simulator - Matilda Mk. II DLC",
+      "appid": 5247110,
+      "url": "https://store.steampowered.com/app/5247110/",
+      "discount": 10,
+      "price": 9,
+      "original": 10,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5247110/1afb5e1f11df96e7a0b9ff0234896f0b8ccae2f6/capsule_616x353.jpg?t=1797245877"
     },
     {
       "name": "榜一模拟器",
@@ -327,16 +414,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5422450/e44e4b3d4591dddbeb0dfb45c8b620a804fc0d08/capsule_616x353.jpg?t=1797240768"
     },
     {
-      "name": "桌面公路求生：开局一辆皮卡",
-      "appid": 5620030,
-      "url": "https://store.steampowered.com/app/5620030/",
-      "discount": 40,
-      "price": 15,
-      "original": 25,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5620030/72f0abcbdb979f89c6949252c353c5851ef7f1c2/capsule_616x353_schinese.jpg?t=1797236508"
-    },
-    {
       "name": "Decillionaire",
       "appid": 5651710,
       "url": "https://store.steampowered.com/app/5651710/",
@@ -365,149 +442,9 @@
       "original": 22,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5454080/2a8519a3bb3048d234e3ee859c4c9fcf1400cf01/capsule_616x353.jpg?t=1797237894"
-    },
-    {
-      "name": "Ceti Break",
-      "appid": 5626220,
-      "url": "https://store.steampowered.com/app/5626220/",
-      "discount": null,
-      "price": 35,
-      "original": 35,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5626220/b49f3fd5609d17e1eb179873653417aa7f679970/capsule_616x353.jpg?t=1797234140"
-    },
-    {
-      "name": "异常手册：水族馆怪谈",
-      "appid": 3670480,
-      "url": "https://store.steampowered.com/app/3670480/",
-      "discount": 10,
-      "price": 37.8,
-      "original": 42,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3670480/48118c76c429ebdbbeebab9d7ab7fe40694bc5f3/capsule_616x353.jpg?t=1797244808"
-    },
-    {
-      "name": "HYPERINFLATION",
-      "appid": 5277970,
-      "url": "https://store.steampowered.com/app/5277970/",
-      "discount": 20,
-      "price": 22.4,
-      "original": 28,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5277970/eeedfc36a721dbb14073e29a4e6a635a653f0edc/capsule_616x353.jpg?t=1797233584"
-    },
-    {
-      "name": "Slotline: Slot Car Incremental",
-      "appid": 5645950,
-      "url": "https://store.steampowered.com/app/5645950/",
-      "discount": 40,
-      "price": 16.8,
-      "original": 28,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5645950/9916c51be36939c68892ff40c0f9a9645b4845dc/capsule_616x353.jpg?t=1797231861"
-    },
-    {
-      "name": "Zombie Car: Kaiju Killer",
-      "appid": 5093380,
-      "url": "https://store.steampowered.com/app/5093380/",
-      "discount": 34,
-      "price": 8.58,
-      "original": 13,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5093380/91429bf7f6693790837b4d50ee38b791ef9d0f99/capsule_616x353.jpg?t=1797229914"
-    },
-    {
-      "name": "Velthurin",
-      "appid": 4226410,
-      "url": "https://store.steampowered.com/app/4226410/",
-      "discount": 10,
-      "price": 25.2,
-      "original": 28,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4226410/6ce77502807e08e2d4a57c775821e64e8e76f2da/capsule_616x353.jpg?t=1797228775"
     }
   ],
   "comingSoon": [
-    {
-      "name": "SpaceBourne 2 - Cephe",
-      "appid": 5520750,
-      "url": "https://store.steampowered.com/app/5520750/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5520750/5645b6c083e55053b8b594ccab84d2643ed92b66/capsule_616x353.jpg?t=1796394419"
-    },
-    {
-      "name": "plynth",
-      "appid": 4965110,
-      "url": "https://store.steampowered.com/app/4965110/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4965110/795280ec5e36e20213579493aee75a0369234141/capsule_616x353.jpg?t=1797214063"
-    },
-    {
-      "name": "Don't Mess With Fae: Armory",
-      "appid": 5611710,
-      "url": "https://store.steampowered.com/app/5611710/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5611710/b9f496252ae2fc2c2b5bffc4884b3a990b0d9bc0/capsule_616x353.jpg?t=1797103934"
-    },
-    {
-      "name": "Demidoff Corp Pico",
-      "appid": 5326090,
-      "url": "https://store.steampowered.com/app/5326090/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5326090/7aed5abb36fd8114283287e36b9b1f85392e4387/capsule_616x353.jpg?t=1797249636"
-    },
-    {
-      "name": "Waywardens",
-      "appid": 4682090,
-      "url": "https://store.steampowered.com/app/4682090/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4682090/3303a183921a7d69a17a6408feac6f4174bef524/capsule_616x353.jpg?t=1797244236"
-    },
-    {
-      "name": "Spin Spin Top: Scrap League Demo",
-      "appid": 5642990,
-      "url": "https://store.steampowered.com/app/5642990/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5642990/8f19cba1e7f96e09f7ea4d84351ad20c1626d941/capsule_616x353.jpg?t=1797249804"
-    },
-    {
-      "name": "IncreGate Demo",
-      "appid": 5543400,
-      "url": "https://store.steampowered.com/app/5543400/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5543400/750353c16aef303ede2c44baa22788083eaf7785/capsule_616x353.jpg?t=1797249826"
-    },
-    {
-      "name": "Minicar Grand Prix Demo",
-      "appid": 5642690,
-      "url": "https://store.steampowered.com/app/5642690/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5642690/460fe35119a0045e8ab5797718297332e187166a/capsule_616x353.jpg?t=1797249749"
-    },
     {
       "name": "Kingdom of Embers",
       "appid": 5568180,
@@ -527,9 +464,89 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4699370/8dd8e391b166a1502c061db8abad8461e28f1564/capsule_616x353.jpg?t=1796325710"
+    },
+    {
+      "name": "Handymen Together",
+      "appid": 3860370,
+      "url": "https://store.steampowered.com/app/3860370/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3860370/13b8f7afb80cc3845936ce8a36490d181c251840/capsule_616x353.jpg?t=1796387786"
+    },
+    {
+      "name": "Siblings Rivalry",
+      "appid": 5627370,
+      "url": "https://store.steampowered.com/app/5627370/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5627370/bff4837992a1b0f8b27766a2b718275e1069a9f4/capsule_616x353.jpg?t=1796435954"
+    },
+    {
+      "name": "Grey Havok's Crystal War",
+      "appid": 5377330,
+      "url": "https://store.steampowered.com/app/5377330/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5377330/5dbc50a6ccaab0cf39c0b1393f3bed6c99fa0f28/capsule_616x353.jpg?t=1794841983"
+    },
+    {
+      "name": "Crawlers",
+      "appid": 5576930,
+      "url": "https://store.steampowered.com/app/5576930/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5576930/e7b0a9e6dd8cc899502af1ca75260462a2b46052/capsule_616x353.jpg?t=1796943867"
+    },
+    {
+      "name": "City Bus Manager - Tram Expansion",
+      "appid": 5685220,
+      "url": "https://store.steampowered.com/app/5685220/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5685220/3115b7d23add467e98d36b3bafb860fe890b2e36/capsule_616x353.jpg?t=1797000509"
+    },
+    {
+      "name": "BIGGER BEASTS!",
+      "appid": 5375270,
+      "url": "https://store.steampowered.com/app/5375270/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5375270/bbde923efa4ca6a122d4ad1148dcf288656f6336/capsule_616x353.jpg?t=1797189842"
+    },
+    {
+      "name": "A Place for Hue",
+      "appid": 5307120,
+      "url": "https://store.steampowered.com/app/5307120/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5307120/32d2fee6cdf0ce18deb7eefc36e24bd85bb0a7b7/capsule_616x353.jpg?t=1797240320"
+    },
+    {
+      "name": "干活，小矮人！圣诞工厂",
+      "appid": 4447620,
+      "url": "https://store.steampowered.com/app/4447620/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4447620/5305020b6f08061933285c1562846f6ec5fdbc74/capsule_616x353.jpg?t=1797251247"
     }
   ],
   "myGames": null,
-  "fp": "0e1d07b0130cfca9",
+  "fp": "feed053501e6bf2a",
   "note": ""
 }
