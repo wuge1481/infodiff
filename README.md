@@ -19,6 +19,7 @@
 infodiff/
 ├── config.mjs               # 配置:分类、信源、城市、热搜平台(在这里改)
 ├── fetch.mjs                # 抓取脚本:新闻 RSS + 天气 + 热搜 + 翻译
+├── livebench.mjs            # LiveBench 榜单读取、校验及失败回退
 ├── steam.mjs                # Steam 分栏抓取、失败回退和游戏简报
 ├── serve.mjs                # 本地预览服务器
 ├── site/                    # 前端(部署目录)

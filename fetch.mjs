@@ -6,6 +6,7 @@
 // ============================================================
 import { beijingDate, boardDateAt, precedingDay, belongsTo, selectSnapshot } from "./archive.mjs";
 import { applyTranslation } from "./translation.mjs";
+import { loadLiveBench } from "./livebench.mjs";
 import { fetchSteam } from "./steam.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -654,17 +655,28 @@ function readJson(name) {
   try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; }
 }
 
-// 上一轮译文全部丢失时，只回看再前一次数据提交。没有本地历史时照常翻译。
-function priorTranslations() {
-  const git = (...args) => execFileSync("git", args, {
+// 恢复上一版数据时只读本地历史。浅克隆或没有 Git 时由调用方降级。
+function historyGit(...args) {
+  return execFileSync("git", args, {
     cwd: __dirname, encoding: "utf8", timeout: 5000, maxBuffer: 16 * 1024 * 1024,
     stdio: ["ignore", "pipe", "ignore"], windowsHide: true,
   });
+}
+
+function priorLiveBench() {
+  // 兼容已经写入空榜的旧版本。只回看前一个 AI 榜快照。
   try {
-    const [, sha] = git("log", "-2", "--format=%H", "--", "site/data/news.json", "site/data/hot.json").trim().split(/\s+/);
+    const [, sha] = historyGit("log", "-2", "--format=%H", "--", "site/data/airank.json").trim().split(/\s+/);
+    return sha ? JSON.parse(historyGit("show", sha + ":site/data/airank.json")).livebench : null;
+  } catch { return null; }
+}
+
+function priorTranslations() {
+  try {
+    const [, sha] = historyGit("log", "-2", "--format=%H", "--", "site/data/news.json", "site/data/hot.json").trim().split(/\s+/);
     if (!sha) return null;
-    const { categories } = JSON.parse(git("show", sha + ":site/data/news.json"));
-    const { platforms } = JSON.parse(git("show", sha + ":site/data/hot.json"));
+    const { categories } = JSON.parse(historyGit("show", sha + ":site/data/news.json"));
+    const { platforms } = JSON.parse(historyGit("show", sha + ":site/data/hot.json"));
     return { categories, platforms };
   } catch { return null; }
 }
@@ -1487,10 +1499,10 @@ function pricePerMillion(raw) {
 
 function hasRankings(data) {
   return ["text","image","video","music","intelligence","livebench","benchlm","epoch"]
-    .some(key => data?.[key]?.items?.length);
+    .some(key => data?.[key]?.items?.length && !data[key].stale);
 }
 
-async function fetchAiRank() {
+async function fetchAiRank(oldAi) {
   const out = { text: null, image: null, video: null, music: null, intelligence: null, livebench: null, benchlm: null, epoch: null, domains: null, landscape: null, summary: "" };
   // 1) OpenRouter: 一次请求拿 Arena 文本/图像榜 + Artificial Analysis 指数 + 开闭源
   try {
@@ -1547,44 +1559,7 @@ async function fetchAiRank() {
     warn(`AI榜 OpenRouter 抓取失败: ${e.message}`);
   }
 
-  // 2) LiveBench(官方 GitHub 仓库内 CSV, 低频更新)
-  try {
-    const listing = JSON.parse(await fetchText("https://api.github.com/repos/LiveBench/livebench.github.io/contents/public", {
-      timeoutMs: 30000,
-      headers: { "User-Agent": "infodiff", Accept: "application/vnd.github+json" },
-    }));
-    const arr = Array.isArray(listing) ? listing : [];
-    const tables = arr.filter((x) => /^table_\d{4}_\d{2}_\d{2}\.csv$/.test(x.name)).sort((a, b) => b.name.localeCompare(a.name));
-    if (tables.length) {
-      const latest = tables[0];
-      const file = JSON.parse(await fetchText(latest.url, {
-        timeoutMs: 30000,
-        headers: { "User-Agent": "infodiff", Accept: "application/vnd.github+json" },
-      }));
-      const csv = Buffer.from(file.content || "", "base64").toString("utf8");
-      const lines = csv.trim().split("\n");
-      const head = lines[0].split(",").map((s) => s.trim());
-      const rows = lines.slice(1).map((l) => {
-        const cells = l.split(",");
-        const model = cells[0];
-        const scores = {};
-        let sum = 0, n = 0;
-        for (let i = 1; i < head.length; i++) {
-          const v = parseFloat(cells[i]);
-          if (!Number.isNaN(v)) { scores[head[i]] = v; sum += v; n++; }
-        }
-        return { model, overall: +(sum / n).toFixed(1), scores };
-      }).sort((a, b) => b.overall - a.overall).slice(0, 20)
-        .map((r, i) => ({ rank: i + 1, ...r }));
-      out.livebench = {
-        date: latest.name.replace(/^table_/, "").replace(/\.csv$/, "").replace(/_/g, "-"),
-        source: "LiveBench",
-        items: rows,
-      };
-    }
-  } catch (e) {
-    warn(`AI榜 LiveBench 抓取失败: ${e.message}`);
-  }
+  out.livebench = await loadLiveBench(fetchJSON, oldAi?.livebench, priorLiveBench, warn);
 
   // 3) 视频 / 音乐: 尽力从 HuggingFace 找公开结果(上游无免费官方接口)
   const vid = await tryHfBoard("video arena leaderboard", "视频");
@@ -2027,10 +2002,19 @@ async function main() {
   }
   const oldAi = readJson("airank.json");
   if (oldAi && oldAi.schemaVersion === AIRANK_VERSION && oldAi.date === today && !oldAi.stale) {
-    log("AI 榜今日已抓取, 跳过");
+    if (!oldAi.livebench?.items?.length || oldAi.livebench.stale) {
+      // 同日重试不重新调用模型，不改其他榜单、解读和更新时间。
+      const board = await loadLiveBench(fetchJSON, oldAi.livebench, priorLiveBench, warn);
+      if (board && (!board.stale || !oldAi.livebench?.stale)) {
+        writeFileSync(join(DATA_DIR, "airank.json"), JSON.stringify({...oldAi, livebench:board}, null, 2));
+        log("AI 榜单独更新 LiveBench，共 " + board.items.length + " 条");
+      }
+    } else {
+      log("AI 榜今日已抓取, 跳过");
+    }
   } else {
     try {
-      const ai = await fetchAiRank();
+      const ai = await fetchAiRank(oldAi);
       ai.schemaVersion = AIRANK_VERSION;
       ai.date = today;
       ai.updatedAt = new Date().toISOString();
@@ -2039,7 +2023,7 @@ async function main() {
       log(`AI 榜已更新 (文本 ${(ai.text && ai.text.items && ai.text.items.length) || 0}, 图像 ${(ai.image && ai.image.items && ai.image.items.length) || 0}, LiveBench ${(ai.livebench && ai.livebench.items && ai.livebench.items.length) || 0})`);
     } catch (e) {
       warn(`AI 榜抓取失败: ${e.message}`);
-      if (hasRankings(oldAi)) {
+      if (hasRankings(oldAi) || oldAi?.livebench?.items?.length) {
         oldAi.stale = true;
         writeFileSync(join(DATA_DIR, "airank.json"), JSON.stringify(oldAi, null, 2));
       }

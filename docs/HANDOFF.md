@@ -2,6 +2,10 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-14 · LiveBench 单独恢复
+
+发现页 v10 的 [首次部署](https://github.com/wuge1481/infodiff/actions/runs/49143451471) 成功，LiveBench 请求返回 HTTP 403。后续遇到相同情况会保留上一版结果和原测评日期，并标注沿用。当前快照已为空时最多再回查一个 Git 数据版本。同日定时任务可单独重试该榜，不重做 AI 榜解读。只复制抓取程序时请一并带上 `livebench.mjs`。
+
 ## 2026-12-13 · 发现页 v10
 
 从 `0c8d56e` 的 v9 继续，工作分支为 `codex/discover-v10`。发布提交及部署结果见 [协作记录 #4](https://github.com/wuge1481/infodiff/issues/4)。

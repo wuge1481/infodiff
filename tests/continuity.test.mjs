@@ -14,7 +14,7 @@ function drill(t, mode) {
   const dir = mkdtempSync(join(tmpdir(), 'infodiff-drill-'));
   t.after(() => rmSync(dir, {recursive:true, force:true}));
   mkdirSync(join(dir,'site/data'), {recursive:true});
-  for (const file of ['fetch.mjs','config.mjs','archive.mjs','translation.mjs','steam.mjs',
+  for (const file of ['fetch.mjs','config.mjs','archive.mjs','translation.mjs','steam.mjs','livebench.mjs',
     'site/data/news.json','site/data/hot.json','site/data/weather.json']) {
     copyFileSync(join(root,file), join(dir,file));
   }
