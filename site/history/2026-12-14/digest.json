@@ -1,13 +1,13 @@
 {
-  "summary": "今日热点集中在三条主线：甘肃会宁5.8级地震造成62人遇难、习近平赴迈阿密出席G20峰会、明年起消费税征收环节后移等财税调整；科技侧DeepSeek V4.1-Flash与GPT-6.3 Astra密集发布，AI模型竞争与落地讨论升温；民生侧养老金上调、充电宝新规、罕见病用药进医保等政策信号集中释放。",
+  "summary": "今日信息主线集中在三件事：甘肃会宁5.8级地震造成重大人员伤亡并触发高层指示与全国驰援；G20峰会在迈阿密举行，中国领导人出席并成为国际舆论焦点；明年起消费税征收环节、税目、税率调整，直接关系汽车、珠宝等消费。科技侧DeepSeek新模型与GPT-6.3 Astra密集发布，AI竞争与监管同步升温；民生侧养老金上调、就业优先政策、充电宝新规等政策信号值得跟踪。",
   "items": [
     {
-      "topic": "甘肃白银会宁5.8级地震致62人遇难，习近平作出重要指示",
+      "topic": "甘肃白银会宁5.8级地震致62人遇难，中央作出重要指示",
       "category": "社会/民生",
       "overview": "甘肃白银市会宁县发生5.8级地震，已造成62人遇难，中国地震局启动四级应急响应，多方救援力量驰援震中，当地发布会为遇难者默哀。",
-      "why": "重大自然灾害直接关系人民生命安全，最高层作出指示意味着救援与善后进入最高优先级。",
-      "implication": "短期内救援、安置与次生灾害防范是重点；官方已给出“三方面原因加重伤亡”的解释，后续将进入原因复盘与防灾体系检视。",
-      "next": "关注伤亡数字更新、余震与救援进展，以及地震预警与农村抗震设防的后续政策。",
+      "why": "重大自然灾害直接关系人民生命财产安全，是当日全网最高优先级议题。",
+      "implication": "高层指示与四级响应意味着救援、安置、次生灾害防范将进入高强度阶段；震前政府已为40.16万人投保的信息也引发对灾害保障机制的关注。",
+      "next": "关注伤亡数字更新、救援进展、余震与中东部雨雪冰冻叠加影响，以及保险理赔与灾后重建安排。",
       "sources": [
         {
           "title": "习近平对甘肃会宁地震作出重要指示",
@@ -15,24 +15,29 @@
           "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%AF%B9%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%81%E5%9C%B0%E9%9C%87%E4%BD%9C%E5%87%BA%E9%87%8D%E8%A6%81%E6%8C%87%E7%A4%BA&sa=fyb_news"
         },
         {
-          "title": "习近平对甘肃会宁地震作重要指示",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%AF%B9%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%81%E5%9C%B0%E9%9C%87%E4%BD%9C%E9%87%8D%E8%A6%81%E6%8C%87%E7%A4%BA&rankType=1"
-        },
-        {
-          "title": "会宁5.8级地震已造成62人遇难",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%BC%9A%E5%AE%815.8%E7%BA%A7%E5%9C%B0%E9%9C%87%E5%B7%B2%E9%80%A0%E6%88%9062%E4%BA%BA%E9%81%87%E9%9A%BE&rankType=1"
-        },
-        {
           "title": "三方面原因加重甘肃地震人员伤亡",
           "source": "百度热搜",
           "url": "https://m.baidu.com/s?word=%E4%B8%89%E6%96%B9%E9%9D%A2%E5%8E%9F%E5%9B%A0%E5%8A%A0%E9%87%8D%E7%94%98%E8%82%83%E5%9C%B0%E9%9C%87%E4%BA%BA%E5%91%98%E4%BC%A4%E4%BA%A1&sa=fyb_news"
         },
         {
-          "title": "甘肃白银市会宁县发生5.8级地震，中国地震局启动四级应急响应",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34692702"
+          "title": "会宁5.8级地震已造成62人遇难",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%BC%9A%E5%AE%815.8%E7%BA%A7%E5%9C%B0%E9%9C%87%E5%B7%B2%E9%80%A0%E6%88%9062%E4%BA%BA%E9%81%87%E9%9A%BE&rankType=1",
+          "original": {
+            "title": "中国地震局全力应急处置甘肃会宁5.8级地震 快速启动联防联建机制",
+            "source": "社会学科/民生 / 热点",
+            "url": "https://www.chinanews.com.cn/sh/2026/12-14/10748679.shtml"
+          }
+        },
+        {
+          "title": "各路救援力量驰援甘肃会宁",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%90%84%E8%B7%AF%E6%95%91%E6%8F%B4%E5%8A%9B%E9%87%8F%E9%A9%B0%E6%8F%B4%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%81&rankType=1"
+        },
+        {
+          "title": "震前政府已为甘肃会宁40.16万人投保",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7719111589978423818/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719111589978423818%22%2C%22hot_board_impr_id%22%3A%2220261214233858DA24C9B4091BE36B0E15%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%9C%87%E5%89%8D%E6%94%BF%E5%BA%9C%E5%B7%B2%E4%B8%BA%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%8140.16%E4%B8%87%E4%BA%BA%E6%8A%95%E4%BF%9D%22%7D&rank=&style_id=40132&topic_id=7719111589978423818"
         },
         {
           "title": "风雪驰援 甘肃会宁地震灾区救援正在进行",
@@ -43,56 +48,73 @@
       "insufficient": false,
       "tags": [
         "地震",
-        "应急救援"
+        "应急救援",
+        "灾害保障"
       ]
     },
     {
-      "topic": "习近平抵达迈阿密出席G20峰会，世界关注中国声音",
+      "topic": "习近平出席G20迈阿密峰会，国际社会关注中国声音",
       "category": "国际/时政",
-      "overview": "习近平抵达迈阿密出席二十国集团领导人第二十一次峰会并出席第一阶段会议，抵达首日有两场会见；多平台聚焦“世界期待中国声音”。",
-      "why": "G20是全球治理核心平台，中方出席与表态对全球经济治理、贸易与气候议题走向有直接影响。",
-      "implication": "峰会期间中方主张与双边会见成果将成为国际舆论焦点；美方邀请普京、特朗普请谁不请谁等细节显示峰会议程与地缘博弈交织。",
-      "next": "关注峰会联合声明、中方双边会见成果及中美等大国互动信号。",
+      "overview": "习近平抵达迈阿密出席二十国集团领导人第二十一次峰会并出席第一阶段会议，多国领导人陆续抵达，国际社会期待中国声音。",
+      "why": "G20是全球主要经济体协调宏观政策与治理议题的核心平台，中国立场受高度关注。",
+      "implication": "峰会期间中国在共同发展、完善全球治理方面的表态将成为外交议程焦点；美方邀请普京但最终由外长代参会等细节也反映大国互动复杂性。",
+      "next": "关注峰会联合声明、双边会晤成果及中方提出的全球治理主张。",
       "sources": [
         {
-          "title": "习近平将出席G20峰会",
+          "title": "习近平出席G20峰会",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%B0%86%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&sa=fyb_news",
+          "original": {
+            "title": "习近平出席二十国集团领导人第二十一次峰会",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://www.chinanews.com.cn/gn/2026/12-14/10748680.shtml"
+          }
+        },
+        {
+          "title": "习近平出席G20峰会第一阶段会议",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5%E4%BC%9A%E8%AE%AE"
         },
         {
           "title": "习近平抵达迈阿密出席二十国集团领导人第二十一次峰会",
           "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34692341"
+          "url": "https://www.thepaper.cn/newsDetail_forward_34692341",
+          "original": {
+            "title": "习近平出席二十国集团领导人第二十一次峰会",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://www.chinanews.com.cn/gn/2026/12-14/10748680.shtml"
+          }
         },
         {
-          "title": "习近平将出席G20峰会第一阶段会议",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%B0%86%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5%E4%BC%9A%E8%AE%AE"
-        },
-        {
-          "title": "国际社会期待G20峰会中国声音",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%9B%BD%E9%99%85%E7%A4%BE%E4%BC%9A%E6%9C%9F%E5%BE%85G20%E5%B3%B0%E4%BC%9A%E4%B8%AD%E5%9B%BD%E5%A3%B0%E9%9F%B3"
+          "title": "一图知政丨G20峰会看点前瞻",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34690272"
         },
         {
           "title": "美方多次邀请普京出席 G20 迈阿密峰会，最终普京派外长代其参会，此举有哪些考量？",
           "source": "知乎热榜",
           "url": "https://www.zhihu.com/question/2114910288990490969"
+        },
+        {
+          "title": "习近平出席二十国集团领导人第二十一次峰会",
+          "source": "社会学科/时政 / 要闻",
+          "url": "https://www.chinanews.com.cn/gn/2026/12-14/10748680.shtml"
         }
       ],
       "insufficient": false,
       "tags": [
         "G20",
-        "外交"
+        "大国外交",
+        "全球治理"
       ]
     },
     {
-      "topic": "明年1月1日起调整部分消费税：征收环节后移，涵盖小汽车、珠宝玉石",
+      "topic": "明年1月1日起调整部分消费税征收环节、税目、税率",
       "category": "财经/市场",
-      "overview": "我国宣布自明年1月1日起调整部分消费税征收环节、税目、税率，部分应税消费品征收环节后移，涵盖小汽车、珠宝玉石等品目，引发“买车买首饰”热议。",
-      "why": "消费税征收环节后移涉及中央与地方财力分配、商品终端价格与企业税负，是财税体制的重要调整。",
-      "implication": "对汽车、珠宝等品类的终端价格与地方财政收入结构可能产生影响，具体幅度需看实施细则；现有材料不足，需核验原文。",
-      "next": "关注财政部实施细则、具体税目税率表及对车市、珠宝消费的实际影响。",
+      "overview": "我国宣布自明年1月1日起调整部分消费税征收环节、税目、税率，涵盖小汽车、珠宝玉石等品目，征收环节后移。",
+      "why": "消费税直接关系汽车、珠宝等大宗消费价格与地方财政收入分配，是税制改革的重要一步。",
+      "implication": "征收环节后移可能改变生产地与消费地之间的税收分配格局，并对相关商品终端价格产生传导；具体影响幅度现有材料不足，需核验原文。",
+      "next": "关注财政部与税务总局实施细则、各地执行口径及对汽车、珠宝零售价格的实测影响。",
       "sources": [
         {
           "title": "买车买首饰消费税新规来了",
@@ -128,40 +150,56 @@
       "insufficient": false,
       "tags": [
         "消费税",
-        "财税改革"
+        "税制改革",
+        "消费"
       ]
     },
     {
-      "topic": "DeepSeek V4.1-Flash-1214发布，Agent能力全面提升",
+      "topic": "DeepSeek V4.1-Flash-1214发布，Agent能力全面提升并继续开源",
       "category": "科技/AI",
-      "overview": "DeepSeek正式发布V4.1-Flash-1214，Agent能力全面提升、强化长程复杂任务执行，登上Hugging Face模型趋势与Hacker News热议；同期“DeepSeek想要变成人了”等话题走热。",
-      "why": "国产大模型在Agent与长任务方向的迭代，直接影响开发者选型与AI应用成本结构。",
-      "implication": "与GPT-6.3 Astra形成正面竞争，模型能力与成本对比将成为行业焦点；有团队称魔改DeepSeek后成本降72%，但具体效果需核验原文。",
-      "next": "关注第三方实测、开源权重与API定价，以及Agent长任务场景的落地案例。",
+      "overview": "DeepSeek发布V4.1-Flash-1214模型，Agent能力全面提升，强化长程复杂任务执行，可自行操作电脑完成任务，权重继续开源。",
+      "why": "国产开源大模型在Agent与长程任务上迭代，直接影响开发者选型与AI应用成本结构。",
+      "implication": "开源权重加上Agent能力提升，可能加速企业与个人开发者落地自动化工作流；与GPT-6.3 Astra同台竞争，模型性价比成为焦点。",
+      "next": "关注第三方实测（B站、Hacker News、Reddit讨论）、榜单排名变化及企业接入案例。",
       "sources": [
+        {
+          "title": "如何评价 Deepseek V4.1-Flash-1214？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2115879674416981763",
+          "original": {
+            "title": "DeepSeek V4.1 Flash 上新 1214 版：会自己操作电脑把活干完，权重继续开源 - rceo.cn",
+            "source": "自然学科/手机 / 电脑 / 硬件",
+            "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTFByanBJdmNGb08yelZ4NHFtQWdxYXc5bjF2LTVtTXBDSXpHZ01PbnZZa25MUFBWZ0p6aGRGSmxXUQ?oc=5"
+          }
+        },
+        {
+          "title": "DeepSeek Flash1214实测",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=DeepSeek%20Flash1214%E5%AE%9E%E6%B5%8B",
+          "original": {
+            "title": "DeepSeek V4.1 Flash 上新 1214 版：会自己操作电脑把活干完，权重继续开源 - rceo.cn",
+            "source": "自然学科/手机 / 电脑 / 硬件",
+            "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTFByanBJdmNGb08yelZ4NHFtQWdxYXc5bjF2LTVtTXBDSXpHZ01PbnZZa25MUFBWZ0p6aGRGSmxXUQ?oc=5"
+          }
+        },
         {
           "title": "DeepSeek正式发布新模型",
           "source": "B站热门",
           "url": "https://search.bilibili.com/all?keyword=DeepSeek%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83%E6%96%B0%E6%A8%A1%E5%9E%8B",
           "original": {
-            "title": "Pay increases coming for troops? | Defense News Weekly Full Episode 12.15.26",
-            "source": "社会学科/国际冲突 / 地缘 / 国防",
-            "url": "https://www.defensenews.com/video/2026/12/14/pay-increases-coming-for-troops-defense-news-weekly-full-episode-12-15-26/"
+            "title": "DeepSeek V4.1 Flash 上新 1214 版：会自己操作电脑把活干完，权重继续开源 - rceo.cn",
+            "source": "自然学科/手机 / 电脑 / 硬件",
+            "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTFByanBJdmNGb08yelZ4NHFtQWdxYXc5bjF2LTVtTXBDSXpHZ01PbnZZa25MUFBWZ0p6aGRGSmxXUQ?oc=5"
           }
         },
         {
           "title": "DeepSeek V4.1 Flash-1214 发布：Agent 能力全面提升，强化长程复杂任务执行能力",
           "source": "IT之家",
-          "url": "https://m.ithome.com/html/1041764.htm"
-        },
-        {
-          "title": "DeepSeek-v4.1-Flash-1214",
-          "source": "Reddit 讨论 · HN 收录",
-          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/",
+          "url": "https://m.ithome.com/html/1041764.htm",
           "original": {
-            "title": "Pay increases coming for troops? | Defense News Weekly Full Episode 12.15.26",
-            "source": "社会学科/国际冲突 / 地缘 / 国防",
-            "url": "https://www.defensenews.com/video/2026/12/14/pay-increases-coming-for-troops-defense-news-weekly-full-episode-12-15-26/"
+            "title": "DeepSeek V4.1 Flash 上新 1214 版：会自己操作电脑把活干完，权重继续开源 - rceo.cn",
+            "source": "自然学科/手机 / 电脑 / 硬件",
+            "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTFByanBJdmNGb08yelZ4NHFtQWdxYXc5bjF2LTVtTXBDSXpHZ01PbnZZa25MUFBWZ0p6aGRGSmxXUQ?oc=5"
           }
         },
         {
@@ -169,70 +207,41 @@
           "source": "Hacker News",
           "url": "https://api-docs.deepseek.com/zh-cn/updates/",
           "original": {
-            "title": "Pay increases coming for troops? | Defense News Weekly Full Episode 12.15.26",
-            "source": "社会学科/国际冲突 / 地缘 / 国防",
-            "url": "https://www.defensenews.com/video/2026/12/14/pay-increases-coming-for-troops-defense-news-weekly-full-episode-12-15-26/"
+            "title": "DeepSeek V4.1 Flash 上新 1214 版：会自己操作电脑把活干完，权重继续开源 - rceo.cn",
+            "source": "自然学科/手机 / 电脑 / 硬件",
+            "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTFByanBJdmNGb08yelZ4NHFtQWdxYXc5bjF2LTVtTXBDSXpHZ01PbnZZa25MUFBWZ0p6aGRGSmxXUQ?oc=5"
           }
         },
         {
-          "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "source": "Hugging Face 模型趋势",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "original": {
-            "title": "Pay increases coming for troops? | Defense News Weekly Full Episode 12.15.26",
-            "source": "社会学科/国际冲突 / 地缘 / 国防",
-            "url": "https://www.defensenews.com/video/2026/12/14/pay-increases-coming-for-troops-defense-news-weekly-full-episode-12-15-26/"
-          }
-        },
-        {
-          "title": "被梁文锋震撼到重建80%基建，昨夜闫俊杰团队魔改DeepSeek塞进自家套餐：成本降72%",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4111481546819078"
+          "title": "DeepSeek V4.1 Flash 上新 1214 版：会自己操作电脑把活干完，权重继续开源 - rceo.cn",
+          "source": "自然学科/手机 / 电脑 / 硬件",
+          "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTFByanBJdmNGb08yelZ4NHFtQWdxYXc5bjF2LTVtTXBDSXpHZ01PbnZZa25MUFBWZ0p6aGRGSmxXUQ?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
         "大模型",
-        "DeepSeek"
+        "开源",
+        "AI Agent"
       ]
     },
     {
-      "topic": "GPT-6.3 Astra发布并登陆Amazon Bedrock，行业冲击讨论升温",
+      "topic": "GPT-6.3 Astra发布并登陆Amazon Bedrock，AI竞争与行业冲击升温",
       "category": "科技/AI",
-      "overview": "OpenAI发布GPT-6.3 Astra，解锁音频理解，已在Amazon Bedrock正式可用；多平台讨论其“冲击波”与对多个行业的影响，并有Codex实测与长任务模式讨论。",
-      "why": "头部模型升级会重塑AI编程、内容生产等行业的工具链与成本曲线。",
-      "implication": "开发者生态与云平台同步跟进，竞争焦点转向长任务、成本与多模态；具体行业影响多为媒体判断，需核验原文。",
-      "next": "关注企业级采用情况、定价与额度政策，以及与DeepSeek等模型的横向评测。",
+      "overview": "OpenAI发布GPT-6.3 Astra，解锁音频理解，已在Amazon Bedrock正式可用；多方讨论其成本下降与对多个行业的冲击。",
+      "why": "头部模型能力与成本同步变化，会重塑AI应用开发与行业竞争格局。",
+      "implication": "成本下降与长任务模式可能推动更多行业接入；同时AI对就业与内容生产的替代讨论升温，但具体行业影响现有材料不足，需核验原文。",
+      "next": "关注实测对比、定价策略、企业采用率及监管与版权争议进展。",
       "sources": [
-        {
-          "title": "Introducing GPT‑6.3 Astra",
-          "source": "自然学科/AI / 人工智能",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
-        },
-        {
-          "title": "OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock",
-          "source": "自然学科/开发工具 / 开源动态",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/"
-        },
         {
           "title": "GPT-6.3 冲击波，又让这几个行业开始震颤了",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4111505496770309",
-          "original": {
-            "title": "GPT-6.3 冲击波，又让这几个行业开始震颤了",
-            "source": "自然学科/计算机 / 互联网 / 软件",
-            "url": "http://www.geekpark.net/news/375371"
-          }
+          "url": "https://www.36kr.com/p/4111505496770309"
         },
         {
           "title": "GPT-6.3 冲击波，又让这几个行业开始震颤了",
           "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375371",
-          "original": {
-            "title": "GPT-6.3 冲击波，又让这几个行业开始震颤了",
-            "source": "自然学科/计算机 / 互联网 / 软件",
-            "url": "http://www.geekpark.net/news/375371"
-          }
+          "url": "https://www.geekpark.net/news/375371"
         },
         {
           "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
@@ -253,21 +262,32 @@
             "source": "自然学科/AI / 人工智能",
             "url": "https://openai.com/index/introducing-gpt-6-3-astra"
           }
+        },
+        {
+          "title": "Introducing GPT‑6.3 Astra",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+        },
+        {
+          "title": "OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock",
+          "source": "自然学科/开发工具 / 开源动态",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/"
         }
       ],
       "insufficient": false,
       "tags": [
         "OpenAI",
-        "AI应用"
+        "模型发布",
+        "行业冲击"
       ]
     },
     {
-      "topic": "财政部：明年适当提高养老金，向待遇较低群体倾斜",
-      "category": "社会/民生",
-      "overview": "财政部表示明年适当提高养老金，并向待遇较低群体倾斜。",
-      "why": "养老金调整直接关系数亿退休人员收入与消费预期，是民生政策的核心信号。",
-      "implication": "体现“提低”导向，有助于缩小待遇差距；具体涨幅与覆盖范围需看正式方案。",
-      "next": "关注人社部与财政部正式调整方案、涨幅比例及地方落地时间表。",
+      "topic": "中央经济工作会议部署：提高养老金、就业优先、明年经济施工图",
+      "category": "财经/市场",
+      "overview": "财政部表示明年适当提高养老金并向待遇较低群体倾斜；中央经济工作会议将就业优先政策提到新高度，并整治外包乱象，八个维度解读明年经济工作“施工图”。",
+      "why": "养老与就业是民生底盘，政策取向影响居民收入预期与消费信心。",
+      "implication": "养老金倾斜与就业优先释放稳民生信号；整治外包乱象能否托住打工人饭碗，现有材料不足，需核验原文。",
+      "next": "关注具体调整幅度、地方落实方案及就业数据变化。",
       "sources": [
         {
           "title": "提高养老金 向待遇较低群体倾斜",
@@ -275,79 +295,35 @@
           "url": "https://m.baidu.com/s?word=%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91+%E5%90%91%E5%BE%85%E9%81%87%E8%BE%83%E4%BD%8E%E7%BE%A4%E4%BD%93%E5%80%BE%E6%96%9C&sa=fyb_news"
         },
         {
+          "title": "八个维度读懂明年经济工作“施工图”",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%85%AB%E4%B8%AA%E7%BB%B4%E5%BA%A6%E8%AF%BB%E6%87%82%E6%98%8E%E5%B9%B4%E7%BB%8F%E6%B5%8E%E5%B7%A5%E4%BD%9C%E2%80%9C%E6%96%BD%E5%B7%A5%E5%9B%BE%E2%80%9D&sa=fyb_news"
+        },
+        {
+          "title": "中央经济工作会议将就业优先政策提到新高度，整治外包乱象能托住打工人饭碗吗？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2114891816097035909"
+        },
+        {
           "title": "财政部：明年适当提高养老金",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718958148417896970/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718958148417896970%22%2C%22hot_board_impr_id%22%3A%22202612142315412F0C747355FE370D070F%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%B4%A2%E6%94%BF%E9%83%A8%EF%BC%9A%E6%98%8E%E5%B9%B4%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91%22%7D&rank=&style_id=40132&topic_id=7718958148417896970"
+          "url": "https://www.toutiao.com/trending/7718958148417896970/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718958148417896970%22%2C%22hot_board_impr_id%22%3A%2220261214233858DA24C9B4091BE36B0E15%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%B4%A2%E6%94%BF%E9%83%A8%EF%BC%9A%E6%98%8E%E5%B9%B4%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91%22%7D&rank=&style_id=40132&topic_id=7718958148417896970"
         }
       ],
       "insufficient": false,
       "tags": [
         "养老金",
-        "民生"
-      ]
-    },
-    {
-      "topic": "多款新能源车发生智能化事故，监管出手",
-      "category": "财经/市场",
-      "overview": "报道称多款新能源车发生智能化事故，监管出手；同期C919总设计师谈把大飞机从样机飞成日常。",
-      "why": "智能驾驶安全与监管边界是新能源汽车产业的关键变量，涉及消费者安全与行业合规。",
-      "implication": "监管介入可能推动智驾功能宣传、责任认定与数据记录规范收紧；具体措施需核验原文。",
-      "next": "关注监管部门具体文件、涉事车企回应与智驾事故责任认定规则。",
-      "sources": [
-        {
-          "title": "多款新能源车发生智能化事故，监管出手了",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261214A0FRWZ00"
-        },
-        {
-          "title": "视频丨C919总设计师：把中国大飞机从样机飞成日常",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261214A0F33G00"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "新能源汽车",
-        "智能驾驶监管"
-      ]
-    },
-    {
-      "topic": "充电宝标准3年3改、民航局新规征求意见，消费者无所适从",
-      "category": "社会/民生",
-      "overview": "充电宝标准3年3改引发消费者困扰，民航局就充电宝新规征求意见，小米、安克、绿联等企业回应。",
-      "why": "标准频繁变动影响消费者权益与企业合规成本，涉及航空安全与日常使用。",
-      "implication": "新规落地将影响携带规则与产品认证，过渡衔接是否周全成为舆论焦点。",
-      "next": "关注民航局征求意见结果、过渡期安排及企业产品调整。",
-      "sources": [
-        {
-          "title": "充电宝标准3年3改消费者无所适从",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7719139256769187391/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719139256769187391%22%2C%22hot_board_impr_id%22%3A%22202612142315412F0C747355FE370D070F%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%85%85%E7%94%B5%E5%AE%9D%E6%A0%87%E5%87%863%E5%B9%B43%E6%94%B9%E6%B6%88%E8%B4%B9%E8%80%85%E6%97%A0%E6%89%80%E9%80%82%E4%BB%8E%22%7D&rank=&style_id=40132&topic_id=7719139256769187391"
-        },
-        {
-          "title": "民航局充电宝新规征求意见，小米、安克、绿联等回应",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261214A0FZ0M00"
-        },
-        {
-          "title": "马上评｜充电宝新规拟出台，过渡衔接当更周全",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34693332"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "充电宝",
-        "标准监管"
+        "就业政策",
+        "宏观政策"
       ]
     },
     {
       "topic": "贾跃亭宣布法拉第未来退出整车制造",
       "category": "财经/市场",
-      "overview": "法拉第未来宣布退出整车制造业务，12年烧40亿美元；贾跃亭称辜负投资人信任，将在“AI递归时代”重新出发，并称未来三年95%车企可能消失。",
-      "why": "造车新势力退出是行业洗牌的标志性事件，涉及投资人利益与产业信心。",
-      "implication": "反映新能源车赛道资本与竞争压力；其“95%车企消失”为个人判断，需谨慎看待。",
-      "next": "关注FF后续业务转型、债务与投资人处置，以及行业出清节奏。",
+      "overview": "法拉第未来正式宣布退出整车制造业务，贾跃亭称辜负投资人信任，12年烧掉40亿美元，并表示在AI递归时代重新出发。",
+      "why": "这是造车新势力长期烧钱模式的标志性失败案例，涉及投资人利益与行业信心。",
+      "implication": "贾跃亭称未来三年95%车企可能消失，反映行业出清预期；但其AI转型前景现有材料不足，需核验原文。",
+      "next": "关注法拉第未来后续业务转型、投资人追责及债务处理。",
       "sources": [
         {
           "title": "贾跃亭：告别造车，辜负了投资人信任",
@@ -378,36 +354,48 @@
       "insufficient": false,
       "tags": [
         "造车新势力",
-        "企业退出"
+        "企业退出",
+        "投资风险"
       ]
     },
     {
-      "topic": "130多种罕见病用药进医保",
-      "category": "健康/科学",
-      "overview": "报道称130多种罕见病用药进入医保。",
-      "why": "罕见病用药可及性与支付能力是长期民生痛点，医保扩容直接降低患者负担。",
-      "implication": "体现医保目录向罕见病倾斜，但具体药品、降价幅度与落地时间需核验原文。",
-      "next": "关注新版医保目录执行时间、具体药品清单与地方报销细则。",
+      "topic": "多款新能源车智能化事故引发监管出手，充电宝新规征求意见",
+      "category": "科技/AI",
+      "overview": "多款新能源车发生智能化事故，监管出手；民航局就充电宝新规征求意见，小米、安克、绿联等企业回应。",
+      "why": "智能驾驶安全与消费电子产品航空安全均涉及公共安全与行业标准。",
+      "implication": "监管介入意味着智能汽车功能宣传与安全责任边界将被收紧；充电宝新规涉及过渡衔接，企业需调整产品与合规策略。",
+      "next": "关注监管细则、事故调查结论及充电宝新规正式稿与过渡期安排。",
       "sources": [
         {
-          "title": "130多种罕见病用药进医保，将关爱进行到底",
+          "title": "多款新能源车发生智能化事故，监管出手了",
           "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261214A0EZQ900"
+          "url": "https://view.inews.qq.com/a/20261214A0FRWZ00"
+        },
+        {
+          "title": "民航局充电宝新规征求意见，小米、安克、绿联等回应",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261214A0FZ0M00"
+        },
+        {
+          "title": "马上评｜充电宝新规拟出台，过渡衔接当更周全",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34693332"
         }
       ],
       "insufficient": false,
       "tags": [
-        "医保",
-        "罕见病"
+        "智能驾驶",
+        "监管",
+        "消费电子"
       ]
     },
     {
-      "topic": "AI Agent安全与治理：游戏可拖住前沿Agent，企业签署自律公约",
+      "topic": "AI安全与治理：俄罗斯方块拖住AI Agent、AI克隆医生与就业替代调查",
       "category": "科技/AI",
-      "overview": "安全公司发现用俄罗斯方块等游戏可拖住前沿AI Agent攻击甚至耗尽算力；华为、小米、OPPO、vivo、荣耀、字节、腾讯、百度等签署自律公约，用户可关闭个性化推荐。",
-      "why": "Agent安全漏洞与平台自律是AI大规模落地前的关键治理议题。",
-      "implication": "提示Agent在资源消耗与对抗攻击上的脆弱性；自律公约则回应个性化推荐与用户选择权关切。",
-      "next": "关注安全研究复现、平台公约执行细则与监管跟进。",
+      "overview": "安全公司发现用俄罗斯方块等游戏可拖住前沿AI Agent攻击甚至耗尽算力；Anthropic调查全球近50万人关于哪些工作不想交给AI；另有AI克隆医生的讨论。",
+      "why": "AI Agent普及带来算力滥用、安全防护与职业替代等治理问题。",
+      "implication": "Agent安全防护与成本控制将成为企业部署前提；公众对AI替代的边界态度影响政策与产品设计。",
+      "next": "关注安全防护方案、监管框架及企业AI使用政策变化。",
       "sources": [
         {
           "title": "怎么看安全公司发现，用俄罗斯方块等游戏就能拖住前沿 AI Agent 的攻击，甚至耗尽算力？",
@@ -415,50 +403,128 @@
           "url": "https://www.zhihu.com/question/2115751957419792180"
         },
         {
-          "title": "华为、小米、OPPO、vivo、荣耀、字节、腾讯、百度、淘天、快手等签署自律公约，用户可关闭个性化推荐",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1041599.htm"
+          "title": "Anthropic调查全球近50万人：工作、友情和艺术，哪些不想交给AI？",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4111538234344963"
+        },
+        {
+          "title": "Anthropic调查全球近50万人：工作、友情和艺术，哪些不想交给AI？",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4111538234344963"
+        },
+        {
+          "title": "The Download: AI clones of doctors and not-quite-breakthroughs",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://www.technologyreview.com/2026/12/14/1152778/the-download-the-download-ai-doctor-clones-not-quite-breakthroughs/"
         }
       ],
       "insufficient": false,
       "tags": [
         "AI安全",
-        "平台治理"
+        "AI治理",
+        "就业影响"
       ]
     },
     {
-      "topic": "苹果2027年新品与AI硬件布局曝光，Apple Watch禁令上诉被拒",
+      "topic": "AI编程与开发工具格局变化：TensorFlow停止新增功能、GPT-6.3实测、开源项目涌现",
       "category": "科技/AI",
-      "overview": "报道称苹果2027年将连推4款AI新品，包括首款智能眼镜与带摄像头AirPods；美国最高法院拒绝受理苹果就Apple Watch进口禁令的上诉。",
-      "why": "苹果AI硬件路线与专利纠纷结果影响可穿戴与AI终端竞争格局。",
-      "implication": "智能眼镜与AI耳机或成新战场；专利禁令维持对苹果可穿戴业务构成约束。",
-      "next": "关注苹果新品发布节奏、与Masimo纠纷后续及智能眼镜上市时间。",
+      "overview": "谷歌官宣TensorFlow不再增加新功能；开发者社区密集实测GPT-6.3 Astra与DeepSeek新模型，并讨论AI写代码时代程序员的定位。",
+      "why": "主流框架与模型迭代直接影响开发者技术选型与职业路径。",
+      "implication": "TensorFlow退场信号意味着生态向新框架迁移；AI编程工具普及可能改变开发分工，但具体就业影响现有材料不足，需核验原文。",
+      "next": "关注迁移指南、AI编程工具评测及企业技术栈调整。",
       "sources": [
         {
-          "title": "苹果2027年连推4款AI新品：首款智能眼镜、带摄像头AirPods",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LE53QAM40511CPVM.html"
+          "title": "再见，TensorFlow，谷歌官宣：不再增加任何新功能",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4111232296355590"
         },
         {
-          "title": "美国最高法院拒绝受理苹果公司的上诉。苹果与丹纳赫旗下的 Masimo 长期存在纠纷，此次上诉旨在挑战美国国际贸易委员会（ITC）于2023年12月发布的 Apple Watch 进口禁令。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1305152.html"
+          "title": "为什么全网都在刷 GPT-6.3 Astra？3 倍额度、成本降九成，我拿 Codex 实测了 4 场硬仗！",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7717966830875017266",
+          "original": {
+            "title": "Introducing GPT‑6.3 Astra",
+            "source": "自然学科/AI / 人工智能",
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+          }
         },
         {
-          "title": "史上最大规模阵容：古尔曼曝光苹果 iPhone 20 周年新品",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1041260.htm"
+          "title": "2026年AI编程工具大全，33个主流工具一次看懂",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7683784267847794715"
+        },
+        {
+          "title": "再见，TensorFlow，谷歌官宣：不再增加任何新功能",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4111232296355590"
+        },
+        {
+          "title": "AI 写代码时代，普通程序员到底靠什么吃饭？",
+          "source": "博客园 10 天推荐榜",
+          "url": "https://www.cnblogs.com/Tom-shushu/p/23904395"
+        },
+        {
+          "title": "科技爱好者周刊（第 423 期）：密码学发生了什么事",
+          "source": "自然学科/开发工具 / 开源动态",
+          "url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html"
         }
       ],
       "insufficient": false,
       "tags": [
-        "苹果",
-        "AI硬件"
+        "开发工具",
+        "开源生态",
+        "程序员"
+      ]
+    },
+    {
+      "topic": "西安小学家长群接龙驱逐9岁转校生，校方被判存在过错",
+      "category": "社会/民生",
+      "overview": "西安一小学家长群接龙驱逐9岁转校生，校方被判存在过错，引发对矛盾升级环节的讨论。",
+      "why": "涉及未成年人受教育权、校园治理与家校关系边界。",
+      "implication": "判决明确校方责任，可能推动学校在家校冲突中更主动介入；具体责任划分与执行情况现有材料不足，需核验原文。",
+      "next": "关注校方回应、后续安置及类似家校纠纷的处理规范。",
+      "sources": [
+        {
+          "title": "西安一小学家长群接龙驱逐 9 岁转校生，校方被判存在过错，为何会演变至此？哪些环节本可避免矛盾升级？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2115590852017927909"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "教育",
+        "校园治理",
+        "未成年人"
+      ]
+    },
+    {
+      "topic": "中东部暴雪极端性致灾风险高，湘黔大范围雨雪冰冻",
+      "category": "社会/民生",
+      "overview": "气象部门提示中东部暴雪极端性致灾风险高，湘黔迎来大范围雨雪冰冻，与甘肃地震救援叠加。",
+      "why": "极端天气影响交通、电力与救援效率，直接关系灾区与公众安全。",
+      "implication": "雨雪冰冻可能加大震区救援与物资运输难度，需关注交通管制与电力保障。",
+      "next": "关注气象预警升级、交通与电力运行情况。",
+      "sources": [
+        {
+          "title": "中东部暴雪极端性致灾风险高",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%AD%E4%B8%9C%E9%83%A8%E6%9A%B4%E9%9B%AA%E6%9E%81%E7%AB%AF%E6%80%A7%E8%87%B4%E7%81%BE%E9%A3%8E%E9%99%A9%E9%AB%98&rankType=1"
+        },
+        {
+          "title": "湘黔迎来大范围雨雪冰冻",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E6%B9%98%E9%BB%94%E8%BF%8E%E6%9D%A5%E5%A4%A7%E8%8C%83%E5%9B%B4%E9%9B%A8%E9%9B%AA%E5%86%B0%E5%86%BB"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "极端天气",
+        "防灾减灾"
       ]
     }
   ],
   "date": "2026-12-14",
-  "updatedAt": "2026-12-14T15:17:02.619Z",
-  "fingerprint": "4a6b6c57ebddeb2a",
+  "updatedAt": "2026-12-14T15:39:55.196Z",
+  "fingerprint": "eefe7f212b0f51c2",
   "stale": false
 }
