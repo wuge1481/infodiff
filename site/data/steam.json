@@ -1,45 +1,91 @@
 {
-  "updatedAt": "2026-12-14T11:33:23.003Z",
+  "updatedAt": "2026-12-14T12:08:16.839Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam多款游戏大幅折扣",
-        "category": "折扣",
-        "overview": "Steam特价中多款游戏降价，其中ASTRONEER、Overcooked、Dying Light 2: Reloaded Edition和MELTY BLOOD: TYPE LUMINA均降价90%，现价分别为¥10.8、¥6.8、¥19.8和¥13.8。",
+        "topic": "Garry's Mod 续作本周转为免费游玩",
+        "category": "新品",
+        "overview": "Garry's Mod 的续作将于本周以免费游玩形式推出。",
         "sources": [
+          {
+            "title": "Garry's Mod Successor Goes Free-To-Play This Week",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.polygon.com/sbox-free-to-play-garrys-mod-sequel-garry-newman-interview/"
+          }
+        ]
+      },
+      {
+        "topic": "Rocksteady 新《蝙蝠侠：阿卡姆》游戏或已临近",
+        "category": "新品",
+        "overview": "报道称 Rocksteady 的新《蝙蝠侠：阿卡姆》游戏可能比预期更近。",
+        "sources": [
+          {
+            "title": "Rocksteady's New Batman: Arkham Game Could Be Closer Than You Think",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.polygon.com/batman-arkham-rocksteady-rumors/"
+          }
+        ]
+      },
+      {
+        "topic": "《万智牌》玩家抱怨最大赛事变成“付费即赢”",
+        "category": "瓜",
+        "overview": "《万智牌》玩家对该游戏最大赛事变成“付费即赢”表示不满。",
+        "sources": [
+          {
+            "title": "Magic Fans Complain About the Game's Biggest Tournament Becoming 'Pay to Win'",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.polygon.com/magic-arena-pro-tour-qualifiers-best-of-one-pay-to-win/"
+          }
+        ]
+      },
+      {
+        "topic": "Steam 多款游戏特价促销",
+        "category": "折扣",
+        "overview": "Steam 特价包括《Grand Theft Auto V》增强版降价 50% 现价 ¥74.5（原价 ¥149）、《ASTRONEER》降价 90% 现价 ¥10.8（原价 ¥108）、《Project Zomboid》降价 40% 现价 ¥55.8（原价 ¥93）、《Hollow Knight: Silksong》降价 25% 现价 ¥57（原价 ¥76）。",
+        "sources": [
+          {
+            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/3240220/"
+          },
           {
             "title": "ASTRONEER 降价 90% 现价 ¥10.8 原价 ¥108",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/361420/"
           },
           {
+            "title": "Project Zomboid 降价 40% 现价 ¥55.8 原价 ¥93",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/108600/"
+          },
+          {
+            "title": "Hollow Knight: Silksong 降价 25% 现价 ¥57 原价 ¥76",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1030300/"
+          }
+        ]
+      },
+      {
+        "topic": "Steam 更多特价游戏",
+        "category": "折扣",
+        "overview": "《Overcooked》降价 90% 现价 ¥6.8（原价 ¥68）、《Mount & Blade II: Bannerlord》降价 60% 现价 ¥99.2（原价 ¥248）、《Dying Light 2: Reloaded Edition》降价 90% 现价 ¥19.8（原价 ¥198）、《Hollow Knight》降价 50% 现价 ¥29（原价 ¥58）。",
+        "sources": [
+          {
             "title": "Overcooked 降价 90% 现价 ¥6.8 原价 ¥68",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/448510/"
           },
           {
+            "title": "Mount & Blade II: Bannerlord 降价 60% 现价 ¥99.2 原价 ¥248",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/261550/"
+          },
+          {
             "title": "Dying Light 2: Reloaded Edition 降价 90% 现价 ¥19.8 原价 ¥198",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/129576/"
-          },
-          {
-            "title": "MELTY BLOOD: TYPE LUMINA 降价 90% 现价 ¥13.8 原价 ¥138",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1372280/"
-          }
-        ]
-      },
-      {
-        "topic": "GTA V与Hollow Knight半价促销",
-        "category": "折扣",
-        "overview": "Grand Theft Auto V 增强版降价50%现价¥74.5，Hollow Knight降价50%现价¥29。",
-        "sources": [
-          {
-            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
           },
           {
             "title": "Hollow Knight 降价 50% 现价 ¥29 原价 ¥58",
@@ -49,9 +95,9 @@
         ]
       },
       {
-        "topic": "Steam新品上架",
+        "topic": "Steam 新品上架",
         "category": "新品",
-        "overview": "Steam新品包括Decision Maker、JOOCOURT、榜一模拟器、Tribes of the Ridge、修勾逃生搜打撤和美好时光照相馆，其中榜一模拟器和美好时光照相馆降价30%。",
+        "overview": "Steam 新品包括《Decision Maker》《JOOCOURT》《榜一模拟器》（降价 30% 现价 ¥17.5，原价 ¥25）、《Tribes of the Ridge》（现价 ¥42）、《修勾逃生搜打撤》（现价 ¥32）和《美好时光照相馆》（降价 30% 现价 ¥21.7，原价 ¥31）。",
         "sources": [
           {
             "title": "Decision Maker",
@@ -72,57 +118,6 @@
             "title": "Tribes of the Ridge 现价 ¥42",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/2413370/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam即将推出多款游戏",
-        "category": "新品",
-        "overview": "Steam即将推出SpaceBourne 2 - Cephe、plynth、Don't Mess With Fae: Armory、Demidoff Corp Pico、Waywardens和Spin Spin Top: Scrap League Demo。",
-        "sources": [
-          {
-            "title": "SpaceBourne 2 - Cephe",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5520750/"
-          },
-          {
-            "title": "plynth",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/4965110/"
-          },
-          {
-            "title": "Don't Mess With Fae: Armory",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5611710/"
-          },
-          {
-            "title": "Demidoff Corp Pico",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5326090/"
-          }
-        ]
-      },
-      {
-        "topic": "Magic赛事被指付费获胜",
-        "category": "瓜",
-        "overview": "有玩家抱怨Magic的最大赛事变成“Pay to Win”。",
-        "sources": [
-          {
-            "title": "Magic Fans Complain About the Game's Biggest Tournament Becoming 'Pay to Win'",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.polygon.com/magic-arena-pro-tour-qualifiers-best-of-one-pay-to-win/"
-          }
-        ]
-      },
-      {
-        "topic": "2027年重磅游戏展望",
-        "category": "动态",
-        "overview": "驱动之家列出2027年10款重磅游戏大作，供玩家加入期待清单。",
-        "sources": [
-          {
-            "title": "2027年10款重磅游戏大作 加入清单 一起期待！ - 驱动之家",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9UTDJ6T2pCcEpCZlBzUVE0b2pkSUZSenJ2bEFIUnBQQjhWeGt5bXVxR1FfUjZpbnR5MWdVdkxoVVFucm5TdUVza2x6X2tjX0hPZEdIYVlFOEE?oc=5"
           }
         ]
       }
@@ -150,16 +145,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/4b8222a2811a517ba750e0515a1f3c15f2945223/capsule_616x353.jpg?t=1796940557"
     },
     {
-      "name": "Overcooked",
-      "appid": 448510,
-      "url": "https://store.steampowered.com/app/448510/",
-      "discount": 90,
-      "price": 6.8,
-      "original": 68,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/448510/capsule_616x353_schinese.jpg?t=1788969012"
-    },
-    {
       "name": "Project Zomboid",
       "appid": 108600,
       "url": "https://store.steampowered.com/app/108600/",
@@ -180,6 +165,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/0af0738a69eb4d07967944805033efc5b38f8595/capsule_616x353.jpg?t=1797001238"
     },
     {
+      "name": "Overcooked",
+      "appid": 448510,
+      "url": "https://store.steampowered.com/app/448510/",
+      "discount": 90,
+      "price": 6.8,
+      "original": 68,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/448510/capsule_616x353_schinese.jpg?t=1788969012"
+    },
+    {
       "name": "Big Walk",
       "appid": 1478500,
       "url": "https://store.steampowered.com/app/1478500/",
@@ -188,26 +183,6 @@
       "original": 78,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1478500/fdcb59d7679058d65e9d5200ef696ffa6070c9a2/capsule_616x353.jpg?t=1785911674"
-    },
-    {
-      "name": "Dying Light 2: Reloaded Edition",
-      "appid": 129576,
-      "url": "https://store.steampowered.com/app/129576/",
-      "discount": 90,
-      "price": 19.8,
-      "original": 198,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/subs/129576/bb99b9529e0585181f0c09fa6b9eff324dba0675/capsule_616x353_schinese.jpg?t=1738590788"
-    },
-    {
-      "name": "MELTY BLOOD: TYPE LUMINA",
-      "appid": 1372280,
-      "url": "https://store.steampowered.com/app/1372280/",
-      "discount": 90,
-      "price": 13.8,
-      "original": 138,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1372280/94b0c2cfcde2dd909402501eb16d954981f20dc8/capsule_616x353.jpg?t=1795762576"
     },
     {
       "name": "Hollow Knight",
@@ -220,6 +195,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/f30cc19e25cce7e46cd7dfe89f3ee7852e634232/capsule_616x353.jpg?t=1776125684"
     },
     {
+      "name": "Stuck On Me",
+      "appid": 5589670,
+      "url": "https://store.steampowered.com/app/5589670/",
+      "discount": 20,
+      "price": 15.2,
+      "original": 19,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5589670/52899160227988b47caa4b55594b29220958ca20/capsule_616x353.jpg?t=1797114468"
+    },
+    {
       "name": "Mount & Blade II: Bannerlord",
       "appid": 261550,
       "url": "https://store.steampowered.com/app/261550/",
@@ -228,6 +213,16 @@
       "original": 248,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_616x353.jpg?t=1797001968"
+    },
+    {
+      "name": "Dying Light 2: Reloaded Edition",
+      "appid": 129576,
+      "url": "https://store.steampowered.com/app/129576/",
+      "discount": 90,
+      "price": 19.8,
+      "original": 198,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/subs/129576/bb99b9529e0585181f0c09fa6b9eff324dba0675/capsule_616x353_schinese.jpg?t=1738590788"
     }
   ],
   "newReleases": [
@@ -471,7 +466,7 @@
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5326090/7aed5abb36fd8114283287e36b9b1f85392e4387/capsule_616x353.jpg?t=1795069537"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5326090/7aed5abb36fd8114283287e36b9b1f85392e4387/capsule_616x353.jpg?t=1797249636"
     },
     {
       "name": "Waywardens",
@@ -491,7 +486,7 @@
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5642990/8f19cba1e7f96e09f7ea4d84351ad20c1626d941/capsule_616x353.jpg?t=1797148164"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5642990/8f19cba1e7f96e09f7ea4d84351ad20c1626d941/capsule_616x353.jpg?t=1797249804"
     },
     {
       "name": "IncreGate Demo",
@@ -501,7 +496,7 @@
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5543400/750353c16aef303ede2c44baa22788083eaf7785/capsule_616x353.jpg?t=1797145355"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5543400/750353c16aef303ede2c44baa22788083eaf7785/capsule_616x353.jpg?t=1797249826"
     },
     {
       "name": "Minicar Grand Prix Demo",
@@ -511,7 +506,7 @@
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5642690/460fe35119a0045e8ab5797718297332e187166a/capsule_616x353.jpg?t=1797146035"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5642690/460fe35119a0045e8ab5797718297332e187166a/capsule_616x353.jpg?t=1797249749"
     },
     {
       "name": "Kingdom of Embers",
@@ -535,6 +530,6 @@
     }
   ],
   "myGames": null,
-  "fp": "e7e59dc53c41a651",
+  "fp": "0e1d07b0130cfca9",
   "note": ""
 }
