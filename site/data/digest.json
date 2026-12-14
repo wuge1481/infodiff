@@ -1,394 +1,491 @@
 {
-  "summary": "今日信息主线集中在习近平抵达迈阿密出席G20峰会及配套的中美AI会谈受阻，同时中央经济工作会议定调2027年政策与国补延续构成国内宏观焦点；科技侧OpenAI发布GPT-6.3 Astra并宣称在数学难题上取得进展，引发学界与开发者密集讨论。社会民生方面医保控费、暴雪天气、体育赛事等话题热度较高。",
+  "summary": "今日信息以甘肃会宁5.8级地震为核心，救援、财政拨付与高层指示密集出现；宏观政策面聚焦2027年起消费税征收环节后移与稳资本市场、稳就业部署；科技侧AI大模型（GPT-6.3 Astra）与智能体应用热度高，同时豆包手机系统级智能体下线、贾跃亭退出造车等事件提示行业进入调整期。国际方面，G20峰会、特朗普与高市早苗会谈安排、伊朗局势与霍尔木兹海峡油轮事件值得跟踪。",
   "items": [
     {
-      "topic": "习近平抵达迈阿密出席G20峰会",
-      "category": "国际/时政",
-      "overview": "习近平抵达美国迈阿密出席G20峰会，礼兵在红毯两侧欢迎；特朗普表示将在海湖庄园为与会政要举行晚宴。多平台热搜与新闻聚焦“从APEC到G20，中国方案汇聚发展合力”。",
-      "why": "这是当日跨平台热度最高的时政事件，涉及中美互动与全球经济治理议程。",
-      "implication": "峰会议题与双边接触将影响外界对中美关系走向的判断；具体成果现有材料不足，需核验原文。",
-      "next": "关注峰会联合声明内容及中美是否安排双边会晤。",
+      "topic": "甘肃会宁5.8级地震致62人遇难，救援与救灾资金紧急到位",
+      "category": "社会/民生",
+      "overview": "甘肃会宁发生5.8级地震，已致62人遇难、百余人受伤，多支救援力量与西部战区陆军紧急驰援，中央紧急拨付1.4亿元支持甘肃宁夏救灾，习近平作出重要指示。",
+      "why": "重大自然灾害直接关系群众生命安全与区域稳定，是当日全网最高优先级议题。",
+      "implication": "地震为逆冲型破裂，叠加降雪低温与路面结冰，救援与安置难度上升；多所湖南高校已为受灾学生发放临时困难补助，社会救助体系同步启动。",
+      "next": "关注余震与次生灾害、伤亡数字更新、受灾群众安置与灾后重建资金落实。",
       "sources": [
         {
-          "title": "习近平抵达美国迈阿密出席G20峰会",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E6%8A%B5%E8%BE%BE%E7%BE%8E%E5%9B%BD%E8%BF%88%E9%98%BF%E5%AF%86%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&sa=fyb_news"
-        },
-        {
-          "title": "礼兵分列红毯两侧欢迎习主席",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%A4%BC%E5%85%B5%E5%88%86%E5%88%97%E7%BA%A2%E6%AF%AF%E4%B8%A4%E4%BE%A7%E6%AC%A2%E8%BF%8E%E4%B9%A0%E4%B8%BB%E5%B8%AD&sa=fyb_news"
-        },
-        {
-          "title": "特朗普：将为G20与会政要举行晚宴",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%89%B9%E6%9C%97%E6%99%AE%EF%BC%9A%E5%B0%86%E4%B8%BAG20%E4%B8%8E%E4%BC%9A%E6%94%BF%E8%A6%81%E4%B8%BE%E8%A1%8C%E6%99%9A%E5%AE%B4&sa=fyb_news"
-        },
-        {
-          "title": "一起“秒懂”G20 迈阿密峰会谈什么",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%80%E8%B5%B7%E2%80%9C%E7%A7%92%E6%87%82%E2%80%9DG20+%E8%BF%88%E9%98%BF%E5%AF%86%E5%B3%B0%E4%BC%9A%E8%B0%88%E4%BB%80%E4%B9%88&sa=fyb_news"
-        },
-        {
-          "title": "从习近平主席G20时间读懂全球发展中的中国担当",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261212A0G1LR00"
-        },
-        {
-          "title": "特稿｜从APEC到G20，中国方案汇聚发展合力",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261213A09FBJ00"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "G20",
-        "中美关系"
-      ]
-    },
-    {
-      "topic": "中美AI会谈在G20期间陷入停滞",
-      "category": "科技/AI",
-      "overview": "消息人士称原定G20期间的中美人工智能会谈陷入停滞，美方未就芯片远程访问新规事先通知中方，北京因此质疑会谈价值。",
-      "why": "AI与芯片已成为中美博弈核心议题，会谈停摆直接关系技术管制与产业预期。",
-      "implication": "短期或加剧半导体与AI领域的不确定性；后续是否重启现有材料不足，需核验原文。",
-      "next": "关注双方是否就芯片新规作出正式回应及会谈是否重新安排。",
-      "sources": [
-        {
-          "title": "消息人士：原定在迈阿密二十国集团（G20）峰会期间举行的中美人工智能会谈陷入停滞。美国未事先就芯片远程访问新规通知中方，北京因此质疑会谈的价值。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1304887.html"
-        },
-        {
-          "title": "中美AI对话因美国晶片出口新限制及黄仁勋事件陷入停滞 - 香港電台",
-          "source": "自然学科/AI / 人工智能",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeEdoaldTN29Bd0U0V0UyYjJySms1VnRTclRQT3U3RUtOaDdPZnYzRC04S1ZmR2VsU3hFclAyV2pLaE9kbnB4Qm1mZ19QaC1fNFJ2X3dodjhKa1FoTGJqOXJOcTcxS2lBczJEeGZkaTBuZjhYSW5QLUk4cEJLMy1Ib3dRakEySVZjdWx0TXJrZV9QMWpYM09xOWtpVE9lTmdEVXln?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "芯片管制",
-        "中美科技"
-      ]
-    },
-    {
-      "topic": "中央经济工作会议定调2027年政策与国补延续",
-      "category": "财经/市场",
-      "overview": "热搜与新闻显示中央定调2027年继续“国补”，专家建议将家政、养老、文旅纳入补贴范围；财政部提出优化财政金融协同促内需政策。",
-      "why": "这是明年宏观政策与消费刺激的主线信号，直接影响内需与相关行业预期。",
-      "implication": "补贴范围若扩围将利好服务消费领域，但具体力度与清单尚未公布，现有材料不足，需核验原文。",
-      "next": "关注国补具体品类清单与财政资金规模落地。",
-      "sources": [
-        {
-          "title": "2027年中国经济这样干",
+          "title": "会宁5.8级地震已有62人遇难",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=2027%E5%B9%B4%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E8%BF%99%E6%A0%B7%E5%B9%B2"
+          "url": "https://s.weibo.com/weibo?q=%E4%BC%9A%E5%AE%815.8%E7%BA%A7%E5%9C%B0%E9%9C%87%E5%B7%B2%E6%9C%8962%E4%BA%BA%E9%81%87%E9%9A%BE"
         },
         {
-          "title": "中央定调 2027 年继续「国补」，专家建议将家政、养老、文旅纳入补贴范围，补贴范围和力度可能有哪些变化？",
+          "title": "紧急拨付1.4亿元支持甘肃宁夏救灾",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%B4%A7%E6%80%A5%E6%8B%A8%E4%BB%981.4%E4%BA%BF%E5%85%83%E6%94%AF%E6%8C%81%E7%94%98%E8%82%83%E5%AE%81%E5%A4%8F%E6%95%91%E7%81%BE"
+        },
+        {
+          "title": "习近平对甘肃5.8级地震作重要指示",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%AF%B9%E7%94%98%E8%82%835.8%E7%BA%A7%E5%9C%B0%E9%9C%87%E4%BD%9C%E9%87%8D%E8%A6%81%E6%8C%87%E7%A4%BA&sa=fyb_news"
+        },
+        {
+          "title": "甘肃5.8级地震为逆冲型破裂",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%94%98%E8%82%835.8%E7%BA%A7%E5%9C%B0%E9%9C%87%E4%B8%BA%E9%80%86%E5%86%B2%E5%9E%8B%E7%A0%B4%E8%A3%82&sa=fyb_news"
+        },
+        {
+          "title": "甘肃会宁 5.8 级地震已致 62 人遇难、百余人受伤，目前救援进展如何？还有哪些信息值得关注？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114450159992160268"
+          "url": "https://www.zhihu.com/question/2115708293750583412"
         },
         {
-          "title": "2027年你关心的都有安排",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=2027%E5%B9%B4%E4%BD%A0%E5%85%B3%E5%BF%83%E7%9A%84%E9%83%BD%E6%9C%89%E5%AE%89%E6%8E%92&rankType=1"
-        },
-        {
-          "title": "财政部：​优化财政金融协同促内需政策 - 证券日报",
-          "source": "社会学科/时政 / 要闻",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5CRzBqNlUwVlVNU3BlaENydzBVZjA0TTVYZHhuZ1hQQTF2cm1vMU9HYWlFdWhGb0dLR0p3QkRrNkxlSGlxXzA4T0VsbUxHZ2RoQWlZbURseXBkQ3dKYm9odW44S0NxazFnd2YwT2ltbEFCUjlhTk1iVmRB?oc=5"
-        },
-        {
-          "title": "点“经”之笔丨中央经济工作会议：五个不可忽略的深意",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261213A08HXF00"
+          "title": "甘肃会宁发生5.8级地震，中南大学、湖南大学等多所湖南高校发布紧急通知，为受灾学生发放临时困难补助。 截至17时20分，会宁5.8级地震已导致甘肃60人遇难，宁夏2人遇难。目前，灾区降雪天气仍在持续，部分路面结冰，气温偏低。抢险救灾工作正在",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1305101.html"
         }
       ],
       "insufficient": false,
       "tags": [
-        "宏观政策",
-        "促消费"
+        "地震",
+        "应急救援",
+        "救灾资金"
       ]
     },
     {
-      "topic": "OpenAI发布GPT-6.3 Astra并宣称攻克数学难题",
-      "category": "科技/AI",
-      "overview": "OpenAI发布GPT-6.3 Astra，解锁音频理解等能力；多篇报道称其证明升级版黎曼猜想、提出“算术张量几何”，MIT数学家火速核验，知乎与B站围绕“AI能否建立数学理论”热议。",
-      "why": "若数学成果经核验成立，将是AI参与基础科研的标志性事件，同时引发学术署名与可信度争议。",
-      "implication": "AI在科研中的角色从工具向“共同发现者”推进；成果真实性与同行评议结论现有材料不足，需核验原文。",
-      "next": "关注数学界正式评审结论及OpenAI论文细节披露。",
+      "topic": "2027年起部分应税消费品消费税征收环节后移，涉及小汽车、珠宝玉石",
+      "category": "财经/市场",
+      "overview": "我国自2027年起调整部分消费税，将部分应税消费品征收环节后移，涵盖小汽车、珠宝玉石等品目。",
+      "why": "消费税征收环节调整影响地方财政收入分配与相关行业定价、渠道结构。",
+      "implication": "征收环节后移可能改变生产地与消费地之间的税收归属，并对汽车、珠宝等品类的终端价格与经销模式产生传导；具体影响幅度现有材料不足，需核验原文。",
+      "next": "关注财政部配套细则、具体品目清单与税率安排，以及地方财政与行业企业的应对。",
       "sources": [
         {
-          "title": "如何评价 OpenAI 提出「算术张量几何」，解决了包括 ABC 、 ERH 、沙努尔猜想等一众难题？",
+          "title": "明年起部分应税消费品征收环节后移",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E6%98%8E%E5%B9%B4%E8%B5%B7%E9%83%A8%E5%88%86%E5%BA%94%E7%A8%8E%E6%B6%88%E8%B4%B9%E5%93%81%E5%BE%81%E6%94%B6%E7%8E%AF%E8%8A%82%E5%90%8E%E7%A7%BB"
+        },
+        {
+          "title": "明年起部分消费税调整 涉及小汽车",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%98%8E%E5%B9%B4%E8%B5%B7%E9%83%A8%E5%88%86%E6%B6%88%E8%B4%B9%E7%A8%8E%E8%B0%83%E6%95%B4+%E6%B6%89%E5%8F%8A%E5%B0%8F%E6%B1%BD%E8%BD%A6&sa=fyb_news"
+        },
+        {
+          "title": "明年起消费税部分应税消费品征收环节后移，涵盖小汽车、珠宝玉石等品目，哪些信息值得关注？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2115281658421298540"
+          "url": "https://www.zhihu.com/question/2115841419592180054"
         },
         {
-          "title": "升级版黎曼猜想被AI证明！OpenAI连甩12篇论文攻向数学圣杯，MIT数学家火速核验",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4109996474893827"
+          "title": "我国2027年起调整部分消费税",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%88%91%E5%9B%BD2027%E5%B9%B4%E8%B5%B7%E8%B0%83%E6%95%B4%E9%83%A8%E5%88%86%E6%B6%88%E8%B4%B9%E7%A8%8E&rankType=1"
         },
         {
-          "title": "OpenAI震撼首发！AI开始创造人类读不懂的数学理论了",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4110135068083969"
-        },
+          "title": "明年起部分消费税调整",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E6%98%8E%E5%B9%B4%E8%B5%B7%E9%83%A8%E5%88%86%E6%B6%88%E8%B4%B9%E7%A8%8E%E8%B0%83%E6%95%B4"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "消费税",
+        "财税改革",
+        "汽车"
+      ]
+    },
+    {
+      "topic": "习近平会见德国总理默茨，强调全球治理要谋公义而非做交易",
+      "category": "国际/时政",
+      "overview": "习近平会见德国总理默茨，提出全球治理要谋公义而不是做交易；同期G20峰会在迈阿密举行，高市早苗抵达迈阿密现场冷清无红毯。",
+      "why": "中德高层互动与G20议程是观察大国外交与全球治理走向的关键窗口。",
+      "implication": "在中美欧关系与全球治理分歧背景下，中德沟通释放稳定预期信号；G20相关议题与各方表态将影响后续国际协调节奏。",
+      "next": "关注中德会谈成果文件、G20峰会联合声明与各方双边会晤安排。",
+      "sources": [
         {
-          "title": "GPT-6.3 Astra",
-          "source": "Product Hunt",
-          "url": "https://www.producthunt.com/products/openai",
+          "title": "习近平会见德国总理默茨",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E4%BC%9A%E8%A7%81%E5%BE%B7%E5%9B%BD%E6%80%BB%E7%90%86%E9%BB%98%E8%8C%A8&sa=fyb_news",
           "original": {
-            "title": "炸场！OpenAI发布新款人工智能模型GPT-6.3 Astra - 新浪网",
-            "source": "自然学科/AI / 人工智能",
-            "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8yWVAzNjg1OERpRmdyeVdDM3hIemkxQVV4MnBtSy1rclp0bWdDQlp2bGFEZXItNXh6X3NVYldDZ1MwS3pJVU1xWVM3c3REUkpLZ01kb1JrTFY0cHl5V3Y0amtaOWJiQUdqTkNqM0RlR0lrc3RaekpGdnA2WXBUZw?oc=5"
+            "title": "习近平会见德国总理默茨：全球治理要谋公义而不是做交易 - 财新",
+            "source": "社会学科/宏观 / 市场",
+            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB6alh3ZHQzNW5FN2RweVZoSmh6VTIwUVpkdVpMdk9jelJxOGFHSGgyeXlyd0F6dlY3SWhncXN4NG1yV2g2NlI4RXdza3g3YkhTeUVCNnVWUVhYa2Jja2lIMEFLdHRKV2hVWEE?oc=5"
           }
         },
         {
-          "title": "数学家如何应对AI发明新工具",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E6%95%B0%E5%AD%A6%E5%AE%B6%E5%A6%82%E4%BD%95%E5%BA%94%E5%AF%B9AI%E5%8F%91%E6%98%8E%E6%96%B0%E5%B7%A5%E5%85%B7"
+          "title": "习近平会见德国总理默茨",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261214A06XUM00",
+          "original": {
+            "title": "习近平会见德国总理默茨：全球治理要谋公义而不是做交易 - 财新",
+            "source": "社会学科/宏观 / 市场",
+            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB6alh3ZHQzNW5FN2RweVZoSmh6VTIwUVpkdVpMdk9jelJxOGFHSGgyeXlyd0F6dlY3SWhncXN4NG1yV2g2NlI4RXdza3g3YkhTeUVCNnVWUVhYa2Jja2lIMEFLdHRKV2hVWEE?oc=5"
+          }
+        },
+        {
+          "title": "一图了解G20",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%80%E5%9B%BE%E4%BA%86%E8%A7%A3G20&sa=fyb_news"
+        },
+        {
+          "title": "高市早苗抵达迈阿密现场冷清无红毯",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7718194579895386148/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718194579895386148%22%2C%22hot_board_impr_id%22%3A%222026121418540591174A89E1D06A028B7C%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E6%8A%B5%E8%BE%BE%E8%BF%88%E9%98%BF%E5%AF%86%E7%8E%B0%E5%9C%BA%E5%86%B7%E6%B8%85%E6%97%A0%E7%BA%A2%E6%AF%AF%22%7D&rank=&style_id=40132&topic_id=7718194579895386148"
+        },
+        {
+          "title": "迈阿密静待G20峰会时刻",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261213A085JM00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中德关系",
+        "G20",
+        "大国外交"
+      ]
+    },
+    {
+      "topic": "中央经济工作会议精神详解：稳资本市场制度化、稳就业与提高养老金",
+      "category": "财经/市场",
+      "overview": "中央财办有关负责同志详解2026年中央经济工作会议精神；证监会提出加力发挥“国家队”稳市作用，稳资本市场部署转向制度化；同时提出提高养老金并向待遇较低群体倾斜、读懂“稳就业”民生信号。",
+      "why": "会议定调决定明年宏观政策取向，稳市与民生保障是市场与居民最直接关切。",
+      "implication": "稳市机制制度化或削平极端下跌情形，养老金倾斜与稳就业部署指向民生兜底；具体政策力度与时间表现有材料不足，需核验原文。",
+      "next": "关注各部委配套政策落地、养老金调整方案与稳就业具体举措。",
+      "sources": [
+        {
+          "title": "中央财办有关负责同志详解2026年中央经济工作会议精神",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261214A0DCUB00"
+        },
+        {
+          "title": "提高养老金 向待遇较低群体倾斜",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91+%E5%90%91%E5%BE%85%E9%81%87%E8%BE%83%E4%BD%8E%E7%BE%A4%E4%BD%93%E5%80%BE%E6%96%9C&sa=fyb_news"
+        },
+        {
+          "title": "读懂“稳就业”释放的民生信号",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%AF%BB%E6%87%82%E2%80%9C%E7%A8%B3%E5%B0%B1%E4%B8%9A%E2%80%9D%E9%87%8A%E6%94%BE%E7%9A%84%E6%B0%91%E7%94%9F%E4%BF%A1%E5%8F%B7&rankType=1"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中央经济工作会议",
+        "资本市场",
+        "养老金"
+      ]
+    },
+    {
+      "topic": "AI大模型密集迭代：GPT-6.3 Astra发布并引发行业震动",
+      "category": "科技/AI",
+      "overview": "GPT-6.3 Astra发布，解锁音频理解并支持长任务模式，多篇实测称成本大幅下降、效率提升；同时OpenAI据悉计划最早于2027年初IPO，谷歌官宣TensorFlow不再增加新功能。",
+      "why": "前沿模型能力与成本变化直接重塑开发者工具链与行业竞争格局。",
+      "implication": "模型成本下降与长任务能力提升可能加速AI应用商业化，也加剧国产模型排名与生态竞争压力；具体性能与成本数据来自多方转述，需核验原文。",
+      "next": "关注GPT-6.3 Astra的官方评测、定价与开发者采用情况，以及国产模型的应对。",
+      "sources": [
+        {
+          "title": "GPT-6.3 冲击波，又让这几个行业开始震颤了",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4111505496770309"
+        },
+        {
+          "title": "20min做出网页版“王者荣耀”，GPT-6.3这次是真藏不住了",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4110418052798080"
+        },
+        {
+          "title": "为什么全网都在刷 GPT-6.3 Astra？3 倍额度、成本降九成，我拿 Codex 实测了 4 场硬仗！",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7717966830875017266"
+        },
+        {
+          "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375291"
+        },
+        {
+          "title": "GPT-6.3 Astra 长任务模式默认关着：Codex 里 3 步打开 Persistent，附 3 倍用量对照和模式选择表｜AI开发者日报 第40期",
+          "source": "CSDN博客",
+          "url": "https://blog.csdn.net/2501_91976946/article/details/172319904"
+        },
+        {
+          "title": "8点1氪丨OpenAI据悉计划最早于2027年初IPO；奥迪A6L跌至26万；苹果首款产品Apple-1电脑将被拍卖，由乔布斯亲笔编号",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4111312497690112"
         }
       ],
       "insufficient": false,
       "tags": [
         "大模型",
-        "AI科研"
+        "OpenAI",
+        "开发者生态"
       ]
     },
     {
-      "topic": "医保不再为价高药多付费",
-      "category": "健康/科学",
-      "overview": "百度热搜显示“医保不再为价高药多付费”，同期快手热榜回顾“28年前的今天中国人有了医保”。",
-      "why": "医保支付规则调整直接关系药品定价、创新药准入与患者负担。",
-      "implication": "高价药支付空间或收窄，药企定价策略面临调整；具体政策口径与实施范围现有材料不足，需核验原文。",
-      "next": "关注医保局正式文件及对创新药目录的影响。",
-      "sources": [
-        {
-          "title": "医保不再为价高药多付费",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%8C%BB%E4%BF%9D%E4%B8%8D%E5%86%8D%E4%B8%BA%E4%BB%B7%E9%AB%98%E8%8D%AF%E5%A4%9A%E4%BB%98%E8%B4%B9&sa=fyb_news"
-        },
-        {
-          "title": "28年前的今天中国人有了医保",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=28%E5%B9%B4%E5%89%8D%E7%9A%84%E4%BB%8A%E5%A4%A9%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%9C%89%E4%BA%86%E5%8C%BB%E4%BF%9D&rankType=1"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "医保",
-        "医药政策"
-      ]
-    },
-    {
-      "topic": "华为终端预警明后年可能遇到困难",
+      "topic": "豆包手机系统级智能体服务下线，AI手机助手监管趋严",
       "category": "科技/AI",
-      "overview": "徐直军表示华为终端明后年可能遇到暂时困难；同期极客公园称华为2026营收望超万亿、昇腾发货破百万。",
-      "why": "终端业务是华为消费者侧核心，管理层公开预警具有风向标意义。",
-      "implication": "或与芯片供应、生态迁移节奏相关，具体原因材料未展开，需核验原文；对产业链预期形成扰动。",
-      "next": "关注华为后续产品发布节奏与供应链动向。",
+      "overview": "豆包手机系统级智能体服务官宣今晚下线，涉及努比亚M153及NaviX Ultra等机型，报道称工信部曾发相关规定。",
+      "why": "系统级AI智能体涉及权限与合规边界，是AI手机落地的关键变量。",
+      "implication": "头部AI助手功能收缩可能影响AI手机卖点与用户体验，也提示智能体调用系统权限面临监管约束；具体监管条款现有材料不足，需核验原文。",
+      "next": "关注官方下线说明、监管规定细节及厂商后续替代方案。",
       "sources": [
         {
-          "title": "徐直军表示华为终端明后年可能遇到困难，背后的原因是什么？将如何应对？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2115366102150681869"
-        },
-        {
-          "title": "徐直军：明后年华为终端可能遇到暂时困难",
+          "title": "豆包手机系统级智能体服务官宣今晚下线，努比亚 M153 及 NaviX Ultra 两款机型受影响",
           "source": "IT之家",
-          "url": "https://m.ithome.com/html/1041066.htm"
+          "url": "https://m.ithome.com/html/1041389.htm",
+          "original": {
+            "title": "豆包手机助手将于今晚22时下线系统级智能体服务（含图形界面智能体等功能），涉及机型努比亚M153 - 中国基金报",
+            "source": "自然学科/手机 / 电脑 / 硬件",
+            "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5BcWRlSF9wRHgtRFpvMEd4U1JRTWh5S0hHN1FZY0thRTdsdkgtYmtqZDF1RzVMcllUZXFESDFMQ3VfbjJHMHFoa1Yta1VlMVRjUktOMGdUcVlfM2lpOHNybmRrYjl3eDVsR2hNSDFzQXBOSG96OGQ0NUt3?oc=5"
+          }
         },
         {
-          "title": "华为：2026 营收望超万亿，昇腾发货破百万；比尔·盖茨：黄仁勋并非无可替代；国际汽联：F1 需要中国车队，已有多家意向",
+          "title": "豆包手机，没能扛过 2026",
           "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375295"
+          "url": "https://www.geekpark.net/news/375362"
         }
       ],
       "insufficient": false,
       "tags": [
-        "华为",
-        "终端业务"
+        "AI手机",
+        "智能体",
+        "监管"
       ]
     },
     {
-      "topic": "8省区部分地区大到暴雪与寒潮天气",
-      "category": "社会/民生",
-      "overview": "百度热搜显示8省区部分地区有大到暴雪，多地出现降雪相关话题，如北京初雪、堆雪人上央视。",
-      "why": "大范围暴雪直接影响交通出行、农业生产与能源保供。",
-      "implication": "需关注道路结冰与供暖压力；具体影响范围与灾情现有材料不足，需核验原文。",
-      "next": "关注气象部门后续预警等级与交通管制信息。",
-      "sources": [
-        {
-          "title": "8省区部分地区有大到暴雪",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=8%E7%9C%81%E5%8C%BA%E9%83%A8%E5%88%86%E5%9C%B0%E5%8C%BA%E6%9C%89%E5%A4%A7%E5%88%B0%E6%9A%B4%E9%9B%AA&sa=fyb_news"
-        },
-        {
-          "title": "吧友堆的雪人上央视了",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374327&topic_name=%E5%90%A7%E5%8F%8B%E5%A0%86%E7%9A%84%E9%9B%AA%E4%BA%BA%E4%B8%8A%E5%A4%AE%E8%A7%86%E4%BA%86"
-        },
-        {
-          "title": "北京初雪后的家",
-          "source": "豆瓣小组热议",
-          "url": "https://www.douban.com/group/topic/508312968/?_spm_id=NDY2NzIxOA"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "极端天气",
-        "民生"
-      ]
-    },
-    {
-      "topic": "孙颖莎WTT总决赛女单夺冠",
-      "category": "文娱/体育",
-      "overview": "孙颖莎在WTT总决赛女单决赛4比3战胜王艺迪，第四次斩获女单冠军，并加冕双冠；此前半决赛4比1晋级。",
-      "why": "国乒核心赛事跨热搜、抖音、B站、腾讯多平台高热，关注度居体育类首位。",
-      "implication": "巩固其女单竞争地位，也为后续大赛阵容讨论提供话题。",
-      "next": "关注后续国际赛事赛程与选手状态。",
-      "sources": [
-        {
-          "title": "孙颖莎4比3王艺迪夺得女单冠军",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%AD%99%E9%A2%96%E8%8E%8E4%E6%AF%943%E7%8E%8B%E8%89%BA%E8%BF%AA%E5%A4%BA%E5%BE%97%E5%A5%B3%E5%8D%95%E5%86%A0%E5%86%9B&sa=fyb_news"
-        },
-        {
-          "title": "WTT总决赛：孙颖莎加冕2冠！决赛4-3胜王艺迪 第4次斩获女单冠军",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261213A0C78T00"
-        },
-        {
-          "title": "孙颖莎夺WTT女单冠军",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E5%AD%99%E9%A2%96%E8%8E%8E%E5%A4%BAWTT%E5%A5%B3%E5%8D%95%E5%86%A0%E5%86%9B"
-        },
-        {
-          "title": "孙颖莎原地起飞，孙颖莎4比1桥本帆乃香晋级总决赛女单四强，赛后邱指笑着听莎莎复盘！#香港总决赛",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7718308756585690963"
-        },
-        {
-          "title": "孙颖莎发言快哭了！郭焱精准点评莎莎无解原因，王艺迪输得不冤",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LE2RJ4AN05563FP5.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "乒乓球",
-        "WTT"
-      ]
-    },
-    {
-      "topic": "豪车集体大降价，奥迪A6L降至26万",
+      "topic": "贾跃亭宣布法拉第未来退出整车制造，多家跨界车企退场",
       "category": "财经/市场",
-      "overview": "热搜显示奥迪A6L降至26万，今日头条同步出现“豪车集体大降价”。",
-      "why": "豪华品牌价格下探反映车市竞争与库存压力，影响消费者购车预期。",
-      "implication": "或加剧价格战并向二手残值传导；降价原因与持续性现有材料不足，需核验原文。",
-      "next": "关注终端成交价与车企促销政策变化。",
+      "overview": "法拉第未来正式宣布退出整车制造，贾跃亭称辜负投资人信任，12年烧掉约40亿美元；同时热搜出现多家跨界车企退出造车。",
+      "why": "造车高投入与激烈竞争下，跨界玩家退出反映行业出清加速。",
+      "implication": "贾跃亭称AI递归时代未来三年95%车企可能消失，属其个人判断，需谨慎看待；行业资源或进一步向头部集中。",
+      "next": "关注法拉第未来转型方向、员工与债权人安排，以及其他跨界车企的退出进展。",
       "sources": [
         {
-          "title": "奥迪A6L降至26万",
+          "title": "多家跨界车企退出造车",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%A5%A5%E8%BF%AAA6L%E9%99%8D%E8%87%B326%E4%B8%87"
+          "url": "https://s.weibo.com/weibo?q=%E5%A4%9A%E5%AE%B6%E8%B7%A8%E7%95%8C%E8%BD%A6%E4%BC%81%E9%80%80%E5%87%BA%E9%80%A0%E8%BD%A6"
         },
         {
-          "title": "豪车集体大降价",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718251236203266598/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718251236203266598%22%2C%22hot_board_impr_id%22%3A%2220261214032043A3E68AA5DA63A469E5D6%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%B1%AA%E8%BD%A6%E9%9B%86%E4%BD%93%E5%A4%A7%E9%99%8D%E4%BB%B7%22%7D&rank=&style_id=40132&topic_id=7718251236203266598"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "汽车",
-        "价格战"
-      ]
-    },
-    {
-      "topic": "中国航展珠海闭幕签约约2980亿元",
-      "category": "军事/安全",
-      "overview": "腾讯新闻热搜显示中国航展在珠海闭幕，签订总值约2980亿元合作协议；同期杨利伟称关键性技术已突破，2030年前将看到中国航天员登月。",
-      "why": "航展订单与载人登月表态共同体现航空航天产业与能力建设进展。",
-      "implication": "对航空产业链订单预期形成支撑；签约结构细节现有材料不足，需核验原文。",
-      "next": "关注订单落地节奏与登月任务节点公布。",
-      "sources": [
-        {
-          "title": "中国航展在珠海闭幕，签订总值约2980亿元合作协议",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261213A0BNRK00"
+          "title": "贾跃亭首次完整解释放弃造车原因 离开北京赴美近10年",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LE4FIPN20534A4SC.html"
         },
         {
-          "title": "杨利伟：关键性技术已突破，在2030年前，一定会看到我国航天员在月球上的身姿",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261212A0BESK00"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "航空航天",
-        "航展"
-      ]
-    },
-    {
-      "topic": "AI热潮推高多国电脑价格",
-      "category": "科技/AI",
-      "overview": "数据显示截至11月美国电脑价格同比上涨10.5%，欧元区超13%，加拿大10.8%，英国近8%；B站热榜出现“机构预测内存下跌66%”。",
-      "why": "AI算力需求正传导至消费硬件价格，与内存走势形成反差，影响换机成本。",
-      "implication": "短期PC整机价格承压，存储周期走向存在分歧；预测依据现有材料不足，需核验原文。",
-      "next": "关注内存现货价格与整机厂商调价动作。",
-      "sources": [
-        {
-          "title": "人工智能热潮推动多国电脑价格创纪录上涨。 数据显示，截至11月，美国电脑价格同比上涨10.5％；截至10月，欧元区电脑价格同比上涨超过13％，加拿大上涨10.8％，英国上涨近8％。尽管各个国家和地区统计机构对“电脑”的界定不尽相同，但相关涨",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1304882.html"
-        },
-        {
-          "title": "机构预测内存下跌66%",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E6%9C%BA%E6%9E%84%E9%A2%84%E6%B5%8B%E5%86%85%E5%AD%98%E4%B8%8B%E8%B7%8C66%25"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "硬件",
-        "存储价格"
-      ]
-    },
-    {
-      "topic": "微软呼吁AI监管立法与密码学者联名信",
-      "category": "科技/AI",
-      "overview": "微软总裁史密斯呼吁新一届国会加快AI监管立法；200多名密码学者联名要求OpenAI与Anthropic放开密码研究。",
-      "why": "AI治理与安全研究开放度正成为产业与学界博弈焦点。",
-      "implication": "监管趋严与安全研究受限可能同时影响模型能力迭代与外部审计；立法进展现有材料不足，需核验原文。",
-      "next": "关注美国国会AI立法动向及企业回应。",
-      "sources": [
-        {
-          "title": "微软总裁呼吁国会加快推进人工智能监管立法。 微软总裁布拉德·史密斯呼吁即将由民主党主导的新一届国会加快人工智能监管步伐，表示需要法律约束，让美国民众相信人工智能能够造福社会。史密斯说：“我们正遭遇多重危机叠加。”网络攻击层出不穷，“普通正规",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1304888.html"
-        },
-        {
-          "title": "200多名密码学者发联名信，要求OpenAI与Anthropic放开密码研究",
+          "title": "贾跃亭：告别造车，辜负了投资人信任",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4110345211397635"
+          "url": "https://www.36kr.com/p/4111423126357510"
         },
         {
-          "title": "200多名密码学者发联名信，要求OpenAI与Anthropic放开密码研究",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4110345211397635"
+          "title": "贾跃亭造车梦碎：法拉第未来 12 年烧 40 亿美元，正式宣布退出整车制造",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041300.htm"
+        },
+        {
+          "title": "法拉第未来宣布退出整车制造业务！贾跃亭：辜负投资人信任，AI 递归时代重新出发",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041334.htm"
+        },
+        {
+          "title": "贾跃亭解释为何放弃造车：AI 递归时代让传统巨头、公司失去竞争优势，未来三年 95% 车企可能都会消失",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041361.htm"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI治理",
-        "安全研究"
+        "新能源汽车",
+        "企业退出",
+        "贾跃亭"
+      ]
+    },
+    {
+      "topic": "AI智能体安全与治理受关注：HDCP破解、Anthropic全球调查",
+      "category": "科技/AI",
+      "overview": "有研究称AI agent利用303台显示器密钥破解HDMI的HDCP 2.x加密；Anthropic调查全球近50万人，询问工作、友情和艺术中哪些不愿交给AI；另有安全公司发现用俄罗斯方块等游戏可拖住前沿AI Agent攻击。",
+      "why": "智能体能力扩张同时带来安全漏洞与公众信任问题，是AI治理核心议题。",
+      "implication": "AI安全事件与公众态度调查共同指向能力与风险并行的阶段，企业需在部署智能体时加强权限与滥用防护；相关技术细节需核验原文。",
+      "next": "关注HDCP破解的厂商回应与修复、AI Agent安全防护方案及监管动向。",
+      "sources": [
+        {
+          "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+          "source": "Hacker News",
+          "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/"
+        },
+        {
+          "title": "Anthropic调查全球近50万人：工作、友情和艺术，哪些不想交给AI？",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4111538234344963"
+        },
+        {
+          "title": "Anthropic调查全球近50万人：工作、友情和艺术，哪些不想交给AI？",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4111538234344963"
+        },
+        {
+          "title": "怎么看安全公司发现，用俄罗斯方块等游戏就能拖住前沿 AI Agent 的攻击，甚至耗尽算力？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2115751957419792180"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI安全",
+        "智能体",
+        "公众态度"
+      ]
+    },
+    {
+      "topic": "伊朗局势与霍尔木兹海峡油轮触雷，国际油价与黄金波动",
+      "category": "国际/时政",
+      "overview": "伊朗军队称第四艘油轮在霍尔木兹海峡以东限制区域触雷起火；特朗普强硬表态重启对伊军事攻势，黄金跳水失守3700。",
+      "why": "霍尔木兹海峡是全球能源运输要道，冲突升级直接影响油价与避险资产。",
+      "implication": "油轮连续触雷与军事表态叠加，可能推升能源与航运风险溢价；对通胀与央行政策的传导需持续观察。",
+      "next": "关注海峡通行状况、油价与金价走势及各方军事与外交表态。",
+      "sources": [
+        {
+          "title": "伊朗军队称第四艘油轮在霍尔木兹海峡以东起火。 当地时间14日，伊朗军队表示，数小时前，第四艘油轮在霍尔木兹海峡以东的限制区域内航行时，触雷起火并被迫停航。此前伊朗军方表示，当天稍早前，有三艘油轮在霍尔木兹海峡以东海域触雷起火。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1305110.html"
+        },
+        {
+          "title": "特朗普强硬表态重启对伊军事攻势！黄金跳水失守3700，本周要盯紧这一报告 - FX168财经",
+          "source": "社会学科/国际冲突 / 地缘 / 国防",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9XOWVlLUhaLXpldUtLc1drQVdRWlJCYnNzQjJsc1BEYVJoSDRRZFNUTmZCMTJxMzNVeWd6ZTFfcmpQM1R3enp3M0FrQWpjWnNTUmU1UGF0RHh1bENMY2FOV0hXaXR2QzJNRW9JdQ?oc=5"
+        },
+        {
+          "title": "伊朗战争加剧武器需求，印度寻求在海湾武器市场扮演更大角色 - Al-Monitor",
+          "source": "社会学科/国际冲突 / 地缘 / 国防",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOY3UyYnlVYkJYVlhGXzIzZEc5bGdrS0MwZjlDQnE3M0JNYjVxdWpLbDlzU0tZbVBxdndxbTJmakZOaXhScEk1RDRDa2V3YmN5WGdiT1RCOXBpWEhNajFkS3MwOVRQelZpOE5WMHFVMTllODBwM3Bqdms3T2ctLVFhak0yQ2prUTMzdlBvcTg3SEpObUVnQjNfUmE0bFRuN3NWWDVud3RDTTF0MHM3TzFTSlpac0VLczBpTFBtVXNibGRMX0Jnamd0eG5BNF8?oc=5"
+        },
+        {
+          "title": "伊朗战争通胀压顶，英国央行周四或再加息，终点是4.25%还是4.75%_外汇动态报道 - 汇通财经",
+          "source": "社会学科/国际冲突 / 地缘 / 国防",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvbnJicnM2dE9ySzVwMlh5VXZfWkFjbDZLY1hzN0w5ZXlsRWw3aG03ZGV6Y3ltNTBaSUtIT2tLbENaREk1Q25STFQ1NXZubkxZMl9EUVAtcVhhdw?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "伊朗",
+        "霍尔木兹海峡",
+        "能源"
+      ]
+    },
+    {
+      "topic": "中国成功发射卫星互联网低轨31组卫星，珠海航展成绩单2980亿元",
+      "category": "科技/AI",
+      "overview": "我国成功发射卫星互联网低轨31组卫星；“深海勇士”号完成第1000次下潜；珠海航展交出2980亿元成绩单。",
+      "why": "卫星互联网与深海装备体现航天与海洋科技进展，航展成绩单反映产业订单与市场信心。",
+      "implication": "低轨卫星组网持续推进将影响通信与商业航天格局；航展订单规模为航空产业链提供需求信号，具体构成需核验原文。",
+      "next": "关注卫星组网进度、商业航天发射节奏与航展订单落地情况。",
+      "sources": [
+        {
+          "title": "我国成功发射卫星互联网低轨31组卫星",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261214A0DEJP00",
+          "original": {
+            "title": "现场视频！中国成功发射卫星互联网低轨31组卫星-中新网视频 - 中国新闻网",
+            "source": "自然学科/计算机 / 互联网 / 软件",
+            "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5LT2pibExGMGhKczl0UUdkc1MxNVIxOUpYUEhhSTNhSTlZRXFjeThIMHp5UzNGdFcyYnJXUHNtQXJ0OHhmNkhPT2RPOGZjSldfZVcxRmNvZGdpRHpuTGg2WmZFRm1LV0NRVWFkNVJ4YlRWenEtdkR2ZU4xb3NwQQ?oc=5"
+          }
+        },
+        {
+          "title": "“深海勇士”号已完成第1000次下潜",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261214A0BVEN00"
+        },
+        {
+          "title": "珠海航展2980亿元成绩单意味着什么",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7719077624978345498/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719077624978345498%22%2C%22hot_board_impr_id%22%3A%222026121418540591174A89E1D06A028B7C%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%8F%A0%E6%B5%B7%E8%88%AA%E5%B1%952980%E4%BA%BF%E5%85%83%E6%88%90%E7%BB%A9%E5%8D%95%E6%84%8F%E5%91%B3%E7%9D%80%E4%BB%80%E4%B9%88%22%7D&rank=&style_id=40132&topic_id=7719077624978345498"
+        },
+        {
+          "title": "帧藏盛会，回顾第十六届中国航展",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261214A0DGSC00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "卫星互联网",
+        "商业航天",
+        "深海装备"
+      ]
+    },
+    {
+      "topic": "AI重构抗体药研发获融资，AI辅助医疗与科研应用扩展",
+      "category": "健康/科学",
+      "overview": "同源康生物以AI重构抗体药研发完成超亿元融资；默达生物完成超8000万元A2轮融资；陈昶教授团队综述人工智能辅助肺癌临床决策支持系统；另有AI仅14次实验找到存储材料配方。",
+      "why": "AI在药物研发与临床决策的落地，关系医疗效率与研发成本。",
+      "implication": "资本持续流入AI制药与生物医药，AI辅助诊疗研究推进但临床验证仍需时间；融资与实验数据需核验原文。",
+      "next": "关注相关企业临床进展、AI辅助诊疗系统的审批与医院落地。",
+      "sources": [
+        {
+          "title": "AI 重构抗体药研发，同源康生物完成超亿元融资-36氪 - 36Kr",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1FdGZBWG1iTnZDbVFqYnRDZk9hdXN3QkxYN3JNazFMX2Z2Zmp2RlBILTljUExpZEZaM01kT1E3aUFMc19jaHR4NERnbHJNcXBj?oc=5"
+        },
+        {
+          "title": "AI 重构抗体药研发，同源康生物完成超亿元融资-36氪 - 36Kr",
+          "source": "自然学科/生物 / 生命科学",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1FdGZBWG1iTnZDbVFqYnRDZk9hdXN3QkxYN3JNazFMX2Z2Zmp2RlBILTljUExpZEZaM01kT1E3aUFMc19jaHR4NERnbHJNcXBj?oc=5"
+        },
+        {
+          "title": "默达生物完成超8000万元A2轮融资，口服LDH抑制剂预计2027年启动临床 - rceo.cn",
+          "source": "自然学科/生物 / 生命科学",
+          "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1hYzhHTVVSRXozZ2F0cXJVZTZNNkpfbTJhYWlUaUl4NFk1TDU3WDNBc0VwLU0xeGxRZEgtMVgyVQ?oc=5"
+        },
+        {
+          "title": "陈昶教授团队：人工智能辅助肺癌临床决策支持系统的研究现状与展望 - 肿瘤界",
+          "source": "自然学科/药物 / 药理 / 医疗",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE92OEFGTzNfQ2JoYTRvMWZHcGwzdnhtV0N2aTNLNmxmWFpTLWxYTGl3ZmFxdDVOLVJOSl92RVdRRUcyN003eldOQ3NHaGJqOWd3aFd1NzhtamlEaXNqTUx5dzVjVDNjYXFCZFIxWkZ3?oc=5"
+        },
+        {
+          "title": "AI成功找到有潜力的存储材料配方，仅14次实验就确认了关键指标 - 麻省理工科技评论",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9obDFSNURwdkpWckJhbTVuRjhKZ3ZIcFFaa3YzbEE5ci1yVmVYR3ZweEdlbUVfQV9jR2lUODIyemEzZnNEcU9WQ2ZNbFRoOGFSODRNMEpjNA?oc=5"
+        },
+        {
+          "title": "AI成功找到有潜力的存储材料配方，仅14次实验就确认了关键指标 - 麻省理工科技评论",
+          "source": "自然学科/化学 / 材料",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9obDFSNURwdkpWckJhbTVuRjhKZ3ZIcFFaa3YzbEE5ci1yVmVYR3ZweEdlbUVfQV9jR2lUODIyemEzZnNEcU9WQ2ZNbFRoOGFSODRNMEpjNA?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI制药",
+        "医疗AI",
+        "融资"
+      ]
+    },
+    {
+      "topic": "社会民生与法治热点：西安小学家长群驱逐转校生案、院士简历撤下、剧组伪造公章",
+      "category": "社会/民生",
+      "overview": "西安一小学家长群接龙驱逐9岁转校生，校方被判存在过错；中科院官网撤下陈学思、徐红星两名院士简历；《狂徒末路》剧组被指伪造公章调用警力，成都公安介入调查。",
+      "why": "涉及教育公平、学术治理与公共权力滥用等公共议题，社会关注度高。",
+      "implication": "相关事件推动对校园管理、院士管理与剧组合规的讨论，后续处理结果将影响公众对制度执行的预期；细节以官方通报为准。",
+      "next": "关注校方与教育部门回应、中科院说明及公安调查进展。",
+      "sources": [
+        {
+          "title": "西安一小学家长群接龙驱逐 9 岁转校生，校方被判存在过错，为何会演变至此？哪些环节本可避免矛盾升级？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2115590852017927909"
+        },
+        {
+          "title": "如何看待中科院官网撤下陈学思、徐红星两名院士的简历？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2115526323699453975"
+        },
+        {
+          "title": "《狂徒末路》剧组伪造公章调用警力，第一出品方为假国企，成都公安已介入调查，涉事各方将承担哪些责任？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2115392452337202821"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "教育公平",
+        "学术治理",
+        "法治"
       ]
     }
   ],
   "date": "2026-12-14",
-  "updatedAt": "2026-12-13T19:21:53.088Z",
-  "fingerprint": "c27b455c4057d9fd",
+  "updatedAt": "2026-12-14T10:55:12.403Z",
+  "fingerprint": "af3047b2ad7df9bc",
   "stale": false
 }
