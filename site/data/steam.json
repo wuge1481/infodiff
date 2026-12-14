@@ -1,14 +1,19 @@
 {
-  "updatedAt": "2026-12-14T13:04:34.757Z",
+  "updatedAt": "2026-12-14T13:10:41.034Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam多款游戏大幅打折",
+        "topic": "Steam 多款游戏限时特价",
         "category": "折扣",
-        "overview": "Steam特价活动中，ASTRONEER与Overcooked均降价90%，现价分别为¥10.8和¥6.8；Dying Light 2: Reloaded Edition同样降价90%，现价¥19.8。",
+        "overview": "Steam 多款游戏开启特价，其中 ASTRONEER、Overcooked、Dying Light 2: Reloaded Edition 均降价 90%，现价分别为 ¥10.8、¥6.8、¥19.8；Grand Theft Auto V 增强版降价 50%，现价 ¥74.5。",
         "sources": [
+          {
+            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/3240220/"
+          },
           {
             "title": "ASTRONEER 降价 90% 现价 ¥10.8 原价 ¥108",
             "source": "Steam 特价",
@@ -27,19 +32,14 @@
         ]
       },
       {
-        "topic": "Steam多款游戏半价促销",
+        "topic": "Hollow Knight 系列同步打折",
         "category": "折扣",
-        "overview": "Grand Theft Auto V 增强版与Hollow Knight均降价50%，现价分别为¥74.5和¥29；Mount & Blade II: Bannerlord降价60%，现价¥99.2。",
+        "overview": "Hollow Knight 降价 50%，现价 ¥29；Hollow Knight: Silksong 降价 25%，现价 ¥57。",
         "sources": [
           {
-            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
+            "title": "Hollow Knight: Silksong 降价 25% 现价 ¥57 原价 ¥76",
             "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
-          },
-          {
-            "title": "Mount & Blade II: Bannerlord 降价 60% 现价 ¥99.2 原价 ¥248",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/261550/"
+            "url": "https://store.steampowered.com/app/1030300/"
           },
           {
             "title": "Hollow Knight 降价 50% 现价 ¥29 原价 ¥58",
@@ -49,58 +49,21 @@
         ]
       },
       {
-        "topic": "Steam新品上架",
-        "category": "新品",
-        "overview": "Steam新品列表中，太空守卫者现价¥6，Secret of Circadia现价¥57；考试院：3厘米门缝降价40%，现价¥11.4。",
+        "topic": "Mount & Blade II: Bannerlord 特价",
+        "category": "折扣",
+        "overview": "Mount & Blade II: Bannerlord 降价 60%，现价 ¥99.2，原价 ¥248。",
         "sources": [
           {
-            "title": "太空守卫者 现价 ¥6",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/2382210/"
-          },
-          {
-            "title": "考试院：3厘米门缝 降价 40% 现价 ¥11.4 原价 ¥19",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5108090/"
-          },
-          {
-            "title": "Secret of Circadia 现价 ¥57",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/4683730/"
+            "title": "Mount & Blade II: Bannerlord 降价 60% 现价 ¥99.2 原价 ¥248",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/261550/"
           }
         ]
       },
       {
-        "topic": "Steam即将推出游戏",
-        "category": "新品",
-        "overview": "Steam即将推出列表包含Kingdom of Embers、Handymen Together、Siblings Rivalry等多款游戏，其中Crown Tactics降价20%，现价¥33.6。",
-        "sources": [
-          {
-            "title": "Kingdom of Embers",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5568180/"
-          },
-          {
-            "title": "Crown Tactics 降价 20% 现价 ¥33.6 原价 ¥42",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/4699370/"
-          },
-          {
-            "title": "Handymen Together",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/3860370/"
-          },
-          {
-            "title": "Siblings Rivalry",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5627370/"
-          }
-        ]
-      },
-      {
-        "topic": "Path of Exile 2上线后玩家数近百万",
+        "topic": "Path of Exile 2 1.0 上线后近百万玩家在线",
         "category": "动态",
-        "overview": "Path of Exile 2在1.0版本上线后，在线玩家数接近一百万。",
+        "overview": "Path of Exile 2 在 1.0 正式上线后，在线玩家数接近一百万。",
         "sources": [
           {
             "title": "Path of Exile 2 Sees Nearly a Million Players Online After 1.0 Launch",
@@ -110,14 +73,26 @@
         ]
       },
       {
-        "topic": "宏碁首款Predator游戏掌机日本上市",
+        "topic": "Sapphire 警告 AMD GPU 或将再次涨价",
         "category": "动态",
-        "overview": "宏碁首款Predator游戏掌机Atlas 8将于12月21日在日本上市。",
+        "overview": "Sapphire 似乎正在警告 PC 玩家，AMD GPU 可能迎来新一轮涨价。",
         "sources": [
           {
-            "title": "宏碁首款Predator游戏掌机Atlas 8将于12月21日在日本上市- 游戏主机 - cnBeta.COM",
+            "title": "Sapphire seems to be warning PC gamers of another incoming AMD GPU price hike",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5LMW9Ya2lVOVJBbVlVUVFNS1Z0VnFLQkY4WDJOWndtUzBNcm1BTVBIZW5TQXRxNTdSMDBvdThhVjIybXhIQWc3cERvZVdCdXBzM0FBb3Z3U2c1Wmxvd1I4YQ?oc=5"
+            "url": "https://www.pcgamer.com/hardware/graphics-cards/sapphire-seems-to-be-warning-pc-gamers-of-another-incoming-amd-gpu-price-hike/"
+          }
+        ]
+      },
+      {
+        "topic": "JH-7A Prototype 周年折扣",
+        "category": "折扣",
+        "overview": "JH-7A Prototype 为纪念 JH-7 首飞周年推出折扣。",
+        "sources": [
+          {
+            "title": "The JH-7A Prototype Discounted for the Anniversary of the JH-7’s First Flight!",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://store.steampowered.com/news/app/236390/view/681895385810077183"
           }
         ]
       }
@@ -482,11 +457,11 @@
       "name": "Crawlers",
       "appid": 5576930,
       "url": "https://store.steampowered.com/app/5576930/",
-      "discount": null,
-      "price": null,
-      "original": null,
+      "discount": 20,
+      "price": 28.39,
+      "original": 35.49,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5576930/e7b0a9e6dd8cc899502af1ca75260462a2b46052/capsule_616x353.jpg?t=1796943867"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5576930/e7b0a9e6dd8cc899502af1ca75260462a2b46052/capsule_616x353.jpg?t=1797253273"
     },
     {
       "name": "City Bus Manager - Tram Expansion",
@@ -496,7 +471,7 @@
       "price": 63,
       "original": 70,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5685220/3115b7d23add467e98d36b3bafb860fe890b2e36/capsule_616x353.jpg?t=1797253172"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5685220/3115b7d23add467e98d36b3bafb860fe890b2e36/capsule_616x353.jpg?t=1797253485"
     },
     {
       "name": "BIGGER BEASTS!",
@@ -530,6 +505,6 @@
     }
   ],
   "myGames": null,
-  "fp": "f23449f77f416481",
+  "fp": "c8d8e2b7fc9367f7",
   "note": ""
 }
