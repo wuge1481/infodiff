@@ -49,8 +49,10 @@ function storeItems(items, field, limit) {
 async function ownedGames(read, steamId) {
   if (!steamId) return null;
   try {
+    const apiKey = String(process.env.STEAM_API_KEY || "").trim();
+    const keyParam = apiKey ? `key=${encodeURIComponent(apiKey)}&` : "";
     const owned = await read(
-      `https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?steamid=${encodeURIComponent(steamId)}&include_appinfo=1&include_played_free_games=1&format=json`,
+      `https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?${keyParam}steamid=${encodeURIComponent(steamId)}&include_appinfo=1&include_played_free_games=1&format=json`,
       { timeoutMs: 30000 }
     );
     const list = owned?.response?.games;
