@@ -42,6 +42,7 @@ export const WEATHER_CODES = {
 };
 
 // ---- 新闻分类: 大类 → 子类 → 信源 ----
+// fallback 指定原站域名。直连不可用时只采纳来源域名一致的索引条目。
 // 信源两种写法:
 //   { name, url }                  直接 RSS
 //   { name, gnews: "关键词", hl, gl }  Google 新闻 RSS(稳定、自动聚合)
@@ -52,7 +53,10 @@ export const CATEGORIES = [
       {
         id: "ai", name: "AI / 人工智能",
         feeds: [
-          { name: "机器之心", url: "https://www.jiqizhixin.com/rss" },
+          { name: "OpenAI 发布", url: "https://openai.com/news/rss.xml" },
+          { name: "Hugging Face 博客", url: "https://huggingface.co/blog/feed.xml" },
+          { name: "MIT 人工智能", url: "https://news.mit.edu/rss/topic/artificial-intelligence2" },
+          { name: "机器之心", url: "https://www.jiqizhixin.com/rss", fallback: "jiqizhixin.com" },
           { name: "量子位", url: "https://www.qbitai.com/feed" },
           { name: "MIT 科技评论", url: "https://www.technologyreview.com/feed/" },
           { name: "谷歌新闻·AI", gnews: "人工智能 OR AI", hl: "zh-CN", gl: "CN" },
@@ -61,17 +65,30 @@ export const CATEGORIES = [
       {
         id: "cs", name: "计算机 / 互联网 / 软件",
         feeds: [
+          { name: "开源中国", url: "https://www.oschina.net/news/rss" },
+          { name: "极客公园", url: "https://www.geekpark.net/rss" },
           { name: "InfoQ 中文", url: "https://www.infoq.cn/feed" },
-          { name: "36氪", url: "https://36kr.com/feed" },
+          { name: "36氪", gnews: "site:36kr.com" },
           { name: "Hacker News", url: "https://hnrss.org/frontpage" },
           { name: "TechCrunch", url: "https://techcrunch.com/feed/" },
           { name: "谷歌新闻·互联网", gnews: "互联网 OR 计算机 OR 软件", hl: "zh-CN", gl: "CN" },
         ],
       },
       {
+        id: "dev", name: "开发工具 / 开源动态",
+        feeds: [
+          { name: "GitHub 更新", url: "https://github.blog/changelog/feed/" },
+          { name: "Cloudflare 博客", url: "https://blog.cloudflare.com/rss/" },
+          { name: "AWS 更新", url: "https://aws.amazon.com/about-aws/whats-new/recent/feed/" },
+          { name: "阮一峰科技周刊", url: "https://www.ruanyifeng.com/blog/atom.xml" },
+          { name: "Python 发布", url: "https://blog.python.org/feeds/posts/default" },
+        ],
+      },
+      {
         id: "bio", name: "生物 / 生命科学",
         feeds: [
-          { name: "Nature", url: "https://www.nature.com/nature.rss" },
+          { name: "Phys.org 生命科学", url: "https://phys.org/rss-feed/biology-news/" },
+          { name: "Nature 生命科学", url: "https://www.nature.com/subjects/biological-sciences.rss" },
           { name: "ScienceDaily·生物", url: "https://www.sciencedaily.com/rss/plants_animals/biology.xml" },
           { name: "谷歌新闻·生物", gnews: "生物 OR 生命科学 OR 基因", hl: "zh-CN", gl: "CN" },
         ],
@@ -79,17 +96,23 @@ export const CATEGORIES = [
       {
         id: "chem", name: "化学 / 材料",
         feeds: [
+          { name: "Phys.org 化学", url: "https://phys.org/rss-feed/chemistry-news/" },
+          { name: "Nature 材料科学", url: "https://www.nature.com/subjects/materials-science.rss" },
+          { name: "Nature 化学研究", url: "https://www.nature.com/subjects/chemistry.rss" },
           { name: "Nature Chemistry", url: "https://www.nature.com/nchem.rss" },
-          { name: "Chemistry World", url: "https://www.chemistryworld.com/rss" },
+          { name: "Chemistry World", gnews: "site:chemistryworld.com when:7d", hl: "en-US", gl: "US" },
           { name: "谷歌新闻·化学", gnews: "化学 OR 材料 OR 新材料", hl: "zh-CN", gl: "CN" },
         ],
       },
       {
         id: "pharma", name: "药物 / 药理 / 医疗",
         feeds: [
-          { name: "丁香园", url: "https://www.dxy.cn/bbs/newweb/rss" },
+          { name: "中新网健康", url: "https://www.chinanews.com.cn/rss/health.xml" },
+          { name: "BioPharma Dive", url: "https://www.biopharmadive.com/feeds/news/" },
+          { name: "Nature 药物发现", url: "https://www.nature.com/nrd.rss" },
+          { name: "丁香园", gnews: "site:dxy.cn" },
           { name: "STAT 健康", url: "https://www.statnews.com/feed/" },
-          { name: "Fierce Pharma", url: "https://www.fiercepharma.com/rss/xml" },
+          { name: "Fierce Pharma", gnews: "site:www.fiercepharma.com", hl: "en-US", gl: "US" },
           { name: "谷歌新闻·医药", gnews: "药物 OR 医药 OR 新药 OR 临床", hl: "zh-CN", gl: "CN" },
         ],
       },
@@ -97,14 +120,26 @@ export const CATEGORIES = [
         id: "research", name: "研究 / 数据 / 核查",
         feeds: [
           { name: "ScienceDaily 头条", url: "https://www.sciencedaily.com/rss/top/science.xml" },
+          { name: "Nature", url: "https://www.nature.com/nature.rss" },
           { name: "Science News", url: "https://www.sciencenews.org/feed" },
-          { name: "科学网", url: "https://news.sciencenet.cn/rss.aspx" },
+          { name: "科学网", url: "https://www.sciencenet.cn/xml/news-0.aspx?news=0", fallback: "sciencenet.cn" },
           { name: "谷歌新闻·科学", gnews: "科学研究 OR 论文 OR 数据", hl: "zh-CN", gl: "CN" },
+        ],
+      },
+      {
+        id: "space", name: "航天 / 天文",
+        feeds: [
+          { name: "NASA", url: "https://www.nasa.gov/feed/" },
+          { name: "欧洲空间局", url: "https://www.esa.int/rssfeed/Our_Activities/Space_Science" },
+          { name: "Space.com", url: "https://www.space.com/feeds/all" },
         ],
       },
       {
         id: "hardware", name: "手机 / 电脑 / 硬件",
         feeds: [
+          { name: "IT之家", url: "https://www.ithome.com/rss/" },
+          { name: "Tom’s Hardware", url: "https://www.tomshardware.com/feeds.xml" },
+          { name: "Phoronix", url: "https://www.phoronix.com/rss.php" },
           { name: "爱范儿", url: "https://www.ifanr.com/feed" },
           { name: "少数派", url: "https://sspai.com/feed" },
           { name: "The Verge", url: "https://www.theverge.com/rss/index.xml" },
@@ -120,7 +155,9 @@ export const CATEGORIES = [
       {
         id: "war", name: "国际冲突 / 地缘 / 国防",
         feeds: [
-          { name: "观察者网", url: "https://www.guancha.cn/rss" },
+          { name: "联合国新闻", url: "https://news.un.org/feed/subscribe/zh/news/all/rss.xml" },
+          { name: "中新网国际", url: "https://www.chinanews.com.cn/rss/world.xml" },
+          { name: "观察者网", gnews: "site:www.guancha.cn when:7d" },
           { name: "Defense News", url: "https://www.defensenews.com/arc/outboundfeeds/rss/" },
           { name: "谷歌新闻·军事", gnews: "军事 OR 战争 OR 地缘 OR 国防", hl: "zh-CN", gl: "CN" },
         ],
@@ -128,16 +165,24 @@ export const CATEGORIES = [
       {
         id: "esports", name: "赛事 / 新游 / 行业",
         feeds: [
-          { name: "游研社", url: "https://www.yystv.cn/rss" },
+          { name: "机核", url: "https://www.gcores.com/rss" },
+          { name: "PC Gamer", url: "https://www.pcgamer.com/rss/" },
+          { name: "Steam 新闻", url: "https://store.steampowered.com/feeds/news/?l=schinese" },
+          { name: "游研社", gnews: "site:www.yystv.cn" },
           { name: "Polygon", url: "https://www.polygon.com/rss/index.xml" },
-          { name: "IGN", url: "https://feeds.ign.com/ign/all" },
+          { name: "IGN", url: "https://www.ign.com/rss/articles/feed", fallback: "ign.com", hl: "en-US", gl: "US" },
           { name: "谷歌新闻·电竞", gnews: "电竞 OR 游戏 OR 新游", hl: "zh-CN", gl: "CN" },
         ],
       },
       {
         id: "macro", name: "宏观 / 市场",
         feeds: [
-          { name: "华尔街见闻", url: "https://wallstreetcn.com/rss/news/global" },
+          { name: "中新网财经", url: "https://www.chinanews.com.cn/rss/finance.xml" },
+          { name: "经济观察网", url: "https://www.eeo.com.cn/rss.xml" },
+          { name: "MarketWatch", url: "https://www.marketwatch.com/rss/topstories" },
+          { name: "FT 全球经济", url: "https://www.ft.com/global-economy?format=rss" },
+          { name: "第一财经", gnews: "site:yicai.com" },
+          { name: "华尔街见闻", format: "wallstreet", url: "https://api-one-wscn.awtmt.com/apiv1/content/information-flow?channel=global&accept=article&limit=10" },
           { name: "财新网", gnews: "site:caixin.com" },
           { name: "FT中文网", url: "https://www.ftchinese.com/rss/feed" },
           { name: "谷歌新闻·财经", gnews: "财经 OR 宏观经济 OR 市场", hl: "zh-CN", gl: "CN" },
@@ -146,6 +191,9 @@ export const CATEGORIES = [
       {
         id: "people", name: "民生 / 热点",
         feeds: [
+          { name: "中新网社会", url: "https://www.chinanews.com.cn/rss/society.xml" },
+          { name: "中新网教育", url: "https://www.chinanews.com.cn/rss/edu.xml" },
+          { name: "中新网生活", url: "https://www.chinanews.com.cn/rss/life.xml" },
           { name: "澎湃新闻", gnews: "site:thepaper.cn" },
           { name: "谷歌新闻·民生", gnews: "民生 OR 社会 OR 热点", hl: "zh-CN", gl: "CN" },
         ],
@@ -153,8 +201,10 @@ export const CATEGORIES = [
       {
         id: "current", name: "时政 / 要闻",
         feeds: [
+          { name: "中新网时政", url: "https://www.chinanews.com.cn/rss/china.xml" },
+          { name: "新华网", gnews: "site:news.cn" },
           { name: "联合早报", gnews: "site:zaobao.com.sg" },
-          { name: "BBC 中文", url: "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml" },
+          { name: "BBC 中文", url: "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml", lang: "zh" },
           { name: "谷歌新闻·时政", gnews: "时政 OR 要闻 OR 政策", hl: "zh-CN", gl: "CN" },
         ],
       },
@@ -164,6 +214,8 @@ export const CATEGORIES = [
 
 // ---- 热搜平台 ----
 // kind: "cn" 中文平台 | "intl" 国外平台(标题会机翻成中文)
+import { communityPlatforms } from "./community-rank.mjs";
+import { cnPlatforms } from "./cn-rank.mjs";
 export const HOT_PLATFORMS = [
   { id: "weibo", name: "微博热搜", kind: "cn" },
   { id: "baidu", name: "百度热搜", kind: "cn" },
@@ -197,6 +249,8 @@ export const HOT_PLATFORMS = [
   { id: "reddit", name: "Reddit 热帖", kind: "intl" },
   { id: "hn", name: "Hacker News", kind: "intl" },
   { id: "gtrends", name: "谷歌趋势", kind: "intl" },
+  ...cnPlatforms,
+  ...communityPlatforms,
 ];
 
 // ---- 抓取参数 ----

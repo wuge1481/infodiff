@@ -1,5 +1,5 @@
 import { esc, matches, icon, external, stamp } from './ui.js';
-import { localModels } from './catalog.js?v=12';
+import { localModels } from './catalog.js?v=13';
 
 const labels = {all:'综合',text:'对话',code:'编程',image:'图像',video:'视频',voice:'语音',music:'音乐',research:'专业',local:'本地模型'};
 const names = {benchlm:'BenchLM 综合',intelligence:'智能指数',epoch:'Epoch ECI',livebench:'LiveBench',text:'网页生成',image:'图像生成'};

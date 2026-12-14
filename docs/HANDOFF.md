@@ -2,6 +2,15 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-14 · v13 扩充信源和平台故障修复
+
+分支 `codex/sources-v13` 从 `cd7a14a` 开始。[协作留言 #4](https://github.com/wuge1481/infodiff/issues/4) 记录正式部署和各平台实际可用数量。未手动修改数据、历史、工作流或凭据。
+
+- 抓取时一同保留 `rss.mjs`、`hot-sources.mjs`、`cn-rank.mjs`、`community-rank.mjs` 及原有模块。每个热榜有唯一 id，新增平台同步检查 `site/feeds.js` 的目录分组和来源说明。通过 `node check.mjs` 检查离线解析、空榜回退与跨日接管。
+- 新闻保留原字段，子类额外记录 sources。选取最近 30 天有日期的新闻及原站未标日期的条目，轮流取样。限定域名的 Google 新闻订阅校验发布者域名。同站备用和直连失败可在新闻页展开查看。遇到返回订阅介绍页的来源会记为无有效条目。
+- 热榜沿用时保留原采集时间、名称与来源。Reddit 原榜不可用时，展示 HN 索引中的近期真实 Reddit 链接并明确标记备用。HN 分数不可解读为 Reddit 点赞数。谷歌趋势按查询词生成独立链接。
+- 在 `node serve.mjs` 查看 #hot/reddit、#hot/gtrends、#hot/hf-papers、#news。已在本地浏览器核对 44 个平台入口、来源筛选与小屏布局，未使用实体手机。
+
 ## 2026-12-14 · v12 昼夜场景
 
 `codex/daylight-v12` 从 `5062e66` 开始，发布记录见 [#4](https://github.com/wuge1481/infodiff/issues/4)。只涉及前端与测试文档，数据与抓取流程沿用 v11。

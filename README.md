@@ -4,6 +4,12 @@
 
 [DeepSeek 单独维护与恢复](docs/DEEPSEEK.md) · [项目交接与复测说明](docs/HANDOFF.md) · [协作约定](docs/COLLABORATION.md)
 
+## 平台与来源
+
+- [全平台热搜](https://wuge1481.github.io/infodiff/#hot) 可展开平台目录，通过搜索跨平台查找。选定榜单后，地址栏可复制该平台的直达链接。热门、最新、周榜和总体排名按原站口径分别标识。原榜不可用时明确标出备用或沿用，空榜不会记为更新成功。
+- [分类新闻](https://wuge1481.github.io/infodiff/#news) 可按来源筛选，展开「查看状态」可查各路来源的选入数量和抓取状态。按来源轮流选入，每分类最多 12 条。新增开发工具与开源动态、航天与天文两个分类。
+- [Reddit](https://wuge1481.github.io/infodiff/#hot/reddit) 原榜不可用时仅列出近 14 天内被 Hacker News 收录的 Reddit 帖子，标题与分数来自 HN。谷歌趋势的词条各自链接到对应的热度曲线。
+
 ## 动态插画与昼夜切换
 
 顶栏调色盘 → 外观与背景。两个开关互相独立，点「保存外观」后在当前浏览器生效。

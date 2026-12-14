@@ -1,11 +1,11 @@
 import { icon, esc, prefs } from './ui.js';
-import { createLoader, readJson } from './data.js?v=12';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=12';
-import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=12';
-import { renderDiscover } from './discover.js?v=12';
-import { renderSteam } from './steam.js?v=12';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=12';
-import { initStudio } from './appearance.js?v=12';
+import { createLoader, readJson } from './data.js?v=13';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=13';
+import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=13';
+import { renderDiscover } from './discover.js?v=13';
+import { renderSteam } from './steam.js?v=13';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=13';
+import { initStudio } from './appearance.js?v=13';
 import { initAssistant } from './assistant.js';
 
 const $ = id=>document.querySelector(id);
@@ -202,6 +202,7 @@ function configureRefresh() {
 function reset() {
   state.query=search.value='';
   state.group=state.category=state.filter=state.sub='all';
+  state.newsSource='';
   state.expansions.clear();
   state.atlas=atlasState();
 }
@@ -236,6 +237,12 @@ main.addEventListener('load',e=>{
   if (e.target.matches('.deal-cover img')) e.target.classList.add('ready');
 },true);
 main.addEventListener('change',e=>{
+  if (e.target.matches('[data-news-source]')) {
+    state.newsSource=e.target.value;
+    render();
+    main.querySelector('[data-news-source]')?.focus({preventScroll:true});
+    return;
+  }
   if (e.target.matches('[data-extra-board]')) {
     state.group=e.target.value;
     render();
@@ -316,7 +323,11 @@ main.addEventListener('click', async e=>{
     if (!prop) return;
     state[prop]=ds[prop];
     if (prop==='group') state.sub='all';
-    if (prop==='platform') state.expansions.delete('platforms');
+    if (prop==='group'||prop==='sub') state.newsSource='';
+    if (prop==='platform') {
+      state.expansions.delete('platforms');
+      if(state.view==='hot') history.replaceState(null,'','#hot/'+state.platform);
+    }
   }
   render();
   const key=Object.keys(ds)[0];

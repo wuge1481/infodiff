@@ -5,6 +5,10 @@
 // 零依赖, 仅用 Node 原生 fetch (Node >= 18)
 // ============================================================
 import { beijingDate, boardDateAt, precedingDay, belongsTo, selectSnapshot } from "./archive.mjs";
+import {collectNews, decodeEntities} from "./rss.mjs";
+import {platformResult, redditIndex, redditMentions, trendRows, mergeHot} from "./hot-sources.mjs";
+import {communityItems, communityPlatforms} from "./community-rank.mjs";
+import {cnItems, cnPlatforms} from "./cn-rank.mjs";
 import { applyTranslation } from "./translation.mjs";
 import { labBoards } from "./lab-rank.mjs";
 import { mediaBoards } from "./media-rank.mjs";
@@ -31,34 +35,22 @@ const warn = (...a) => console.warn("[fetch:skip]", ...a);
 // ---------------- 基础工具 ----------------
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function decodeEntities(s) {
-  return String(s)
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
-    .replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, n) => String.fromCharCode(parseInt(n, 16)));
-}
-
 function stripTags(s) {
   return String(s).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
 
-function truncate(s, n = 220) {
-  s = String(s || "").trim();
-  return s.length > n ? s.slice(0, n) + "…" : s;
-}
-
-async function fetchText(url, { timeoutMs = OPTIONS.fetchTimeoutMs, headers = {}, method = "GET", body } = {}) {
+async function fetchText(url, { timeoutMs = OPTIONS.fetchTimeoutMs, headers = {}, method = "GET", body, encoding } = {}) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
       method, body, signal: ctrl.signal,
       headers: { "User-Agent": UA, Accept: "*/*", ...headers },
-      redirect: headers.Authorization ? "error" : "follow",
+      redirect: headers.Authorization || headers.Cookie ? "error" : "follow",
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const charset=encoding||res.headers.get('content-type')?.match(/charset=["']?([\w-]+)/i)?.[1];
+    if(/^gb(?:2312|k|18030)$/i.test(charset)) return new TextDecoder('gb18030').decode(await res.arrayBuffer());
     return await res.text();
   } finally {
     clearTimeout(t);
@@ -68,45 +60,6 @@ async function fetchText(url, { timeoutMs = OPTIONS.fetchTimeoutMs, headers = {}
 async function fetchJSON(url, opts) {
   const txt = await fetchText(url, opts);
   return JSON.parse(txt);
-}
-
-// ---------------- RSS 解析 ----------------
-function tagText(block, name) {
-  const m = block.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)<\\/${name}>`, "i"));
-  return m ? decodeEntities(m[1]) : "";
-}
-
-function atomLink(block) {
-  const m = block.match(/<link[^>]*href=["']([^"']+)["'][^>]*\/?>/i);
-  return m ? decodeEntities(m[1]) : "";
-}
-
-function parseRSS(xml) {
-  const out = [];
-  const blocks = xml.match(/<(item|entry)([\s>])[\s\S]*?<\/\1>/gi) || [];
-  for (const b of blocks) {
-    const title = stripTags(tagText(b, "title"));
-    if (!title) continue;
-    let link = tagText(b, "link").trim() || atomLink(b);
-    const desc = stripTags(tagText(b, "description") || tagText(b, "summary") || tagText(b, "content"));
-    const dateStr =
-      tagText(b, "pubDate") || tagText(b, "published") || tagText(b, "updated") || tagText(b, "dc:date");
-    const t = new Date(dateStr);
-    out.push({
-      title,
-      url: link,
-      summary: truncate(desc),
-      publishedAt: isNaN(t) ? null : t.toISOString(),
-    });
-  }
-  return out;
-}
-
-function gnewsUrl(cfg) {
-  const hl = cfg.hl || "zh-CN";
-  const gl = cfg.gl || "CN";
-  const ceid = hl.includes("zh") ? `${gl}:zh-Hans` : `${gl}:en`;
-  return `https://news.google.com/rss/search?q=${encodeURIComponent(cfg.gnews)}&hl=${hl}&gl=${gl}&ceid=${ceid}`;
 }
 
 // ---------------- tophub 聚合页解析 ----------------
@@ -271,11 +224,7 @@ async function fetchWeather() {
 
 // ---------------- 热搜 ----------------
 async function fetchHotPlatform(p) {
-  const mk = (items) => ({
-    id: p.id, name: p.name, kind: p.kind,
-    items: items.filter((it) => it && it.title && it.url),
-    stale: false,
-  });
+  const mk=(rows,extra)=>platformResult(p,rows,OPTIONS.perHotMax,extra);
   // 聚合源优先 (tophub, 免登录)
   if (p.tophub) {
     try {
@@ -285,13 +234,16 @@ async function fetchHotPlatform(p) {
       const list = parseTopHub(html).slice(0, OPTIONS.perHotMax);
       if (list.length) {
         log(`热搜 ${p.name} ← tophub (+${list.length})`);
-        return mk(list);
+        return mk(list,{url:"https://tophub.today/n/"+p.tophub,description:"经今日热榜收录，条目链接指向原站。"});
       }
     } catch (e) {
       warn(`热搜 ${p.name} (tophub) 失败: ${e.message}`);
     }
   }
   try {
+    const readers={readJSON:fetchJSON,readText:fetchText,limit:OPTIONS.perHotMax};
+    if(cnPlatforms.some(x=>x.id===p.id)) return mk(await cnItems(p.id,readers));
+    if(communityPlatforms.some(x=>x.id===p.id)) return mk(await communityItems(p.id,readers));
     switch (p.id) {
       case "weibo": {
         const j = await fetchJSON("https://weibo.com/ajax/side/hotSearch", {
@@ -513,7 +465,11 @@ async function fetchHotPlatform(p) {
             warn(`Reddit OAuth 方式失败: ${e.message}`);
           }
         }
-        if (!children.length) throw new Error("Reddit 无可用凭据或抓取失败");
+        if (!children.length) {
+          const rows=redditMentions(await fetchJSON(redditIndex));
+          return mk(rows,{name:'Reddit 讨论 · HN 收录',alternate:true,url:'https://hn.algolia.com/?query=reddit.com&sort=byDate&type=story&searchBy=url',
+            description:'原榜暂不可用。展示 Hacker News 最近收录的 Reddit 讨论，限近 14 天，标题和排序分数来自 HN。点击标题看原帖。'});
+        }
         const list = children.slice(0, OPTIONS.perHotMax);
         return mk(list.map((c, i) => ({
           rank: i + 1, title: c.data.title, hot: `▲${c.data.ups ?? c.data.score ?? 0}`,
@@ -530,17 +486,15 @@ async function fetchHotPlatform(p) {
       }
       case "gtrends": {
         const xml = await fetchText("https://trends.google.com/trending/rss?geo=US");
-        const list = parseRSS(xml).slice(0, OPTIONS.perHotMax);
-        return mk(list.map((it, i) => ({
-          rank: i + 1, title: it.title, hot: "", url: it.url,
-        })));
+        return mk(trendRows(xml),{url:'https://trends.google.com/trending?geo=US',description:'美国搜索趋势 · 点击词条可查看近一天的搜索热度。'});
       }
       default:
         throw new Error("unknown platform");
     }
   } catch (e) {
     warn(`热搜 ${p.name} 失败: ${e.message}`);
-    return { id: p.id, name: p.name, kind: p.kind, items: [], stale: true, error: e.message };
+    return { id:p.id,name:p.name,kind:p.kind,url:p.url,description:p.description,items:[],stale:true,
+      error:/^HTTP [45]\d{2}$/.test(e.message)?e.message:e.message==='没有有效条目'?e.message:'本轮未取得可用内容' };
   }
 }
 
@@ -594,61 +548,8 @@ async function translateMany(texts) {
 }
 
 // ---------------- 新闻抓取 ----------------
-async function fetchNews() {
-  const categories = [];
-  for (const cat of CATEGORIES) {
-    const subs = [];
-    for (const sub of cat.subs) {
-      let items = [];
-      for (const feed of sub.feeds) {
-        try {
-          const url = feed.url || gnewsUrl(feed);
-          const xml = await fetchText(url);
-          const parsed = parseRSS(xml);
-          for (const it of parsed) {
-            if (it.url && !items.some((x) => x.url === it.url)) {
-              items.push({
-                title: it.title,
-                summary: it.summary,
-                source: feed.name,
-                url: it.url,
-                publishedAt: it.publishedAt,
-                lang: feed.url ? guessLang(feed.url, it.title) : "zh",
-                machineTranslated: false,
-              });
-            }
-          }
-          if (parsed.length) log(`新闻 ${cat.name}/${sub.name} ← ${feed.name} (+${parsed.length})`);
-          else warn(`新闻 ${feed.name} 返回 0 条`);
-        } catch (e) {
-          warn(`新闻 ${feed.name} 失败: ${e.message}`);
-        }
-        await sleep(OPTIONS.requestDelayMs);
-      }
-      // 按来源均衡取(每源最多4条), 保证来源多样、不漏来源; 再按时间排序截断
-      const bySource = new Map();
-      for (const it of items) {
-        if (!bySource.has(it.source)) bySource.set(it.source, []);
-        bySource.get(it.source).push(it);
-      }
-      const diverse = [];
-      for (const list of bySource.values()) {
-        list.sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
-        diverse.push(...list.slice(0, 4));
-      }
-      diverse.sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
-      items = diverse.slice(0, OPTIONS.perSubMax);
-      subs.push({ id: sub.id, name: sub.name, items });
-    }
-    categories.push({ id: cat.id, name: cat.name, icon: cat.icon, subs });
-  }
-  return categories;
-}
-
-function guessLang(feedUrl, title) {
-  // 根据信源域名粗判语言: 国外站点视为 en, 触发翻译
-  const intlDomains = /(nature|science|techcrunch|theverge|engadget|venturebeat|hnrss|statnews|fiercepharma|chemistryworld|sciencedaily|sciencenews|polygon|ign|defensenews|understandingwar|bbci|reuters|ftchinese)/i;
-  return intlDomains.test(feedUrl) ? "en" : /[\u4e00-\u9fff]/.test(title) ? "zh" : "en";
+function fetchNews() {
+  return collectNews(CATEGORIES,{readText:fetchText,limit:OPTIONS.perSubMax,delay:OPTIONS.requestDelayMs,log,warn});
 }
 
 // ---------------- 合并旧数据(容错回退) ----------------
@@ -686,28 +587,17 @@ function priorTranslations() {
 function mergeNews(fresh, old) {
   if (!old) return fresh;
   const oldSubs = new Map();
-  for (const c of old.categories) for (const s of c.subs) oldSubs.set(`${c.id}/${s.id}`, s.items);
+  for (const c of old.categories) for (const s of c.subs) oldSubs.set(`${c.id}/${s.id}`, s);
   for (const cat of fresh) for (const sub of cat.subs) {
     if (sub.items.length === 0) {
-      const carried = oldSubs.get(`${cat.id}/${sub.id}`) || [];
+      const prior=oldSubs.get(`${cat.id}/${sub.id}`);
+      const carried=prior?.items||[];
       if (carried.length) {
         sub.items = carried;
+        sub.previousAt=prior.previousAt||(!prior.stale?old.updatedAt:null);
         sub.stale = true;
-        warn(`新闻 ${cat.name}/${sub.name} 全部失败, 沿用昨日数据`);
+        warn(`新闻 ${cat.name}/${sub.name} 全部失败, 沿用旧数据`);
       }
-    }
-  }
-  return fresh;
-}
-
-function mergeHot(fresh, old) {
-  if (!old) return fresh;
-  const oldMap = new Map(old.platforms.map((p) => [p.id, p]));
-  for (const p of fresh) {
-    if (p.items.length === 0 && oldMap.get(p.id)?.items?.length) {
-      p.items = oldMap.get(p.id).items;
-      p.stale = true;
-      warn(`热搜 ${p.name} 失败, 沿用昨日数据`);
     }
   }
   return fresh;
@@ -1474,6 +1364,9 @@ async function main() {
   for (const p of HOT_PLATFORMS) {
     platforms.push(await fetchHotPlatform(p));
     await sleep(OPTIONS.requestDelayMs);
+  }
+  for(const p of platforms) {
+    if(p.alternate) log("热搜备用 "+p.name+" "+p.items.length+" 条");
   }
   const oldHot = readJson("hot.json");
   platforms = mergeHot(platforms, oldHot);

@@ -25,6 +25,7 @@ function hotRows(items, compact=false) {
   return `<ol class="hot-list${compact?' compact':''}">${items.map(it=>
     `<li><i>${esc(it.rank)}</i>${external(it.url,`${esc(it.titleZh || it.title)}
       ${!compact && it.titleZh && it.titleZh!==it.title?`<small>机翻 · ${esc(it.title)}</small>`:''}`)}
+      ${!compact && it.author && it.authorUrl?external(it.authorUrl,esc(it.author),'post-author'):''}
       ${!compact&&it.hot?`<small>${esc(it.hot)}</small>`:''}
     </li>`).join('')}</ol>`;
 }
@@ -54,32 +55,73 @@ function renderWeather(data,state,empty) {
         <b>${esc(d.tmin)}° / ${esc(d.tmax)}°</b></div>`).join('')}</section>`).join('')||empty()}</div>`;
 }
 
-// 首屏留给热搜内容。来自侧栏或直链的当前平台始终可见。
-function platformPicker(platforms, current, state) {
-  const open = state.expansions.has('platforms');
-  const shown = open ? platforms : platforms.filter((p,i)=>i<6 || p===current);
-  const toggle = platforms.length>6 ? `<button class="chip more-platforms" data-more="platforms" aria-expanded="${open}">${open?'收起平台':'全部平台 '+platforms.length}${icon('down',14)}</button>` : '';
-  return `<div class="chips">${shown.map(p=>chip('platform',p.id,p.name+(p.stale?' · 旧':''),p===current)).join('')}${toggle}</div>`;
+// 将平台按用途放进同一个入口，保留小屏快捷键和直达链接。
+const sections=[
+  ['科技与开发','v2ex kr36 kr36-24h juejin huxiu dgtle geekpark ithome csdn cnblogs hellogithub github producthunt hn hf-papers hf-models stackoverflow lobsters devto'],
+  ['新闻与知识','toutiao tencent netease thepaper guokr zhihu-daily earthquake wiki-zh wiki-en'],
+  ['文娱与游戏','bilibili hupu douban-movie acfun dongqiudi taptap bangumi-anime'],
+  ['社交与趋势','weibo baidu zhihu douyin kuaishou tieba douban-group reddit gtrends']
+];
+function sourceState(p) {
+  return !p.items.length?'暂无数据':p.stale?'沿用旧数据':p.alternate?'备用来源':'';
 }
-
-function renderHot(data, state, empty) {
-  const platforms = data.platforms;
-  const current = platforms.find(p=>p.id===state.platform) || platforms[0];
-  const list = state.query ? platforms : current?[current]:[];
-  const groups = list.map(p=>{
-    const rows = p.items.filter(it=>matches(state.query,it.title,it.titleZh,p.name));
-    if (!rows.length && state.query) return '';
-    return `<section class="panel block"><h2>${esc(p.name)} ${p.stale?'<small class="warn">沿用旧数据</small>':''}</h2>
-      ${rows.length?hotRows(rows):empty('该平台暂未获取到数据，请切换其他平台。')}</section>`;
+function platformPicker(platforms,current,state) {
+  const open=state.expansions.has('platforms');
+  const groups=sections.map(([title,ids])=>[title,platforms.filter(p=>ids.split(' ').includes(p.id))]);
+  const other=platforms.filter(p=>!groups.some(([,rows])=>rows.includes(p)));
+  if(other.length) groups.push(['其他平台',other]);
+  const choice=p=>chip('platform',p.id,p.name+(!p.items.length?' · 空':p.stale?' · 旧':p.alternate?' · 备用':''),p===current);
+  const quick=platforms.filter((p,i)=>i<6 || p===current);
+  const button=platforms.length>6?`<button class="chip more-platforms" data-more="platforms" aria-expanded="${open}">${open?'收起平台':'全部平台 '+platforms.length}${icon('down',14)}</button>`:'';
+  const section=([title,rows])=>`<div><h3>${title} <small>${rows.length}</small></h3><div class="chips">${rows.map(choice).join('')}</div></div>`;
+  return `<div class="chips">${open?'':quick.map(choice).join('')}${button}</div>
+    ${open?`<div class="panel platform-map">${groups.filter(([,rows])=>rows.length).map(section).join('')}</div>`:''}`;
+}
+function renderHot(data,state,empty) {
+  const platforms=data.platforms;
+  const current=platforms.find(p=>p.id===state.platform)||platforms.find(p=>p.items.length)||platforms[0];
+  const list=state.query?platforms:current?[current]:[];
+  const groups=list.map(p=>{
+    const rows=p.items.filter(it=>matches(state.query,it.title,it.titleZh,p.name,it.author,it.community));
+    if(!rows.length&&state.query&&!matches(state.query,p.name)) return '';
+    const status=sourceState(p);
+    const cache=p.stale&&p.items.length&&p.updatedAt?' · '+stamp(p.updatedAt):'';
+    const note=p.items.length?p.description:p.error||'平台暂未返回可用内容';
+    return `<section class="panel block platform-block"><h2>${esc(p.name)}
+      ${status?`<small class="warn">${status}${esc(cache)}</small>`:''}
+      ${p.url?external(p.url,'查看来源 ↗','source-link'):''}</h2>
+      ${note?`<p class="source-note">${esc(note)}</p>`:''}
+      ${rows.length?hotRows(rows):empty('本轮没有可展示的条目，可以选择其他平台。')}</section>`;
   }).join('');
+  const available=platforms.filter(p=>p.items.length).length;
+  const old=platforms.filter(p=>p.items.length&&p.stale).length;
+  const alternatives=platforms.filter(p=>p.alternate&&!p.stale).length;
+  const summary=[available+'/'+platforms.length+' 个平台有内容',old&&old+' 个沿用旧榜',alternatives&&alternatives+' 个使用备用来源'].filter(Boolean).join(' · ');
   return `<h1>全平台热搜</h1>
-    <p class="note">${state.query?'正在搜索所有平台':'榜单反映关注度，排名由各平台提供。'}　${esc(stamp(data.updatedAt))} 更新</p>
+    <p class="note">${state.query?'正在搜索所有平台':summary}　${esc(stamp(data.updatedAt))} 更新</p>
     ${state.query?'':platformPicker(platforms,current,state)}
     ${groups||empty()}
     <details class="panel block" id="sourceStatus"><summary>来源与翻译状态 ${icon('down')}</summary>
-      <div class="status-grid">${platforms.map(p=>`<span>${esc(p.name)}　${p.items.length? p.items.length+' 条'+(p.stale?' · 旧数据':''):'暂无数据'}</span>`).join('')}</div>
+      <div class="status-grid">${platforms.map(p=>`<a href="#hot/${esc(p.id)}">${esc(p.name)}　${p.items.length?p.items.length+' 条 ':''}${sourceState(p)}</a>`).join('')}</div>
       <p class="note" role="status"></p>
     </details>`;
+}
+
+function newsSources(subs,selected) {
+  const sources=subs.flatMap(s=>s.sources||[]);
+  if(!sources.length) return '';
+  const active=sources.filter(f=>f.count).length;
+  const counts=new Map();
+  for(const item of subs.flatMap(s=>s.items)) counts.set(item.source,(counts.get(item.source)||0)+1);
+  const options=Array.from(counts,([name,n])=>`<option value="${esc(name)}"${selected===name?' selected':''}>${esc(name)} · ${n}</option>`);
+  const reports=sources.slice().sort((a,b)=>Number(!!a.count)-Number(!!b.count));
+  return `<div class="source-tools"><label>新闻来源<select data-news-source aria-label="筛选新闻来源"><option value="">全部来源</option>${options.join('')}</select></label>
+    <details class="feed-report"><summary>${active}/${sources.length}  个来源有内容 · 查看状态</summary>
+    <p class="source-note">统计本轮近 30 天内的可用条目。每个分类最多选入 12 条，同一来源最多 4 条。未注明日期的原站条目也可入选。</p>
+    <div class="feed-status">${reports.map(f=>{
+      const note=f.count?(f.backup?'备用 · ':'')+f.via+' · 选入 '+f.kept+' 条':f.error||'暂无数据';
+      return `<span>${external(f.url,esc(f.name)+' ↗')}<small class="${f.count?'':'warn'}">${esc(note)}</small></span>`;
+    }).join('')}</div></details></div>`;
 }
 
 function article(it,state) {
@@ -91,7 +133,7 @@ function article(it,state) {
   const meta = it.titleZh && it.titleZh!==it.title ? `<small>机翻 · ${esc(it.title)}</small>` : '';
   return `<article class="news-item${state.read.has(it.url)?' read':''}" data-url="${esc(it.url)}">
     ${external(it.url,`<h3>${esc(title)}</h3>${meta}${summary&&!duplicate?`<p>${esc(summary)}</p>`:''}`,'news-link')}
-    <div class="actions"><small>${esc(it.source)}　${esc(timeAgo(it.publishedAt))}</small>
+    <div class="actions"><small>${esc(it.source)}${it.via?` · 经${esc(it.via)}`:''}　${esc(timeAgo(it.publishedAt))}</small>
       <button data-detail>${icon('sparkle',16)}详解</button>
       <button data-star aria-pressed="${fav}" aria-label="${fav?'取消收藏':'收藏'}">${icon('bookmark',17)}</button>
     </div></article>`;
@@ -108,6 +150,7 @@ function renderNews(data,state,empty) {
     if (state.sub!=='all' && state.sub!==s.id) return '';
     const key = [c.id,s.id].join('/');
     const items = s.items.filter(it=>{
+      if(state.newsSource && it.source!==state.newsSource) return false;
       if (state.filter==='unread' && state.read.has(it.url)) return false;
       if (state.filter==='favs' && (!state.favs.has(it.url) || shownFavs.has(it.url))) return false;
       if (!matches(state.query,it.title,it.titleZh,it.summary,it.summaryZh,it.source,c.name,s.name)) return false;
@@ -116,11 +159,11 @@ function renderNews(data,state,empty) {
       return true;
     });
     if (!items.length) return '';
-    const open = state.expansions.has(key) || state.query;
+    const open = state.expansions.has(key) || state.query || state.newsSource;
     return `<section class="panel block">
-      <h2>${esc(s.name)} <small>${items.length} 条 ${s.stale?' · 沿用旧数据':''}</small></h2>
+      <h2>${esc(s.name)} <small>${items.length} 条 ${s.stale?' · 沿用旧数据'+(s.previousAt?' '+stamp(s.previousAt):''):''}</small></h2>
       ${(open?items:items.slice(0,5)).map(it=>article(it,state)).join('')}
-      ${!state.query && items.length>5?`<button class="more" data-more="${esc(key)}">${open?'收起':`展开剩余 ${items.length-5} 条`}</button>`:''}</section>`;
+      ${!state.query && !state.newsSource && items.length>5?`<button class="more" data-more="${esc(key)}">${open?'收起':`展开剩余 ${items.length-5} 条`}</button>`:''}</section>`;
   }).join('')).join('');
   return `<h1>分类新闻</h1>
     <div class="filters">
@@ -128,6 +171,7 @@ function renderNews(data,state,empty) {
       <div class="segments">${filter.map(([v,t])=>chip('filter',v,t,v===state.filter)).join('')}</div>
     </div>
     ${cat?`<div class="chips">${chip('sub','all','全部分类',state.sub==='all')}${subs.map(s=>chip('sub',s.id,s.name,state.sub===s.id)).join('')}</div>`:''}
+    ${newsSources((cat?[cat]:cats).flatMap(c=>c.subs).filter(s=>state.sub==='all'||state.sub===s.id),state.newsSource)}
     ${content || empty(state.filter==='favs'&&!state.query?'当前新闻中没有符合条件的收藏。':'')}`;
 }
 

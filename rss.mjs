@@ -1,0 +1,164 @@
+// 只取订阅中明确返回的条目；不会把订阅导航或登录页面当成新闻。
+export function decodeEntities(s) {
+  return String(s).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ')
+    .replace(/&#(x[\da-f]+|\d+);/gi, (_,n)=>{
+      const code=/^x/i.test(n)?parseInt(n.slice(1),16):Number(n);
+      return code>0 && code<=0x10ffff && (code<0xd800||code>0xdfff)?String.fromCodePoint(code):'�';
+    });
+}
+export function publicLink(value,base) {
+  if(typeof value!=='string'||!value.trim()||value.trim().startsWith('#')) return '';
+  try {
+    const u=new URL(value.trim(),base);
+    if(!/^https?:$/.test(u.protocol)||u.username||u.password) return '';
+    return u.href;
+  } catch {return ''}
+}
+const clean=s=>s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const body=(s,name)=>s.match(new RegExp('<'+name+'(?:\\s[^>]*)?>([\\s\\S]*?)<\\/'+name+'>','i'))?.[1]||'';
+const tag=(s,name)=>decodeEntities(body(s,name)).trim();
+const attr=(s,name)=>decodeEntities(s.match(new RegExp('\\s'+name+'\\s*=\\s*["\\x27]([^"\\x27]*)["\\x27]','i'))?.[1]||'');
+function linkFor(block,base) {
+  const links=block.match(/<link\b[^>]*>/gi)||[];
+  for(const l of links) {
+    const rel=attr(l,'rel');
+    if(rel&&rel!=='alternate') continue;
+    const href=publicLink(attr(l,'href'),base);
+    if(href) return href;
+  }
+  const link=tag(block,'link');
+  if(link) return publicLink(link,base);
+  const guid=tag(block,'guid')||tag(block,'id');
+  return publicLink(guid)||publicLink(attr(block.split('>')[0],'rdf:about'),base);
+}
+export function parseRSS(xml,base) {
+  const out=[];
+  const blocks=xml.match(/<(item|entry)(?=[\s>])[^>]*>[\s\S]*?<\/\1>/gi)||[];
+  for(const b of blocks) {
+    const title=clean(tag(b,'title')),url=linkFor(b,base);
+    if(!title||!url) continue;
+    const summary=clean(tag(b,'description')||tag(b,'summary')||tag(b,'content:encoded')||tag(b,'content'));
+    const date=Date.parse(tag(b,'pubDate')||tag(b,'published')||tag(b,'updated')||tag(b,'dc:date'));
+    const publisher=publicLink(attr(b.match(/<source\b[^>]*>/i)?.[0]||'','url'));
+    out.push({title,url,summary:summary.length>220?summary.slice(0,220)+'…':summary,
+      publishedAt:Number.isFinite(date)?new Date(date).toISOString():null,
+      publisher,traffic:clean(tag(b,'ht:approx_traffic'))});
+  }
+  return out;
+}
+export function gnewsUrl({gnews,hl='zh-CN',gl='CN'}) {
+  const ceid=gl+':'+(hl.startsWith('zh')?'zh-Hans':'en');
+  return 'https://news.google.com/rss/search?q='+encodeURIComponent(gnews)+'&hl='+hl+'&gl='+gl+'&ceid='+ceid;
+}
+function fromDomain(url,domain) {
+  if(!url) return false;
+  const host=new URL(url).hostname;
+  return host===domain||host.endsWith('.'+domain);
+}
+const maxAge=30*86400000;
+function wallstreet(text) {
+  const list=JSON.parse(text)?.data?.items;
+  if(!Array.isArray(list)) return [];
+  return list.flatMap(({resource_type,resource:r})=>{
+    const url=publicLink(r?.uri);
+    if(resource_type!=='article'||!url||!fromDomain(url,'wallstreetcn.com')||
+        !r.title?.trim()||!Number.isSafeInteger(r.display_time)) return [];
+    const date=new Date(r.display_time*1000);
+    if(!Number.isFinite(date.valueOf())) return [];
+    return [{title:clean(r.title),url,summary:clean(String(r.content_short||'')).slice(0,220),publishedAt:date.toISOString()}];
+  });
+}
+function readList(xml,url,domain,now,format) {
+  const seen=new Set();
+  const rows=format==='wallstreet'?wallstreet(xml):parseRSS(xml,url);
+  return rows.filter(it=>{
+    if(fromDomain(it.url,'fiercepharma.com')&&/^\/(resource|sponsored|premium)\//i.test(new URL(it.url).pathname)) return false;
+    if(it.url===url||seen.has(it.url)) return false;
+    if(domain&&!fromDomain(it.publisher,domain)&&!fromDomain(it.url,domain)) return false;
+    if(it.publishedAt) {
+      const age=now-Date.parse(it.publishedAt);
+      if(age>maxAge||age< -86400000) return false;
+    }
+    seen.add(it.url);
+    return true;
+  }).sort((a,b)=>(b.publishedAt||'').localeCompare(a.publishedAt||''));
+}
+const reason=e=>/^HTTP \d{3}$/.test(e.message)?e.message:
+  ['TimeoutError','AbortError'].includes(e.name)?'请求超时':'暂时无法连接';
+export async function readFeed(feed,readText,now=Date.now()) {
+  const url=feed.url||gnewsUrl(feed);
+  const report={name:feed.name,url,via:feed.format==='wallstreet'?'原站接口':feed.url?'RSS':'Google 新闻',count:0};
+  const attempts=[{url,domain:feed.gnews?.match(/^site:([\w.-]+)(?:\s|$)/)?.[1]}];
+  if(feed.fallback) attempts.push({url:gnewsUrl({...feed,gnews:'site:'+feed.fallback}),domain:feed.fallback});
+  for(const [index,attempt] of attempts.entries()) {
+    let message;
+    try {
+      const xml=await readText(attempt.url,{timeoutMs:10000,encoding:feed.encoding});
+      const list=readList(xml,attempt.url,attempt.domain,now,index?null:feed.format);
+      if(list.length) {
+        report.count=list.length;
+        if(index) {report.via='Google 新闻';report.backup=true;report.url=attempt.url}
+        const items=list.slice(0,12).map(({title,url,summary,publishedAt})=>({
+          title,url,summary,publishedAt,source:feed.name,
+          lang:feed.lang||(/[\u3400-\u9fff]/.test(title)?'zh':'en'),machineTranslated:false,
+          ...(report.via==='Google 新闻'?{via:report.via}:{})
+        }));
+        return {report,items};
+      }
+      message='没有近期有效条目';
+    } catch(e) {message=reason(e)}
+    if(index) report.backupError=message;
+    else report.error=message;
+  }
+  return {report,items:[]};
+}
+
+// 先给每个可用来源一个位置，再按轮次补足，避免高频聚合源挤掉低频原站。
+export function chooseArticles(results,limit) {
+  const queues=results.filter(r=>r.items.length).map(r=>r.items.slice());
+  const urls=new Set(),titles=new Set(),items=[];
+  for(let i=0;i<4 && items.length<limit;i++) {
+    queues.sort((a,b)=>(b[0]?.publishedAt||'').localeCompare(a[0]?.publishedAt||''));
+    for(const queue of queues) {
+      while(queue.length&&items.length<limit) {
+        const it=queue.shift();
+        const key=it.title.normalize('NFKC').toLowerCase().replace(/\s+[-–—]\s+[^-–—]{1,32}$/,'').replace(/\s/g,'');
+        if(urls.has(it.url)||titles.has(key)) continue;
+        items.push(it);
+        urls.add(it.url);
+        titles.add(key);
+        break;
+      }
+    }
+  }
+  return items;
+}
+export async function collectNews(categories,{readText,limit,delay=0,log=()=>{},warn=()=>{}}) {
+  const output=[];
+  const now=Date.now();
+  for(const {id,name,icon,subs} of categories) {
+    const dest={id,name,icon,subs:[]};
+    output.push(dest);
+    for(const sub of subs) {
+      const results=[];
+      // 限制每批请求数，保留配置顺序。单源异常不阻塞其余分类。
+      for(let i=0;i<sub.feeds.length;i+=3) {
+        const chunk=sub.feeds.slice(i,i+3);
+        results.push(...await Promise.all(chunk.map(f=>readFeed(f,readText,now))));
+        if(delay) await new Promise(resolve=>setTimeout(resolve,delay));
+      }
+      const items=chooseArticles(results,limit);
+      const sources=results.map(({report})=>{
+        const kept=items.filter(it=>it.source===report.name).length;
+        const status=report.count?report.via+' '+report.count+' 条，选入 '+kept+' 条':
+          report.error+(report.backupError?'，备用 '+report.backupError:'');
+        (report.count?log:warn)('新闻 '+report.name+' '+(report.backup?'备用 ':'')+status);
+        return {...report,kept};
+      });
+      dest.subs.push({id:sub.id,name:sub.name,items,sources,stale:!items.length});
+    }
+  }
+  return output;
+}
