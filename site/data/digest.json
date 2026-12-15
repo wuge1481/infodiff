@@ -1,227 +1,119 @@
 {
-  "summary": "今日信息主线集中在三条：甘肃会宁5.8级地震救援与伤亡、习近平出席G20迈阿密峰会及中美元首年内第四次会面、明年起部分消费税征收环节后移至零售环节。科技侧DeepSeek V4.1-Flash-1214与GPT-6.3 Astra密集发布，AI模型竞争与成本战成为跨平台热议焦点；同时充电宝乘机新规、新能源车智能化事故监管等民生监管议题升温。",
+  "summary": "今日信息主线集中在三条线：一是G20迈阿密峰会与中美元首海湖庄园会晤带动大国外交密集曝光，叠加中方回应贸易休战表态；二是DeepSeek V4.1 Flash、GPT-6.3 Astra、ChatGPT Skydive等AI产品集中更新，AI操控电脑与智能体成为焦点；三是甘肃会宁5.8级地震伤亡与冬季雨雪冰冻天气引发民生关注。此外，11月经济运行数据、消费税调整、苹果智能入华等构成财经与科技侧的重要补充。",
   "items": [
     {
-      "topic": "习近平对甘肃会宁5.8级地震作出重要指示，震区救援与伤亡情况更新",
-      "category": "社会/民生",
-      "overview": "12月14日5时13分甘肃白银市会宁县发生5.8级地震，震源深度10公里，习近平作出重要指示；多方救援力量驰援震中，震区已全面恢复供电，最低温将降至零下15℃，气象部门启动Ⅰ级应急响应。",
-      "why": "这是当日最高优先级的突发公共安全事件，直接关系震区群众生命与冬季安置。",
-      "implication": "伤亡数字在不同平台口径不一（澎湃称已致61人遇难、百余人受伤，贴吧称62人遇难），需以官方通报为准；低温降雪对救援与安置构成叠加压力。",
-      "next": "关注官方伤亡与失联人员通报、震区供暖与安置进展，以及震前政府已为会宁40.16万人投保的理赔落地。",
-      "sources": [
-        {
-          "title": "习近平对甘肃会宁地震作出重要指示",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%AF%B9%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%81%E5%9C%B0%E9%9C%87%E4%BD%9C%E5%87%BA%E9%87%8D%E8%A6%81%E6%8C%87%E7%A4%BA&sa=fyb_news"
-        },
-        {
-          "title": "甘肃会宁5.8级地震成因为何伤亡较重",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%815.8%E7%BA%A7%E5%9C%B0%E9%9C%87%E6%88%90%E5%9B%A0%E4%B8%BA%E4%BD%95%E4%BC%A4%E4%BA%A1%E8%BE%83%E9%87%8D&sa=fyb_news"
-        },
-        {
-          "title": "甘肃会宁震区最低温零下15℃",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%81%E9%9C%87%E5%8C%BA%E6%9C%80%E4%BD%8E%E6%B8%A9%E9%9B%B6%E4%B8%8B15%E2%84%83&rankType=1"
-        },
-        {
-          "title": "各路救援力量驰援甘肃会宁",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%90%84%E8%B7%AF%E6%95%91%E6%8F%B4%E5%8A%9B%E9%87%8F%E9%A9%B0%E6%8F%B4%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%81&rankType=1"
-        },
-        {
-          "title": "风雪驰援 甘肃会宁地震灾区救援正在进行",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261214A0CI4R00"
-        },
-        {
-          "title": "甘肃会宁地震震区全面恢复供电，最低温将降至零下15℃，气象部门启动Ⅰ级应急响应。 甘肃省气象局消息，受持续降雪天气影响，会宁县目前以小雪为主，县城累计降雪5.7毫米、积雪深度3厘米，部分乡镇积雪最深达6厘米。未来三天，当地仍多降雪且大幅降温",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1305180.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "地震",
-        "应急救援",
-        "甘肃"
-      ]
-    },
-    {
-      "topic": "习近平出席G20迈阿密峰会，中美元首年内第四次会面",
+      "topic": "G20迈阿密峰会与中美元首海湖庄园会晤",
       "category": "国际/时政",
-      "overview": "习近平出席二十国集团领导人第二十一次峰会并发表重要讲话，同G20领导人集体合影；迈阿密G20促成中美元首年内四度会面，特朗普称习主席深受大家尊敬，并郑重邀请习近平讲话。",
-      "why": "G20是大国协调全球治理与经贸议题的核心场合，中美元首高频互动对双边关系走向具指标意义。",
-      "implication": "峰会首日显现美欧分歧（欧洲促普京停战、特朗普指乌方也须努力），普京派外长代参会；现有材料不足以判断具体成果文件内容，需核验原文。",
-      "next": "关注峰会联合声明、中美元首会晤具体议题与后续经贸磋商安排。",
+      "overview": "习近平出席二十国集团领导人第二十一次峰会并发表重要讲话，抵达海湖庄园并会见英国首相伯纳姆、法国总统马克龙；特朗普夫妇迎接并亲自安排G20晚宴座次。",
+      "why": "这是当日跨平台热度最高的事件，涉及中美关系走向与全球治理议程。",
+      "implication": "中美元首互动与G20多边场合叠加，释放出外交密集期信号；中方同时回应特朗普称将延长贸易休战，后续经贸安排值得观察。",
+      "next": "关注峰会成果文件、中美元首会晤具体议题及贸易休战延长的官方表述。",
       "sources": [
         {
-          "title": "专家解读G20迈阿密峰会",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%93%E5%AE%B6%E8%A7%A3%E8%AF%BBG20%E8%BF%88%E9%98%BF%E5%AF%86%E5%B3%B0%E4%BC%9A"
-        },
-        {
-          "title": "G20迈阿密峰会合影",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=G20%E8%BF%88%E9%98%BF%E5%AF%86%E5%B3%B0%E4%BC%9A%E5%90%88%E5%BD%B1",
-          "original": {
-            "title": "迈阿密G20促成中美元首年内四度会面 特朗普郑重邀请习近平讲话 - 财新",
-            "source": "社会学科/宏观 / 市场",
-            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBpbWRKWUZ6Q3JxRFA4VXJDdDljcU10c2VpNDVxNTU1NTJPRmJfOFM2WGNuSUtUR1NDYnpibGpZZWFYUmF0QTA0SElEZ3JkM1FnZTN1U3QxbW9YYW1wWkNXMW9wYS1VY1MzcVE?oc=5"
-          }
-        },
-        {
-          "title": "习近平同二十国集团领导人集体合影",
+          "title": "习近平会见英国首相伯纳姆",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%90%8C%E4%BA%8C%E5%8D%81%E5%9B%BD%E9%9B%86%E5%9B%A2%E9%A2%86%E5%AF%BC%E4%BA%BA%E9%9B%86%E4%BD%93%E5%90%88%E5%BD%B1&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E4%BC%9A%E8%A7%81%E8%8B%B1%E5%9B%BD%E9%A6%96%E7%9B%B8%E4%BC%AF%E7%BA%B3%E5%A7%86&sa=fyb_news"
         },
         {
-          "title": "特朗普：习主席深受大家尊敬 尤其是我",
+          "title": "习近平抵达海湖庄园 特朗普夫妇迎接",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%89%B9%E6%9C%97%E6%99%AE%EF%BC%9A%E4%B9%A0%E4%B8%BB%E5%B8%AD%E6%B7%B1%E5%8F%97%E5%A4%A7%E5%AE%B6%E5%B0%8A%E6%95%AC+%E5%B0%A4%E5%85%B6%E6%98%AF%E6%88%91&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E6%8A%B5%E8%BE%BE%E6%B5%B7%E6%B9%96%E5%BA%84%E5%9B%AD+%E7%89%B9%E6%9C%97%E6%99%AE%E5%A4%AB%E5%A6%87%E8%BF%8E%E6%8E%A5&sa=fyb_news"
         },
         {
-          "title": "迈阿密迎来G20峰会时刻",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E8%BF%88%E9%98%BF%E5%AF%86%E8%BF%8E%E6%9D%A5G20%E5%B3%B0%E4%BC%9A%E6%97%B6%E5%88%BB&sa=fyb_news"
-        },
-        {
-          "title": "习近平出席G20峰会",
+          "title": "习近平出席G20峰会欢迎晚宴",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&rankType=1",
-          "original": {
-            "title": "迈阿密G20促成中美元首年内四度会面 特朗普郑重邀请习近平讲话 - 财新",
-            "source": "社会学科/宏观 / 市场",
-            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBpbWRKWUZ6Q3JxRFA4VXJDdDljcU10c2VpNDVxNTU1NTJPRmJfOFM2WGNuSUtUR1NDYnpibGpZZWFYUmF0QTA0SElEZ3JkM1FnZTN1U3QxbW9YYW1wWkNXMW9wYS1VY1MzcVE?oc=5"
-          }
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A%E6%AC%A2%E8%BF%8E%E6%99%9A%E5%AE%B4&rankType=1"
+        },
+        {
+          "title": "中美元首海湖庄园再相聚",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E4%B8%AD%E7%BE%8E%E5%85%83%E9%A6%96%E6%B5%B7%E6%B9%96%E5%BA%84%E5%9B%AD%E5%86%8D%E7%9B%B8%E8%81%9A"
+        },
+        {
+          "title": "大国外交进行时丨习近平会见法国总统马克龙",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261215A04KUZ00"
+        },
+        {
+          "title": "详讯丨习近平出席二十国集团领导人第二十一次峰会并发表重要讲话",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34698553"
         }
       ],
       "insufficient": false,
       "tags": [
+        "大国外交",
         "G20",
-        "中美元首",
-        "大国外交"
+        "中美关系"
       ]
     },
     {
-      "topic": "明年起我国调整部分消费税：小汽车、摩托车等征税环节后移至零售",
-      "category": "财经/市场",
-      "overview": "我国宣布自2027年起调整部分消费税征收环节、税目、税率，小汽车、摩托车等征税环节从生产、进口后移至零售；相关话题在微博、百度、知乎、快手、B站、澎湃多平台同时上榜。",
-      "why": "消费税征收环节后移涉及地方财力分配与终端价格，是财税体制与消费市场的重大变量。",
-      "implication": "对消费者而言，买车、买首饰等终端价格与税负感受可能变化；对地方财政而言，税源归属将重新划分。具体税目税率与价格传导幅度，现有材料不足，需核验政策原文。",
-      "next": "关注财政部、税务总局实施细则与各地执行口径，以及车企、珠宝零售的定价反应。",
-      "sources": [
-        {
-          "title": "买车买首饰消费税新规来了",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B9%B0%E8%BD%A6%E4%B9%B0%E9%A6%96%E9%A5%B0%E6%B6%88%E8%B4%B9%E7%A8%8E%E6%96%B0%E8%A7%84%E6%9D%A5%E4%BA%86"
-        },
-        {
-          "title": "消费税调整影响解读",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%B6%88%E8%B4%B9%E7%A8%8E%E8%B0%83%E6%95%B4%E5%BD%B1%E5%93%8D%E8%A7%A3%E8%AF%BB"
-        },
-        {
-          "title": "买车买首饰消费税新规来了",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B9%B0%E8%BD%A6%E4%B9%B0%E9%A6%96%E9%A5%B0%E6%B6%88%E8%B4%B9%E7%A8%8E%E6%96%B0%E8%A7%84%E6%9D%A5%E4%BA%86&sa=fyb_news"
-        },
-        {
-          "title": "明年起，我国调整部分消费税征收环节、税目、税率，有哪些信息值得关注？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2115847230515180743"
-        },
-        {
-          "title": "我国2027年起调整部分消费税",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%88%91%E5%9B%BD2027%E5%B9%B4%E8%B5%B7%E8%B0%83%E6%95%B4%E9%83%A8%E5%88%86%E6%B6%88%E8%B4%B9%E7%A8%8E&rankType=1"
-        },
-        {
-          "title": "明年起部分消费税调整",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E6%98%8E%E5%B9%B4%E8%B5%B7%E9%83%A8%E5%88%86%E6%B6%88%E8%B4%B9%E7%A8%8E%E8%B0%83%E6%95%B4"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "消费税",
-        "财税改革",
-        "汽车"
-      ]
-    },
-    {
-      "topic": "DeepSeek V4.1-Flash-1214发布，成本与Agent能力成焦点",
+      "topic": "DeepSeek V4.1 Flash-1214发布，华为昇腾参与训练",
       "category": "科技/AI",
-      "overview": "DeepSeek正式发布V4.1-Flash-1214，Agent能力全面提升、强化长程复杂任务执行；微博称其成本仅GPT零头，知乎、B站、Hacker News、Hugging Face模型趋势同步热议，另有材料称华为昇腾参与训练。",
-      "why": "国产大模型在成本与Agent能力上对标国际前沿，直接影响开发者选型与算力产业链。",
-      "implication": "若成本优势属实，将加速AI应用侧降本；但“成本仅零头”“昇腾参与训练”等说法需核验官方技术报告与评测口径。",
-      "next": "关注第三方实测与基准排名变化（有帖子称排名算法变动致国产模型滑铁卢），以及开源权重与商用授权细节。",
+      "overview": "DeepSeek发布V4.1 Flash-1214，Agent能力全面提升，强化长程复杂任务执行；报道称华为昇腾参与训练，双方携手开发评测集，昇腾效率提升3.57倍。",
+      "why": "国产大模型与国产算力协同推进，是AI自主可控叙事的关键节点。",
+      "implication": "若报道属实，意味着国产模型训练对本土算力的依赖度提升；具体性能与训练细节现有材料不足，需核验原文。",
+      "next": "关注第三方跑分复现、昇腾适配范围及后续版本迭代节奏。",
       "sources": [
         {
-          "title": "DeepSeek成本仅GPT零头",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=DeepSeek%E6%88%90%E6%9C%AC%E4%BB%85GPT%E9%9B%B6%E5%A4%B4",
-          "original": {
-            "title": "刚刚，DeepSeek 重磅更新，华为昇腾参与训练，许愿式编程再进化",
-            "source": "自然学科/手机 / 电脑 / 硬件",
-            "url": "https://www.ifanr.com/1701279?utm_source=rss&utm_medium=rss&utm_campaign"
-          }
-        },
-        {
-          "title": "“DeepSeek想要变成人了”",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E2%80%9CDeepSeek%E6%83%B3%E8%A6%81%E5%8F%98%E6%88%90%E4%BA%BA%E4%BA%86%E2%80%9D&sa=fyb_news",
-          "original": {
-            "title": "刚刚，DeepSeek 重磅更新，华为昇腾参与训练，许愿式编程再进化",
-            "source": "自然学科/手机 / 电脑 / 硬件",
-            "url": "https://www.ifanr.com/1701279?utm_source=rss&utm_medium=rss&utm_campaign"
-          }
-        },
-        {
-          "title": "如何评价 Deepseek V4.1-Flash-1214？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2115879674416981763"
-        },
-        {
-          "title": "DeepSeek Flash1214实测",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=DeepSeek%20Flash1214%E5%AE%9E%E6%B5%8B"
-        },
-        {
-          "title": "DeepSeek V4.1八大硬核实测",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=DeepSeek%20V4.1%E5%85%AB%E5%A4%A7%E7%A1%AC%E6%A0%B8%E5%AE%9E%E6%B5%8B"
-        },
-        {
-          "title": "DeepSeek正式发布新模型",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=DeepSeek%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83%E6%96%B0%E6%A8%A1%E5%9E%8B",
-          "original": {
-            "title": "刚刚，DeepSeek 重磅更新，华为昇腾参与训练，许愿式编程再进化",
-            "source": "自然学科/手机 / 电脑 / 硬件",
-            "url": "https://www.ifanr.com/1701279?utm_source=rss&utm_medium=rss&utm_campaign"
-          }
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "DeepSeek",
-        "大模型",
-        "Agent"
-      ]
-    },
-    {
-      "topic": "GPT-6.3 Astra刷屏，OpenAI推出语音操控电脑功能Skydive",
-      "category": "科技/AI",
-      "overview": "GPT-6.3 Astra发布并解锁音频理解，被称成本降九成、额度提升；OpenAI同时推出Skydive语音交互界面，用户可语音指令让ChatGPT操控电脑，报道称速度提升17倍。",
-      "why": "头部模型迭代与交互形态变化，正在重塑编程、内容生产等行业的工具链。",
-      "implication": "“LLM吞噬视频模型”“AI编程工具洗牌”等讨论升温，但行业冲击幅度多为媒体与社区判断，需核验实测数据。",
-      "next": "关注Astra在Codex等工具中的长任务模式实测、定价与配额政策，以及企业侧采纳情况。",
-      "sources": [
-        {
-          "title": "GPT-6.3 冲击波，又让这几个行业开始震颤了",
+          "title": "刚刚，DeepSeek 重磅更新，华为昇腾参与训练，许愿式编程再进化",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4111505496770309"
+          "url": "https://www.36kr.com/p/4112686417806855"
+        },
+        {
+          "title": "梁文锋憋了两个月，DeepSeek发布V4.1-Flash-1214",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4112876825020166"
+        },
+        {
+          "title": "DeepSeek V4.1 Flash-1214 发布：Agent 能力全面提升，强化长程复杂任务执行能力",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041764.htm"
+        },
+        {
+          "title": "国产 AI 算力新引擎：DeepSeek 携手华为开发评测集，昇腾效率暴涨 3.57 倍",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041933.htm"
+        },
+        {
+          "title": "DeepSeek-v4.1-Flash-1214",
+          "source": "Hacker News",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+        },
+        {
+          "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "source": "Hugging Face 模型趋势",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大模型",
+        "国产算力"
+      ]
+    },
+    {
+      "topic": "ChatGPT Skydive与GPT-6.3 Astra：AI操控电脑与视频生成",
+      "category": "科技/AI",
+      "overview": "ChatGPT Skydive被称重新定义AI操控电脑，报道称GPT以26倍手速操控电脑；GPT-6.3 Astra刷屏，被指在视频创作与3D建模上表现突出，引发对专业视频模型护城河的讨论。",
+      "why": "AI从对话走向直接操作电脑与内容生产，冲击软件与视频行业格局。",
+      "implication": "若能力描述成立，人机交互与内容生产分工将发生变化；具体能力边界与商业影响现有材料不足，需核验原文。",
+      "next": "关注实测评测、OpenAI与苹果的人才与生态竞争进展。",
+      "sources": [
+        {
+          "title": "刚刚，ChatGPT Skydive 重新定义 AI 操控电脑，苹果最担心的事情发生了",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4112662698002179",
+          "original": {
+            "title": "ChatGPT Skydive 重新定义 AI 操控电脑，苹果最担心的事情发生了",
+            "source": "自然学科/手机 / 电脑 / 硬件",
+            "url": "https://www.ifanr.com/1701296?utm_source=rss&utm_medium=rss&utm_campaign"
+          }
+        },
+        {
+          "title": "刚刚，GPT用26倍手速闪电操控电脑，人类已经插不上手了",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4112666091177474"
         },
         {
           "title": "GPT-6.3 Astra刷屏，LLM正在吞噬视频模型",
@@ -229,268 +121,320 @@
           "url": "https://www.36kr.com/p/4111869452637833"
         },
         {
-          "title": "Codex + 6.3 Astra 干活实在太猛了！",
-          "source": "掘金文章榜",
-          "url": "https://juejin.cn/post/7718345954395062287"
-        },
-        {
-          "title": "为什么全网都在刷 GPT-6.3 Astra？3 倍额度、成本降九成，我拿 Codex 实测了 4 场硬仗！",
-          "source": "掘金文章榜",
-          "url": "https://juejin.cn/post/7717966830875017266"
-        },
-        {
-          "title": "GPT6.3Astra卖家秀和买家秀完整版！",
-          "source": "掘金文章榜",
-          "url": "https://juejin.cn/post/7718214018808512522"
-        },
-        {
-          "title": "OpenAI再推重磅新功能，用户开口就能让ChatGPT操控电脑。 ①OpenAI宣布推出名为Skydive的全新AI交互界面，用户只需通过语音发出指令，就能让ChatGPT代替自己操作电脑；②Skydive的操作速度已达到ChatGPT现",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1305181.html",
-          "original": {
-            "title": "ChatGPT又进化了！OpenAI推出语音操控电脑功能：速度提升17倍 - 驱动之家",
-            "source": "自然学科/手机 / 电脑 / 硬件",
-            "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1fRzZqek11UnJPVTBhRWdOUHlVeGczU1VUdDdfWHZ5V0w3VHo5LWxDWW1aNU4wdUFIeVQxSndSTXYyVl9IT3UtTzg1Rld0V2lUSWFzMlR3ejk?oc=5"
-          }
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "GPT-6.3",
-        "OpenAI",
-        "AI编程"
-      ]
-    },
-    {
-      "topic": "贾跃亭宣布法拉第未来退出整车制造",
-      "category": "财经/市场",
-      "overview": "法拉第未来正式宣布退出整车制造业务，12年累计烧掉约40亿美元；贾跃亭称辜负投资人信任，并表示AI递归时代传统车企将失去竞争优势、未来三年95%车企可能消失。",
-      "why": "这是造车新势力长周期投入失败的代表性案例，对融资环境与行业预期有信号意义。",
-      "implication": "“95%车企消失”属其个人判断，现有材料不足，需核验；但事件会加剧市场对高烧钱造车项目的审慎。",
-      "next": "关注FF后续业务转型方向、债务与股东处置，以及投资人回应。",
-      "sources": [
-        {
-          "title": "贾跃亭：告别造车，辜负了投资人信任",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4111423126357510"
-        },
-        {
-          "title": "贾跃亭造车梦碎：法拉第未来 12 年烧 40 亿美元，正式宣布退出整车制造",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1041300.htm"
-        },
-        {
-          "title": "法拉第未来宣布退出整车制造业务！贾跃亭：辜负投资人信任，AI 递归时代重新出发",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1041334.htm"
-        },
-        {
-          "title": "贾跃亭解释为何放弃造车：AI 递归时代让传统巨头、公司失去竞争优势，未来三年 95% 车企可能都会消失",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1041361.htm"
-        },
-        {
-          "title": "贾跃亭：告别造车，辜负了投资人信任",
+          "title": "GPT-6.3 Astra刷屏，LLM正在吞噬视频模型",
           "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4111423126357510"
+          "url": "https://www.36kr.com/p/4111869452637833"
+        },
+        {
+          "title": "刚刚，GPT用26倍手速闪电操控电脑，人类已经插不上手了",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4112666091177474"
+        },
+        {
+          "title": "GPT-6.3靠写代码“拍片”，冯骥直呼“惨绝人寰”，专业视频模型的护城河还剩多少？",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34697407"
         }
       ],
       "insufficient": false,
       "tags": [
-        "法拉第未来",
-        "造车",
-        "贾跃亭"
+        "AI智能体",
+        "视频生成"
       ]
     },
     {
-      "topic": "多款新能源车发生智能化事故，监管出手；充电宝乘机新规征求意见",
+      "topic": "甘肃会宁5.8级地震伤亡与震区恢复",
       "category": "社会/民生",
-      "overview": "腾讯新闻称多款新能源车发生智能化事故后监管出手；同时民航局就携带充电宝乘机新规征求意见，除3C认证外还须符合新国标，小米、安克、绿联等企业回应。",
-      "why": "智能驾驶安全与锂电池航空运输安全均属高关注度公共安全议题，监管介入将改变行业准入与产品标准。",
-      "implication": "车企需面对智能化功能安全责任界定，充电宝厂商需应对新国标切换与库存过渡；具体监管措施与过渡期安排，现有材料不足，需核验原文。",
-      "next": "关注监管文件正式稿、过渡期衔接安排及企业召回或产品调整。",
+      "overview": "甘肃会宁5.8级地震已致62人遇难，震区全面恢复供电，安置点开展空地立体监测，当地召开新闻发布会；多平台讨论破坏力为何较大。",
+      "why": "重大自然灾害直接关系民众生命安全与应急体系效能。",
+      "implication": "伤亡数字与破坏力成因需以官方通报为准；现有材料未给出完整原因分析，需核验原文。",
+      "next": "关注余震、安置保障、伤亡原因调查与灾后重建安排。",
       "sources": [
         {
-          "title": "携带充电宝乘机新规征求意见，不只要求 3C 认证，还要符合新国标，新规将带来哪些影响？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2115401675871724851"
+          "title": "会宁地震震区全面恢复供电",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%BC%9A%E5%AE%81%E5%9C%B0%E9%9C%87%E9%9C%87%E5%8C%BA%E5%85%A8%E9%9D%A2%E6%81%A2%E5%A4%8D%E4%BE%9B%E7%94%B5&sa=fyb_news"
         },
         {
-          "title": "多款新能源车发生智能化事故，监管出手了",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261214A0FRWZ00"
+          "title": "甘肃地震安置点空地立体监测",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%94%98%E8%82%83%E5%9C%B0%E9%9C%87%E5%AE%89%E7%BD%AE%E7%82%B9%E7%A9%BA%E5%9C%B0%E7%AB%8B%E4%BD%93%E7%9B%91%E6%B5%8B&rankType=1"
         },
         {
-          "title": "民航局充电宝新规征求意见，小米、安克、绿联等回应",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261214A0FZ0M00"
+          "title": "甘肃会宁5.8级地震为何伤亡较重",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%815.8%E7%BA%A7%E5%9C%B0%E9%9C%87%E4%B8%BA%E4%BD%95%E4%BC%A4%E4%BA%A1%E8%BE%83%E9%87%8D"
         },
         {
-          "title": "马上评｜充电宝新规拟出台，过渡衔接当更周全",
+          "title": "甘肃会宁地震已致62人遇难",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374628&topic_name=%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%81%E5%9C%B0%E9%9C%87%E5%B7%B2%E8%87%B462%E4%BA%BA%E9%81%87%E9%9A%BE"
+        },
+        {
+          "title": "甘肃会宁5.8级地震破坏力为何如此之大？",
           "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34693332"
+          "url": "https://www.thepaper.cn/newsDetail_forward_34695199"
+        },
+        {
+          "title": "直播丨甘肃会宁5.8级地震新闻发布会",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34696814"
         }
       ],
       "insufficient": false,
       "tags": [
-        "智能驾驶",
-        "充电宝",
-        "监管"
+        "地震",
+        "应急救灾"
       ]
     },
     {
-      "topic": "中央财办、证监会发声稳市，美股全线跳水",
+      "topic": "11月经济运行总体平稳，服务消费成重要支撑",
       "category": "财经/市场",
-      "overview": "中央财办称关键时刻该出手时就出手、发挥中央汇金类“平准基金”功能，证监会称加力发挥“国家队”稳市作用；同日美股高开低走、三大指数集体收跌，十大券商看后市继续看好A股修复行情。",
-      "why": "政策层对资本市场的表态直接影响流动性与风险偏好，是短期市场定价的关键变量。",
-      "implication": "稳市工具与“国家队”角色被进一步明确；但券商观点属机构判断，市场走势仍受外部波动影响。",
-      "next": "关注后续增量资金落地、汇金操作与A股成交与风格切换。",
+      "overview": "11月我国经济运行总体平稳，国家统计局称服务消费成为消费增长的重要支撑；中央经济工作会议解读强调五个不可忽略的深意。",
+      "why": "月度数据与政策定调共同构成判断经济走势的基础。",
+      "implication": "服务消费被点名为支撑项，意味着消费结构继续向服务倾斜；具体分项数据现有材料不足，需核验原文。",
+      "next": "关注后续月度数据、政策落地节奏与消费刺激措施。",
       "sources": [
         {
-          "title": "深夜，美股全线跳水；中央财办、证监会发声，事关资本市场。 ①中央财办：关键时刻该出手时就出手，发挥中央汇金类“平准基金”功能②证监会：加力发挥“国家队”稳市作用③美股高开低走，三大指数集体收跌④明年起部分消费税征收环节后移至零售环节⑤科创半",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1305179.html"
+          "title": "11月我国经济运行总体平稳",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=11%E6%9C%88%E6%88%91%E5%9B%BD%E7%BB%8F%E6%B5%8E%E8%BF%90%E8%A1%8C%E6%80%BB%E4%BD%93%E5%B9%B3%E7%A8%B3"
         },
         {
-          "title": "十大券商看后市｜继续看好A股修复行情，短期或以窄幅震荡为主",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34693047"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "资本市场",
-        "稳市",
-        "美股"
-      ]
-    },
-    {
-      "topic": "AI芯片与开源生态：中芯国际高管称中国不需要千百家AI芯片公司",
-      "category": "科技/AI",
-      "overview": "知乎热议中芯国际高管称中国不需要千百家AI芯片公司、华为寒武纪足矣；同期有美国针对HuggingFace和GitHub的KYC提案讨论，以及“Tell Congress: No ID Checks for Open Models”的呼吁。",
-      "why": "AI芯片供给格局与开源模型身份核验，分别关系国内算力产业整合与全球开源生态走向。",
-      "implication": "若行业整合加速，中小芯片公司生存空间收窄；KYC提案若推进，将影响开源模型分发与开发者协作方式，目前仍处讨论阶段。",
-      "next": "关注国内AI芯片厂商融资与并购动向，以及美方KYC提案的立法进展。",
-      "sources": [
-        {
-          "title": "如何看待中芯国际高管称：中国不需要千百家 AI 芯片公司，华为寒武纪足矣?",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2115462933190816091"
+          "title": "11月份经济运行总体平稳",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=11%E6%9C%88%E4%BB%BD%E7%BB%8F%E6%B5%8E%E8%BF%90%E8%A1%8C%E6%80%BB%E4%BD%93%E5%B9%B3%E7%A8%B3&sa=fyb_news"
         },
         {
-          "title": "美国针对 HuggingFace 和 Github 的 KYC 提案，可能是灭顶之灾？",
-          "source": "V2EX 热榜",
-          "url": "https://www.v2ex.com/t/1264395"
-        },
-        {
-          "title": "Tell Congress: No ID Checks for Open Models",
-          "source": "Hacker News",
-          "url": "https://osaidefense.org/campaigns/stop-the-trace-act/",
-          "original": {
-            "title": "Strain-Engineered highly lattice-mismatched epitaxial halide perovskite core-shell heterostructures",
-            "source": "自然学科/化学 / 材料",
-            "url": "https://www.nature.com/articles/s41467-026-80234-z"
-          }
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "AI芯片",
-        "开源",
-        "KYC"
-      ]
-    },
-    {
-      "topic": "华为、小米、字节等签署自律公约，用户可关闭个性化推荐",
-      "category": "科技/AI",
-      "overview": "华为、小米、OPPO、vivo、荣耀、字节、腾讯、百度、淘天、快手等签署自律公约，用户可关闭个性化推荐；苹果同期为Safari新增全局隐私控制，可一键要求网站不售卖、共享个人信息。",
-      "why": "推荐算法与个人数据使用是平台经济监管与用户权益的核心议题。",
-      "implication": "平台需提供可操作的关闭入口，可能影响广告与推荐业务效率；实际执行力度与默认设置细节，现有材料不足，需核验公约文本。",
-      "next": "关注各App上线关闭入口的时间表与用户体验反馈。",
-      "sources": [
-        {
-          "title": "华为、小米、OPPO、vivo、荣耀、字节、腾讯、百度、淘天、快手等签署自律公约，用户可关闭个性化推荐",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1041599.htm"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "个性化推荐",
-        "隐私",
-        "平台自律"
-      ]
-    },
-    {
-      "topic": "武汉因雨雪全市停课一天，多地出现大雪、冻雨与道路结冰",
-      "category": "社会/民生",
-      "overview": "武汉市教育局通知15日全市幼儿园、小学、初中停课一天，三至九年级启动线上教学预案；快手、头条等平台同时出现大雪刷白武汉、贵州冻雨雨夹雪道路结冰、湖北雪后现状等话题。",
-      "why": "极端天气直接影响交通、教学与城市运行，是区域性民生重点。",
-      "implication": "雨雪冰冻叠加会宁县地震救援低温，需关注跨区域应急资源调配；具体交通管制与复课安排需以官方通知为准。",
-      "next": "关注后续降温降雪预报、交通管制与复课通知。",
-      "sources": [
-        {
-          "title": "大雪一夜刷白武汉",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%A4%A7%E9%9B%AA%E4%B8%80%E5%A4%9C%E5%88%B7%E7%99%BD%E6%AD%A6%E6%B1%89&rankType=1"
-        },
-        {
-          "title": "贵州冻雨雨夹雪道路结冰",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%B4%B5%E5%B7%9E%E5%86%BB%E9%9B%A8%E9%9B%A8%E5%A4%B9%E9%9B%AA%E9%81%93%E8%B7%AF%E7%BB%93%E5%86%B0&rankType=1"
-        },
-        {
-          "title": "直击湖北雪后现状",
+          "title": "在“稳”与“进”中看中国经济韧性潜力",
           "source": "今日头条",
-          "url": "https://webcast-open.douyin.com/open/media_live/927139648505"
+          "url": "https://www.toutiao.com/trending/7718977208341037099/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718977208341037099%22%2C%22hot_board_impr_id%22%3A%222026121516505108B18B490B44B0E6AB6E%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9C%A8%E2%80%9C%E7%A8%B3%E2%80%9D%E4%B8%8E%E2%80%9C%E8%BF%9B%E2%80%9D%E4%B8%AD%E7%9C%8B%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E9%9F%A7%E6%80%A7%E6%BD%9C%E5%8A%9B%22%7D&rank=&style_id=40132&topic_id=7718977208341037099"
         },
         {
-          "title": "武汉市教育局：全市停课一天。 据大武汉客户端，武汉市教育局紧急通知：因雨雪较大，15日（今天）全市幼儿园、小学、初中停课一天。 全体教职员工正常上班，家中无人照看的学生在确保交通安全的前提下可送学校托管。三至九年级启动线上教学预案。居家学生",
+          "title": "点“经”之笔丨中央经济工作会议：五个不可忽略的深意",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261213A08HXF00"
+        },
+        {
+          "title": "国家统计局：服务消费成为消费增长的重要支撑",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261215A09HE700"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "宏观经济",
+        "消费"
+      ]
+    },
+    {
+      "topic": "冬季雨雪冰冻天气与交通电力应对",
+      "category": "社会/民生",
+      "overview": "冰冻、暴雪、低温三预警齐发，长江下游大面积降雪，沿海人船进港避风并暂停新造船出江试航；华中能源监管局召开湖北电力行业防范雨雪冰冻天气调度会，西安部分列车预计晚点。",
+      "why": "极端天气影响交通、电力与生产生活秩序。",
+      "implication": "能源与交通部门已进入应急调度状态，短期出行与用电需留意预警；具体影响范围现有材料不足，需核验原文。",
+      "next": "关注预警升级、列车晚点与电力保供情况。",
+      "sources": [
+        {
+          "title": "西安部分列车将会出现晚点",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%A5%BF%E5%AE%89%E9%83%A8%E5%88%86%E5%88%97%E8%BD%A6%E5%B0%86%E4%BC%9A%E5%87%BA%E7%8E%B0%E6%99%9A%E7%82%B9&rankType=1"
+        },
+        {
+          "title": "城事｜冰冻、暴雪、低温三预警齐发，专家提示注意防寒保暖",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261215A09IXJ00"
+        },
+        {
+          "title": "华中能源监管局召开湖北电力行业防范应对雨雪冰冻天气视频调度会。 华中能源监管局召开湖北电力行业防范应对雨雪冰冻天气视频调度会，贯彻落实国家能源局和湖北省委省政府工作部署，统一思想、压实责任、细化措施，动员辖区各电力企业坚决打赢本轮雨雪冰冻灾",
           "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1305182.html"
+          "url": "https://www.huxiu.com/moment/1305333.html"
         }
       ],
       "insufficient": false,
       "tags": [
         "极端天气",
-        "停课",
-        "武汉"
+        "交通电力"
       ]
     },
     {
-      "topic": "OpenAI据悉计划最早2027年初IPO，Anthropic首次为数据中心融资提供补贴",
-      "category": "财经/市场",
-      "overview": "36氪称OpenAI据悉计划最早于2027年初IPO；虎嗅消息人士称Anthropic首次同意为一座数据中心融资提供补贴，承担TeraWulf发行的52.5亿美元垃圾债券收益率超8.6%对应的利息成本。",
-      "why": "头部AI公司资本化与重资产融资方式，反映AI基础设施投入的规模与风险结构。",
-      "implication": "若IPO与补贴融资推进，AI算力竞赛将进一步绑定资本市场；上述消息均来自“据悉”“消息人士”，需核验官方披露。",
-      "next": "关注OpenAI上市进程与Anthropic融资条款的正式确认。",
+      "topic": "苹果智能正式入华，iOS 27.3发布",
+      "category": "科技/AI",
+      "overview": "iOS 27.3正式版发布，Apple智能中国首秀，阿里千问成为苹果AI入华关键伙伴，增强iPhone Duo；实测国行苹果AI被评价为一半欢喜一半忧。",
+      "why": "苹果AI落地中国涉及本土合作方与用户体验，影响终端AI竞争格局。",
+      "implication": "意味着中国AI助手市场多了一个重量级入口；实际体验与功能边界需以实测为准。",
+      "next": "关注功能开放范围、千问合作细节与用户反馈。",
       "sources": [
         {
-          "title": "8点1氪丨OpenAI据悉计划最早于2027年初IPO；奥迪A6L跌至26万；苹果首款产品Apple-1电脑将被拍卖，由乔布斯亲笔编号",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4111312497690112"
+          "title": "苹果 iOS 27.3 正式版发布：Apple 智能中国首秀，增强 iPhone Duo",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041820.htm",
+          "original": {
+            "title": "具透 | 国行 Apple 智能、iPhone Duo 面部解锁…… iOS 27.3 值得关注的新特性",
+            "source": "自然学科/手机 / 电脑 / 硬件",
+            "url": "https://sspai.com/post/120587"
+          }
         },
         {
-          "title": "消息人士：Anthropic首次同意为一座数据中心的融资提供补贴，承担TeraWulf发行的52.5亿美元垃圾债券收益率超过8.6%所对应的利息成本。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1305187.html"
-        },
-        {
-          "title": "8点1氪丨OpenAI据悉计划最早于2027年初IPO；奥迪A6L跌至26万；苹果首款产品Apple-1电脑将被拍卖，由乔布斯亲笔编号",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4111312497690112"
+          "title": "iOS / iPadOS 27.3 推送：中国用户迎来 Apple 智能首秀，阿里千问成苹果 AI 入华关键伙伴",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041823.htm"
         }
       ],
       "insufficient": false,
       "tags": [
-        "OpenAI",
-        "Anthropic",
-        "AI融资"
+        "苹果",
+        "端侧AI"
+      ]
+    },
+    {
+      "topic": "小汽车等5类商品消费税调整，征税环节后移至零售",
+      "category": "财经/市场",
+      "overview": "明年起我国调整小汽车、摩托车等消费税征收，征税环节从生产、进口后移至零售；同时报道称仅3C认证的充电宝明年或不能登机。",
+      "why": "税制环节调整直接影响汽车等大宗消费定价与行业链条。",
+      "implication": "零售环节征税可能改变厂商与渠道的税负分配；具体税率与价格影响现有材料不足，需核验原文。",
+      "next": "关注实施细则、税率安排与车企渠道应对。",
+      "sources": [
+        {
+          "title": "8点1氪丨仅3C认证的充电宝明年或不能登机；12年花费近40亿美元，贾跃亭宣布放弃造车；小汽车等5类商品将迎消费税调整",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4112722419681033"
+        },
+        {
+          "title": "明年起我国调整小汽车、摩托车等消费税征收，征税环节从生产、进口后移至零售",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041627.htm"
+        },
+        {
+          "title": "8点1氪丨仅3C认证的充电宝明年或不能登机；12年花费近40亿美元，贾跃亭宣布放弃造车；小汽车等5类商品将迎消费税调整",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4112722419681033"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "消费税",
+        "汽车"
+      ]
+    },
+    {
+      "topic": "充电宝安全与“年抛”争议",
+      "category": "社会/民生",
+      "overview": "百度热搜称充电宝成了“年抛”，同时报道仅3C认证的充电宝明年或不能登机。",
+      "why": "充电宝是高频随身物品，安全认证与使用寿命关系公共安全。",
+      "implication": "若登机规则收紧，将影响存量产品使用与行业标准；具体执行口径需核验原文。",
+      "next": "关注民航与监管部门的正式规定及厂商合规进展。",
+      "sources": [
+        {
+          "title": "充电宝成了“年抛”",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%85%85%E7%94%B5%E5%AE%9D%E6%88%90%E4%BA%86%E2%80%9C%E5%B9%B4%E6%8A%9B%E2%80%9D&sa=fyb_news"
+        },
+        {
+          "title": "8点1氪丨仅3C认证的充电宝明年或不能登机；12年花费近40亿美元，贾跃亭宣布放弃造车；小汽车等5类商品将迎消费税调整",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4112722419681033"
+        },
+        {
+          "title": "8点1氪丨仅3C认证的充电宝明年或不能登机；12年花费近40亿美元，贾跃亭宣布放弃造车；小汽车等5类商品将迎消费税调整",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4112722419681033"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "消费安全",
+        "民航规定"
+      ]
+    },
+    {
+      "topic": "巴菲特遗嘱细节曝光",
+      "category": "财经/市场",
+      "overview": "巴菲特遗嘱公开，妻子获1亿美元，三个子女每人2000万美元，长期服务员工获10万至逾百万元，员工合计数百万。",
+      "why": "顶级投资者的财富分配安排具有广泛示范与讨论价值。",
+      "implication": "分配结构体现对家庭与员工的差异化安排；具体信托与税务安排现有材料不足，需核验原文。",
+      "next": "关注伯克希尔后续股权安排与慈善捐赠计划。",
+      "sources": [
+        {
+          "title": "巴菲特遗嘱公开，分给妻子 1 亿、孩子每人 2000 万、员工数百万，如何看待他的安排？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116091586006214282"
+        },
+        {
+          "title": "巴菲特遗嘱细节曝光：妻子获 1 亿美元，三个子女每人 2000 万美元",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041922.htm"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "财富传承",
+        "伯克希尔"
+      ]
+    },
+    {
+      "topic": "食品安全与肉企关联调查",
+      "category": "社会/民生",
+      "overview": "山东三家肉企被曝与哈尔滨病猪企业存在关联，当地开启调查；V2EX热榜亦出现食品安全问题讨论。",
+      "why": "食品安全直接关系公众健康与行业信任。",
+      "implication": "调查结果将影响相关企业声誉与监管力度；涉事细节现有材料不足，需核验原文。",
+      "next": "关注官方调查通报与涉事企业回应。",
+      "sources": [
+        {
+          "title": "山东三家肉企被曝与哈尔滨病猪企业存在关联，当地开启调查，哪些信息值得关注？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116103659725645044"
+        },
+        {
+          "title": "又见食品安全问题",
+          "source": "V2EX 热榜",
+          "url": "https://www.v2ex.com/t/1264744"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "食品安全",
+        "监管调查"
+      ]
+    },
+    {
+      "topic": "体育与文娱热点：国乒任务完成、王楚钦回归、马刺逆转",
+      "category": "文娱/体育",
+      "overview": "王励勤称国乒出色完成全年赛事任务，王楚钦发文称全新自己正在路上；NBA方面文班亚马46分15板8助，马刺加时24分逆转快船。",
+      "why": "竞技体育与运动员动态在多个平台形成高热度话题。",
+      "implication": "国乒年度总结与核心球员状态关系后续赛事备战；具体赛程安排现有材料不足，需核验原文。",
+      "next": "关注国乒新赛季名单与王楚钦复出表现。",
+      "sources": [
+        {
+          "title": "王励勤称国乒出色完成全年赛事任务",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%8E%8B%E5%8A%B1%E5%8B%A4%E7%A7%B0%E5%9B%BD%E4%B9%92%E5%87%BA%E8%89%B2%E5%AE%8C%E6%88%90%E5%85%A8%E5%B9%B4%E8%B5%9B%E4%BA%8B%E4%BB%BB%E5%8A%A1"
+        },
+        {
+          "title": "重新感受到快乐的感觉真好，追梦的路上总会出现起起伏伏只要目标坚定了一切都不重要了，谢谢所有人这段时间的关心和帮助，请别着急一个全新的王楚钦正在路上🫡🇨🇳🇨🇳🇨🇳",
+          "source": "抖音热点",
+          "url": "https://www.douyin.com/video/7719108701096884337"
+        },
+        {
+          "title": "英格拉姆中投准绝平，文班绝杀超时，马刺快船战至加时 #英格拉姆中投准绝平 #文班绝杀超时 #快船vs马刺 #快船马刺战至加时",
+          "source": "抖音热点",
+          "url": "https://www.douyin.com/video/7718984210572217626"
+        },
+        {
+          "title": "文班亚马先是面对两人防守漂移中投打进，随后助攻底角卡布三分命中，一投一助杀死比赛，马刺完成24分大逆转，加时力克快船 #文班一投一助杀死比赛 #卡布底角三分 #马刺24分逆转胜快船 #马刺加时力克快船 #文班亚马46分15板8助",
+          "source": "抖音热点",
+          "url": "https://www.douyin.com/video/7718988775354944787"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "国乒",
+        "NBA"
       ]
     }
   ],
   "date": "2026-12-15",
-  "updatedAt": "2026-12-15T00:04:02.037Z",
-  "fingerprint": "9242d432874a0251",
+  "updatedAt": "2026-12-15T08:51:51.659Z",
+  "fingerprint": "23e3fd0b17dbed40",
   "stale": false
 }
