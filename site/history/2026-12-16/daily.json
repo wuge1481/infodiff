@@ -1,0 +1,442 @@
+{
+  "summary": "今日最重大事件是中美元首在G20峰会期间举行会晤并达成重要共识，双方在芯片出口与台湾问题上释放缓和信号，同时特朗普宣布美国愿向中国出口更多芯片。国内方面，11月国民经济成绩单公布，吉林省委常委邱江被查，甘肃会宁地震致62人遇难引发关注。科技领域，DeepSeek V4.1-Flash与GPT-6.3 Astra同日发布，英伟达暂停对华出货合规芯片，AI竞争与地缘博弈交织。",
+  "items": [
+    {
+      "topic": "中美元首G20会晤达成重要共识",
+      "importance": 95,
+      "category": "国际/时政",
+      "overview": "习近平同美国总统特朗普在G20迈阿密峰会期间举行会晤，这是2026年第四次面对面会晤，双方达成重要共识；特朗普表示美国愿向中国出口更多芯片，并称不支持台湾地区领导人的想法举动。",
+      "why": "中美关系是全球最重要的双边关系，元首会晤在芯片出口与台湾问题上的表态直接牵动全球供应链与地缘格局。",
+      "implication": "芯片出口松动的信号可能缓解科技产业链紧张，台湾问题上的表态则影响地区安全预期；但具体共识内容仍需看后续落实。",
+      "next": "关注双方是否发布联合声明或具体协议文本，以及英伟达等企业对华出货政策是否随之调整。",
+      "sources": [
+        {
+          "title": "中美元首达成重要共识",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E7%BE%8E%E5%85%83%E9%A6%96%E8%BE%BE%E6%88%90%E9%87%8D%E8%A6%81%E5%85%B1%E8%AF%86"
+        },
+        {
+          "title": "美方不支持台湾地区领导人的想法举动",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E6%96%B9%E4%B8%8D%E6%94%AF%E6%8C%81%E5%8F%B0%E6%B9%BE%E5%9C%B0%E5%8C%BA%E9%A2%86%E5%AF%BC%E4%BA%BA%E7%9A%84%E6%83%B3%E6%B3%95%E4%B8%BE%E5%8A%A8"
+        },
+        {
+          "title": "习近平继续出席G20峰会",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E7%BB%A7%E7%BB%AD%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&sa=fyb_news"
+        },
+        {
+          "title": "特朗普：美国愿向中国出口更多芯片",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%89%B9%E6%9C%97%E6%99%AE%EF%BC%9A%E7%BE%8E%E5%9B%BD%E6%84%BF%E5%90%91%E4%B8%AD%E5%9B%BD%E5%87%BA%E5%8F%A3%E6%9B%B4%E5%A4%9A%E8%8A%AF%E7%89%87&sa=fyb_news"
+        },
+        {
+          "title": "中美元首达成重要共识",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E7%BE%8E%E5%85%83%E9%A6%96%E8%BE%BE%E6%88%90%E9%87%8D%E8%A6%81%E5%85%B1%E8%AF%86&sa=fyb_news"
+        },
+        {
+          "title": "特朗普：不支持台湾地区领导人的举动",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%89%B9%E6%9C%97%E6%99%AE%EF%BC%9A%E4%B8%8D%E6%94%AF%E6%8C%81%E5%8F%B0%E6%B9%BE%E5%9C%B0%E5%8C%BA%E9%A2%86%E5%AF%BC%E4%BA%BA%E7%9A%84%E4%B8%BE%E5%8A%A8&sa=fyb_news"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中美关系",
+        "G20",
+        "芯片"
+      ],
+      "rank": 1,
+      "tier": "S"
+    },
+    {
+      "topic": "甘肃会宁地震致62人遇难",
+      "importance": 85,
+      "category": "社会/民生",
+      "overview": "甘肃会宁地震已致62人遇难，当地此前已为常住人口投保；有00后小伙捐款100万。",
+      "why": "重大自然灾害造成大量人员伤亡，是当日最严重的社会突发事件。",
+      "implication": "考验地方应急响应与灾后重建能力，保险覆盖情况可能成为灾后救助讨论焦点。",
+      "next": "关注伤亡数字更新、救援进展与灾后安置及保险理赔情况。",
+      "sources": [
+        {
+          "title": "会宁地震00后小伙捐款100万",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%BC%9A%E5%AE%81%E5%9C%B0%E9%9C%8700%E5%90%8E%E5%B0%8F%E4%BC%99%E6%8D%90%E6%AC%BE100%E4%B8%87&rankType=1"
+        },
+        {
+          "title": "甘肃会宁地震已致62人遇难",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374628&topic_name=%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%81%E5%9C%B0%E9%9C%87%E5%B7%B2%E8%87%B462%E4%BA%BA%E9%81%87%E9%9A%BE"
+        },
+        {
+          "title": "言短意长｜地震前已为会宁常住人口投保，给当地政府点赞",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34704371"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "地震",
+        "灾害",
+        "甘肃"
+      ],
+      "rank": 2,
+      "tier": "S"
+    },
+    {
+      "topic": "DeepSeek V4.1-Flash与GPT-6.3 Astra同日发布",
+      "importance": 82,
+      "category": "科技/AI",
+      "overview": "DeepSeek发布V4.1-Flash-1214，评分接近GPT-6.2-sol、速度达500 t/s；OpenAI发布GPT-6.3 Astra，可通过分析声音或动作轨迹判断用户写的字，并上线Skydive嘴控功能。",
+      "why": "中美头部大模型同日更新，性能与成本对比成为行业焦点，直接影响AI应用生态与竞争格局。",
+      "implication": "国产模型在速度与性价比上持续逼近国际前沿，GPT-6.3的新能力则引发隐私与安全讨论。",
+      "next": "关注第三方基准测试结果、API定价变化及企业级应用落地情况。",
+      "sources": [
+        {
+          "title": "GPT-6.3 Astra面世，“会用AI”正在失去价值？",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4113385738770049"
+        },
+        {
+          "title": "ChatGPT正式上线重大改版，Chat与Work合二为一",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4113327277999622"
+        },
+        {
+          "title": "OpenAI 刚发布的 Skydive 是什么：用法、限制和优缺点一次讲清",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7719435503519891471"
+        },
+        {
+          "title": "【GPT-6.3 实战】半夜开持续模式写 3D 游戏，睡醒看到翻倍账单和塑料手感我人麻了😭（附 12 款爆款复现）",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7719467001668091939"
+        },
+        {
+          "title": "DeepSeek V4.1 Flash 新版本发布，跑分不输 M4、K3.1 Pro；贾跃亭宣布放弃造车；Apple 智能正式登陆中国",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375375"
+        },
+        {
+          "title": "GPT-6.3 Astra 被网友直呼“恐怖如斯”，可通过分析声音或动作轨迹判断用户写的字",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1042380.htm"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大模型",
+        "DeepSeek",
+        "OpenAI"
+      ],
+      "rank": 3,
+      "tier": "S"
+    },
+    {
+      "topic": "11月国民经济成绩单公布",
+      "importance": 80,
+      "category": "财经/市场",
+      "overview": "11月国民经济成绩单公布，官方强调经济稳中有进、向新向优；前11个月市场销售规模扩大，两年来全国累计审核发放育儿补贴超6000万人次。",
+      "why": "月度经济数据是判断宏观走势与政策取向的核心依据，涉及消费、就业与民生补贴等多维度。",
+      "implication": "数据反映内需政策效果与结构性亮点，育儿补贴规模显示民生投入力度，为后续政策定调提供依据。",
+      "next": "关注12月中央经济工作会议对明年政策的部署及具体分项数据解读。",
+      "sources": [
+        {
+          "title": "11月国民经济成绩单公布",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=11%E6%9C%88%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E6%88%90%E7%BB%A9%E5%8D%95%E5%85%AC%E5%B8%83&sa=fyb_news"
+        },
+        {
+          "title": "经济发展不断上“新”",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%BB%8F%E6%B5%8E%E5%8F%91%E5%B1%95%E4%B8%8D%E6%96%AD%E4%B8%8A%E2%80%9C%E6%96%B0%E2%80%9D&sa=fyb_news"
+        },
+        {
+          "title": "前11个月我国市场销售规模扩大",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%89%8D11%E4%B8%AA%E6%9C%88%E6%88%91%E5%9B%BD%E5%B8%82%E5%9C%BA%E9%94%80%E5%94%AE%E8%A7%84%E6%A8%A1%E6%89%A9%E5%A4%A7&rankType=1"
+        },
+        {
+          "title": "中国经济稳中有进向新向优",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/article/7719515529194537499"
+        },
+        {
+          "title": "两年来全国已累计审核发放育儿补贴超6000万人次",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261216A07XQ000",
+          "original": {
+            "title": "两年来全国已累计审核发放育儿补贴超6000万人次",
+            "source": "社会学科/宏观 / 市场",
+            "url": "https://www.chinanews.com.cn/cj/2026/12-16/10749574.shtml"
+          }
+        },
+        {
+          "title": "11月国民经济成绩单公布 “新”在哪里？“优”在何处？",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261216A04X0100"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "宏观经济",
+        "消费",
+        "育儿补贴"
+      ],
+      "rank": 4,
+      "tier": "A"
+    },
+    {
+      "topic": "吉林省委常委邱江被查",
+      "importance": 78,
+      "category": "社会/民生",
+      "overview": "吉林省委常委、统战部部长邱江在任上被查。",
+      "why": "省级党委常委级别官员落马属于高关注度反腐事件，反映持续高压的反腐态势。",
+      "implication": "显示反腐仍在纵深推进，可能牵动吉林省相关人事与统战系统工作安排。",
+      "next": "关注官方通报的违纪违法细节及后续人事调整。",
+      "sources": [
+        {
+          "title": "吉林省统战部部长邱江被查",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%90%89%E6%9E%97%E7%9C%81%E7%BB%9F%E6%88%98%E9%83%A8%E9%83%A8%E9%95%BF%E9%82%B1%E6%B1%9F%E8%A2%AB%E6%9F%A5&rankType=1",
+          "original": {
+            "title": "吉林省委常委、统战部部长邱江任上被查",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://www.chinanews.com.cn/gn/2026/12-16/10749583.shtml"
+          }
+        },
+        {
+          "title": "吉林省委常委邱江被查",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7719363195202375211/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719363195202375211%22%2C%22hot_board_impr_id%22%3A%22202612161308247B0F35215D6442D4DF84%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%90%89%E6%9E%97%E7%9C%81%E5%A7%94%E5%B8%B8%E5%A7%94%E9%82%B1%E6%B1%9F%E8%A2%AB%E6%9F%A5%22%7D&rank=&style_id=40132&topic_id=7719363195202375211",
+          "original": {
+            "title": "吉林省委常委、统战部部长邱江任上被查",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://www.chinanews.com.cn/gn/2026/12-16/10749583.shtml"
+          }
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "反腐",
+        "人事"
+      ],
+      "rank": 5,
+      "tier": "A"
+    },
+    {
+      "topic": "英伟达暂停对华出货合规芯片",
+      "importance": 76,
+      "category": "科技/AI",
+      "overview": "英伟达暂停对华出货L20、RTX Pro 5000等四款合规芯片；同时纽约州总检察长对英伟达董事会及高层展开第二起重大州级调查。",
+      "why": "合规型号也被停供，显示出口管制与公司合规风险叠加，直接影响中国AI算力供给。",
+      "implication": "国内算力采购可能转向国产替代，英伟达面临监管与市场双重压力。",
+      "next": "关注停供原因说明、是否恢复出货及国产芯片替代进展。",
+      "sources": [
+        {
+          "title": "英伟达暂停对华出货 L20 、 RTX Pro 5000 等四款合规芯片，合规型号为什么也要停？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116175132351910211"
+        },
+        {
+          "title": "美媒：黄仁勋将亮相CES2027复职后拟重返全球科技展会舞台。 北京时间12月16日，据美国科技媒体The Information报道，知情人士透露，英伟达CEO黄仁勋计划于明年1月以“特邀嘉宾”身份出席在美国拉斯维加斯举行的国际消费电子展",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1305518.html"
+        },
+        {
+          "title": "加州之后纽约再出手，英伟达面临第二起重大州级调查。 12月16日，财闻援引华尔街日报，知情人士透露，纽约州总检察长利蒂希娅·詹姆斯正在调查英伟达（NVDA.US）董事会及公司高层对黄仁勋婚外情的知情程度，以及黄仁勋与客户的业务往来。詹姆斯办",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1305516.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "英伟达",
+        "芯片出口",
+        "算力"
+      ],
+      "rank": 6,
+      "tier": "B"
+    },
+    {
+      "topic": "武汉及多地暴雪冰冻天气",
+      "importance": 72,
+      "category": "社会/民生",
+      "overview": "武汉遭遇65年来同期最大降雪，10万车位免费开放，教育局通知继续停课；安徽16市启动低温雨雪冰冻灾害四级响应，岳西发布暴雪红色预警；黄河以南大范围雨雪冰冻来袭。",
+      "why": "极端天气影响交通、电力与民生，多地启动应急响应。",
+      "implication": "考验城市应急与保供能力，输电线路覆冰等风险需持续防范。",
+      "next": "关注天气过程结束时间、交通恢复与电力保供情况。",
+      "sources": [
+        {
+          "title": "武汉暴雪10万车位免费开放",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%AD%A6%E6%B1%89%E6%9A%B4%E9%9B%AA10%E4%B8%87%E8%BD%A6%E4%BD%8D%E5%85%8D%E8%B4%B9%E5%BC%80%E6%94%BE&rankType=1"
+        },
+        {
+          "title": "武汉65年来同期最大降雪",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%AD%A6%E6%B1%8965%E5%B9%B4%E6%9D%A5%E5%90%8C%E6%9C%9F%E6%9C%80%E5%A4%A7%E9%99%8D%E9%9B%AA&rankType=1"
+        },
+        {
+          "title": "大规模暴雨暴雪又在酝酿中",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E5%A4%A7%E8%A7%84%E6%A8%A1%E6%9A%B4%E9%9B%A8%E6%9A%B4%E9%9B%AA%E5%8F%88%E5%9C%A8%E9%85%9D%E9%85%BF%E4%B8%AD"
+        },
+        {
+          "title": "抢通冰雪中的生命线",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/article/7719496016835265087"
+        },
+        {
+          "title": "黄河以南大范围雨雪冰冻来袭 文化和旅游部紧急提示",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261216A07Y1100"
+        },
+        {
+          "title": "（图表）2026年冬全国用电负荷首创冬季新高",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261215A0FIBI00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "暴雪",
+        "极端天气",
+        "应急"
+      ],
+      "rank": 7,
+      "tier": "B"
+    },
+    {
+      "topic": "苹果AI正式登陆中国",
+      "importance": 70,
+      "category": "科技/AI",
+      "overview": "Apple智能正式登陆中国，iPhone、Mac均可使用，苹果CEO特努斯表示很高兴把首批核心功能带给中国用户；iOS 27.3新增中国公共预警系统地震台风警报推送。",
+      "why": "苹果AI入华涉及数据合规与本地化，影响数亿中国用户的终端体验。",
+      "implication": "可能带动国内AI应用生态竞争，同时引发对数据安全与功能完整性的讨论。",
+      "next": "关注功能实际体验、后续功能开放节奏及与国产模型的合作情况。",
+      "sources": [
+        {
+          "title": "实测国行苹果 AI 正式版：iPhone、Mac 都能用，一半欢喜一半忧",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4113198849181188"
+        },
+        {
+          "title": "DeepSeek V4.1 Flash 新版本发布，跑分不输 M4、K3.1 Pro；贾跃亭宣布放弃造车；Apple 智能正式登陆中国",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375375"
+        },
+        {
+          "title": "iPhone“地震预警”来了：苹果 iOS 27.3 新增中国公共预警系统的警报推送，含地震、台风等",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1042204.htm"
+        },
+        {
+          "title": "苹果 CEO 特努斯：很高兴今天把 Apple 智能首批核心功能带给中国用户",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1042211.htm"
+        },
+        {
+          "title": "实测国行苹果 AI 正式版：iPhone、Mac 都能用，一半欢喜一半忧",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4113198849181188"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "苹果",
+        "AI",
+        "本地化"
+      ],
+      "rank": 8,
+      "tier": "B"
+    },
+    {
+      "topic": "《复仇者联盟5》上映口碑两极分化",
+      "importance": 68,
+      "category": "文娱/体育",
+      "overview": "《复仇者联盟5：毁灭之日》上映，预售破3亿，但MC及烂番茄创系列最低，口碑两极分化。",
+      "why": "漫威旗舰IP的市场表现是观察好莱坞大片周期与观众口味变化的重要样本。",
+      "implication": "高预售与低口碑的反差可能影响后续票房走势及漫威宇宙规划。",
+      "next": "关注首周末票房与后续口碑发酵。",
+      "sources": [
+        {
+          "title": "《复联5》口碑崩了",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E3%80%8A%E5%A4%8D%E8%81%945%E3%80%8B%E5%8F%A3%E7%A2%91%E5%B4%A9%E4%BA%86&sa=fyb_news"
+        },
+        {
+          "title": "如何评价电影《复仇者联盟 5：毁灭之日》（Avengers: Doomsday）？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2115435359433769225",
+          "original": {
+            "title": "Disney Confirms Avengers: Doomsday Post-Credits Scene Limited Only to Infinity Vision Screenings - IGN",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaVNVVk9nVEwyYl9Pd3BRTnlObWNlQjZVa1BFak4zYXNxVEU1dFZlN2ZHeUplNXJUTkRRMWNmUFBJbmlxWXFNY3hUYzdaNXVSRnh0Qzg5ODB3Um9NU1JMWC1qNk5NcmtoTzlHOHJVSWdVMlVieUxWSEVxV1ZVN1U5dXRkWXRRU3Z5UHdDNlc1VC13dEsxWTJ1dVk5bm9pbEstUkFnaTBXdEc1VlhL?oc=5"
+          }
+        },
+        {
+          "title": "复联5烂番茄创系列最低",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E5%A4%8D%E8%81%945%E7%83%82%E7%95%AA%E8%8C%84%E5%88%9B%E7%B3%BB%E5%88%97%E6%9C%80%E4%BD%8E",
+          "original": {
+            "title": "《复仇者联盟5》影评人评测解禁，MC及烂番茄创系列最低",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.gcores.com/articles/223575"
+          }
+        },
+        {
+          "title": "复联5口碑两极分化",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E5%A4%8D%E8%81%945%E5%8F%A3%E7%A2%91%E4%B8%A4%E6%9E%81%E5%88%86%E5%8C%96"
+        },
+        {
+          "title": "从夯到拉锐评复联5英雄战力",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E4%BB%8E%E5%A4%AF%E5%88%B0%E6%8B%89%E9%94%90%E8%AF%84%E5%A4%8D%E8%81%945%E8%8B%B1%E9%9B%84%E6%88%98%E5%8A%9B"
+        },
+        {
+          "title": "漫威电影《复仇者联盟 5》今日上映：预售破 3 亿，口碑两极分化",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1042514.htm"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "电影",
+        "漫威",
+        "票房"
+      ],
+      "rank": 9,
+      "tier": "B"
+    },
+    {
+      "topic": "力箭一号二次海射成功",
+      "importance": 65,
+      "category": "科技/AI",
+      "overview": "中科宇航力箭一号遥十六运载火箭在山东日照附近海域点火升空，以“一箭双星”方式将中国移动03星、泰景六号卫星送入太阳同步轨道，系首次低倾角轨道发射。",
+      "why": "商业航天海上发射常态化与低倾角轨道能力拓展，体现中国商业火箭技术成熟度。",
+      "implication": "为商业卫星组网提供更多发射选择，降低发射成本与周期。",
+      "next": "关注后续海射频次与商业订单情况。",
+      "sources": [
+        {
+          "title": "力箭一号二次海射成功。 中科宇航力箭一号遥十六运载火箭在山东日照附近海域点火升空，以“一箭双星”方式将中国移动03星、泰景六号卫星送入530公里高度、倾角55度的太阳同步轨道，发射任务取得圆满成功。这是力箭一号首次实施低倾角轨道发射，也是第",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1305514.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "商业航天",
+        "火箭",
+        "卫星"
+      ],
+      "rank": 10,
+      "tier": "B"
+    }
+  ],
+  "date": "2026-12-16",
+  "updatedAt": "2026-12-16T20:25:38.646Z",
+  "stale": false
+}
