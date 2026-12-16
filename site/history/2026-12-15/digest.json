@@ -1,0 +1,440 @@
+{
+  "summary": "今日信息主线集中在三条线：一是G20迈阿密峰会与中美元首海湖庄园会晤带动大国外交密集曝光，叠加中方回应贸易休战表态；二是DeepSeek V4.1 Flash、GPT-6.3 Astra、ChatGPT Skydive等AI产品集中更新，AI操控电脑与智能体成为焦点；三是甘肃会宁5.8级地震伤亡与冬季雨雪冰冻天气引发民生关注。此外，11月经济运行数据、消费税调整、苹果智能入华等构成财经与科技侧的重要补充。",
+  "items": [
+    {
+      "topic": "G20迈阿密峰会与中美元首海湖庄园会晤",
+      "category": "国际/时政",
+      "overview": "习近平出席二十国集团领导人第二十一次峰会并发表重要讲话，抵达海湖庄园并会见英国首相伯纳姆、法国总统马克龙；特朗普夫妇迎接并亲自安排G20晚宴座次。",
+      "why": "这是当日跨平台热度最高的事件，涉及中美关系走向与全球治理议程。",
+      "implication": "中美元首互动与G20多边场合叠加，释放出外交密集期信号；中方同时回应特朗普称将延长贸易休战，后续经贸安排值得观察。",
+      "next": "关注峰会成果文件、中美元首会晤具体议题及贸易休战延长的官方表述。",
+      "sources": [
+        {
+          "title": "习近平会见英国首相伯纳姆",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E4%BC%9A%E8%A7%81%E8%8B%B1%E5%9B%BD%E9%A6%96%E7%9B%B8%E4%BC%AF%E7%BA%B3%E5%A7%86&sa=fyb_news"
+        },
+        {
+          "title": "习近平抵达海湖庄园 特朗普夫妇迎接",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E6%8A%B5%E8%BE%BE%E6%B5%B7%E6%B9%96%E5%BA%84%E5%9B%AD+%E7%89%B9%E6%9C%97%E6%99%AE%E5%A4%AB%E5%A6%87%E8%BF%8E%E6%8E%A5&sa=fyb_news"
+        },
+        {
+          "title": "习近平出席G20峰会欢迎晚宴",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A%E6%AC%A2%E8%BF%8E%E6%99%9A%E5%AE%B4&rankType=1"
+        },
+        {
+          "title": "中美元首海湖庄园再相聚",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E4%B8%AD%E7%BE%8E%E5%85%83%E9%A6%96%E6%B5%B7%E6%B9%96%E5%BA%84%E5%9B%AD%E5%86%8D%E7%9B%B8%E8%81%9A"
+        },
+        {
+          "title": "大国外交进行时丨习近平会见法国总统马克龙",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261215A04KUZ00"
+        },
+        {
+          "title": "详讯丨习近平出席二十国集团领导人第二十一次峰会并发表重要讲话",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34698553"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大国外交",
+        "G20",
+        "中美关系"
+      ]
+    },
+    {
+      "topic": "DeepSeek V4.1 Flash-1214发布，华为昇腾参与训练",
+      "category": "科技/AI",
+      "overview": "DeepSeek发布V4.1 Flash-1214，Agent能力全面提升，强化长程复杂任务执行；报道称华为昇腾参与训练，双方携手开发评测集，昇腾效率提升3.57倍。",
+      "why": "国产大模型与国产算力协同推进，是AI自主可控叙事的关键节点。",
+      "implication": "若报道属实，意味着国产模型训练对本土算力的依赖度提升；具体性能与训练细节现有材料不足，需核验原文。",
+      "next": "关注第三方跑分复现、昇腾适配范围及后续版本迭代节奏。",
+      "sources": [
+        {
+          "title": "刚刚，DeepSeek 重磅更新，华为昇腾参与训练，许愿式编程再进化",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4112686417806855"
+        },
+        {
+          "title": "梁文锋憋了两个月，DeepSeek发布V4.1-Flash-1214",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4112876825020166"
+        },
+        {
+          "title": "DeepSeek V4.1 Flash-1214 发布：Agent 能力全面提升，强化长程复杂任务执行能力",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041764.htm"
+        },
+        {
+          "title": "国产 AI 算力新引擎：DeepSeek 携手华为开发评测集，昇腾效率暴涨 3.57 倍",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041933.htm"
+        },
+        {
+          "title": "DeepSeek-v4.1-Flash-1214",
+          "source": "Hacker News",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+        },
+        {
+          "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "source": "Hugging Face 模型趋势",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大模型",
+        "国产算力"
+      ]
+    },
+    {
+      "topic": "ChatGPT Skydive与GPT-6.3 Astra：AI操控电脑与视频生成",
+      "category": "科技/AI",
+      "overview": "ChatGPT Skydive被称重新定义AI操控电脑，报道称GPT以26倍手速操控电脑；GPT-6.3 Astra刷屏，被指在视频创作与3D建模上表现突出，引发对专业视频模型护城河的讨论。",
+      "why": "AI从对话走向直接操作电脑与内容生产，冲击软件与视频行业格局。",
+      "implication": "若能力描述成立，人机交互与内容生产分工将发生变化；具体能力边界与商业影响现有材料不足，需核验原文。",
+      "next": "关注实测评测、OpenAI与苹果的人才与生态竞争进展。",
+      "sources": [
+        {
+          "title": "刚刚，ChatGPT Skydive 重新定义 AI 操控电脑，苹果最担心的事情发生了",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4112662698002179",
+          "original": {
+            "title": "ChatGPT Skydive 重新定义 AI 操控电脑，苹果最担心的事情发生了",
+            "source": "自然学科/手机 / 电脑 / 硬件",
+            "url": "https://www.ifanr.com/1701296?utm_source=rss&utm_medium=rss&utm_campaign"
+          }
+        },
+        {
+          "title": "刚刚，GPT用26倍手速闪电操控电脑，人类已经插不上手了",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4112666091177474"
+        },
+        {
+          "title": "GPT-6.3 Astra刷屏，LLM正在吞噬视频模型",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4111869452637833"
+        },
+        {
+          "title": "GPT-6.3 Astra刷屏，LLM正在吞噬视频模型",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4111869452637833"
+        },
+        {
+          "title": "刚刚，GPT用26倍手速闪电操控电脑，人类已经插不上手了",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4112666091177474"
+        },
+        {
+          "title": "GPT-6.3靠写代码“拍片”，冯骥直呼“惨绝人寰”，专业视频模型的护城河还剩多少？",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34697407"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI智能体",
+        "视频生成"
+      ]
+    },
+    {
+      "topic": "甘肃会宁5.8级地震伤亡与震区恢复",
+      "category": "社会/民生",
+      "overview": "甘肃会宁5.8级地震已致62人遇难，震区全面恢复供电，安置点开展空地立体监测，当地召开新闻发布会；多平台讨论破坏力为何较大。",
+      "why": "重大自然灾害直接关系民众生命安全与应急体系效能。",
+      "implication": "伤亡数字与破坏力成因需以官方通报为准；现有材料未给出完整原因分析，需核验原文。",
+      "next": "关注余震、安置保障、伤亡原因调查与灾后重建安排。",
+      "sources": [
+        {
+          "title": "会宁地震震区全面恢复供电",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%BC%9A%E5%AE%81%E5%9C%B0%E9%9C%87%E9%9C%87%E5%8C%BA%E5%85%A8%E9%9D%A2%E6%81%A2%E5%A4%8D%E4%BE%9B%E7%94%B5&sa=fyb_news"
+        },
+        {
+          "title": "甘肃地震安置点空地立体监测",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%94%98%E8%82%83%E5%9C%B0%E9%9C%87%E5%AE%89%E7%BD%AE%E7%82%B9%E7%A9%BA%E5%9C%B0%E7%AB%8B%E4%BD%93%E7%9B%91%E6%B5%8B&rankType=1"
+        },
+        {
+          "title": "甘肃会宁5.8级地震为何伤亡较重",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%815.8%E7%BA%A7%E5%9C%B0%E9%9C%87%E4%B8%BA%E4%BD%95%E4%BC%A4%E4%BA%A1%E8%BE%83%E9%87%8D"
+        },
+        {
+          "title": "甘肃会宁地震已致62人遇难",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374628&topic_name=%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%81%E5%9C%B0%E9%9C%87%E5%B7%B2%E8%87%B462%E4%BA%BA%E9%81%87%E9%9A%BE"
+        },
+        {
+          "title": "甘肃会宁5.8级地震破坏力为何如此之大？",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34695199"
+        },
+        {
+          "title": "直播丨甘肃会宁5.8级地震新闻发布会",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34696814"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "地震",
+        "应急救灾"
+      ]
+    },
+    {
+      "topic": "11月经济运行总体平稳，服务消费成重要支撑",
+      "category": "财经/市场",
+      "overview": "11月我国经济运行总体平稳，国家统计局称服务消费成为消费增长的重要支撑；中央经济工作会议解读强调五个不可忽略的深意。",
+      "why": "月度数据与政策定调共同构成判断经济走势的基础。",
+      "implication": "服务消费被点名为支撑项，意味着消费结构继续向服务倾斜；具体分项数据现有材料不足，需核验原文。",
+      "next": "关注后续月度数据、政策落地节奏与消费刺激措施。",
+      "sources": [
+        {
+          "title": "11月我国经济运行总体平稳",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=11%E6%9C%88%E6%88%91%E5%9B%BD%E7%BB%8F%E6%B5%8E%E8%BF%90%E8%A1%8C%E6%80%BB%E4%BD%93%E5%B9%B3%E7%A8%B3"
+        },
+        {
+          "title": "11月份经济运行总体平稳",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=11%E6%9C%88%E4%BB%BD%E7%BB%8F%E6%B5%8E%E8%BF%90%E8%A1%8C%E6%80%BB%E4%BD%93%E5%B9%B3%E7%A8%B3&sa=fyb_news"
+        },
+        {
+          "title": "在“稳”与“进”中看中国经济韧性潜力",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7718977208341037099/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718977208341037099%22%2C%22hot_board_impr_id%22%3A%222026121516505108B18B490B44B0E6AB6E%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9C%A8%E2%80%9C%E7%A8%B3%E2%80%9D%E4%B8%8E%E2%80%9C%E8%BF%9B%E2%80%9D%E4%B8%AD%E7%9C%8B%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E9%9F%A7%E6%80%A7%E6%BD%9C%E5%8A%9B%22%7D&rank=&style_id=40132&topic_id=7718977208341037099"
+        },
+        {
+          "title": "点“经”之笔丨中央经济工作会议：五个不可忽略的深意",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261213A08HXF00"
+        },
+        {
+          "title": "国家统计局：服务消费成为消费增长的重要支撑",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261215A09HE700"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "宏观经济",
+        "消费"
+      ]
+    },
+    {
+      "topic": "冬季雨雪冰冻天气与交通电力应对",
+      "category": "社会/民生",
+      "overview": "冰冻、暴雪、低温三预警齐发，长江下游大面积降雪，沿海人船进港避风并暂停新造船出江试航；华中能源监管局召开湖北电力行业防范雨雪冰冻天气调度会，西安部分列车预计晚点。",
+      "why": "极端天气影响交通、电力与生产生活秩序。",
+      "implication": "能源与交通部门已进入应急调度状态，短期出行与用电需留意预警；具体影响范围现有材料不足，需核验原文。",
+      "next": "关注预警升级、列车晚点与电力保供情况。",
+      "sources": [
+        {
+          "title": "西安部分列车将会出现晚点",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%A5%BF%E5%AE%89%E9%83%A8%E5%88%86%E5%88%97%E8%BD%A6%E5%B0%86%E4%BC%9A%E5%87%BA%E7%8E%B0%E6%99%9A%E7%82%B9&rankType=1"
+        },
+        {
+          "title": "城事｜冰冻、暴雪、低温三预警齐发，专家提示注意防寒保暖",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261215A09IXJ00"
+        },
+        {
+          "title": "华中能源监管局召开湖北电力行业防范应对雨雪冰冻天气视频调度会。 华中能源监管局召开湖北电力行业防范应对雨雪冰冻天气视频调度会，贯彻落实国家能源局和湖北省委省政府工作部署，统一思想、压实责任、细化措施，动员辖区各电力企业坚决打赢本轮雨雪冰冻灾",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1305333.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "极端天气",
+        "交通电力"
+      ]
+    },
+    {
+      "topic": "苹果智能正式入华，iOS 27.3发布",
+      "category": "科技/AI",
+      "overview": "iOS 27.3正式版发布，Apple智能中国首秀，阿里千问成为苹果AI入华关键伙伴，增强iPhone Duo；实测国行苹果AI被评价为一半欢喜一半忧。",
+      "why": "苹果AI落地中国涉及本土合作方与用户体验，影响终端AI竞争格局。",
+      "implication": "意味着中国AI助手市场多了一个重量级入口；实际体验与功能边界需以实测为准。",
+      "next": "关注功能开放范围、千问合作细节与用户反馈。",
+      "sources": [
+        {
+          "title": "苹果 iOS 27.3 正式版发布：Apple 智能中国首秀，增强 iPhone Duo",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041820.htm",
+          "original": {
+            "title": "具透 | 国行 Apple 智能、iPhone Duo 面部解锁…… iOS 27.3 值得关注的新特性",
+            "source": "自然学科/手机 / 电脑 / 硬件",
+            "url": "https://sspai.com/post/120587"
+          }
+        },
+        {
+          "title": "iOS / iPadOS 27.3 推送：中国用户迎来 Apple 智能首秀，阿里千问成苹果 AI 入华关键伙伴",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041823.htm"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "苹果",
+        "端侧AI"
+      ]
+    },
+    {
+      "topic": "小汽车等5类商品消费税调整，征税环节后移至零售",
+      "category": "财经/市场",
+      "overview": "明年起我国调整小汽车、摩托车等消费税征收，征税环节从生产、进口后移至零售；同时报道称仅3C认证的充电宝明年或不能登机。",
+      "why": "税制环节调整直接影响汽车等大宗消费定价与行业链条。",
+      "implication": "零售环节征税可能改变厂商与渠道的税负分配；具体税率与价格影响现有材料不足，需核验原文。",
+      "next": "关注实施细则、税率安排与车企渠道应对。",
+      "sources": [
+        {
+          "title": "8点1氪丨仅3C认证的充电宝明年或不能登机；12年花费近40亿美元，贾跃亭宣布放弃造车；小汽车等5类商品将迎消费税调整",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4112722419681033"
+        },
+        {
+          "title": "明年起我国调整小汽车、摩托车等消费税征收，征税环节从生产、进口后移至零售",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041627.htm"
+        },
+        {
+          "title": "8点1氪丨仅3C认证的充电宝明年或不能登机；12年花费近40亿美元，贾跃亭宣布放弃造车；小汽车等5类商品将迎消费税调整",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4112722419681033"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "消费税",
+        "汽车"
+      ]
+    },
+    {
+      "topic": "充电宝安全与“年抛”争议",
+      "category": "社会/民生",
+      "overview": "百度热搜称充电宝成了“年抛”，同时报道仅3C认证的充电宝明年或不能登机。",
+      "why": "充电宝是高频随身物品，安全认证与使用寿命关系公共安全。",
+      "implication": "若登机规则收紧，将影响存量产品使用与行业标准；具体执行口径需核验原文。",
+      "next": "关注民航与监管部门的正式规定及厂商合规进展。",
+      "sources": [
+        {
+          "title": "充电宝成了“年抛”",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%85%85%E7%94%B5%E5%AE%9D%E6%88%90%E4%BA%86%E2%80%9C%E5%B9%B4%E6%8A%9B%E2%80%9D&sa=fyb_news"
+        },
+        {
+          "title": "8点1氪丨仅3C认证的充电宝明年或不能登机；12年花费近40亿美元，贾跃亭宣布放弃造车；小汽车等5类商品将迎消费税调整",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4112722419681033"
+        },
+        {
+          "title": "8点1氪丨仅3C认证的充电宝明年或不能登机；12年花费近40亿美元，贾跃亭宣布放弃造车；小汽车等5类商品将迎消费税调整",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4112722419681033"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "消费安全",
+        "民航规定"
+      ]
+    },
+    {
+      "topic": "巴菲特遗嘱细节曝光",
+      "category": "财经/市场",
+      "overview": "巴菲特遗嘱公开，妻子获1亿美元，三个子女每人2000万美元，长期服务员工获10万至逾百万元，员工合计数百万。",
+      "why": "顶级投资者的财富分配安排具有广泛示范与讨论价值。",
+      "implication": "分配结构体现对家庭与员工的差异化安排；具体信托与税务安排现有材料不足，需核验原文。",
+      "next": "关注伯克希尔后续股权安排与慈善捐赠计划。",
+      "sources": [
+        {
+          "title": "巴菲特遗嘱公开，分给妻子 1 亿、孩子每人 2000 万、员工数百万，如何看待他的安排？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116091586006214282"
+        },
+        {
+          "title": "巴菲特遗嘱细节曝光：妻子获 1 亿美元，三个子女每人 2000 万美元",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1041922.htm"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "财富传承",
+        "伯克希尔"
+      ]
+    },
+    {
+      "topic": "食品安全与肉企关联调查",
+      "category": "社会/民生",
+      "overview": "山东三家肉企被曝与哈尔滨病猪企业存在关联，当地开启调查；V2EX热榜亦出现食品安全问题讨论。",
+      "why": "食品安全直接关系公众健康与行业信任。",
+      "implication": "调查结果将影响相关企业声誉与监管力度；涉事细节现有材料不足，需核验原文。",
+      "next": "关注官方调查通报与涉事企业回应。",
+      "sources": [
+        {
+          "title": "山东三家肉企被曝与哈尔滨病猪企业存在关联，当地开启调查，哪些信息值得关注？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116103659725645044"
+        },
+        {
+          "title": "又见食品安全问题",
+          "source": "V2EX 热榜",
+          "url": "https://www.v2ex.com/t/1264744"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "食品安全",
+        "监管调查"
+      ]
+    },
+    {
+      "topic": "体育与文娱热点：国乒任务完成、王楚钦回归、马刺逆转",
+      "category": "文娱/体育",
+      "overview": "王励勤称国乒出色完成全年赛事任务，王楚钦发文称全新自己正在路上；NBA方面文班亚马46分15板8助，马刺加时24分逆转快船。",
+      "why": "竞技体育与运动员动态在多个平台形成高热度话题。",
+      "implication": "国乒年度总结与核心球员状态关系后续赛事备战；具体赛程安排现有材料不足，需核验原文。",
+      "next": "关注国乒新赛季名单与王楚钦复出表现。",
+      "sources": [
+        {
+          "title": "王励勤称国乒出色完成全年赛事任务",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%8E%8B%E5%8A%B1%E5%8B%A4%E7%A7%B0%E5%9B%BD%E4%B9%92%E5%87%BA%E8%89%B2%E5%AE%8C%E6%88%90%E5%85%A8%E5%B9%B4%E8%B5%9B%E4%BA%8B%E4%BB%BB%E5%8A%A1"
+        },
+        {
+          "title": "重新感受到快乐的感觉真好，追梦的路上总会出现起起伏伏只要目标坚定了一切都不重要了，谢谢所有人这段时间的关心和帮助，请别着急一个全新的王楚钦正在路上🫡🇨🇳🇨🇳🇨🇳",
+          "source": "抖音热点",
+          "url": "https://www.douyin.com/video/7719108701096884337"
+        },
+        {
+          "title": "英格拉姆中投准绝平，文班绝杀超时，马刺快船战至加时 #英格拉姆中投准绝平 #文班绝杀超时 #快船vs马刺 #快船马刺战至加时",
+          "source": "抖音热点",
+          "url": "https://www.douyin.com/video/7718984210572217626"
+        },
+        {
+          "title": "文班亚马先是面对两人防守漂移中投打进，随后助攻底角卡布三分命中，一投一助杀死比赛，马刺完成24分大逆转，加时力克快船 #文班一投一助杀死比赛 #卡布底角三分 #马刺24分逆转胜快船 #马刺加时力克快船 #文班亚马46分15板8助",
+          "source": "抖音热点",
+          "url": "https://www.douyin.com/video/7718988775354944787"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "国乒",
+        "NBA"
+      ]
+    }
+  ],
+  "date": "2026-12-15",
+  "updatedAt": "2026-12-15T08:51:51.659Z",
+  "fingerprint": "23e3fd0b17dbed40",
+  "stale": false
+}
