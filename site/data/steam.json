@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T11:10:06.146Z",
+  "updatedAt": "2026-12-17T17:19:12.170Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
@@ -7,34 +7,41 @@
       {
         "topic": "Steam 多款游戏大幅折扣",
         "category": "折扣",
-        "overview": "Steam 特价中，Dying Light 2: Reloaded Edition 与 ASTRONEER 均降价 90%，现价分别为 ¥19.8 和 ¥10.8；Grand Theft Auto V 增强版降价 50% 至 ¥74.5，Mount & Blade II: Bannerlord 降价 60% 至 ¥99.2。",
+        "overview": "Steam 特价中多款游戏降价 90%，包括 Dying Light 2: Reloaded Edition 现价 ¥19.8、ASTRONEER 现价 ¥10.8、Overcooked 现价 ¥6.8。",
         "sources": [
-          {
-            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
-          },
           {
             "title": "Dying Light 2: Reloaded Edition 降价 90% 现价 ¥19.8 原价 ¥198",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/129576/"
           },
           {
-            "title": "Mount & Blade II: Bannerlord 降价 60% 现价 ¥99.2 原价 ¥248",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/261550/"
-          },
-          {
             "title": "ASTRONEER 降价 90% 现价 ¥10.8 原价 ¥108",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/361420/"
+          },
+          {
+            "title": "Overcooked 降价 90% 现价 ¥6.8 原价 ¥68",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/448510/"
           }
         ]
       },
       {
-        "topic": "Resident Evil Requiem 等游戏限时优惠",
+        "topic": "GTA V 增强版半价",
         "category": "折扣",
-        "overview": "Resident Evil Requiem 降价 43%，现价 ¥198.36；Palworld / 幻兽帕鲁降价 30%，现价 ¥75.6；空战奇兵8 希孚之翼降价 30%，现价 ¥208.6。",
+        "overview": "Steam 特价 Grand Theft Auto V 增强版降价 50%，现价 ¥74.5，原价 ¥149。",
+        "sources": [
+          {
+            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/3240220/"
+          }
+        ]
+      },
+      {
+        "topic": "Resident Evil Requiem 与空战奇兵8 促销",
+        "category": "折扣",
+        "overview": "Resident Evil Requiem 降价 43% 现价 ¥198.36，空战奇兵8 希孚之翼降价 30% 现价 ¥208.6。",
         "sources": [
           {
             "title": "Resident Evil Requiem 降价 43% 现价 ¥198.36 原价 ¥348",
@@ -45,94 +52,62 @@
             "title": "空战奇兵8 希孚之翼 (ACE COMBAT 8: WINGS OF THEVE) 降价 30% 现价 ¥208.6 原价 ¥298",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/2288340/"
-          },
-          {
-            "title": "Palworld / 幻兽帕鲁 降价 30% 现价 ¥75.6 原价 ¥108",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1623730/"
           }
         ]
       },
       {
         "topic": "Steam 新品上架",
         "category": "新品",
-        "overview": "Steam 新品包括放置屠龙传（¥20）、Chum: Bottom Feeders（¥22）、Farm Factory Simulator（¥54）和 777勇者 ～逆时之人～（¥22）。",
+        "overview": "Steam 新品包括 POPINTOGETHER（现价 ¥13.49）、不一样的合成：生生不息（现价 ¥25.19）、The Magical Lending Library（现价 ¥12.75）等。",
         "sources": [
           {
-            "title": "放置屠龙传 现价 ¥20",
+            "title": "POPINTOGETHER 降价 29% 现价 ¥13.49 原价 ¥19",
             "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5650930/"
+            "url": "https://store.steampowered.com/app/5527970/"
           },
           {
-            "title": "Chum: Bottom Feeders 现价 ¥22",
+            "title": "不一样的合成：生生不息 Genesis: From Water to Stars 降价 10% 现价 ¥25.19 原价 ¥27.99",
             "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5512510/"
+            "url": "https://store.steampowered.com/app/4989850/"
           },
           {
-            "title": "Farm Factory Simulator 现价 ¥54",
+            "title": "The Magical Lending Library 降价 15% 现价 ¥12.75 原价 ¥15",
             "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/4668220/"
-          },
-          {
-            "title": "777勇者 ～逆时之人～ 现价 ¥22",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5457010/"
+            "url": "https://store.steampowered.com/app/5519180/"
           }
         ]
       },
       {
-        "topic": "Rumbleborn 等新品带折扣发售",
+        "topic": "Steam 即将推出游戏",
         "category": "新品",
-        "overview": "Steam 新品 Rumbleborn 降价 20%，现价 ¥17.6；不祥之夜：回魂 - 晚棠降价 10%，现价 ¥32.4。",
+        "overview": "Steam 即将推出 Delivery Inc、MOTHERLODE（现价 ¥35.7）、ONSIGHT（现价 ¥19）等作品。",
         "sources": [
           {
-            "title": "Rumbleborn 降价 20% 现价 ¥17.6 原价 ¥22",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5663220/"
+            "title": "Delivery Inc",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5657380/"
           },
           {
-            "title": "不祥之夜：回魂 - 晚棠 降价 10% 现价 ¥32.4 原价 ¥36",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5820470/"
+            "title": "MOTHERLODE 降价 15% 现价 ¥35.7 原价 ¥42",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5244330/"
+          },
+          {
+            "title": "ONSIGHT 现价 ¥19",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5044050/"
           }
         ]
       },
       {
-        "topic": "多款游戏即将推出",
-        "category": "新品",
-        "overview": "Steam 即将推出 Fuwa! Fuwa! Omurice Simulator Roguelite Demo、Couch Potato、5 Bucks for the Bus Demo、Sorting Waifu Figures! 和 Idler Coin Pusher - Slots Infinity；さくらいろプリズム Beyond the Bloom 降价 10%，现价 ¥44.1。",
-        "sources": [
-          {
-            "title": "Fuwa! Fuwa! Omurice Simulator Roguelite Demo",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5293140/"
-          },
-          {
-            "title": "さくらいろプリズム Beyond the Bloom 降价 10% 现价 ¥44.1 原价 ¥49",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/4948070/"
-          },
-          {
-            "title": "Couch Potato",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5581820/"
-          },
-          {
-            "title": "5 Bucks for the Bus Demo",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5797860/"
-          }
-        ]
-      },
-      {
-        "topic": "Exodus 太空 RPG 情报",
+        "topic": "Critical Role 地下城主交接获赞",
         "category": "动态",
-        "overview": "前 Mass Effect 开发者打造的太空 RPG《Exodus》公布了目前已知的全部信息。",
+        "overview": "Matthew Mercer 表示对 Brennan Lee Mulligan 接任 Critical Role 地下城主一职感到非常自豪，称其表现出色。",
         "sources": [
           {
-            "title": "Everything we know about Exodus, the space RPG from former Mass Effect devs",
+            "title": "Matthew Mercer's 'very proud' of how Brennan Lee Mulligan has taken to Critical Role's dungeon master seat: 'He's killing it'",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.pcgamer.com/games/rpg/exodus-guide/"
+            "url": "https://www.pcgamer.com/movies-tv/matthew-mercers-very-proud-of-how-brennan-lee-mulligan-has-taken-to-critical-roles-dungeon-master-seat-hes-killing-it/"
           }
         ]
       }
@@ -150,14 +125,14 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
     },
     {
-      "name": "Resident Evil Requiem",
-      "appid": 3764200,
-      "url": "https://store.steampowered.com/app/3764200/",
-      "discount": 43,
-      "price": 198.36,
-      "original": 348,
+      "name": "Dying Light 2: Reloaded Edition",
+      "appid": 129576,
+      "url": "https://store.steampowered.com/app/129576/",
+      "discount": 90,
+      "price": 19.8,
+      "original": 198,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/0731e32e73a1311c20a71199f4e4fd78ee9e9411/capsule_616x353.jpg?t=1779840172"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/subs/129576/bb99b9529e0585181f0c09fa6b9eff324dba0675/capsule_616x353_schinese.jpg?t=1738590788"
     },
     {
       "name": "Big Walk",
@@ -170,24 +145,44 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1478500/fdcb59d7679058d65e9d5200ef696ffa6070c9a2/capsule_616x353.jpg?t=1785911674"
     },
     {
-      "name": "Dying Light 2: Reloaded Edition",
-      "appid": 129576,
-      "url": "https://store.steampowered.com/app/129576/",
+      "name": "ASTRONEER",
+      "appid": 361420,
+      "url": "https://store.steampowered.com/app/361420/",
       "discount": 90,
-      "price": 19.8,
-      "original": 198,
+      "price": 10.8,
+      "original": 108,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/subs/129576/bb99b9529e0585181f0c09fa6b9eff324dba0675/capsule_616x353_schinese.jpg?t=1738590788"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/18746937aea1c0d79912170dbf2c7680b4c5443b/capsule_616x353_alt_assets_0.jpg?t=1797445319"
     },
     {
-      "name": "Mount & Blade II: Bannerlord",
-      "appid": 261550,
-      "url": "https://store.steampowered.com/app/261550/",
-      "discount": 60,
-      "price": 99.2,
-      "original": 248,
+      "name": "Resident Evil Requiem",
+      "appid": 3764200,
+      "url": "https://store.steampowered.com/app/3764200/",
+      "discount": 43,
+      "price": 198.36,
+      "original": 348,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_616x353.jpg?t=1797001968"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/0731e32e73a1311c20a71199f4e4fd78ee9e9411/capsule_616x353.jpg?t=1779840172"
+    },
+    {
+      "name": "Overcooked",
+      "appid": 448510,
+      "url": "https://store.steampowered.com/app/448510/",
+      "discount": 90,
+      "price": 6.8,
+      "original": 68,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/448510/capsule_616x353_schinese.jpg?t=1797421491"
+    },
+    {
+      "name": "Stuck On Me",
+      "appid": 5589670,
+      "url": "https://store.steampowered.com/app/5589670/",
+      "discount": 20,
+      "price": 15.2,
+      "original": 19,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5589670/52899160227988b47caa4b55594b29220958ca20/capsule_616x353.jpg?t=1797114468"
     },
     {
       "name": "空战奇兵8 希孚之翼 (ACE COMBAT 8: WINGS OF THEVE)",
@@ -210,341 +205,321 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4818880/56a6b4c8ddef07072531b48ce2af98417c4ec906/capsule_616x353_schinese.jpg?t=1797475390"
     },
     {
-      "name": "Stuck On Me",
-      "appid": 5589670,
-      "url": "https://store.steampowered.com/app/5589670/",
-      "discount": 20,
-      "price": 15.2,
-      "original": 19,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5589670/52899160227988b47caa4b55594b29220958ca20/capsule_616x353.jpg?t=1797114468"
-    },
-    {
-      "name": "ASTRONEER",
-      "appid": 361420,
-      "url": "https://store.steampowered.com/app/361420/",
+      "name": "Dying Light 2: Stay Human Digital Extras Edition",
+      "appid": 1150220,
+      "url": "https://store.steampowered.com/app/1150220/",
       "discount": 90,
-      "price": 10.8,
-      "original": 108,
+      "price": 23.8,
+      "original": 238,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/18746937aea1c0d79912170dbf2c7680b4c5443b/capsule_616x353_alt_assets_0.jpg?t=1797445319"
-    },
-    {
-      "name": "Palworld / 幻兽帕鲁",
-      "appid": 1623730,
-      "url": "https://store.steampowered.com/app/1623730/",
-      "discount": 30,
-      "price": 75.6,
-      "original": 108,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/a05192abf510def588cf1be697f99fb4a5fda572/capsule_616x353_alt_assets_4_schinese.jpg?t=1797307552"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/subs/1150220/a6f3a374b69041b03425c318afd17de6d04d1eab/capsule_616x353_schinese.jpg?t=1738590604"
     }
   ],
   "newReleases": [
     {
-      "name": "Rumbleborn",
-      "appid": 5663220,
-      "url": "https://store.steampowered.com/app/5663220/",
-      "discount": 20,
-      "price": 17.6,
-      "original": 22,
+      "name": "POPINTOGETHER",
+      "appid": 5527970,
+      "url": "https://store.steampowered.com/app/5527970/",
+      "discount": 29,
+      "price": 13.49,
+      "original": 19,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5663220/3b83ad96e7da7989e74286903c98e7ab62e67c96/capsule_616x353.jpg?t=1797500732"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5527970/823b7ea62c4f72d29ac1db0b1a1c2086c7774271/capsule_616x353.jpg?t=1797524350"
     },
     {
-      "name": "放置屠龙传",
-      "appid": 5650930,
-      "url": "https://store.steampowered.com/app/5650930/",
-      "discount": null,
-      "price": 20,
-      "original": 20,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5650930/701966638affde52aa7bb9ec76d162bb50701bd1/capsule_616x353_schinese.jpg?t=1797499406"
-    },
-    {
-      "name": "Chum: Bottom Feeders",
-      "appid": 5512510,
-      "url": "https://store.steampowered.com/app/5512510/",
-      "discount": null,
-      "price": 22,
-      "original": 22,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5512510/4c95fe4ca0857976b9a240a3109951c9895cec39/capsule_616x353.jpg?t=1797499375"
-    },
-    {
-      "name": "Farm Factory Simulator",
-      "appid": 4668220,
-      "url": "https://store.steampowered.com/app/4668220/",
-      "discount": null,
-      "price": 54,
-      "original": 54,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4668220/bfdb826b093c7ea11a32594cc24dc089c49cc1ff/capsule_616x353.jpg?t=1797504597"
-    },
-    {
-      "name": "777勇者 ～逆时之人～",
-      "appid": 5457010,
-      "url": "https://store.steampowered.com/app/5457010/",
-      "discount": null,
-      "price": 22,
-      "original": 22,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5457010/f324d61339efd0f919072f95e0c864b24d0d359d/capsule_616x353_schinese.jpg?t=1797498189"
-    },
-    {
-      "name": "不祥之夜：回魂 - 晚棠",
-      "appid": 5820470,
-      "url": "https://store.steampowered.com/app/5820470/",
+      "name": "不一样的合成：生生不息 Genesis: From Water to Stars",
+      "appid": 4989850,
+      "url": "https://store.steampowered.com/app/4989850/",
       "discount": 10,
-      "price": 32.4,
-      "original": 36,
+      "price": 25.19,
+      "original": 27.99,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5820470/241311c905983b3ce51f63150c6310441e24a57b/capsule_616x353_schinese.jpg?t=1797498561"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4989850/fe3117cb7581138152c47d00ada3660bae02c9db/capsule_616x353_schinese.jpg?t=1797527098"
     },
     {
-      "name": "救命！我被美女XX了！",
-      "appid": 3109980,
-      "url": "https://store.steampowered.com/app/3109980/",
-      "discount": 10,
-      "price": 23.4,
-      "original": 26,
+      "name": "Car Rental Simulator: Prologue - Early Days",
+      "appid": 4014180,
+      "url": "https://store.steampowered.com/app/4014180/",
+      "discount": null,
+      "price": 0,
+      "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3109980/b8d73904d078961e7775a32c9d4976c6a22b2cc1/capsule_616x353.jpg?t=1797495269"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4014180/4828cb6395feeb1713aabd910c808edde96142ce/capsule_616x353.jpg?t=1797523913"
     },
     {
-      "name": "Auto Supply Simulator",
-      "appid": 5735060,
-      "url": "https://store.steampowered.com/app/5735060/",
+      "name": "The Magical Lending Library",
+      "appid": 5519180,
+      "url": "https://store.steampowered.com/app/5519180/",
       "discount": 15,
-      "price": 29.75,
-      "original": 35,
+      "price": 12.75,
+      "original": 15,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5735060/547c6ee04d068a9165511e78e8cb1e551192d99d/capsule_616x353.jpg?t=1797495240"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5519180/776f00672007ee57b0a5e2f05e6991fba2765b0b/capsule_616x353.jpg?t=1797522978"
     },
     {
-      "name": "自由足球2 : 世界级4 - 球员通行证",
-      "appid": 5533390,
-      "url": "https://store.steampowered.com/app/5533390/",
-      "discount": null,
-      "price": 160,
-      "original": 160,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5533390/e4222016bc0475dd29c6d9ec0b0b53d43aa96fc8/capsule_616x353_schinese.jpg?t=1797494638"
-    },
-    {
-      "name": "Melon-Gustard",
-      "appid": 5659190,
-      "url": "https://store.steampowered.com/app/5659190/",
+      "name": "Sort The Mart",
+      "appid": 5300110,
+      "url": "https://store.steampowered.com/app/5300110/",
       "discount": 20,
       "price": 17.6,
       "original": 22,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5659190/9fa54aaef2593cba6107d7572050dea2774debf7/capsule_616x353.jpg?t=1797494587"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5300110/609fbe253f62d27c651c9704c0623de3e3fe5b5d/capsule_616x353.jpg?t=1797525171"
     },
     {
-      "name": "Save the North Pole",
-      "appid": 5603120,
-      "url": "https://store.steampowered.com/app/5603120/",
+      "name": "Meta Lines 2",
+      "appid": 4034390,
+      "url": "https://store.steampowered.com/app/4034390/",
+      "discount": null,
+      "price": 14.88,
+      "original": 14.88,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4034390/7ddd45ee8198a50bec5150a4624305054acab67e/capsule_616x353.jpg?t=1797521406"
+    },
+    {
+      "name": "GLIDE",
+      "appid": 3369440,
+      "url": "https://store.steampowered.com/app/3369440/",
       "discount": 10,
       "price": 31.5,
       "original": 35,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5603120/d5785f3fe55663001e5b68b9ca5b8fdb5a70b2b5/capsule_616x353.jpg?t=1797494581"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3369440/24de122a9a464d7842a5f515786a021bd03f366f/capsule_616x353.jpg?t=1797520639"
     },
     {
-      "name": "One Tank Town",
-      "appid": 5663190,
-      "url": "https://store.steampowered.com/app/5663190/",
-      "discount": 39,
-      "price": 27.45,
-      "original": 45,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5663190/2012477891320b4aa43432741486265691552db9/capsule_616x353.jpg?t=1797494468"
-    },
-    {
-      "name": "DULL ACHE",
-      "appid": 5403540,
-      "url": "https://store.steampowered.com/app/5403540/",
+      "name": "lexiclix",
+      "appid": 5562740,
+      "url": "https://store.steampowered.com/app/5562740/",
       "discount": null,
       "price": 0,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5403540/4fc8ff73f3849ed6de4ebf0e8213be8f4d712fb8/capsule_616x353.jpg?t=1797494448"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5562740/4007ee9b7cfa15acf4f14119e708a5602c40522d/capsule_616x353.jpg?t=1797520528"
     },
     {
-      "name": "In Falsus - HARDCORE TANO*C Collaboration Song Pack",
-      "appid": 5607860,
-      "url": "https://store.steampowered.com/app/5607860/",
+      "name": "Area Zero",
+      "appid": 3796060,
+      "url": "https://store.steampowered.com/app/3796060/",
       "discount": null,
-      "price": 30,
-      "original": 30,
+      "price": 22,
+      "original": 22,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5607860/4bd8fcf9e2cdf5203b0e7a0d520039382418ba91/capsule_616x353.jpg?t=1797494413"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796060/8b29685dc57fa9c4b3a83c7ea8c39a8c553c6f8f/capsule_616x353.jpg?t=1797520126"
     },
     {
-      "name": "ぷにぽんドリーム",
-      "appid": 5636030,
-      "url": "https://store.steampowered.com/app/5636030/",
+      "name": "Wagon Keep",
+      "appid": 5362260,
+      "url": "https://store.steampowered.com/app/5362260/",
       "discount": 20,
-      "price": 10.4,
+      "price": 15.2,
+      "original": 19,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5362260/7f79acfc2edf336e503803a1fa9ab8c50a03cd9f/capsule_616x353.jpg?t=1797519848"
+    },
+    {
+      "name": "轮盘地堡",
+      "appid": 5660230,
+      "url": "https://store.steampowered.com/app/5660230/",
+      "discount": 10,
+      "price": 19.8,
+      "original": 22,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5660230/2f17a99b1451ed21013d43b8ab123995fefbfa2f/capsule_616x353.jpg?t=1797519815"
+    },
+    {
+      "name": "BALLAST",
+      "appid": 5516740,
+      "url": "https://store.steampowered.com/app/5516740/",
+      "discount": 20,
+      "price": 28,
+      "original": 35,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5516740/e3f9f9c12ddc0a3a4db715c8966cc9a7a2986c26/capsule_616x353.jpg?t=1797519631"
+    },
+    {
+      "name": "Longbows & Potatoes",
+      "appid": 5430320,
+      "url": "https://store.steampowered.com/app/5430320/",
+      "discount": 10,
+      "price": 11.7,
       "original": 13,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5636030/1f7fa98eaefd3ac6b1243bea457b0eaba758e480/capsule_616x353.jpg?t=1797491435"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5430320/f617fbb8bcb7c219c18893027618a8ce7e37e419/capsule_616x353.jpg?t=1797519608"
     },
     {
-      "name": "Xero: From Xéro To Xēro",
-      "appid": 2440580,
-      "url": "https://store.steampowered.com/app/2440580/",
-      "discount": null,
-      "price": 70,
-      "original": 70,
+      "name": "Scary Trucker",
+      "appid": 5614750,
+      "url": "https://store.steampowered.com/app/5614750/",
+      "discount": 15,
+      "price": 16.15,
+      "original": 19,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2440580/415cbe4644df271d82ae7a93b04d752ed80a51f0/capsule_616x353.jpg?t=1797489910"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5614750/38500a6e394d51be64e67afa5eed987685cb54f9/capsule_616x353.jpg?t=1797519590"
     },
     {
-      "name": "World Trails: Hiking Simulator",
-      "appid": 5590280,
-      "url": "https://store.steampowered.com/app/5590280/",
-      "discount": null,
-      "price": 39,
-      "original": 39,
+      "name": "BLOOD IRON",
+      "appid": 5465170,
+      "url": "https://store.steampowered.com/app/5465170/",
+      "discount": 15,
+      "price": 4.25,
+      "original": 5,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5590280/7e70dd3c413b906723b2104e86d43d1325c7476e/capsule_616x353.jpg?t=1797505579"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5465170/72f4ca83e8e346d6d76e8af2cc98fc480a8a2822/capsule_616x353.jpg?t=1797518483"
     },
     {
-      "name": "散人大极品",
-      "appid": 5063020,
-      "url": "https://store.steampowered.com/app/5063020/",
-      "discount": null,
-      "price": 0,
-      "original": null,
+      "name": "魔女：终末旅途×人格解体  联动内容拓展",
+      "appid": 5658160,
+      "url": "https://store.steampowered.com/app/5658160/",
+      "discount": 20,
+      "price": 4.79,
+      "original": 5.99,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5063020/878b7ee642992c34830f05acf6870a32b8d59a2a/capsule_616x353_schinese.jpg?t=1797488225"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5658160/8d44b1a1b817562c2dd873e6e3bf6553498917c7/capsule_616x353_schinese.jpg?t=1797518195"
     },
     {
-      "name": "PARALLAX: AXIS",
-      "appid": 4937550,
-      "url": "https://store.steampowered.com/app/4937550/",
-      "discount": null,
-      "price": 45,
-      "original": 45,
+      "name": "Vestige Idle",
+      "appid": 5459770,
+      "url": "https://store.steampowered.com/app/5459770/",
+      "discount": 20,
+      "price": 28,
+      "original": 35,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4937550/a7e0df569473e74fa04328886e2437f642d0edc6/capsule_616x353.jpg?t=1797487710"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5459770/6a0bc5a61443bca841cb2cd10a2b9fe8390431bd/capsule_616x353.jpg?t=1797518079"
     },
     {
-      "name": "仁王３ 天草大乱",
-      "appid": 4003960,
-      "url": "https://store.steampowered.com/app/4003960/",
-      "discount": null,
-      "price": 98,
-      "original": 98,
+      "name": "Gnome Cottage Cleanup!",
+      "appid": 5395860,
+      "url": "https://store.steampowered.com/app/5395860/",
+      "discount": 20,
+      "price": 15.2,
+      "original": 19,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4003960/0084f83d831210e7f0095c20806c7c172783f6e6/capsule_616x353.jpg?t=1797485572"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5395860/046532ce1f69b4c299bb485a2828905890bc981f/capsule_616x353.jpg?t=1797517622"
+    },
+    {
+      "name": "Maidle Cafe",
+      "appid": 4014030,
+      "url": "https://store.steampowered.com/app/4014030/",
+      "discount": null,
+      "price": 15,
+      "original": 15,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4014030/6e85588e0e0f17280df688fe58422266127813fa/capsule_616x353.jpg?t=1797516752"
+    },
+    {
+      "name": "Centuria Arena",
+      "appid": 5647880,
+      "url": "https://store.steampowered.com/app/5647880/",
+      "discount": 15,
+      "price": 18.7,
+      "original": 22,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5647880/eb7c1cb761424d598e9e706373c667d0c7b28d72/capsule_616x353.jpg?t=1797516731"
     }
   ],
   "comingSoon": [
     {
-      "name": "Fuwa! Fuwa! Omurice Simulator Roguelite Demo",
-      "appid": 5293140,
-      "url": "https://store.steampowered.com/app/5293140/",
+      "name": "Delivery Inc",
+      "appid": 5657380,
+      "url": "https://store.steampowered.com/app/5657380/",
       "discount": null,
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5293140/e1dead4151fbfdb21702dd0191cfc481e3b5c39d/capsule_616x353.jpg?t=1797505307"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5657380/6012777b89e0578affb55842192d4bf8b099ff0d/capsule_616x353.jpg?t=1797454781"
     },
     {
-      "name": "さくらいろプリズム Beyond the Bloom",
-      "appid": 4948070,
-      "url": "https://store.steampowered.com/app/4948070/",
+      "name": "MOTHERLODE",
+      "appid": 5244330,
+      "url": "https://store.steampowered.com/app/5244330/",
+      "discount": 15,
+      "price": 35.7,
+      "original": 42,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5244330/635280bc6d51183a18b4ee9aafbc3fa5fc6759cc/capsule_616x353.jpg?t=1797526865"
+    },
+    {
+      "name": "Sort This Christmas Demo",
+      "appid": 5845910,
+      "url": "https://store.steampowered.com/app/5845910/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5845910/a6413d4e073a67cb66c00f290187a2d9cfe6bb1c/capsule_616x353.jpg?t=1797526208"
+    },
+    {
+      "name": "ONSIGHT",
+      "appid": 5044050,
+      "url": "https://store.steampowered.com/app/5044050/",
+      "discount": null,
+      "price": 19,
+      "original": 19,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5044050/b5796959711783013df11f9f61a035296c9c58a0/capsule_616x353.jpg?t=1797527035"
+    },
+    {
+      "name": "SimRail - The Railway Simulator: Lublin Region",
+      "appid": 5548340,
+      "url": "https://store.steampowered.com/app/5548340/",
       "discount": 10,
-      "price": 44.1,
-      "original": 49,
+      "price": 42.52,
+      "original": 47.25,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4948070/e4decd22de6fcd981b711e83442131e1b1e3173b/capsule_616x353.jpg?t=1797505213"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5548340/d5e2a7ec49fe9a851019add0ac7bbada4052fc80/capsule_616x353.jpg?t=1797526751"
     },
     {
-      "name": "Couch Potato",
-      "appid": 5581820,
-      "url": "https://store.steampowered.com/app/5581820/",
+      "name": "BallisticNG - Neurodrome",
+      "appid": 4700630,
+      "url": "https://store.steampowered.com/app/4700630/",
+      "discount": null,
+      "price": 13,
+      "original": 13,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4700630/e28a58ff5da948259918a7a1e06003223d709f9c/capsule_616x353.jpg?t=1797527005"
+    },
+    {
+      "name": "ZERO Sievert - The Underdogs (and cats) DLC",
+      "appid": 5744750,
+      "url": "https://store.steampowered.com/app/5744750/",
       "discount": null,
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5581820/e04b8116716a75db81d2ab288cae52c10881c12f/capsule_616x353.jpg?t=1796102648"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5744750/49903b3c2adeece6541ed0b13b06af5a9e934be5/capsule_616x353.jpg?t=1797519294"
     },
     {
-      "name": "5 Bucks for the Bus Demo",
-      "appid": 5797860,
-      "url": "https://store.steampowered.com/app/5797860/",
+      "name": "Whenster",
+      "appid": 4849900,
+      "url": "https://store.steampowered.com/app/4849900/",
       "discount": null,
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5797860/fc19ea6f44dc212073e70ba4f8082d95a0f3c68d/capsule_616x353.jpg?t=1797505374"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4849900/c6bd2e672782528682323baafe889bacd0919c4d/capsule_616x353.jpg?t=1797333867"
     },
     {
-      "name": "Sorting Waifu Figures!",
-      "appid": 5622200,
-      "url": "https://store.steampowered.com/app/5622200/",
+      "name": "So... Another Shift?",
+      "appid": 5521190,
+      "url": "https://store.steampowered.com/app/5521190/",
       "discount": null,
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5622200/da9e19895d985bab47fec899134386adfb7dbe5d/capsule_616x353.jpg?t=1797142323"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5521190/abac7b5c200c0768c2a221c749433600a83e5eea/capsule_616x353.jpg?t=1797497950"
     },
     {
-      "name": "Idler Coin Pusher - Slots Infinity",
-      "appid": 5262050,
-      "url": "https://store.steampowered.com/app/5262050/",
+      "name": "Firebase Zero",
+      "appid": 5503120,
+      "url": "https://store.steampowered.com/app/5503120/",
       "discount": null,
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5262050/b02e6106a55240ed5cd4971d57b7649613e44b52/capsule_616x353.jpg?t=1796929017"
-    },
-    {
-      "name": "声东迹西",
-      "appid": 5219410,
-      "url": "https://store.steampowered.com/app/5219410/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5219410/80f35508f45a9d47bcfe37f7ed176eca7bbc3e44/capsule_616x353_schinese.jpg?t=1797427377"
-    },
-    {
-      "name": "Idler Coin Pusher - Third Feeder Pack",
-      "appid": 5262040,
-      "url": "https://store.steampowered.com/app/5262040/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5262040/08fc0e74dee1b72e1dce3b3863cc7c32fa1dc4ec/capsule_616x353.jpg?t=1796929074"
-    },
-    {
-      "name": "Idler Coin Pusher - Roulette Infinity",
-      "appid": 5262060,
-      "url": "https://store.steampowered.com/app/5262060/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5262060/f207062cb07d899cc575716009beeea37d6d6b48/capsule_616x353.jpg?t=1796929049"
-    },
-    {
-      "name": "OpenFront - Deluxe Edition",
-      "appid": 5037540,
-      "url": "https://store.steampowered.com/app/5037540/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5037540/040f90727d580a25e5ac00b5d1ac1dadf8437bb9/capsule_616x353.jpg?t=1797269643"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5503120/7fce1515de178553a25f94e83ed5e8af0d90e01b/capsule_616x353.jpg?t=1796661690"
     }
   ],
   "myGames": null,
-  "fp": "9c5e55ca6b17a661",
+  "fp": "6fcc1559d766829e",
   "note": ""
 }

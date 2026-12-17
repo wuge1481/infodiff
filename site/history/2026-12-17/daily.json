@@ -1,0 +1,459 @@
+{
+  "summary": "今日最受关注的是中美在芯片领域释放合作信号，同时英伟达股价腰斩、市值大幅蒸发，AI 算力与地缘管制成为焦点。国内方面，快手因“幽灵外卖”被罚没 4.17 亿元，复旦大学副教授论文数据造假被确认，演员荣梓杉涉刑案被刑拘；国际上，菲律宾副总统莎拉被定罪免职，G20 峰会后中日、中美互动持续发酵。",
+  "items": [
+    {
+      "topic": "特朗普称美国愿向中国出口更多芯片，双方同意在芯片领域合作",
+      "importance": 92,
+      "category": "国际/时政",
+      "overview": "特朗普表示美国愿向中国出口更多芯片，并称即便美国不卖，中国也能造好芯片，双方同意在芯片领域开展合作；相关报道同时提到腾讯、阿里据报考虑租用美国数据中心以绕过 AI 算力管制。",
+      "why": "这是中美科技管制走向的关键信号，直接牵动全球半导体供应链与 AI 算力格局。",
+      "implication": "若管制放松，将影响英伟达等美企对华营收预期，也可能改变中国大模型算力成本与国产替代节奏；但表态与实际政策之间仍有不确定性。",
+      "next": "关注美方是否出台具体出口许可调整、中方回应，以及企业层面的采购与数据中心动向。",
+      "sources": [
+        {
+          "title": "特朗普表示美国愿向中国出口更多芯片，双方同意在芯片领域开展合作，释放了哪些信号？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116561077471286361"
+        },
+        {
+          "title": "特朗普称支持放松对华芯片管制：即便美国不卖，中国也能造好芯片",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1043365.htm"
+        },
+        {
+          "title": "腾讯阿里据报考虑租用美国数据中心 绕过AI算力管制 - 联合早报",
+          "source": "社会学科/时政 / 要闻",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5xMmJqZXhFR0l4TWYwbWZyV0lrTDRVeW9uNEdaLW82QjcxSWdLUFVOTkdwMW9ZVGZlYVFCeTRZa29hODhEZ1JHSWZZajh4dWFiZjRkSHFyNjVaV3JHZThFaGMydGt5bWpLUmhjRDM2aw?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中美关系",
+        "芯片",
+        "AI算力"
+      ],
+      "rank": 1,
+      "tier": "S"
+    },
+    {
+      "topic": "英伟达股价较历史高点腰斩，市值蒸发 2.9 万亿美元",
+      "importance": 88,
+      "category": "财经/市场",
+      "overview": "英伟达一度跌破每股 120 美元，股价较历史高点腰斩，市值蒸发 2.9 万亿美元；同日另有报道称英伟达价值 2 亿美元芯片被盗，黄仁勋在国会相关表态亦引发讨论。",
+      "why": "英伟达是全球 AI 资本开支的核心标的，其大幅回撤反映市场对 AI 投资周期与估值泡沫的重新定价。",
+      "implication": "可能传导至 AI 产业链上下游估值、数据中心投资节奏与美股科技板块情绪。",
+      "next": "关注英伟达财报与指引、芯片管制政策变化，以及被盗芯片事件后续调查。",
+      "sources": [
+        {
+          "title": "英伟达一度跌破每股 120 美元， 股价较历史高点腰斩，市值蒸发 2.9 万亿美元，哪些信息值得关注？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116464003002152082"
+        },
+        {
+          "title": "英伟达价值2亿美元芯片被盗",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7720070517621768714/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720070517621768714%22%2C%22hot_board_impr_id%22%3A%2220261217190906B5079458BE47D16B6DA2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%8B%B1%E4%BC%9F%E8%BE%BE%E4%BB%B7%E5%80%BC2%E4%BA%BF%E7%BE%8E%E5%85%83%E8%8A%AF%E7%89%87%E8%A2%AB%E7%9B%97%22%7D&rank=&style_id=40132&topic_id=7720070517621768714"
+        },
+        {
+          "title": "大家怎么评价梁文锋一天之内让美股暴跌一万亿美元？",
+          "source": "虎扑热帖",
+          "url": "https://bbs.hupu.com/644517783.html"
+        },
+        {
+          "title": "Nvidia黃仁勳國會承認與更多外籍人士有過性關係，包含一名台灣女性",
+          "source": "社会学科/时政 / 要闻",
+          "url": "https://www.bbc.com/zhongwen/articles/cw0744k81vmgo/trad?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "英伟达",
+        "美股",
+        "AI估值"
+      ],
+      "rank": 2,
+      "tier": "S"
+    },
+    {
+      "topic": "快手因“幽灵外卖”被罚没 4.17 亿元",
+      "importance": 80,
+      "category": "财经/市场",
+      "overview": "快手涉“幽灵外卖”被罚没 4.17 亿元，快手回应称诚恳接受、深感自责。",
+      "why": "这是平台经济监管对食品安全与资质审核责任的重大执法案例，金额显著。",
+      "implication": "将强化本地生活平台对商户资质与线上线下一体化的审核义务，可能影响行业扩张节奏与合规成本。",
+      "next": "关注监管是否延伸至其他平台、快手本地生活业务调整及整改措施。",
+      "sources": [
+        {
+          "title": "涉幽灵外卖 快手被罚没4.17亿元",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%B6%89%E5%B9%BD%E7%81%B5%E5%A4%96%E5%8D%96+%E5%BF%AB%E6%89%8B%E8%A2%AB%E7%BD%9A%E6%B2%A14.17%E4%BA%BF%E5%85%83&sa=fyb_news",
+          "original": {
+            "title": "快手回应被罚4.17亿元：诚恳接受、深感自责 - 观察者网",
+            "source": "社会学科/国际冲突 / 地缘 / 国防",
+            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE80TmY4bUtqdmZxR1hPVWFYTkRYUFlvOUI5bTFZQnVMZDdtZm1oN3VaOWhFeVQ5NG5qWGxnd0lTV0Zhb29xWXdlTTh2aXh3SmN1TzNnd2t5d3FkSnpoUlNWWVdDVWs?oc=5"
+          }
+        },
+        {
+          "title": "快手涉“幽灵外卖”被罚4.17亿",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7719870640576479258/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719870640576479258%22%2C%22hot_board_impr_id%22%3A%2220261217190906B5079458BE47D16B6DA2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%BF%AB%E6%89%8B%E6%B6%89%E2%80%9C%E5%B9%BD%E7%81%B5%E5%A4%96%E5%8D%96%E2%80%9D%E8%A2%AB%E7%BD%9A4.17%E4%BA%BF%22%7D&rank=&style_id=40132&topic_id=7719870640576479258",
+          "original": {
+            "title": "快手回应被罚4.17亿元：诚恳接受、深感自责 - 观察者网",
+            "source": "社会学科/国际冲突 / 地缘 / 国防",
+            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE80TmY4bUtqdmZxR1hPVWFYTkRYUFlvOUI5bTFZQnVMZDdtZm1oN3VaOWhFeVQ5NG5qWGxnd0lTV0Zhb29xWXdlTTh2aXh3SmN1TzNnd2t5d3FkSnpoUlNWWVdDVWs?oc=5"
+          }
+        },
+        {
+          "title": "快手被罚4.17亿元",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28375007&topic_name=%E5%BF%AB%E6%89%8B%E8%A2%AB%E7%BD%9A4.17%E4%BA%BF%E5%85%83",
+          "original": {
+            "title": "快手回应被罚4.17亿元：诚恳接受、深感自责 - 观察者网",
+            "source": "社会学科/国际冲突 / 地缘 / 国防",
+            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE80TmY4bUtqdmZxR1hPVWFYTkRYUFlvOUI5bTFZQnVMZDdtZm1oN3VaOWhFeVQ5NG5qWGxnd0lTV0Zhb29xWXdlTTh2aXh3SmN1TzNnd2t5d3FkSnpoUlNWWVdDVWs?oc=5"
+          }
+        },
+        {
+          "title": "快手回应被罚4.17亿元：诚恳接受、深感自责 - 观察者网",
+          "source": "社会学科/国际冲突 / 地缘 / 国防",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE80TmY4bUtqdmZxR1hPVWFYTkRYUFlvOUI5bTFZQnVMZDdtZm1oN3VaOWhFeVQ5NG5qWGxnd0lTV0Zhb29xWXdlTTh2aXh3SmN1TzNnd2t5d3FkSnpoUlNWWVdDVWs?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "平台监管",
+        "食品安全",
+        "快手"
+      ],
+      "rank": 3,
+      "tier": "S"
+    },
+    {
+      "topic": "菲律宾副总统莎拉被定罪免职，终身不得担任公职",
+      "importance": 78,
+      "category": "国际/时政",
+      "overview": "菲律宾副总统莎拉在弹劾案中被判有罪遭免职，并被终身禁止担任公职。",
+      "why": "这是菲律宾高层政治的重大变局，直接影响其国内权力格局与 2028 年选举走向。",
+      "implication": "可能加剧菲国内政治对立，并影响其对外政策连续性与地区外交关系。",
+      "next": "关注莎拉阵营是否上诉、菲国内抗议与执政联盟重组。",
+      "sources": [
+        {
+          "title": "菲律宾副总统莎拉被定罪免职",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E8%8F%B2%E5%BE%8B%E5%AE%BE%E5%89%AF%E6%80%BB%E7%BB%9F%E8%8E%8E%E6%8B%89%E8%A2%AB%E5%AE%9A%E7%BD%AA%E5%85%8D%E8%81%8C&sa=fyb_news",
+          "original": {
+            "title": "菲律宾副总统莎拉被弹劾 不得继续担任公职 - 新华网",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5mZk1XTy15Z00xeTlYUFlsc0JzUFJXVzdpNXp1WTdiSTRhVzhNUkNGNTROZzJVUFRhTmJ0RHl0MERkZGg1WndGamtXSFNHMXhJTFdGMnFKczlXbzU5SEd6cTRHUl9NeVRzRXRteC1DUG1pdGhORFAw?oc=5"
+          }
+        },
+        {
+          "title": "菲律宾副总统莎拉被弹劾",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%8F%B2%E5%BE%8B%E5%AE%BE%E5%89%AF%E6%80%BB%E7%BB%9F%E8%8E%8E%E6%8B%89%E8%A2%AB%E5%BC%B9%E5%8A%BE&rankType=1",
+          "original": {
+            "title": "菲律宾副总统莎拉被弹劾 不得继续担任公职 - 新华网",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5mZk1XTy15Z00xeTlYUFlsc0JzUFJXVzdpNXp1WTdiSTRhVzhNUkNGNTROZzJVUFRhTmJ0RHl0MERkZGg1WndGamtXSFNHMXhJTFdGMnFKczlXbzU5SEd6cTRHUl9NeVRzRXRteC1DUG1pdGhORFAw?oc=5"
+          }
+        },
+        {
+          "title": "菲律宾副总统莎拉被定罪免职",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7719776670114123283/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719776670114123283%22%2C%22hot_board_impr_id%22%3A%2220261217190906B5079458BE47D16B6DA2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%8F%B2%E5%BE%8B%E5%AE%BE%E5%89%AF%E6%80%BB%E7%BB%9F%E8%8E%8E%E6%8B%89%E8%A2%AB%E5%AE%9A%E7%BD%AA%E5%85%8D%E8%81%8C%22%7D&rank=&style_id=40132&topic_id=7719776670114123283",
+          "original": {
+            "title": "菲律宾副总统莎拉被弹劾 不得继续担任公职 - 新华网",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5mZk1XTy15Z00xeTlYUFlsc0JzUFJXVzdpNXp1WTdiSTRhVzhNUkNGNTROZzJVUFRhTmJ0RHl0MERkZGg1WndGamtXSFNHMXhJTFdGMnFKczlXbzU5SEd6cTRHUl9NeVRzRXRteC1DUG1pdGhORFAw?oc=5"
+          }
+        },
+        {
+          "title": "莎拉在弹劾案中被判有罪遭免职 终身不得担任公职",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEC9U863000189PS.html"
+        },
+        {
+          "title": "菲律宾副总统莎拉被弹劾 不得继续担任公职 - 新华网",
+          "source": "社会学科/时政 / 要闻",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5mZk1XTy15Z00xeTlYUFlsc0JzUFJXVzdpNXp1WTdiSTRhVzhNUkNGNTROZzJVUFRhTmJ0RHl0MERkZGg1WndGamtXSFNHMXhJTFdGMnFKczlXbzU5SEd6cTRHUl9NeVRzRXRteC1DUG1pdGhORFAw?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "菲律宾",
+        "弹劾",
+        "地缘政治"
+      ],
+      "rank": 4,
+      "tier": "A"
+    },
+    {
+      "topic": "G20 峰会：中国发出强音，高市早苗“告状”未获回应",
+      "importance": 76,
+      "category": "国际/时政",
+      "overview": "习近平结束出席二十国集团领导人第二十一次峰会回到北京；报道称高市早苗在 G20 上就中国“告了三状”但未获理会，中美元首会晤将日本作为“问题”交换意见，日方反应强烈。",
+      "why": "G20 成为中美日多边博弈的集中舞台，反映地区外交张力与多边主义走向。",
+      "implication": "中日关系短期难缓和，中美互动节奏将影响亚太安全与经济合作预期。",
+      "next": "关注中日后续外交接触、美日同盟表态及 G20 成果落地情况。",
+      "sources": [
+        {
+          "title": "中国在G20发出强音",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E5%9C%A8G20%E5%8F%91%E5%87%BA%E5%BC%BA%E9%9F%B3"
+        },
+        {
+          "title": "高市早苗在G20上告了三状没人理",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E5%9C%A8G20%E4%B8%8A%E5%91%8A%E4%BA%86%E4%B8%89%E7%8A%B6%E6%B2%A1%E4%BA%BA%E7%90%86&sa=fyb_news"
+        },
+        {
+          "title": "高市在G20告了中国三状被无视",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7720192197462658586/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720192197462658586%22%2C%22hot_board_impr_id%22%3A%2220261217190906B5079458BE47D16B6DA2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%AB%98%E5%B8%82%E5%9C%A8G20%E5%91%8A%E4%BA%86%E4%B8%AD%E5%9B%BD%E4%B8%89%E7%8A%B6%E8%A2%AB%E6%97%A0%E8%A7%86%22%7D&rank=&style_id=40132&topic_id=7720192197462658586"
+        },
+        {
+          "title": "习近平结束出席二十国集团领导人第二十一次峰会回到北京",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261217A0AD8T00"
+        },
+        {
+          "title": "视频画报丨习近平主席的G20峰会时间",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261217A0BMO500"
+        },
+        {
+          "title": "中美元首会晤将日本作为一个\"问题\"交换意见 日方破防",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LECD7L5R05504DOQ.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "G20",
+        "中日关系",
+        "多边外交"
+      ],
+      "rank": 5,
+      "tier": "A"
+    },
+    {
+      "topic": "演员荣梓杉涉强奸案被刑事拘留",
+      "importance": 72,
+      "category": "社会/民生",
+      "overview": "北京昌平警方通报，一女子报警称被强奸，警方已将犯罪嫌疑人荣某某（男，20 岁）、周某某（男，20 岁）抓获并依法刑事拘留，案件正在侦办。",
+      "why": "涉及公众人物刑事案件，引发对艺人失德违法与行业管理的广泛讨论。",
+      "implication": "可能推动文娱行业对艺人背景审查与合约约束的进一步收紧。",
+      "next": "关注案件侦办进展、检方是否批捕及经纪公司回应。",
+      "sources": [
+        {
+          "title": "荣梓杉被刑拘",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98"
+        },
+        {
+          "title": "警方通报演员荣梓杉案，已将犯罪嫌疑人荣某某、周某某抓获并依法予以刑事拘留，有哪些信息值得关注？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116969192071107224"
+        },
+        {
+          "title": "荣梓杉被刑拘",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98"
+        },
+        {
+          "title": "警方通报荣梓杉案。 今天，北京昌平公安分局发布警情通报：近期，一女子报警称被强奸。经公安机关侦查，已将犯罪嫌疑人荣某某（男，20岁）、周某某（男，20岁）抓获，并依法予以刑事拘留。目前，案件正在进一步侦办中。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1305916.html"
+        },
+        {
+          "title": "荣梓杉",
+          "source": "中文维基百科热读",
+          "url": "https://zh.wikipedia.org/wiki/%E8%8D%A3%E6%A2%93%E6%9D%89"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "艺人",
+        "刑事案件",
+        "文娱"
+      ],
+      "rank": 6,
+      "tier": "B"
+    },
+    {
+      "topic": "复旦大学副教授论文数据造假被确认，校方称举报属实",
+      "importance": 70,
+      "category": "健康/科学",
+      "overview": "复旦大学回应副教授李某论文数据造假：举报属实，将依法依规严肃处理。",
+      "why": "学术诚信事件涉及顶尖高校与代谢研究领域，影响科研公信力。",
+      "implication": "可能引发对论文数据核查机制、期刊撤稿与科研评价体系的进一步审视。",
+      "next": "关注校方处理结果、相关论文是否撤稿及基金项目处置。",
+      "sources": [
+        {
+          "title": "如何评价复旦大学代谢与整合学院李某明带公式造假，随后复旦大学回应举报属实将严肃处理?",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116166038517830632"
+        },
+        {
+          "title": "复旦大学回应副教授李某论文数据造假：举报属实，依法依规严肃处理",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34715316"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "学术诚信",
+        "高校",
+        "科研"
+      ],
+      "rank": 7,
+      "tier": "B"
+    },
+    {
+      "topic": "GPT-6.3 与谷歌 Gemini Titanium 同日发布，AI 能力与安全争议升温",
+      "importance": 68,
+      "category": "科技/AI",
+      "overview": "GPT-6.3 被称满分通关 ARC-AGI-3 并攻克数学猜想，同时被曝可通过键盘打字音猜测输入内容、还原碎纸文件；谷歌 Gemini Titanium 上线，另有报道称新模型“不敢给你用”。",
+      "why": "头部模型能力跃升与隐私、安全风险同时出现，标志 AI 竞争进入能力与治理并重阶段。",
+      "implication": "将加速企业级 AI 落地与监管讨论，也加剧对数据安全与模型滥用的担忧。",
+      "next": "关注模型开放范围、安全评估报告及各国监管回应。",
+      "sources": [
+        {
+          "title": "刚刚，谷歌全新模型Gemini Titanium上线",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4115587242788616"
+        },
+        {
+          "title": "刚刚，Gemini 又发新模型，但这次不敢给你用",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4115498999662084"
+        },
+        {
+          "title": "清华博士后联手GPT-6.3，挑战41年椭圆曲线难题，10小时找出新解",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4115573397309184"
+        },
+        {
+          "title": "刚刚，GPT-6.3满分通关ARC-AGI-3，同日攻克丘成桐四极小球面猜想",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4115563759847176"
+        },
+        {
+          "title": "光听也能识字：李楠曝 GPT-6.3 Astra 可通过键盘打字音来猜测输入内容，直呼“太可怕了”",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1043143.htm"
+        },
+        {
+          "title": "今天，全网都被GPT-6.3震了：碎纸、微信打码、屏幕密码全还原",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4115508681836293"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大模型",
+        "AI安全",
+        "谷歌"
+      ],
+      "rank": 8,
+      "tier": "B"
+    },
+    {
+      "topic": "DeepSeek 模型上新并获资本关注，国产算力生态推进",
+      "importance": 62,
+      "category": "科技/AI",
+      "overview": "DeepSeek 模型上新，能力加强并强调用国产卡做 RSI；同时有报道称 DeepSeek 投了一位 95 后，清程极智发布基于华为昇腾 950DT 与 DeepSeek-V4.1-Flash 的超高速推理方案。",
+      "why": "国产模型与国产算力协同是当前 AI 自主可控的关键路径。",
+      "implication": "若推理效率与成本优势成立，将影响国内大模型商业化与算力采购结构。",
+      "next": "关注模型评测表现、国产芯片适配进展与商业化落地案例。",
+      "sources": [
+        {
+          "title": "DeepSeek投了一位95后",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=DeepSeek%E6%8A%95%E4%BA%86%E4%B8%80%E4%BD%8D95%E5%90%8E&sa=fyb_news"
+        },
+        {
+          "title": "DeepSeek 模型上新，能力加强还要用国产卡做 RSI",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375479"
+        },
+        {
+          "title": "单请求 1321 Token/s，清程极智首发华为昇腾 950DT + DeepSeek-V4.1-Flash 超高速推理方案",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1043130.htm"
+        },
+        {
+          "title": "DeepSeek-v4.1-Flash-1214",
+          "source": "Reddit 讨论 · HN 收录",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/"
+        },
+        {
+          "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "source": "Hugging Face 模型趋势",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "DeepSeek",
+        "国产算力",
+        "昇腾"
+      ],
+      "rank": 9,
+      "tier": "B"
+    },
+    {
+      "topic": "武汉遇 65 年来最强降雪，多地雨雪冰冻天气上线",
+      "importance": 60,
+      "category": "社会/民生",
+      "overview": "武汉遭遇 65 年来最强降雪，新一轮雨雪冰冻天气上线，多地气温偏低，货车司机在高寒路段被困，浙江冬季用电负荷创历史新高。",
+      "why": "极端天气影响交通、电力与民生保障，考验城市应急能力。",
+      "implication": "可能推高取暖用电与物流成本，并对春运前交通安排形成压力。",
+      "next": "关注气象预警、交通管制与电力保供措施。",
+      "sources": [
+        {
+          "title": "武汉遇65年来最强降雪，如何保障出行安全",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261217A0AK2J00"
+        },
+        {
+          "title": "新一轮雨雪冰冻天气“上线” 多地气温偏低",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261217A0BFEX00"
+        },
+        {
+          "title": "货车司机拉货进藏遇风雪被困10天：车贷上万不得不干",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEBVSI4J0514R9P4.html"
+        },
+        {
+          "title": "浙江全社会用电负荷创冬季历史新高。 据国网浙江省电力有限公司，12月17日11时许，浙江全社会用电负荷达1.11亿千瓦，创浙江冬季用电负荷历史新高。目前，全省电力供应平稳有序。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1305911.html",
+          "original": {
+            "title": "浙江全社会用电负荷创冬季历史新高 - 21财经",
+            "source": "社会学科/民生 / 热点",
+            "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOM1JraEtIZHRuY0VFVnRnaFNnYVpvRGhwSURlT1RrOHd5bHJqazBBMmNiYUZpSWhib3VHVllNazNINVBWWDVwTm5fM2cta3hENHNoRFlJWnlIYWVnRGRMRTR1RVoxa0hrWkpKb0JCM1BrUm53UWY0ZUZraEQzTUNSR1dlRG5jeWh2MVhpMA?oc=5"
+          }
+        },
+        {
+          "title": "风雪中，被困在高寒路段的货车司机们",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34720489"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "极端天气",
+        "电力保供",
+        "交通"
+      ],
+      "rank": 10,
+      "tier": "B"
+    }
+  ],
+  "date": "2026-12-17",
+  "updatedAt": "2026-12-17T17:18:38.926Z",
+  "fingerprint": "3d3cfad0907010f6",
+  "stale": false
+}
