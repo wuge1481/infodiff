@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-17 · v15 公开分享和凭据保护
+
+分支 `codex/security-v15` 从 `bdcd8e6` 开始。发布记录见 [#4](https://github.com/wuge1481/infodiff/issues/4)。阅读者迁移和维护配置见 [隐私说明](../README.md#隐私)。不手改正式数据和历史。
+
+- `site/vault.js` 使用浏览器 Web Crypto。PBKDF2-HMAC-SHA256 迭代 600000 次，随机盐和 IV，AES-256-GCM 认证整份连接。直连密钥默认只在页面内存。旧版的两处本机存储仅供用户选择导入或删除。更新启动脚本时须同步更新首页 CSP 中的 SHA-256 和缓存资源版本。
+- `public-safety.mjs` 在抓取末尾对照本次环境里的凭据，`node validate.mjs` 另查公开目录的常见格式和敏感文件。拦截后先在本机复核，勿把疑似命中内容复制到公开日志。Steam 个人库默认关闭。代理需要单独部署并配置访问令牌，严禁回退到匿名付费调用。
+- 运行 `node check.mjs` 和 `node serve.mjs`。用全新访客环境打开简报、日榜、Steam、模型榜和阅读设置，再试离线重载。前端在模拟手机宽度下验证过迁移、加密、解锁、清除和切换服务。代理与模型调用使用模拟响应，没有使用个人凭据做实际付费测试。日榜入口日期落后于归档时仍可按日期翻阅。
+
 ## 2026-12-14 · v13 扩充信源和平台故障修复
 
 分支 `codex/sources-v13` 从 `cd7a14a` 开始。[协作留言 #4](https://github.com/wuge1481/infodiff/issues/4) 记录正式部署和各平台实际可用数量。未手动修改数据、历史、工作流或凭据。

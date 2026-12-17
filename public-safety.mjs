@@ -1,0 +1,69 @@
+// 公开目录会进入 Git 历史和 Pages。拦截时不向日志写入路径、正文或凭据片段。
+import { lstatSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+class PublicationError extends Error {}
+
+const privateFile = /^(?:\.env(?:\..*)?|\.dev\.vars(?:\..*)?|\.wrangler|\.git|\.npmrc|\.netrc|id_(?:rsa|dsa|ecdsa|ed25519)|credentials\.json|.*\.(?:pem|key|p12|pfx|jks))$/i;
+const credentialPatterns = [
+  /-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----/,
+  /\b(?:sk-[\w-]{20,}|AIza[\w-]{35}|(?:AKIA|ASIA)[A-Z0-9]{16}|gh[oprsu]_[\w-]{25,}|github_pat_[\w-]{40,}|hf_[\w-]{26,})/,
+  /\bBearer\s+[\w.+/=-]{20,}/i,
+  /(?:^|[^\w])(?:[\w-]{0,24}api[_-]?key|client[_-]?secret|access[_-]?token|refresh[_-]?token|password|steam[_-]?id)["']?\s*[:=]\s*["'][\w.+/%=-]{12,}["']/i,
+  /[?&](?:api[_-]?key|key|access[_-]?token|client[_-]?secret|password|steamid)=[\w.%+-]{12,}/i,
+  /https?:\/\/[^/:@\s"']{1,128}:[^/@\s"']{4,256}@/i,
+];
+
+// 抓取时额外比对本轮实际使用的值。模型名、公开 API 地址不属于凭据。
+function privateValues(env) {
+  const values = new Set();
+  function add(raw) {
+    const value = raw?.trim();
+    if (!value || value.length < 8) return;
+    values.add(value);
+    values.add(encodeURIComponent(value));
+    values.add(JSON.stringify(value).slice(1, -1));
+  }
+  for (const name of ["AI_API_KEY", "DEEPSEEK_API_KEY", "STEAM_API_KEY", "STEAM_ID",
+    "REDDIT_CLIENT_ID", "REDDIT_CLIENT_SECRET", "REDDIT_COOKIE", "ZHIHU_COOKIE"]) add(env[name]);
+  if (env.REDDIT_CLIENT_ID && env.REDDIT_CLIENT_SECRET) {
+    add(Buffer.from(env.REDDIT_CLIENT_ID + ":" + env.REDDIT_CLIENT_SECRET).toString("base64"));
+  }
+  for (const cookie of [env.REDDIT_COOKIE, env.ZHIHU_COOKIE]) {
+    for (const part of cookie?.split(";") || []) {
+      // 不把语言、主题、短数字等常见偏好值当作会话令牌。
+      const value = part.slice(part.indexOf("=") + 1).trim();
+      if (value.length >= 16) add(value);
+    }
+  }
+  return [...values];
+}
+
+export function assertPublicSite(directory, env = {}) {
+  const secrets = privateValues(env);
+  function visit(path) {
+    const stat = lstatSync(path);
+    if (stat.isDirectory()) {
+      for (const name of readdirSync(path)) {
+        if (privateFile.test(name)) throw new PublicationError("公开目录含私有配置或密钥文件，已阻止发布");
+        visit(join(path, name));
+      }
+      return;
+    }
+    if (!stat.isFile()) throw new PublicationError("公开目录含链接或特殊文件，已阻止发布");
+    const content = readFileSync(path, "utf8");
+    if (secrets.some(value => content.includes(value)) || credentialPatterns.some(re => re.test(content))) {
+      throw new PublicationError("公开目录含疑似凭据，已阻止发布，请在本地排查");
+    }
+  }
+  visit(directory);
+}
+
+// 不回显第三方错误、JSON 解析片段、请求参数或调用堆栈。
+export function safeError(error) {
+  if (error instanceof PublicationError || /^HTTP [45]\d{2}$/.test(error?.message)) return error.message;
+  if (error?.name === "AbortError" || error?.name === "TimeoutError") return "请求超时或已取消";
+  if (error instanceof SyntaxError) return "数据格式无效";
+  if (["ENOENT", "EACCES", "ENOSPC", "EPERM"].includes(error?.code)) return "文件操作失败 " + error.code;
+  return "操作失败，详细信息已隐藏";
+}

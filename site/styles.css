@@ -530,3 +530,13 @@ dialog input,dialog select,#qaInput,#qaProvider {width:100%;border-radius:9px;pa
   .feed-report summary {padding-block:5px}
   .status-grid {gap:14px 10px}
 }
+
+/* 阅读设置中的凭据只在用户操作时解锁 */
+.key-notice {background:var(--tint);color:var(--blue);padding:10px 16px;border-radius:12px;margin-top:16px;text-align:left}
+.key-box {margin:14px 0;padding:14px 16px;background:var(--inset);border-radius:14px;font-size:.9rem}
+.key-box p {margin:5px 0;color:var(--body)}
+.key-box input {background:var(--card)}
+.key-actions,dialog label.key-choice {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.key-actions .more,#clearLegacy {padding:6px 0;color:var(--blue);font-weight:600}
+dialog .key-choice input {width:18px;height:18px;accent-color:var(--blue)}
+#keyStatus {color:var(--blue);font-size:.92rem}

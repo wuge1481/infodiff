@@ -27,7 +27,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c =>
 function safeUrl(raw) {
   try {
     const url = new URL(raw);
-    if (['http:', 'https:'].includes(url.protocol)) return url.href;
+    if (!url.username && !url.password && ['http:', 'https:'].includes(url.protocol)) return url.href;
   } catch { /* Invalid feed URL */ }
   return '';
 }

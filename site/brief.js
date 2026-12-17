@@ -1,5 +1,5 @@
-import { icon, esc, external, chip, matches, dayLabel, stamp } from './ui.js';
-import { panorama } from './landscape.js?v=13';
+import { icon, esc, external, chip, matches, dayLabel, stamp } from './ui.js?v=15';
+import { panorama } from './landscape.js?v=15';
 
 // 清除模型生成的内部编号，保留可核对的来源与全文链接。
 const clean = text => String(text ?? '').replace(/[（(]\s*[HN]\d+(?:[\s、,，]+[HN]\d+)*\s*[）)]/g,'');
@@ -42,10 +42,12 @@ function archiveNavigation({data, date, view}) {
   const index = dates.indexOf(date);
   // 最新日榜可能已经归档。保留日期直链，但连续翻阅时跳过同一天。
   const latest = data[view]?.date;
-  const older = date ? dates[index+1] : dates.find(day=>day!==latest);
+  const older = date ? dates[index+1] : dates.find(day=>!latest || day<latest);
   // 空字符串指向最新一期，undefined 表示没有相邻期。
   const nextDate = dates[index-1];
-  const newer = !date ? undefined : (!nextDate || nextDate===latest ? '' : nextDate);
+  // 夜间任务缺席后，补齐的归档可能比入口文件新，按日期前后翻阅。
+  const newer = !date ? (latest ? [...dates].reverse().find(day=>day>latest) : undefined)
+    : nextDate===latest || (!nextDate && (!latest || date<latest)) ? '' : nextDate;
   return {dates, older, newer};
 }
 

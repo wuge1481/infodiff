@@ -1,2 +1,16 @@
 # 本地辅助脚本, 不上传
 deploy.bat
+
+# 本地凭据与 Worker 开发环境
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx

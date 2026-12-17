@@ -76,3 +76,11 @@ test('跨分类的同一原文只显示一份收藏，筛选第二分类仍可�
   assert.equal(count({...state,sub:'研究'}),1);
   assert.equal(count({...state,filter:'all'}),2);
 });
+
+test('补齐归档后，入口日期落后时前后翻阅保持时间顺序',()=>{
+  const dates=['2026-12-16','2026-12-15','2026-12-14','2026-12-13'];
+  const state={view:'daily',data:{daily:{date:dates[2]},history:{dates}}};
+  assert.deepEqual(archiveNavigation(state),{dates,older:dates[3],newer:dates[1]});
+  assert.equal(archiveNavigation({...state,date:dates[3]}).newer,'');
+  assert.equal(archiveNavigation({...state,date:dates[0]}).newer,undefined);
+});

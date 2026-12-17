@@ -4,7 +4,7 @@ import { renderSteam } from '../site/steam.js';
 import { createLoader } from '../site/data.js';
 
 const render = (data, query='', filter='all')=>renderSteam(data,{query,filter},()=>'无结果');
-const game = {name:'夏日冒险', url:'https://example.org/game', image:'https://example.org/cover'};
+const game = {name:'夏日冒险', url:'https://example.org/game', image:'https://shared.akamai.steamstatic.com/cover'};
 
 test('所有新品都能显示，支持多词检索、切换分类和无结果提示',()=>{
   const newReleases = Array.from({length:20},(_,i)=>({...game,name:'Summer '+(i+1)}));

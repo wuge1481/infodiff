@@ -34,6 +34,9 @@ function unchanged(headers, etag, mtimeMs) {
 }
 
 async function serve(req, res) {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader("X-Frame-Options", "DENY");
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.setHeader("Allow", "GET, HEAD");
     return fail(res, 405);
@@ -74,7 +77,7 @@ export function createPreviewServer() {
   });
 }
 
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+if (process.argv[1] && pathToFileURL(await realpath(process.argv[1]).catch(()=>process.argv[1])).href === import.meta.url) {
   const host = process.env.INFODIFF_HOST || "127.0.0.1";
   createPreviewServer().listen(8787, host, () => console.log(`预览: http://${host}:8787`));
 }

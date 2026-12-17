@@ -1,12 +1,12 @@
-import { icon, esc, prefs } from './ui.js';
-import { createLoader, readJson } from './data.js?v=13';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=13';
-import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=13';
-import { renderDiscover } from './discover.js?v=13';
-import { renderSteam } from './steam.js?v=13';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=13';
-import { initStudio } from './appearance.js?v=13';
-import { initAssistant } from './assistant.js';
+import { icon, esc, prefs } from './ui.js?v=15';
+import { createLoader, readJson } from './data.js?v=15';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=15';
+import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=15';
+import { renderDiscover } from './discover.js?v=15';
+import { renderSteam } from './steam.js?v=15';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=15';
+import { initStudio } from './appearance.js?v=15';
+import { initAssistant } from './assistant.js?v=15';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');

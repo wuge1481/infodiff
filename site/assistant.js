@@ -1,4 +1,5 @@
-import { esc, prefs, matches, safeUrl, external } from './ui.js';
+import { seal, unseal, presets, validBase, directService, legacyServices } from './vault.js?v=15';
+import { esc, prefs, matches, safeUrl, external } from './ui.js?v=15';
 
 function localAnswer(q, data) {
   if (/天气|气温|下雨/.test(q)) {
@@ -35,35 +36,13 @@ function context(data) {
 }
 async function request(url, body, headers={}) {
   const response = await fetch(url,{
-    method:'POST',redirect:'error',headers:{'Content-Type':'application/json',...headers},
+    method:'POST',redirect:'error',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json',...headers},
     body:JSON.stringify(body),signal:AbortSignal.timeout(30000)
   });
   if (!response.ok) throw new Error(String(response.status));
   return response.json();
 }
-const presets = {
-  deepseek:{name:'DeepSeek',base:'https://api.deepseek.com',model:'deepseek-chat'},
-  gemini:{name:'Gemini',base:'https://generativelanguage.googleapis.com/v1beta/openai',model:'gemini-3.6-flash'},
-  custom:{name:'自定义',base:'',model:''}
-};
-function validBase(value) {
-  try {
-    const u=new URL(value);
-    if (u.protocol!=='https:' || u.username || u.password || u.search || u.hash) return '';
-    return u.href.replace(/\/+$/,'');
-  } catch { return ''; }
-}
-function initialConnection() {
-  const saved=prefs.get('connection');
-  let conn=null;
-  if (saved && saved.startsWith('{')) { try { conn=JSON.parse(saved); } catch { conn=null; } }
-  if (conn && conn.kind && conn.base) return conn;
-  const worker=validBase(prefs.get('worker'));
-  if (worker && (!saved || saved==='worker')) return {kind:'worker',base:worker};
-  if (prefs.get('dskey')) return {kind:'deepseek',...presets.deepseek,key:prefs.get('dskey')};
-  return {kind:'local'};
-}
-let connection=initialConnection();
+let connection={kind:'local'};
 
 async function answer(question,data,item) {
   const service=connection;
@@ -73,7 +52,7 @@ async function answer(question,data,item) {
     const provider = prefs.get('provider','auto');
     try {
       const r = await request(worker.replace(/\/$/,'')+(item?'/explain':'/chat'),
-        item?{provider,id:item.id||item.url}:{question,provider});
+        item?{provider,id:item.id||item.url}:{question,provider},{Authorization:'Bearer '+service.key});
       if (r.answer) return r.answer;
     } catch { /* 不跨供应商转发问题 */ }
     return '';
@@ -106,7 +85,8 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
     if (!worker) return;
     provider.replaceChildren(new Option('代理 · 自动','auto'));
     try {
-      const r = await fetch(worker.replace(/\/$/,'')+'/providers',{signal:AbortSignal.timeout(6000),redirect:"error"});
+      const r = await fetch(worker.replace(/\/$/,'')+'/providers',{signal:AbortSignal.timeout(6000),redirect:'error',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
+        headers:{Authorization:'Bearer '+connection.key}});
       const {configured} = await r.json();
       if (generation!==ticket || !Array.isArray(configured)) return;
       for (const [id,label] of [['deepseek','DeepSeek'],['kimi','Kimi'],['gemini','Gemini'],['custom','自定义接口']]) {
@@ -119,73 +99,207 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
     } catch { /* 仍然允许尝试默认代理 */ }
   }
   provider.onchange = ()=>prefs.set('provider',provider.value);
-  const mode=$('#connection');
-  function fields() {
-    const kind=mode.value, preset=presets[kind];
-    const active=kind===connection.kind;
-    const visible={worker:kind==='worker',endpoint:kind==='custom',model:!!preset,key:!!preset};
+  const mode=$('#connection'), form=$('#preferences'), remember=$('#rememberKey');
+  const embedded=window.top!==window.self;
+  const secure=!!globalThis.crypto?.subtle;
+  const status=text=>{ $('#keyStatus').textContent=text; $('#keyStatus').hidden=!text; };
+  const value=id=>$('#'+id).value.trim();
+  const stored=name=>{
+    try { return localStorage.getItem('infodiff-'+name)||''; } catch { return ''; }
+  };
+  const hasLegacy=()=>!!stored('dskey') || !!stored('connection').trimStart().startsWith('{');
+  const legacy=()=>legacyServices(stored('connection'),stored('dskey'));
+  const vaultName='vault-v1';
+  const warn=()=>{ $('#keyWarning').hidden=embedded || !hasLegacy(); };
+  warn();
+  // 已解锁的密钥不回填 DOM，复用须同时匹配服务和完整地址。
+  let draft=null, revision=0;
+  function clearFields() {
+    revision++;
+    draft=null;
+    for (const id of ['key','token','unlockPass','pass','repeatPass']) $('#'+id).value='';
+    remember.checked=false;
+  }
+  function protection() {
+    $('#protect').hidden=!remember.checked;
+    for (const id of ['pass','repeatPass']) {
+      $('#'+id).disabled=!remember.checked;
+      $('#'+id).required=remember.checked;
+      if (!remember.checked) $('#'+id).value='';
+    }
+  }
+  remember.onchange=protection;
+  function fields(service) {
+    clearFields();
+    draft=service;
+    const kind=mode.value, preset=presets[kind], worker=kind==='worker';
+    const visible={worker,token:worker,endpoint:kind==='custom',model:!!preset,key:!!preset,rememberKey:!!preset && secure};
     for (const [id,show] of Object.entries(visible)) {
       const field=$('#'+id);
       field.disabled=!show;
-      field.required=show;
+      field.required=show && id!=='rememberKey' && !(service && ['key','token'].includes(id));
       field.closest('label').hidden=!show;
       field.setCustomValidity('');
     }
-    $('#worker').value=prefs.get('worker');
-    $('#endpoint').value=kind==='custom' && active?connection.base:'';
-    $('#model').value=preset?(active?connection.model:preset.model):'';
-    $('#key').value=preset && active ? connection.key : '';
-    $('#serviceHint').textContent=kind==='local' ? '只查本地新闻与简报，不会向 AI 服务提交问题。' :
-      kind==='worker' ? '只向所填代理发送问题或新闻编号。请使用自己的可信代理，在问答窗口切换已配置的服务。' :
-      `问题和相关材料将直发至${preset.base||'所填服务'}。请使用自己的 API 密钥，可能产生费用。密钥保存在当前浏览器(仅本机)，可在设置中勾选删除。接口需要支持浏览器跨域请求。`;
+    $('#worker').value=worker ? service?.base||validBase(prefs.get('worker')) : '';
+    $('#endpoint').value=kind==='custom' ? service?.base||'' : '';
+    $('#model').value=preset ? service?.model||preset.model : '';
+    $('#key').placeholder=service?'已载入，留空沿用':'默认仅本页使用';
+    $('#token').placeholder=service?'已载入，留空沿用':'仅本页使用，勿填模型密钥';
+    $('#serviceHint').textContent=embedded ? '请直接打开本站后设置 AI 服务。' :
+      kind==='local' ? '仅检索已发布的内容，不向 AI 服务提交问题。' :
+      worker ? '只使用你信任的代理。令牌和问题或新闻编号将发送到上方地址。请使用独立访问令牌。' :
+      '问题、相关材料和密钥将直发至'+(preset.base||'上方地址')+'，可能产生费用。请核对服务地址。'+
+      (secure?'默认刷新即断开。':'当前环境无法加密，刷新即断开。');
+    protection();
+    status('');
   }
-  mode.onchange=fields;
-  const showSettings=()=>{
+  mode.onchange=()=>fields(mode.value===connection.kind ? connection : null);
+  function loadDraft(service, migrating) {
+    mode.value=service.kind;
+    fields(service);
+    remember.checked=migrating && secure;
+    protection();
+    status('已载入 '+service.name+'。请核对 '+service.base+'，保存后才会启用。');
+    $('#keyStatus').scrollIntoView({block:'nearest'});
+  }
+  function storagePanel() {
+    warn();
+    $('#locked').hidden=embedded || !stored(vaultName);
+    $('#unlock').disabled=!secure;
+    $('#legacy').hidden=$('#keyWarning').hidden;
+    $('#legacyChoices').replaceChildren();
+    if (!$('#legacy').hidden) for (const [i,service] of legacy().entries()) {
+      const b=document.createElement('button');
+      b.type='button';
+      b.className='more';
+      b.textContent='导入 '+service.name+' · '+(i+1);
+      b.onclick=()=>{const record=legacy()[i]; if (record) loadDraft(record,true);};
+      $('#legacyChoices').append(b);
+    }
+  }
+  function showSettings() {
     mode.value=connection.kind;
-    $('#forgetKey').checked=false;
-    $('#forgetKey').closest('label').hidden=!(prefs.get('dskey')||String(prefs.get('connection')||'').startsWith('{'));
+    mode.disabled=embedded;
+    $('#disconnect').hidden=connection.kind==='local';
     $('#refreshSel').value=prefs.get('refresh','0');
-    fields();
+    storagePanel();
+    fields(connection.kind==='local'?null:connection);
     settings.showModal();
+    settings.scrollTop=0;
+  }
+  $('#settingsBtn').onclick=$('#qaKeyBtn').onclick=$('#reviewKeys').onclick=showSettings;
+  settings.onclose=()=>{clearFields();$('#legacyChoices').replaceChildren();};
+  for (const [id,secret] of [['endpoint','key'],['worker','token']]) {
+    $('#'+id).oninput=()=>{
+      draft=null;
+      $('#'+secret).value='';
+      $('#'+secret).required=true;
+      $('#'+secret).placeholder='地址已更改，请重新输入';
+    };
+  }
+  function disconnect() {
+    connection={kind:'local'};
+    mode.value='local';
+    fields(null);
+    $('#disconnect').hidden=true;
+    updateProviders();
+    status('已切换为本机检索。');
+  }
+  $('#disconnect').onclick=disconnect;
+  function remove(slots) {
+    try {
+      for (const slot of slots) localStorage.removeItem('infodiff-'+slot);
+      return true;
+    } catch { return false; }
+  }
+  function erase(slots) {
+    if (!confirm('将断开本页连接并永久删除所选本机记录。确认已有备份？')) return;
+    disconnect();
+    const ok=remove(slots);
+    storagePanel();
+    status(ok?'已删除所选记录。':'删除失败，请在浏览器中清除此站点的数据。');
+  }
+  $('#clearLegacy').onclick=()=>erase(['connection','dskey']);
+  $('#eraseVault').onclick=()=>erase([vaultName]);
+  $('#unlock').onclick=async()=>{
+    const ticket=++revision;
+    const password=$('#unlockPass').value;
+    $('#unlockPass').value='';
+    status('正在本机解锁…');
+    try {
+      const service=directService(await unseal(stored(vaultName),password));
+      if (!service) throw new Error();
+      if (settings.open && revision===ticket) loadDraft(service,false);
+    } catch {
+      if (revision===ticket) status('无法解锁，请核对口令、密文或浏览器支持。');
+    }
   };
-  $('#settingsBtn').onclick=$('#qaKeyBtn').onclick=showSettings;
-  settings.onclose=()=>{ $('#key').value=''; };
-  $('#endpoint').oninput=()=>{ $('#key').value=''; };
-  $('#preferences').oninput=e=>e.target.setCustomValidity('');
-  $('#preferences').onsubmit=e=>{
+  form.oninput=e=>{ revision++; e.target.setCustomValidity(''); };
+  form.onsubmit=async e=>{
     e.preventDefault();
-    const kind=mode.value, preset=presets[kind];
-    const field=kind==='worker'?$('#worker'):$('#endpoint');
+    const kind=mode.value, preset=presets[kind], worker=kind==='worker';
+    if (embedded && kind!=='local') return;
+    const field=worker?$('#worker'):$('#endpoint');
     const base=preset?.base||validBase(field.value.trim());
-    const key=$('#key').value.trim(), model=$('#model').value.trim();
+    const same=draft?.kind===kind && draft.base===base;
+    const key=value(worker?'token':'key') || (same ? draft.key : '');
     function invalid(el,msg) {el.setCustomValidity(msg);el.reportValidity();}
-    if (kind!=='local' && !base) return invalid(field,'请填写 HTTPS 根地址，不含账户、查询参数或片段。');
-    if (preset && !model) return invalid($('#model'),'请填写模型名称。');
-    if (preset && !key) return invalid($('#key'),'请填写该服务的 API 密钥。');
-    const writes=[];
-    if (kind==='worker') {
-      if (base!==prefs.get('worker')) writes.push(prefs.set('provider','auto'));
-      writes.push(prefs.set('worker',base));
+    if (kind!=='local' && !base) return invalid(field,'请填写 HTTPS 地址，不含账户、查询参数或片段。');
+    if (worker && base!==new URL(base).origin) return invalid(field,'请填写代理根地址，不含路径。');
+    if (worker && !/^[!-~]{32,512}$/.test(key)) return invalid($('#token'),'请输入至少 32 位的独立代理令牌。');
+    if (preset && !value('model')) return invalid($('#model'),'请填写模型名称。');
+    const next=preset ? directService({kind,base,model:value('model'),key}) :
+      worker ? {kind,name:'Worker',base,key} : {kind:'local'};
+    if (!next) return invalid($('#key'),'请填写该服务的有效密钥。');
+    let note=kind==='local'?'设置已保存':'已设置，仅本页有效';
+    if (preset && remember.checked) {
+      const password=$('#pass').value;
+      if (password.trim().length<12 || password===key) return invalid($('#pass'),'请用至少 12 位独立长口令。');
+      if ($('#repeatPass').value!==password) return invalid($('#repeatPass'),'两次输入的口令不一致。');
+      const old=stored(vaultName);
+      if (old && !confirm('这会替换已加密保存的连接，确定继续？')) return;
+      const ticket=++revision;
+      status('正在本机加密…');
+      try {
+        const box=await seal(next,password);
+        if (!settings.open || ticket!==revision) return;
+        if (stored(vaultName)!==old) return status('记录已在其他窗口改变，请重新打开设置。');
+        localStorage.setItem('infodiff-'+vaultName,box);
+        if (stored(vaultName)!==box) throw new Error();
+      } catch {
+        return status('加密保存失败。请检查存储空间，或取消勾选后仅本页使用。');
+      }
+      const slots=legacy().filter(s=>s.key===key && s.base===base && s.kind===kind).flatMap(s=>s.slots);
+      note=remove(slots)?'已加密保存，下次请用口令解锁':'已加密，旧版记录清除失败';
+      warn();
     }
-    if ($('#forgetKey').checked) {
-      writes.push(prefs.set('dskey',''));
-      writes.push(prefs.set('connection','local'));
-      connection={kind:'local'};
-    } else if (preset) {
-      connection={kind,name:preset.name,base,model,key};
-      writes.push(prefs.set('connection',JSON.stringify(connection)));
-      if (kind==='deepseek') writes.push(prefs.set('dskey',key));
-    } else {
-      connection={kind,base};
-      writes.push(prefs.set('connection',kind));
+    if (worker && base!==prefs.get('worker')) {
+      prefs.set('provider','auto');
+      prefs.set('worker',base);
     }
-    writes.push(prefs.set('refresh',$('#refreshSel').value));
+    connection=next;
+    if (!prefs.set('refresh',$('#refreshSel').value)) note+='，刷新偏好未保存';
     generation++;
+    clearFields();
     settings.close();
     configureRefresh();
     if (!panel.hidden) updateProviders();
-    notify(!writes.every(Boolean)?'浏览器存储不可用，设置仅本次有效':preset?'已启用直连，仅本页有效':'设置已保存');
+    notify(note);
   };
+  window.addEventListener('storage',e=>{
+    if (!e.key || ['infodiff-vault-v1','infodiff-connection','infodiff-dskey'].includes(e.key)) {
+      warn();
+      if (!e.key || !e.newValue || settings.open) disconnect();
+      if (settings.open) storagePanel();
+    }
+  });
+  window.addEventListener('pagehide',()=>{
+    if (settings.open) settings.close();
+    clearFields();
+    connection={kind:'local'};
+    generation++;
+  });
   for (const dlg of [settings,dialog]) {
     dlg.querySelector('[data-close]').onclick=()=>dlg.close();
     dlg.onclick=e=>{
@@ -214,8 +328,9 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
   async function ask(question) {
     message('question',question);
     const node=message('reply','正在查阅最新数据…');
+    const selected=connection;
     const data=await loadData(['digest','news','hot','weather','daily']);
-    const result = await answer(question,data);
+    const result = selected===connection ? await answer(question,data) : '';
     if (result) node.textContent=result;
     else node.innerHTML=`<small>${localLabel()}</small>`+localAnswer(question,data);
     node.scrollIntoView({block:'nearest'});
