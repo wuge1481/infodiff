@@ -3,16 +3,24 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertPublicSite, safeError } from "./public-safety.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA = join(__dirname, "site", "data");
 const errors = [];
 
+// 在内容校验和错误输出前检查整个 Pages 目录，包括历史和前端资源。
+try { assertPublicSite(join(__dirname, "site")); }
+catch (error) {
+  console.error("[validate]", safeError(error));
+  process.exit(1);
+}
+
 const check = (cond, msg) => { if (!cond) errors.push(msg); };
 
 function read(name) {
   try { return JSON.parse(readFileSync(join(DATA, name), "utf8")); }
-  catch (e) { errors.push(`无法读取 ${name}: ${e.message}`); return null; }
+  catch (e) { errors.push(`无法读取 ${name}: ${safeError(e)}`); return null; }
 }
 
 const meta = read("meta.json");

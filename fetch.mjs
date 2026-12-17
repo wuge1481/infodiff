@@ -14,6 +14,7 @@ import { labBoards } from "./lab-rank.mjs";
 import { mediaBoards } from "./media-rank.mjs";
 import { AIRANK_VERSION, fetchModelRank, hasRankings, vendorMeta } from "./model-rank.mjs";
 import { fetchSteam } from "./steam.mjs";
+import { assertPublicSite, safeError } from "./public-safety.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync } from "node:fs";
@@ -39,14 +40,15 @@ function stripTags(s) {
   return String(s).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
 
-async function fetchText(url, { timeoutMs = OPTIONS.fetchTimeoutMs, headers = {}, method = "GET", body, encoding } = {}) {
+async function fetchText(url, { timeoutMs = OPTIONS.fetchTimeoutMs, headers = {}, method = "GET", body, encoding, redirect } = {}) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
       method, body, signal: ctrl.signal,
       headers: { "User-Agent": UA, Accept: "*/*", ...headers },
-      redirect: headers.Authorization || headers.Cookie ? "error" : "follow",
+      redirect: redirect === "error" || Object.keys(headers).some(k => /^(authorization|cookie|x-webapi-key)$/i.test(k))
+        ? "error" : "follow",
     });
     if (!res.ok) {
       const error=new Error(`HTTP ${res.status}`);
@@ -216,7 +218,7 @@ async function fetchWeather() {
         log(`天气: ${c.name} OK (${fn.name})`);
         break;
       } catch (e) {
-        warn(`天气 ${c.name} (${fn.name}) 失败: ${e.message}`);
+        warn(`天气 ${c.name} (${fn.name}) 失败: ${safeError(e)}`);
       }
     }
     if (!city) city = { name: c.name, current: null, daily: [], stale: true };
@@ -241,7 +243,7 @@ async function fetchHotPlatform(p) {
         return mk(list,{url:"https://tophub.today/n/"+p.tophub,description:"经今日热榜收录，条目链接指向原站。"});
       }
     } catch (e) {
-      warn(`热搜 ${p.name} (tophub) 失败: ${e.message}`);
+      warn(`热搜 ${p.name} (tophub) 失败: ${safeError(e)}`);
     }
   }
   try {
@@ -442,7 +444,7 @@ async function fetchHotPlatform(p) {
             children = j.data?.children || [];
             if (children.length) log("Reddit: 使用 session cookie");
           } catch (e) {
-            warn(`Reddit cookie 方式失败: ${e.message}`);
+            warn(`Reddit cookie 方式失败: ${safeError(e)}`);
           }
         }
         // 方式二: 官方 OAuth (最稳)
@@ -466,7 +468,7 @@ async function fetchHotPlatform(p) {
               if (children.length) log("Reddit: 使用 OAuth");
             }
           } catch (e) {
-            warn(`Reddit OAuth 方式失败: ${e.message}`);
+            warn(`Reddit OAuth 方式失败: ${safeError(e)}`);
           }
         }
         if (!children.length) {
@@ -496,7 +498,7 @@ async function fetchHotPlatform(p) {
         throw new Error("unknown platform");
     }
   } catch (e) {
-    warn(`热搜 ${p.name} 失败: ${e.message}`);
+    warn(`热搜 ${p.name} 失败: ${safeError(e)}`);
     return { id:p.id,name:p.name,kind:p.kind,url:p.url,description:p.description,items:[],stale:true,
       error:/^HTTP [45]\d{2}$/.test(e.message)?e.message:e.message==='没有有效条目'?e.message:'本轮未取得可用内容' };
   }
@@ -860,7 +862,7 @@ function backfillHistory(today) {
     rebuildHistoryIndex(histDir);
     if (filled) log(`历史回填完成 (+${filled} 个文件)`);
   } catch (e) {
-    warn(`历史回填跳过: ${e.message}`);
+    warn(`历史回填跳过: ${safeError(e)}`);
   }
 }
 
@@ -897,7 +899,7 @@ async function selfHealDailies(boardDate) {
         log(`自愈补生成 ${ds} 总榜完成 (${dl.items.length} 个事件)`);
       }
     } catch (e) {
-      warn(`自愈补生成 ${ds} 总榜失败: ${e.message}`);
+      warn(`自愈补生成 ${ds} 总榜失败: ${safeError(e)}`);
     }
   }
 }
@@ -1245,7 +1247,7 @@ async function fetchDshPlugins(prev) {
     return prev;
   }
   const tarball = meta.versions[latest].dist.tarball;
-  log(`下载 DSH 插件目录 ${latest} …`);
+  log("下载 DSH 插件目录…");
   const tgz = await fetchBuffer(tarball, 180000);
   const files = extractTarGz(tgz, "package/v1/");
   const idx = JSON.parse(files.get("package/v1/index.json").toString("utf8"));
@@ -1345,7 +1347,9 @@ async function fetchAiRank(oldAi, retry = false) {
   }
   const extra = Promise.all([supplement(labKeys,labBoards),supplement(mediaKeys,mediaBoards)]);
   const out = await fetchModelRank({
-    readJSON:fetchJSON, readText:fetchText, previous:oldAi, recover:priorLiveBench, warn, retry,
+    readJSON:fetchJSON, readText:fetchText, previous:oldAi, recover:priorLiveBench, retry,
+    // 只保留模块提供的榜单名与回退状态，省略后缀中的第三方错误。
+    warn: message => warn(message.split("，", 1)[0]),
   });
   Object.assign(out.boards, ...await extra);
   return out;
@@ -1425,8 +1429,8 @@ async function main() {
         markDigestStale(oldDigest, "未配置 API key 或生成返回空");
       }
     } catch (e) {
-      warn(`AI 解读生成失败: ${e.message}`);
-      markDigestStale(oldDigest, e.message);
+      warn(`AI 解读生成失败: ${safeError(e)}`);
+      markDigestStale(oldDigest, safeError(e));
     }
   }
 
@@ -1458,7 +1462,7 @@ async function main() {
         log(`补生成 ${retro} 总榜完成 (${dl.items.length} 个事件)`);
       }
     } catch (e) {
-      warn(`补生成 ${retro} 总榜失败: ${e.message}`);
+      warn(`补生成 ${retro} 总榜失败: ${safeError(e)}`);
     }
   }
 
@@ -1489,7 +1493,7 @@ async function main() {
           warn("每日总榜未生成(无 key), 保留旧版并标注");
         }
       } catch (e) {
-        warn(`每日总榜生成失败: ${e.message}`);
+        warn(`每日总榜生成失败: ${safeError(e)}`);
         if (oldDaily && oldDaily.items?.length) {
           oldDaily.stale = true;
           writeFileSync(join(DATA_DIR, "daily.json"), JSON.stringify(oldDaily, null, 2));
@@ -1519,7 +1523,7 @@ async function main() {
           warn("周榜未生成, 保留旧版并标注");
         }
       } catch (e) {
-        warn(`周榜生成失败: ${e.message}`);
+        warn(`周榜生成失败: ${safeError(e)}`);
         if (oldWeekly && oldWeekly.items?.length) {
           oldWeekly.stale = true;
           writeFileSync(join(DATA_DIR, "weekly.json"), JSON.stringify(oldWeekly, null, 2));
@@ -1548,7 +1552,7 @@ async function main() {
           warn("月榜未生成, 保留旧版并标注");
         }
       } catch (e) {
-        warn(`月榜生成失败: ${e.message}`);
+        warn(`月榜生成失败: ${safeError(e)}`);
         if (oldMonthly && oldMonthly.items?.length) {
           oldMonthly.stale = true;
           writeFileSync(join(DATA_DIR, "monthly.json"), JSON.stringify(oldMonthly, null, 2));
@@ -1576,7 +1580,7 @@ async function main() {
           warn("事件脉络未生成, 保留旧版并标注");
         }
       } catch (e) {
-        warn(`事件脉络生成失败: ${e.message}`);
+        warn(`事件脉络生成失败: ${safeError(e)}`);
         if (oldThreads && oldThreads.threads?.length) {
           oldThreads.stale = true;
           writeFileSync(join(DATA_DIR, "threads.json"), JSON.stringify(oldThreads, null, 2));
@@ -1598,7 +1602,7 @@ async function main() {
       writeFileSync(join(DATA_DIR, "github.json"), JSON.stringify({ date: today, updatedAt: new Date().toISOString(), stale: false, items: annotated.slice(0, 20) }, null, 2));
       log(`GitHub 热门已更新 (${repos.length} 个仓库)`);
     } catch (e) {
-      warn(`GitHub 热门抓取失败: ${e.message}`);
+      warn(`GitHub 热门抓取失败: ${safeError(e)}`);
       if (oldGh && oldGh.items?.length) {
         oldGh.stale = true;
         writeFileSync(join(DATA_DIR, "github.json"), JSON.stringify(oldGh, null, 2));
@@ -1613,7 +1617,7 @@ async function main() {
       log(`DSH 插件榜已更新 (${plug.items.length} 个入榜, 目录共 ${plug.total})`);
     }
   } catch (e) {
-    warn(`DSH 插件榜抓取失败: ${e.message}`);
+    warn(`DSH 插件榜抓取失败: ${safeError(e)}`);
   }
   const oldAi = readJson("airank.json");
   const sameDay = oldAi?.schemaVersion === AIRANK_VERSION && oldAi.date === today && !oldAi.stale;
@@ -1635,7 +1639,7 @@ async function main() {
       writeFileSync(join(DATA_DIR, "airank.json"), JSON.stringify(ai, null, 2));
       log("AI 榜更新，BenchLM " + (ai.benchlm?.items.length || 0) + " 条，专题 " + Object.keys(ai.boards).length + " 个");
     } catch (e) {
-      warn("AI 榜抓取失败: " + e.message);
+      warn("AI 榜抓取失败: " + safeError(e));
       if (hasRankings(oldAi) || oldAi?.livebench?.items?.length) {
         oldAi.stale = true;
         writeFileSync(join(DATA_DIR, "airank.json"), JSON.stringify(oldAi, null, 2));
@@ -1644,28 +1648,38 @@ async function main() {
   }
 
   log("== Steam 游戏 ==");
+  // 仅设置账号和密钥不代表同意将游戏名单与时长写入公开站点和 Git 历史。
+  const publishLibrary = process.env.PUBLISH_STEAM_LIBRARY === "true";
+  const oldSteam = readJson("steam.json");
+  let steam;
   try {
-    const steam = await fetchSteam({
+    steam = await fetchSteam({
       read: fetchJSON, generate: aiConfig().key ? aiJson : null,
-      steamId: String(process.env.STEAM_ID || "").trim(),
-      categories, previous: readJson("steam.json"),
+      steamId: publishLibrary ? process.env.STEAM_ID?.trim() : "",
+      steamKey: publishLibrary ? process.env.STEAM_API_KEY?.trim() : "",
+      categories, previous: oldSteam,
     });
-    writeFileSync(join(DATA_DIR, "steam.json"), JSON.stringify(steam, null, 2));
     if (steam.note) warn(steam.note);
     log(`Steam 数据已更新 (特价 ${steam.specials.length}, 新品 ${steam.newReleases.length}, 即将推出 ${steam.comingSoon.length}, 简报 ${steam.brief?.items?.length || 0} 条)`);
   } catch (e) {
-    warn(`Steam 抓取失败: ${e.message}`);
+    warn(`Steam 抓取失败: ${safeError(e)}`);
+    // 即使整轮 Steam 失败也不沿用上一轮个人库。
+    steam = {...oldSteam, stale:true, myGames:null};
   }
+  writeFileSync(join(DATA_DIR, "steam.json"), JSON.stringify(steam, null, 2));
 
   writeFileSync(join(DATA_DIR, "meta.json"), JSON.stringify(meta, null, 2));
   writeFileSync(join(DATA_DIR, "news.json"), JSON.stringify(snapshots["news.json"], null, 2));
   writeFileSync(join(DATA_DIR, "weather.json"), JSON.stringify(weather, null, 2));
   writeFileSync(join(DATA_DIR, "hot.json"), JSON.stringify(snapshots["hot.json"], null, 2));
 
+  // 仅本抓取进程持有服务器凭据。完成前对照真实值，异常时终止后续提交与发布。
+  assertPublicSite(join(__dirname, "site"), process.env);
+
   log(`完成, 耗时 ${((Date.now() - t0) / 1000).toFixed(1)}s: 新闻 ${newsCount} 条, 热搜 ${meta.hotPlatforms} 平台, 天气 ${weather.cities.length} 城`);
 }
 
 main().catch((e) => {
-  console.error("[fetch:error]", e);
+  console.error("[fetch:error]", safeError(e));
   process.exit(1);
 });

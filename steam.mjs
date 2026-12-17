@@ -46,14 +46,13 @@ function storeItems(items, field, limit) {
 }
 
 // 公开 JSON 不存 Steam ID、请求地址或上游异常。切换账号时不沿用前一个账号的结果。
-async function ownedGames(read, steamId) {
+async function ownedGames(read, steamId, apiKey) {
   if (!steamId) return null;
   try {
-    const apiKey = String(process.env.STEAM_API_KEY || "").trim();
-    const keyParam = apiKey ? `key=${encodeURIComponent(apiKey)}&` : "";
+    // Steam Web API 支持请求头鉴权。凭据只用于此请求，不进入 URL 或后续跳转。
     const owned = await read(
-      `https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?${keyParam}steamid=${encodeURIComponent(steamId)}&include_appinfo=1&include_played_free_games=1&format=json`,
-      { timeoutMs: 30000 }
+      `https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?steamid=${encodeURIComponent(steamId)}&include_appinfo=1&include_played_free_games=1&format=json`,
+      { timeoutMs: 30000, redirect: "error", headers: apiKey ? {"x-webapi-key": apiKey} : {} }
     );
     const list = owned?.response?.games;
     if (!Array.isArray(list) && owned?.response?.game_count !== 0) throw new Error();
@@ -126,7 +125,7 @@ async function gameBrief(sources, generate) {
   return items.length ? {summary:String(brief.summary || "").slice(0,300), items} : null;
 }
 
-export async function fetchSteam({read, generate, steamId, categories = [], previous, now = new Date()}) {
+export async function fetchSteam({read, generate, steamId, steamKey, categories = [], previous, now = new Date()}) {
   const data = {updatedAt:now.toISOString(), stale:false, brief:null};
   const fresh = {};
   const notes = [];
@@ -149,7 +148,7 @@ export async function fetchSteam({read, generate, steamId, categories = [], prev
   }
   const hasFresh = Object.keys(fresh).length > 0;
   if (!hasFresh) data.updatedAt = previous?.updatedAt || null;
-  data.myGames = await ownedGames(read, steamId);
+  data.myGames = await ownedGames(read, steamId, steamKey);
   // 只按实际送入模型的当天材料复用。过期的折扣和游戏库都不进入新简报。
   const sources = gameSources(categories, hasFresh ? fresh : data);
   const day = beijingDate(now);

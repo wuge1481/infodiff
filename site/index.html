@@ -2,13 +2,15 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7WouqdVZYvSrs+jVzGyWNnPqBWgGHQNXSz0RS6aJ/jM=' 'sha256-TsIyvdd+8JLSN6Bc/jDcq1V1v6J5fO5AZWZa3LSY3n8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.steamstatic.com; connect-src 'self' https:; worker-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f7fb">
   <meta name="description" content="每日信息差看板，汇集分类新闻、跨平台热搜、事件脉络、AI 简报和本地天气。">
   <title>每日信息差看板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%234359ee%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M8%2012%2024%207v6L8%2018zm0%209%2024-8v6L8%2027zm0%209%2017-6v6L11%2035z%22%2F%3E%3C%2Fsvg%3E">
-  <link rel="manifest" href="./manifest.webmanifest?v=14">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=14">
+  <link rel="manifest" href="./manifest.webmanifest?v=15">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=15">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="信息差">
   <script>
@@ -26,10 +28,10 @@
       document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="./styles.css?v=14">
-  <link rel="stylesheet" id="editionCss" href="./atlas.css?v=14">
+  <link rel="stylesheet" href="./styles.css?v=15">
+  <link rel="stylesheet" id="editionCss" href="./atlas.css?v=15">
   <script>if (document.documentElement.dataset.edition==="classic") document.getElementById("editionCss").media="not all";</script>
-  <link rel="stylesheet" href="./studio.css?v=14">
+  <link rel="stylesheet" href="./studio.css?v=15">
 </head>
 <body>
   <a class="skip" href="#main" id="skipLink">跳到正文</a>
@@ -53,6 +55,7 @@
     </div>
   </header>
   <dialog id="studio" aria-labelledby="studioTitle"></dialog>
+  <div class="wrap" id="keyWarning" role="status" hidden><button class="key-notice" id="reviewKeys">此浏览器有旧版明文密钥，已停用。点此加密或删除</button></div>
   <main id="main" class="wrap" tabindex="-1"><div class="loading">正在读取简报…</div></main>
   <footer class="wrap">
     <span>每日信息差 · 公开信源聚合　<button id="editionText" class="more">切换界面</button></span>
@@ -76,7 +79,7 @@
     </form>
   </aside>
   <dialog id="settings">
-    <form id="preferences">
+    <form id="preferences" autocomplete="off">
       <div class="bar">
         <h2>阅读设置</h2>
         <button type="button" class="icon-btn" data-icon="close" data-close aria-label="关闭设置"></button>
@@ -88,6 +91,19 @@
         </select>
       </label>
       <h3>问答服务</h3>
+      <section class="key-box" id="legacy" hidden>
+        <b>旧版明文密钥已停用</b>
+        <p>旧记录仍在这台设备上。导入后核对服务地址，加密保存成功会清除对应明文。</p>
+        <div id="legacyChoices" class="key-actions"></div>
+        <button type="button" class="more" id="clearLegacy">删除全部旧版明文</button>
+      </section>
+      <section class="key-box" id="locked" hidden>
+        <b>本机有一份加密连接</b>
+        <label>本机解锁口令<input id="unlockPass" type="password" maxlength="256" autocomplete="off" placeholder="仅在本机解密"></label>
+        <div class="key-actions"><button type="button" class="more" id="unlock">解锁并检查</button>
+          <button type="button" class="more" id="eraseVault">删除密文</button></div>
+      </section>
+      <p class="note" id="keyStatus" role="status" hidden></p>
       <label>问答和新闻详解使用
         <select id="connection">
           <option value="local">本机检索</option>
@@ -100,10 +116,17 @@
       <label hidden>代理地址<input id="worker" type="url" placeholder="https://example.workers.dev" autocomplete="off"></label>
       <label hidden>接口根地址<input id="endpoint" type="url" placeholder="https://example.com/v1" autocomplete="off"></label>
       <label hidden>模型名称<input id="model" maxlength="150" placeholder="填写供应商提供的模型 ID" autocomplete="off"></label>
-      <label hidden>API 密钥<input id="key" type="password" placeholder="仅本页使用，刷新后失效" autocomplete="off"></label>
+      <label hidden>API 密钥<input id="key" type="password" maxlength="4096" placeholder="默认仅本页使用" autocomplete="off" spellcheck="false"></label>
+      <label hidden>代理访问令牌<input id="token" type="password" maxlength="512" placeholder="仅本页使用，勿填模型密钥" autocomplete="off" spellcheck="false"></label>
       <p class="note" id="serviceHint"></p>
-      <label hidden><input type="checkbox" id="forgetKey" style="width:auto;justify-self:start">删除旧版保存在本机的 DeepSeek 密钥</label>
-      <button class="solid">保存设置</button>
+      <label class="key-choice" hidden><input type="checkbox" id="rememberKey">加密保存在此浏览器</label>
+      <div class="key-box" id="protect" hidden>
+        <label>新口令<input id="pass" type="password" minlength="12" maxlength="256" autocomplete="new-password" placeholder="至少 12 位，请使用独立长口令"></label>
+        <label>再次输入口令<input id="repeatPass" type="password" maxlength="256" autocomplete="new-password"></label>
+        <p>只保存一份直连配置。刷新后需用口令解锁，忘记口令无法恢复。请勿在公共设备保存。</p>
+      </div>
+      <div class="key-actions"><button class="solid" id="savePrefs">保存设置</button>
+        <button type="button" id="disconnect" class="more" hidden>断开并切回本机</button></div>
     </form>
   </dialog>
   <dialog id="detailModal" aria-labelledby="detailTitle">
@@ -112,6 +135,6 @@
     <a id="detailLink" class="solid" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
   </dialog>
   <div id="toast" role="status" hidden></div>
-  <script type="module" src="./app.js?v=14"></script>
+  <script type="module" src="./app.js?v=15"></script>
 </body>
 </html>

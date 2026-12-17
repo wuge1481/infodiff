@@ -104,18 +104,25 @@ test("实际游戏新闻参与简报，非游戏新闻变动可复用，商店�
 
 test("游戏库跳过冗余详情请求，成功与异常均不公开账号或请求信息", async () => {
   const steamId = "private-account";
+  const steamKey = "offline-credential";
   const calls = [];
-  const read = async url => {
-    calls.push(url);
+  const read = async (url, options) => {
+    calls.push({url, options});
     if (url.includes("GetOwnedGames")) return {response:{games:[{appid:1,name:"游戏",playtime_forever:90}]}};
     if (url.includes("GetNewsForApp")) return {appnews:{newsitems:[{title:"新动态",date:later.getTime()/1000}]}};
     return store();
   };
-  const success = await load({steamId,read});
+  const success = await load({steamId,steamKey,read});
   assert.equal(success.myGames.games[0].news[0].date,"2026-12-13");
   assert.equal(success.myGames.games[0].playtime,1.5);
   assert.equal(calls.length,3);
-  assert.doesNotMatch(JSON.stringify(success),/private-account/);
+  const owned = calls.find(call => call.url.includes("GetOwnedGames"));
+  assert.equal(owned.options.headers["x-webapi-key"], steamKey);
+  assert.equal(owned.options.redirect, "error");
+  assert.ok(!new URL(owned.url).searchParams.has("key"));
+  assert.ok(calls.every(call => !call.url.includes(steamKey)));
+  assert.ok(calls.filter(call => call !== owned).every(call => !JSON.stringify(call).includes(steamKey)));
+  assert.doesNotMatch(JSON.stringify(success),/private-account|offline-credential/);
   const failed = await load({steamId,read:async url => {throw new Error("secret:" + url);}});
   assert.ok(failed.myGames.error);
   assert.doesNotMatch(JSON.stringify(failed),/private-account|secret|GetOwnedGames/);

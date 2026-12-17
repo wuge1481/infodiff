@@ -1,5 +1,5 @@
-import { esc, matches, icon, external, stamp } from './ui.js';
-import { localModels } from './catalog.js?v=13';
+import { esc, matches, icon, external, stamp } from './ui.js?v=15';
+import { localModels } from './catalog.js?v=15';
 
 const labels = {all:'综合',text:'对话',code:'编程',image:'图像',video:'视频',voice:'语音',music:'音乐',research:'专业',local:'本地模型'};
 const names = {benchlm:'BenchLM 综合',intelligence:'智能指数',epoch:'Epoch ECI',livebench:'LiveBench',text:'网页生成',image:'图像生成'};
@@ -69,7 +69,7 @@ function makeBoards(data) {
     const board={...b,key,metric,title:b.title||names[key]||b.source,domain:domainFor(key,b)};
     board.items=rows.map(r=>{
       const rank=known(r.rank)?r.rank:null;
-      const row={...r,rank,name:cleanName(r),tier:tierFor(rank),value:r[metric],purpose:tokens(r.purpose)||labels[board.domain]};
+      const row={...r,profile:undefined,rank,name:cleanName(r),tier:tierFor(rank),value:r[metric],purpose:tokens(r.purpose)||labels[board.domain]};
       return {...row,id:rowID(board,row)};
     });
     out.push(board);
@@ -80,7 +80,7 @@ function makeBoards(data) {
   const profiles=new Map();
   for (const b of out.filter(t=>t.key.startsWith('benchlm_'))) {
     for (const item of b.items) {
-      if (!item.model || !item.rank) continue;
+      if (!item.model || !known(item.rank) || !known(item.value)) continue;
       if (!profiles.has(item.model)) profiles.set(item.model,[]);
       profiles.get(item.model).push({label:b.title.split('·').at(-1).trim(),rank:item.rank,score:item.value,url:b.url});
     }

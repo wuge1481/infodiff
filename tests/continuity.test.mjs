@@ -10,11 +10,11 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const fixture = new URL('./fixtures/offline.mjs', import.meta.url).href;
 
 // 运行真实抓取入口的副本。仅子进程加载模拟器，生成文件全部留在临时目录。
-function drill(t, mode) {
+function drill(t, mode, expose = false) {
   const dir = mkdtempSync(join(tmpdir(), 'infodiff-drill-'));
   t.after(() => rmSync(dir, {recursive:true, force:true}));
   mkdirSync(join(dir,'site/data'), {recursive:true});
-  for (const file of ['fetch.mjs','config.mjs','archive.mjs','translation.mjs','steam.mjs','livebench.mjs',
+  for (const file of ['fetch.mjs','config.mjs','archive.mjs','translation.mjs','steam.mjs','livebench.mjs','public-safety.mjs',
     'model-rank.mjs','lab-rank.mjs','media-rank.mjs',
     'rss.mjs','cn-rank.mjs','community-rank.mjs','hot-sources.mjs',
     'site/data/news.json','site/data/hot.json','site/data/weather.json']) {
@@ -24,14 +24,26 @@ function drill(t, mode) {
   writeFileSync(join(dir,'site/data/digest.json'), JSON.stringify(previous));
   const rankings = {date:'2020-01-01',epoch:{items:[{name:'旧模型'}]}};
   writeFileSync(join(dir,'site/data/airank.json'), JSON.stringify(rankings));
-  const env = {DRILL:mode};
+  writeFileSync(join(dir,'site/data/steam.json'), JSON.stringify({myGames:{games:[{name:'昨日游戏'}]}}));
+  const env = {DRILL:mode, STEAM_ID:'mock-account', STEAM_API_KEY:'simulated-credential'};
+  if (mode === 'success') env.PUBLISH_STEAM_LIBRARY = 'true';
+  if (expose) writeFileSync(join(dir,'site/mock.js'), JSON.stringify(env.STEAM_API_KEY));
   if (mode !== 'no-key') env.DEEPSEEK_API_KEY = 'offline-test';
   const result = spawnSync(process.execPath, ['--import',fixture,'fetch.mjs'], {
     cwd:dir, env, encoding:'utf8', timeout:30000, maxBuffer:4*1024*1024
   });
   assert.ifError(result.error);
+  if (expose) {
+    assert.equal(result.status,1);
+    assert.match(result.stderr,/已阻止发布/);
+    assert.ok(!(result.stderr + result.stdout).includes(env.STEAM_API_KEY));
+    return;
+  }
   assert.equal(result.status,0,result.stderr.slice(-1200));
   const read = path => JSON.parse(readFileSync(join(dir,path),'utf8'));
+  const library = read('site/data/steam.json').myGames;
+  if (mode === 'success') assert.ok(library?.error, '同意公开时尝试请求游戏库，模拟离线后提供提示');
+  else assert.equal(library, null, '默认不公开个人库，也不沿用上一轮游戏列表');
   const calls = read('model-calls.json');
   if (mode === 'no-key') assert.deepEqual(calls,[]);
   else assert.deepEqual([...new Set(calls)],['https://api.deepseek.com/chat/completions']);
@@ -57,3 +69,4 @@ function drill(t, mode) {
 test('仅配置 DeepSeek 时可以独立生成简报', t=>drill(t,'success'));
 test('DeepSeek 返回 503 时保留旧简报和原日期', t=>drill(t,'unavailable'));
 test('没有任何模型密钥时保留新闻、热搜和旧简报', t=>drill(t,'no-key'));
+test('抓取完成时拦截公开目录中误写的本轮密钥', t=>drill(t,'success',true));
