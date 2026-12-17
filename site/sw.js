@@ -6,8 +6,26 @@ const shell = ['./', './index.html', './styles.css?v=15', './app.js?v=15',
   './studio.css?v=15', './daylight.js?v=15', './appearance.js?v=15', './artwork.js?v=15', './cosmos.js?v=15',
   './atlas.css?v=15', './atlas.js?v=15', './catalog.js?v=15', './ui.js?v=15', './brief.js?v=15', './data.js?v=15', './discover.js?v=15', './feeds.js?v=15', './assistant.js?v=15', './vault.js?v=15', './landscape.js?v=15', './steam.js?v=15'];
 
+// CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
+// 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。
+async function installShell() {
+  const request=path=>new Request(new URL(path,scope),{cache:'reload',redirect:'error'});
+  const assets=shell.filter(path=>path!=='./' && path!=='./index.html');
+  const entry=assets.find(path=>path.startsWith('./app.js?v='));
+  for (const path of ['./index.html','./']) {
+    const page=await fetch(request(path)).catch(()=>null);
+    if (!page?.ok || !(await page.clone().text()).includes('src="'+entry+'"')) continue;
+    const cache=await caches.open(CACHE);
+    await cache.addAll(assets.map(request));
+    await cache.put(request('./index.html'),page.clone());
+    await cache.put(request('./'),page);
+    return self.skipWaiting();
+  }
+  throw new Error('首页版本尚未同步，稍后重试');
+}
+
 self.addEventListener('install', event=>{
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(shell.map(path=>new Request(new URL(path,scope),{cache:'reload'})))).then(()=>self.skipWaiting()));
+  event.waitUntil(installShell());
 });
 self.addEventListener('activate', event=>{
   event.waitUntil((async()=>{

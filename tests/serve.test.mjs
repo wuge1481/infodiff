@@ -27,6 +27,7 @@ test("模拟 PWA 安装，核对入口、模块和图标都在预缓存内", asy
     skipWaiting() {},
   };
   const cache = {
+    async put(request, response) { files.set(request.url, await response.text()); },
     async addAll(requests) {
       for (const { url } of requests) {
         assert.equal(new URL(url).origin, base);
@@ -40,7 +41,7 @@ test("模拟 PWA 安装，核对入口、模块和图标都在预缓存内", asy
   };
   let version;
   const caches = { async open(key) { version = key.match(/-v(\d+)$/)?.[1]; return cache; } };
-  runInNewContext(sw, {self, caches, URL, Request});
+  runInNewContext(sw, {self, caches, URL, Request, fetch});
   let pending;
   events.install({waitUntil(promise) { pending = promise; }});
   await pending;
@@ -104,5 +105,39 @@ test("异常请求返回对应状态码，服务继续响应", async () => {
     const response = await fetch(base + path);
     assert.equal(response.status, status, path);
     await response.text();
+  }
+});
+
+test("首页与目录缓存版本不一致时只安装匹配的版本，两者均过时则保留原工作线程", async () => {
+  const sw = await readFile(new URL('../site/sw.js',import.meta.url),'utf8');
+  const current = await readFile(new URL('../site/index.html',import.meta.url),'utf8');
+  const old = current.replace(/app\.js\?v=\d+/, 'app.js?v=0');
+  for (const good of ['/index.html','/',null]) {
+    let install, pending, activated=false;
+    const pages=new Map();
+    const self={
+      registration:{scope:base+'/'},
+      addEventListener(event, fn) { if(event==='install') install=fn; },
+      skipWaiting() { activated=true; }
+    };
+    const caches={open:async()=>({
+      async addAll(list) {
+        assert.ok(list.every(r=>!['/','/index.html'].includes(new URL(r.url).pathname)));
+      },
+      async put(r,response){ pages.set(new URL(r.url).pathname,await response.text()); }
+    })};
+    const mock=async r=>new Response(new URL(r.url).pathname===good?current:old);
+    runInNewContext(sw,{self,caches,URL,Request,fetch:mock});
+    install({waitUntil(p){pending=p;}});
+    if (good) {
+      await pending;
+      assert.equal(pages.get('/'),current);
+      assert.equal(pages.get('/index.html'),current);
+      assert.equal(activated,true);
+    } else {
+      await assert.rejects(pending,/首页版本/);
+      assert.equal(pages.size,0);
+      assert.equal(activated,false);
+    }
   }
 });
