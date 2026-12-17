@@ -1,91 +1,114 @@
 {
-  "summary": "今日信息主线集中在三条：一是G20峰会与中美元首外交互动，涉及中美芯片合作表态、日本首相高市早苗在G20的处境及菲律宾副总统莎拉被定罪免职；二是AI领域密集动态，GPT-6.3、Gemini Titanium、DeepSeek新模型及英伟达股价腰斩等引发广泛讨论；三是快手因“幽灵外卖”被罚没4.17亿元、演员荣梓杉被刑拘等社会与监管事件。此外，春晚官宣、复旦论文造假回应、极端天气与用电负荷创新高等也进入热榜。",
+  "summary": "今日信息差集中在食品安全监管、AI 模型与产业竞争、宏观政策与地缘动态三条主线。哈尔滨濒死猪肉事件升至国务院挂牌督办，成为民生监管焦点；谷歌、OpenAI 等密集发布新模型，AI 竞争与就业冲击讨论升温；同时欧盟对 TikTok 开出巨额罚单、美众议院推翻总统否决等国际事件值得关注。",
   "items": [
     {
-      "topic": "G20峰会与中美元首外交互动",
-      "category": "国际/时政",
-      "overview": "习近平结束出席二十国集团领导人第二十一次峰会回到北京，相关报道强调中国在G20发出强音、体现全球治理中的大国担当；同时百度热搜出现“2026中美元首外交的四城印记”，网易报道称中美元首会晤将日本作为一个“问题”交换意见。",
-      "why": "G20与中美元首互动是当日多平台共同聚焦的最高层级议题，涉及全球治理与大国关系走向。",
-      "implication": "多边场合的中方表态与中美互动被解读为影响地区格局的信号；但具体会谈内容与成果，现有材料不足，需核验原文。",
-      "next": "关注峰会成果文件、中美后续接触安排及日方回应。",
+      "topic": "哈尔滨濒死猪肉事件国务院挂牌督办",
+      "category": "社会/民生",
+      "overview": "国务院食安办对黑龙江哈尔滨屠宰销售濒死猪肉事件查处挂牌督办，人民日报等媒体呼吁一查到底，官方通报已发布。",
+      "why": "食品安全直接关系公众健康与监管公信力，国务院层面挂牌督办意味着事件已升级为全国性监管议题。",
+      "implication": "表明监管层对地方食品安全失守的问责力度加大，可能推动屠宰流通环节的全国性排查。",
+      "next": "关注督办调查结果、涉事企业与地方监管部门的问责进展。",
       "sources": [
         {
-          "title": "中国在G20发出强音",
+          "title": "官方通报哈尔滨猪肉事件",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E5%9C%A8G20%E5%8F%91%E5%87%BA%E5%BC%BA%E9%9F%B3"
+          "url": "https://s.weibo.com/weibo?q=%E5%AE%98%E6%96%B9%E9%80%9A%E6%8A%A5%E5%93%88%E5%B0%94%E6%BB%A8%E7%8C%AA%E8%82%89%E4%BA%8B%E4%BB%B6"
         },
         {
-          "title": "2026中美元首外交的四城印记",
+          "title": "对濒死猪肉事件必须一查到底",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=2026%E4%B8%AD%E7%BE%8E%E5%85%83%E9%A6%96%E5%A4%96%E4%BA%A4%E7%9A%84%E5%9B%9B%E5%9F%8E%E5%8D%B0%E8%AE%B0&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%AF%B9%E6%BF%92%E6%AD%BB%E7%8C%AA%E8%82%89%E4%BA%8B%E4%BB%B6%E5%BF%85%E9%A1%BB%E4%B8%80%E6%9F%A5%E5%88%B0%E5%BA%95&sa=fyb_news"
         },
         {
-          "title": "体现在全球治理中的大国担当",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%BD%93%E7%8E%B0%E5%9C%A8%E5%85%A8%E7%90%83%E6%B2%BB%E7%90%86%E4%B8%AD%E7%9A%84%E5%A4%A7%E5%9B%BD%E6%8B%85%E5%BD%93&sa=fyb_news"
+          "title": "国务院对哈尔滨猪肉事件挂牌督办",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%9B%BD%E5%8A%A1%E9%99%A2%E5%AF%B9%E5%93%88%E5%B0%94%E6%BB%A8%E7%8C%AA%E8%82%89%E4%BA%8B%E4%BB%B6%E6%8C%82%E7%89%8C%E7%9D%A3%E5%8A%9E&rankType=1"
         },
         {
-          "title": "习近平结束出席二十国集团领导人第二十一次峰会回到北京",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261217A0AD8T00"
+          "title": "官方对哈尔滨猪肉事件挂牌督办",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E5%AE%98%E6%96%B9%E5%AF%B9%E5%93%88%E5%B0%94%E6%BB%A8%E7%8C%AA%E8%82%89%E4%BA%8B%E4%BB%B6%E6%8C%82%E7%89%8C%E7%9D%A3%E5%8A%9E"
         },
         {
-          "title": "视频画报丨习近平主席的G20峰会时间",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261217A0BMO500"
+          "title": "国务院对哈尔滨濒死猪肉事件挂牌督办",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7720242095792852506/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720242095792852506%22%2C%22hot_board_impr_id%22%3A%2220261218011733B6AA9BFF9F2320D90FE6%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9B%BD%E5%8A%A1%E9%99%A2%E5%AF%B9%E5%93%88%E5%B0%94%E6%BB%A8%E6%BF%92%E6%AD%BB%E7%8C%AA%E8%82%89%E4%BA%8B%E4%BB%B6%E6%8C%82%E7%89%8C%E7%9D%A3%E5%8A%9E%22%7D&rank=&style_id=40132&topic_id=7720242095792852506"
         },
         {
-          "title": "中美元首会晤将日本作为一个\"问题\"交换意见 日方破防",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LECD7L5R05504DOQ.html"
+          "title": "人民日报：对濒死猪肉必须一查到底",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7719478346509762603/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719478346509762603%22%2C%22hot_board_impr_id%22%3A%2220261218011733B6AA9BFF9F2320D90FE6%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%EF%BC%9A%E5%AF%B9%E6%BF%92%E6%AD%BB%E7%8C%AA%E8%82%89%E5%BF%85%E9%A1%BB%E4%B8%80%E6%9F%A5%E5%88%B0%E5%BA%95%22%7D&rank=&style_id=40132&topic_id=7719478346509762603"
         }
       ],
       "insufficient": false,
       "tags": [
-        "G20",
-        "中美关系",
-        "全球治理"
+        "食品安全",
+        "监管问责"
       ]
     },
     {
-      "topic": "特朗普表态支持放松对华芯片管制、中美芯片合作",
+      "topic": "谷歌Gemini新模型密集上线",
       "category": "科技/AI",
-      "overview": "知乎热榜讨论特朗普表示美国愿向中国出口更多芯片、双方同意在芯片领域开展合作；IT之家报道特朗普称支持放松对华芯片管制，即便美国不卖中国也能造好芯片。",
-      "why": "芯片是中美科技博弈核心，管制松动的表态直接牵动产业链与AI算力格局。",
-      "implication": "若表态落地，可能改变高端芯片供应预期；但政策细节与执行路径现有材料不足，需核验原文。",
-      "next": "关注美方具体管制清单调整、中方回应及企业层面动向。",
-      "sources": [
-        {
-          "title": "特朗普表示美国愿向中国出口更多芯片，双方同意在芯片领域开展合作，释放了哪些信号？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2116561077471286361"
-        },
-        {
-          "title": "特朗普称支持放松对华芯片管制：即便美国不卖，中国也能造好芯片",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1043365.htm"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "芯片",
-        "出口管制",
-        "中美科技"
-      ]
-    },
-    {
-      "topic": "AI大模型密集发布与能力争议",
-      "category": "科技/AI",
-      "overview": "36氪与掘金热榜集中讨论GPT-6.3满分通关ARC-AGI-3、攻克数学猜想、还原碎纸文件等；谷歌Gemini Titanium上线；DeepSeek-V4.1-Flash-1214登上Hugging Face模型趋势首位，并有国产芯片推理方案发布。",
-      "why": "多家头部模型同日密集更新，且涉及能力边界与安全争议，是当日科技圈最热话题。",
-      "implication": "模型能力跃升与“还原碎纸、猜键盘输入”等能力引发安全与隐私担忧；具体评测结论与真实性现有材料不足，需核验原文。",
-      "next": "关注官方评测、安全防护措施及国产算力适配进展。",
+      "overview": "谷歌全新模型 Gemini Titanium 上线，同日又发布新模型但限制开放，Gemini Live 等产品同步出现在 Product Hunt 榜单。",
+      "why": "头部厂商模型迭代节奏加快，直接决定 AI 应用能力边界与竞争格局。",
+      "implication": "大模型竞争进入高频发布期，但“发布却不敢给你用”也显示能力与安全开放之间存在张力。",
+      "next": "关注新模型的开放范围、评测表现及对开发者的定价策略。",
       "sources": [
         {
           "title": "刚刚，谷歌全新模型Gemini Titanium上线",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4115587242788616"
+          "url": "https://www.36kr.com/p/4115587242788616",
+          "original": {
+            "title": "European Chemicals Agency committees back further restrictions on certain hexavalent chromium compounds - Chemistry Worl",
+            "source": "自然学科/化学 / 材料",
+            "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQLU1Qd0lBQ2xaWk40emhWdzM1cjdNOWtDaWdob3BrclNPaHU5bEljc2RvNWZYRDN3aG9yZ2cyMnhFSnNabHMyUkZKX0hEbm1PZGluZEJSNVpfamVSRGNJbDV5XzZibUQtRjc3MXRmQl9LX2NUdkxFa2lkSmVtbjJMWVptX2hEWUk0UUVwWjZNbjFsQ0R0TGoyRkNlcTFnWW5vRGFtc0hzeFNQc0ZrcDhLT1loTElvTzRGa294NmVHRnFycFdHb0dyWjh4WVFONmdnN1BEU3haNGNPV3RhMWVJT01ZSUw5LU5pMndN?oc=5"
+          }
         },
+        {
+          "title": "刚刚，Gemini 又发新模型，但这次不敢给你用",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4115498999662084"
+        },
+        {
+          "title": "刚刚，谷歌全新模型Gemini Titanium上线",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4115587242788616",
+          "original": {
+            "title": "European Chemicals Agency committees back further restrictions on certain hexavalent chromium compounds - Chemistry Worl",
+            "source": "自然学科/化学 / 材料",
+            "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQLU1Qd0lBQ2xaWk40emhWdzM1cjdNOWtDaWdob3BrclNPaHU5bEljc2RvNWZYRDN3aG9yZ2cyMnhFSnNabHMyUkZKX0hEbm1PZGluZEJSNVpfamVSRGNJbDV5XzZibUQtRjc3MXRmQl9LX2NUdkxFa2lkSmVtbjJMWVptX2hEWUk0UUVwWjZNbjFsQ0R0TGoyRkNlcTFnWW5vRGFtc0hzeFNQc0ZrcDhLT1loTElvTzRGa294NmVHRnFycFdHb0dyWjh4WVFONmdnN1BEU3haNGNPV3RhMWVJT01ZSUw5LU5pMndN?oc=5"
+          }
+        },
+        {
+          "title": "刚刚，Gemini 又发新模型，但这次不敢给你用",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4115498999662084"
+        },
+        {
+          "title": "Gemini Live 1 & Gemini Live Duplex 1",
+          "source": "Product Hunt",
+          "url": "https://www.producthunt.com/products/google",
+          "original": {
+            "title": "Simulations reveal hybridization in Caribbean Acropora restoration poses low risk of genetic swamping but limited potent",
+            "source": "自然学科/生物 / 生命科学",
+            "url": "https://www.nature.com/articles/s42003-026-11543-8"
+          }
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大模型",
+        "谷歌"
+      ]
+    },
+    {
+      "topic": "GPT-6.3通关ARC-AGI-3并攻克数学难题",
+      "category": "科技/AI",
+      "overview": "GPT-6.3 满分通关 ARC-AGI-3，同日攻克丘成桐四极小球面猜想；清华博士后联手 GPT-6.3 挑战 41 年椭圆曲线难题，10 小时找出新解。",
+      "why": "若属实，意味着通用推理与数学发现能力出现阶段性跃升，影响科研范式。",
+      "implication": "AI 辅助科研从工具走向“共同发现者”，但相关成果需独立核验。",
+      "next": "关注数学界与评测机构对上述成果的复现与验证。",
+      "sources": [
         {
           "title": "清华博士后联手GPT-6.3，挑战41年椭圆曲线难题，10小时找出新解",
           "source": "36氪人气榜",
@@ -97,370 +120,255 @@
           "url": "https://www.36kr.com/p/4115563759847176"
         },
         {
-          "title": "DeepSeek 模型上新，能力加强还要用国产卡做 RSI",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375479"
-        },
-        {
-          "title": "单请求 1321 Token/s，清程极智首发华为昇腾 950DT + DeepSeek-V4.1-Flash 超高速推理方案",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1043130.htm"
-        },
-        {
-          "title": "今天，全网都被GPT-6.3震了：碎纸、微信打码、屏幕密码全还原",
+          "title": "清华博士后联手GPT-6.3，挑战41年椭圆曲线难题，10小时找出新解",
           "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4115508681836293"
+          "url": "https://www.36kr.com/p/4115573397309184"
+        },
+        {
+          "title": "刚刚，GPT-6.3满分通关ARC-AGI-3，同日攻克丘成桐四极小球面猜想",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4115563759847176"
         }
       ],
       "insufficient": false,
       "tags": [
-        "大模型",
-        "GPT-6.3",
-        "Gemini"
+        "推理能力",
+        "AI科研"
       ]
     },
     {
-      "topic": "英伟达股价腰斩与芯片被盗",
-      "category": "财经/市场",
-      "overview": "知乎热榜称英伟达一度跌破每股120美元，较历史高点腰斩，市值蒸发2.9万亿美元；今日头条报道英伟达价值2亿美元芯片被盗；另有虎扑帖讨论梁文锋一天内让美股暴跌一万亿美元。",
-      "why": "英伟达是全球AI算力风向标，股价与供应链安全事件牵动整个科技资本市场。",
-      "implication": "市场对AI算力估值与供应链风险的担忧上升；暴跌原因与盗窃案细节现有材料不足，需核验原文。",
-      "next": "关注英伟达财报与官方回应、芯片盗窃案调查进展。",
+      "topic": "欧盟对TikTok开出19.1亿欧元罚单",
+      "category": "国际/时政",
+      "overview": "欧盟以“成瘾性”为由对 TikTok 开出 19.1 亿欧元罚单，TikTok 表示将上诉。",
+      "why": "这是针对平台设计成瘾性的高额处罚，涉及数字监管与平台责任的边界。",
+      "implication": "可能推动全球对推荐算法与未成年人保护的合规要求进一步收紧。",
+      "next": "关注 TikTok 上诉进展及欧盟后续对平台设计的监管细则。",
       "sources": [
         {
-          "title": "英伟达一度跌破每股 120 美元， 股价较历史高点腰斩，市值蒸发 2.9 万亿美元，哪些信息值得关注？",
+          "title": "欧盟因「成瘾性」对 TikTok 开出 19.1 亿欧元罚单，TikTok 称将上诉，如何看待这一处罚？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2116464003002152082"
-        },
-        {
-          "title": "英伟达价值2亿美元芯片被盗",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720070517621768714/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720070517621768714%22%2C%22hot_board_impr_id%22%3A%2220261217190906B5079458BE47D16B6DA2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%8B%B1%E4%BC%9F%E8%BE%BE%E4%BB%B7%E5%80%BC2%E4%BA%BF%E7%BE%8E%E5%85%83%E8%8A%AF%E7%89%87%E8%A2%AB%E7%9B%97%22%7D&rank=&style_id=40132&topic_id=7720070517621768714"
-        },
-        {
-          "title": "大家怎么评价梁文锋一天之内让美股暴跌一万亿美元？",
-          "source": "虎扑热帖",
-          "url": "https://bbs.hupu.com/644517783.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "英伟达",
-        "美股",
-        "AI算力"
-      ]
-    },
-    {
-      "topic": "快手因“幽灵外卖”被罚没4.17亿元",
-      "category": "财经/市场",
-      "overview": "百度热搜、今日头条、贴吧均报道快手涉“幽灵外卖”被罚没4.17亿元；观察者网报道快手回应称诚恳接受、深感自责。",
-      "why": "头部平台因外卖业务合规问题被重罚，反映平台经济监管持续收紧。",
-      "implication": "平台需加强商户资质审核与食品安全责任；处罚依据与业务影响现有材料不足，需核验原文。",
-      "next": "关注监管通报全文、快手整改措施及外卖业务调整。",
-      "sources": [
-        {
-          "title": "涉幽灵外卖 快手被罚没4.17亿元",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%B6%89%E5%B9%BD%E7%81%B5%E5%A4%96%E5%8D%96+%E5%BF%AB%E6%89%8B%E8%A2%AB%E7%BD%9A%E6%B2%A14.17%E4%BA%BF%E5%85%83&sa=fyb_news",
-          "original": {
-            "title": "快手回应被罚4.17亿元：诚恳接受、深感自责 - 观察者网",
-            "source": "社会学科/国际冲突 / 地缘 / 国防",
-            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE80TmY4bUtqdmZxR1hPVWFYTkRYUFlvOUI5bTFZQnVMZDdtZm1oN3VaOWhFeVQ5NG5qWGxnd0lTV0Zhb29xWXdlTTh2aXh3SmN1TzNnd2t5d3FkSnpoUlNWWVdDVWs?oc=5"
-          }
-        },
-        {
-          "title": "快手涉“幽灵外卖”被罚4.17亿",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7719870640576479258/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719870640576479258%22%2C%22hot_board_impr_id%22%3A%2220261217190906B5079458BE47D16B6DA2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%BF%AB%E6%89%8B%E6%B6%89%E2%80%9C%E5%B9%BD%E7%81%B5%E5%A4%96%E5%8D%96%E2%80%9D%E8%A2%AB%E7%BD%9A4.17%E4%BA%BF%22%7D&rank=&style_id=40132&topic_id=7719870640576479258",
-          "original": {
-            "title": "快手回应被罚4.17亿元：诚恳接受、深感自责 - 观察者网",
-            "source": "社会学科/国际冲突 / 地缘 / 国防",
-            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE80TmY4bUtqdmZxR1hPVWFYTkRYUFlvOUI5bTFZQnVMZDdtZm1oN3VaOWhFeVQ5NG5qWGxnd0lTV0Zhb29xWXdlTTh2aXh3SmN1TzNnd2t5d3FkSnpoUlNWWVdDVWs?oc=5"
-          }
-        },
-        {
-          "title": "快手被罚4.17亿元",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28375007&topic_name=%E5%BF%AB%E6%89%8B%E8%A2%AB%E7%BD%9A4.17%E4%BA%BF%E5%85%83",
-          "original": {
-            "title": "快手回应被罚4.17亿元：诚恳接受、深感自责 - 观察者网",
-            "source": "社会学科/国际冲突 / 地缘 / 国防",
-            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE80TmY4bUtqdmZxR1hPVWFYTkRYUFlvOUI5bTFZQnVMZDdtZm1oN3VaOWhFeVQ5NG5qWGxnd0lTV0Zhb29xWXdlTTh2aXh3SmN1TzNnd2t5d3FkSnpoUlNWWVdDVWs?oc=5"
-          }
+          "url": "https://www.zhihu.com/question/2116973431816189895"
         }
       ],
       "insufficient": false,
       "tags": [
         "平台监管",
-        "外卖",
-        "罚款"
+        "欧盟"
       ]
     },
     {
-      "topic": "菲律宾副总统莎拉被定罪免职",
-      "category": "国际/时政",
-      "overview": "新华网等报道菲律宾副总统莎拉在弹劾案中被判有罪遭免职，终身不得担任公职；快手、今日头条同步上榜。",
-      "why": "菲律宾高层政治变动影响其国内政局与地区外交走向。",
-      "implication": "可能改变菲律宾权力结构与对美对华政策预期；后续政治影响现有材料不足，需核验原文。",
-      "next": "关注莎拉方面上诉、菲国内反应及外交政策变化。",
+      "topic": "劲牌全员涨薪并实行4.5天工作制",
+      "category": "财经/市场",
+      "overview": "湖北劲牌宣布 2027 年起全员每周工作 4.5 天、年涨薪 6000 元且不裁员，并称这是 AI 带来的红利。",
+      "why": "企业将 AI 效率红利直接转化为员工工时与薪酬安排，具有样本意义。",
+      "implication": "若模式可持续，可能引发对 AI 红利分配方式的讨论；但单一企业案例尚不足以代表行业趋势。",
+      "next": "关注该制度落地执行情况及是否有更多企业跟进。",
       "sources": [
         {
-          "title": "菲律宾副总统莎拉被定罪免职",
+          "title": "劲牌全员涨薪6千元 每周工作4天半",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E8%8F%B2%E5%BE%8B%E5%AE%BE%E5%89%AF%E6%80%BB%E7%BB%9F%E8%8E%8E%E6%8B%89%E8%A2%AB%E5%AE%9A%E7%BD%AA%E5%85%8D%E8%81%8C&sa=fyb_news",
-          "original": {
-            "title": "菲律宾副总统莎拉被弹劾 不得继续担任公职 - 新华网",
-            "source": "社会学科/时政 / 要闻",
-            "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5mZk1XTy15Z00xeTlYUFlsc0JzUFJXVzdpNXp1WTdiSTRhVzhNUkNGNTROZzJVUFRhTmJ0RHl0MERkZGg1WndGamtXSFNHMXhJTFdGMnFKczlXbzU5SEd6cTRHUl9NeVRzRXRteC1DUG1pdGhORFAw?oc=5"
-          }
+          "url": "https://m.baidu.com/s?word=%E5%8A%B2%E7%89%8C%E5%85%A8%E5%91%98%E6%B6%A8%E8%96%AA6%E5%8D%83%E5%85%83+%E6%AF%8F%E5%91%A8%E5%B7%A5%E4%BD%9C4%E5%A4%A9%E5%8D%8A&sa=fyb_news"
         },
         {
-          "title": "菲律宾副总统莎拉被弹劾",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%8F%B2%E5%BE%8B%E5%AE%BE%E5%89%AF%E6%80%BB%E7%BB%9F%E8%8E%8E%E6%8B%89%E8%A2%AB%E5%BC%B9%E5%8A%BE&rankType=1",
-          "original": {
-            "title": "菲律宾副总统莎拉被弹劾 不得继续担任公职 - 新华网",
-            "source": "社会学科/时政 / 要闻",
-            "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5mZk1XTy15Z00xeTlYUFlsc0JzUFJXVzdpNXp1WTdiSTRhVzhNUkNGNTROZzJVUFRhTmJ0RHl0MERkZGg1WndGamtXSFNHMXhJTFdGMnFKczlXbzU5SEd6cTRHUl9NeVRzRXRteC1DUG1pdGhORFAw?oc=5"
-          }
-        },
-        {
-          "title": "菲律宾副总统莎拉被定罪免职",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7719776670114123283/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719776670114123283%22%2C%22hot_board_impr_id%22%3A%2220261217190906B5079458BE47D16B6DA2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%8F%B2%E5%BE%8B%E5%AE%BE%E5%89%AF%E6%80%BB%E7%BB%9F%E8%8E%8E%E6%8B%89%E8%A2%AB%E5%AE%9A%E7%BD%AA%E5%85%8D%E8%81%8C%22%7D&rank=&style_id=40132&topic_id=7719776670114123283",
-          "original": {
-            "title": "菲律宾副总统莎拉被弹劾 不得继续担任公职 - 新华网",
-            "source": "社会学科/时政 / 要闻",
-            "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5mZk1XTy15Z00xeTlYUFlsc0JzUFJXVzdpNXp1WTdiSTRhVzhNUkNGNTROZzJVUFRhTmJ0RHl0MERkZGg1WndGamtXSFNHMXhJTFdGMnFKczlXbzU5SEd6cTRHUl9NeVRzRXRteC1DUG1pdGhORFAw?oc=5"
-          }
-        },
-        {
-          "title": "莎拉在弹劾案中被判有罪遭免职 终身不得担任公职",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LEC9U863000189PS.html"
+          "title": "如何看待湖北劲牌宣布 2027 年起全员每周工作 4.5 天、年涨薪 6000 元且不裁员，称这是 AI 带来的红利？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116860774421369286"
         }
       ],
       "insufficient": false,
       "tags": [
-        "菲律宾",
-        "弹劾",
-        "地缘政治"
+        "用工制度",
+        "AI红利"
       ]
     },
     {
-      "topic": "演员荣梓杉被刑拘",
-      "category": "社会/民生",
-      "overview": "警方通报演员荣梓杉案，已将犯罪嫌疑人荣某某、周某某抓获并依法刑事拘留；微博、B站、虎嗅等多平台热搜。",
-      "why": "公众人物涉刑事案件引发广泛关注，涉及未成年人保护与演艺行业治理。",
-      "implication": "案件进入侦办阶段，舆论关注司法进展与行业规范；案件细节以警方通报为准，其他信息现有材料不足，需核验原文。",
-      "next": "关注警方后续通报与司法程序进展。",
+      "topic": "美众议院推翻特朗普对爱泼斯坦档案法案的否决",
+      "category": "国际/时政",
+      "overview": "美国众议院以 415 票赞成、5 票反对推翻特朗普对《爱泼斯坦档案透明法案II》的否决。",
+      "why": "压倒性投票凸显共和党内部与总统在该议题上的分歧，涉及信息公开与政治信任。",
+      "implication": "档案公开进程可能推进，并对美国政治生态产生持续影响。",
+      "next": "关注参议院程序及档案实际公开内容。",
       "sources": [
         {
-          "title": "荣梓杉被刑拘",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98"
+          "title": "美众议院推翻特朗普对公开更多爱泼斯坦案文件法案的否决",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LED2NFDK0514R9P4.html"
         },
         {
-          "title": "警方通报演员荣梓杉案，已将犯罪嫌疑人荣某某、周某某抓获并依法予以刑事拘留，有哪些信息值得关注？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2116969192071107224"
+          "title": "美国众议院推翻特朗普对爱泼斯坦档案公开法案的否决。 美国众议院以415票赞成、5票反对的压倒性投票结果，推翻特朗普对《爱泼斯坦档案透明法案II》的否决，凸显共和党议员与特朗普在该问题上的分歧。该法案旨在允许爱泼斯坦案受害者、各州总检察长及国",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1305983.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "美国政治",
+        "信息公开"
+      ]
+    },
+    {
+      "topic": "苹果收紧Apple账户限制",
+      "category": "科技/AI",
+      "overview": "苹果收紧 Apple 账户限制：中国大陆需绑定 +86 手机号，并新增 90 天换区等待期。",
+      "why": "账户与区域规则直接影响跨境用户、开发者与数字服务使用。",
+      "implication": "可能提高跨区使用门槛，影响部分用户的应用获取与订阅安排。",
+      "next": "关注苹果官方细则及对开发者和跨境用户的实际影响。",
+      "sources": [
+        {
+          "title": "苹果收紧Apple账户限制",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E8%8B%B9%E6%9E%9C%E6%94%B6%E7%B4%A7Apple%E8%B4%A6%E6%88%B7%E9%99%90%E5%88%B6"
         },
+        {
+          "title": "苹果收紧 Apple 账户限制：中国大陆需绑定 +86 手机号、新增 90 天换区等待期",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1043734.htm"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "苹果",
+        "账户政策"
+      ]
+    },
+    {
+      "topic": "宇树科技35亿买理财、研发不足3亿",
+      "category": "财经/市场",
+      "overview": "热搜显示宇树科技 35 亿买理财、研发投入不足 3 亿；另有报道称宇树 IPO 过会，创 73 天“闪电纪录”。",
+      "why": "机器人明星企业的资金配置与研发投入比例引发对其技术投入强度的关注。",
+      "implication": "上市进程与资金使用效率将成为市场审视重点，但相关数据需以招股材料为准。",
+      "next": "关注招股书披露的研发费用与募资用途。",
+      "sources": [
+        {
+          "title": "宇树科技35亿买理财研发不足3亿",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%AE%87%E6%A0%91%E7%A7%91%E6%8A%8035%E4%BA%BF%E4%B9%B0%E7%90%86%E8%B4%A2%E7%A0%94%E5%8F%91%E4%B8%8D%E8%B6%B33%E4%BA%BF"
+        },
+        {
+          "title": "苹果WWDC主题曝光：高光全就位；英伟达发布个人 AI 电脑，股价涨 6%；宇树 IPO 过会，创 73 天「闪电纪录」",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/365215"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "机器人",
+        "IPO"
+      ]
+    },
+    {
+      "topic": "个人养老金1.2万额度将清零",
+      "category": "财经/市场",
+      "overview": "今日头条热榜显示个人养老金 1.2 万元额度将清零。",
+      "why": "涉及个人养老税收优惠的年度使用窗口，关系居民养老资产配置。",
+      "implication": "可能引发年末缴存集中办理，也提示政策额度使用规则需明确。",
+      "next": "关注官方对额度结转与缴存截止时间的说明。",
+      "sources": [
+        {
+          "title": "个人养老金1.2万额度将清零",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7720085851321352754/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%220%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720085851321352754%22%2C%22hot_board_impr_id%22%3A%2220261218011733B6AA9BFF9F2320D90FE6%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AA%E4%BA%BA%E5%85%BB%E8%80%81%E9%87%911.2%E4%B8%87%E9%A2%9D%E5%BA%A6%E5%B0%86%E6%B8%85%E9%9B%B6%22%7D&rank=&style_id=40132&topic_id=7720085851321352754"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "个人养老金",
+        "税收优惠"
+      ]
+    },
+    {
+      "topic": "欧盟同意全面开启乌克兰入盟谈判",
+      "category": "国际/时政",
+      "overview": "今日头条热榜显示欧盟同意全面开启乌克兰入盟谈判；同时欧盟对俄罗斯发起第 22 轮制裁。",
+      "why": "入盟谈判与制裁同步推进，反映欧洲对俄乌局势的制度性回应。",
+      "implication": "乌克兰入盟进程进入实质阶段，但谈判周期与成员国分歧仍存。",
+      "next": "关注谈判框架设定及欧盟内部对扩员的共识变化。",
+      "sources": [
+        {
+          "title": "欧盟同意全面开启乌入盟谈判",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7719843685701156907/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719843685701156907%22%2C%22hot_board_impr_id%22%3A%2220261218011733B6AA9BFF9F2320D90FE6%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AC%A7%E7%9B%9F%E5%90%8C%E6%84%8F%E5%85%A8%E9%9D%A2%E5%BC%80%E5%90%AF%E4%B9%8C%E5%85%A5%E7%9B%9F%E8%B0%88%E5%88%A4%22%7D&rank=&style_id=40132&topic_id=7719843685701156907"
+        },
+        {
+          "title": "欧盟对俄罗斯发起第22轮制裁",
+          "source": "社会学科/国际冲突 / 地缘 / 国防",
+          "url": "https://www.chinanews.com.cn/gj/2026/12-18/10750730.shtml"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "欧盟",
+        "乌克兰"
+      ]
+    },
+    {
+      "topic": "荣梓杉被刑拘事件",
+      "category": "文娱/体育",
+      "overview": "B站热榜与维基热读显示荣梓杉被刑拘，媒体报道其涉强奸被抓，相关传闻引爆热搜。",
+      "why": "涉及公众人物刑事案件，舆论关注度高，也涉及未成年人保护与司法程序。",
+      "implication": "案件仍在司法程序中，应以官方通报为准，避免传播未经证实细节。",
+      "next": "关注警方与司法机关的正式通报及案件进展。",
+      "sources": [
         {
           "title": "荣梓杉被刑拘",
           "source": "B站热门",
           "url": "https://search.bilibili.com/all?keyword=%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98"
         },
         {
-          "title": "警方通报荣梓杉案。 今天，北京昌平公安分局发布警情通报：近期，一女子报警称被强奸。经公安机关侦查，已将犯罪嫌疑人荣某某（男，20岁）、周某某（男，20岁）抓获，并依法予以刑事拘留。目前，案件正在进一步侦办中。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1305916.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "刑事案件",
-        "公众人物",
-        "司法"
-      ]
-    },
-    {
-      "topic": "日本首相高市早苗G20处境与日美互动",
-      "category": "国际/时政",
-      "overview": "百度热搜称高市早苗在G20上告了三状没人理；网易报道高市与特朗普谈了35分钟，日媒注意到一个扎心细节；另有中美元首会晤将日本作为“问题”交换意见的报道。",
-      "why": "日本在G20与日美互动中的处境成为地区外交观察焦点。",
-      "implication": "反映日本在多边场合与同盟关系中的位置变化；具体会谈内容现有材料不足，需核验原文。",
-      "next": "关注日方官方表态与后续日美磋商。",
-      "sources": [
-        {
-          "title": "高市早苗在G20上告了三状没人理",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E5%9C%A8G20%E4%B8%8A%E5%91%8A%E4%BA%86%E4%B8%89%E7%8A%B6%E6%B2%A1%E4%BA%BA%E7%90%86&sa=fyb_news"
-        },
-        {
-          "title": "高市早苗又又又翻车了",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E5%8F%88%E5%8F%88%E5%8F%88%E7%BF%BB%E8%BD%A6%E4%BA%86&rankType=1"
-        },
-        {
-          "title": "高市在G20告了中国三状被无视",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720192197462658586/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720192197462658586%22%2C%22hot_board_impr_id%22%3A%2220261217190906B5079458BE47D16B6DA2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%AB%98%E5%B8%82%E5%9C%A8G20%E5%91%8A%E4%BA%86%E4%B8%AD%E5%9B%BD%E4%B8%89%E7%8A%B6%E8%A2%AB%E6%97%A0%E8%A7%86%22%7D&rank=&style_id=40132&topic_id=7720192197462658586"
-        },
-        {
-          "title": "中美元首会晤将日本作为一个\"问题\"交换意见 日方破防",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LECD7L5R05504DOQ.html"
-        },
-        {
-          "title": "高市终于和特朗普谈了35分钟 日媒注意到一个扎心细节",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LECDBD5O00019B3E.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "日本",
-        "G20",
-        "日美关系"
-      ]
-    },
-    {
-      "topic": "2027羊年春晚官宣",
-      "category": "文娱/体育",
-      "overview": "总台羊年春晚官宣，发布《2027年春节联欢晚会》主题“绵绵吉祥 喜气洋洋”和主标识，吉祥物同步发布；知乎讨论设计中的传统文化巧思。",
-      "why": "春晚是年度文化事件，主题与标识发布标志筹备进入公众视野。",
-      "implication": "传统文化元素与设计解读成为讨论热点；节目阵容等信息现有材料不足，需核验原文。",
-      "next": "关注节目单、分会场与吉祥物衍生内容。",
-      "sources": [
-        {
-          "title": "羊年春晚官宣",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8A%E5%B9%B4%E6%98%A5%E6%99%9A%E5%AE%98%E5%AE%A3"
-        },
-        {
-          "title": "2027 总台春晚主题定为「绵绵吉祥 喜气洋洋」，主标识是绵绵吉祥纹，这套设计藏了哪些传统文化巧思？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2116840044145139771"
-        },
-        {
-          "title": "羊年春晚主题主标识发布",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%BE%8A%E5%B9%B4%E6%98%A5%E6%99%9A%E4%B8%BB%E9%A2%98%E4%B8%BB%E6%A0%87%E8%AF%86%E5%8F%91%E5%B8%83&rankType=1"
-        },
-        {
-          "title": "羊年春晚吉祥物发布",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E7%BE%8A%E5%B9%B4%E6%98%A5%E6%99%9A%E5%90%89%E7%A5%A5%E7%89%A9%E5%8F%91%E5%B8%83"
-        },
-        {
-          "title": "总台羊年春晚官宣，《2027 年春节联欢晚会》发布主题和主标识",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1043235.htm"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "春晚",
-        "传统文化",
-        "文娱"
-      ]
-    },
-    {
-      "topic": "复旦大学回应副教授论文数据造假",
-      "category": "健康/科学",
-      "overview": "澎湃热榜与知乎热榜报道复旦大学回应副教授李某论文数据造假，称举报属实、将依法依规严肃处理。",
-      "why": "学术诚信事件涉及高校科研公信力，引发对科研评价与监督机制的讨论。",
-      "implication": "高校需强化数据核查与问责；处理结果与涉事论文范围现有材料不足，需核验原文。",
-      "next": "关注校方正式处理通报与相关论文撤稿情况。",
-      "sources": [
-        {
-          "title": "如何评价复旦大学代谢与整合学院李某明带公式造假，随后复旦大学回应举报属实将严肃处理?",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2116166038517830632"
-        },
-        {
-          "title": "复旦大学回应副教授李某论文数据造假：举报属实，依法依规严肃处理",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34715316"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "学术诚信",
-        "高校",
-        "科研"
-      ]
-    },
-    {
-      "topic": "极端天气与冬季用电负荷创新高",
-      "category": "社会/民生",
-      "overview": "腾讯新闻称武汉遇65年来最强降雪，新一轮雨雪冰冻天气上线、多地气温偏低；虎嗅与21财经报道浙江全社会用电负荷达1.11亿千瓦，创冬季历史新高；另有货车司机进藏遇风雪被困10天的报道。",
-      "why": "极端天气与用电负荷直接关系民生保障与能源供应安全。",
-      "implication": "需关注交通出行、电力保供与高寒路段救援；具体影响范围现有材料不足，需核验原文。",
-      "next": "关注气象预警、电力调度与道路通行恢复情况。",
-      "sources": [
-        {
-          "title": "武汉遇65年来最强降雪，如何保障出行安全",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261217A0AK2J00"
-        },
-        {
-          "title": "新一轮雨雪冰冻天气“上线” 多地气温偏低",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261217A0BFEX00"
-        },
-        {
-          "title": "货车司机拉货进藏遇风雪被困10天：车贷上万不得不干",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LEBVSI4J0514R9P4.html"
-        },
-        {
-          "title": "浙江全社会用电负荷创冬季历史新高。 据国网浙江省电力有限公司，12月17日11时许，浙江全社会用电负荷达1.11亿千瓦，创浙江冬季用电负荷历史新高。目前，全省电力供应平稳有序。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1305911.html",
+          "title": "荣梓杉",
+          "source": "中文维基百科热读",
+          "url": "https://zh.wikipedia.org/wiki/%E8%8D%A3%E6%A2%93%E6%9D%89",
           "original": {
-            "title": "浙江全社会用电负荷创冬季历史新高 - 21财经",
-            "source": "社会学科/民生 / 热点",
-            "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOM1JraEtIZHRuY0VFVnRnaFNnYVpvRGhwSURlT1RrOHd5bHJqazBBMmNiYUZpSWhib3VHVllNazNINVBWWDVwTm5fM2cta3hENHNoRFlJWnlIYWVnRGRMRTR1RVoxa0hrWkpKb0JCM1BrUm53UWY0ZUZraEQzTUNSR1dlRG5jeWh2MVhpMA?oc=5"
+            "title": "聚众淫乱传闻引爆热搜 20岁中国男星荣梓杉涉强奸被抓 - 联合早报",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1MbEF0RnNZa0dfTEE1bVZWZ2tCT0pDUktBYVRLZVlUa0VualFTMmVsZTJaa0NRY09ob2NhaVdrODJwcG15VTFXdDB1cTFicjBuR3JnM3N5RkVrdGxlT2xhcGNEYUNUMWIzZjFR?oc=5"
           }
+        },
+        {
+          "title": "聚众淫乱传闻引爆热搜 20岁中国男星荣梓杉涉强奸被抓 - 联合早报",
+          "source": "社会学科/时政 / 要闻",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1MbEF0RnNZa0dfTEE1bVZWZ2tCT0pDUktBYVRLZVlUa0VualFTMmVsZTJaa0NRY09ob2NhaVdrODJwcG15VTFXdDB1cTFicjBuR3JnM3N5RkVrdGxlT2xhcGNEYUNUMWIzZjFR?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "极端天气",
-        "电力保供",
-        "民生"
+        "司法案件",
+        "公众人物"
       ]
     },
     {
-      "topic": "中国中车调整功率器件项目投资、中兴终端架构调整",
-      "category": "财经/市场",
-      "overview": "中国中车公告调整中低压功率器件产业化项目投资金额；中兴通讯启动终端业务架构调整，子公司申启纪元独立市场化运作，承载AI终端软硬件研发。",
-      "why": "两家科技制造龙头的资本与组织调整反映产业向AI终端与功率半导体倾斜。",
-      "implication": "可能影响相关产业链投资节奏与竞争格局；调整细节与财务影响现有材料不足，需核验原文。",
-      "next": "关注后续公告、产能落地与AI终端产品发布。",
+      "topic": "Linux内核提权漏洞Dirty Wrap",
+      "category": "科技/AI",
+      "overview": "披露 CVE-2026-145930“Dirty Wrap”，影响从 v4.20（2018）到 v7.4-rc6 的 Linux 内核提权。",
+      "why": "覆盖范围广的内核提权漏洞对服务器与云基础设施安全构成直接风险。",
+      "implication": "需尽快评估补丁与缓解措施，企业运维面临集中修复压力。",
+      "next": "关注发行版补丁发布与漏洞利用公开情况。",
       "sources": [
         {
-          "title": "中兴终端架构调整：子公司统筹中兴手机、努比亚和红魔 12月17日，中兴通讯启动终端业务架构调整，旗下全资子公司上海申启纪元智能终端有限责任公司（下称“申启纪元”）实施独立经营、市场化运作，将作为集团统一的终端运作平台，承载AI终端软硬件研发",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1305919.html"
+          "title": "Linux privilege escalation on every kernel from v4.20",
+          "source": "Hacker News",
+          "url": "https://seclists.org/oss-sec/2026/q4/1214",
+          "original": {
+            "title": "Matthew Mercer's 'very proud' of how Brennan Lee Mulligan has taken to Critical Role's dungeon master seat: 'He's killin",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.pcgamer.com/movies-tv/matthew-mercers-very-proud-of-how-brennan-lee-mulligan-has-taken-to-critical-roles-dungeon-master-seat-hes-killing-it/"
+          }
         },
         {
-          "title": "中国中车：调整中低压功率器件产业化项目投资金额。 中国中车公告称，公司第四届董事会第十四次会议审议通过两项议案：一是修订《中国中车股份有限公司境内投资管理规定》和《中国中车股份有限公司境外投资管理规定》；二是同意全资子公司株洲所下属控股子公",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1305913.html"
+          "title": "CVE-2026-145930 \"Dirty Wrap\": Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6",
+          "source": "Lobsters 热议",
+          "url": "https://lobste.rs/s/vimp76/cve_2026_145930_dirty_wrap_linux"
         }
       ],
       "insufficient": false,
       "tags": [
-        "中国中车",
-        "中兴",
-        "AI终端"
+        "网络安全",
+        "Linux"
       ]
     }
   ],
-  "date": "2026-12-17",
-  "updatedAt": "2026-12-17T11:10:06.077Z",
-  "fingerprint": "3d3cfad0907010f6",
+  "date": "2026-12-18",
+  "updatedAt": "2026-12-17T17:18:28.937Z",
+  "fingerprint": "2d280bbe38d429e3",
   "stale": false
 }
