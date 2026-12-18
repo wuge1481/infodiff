@@ -1,419 +1,464 @@
 {
-  "summary": "今日信息主线集中在中央农村工作会议部署“三农”与农民增收、G20迈阿密峰会上的中美互动及中日围绕日本新版安保文件的交锋；同时，大范围雨雪冰冻天气触发交通与应急响应，AI领域则围绕GPT-6.3、DeepSeek等模型进展与争议持续发酵。",
+  "summary": "今日热点集中在自然灾害与地缘安全：日本北海道发生7.2级地震并引发千岛群岛7.0级地震，日本通过新版“安保三文件”引发中方强烈反应；国内中央农村工作会议与2026年粮食产量数据公布，中纪委连打两“虎”。科技领域AI模型密集发布（GPT-Live-1.2、Gemini Helium、Claude生物猜想），同时存储芯片股重挫、内存长期协议面临违约风险。",
   "items": [
     {
-      "topic": "中央农村工作会议召开，部署“三农”与农民增收",
-      "category": "国际/时政",
-      "overview": "中央农村工作会议在北京召开，习近平对做好“三农”工作作出重要指示，会议提出要千方百计促进农民增收、强化农民工稳岗拓岗。",
-      "why": "这是年度最高层级农业农村政策定调，直接关系粮食安全、农民收入与县域经济。",
-      "implication": "后续政策资源预计向稳岗就业、农民增收和农业现代化倾斜；具体量化目标现有材料不足，需核验原文。",
-      "next": "关注会议全文、配套文件及明年一号文件方向。",
+      "topic": "日本北海道7.2级地震及千岛群岛7.0级地震",
+      "category": "社会/民生",
+      "overview": "日本北海道附近海域发生7.2级地震，监控画面显示剧烈晃动近30秒；千岛群岛附近海域发生7.0级地震，俄罗斯发布海啸警报，中国驻札幌总领馆提醒领区中国公民防范余震。",
+      "why": "强震叠加海啸警报涉及环太平洋多国，直接关系在日中国公民与周边地区安全。",
+      "implication": "短期内需关注余震、海啸及交通中断风险；现有材料未提供伤亡与损失数据，需核验原文。",
+      "next": "关注日本气象厅后续余震预警、海啸警报解除情况及领馆安全提示更新。",
       "sources": [
         {
-          "title": "中央农村工作会议在京召开 习近平对做好“三农”工作作出重要指示",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261218A08XN500"
+          "title": "日本北海道7.2级地震",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E6%97%A5%E6%9C%AC%E5%8C%97%E6%B5%B7%E9%81%937.2%E7%BA%A7%E5%9C%B0%E9%9C%87"
         },
         {
-          "title": "中央农村工作会议在京召开：要千方百计促进农民增收，强化农民工稳岗拓岗",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261218A094Q200"
-        },
-        {
-          "title": "“三农”发展新成效",
+          "title": "日本北海道发生7.2级地震",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E2%80%9C%E4%B8%89%E5%86%9C%E2%80%9D%E5%8F%91%E5%B1%95%E6%96%B0%E6%88%90%E6%95%88&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E6%97%A5%E6%9C%AC%E5%8C%97%E6%B5%B7%E9%81%93%E5%8F%91%E7%94%9F7.2%E7%BA%A7%E5%9C%B0%E9%9C%87&sa=fyb_news"
         },
         {
-          "title": "“三农”工作气象新",
+          "title": "日本7.2级地震画面：监控狂晃近30秒",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%97%A5%E6%9C%AC7.2%E7%BA%A7%E5%9C%B0%E9%9C%87%E7%94%BB%E9%9D%A2%EF%BC%9A%E7%9B%91%E6%8E%A7%E7%8B%82%E6%99%83%E8%BF%9130%E7%A7%92&sa=fyb_news"
+        },
+        {
+          "title": "千岛群岛发生7.0级地震",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%8D%83%E5%B2%9B%E7%BE%A4%E5%B2%9B%E5%8F%91%E7%94%9F7.0%E7%BA%A7%E5%9C%B0%E9%9C%87&rankType=1"
+        },
+        {
+          "title": "千岛群岛发生7.0级地震 我驻札幌总领馆提醒领区中国公民防范余震",
           "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261218A07ILW00"
+          "url": "https://view.inews.qq.com/a/20261218A0HI4Q00"
         },
         {
-          "title": "视频丨“数”说丰收！一组“三农”成绩单请查收",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261217A05NV400"
-        },
-        {
-          "title": "沃野“耕”新好“丰”景",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/article/7720136530777440809"
+          "title": "千岛群岛附近海域发生7.0级地震 俄罗斯发布海啸警报",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEFHIK8D05198CJN.html"
         }
       ],
       "insufficient": false,
       "tags": [
-        "三农",
-        "政策定调"
+        "地震",
+        "海啸警报",
+        "领事提醒"
       ]
     },
     {
-      "topic": "G20迈阿密峰会中美互动与中方主张",
+      "topic": "日本通过新版“安保三文件”，中方提出严正交涉",
       "category": "国际/时政",
-      "overview": "G20迈阿密峰会期间中美互动受关注，中方元首提出多项主张，王毅以三个词概括成果。",
-      "why": "大国互动走向是当前国际秩序与市场预期的关键变量。",
-      "implication": "峰会成果的具体内容与中美后续接触节奏将影响地缘与经贸预期；细节现有材料不足，需核验原文。",
-      "next": "关注双方后续表态、双边会晤安排及成果文件。",
+      "overview": "日本政府正式修订并通过新版“安保三文件”，中国外交部连发回应表示坚决反对并提出严正交涉，韩国亦就独岛主张强烈抗议。",
+      "why": "安保文件调整涉及日本防卫政策走向，牵动东亚安全格局与中日、日韩关系。",
+      "implication": "地区安全摩擦可能升温；具体条款内容与影响范围现有材料不足，需核验原文。",
+      "next": "关注中方后续反制措施、日方文件具体条款解读及周边国家反应。",
       "sources": [
         {
-          "title": "G20迈阿密峰会上的中美互动",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=G20%E8%BF%88%E9%98%BF%E5%AF%86%E5%B3%B0%E4%BC%9A%E4%B8%8A%E7%9A%84%E4%B8%AD%E7%BE%8E%E4%BA%92%E5%8A%A8&sa=fyb_news"
-        },
-        {
-          "title": "中方元首在G20提出多项主张 王毅介绍时以3词概括成果",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LEEO1MK90514F086.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "中美关系",
-        "G20"
-      ]
-    },
-    {
-      "topic": "日本通过新版安保三文件，中方连续回应",
-      "category": "军事/安全",
-      "overview": "日本通过新版安保三文件，外交部连用4个“不”回应日方，并称国际社会将密切关注日方后续行动；快手、头条等平台出现“将日本变成能发动战争国家”“玩火必自焚”等批评声音。",
-      "why": "日本安保政策调整涉及地区安全格局与中日关系走向。",
-      "implication": "中日安全互信可能进一步承压，地区军备与外交博弈升温；具体条款影响需核验文件原文。",
-      "next": "关注日方后续落实动作、中方反制措施及周边国家反应。",
-      "sources": [
-        {
-          "title": "日本通过新版安保三文件",
+          "title": "中方回应日本新版“安保三文件”",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%97%A5%E6%9C%AC%E9%80%9A%E8%BF%87%E6%96%B0%E7%89%88%E5%AE%89%E4%BF%9D%E4%B8%89%E6%96%87%E4%BB%B6&rankType=1"
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%AD%E6%96%B9%E5%9B%9E%E5%BA%94%E6%97%A5%E6%9C%AC%E6%96%B0%E7%89%88%E2%80%9C%E5%AE%89%E4%BF%9D%E4%B8%89%E6%96%87%E4%BB%B6%E2%80%9D&rankType=1",
+          "original": {
+            "title": "中方回应日本通过新版“安保三文件”：坚决反对，已提出严正交涉",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://www.chinanews.com.cn/gn/2026/12-18/10751439.shtml"
+          }
         },
         {
-          "title": "外交部连用4个“不”回应日本",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A4%96%E4%BA%A4%E9%83%A8%E8%BF%9E%E7%94%A84%E4%B8%AA%E2%80%9C%E4%B8%8D%E2%80%9D%E5%9B%9E%E5%BA%94%E6%97%A5%E6%9C%AC&sa=fyb_news"
+          "title": "日本正式修订安保三文件",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E6%97%A5%E6%9C%AC%E6%AD%A3%E5%BC%8F%E4%BF%AE%E8%AE%A2%E5%AE%89%E4%BF%9D%E4%B8%89%E6%96%87%E4%BB%B6",
+          "original": {
+            "title": "外交部发言人就日本政府通过新版“安保三文件”答记者问 - ThePaper.cn",
+            "source": "社会学科/民生 / 热点",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5FUmU4Mm9uMWN0a2dqbXdqZEVpSGkwRlp3ZmhuY1ZTcUFtM1g4RndyN1JpU3JBR1pJMjVxdGwzYlJQUElMc2daekdJeVFHVUFQVjhwbGJzTl9fVTRRMlJNVQ?oc=5"
+          }
         },
         {
-          "title": "外交部谈日拟通过新版“安保三文件”：国际社会将密切关注日方后续行动",
+          "title": "连发4个严重！外交部就日本通过新版“安保三文件”答问",
           "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261218A0CEWB00"
-        },
-        {
-          "title": "高市被批将日本变成能发动战争国家",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7719783222398209599/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719783222398209599%22%2C%22hot_board_impr_id%22%3A%222026121818425748A4B786A269C399A229%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%AB%98%E5%B8%82%E8%A2%AB%E6%89%B9%E5%B0%86%E6%97%A5%E6%9C%AC%E5%8F%98%E6%88%90%E8%83%BD%E5%8F%91%E5%8A%A8%E6%88%98%E4%BA%89%E5%9B%BD%E5%AE%B6%22%7D&rank=&style_id=40132&topic_id=7719783222398209599"
-        },
-        {
-          "title": "中国外交部：这是日方不可推卸的国际法义务！",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LEETO2IS0514EGPO.html"
-        },
-        {
-          "title": "日本玩火必自焚",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%97%A5%E6%9C%AC%E7%8E%A9%E7%81%AB%E5%BF%85%E8%87%AA%E7%84%9A&rankType=1"
+          "url": "https://view.inews.qq.com/a/20261218A0HYVA00",
+          "original": {
+            "title": "外交部发言人就日本政府通过新版“安保三文件”答记者问 - ThePaper.cn",
+            "source": "社会学科/民生 / 热点",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5FUmU4Mm9uMWN0a2dqbXdqZEVpSGkwRlp3ZmhuY1ZTcUFtM1g4RndyN1JpU3JBR1pJMjVxdGwzYlJQUElMc2daekdJeVFHVUFQVjhwbGJzTl9fVTRRMlJNVQ?oc=5"
+          }
         }
       ],
       "insufficient": false,
       "tags": [
         "中日关系",
-        "安保政策"
+        "安保政策",
+        "外交"
       ]
     },
     {
-      "topic": "大暴雪特大暴雪来袭，低温雨雪冰冻一级响应启动",
+      "topic": "中央农村工作会议与2026年三农成绩单",
       "category": "社会/民生",
-      "overview": "预报图显示大暴雪、特大暴雪，交通运输部启动低温雨雪冰冻一级防御响应，长三角铁路部分线路列车临时停运，全国冰冻线地图显示华南多地也将体验冰冻模式。",
-      "why": "极端天气直接影响春运前出行、电力供应与农业生产。",
-      "implication": "交通、能源保供与民生保障压力上升，相关地区需防范冻雨危害；灾害损失规模现有材料不足，需核验。",
-      "next": "关注气象预警升级、铁路停运范围及电力保供情况。",
+      "overview": "中央农村工作会议召开，多平台以图解、微视频形式解读“2027年三农工作怎么干”；同时公布2026年全国粮食产量14447亿斤，三农成绩单出炉。",
+      "why": "三农工作部署关系粮食安全与乡村振兴，是年度政策定调的重要节点。",
+      "implication": "粮食产量数据为政策评估提供基准，明年工作重点将围绕会议部署展开；具体政策细节需核验原文。",
+      "next": "关注会议公报全文、2027年三农重点任务清单及地方落实举措。",
       "sources": [
         {
-          "title": "大暴雪特大暴雪来了 预报图都紫了",
+          "title": "2027年三农工作怎么干",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=2027%E5%B9%B4%E4%B8%89%E5%86%9C%E5%B7%A5%E4%BD%9C%E6%80%8E%E4%B9%88%E5%B9%B2"
+        },
+        {
+          "title": "中国三农成绩单来了",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A4%A7%E6%9A%B4%E9%9B%AA%E7%89%B9%E5%A4%A7%E6%9A%B4%E9%9B%AA%E6%9D%A5%E4%BA%86+%E9%A2%84%E6%8A%A5%E5%9B%BE%E9%83%BD%E7%B4%AB%E4%BA%86&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%9B%BD%E4%B8%89%E5%86%9C%E6%88%90%E7%BB%A9%E5%8D%95%E6%9D%A5%E4%BA%86&sa=fyb_news"
         },
         {
-          "title": "交通运输部启动低温雨雪冰冻一级防御响应",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261218A0ADDQ00"
-        },
-        {
-          "title": "受雨雪冰冻天气影响，长三角铁路部分线路列车将临时停运。 记者从中国铁路上海局集团有限公司（以下简称上铁集团）获悉，据中央气象台消息，明日，黄河以南地区大范围雨雪冰冻持续，强降雪主要集中在安徽、湖北、湖南等地。为确保铁路运输和旅客出行安全，铁",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1306201.html"
-        },
-        {
-          "title": "冷冷冷！全国冰冻线地图来了，华南多地也将体验冰冻模式",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261218A0E36C00"
-        },
-        {
-          "title": "各地电力供应平稳有序",
+          "title": "2026年全国粮食产量14447亿斤",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%90%84%E5%9C%B0%E7%94%B5%E5%8A%9B%E4%BE%9B%E5%BA%94%E5%B9%B3%E7%A8%B3%E6%9C%89%E5%BA%8F&rankType=1"
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E7%B2%AE%E9%A3%9F%E4%BA%A7%E9%87%8F14447%E4%BA%BF%E6%96%A4&rankType=1"
+        },
+        {
+          "title": "三张图读懂中央农村工作会议",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7720170047288659497/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720170047288659497%22%2C%22hot_board_impr_id%22%3A%222026121900524418FE595F26A20BB4696D%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%89%E5%BC%A0%E5%9B%BE%E8%AF%BB%E6%87%82%E4%B8%AD%E5%A4%AE%E5%86%9C%E6%9D%91%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%22%7D&rank=&style_id=40132&topic_id=7720170047288659497"
+        },
+        {
+          "title": "微视频｜千里沃野 向“新”而生",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261217A0EKVF00"
+        },
+        {
+          "title": "视频丨“数”说丰收！一组“三农”成绩单请查收",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261217A05NV400"
         }
       ],
       "insufficient": false,
       "tags": [
-        "极端天气",
-        "应急响应"
+        "三农",
+        "粮食安全",
+        "政策"
       ]
     },
     {
-      "topic": "AI模型密集进展与争议：GPT-6.3、DeepSeek、Claude",
-      "category": "科技/AI",
-      "overview": "36氪等报道GPT-6.3交出拉马努金难题完整证明并通过Lean验证、Claude破译生命密码引爆生物学猜想，同时出现“GPT-6.3封神视频被打假”“大模型反复横跳降智”等质疑；DeepSeek语音聊天功能上线，DeepSeek-V4.1-Flash-1214登上Hugging Face模型趋势榜首。",
-      "why": "模型能力跃升与可信度争议并存，直接影响AI产业叙事与投资判断。",
-      "implication": "AI竞争进入“能力宣称—验证打假”并行阶段，落地与验证能力成为分水岭；具体性能结论需核验原始论文与实测。",
-      "next": "关注第三方复现验证、模型评测榜单变化及厂商后续发布。",
+      "topic": "中纪委连打两“虎”",
+      "category": "国际/时政",
+      "overview": "中纪委同日通报查处两名高级别官员，多家平台以“连打两虎”为题报道。",
+      "why": "高级别官员被查反映反腐节奏持续，具有政治信号意义。",
+      "implication": "具体涉案人员与案情现有材料未披露，需核验官方通报原文。",
+      "next": "关注中纪委官方通报细节及后续审查调查进展。",
       "sources": [
         {
-          "title": "150年拉马努金难题大结局，GPT-6.3交出完整证明，Lean验证通过",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4116138670835462"
+          "title": "中纪委连打两“虎”",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E7%BA%AA%E5%A7%94%E8%BF%9E%E6%89%93%E4%B8%A4%E2%80%9C%E8%99%8E%E2%80%9D&sa=fyb_news"
         },
+        {
+          "title": "中纪委连打两“虎”",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7720606975880970778/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720606975880970778%22%2C%22hot_board_impr_id%22%3A%222026121900524418FE595F26A20BB4696D%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E7%BA%AA%E5%A7%94%E8%BF%9E%E6%89%93%E4%B8%A4%E2%80%9C%E8%99%8E%E2%80%9D%22%7D&rank=&style_id=40132&topic_id=7720606975880970778"
+        },
+        {
+          "title": "中纪委连打两虎",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261218A0G28O00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "反腐",
+        "中纪委"
+      ]
+    },
+    {
+      "topic": "AI模型密集发布：GPT-Live-1.2全双工视频、Gemini Helium、Claude生物猜想",
+      "category": "科技/AI",
+      "overview": "OpenAI推出支持全双工视频的GPT-Live-1.2，可同时听、说、看；谷歌发布Gemini Helium称编程成本降20%-30%、输出token减少40%以上；Anthropic的Claude据称挖出数万生物学猜想并愿砸1亿美元验证。",
+      "why": "多模态实时交互与低成本推理是AI竞争的关键方向，直接影响开发者与企业成本结构。",
+      "implication": "AI能力边界向实时视频与科研辅助扩展，但Claude“破译生命密码”等表述需核验原始论文与官方说明。",
+      "next": "关注模型实测表现、API定价与开发者采用情况。",
+      "sources": [
         {
           "title": "刚刚，Claude破译生命密码，神秘Model 7引爆270个生物学猜想",
           "source": "36氪人气榜",
           "url": "https://www.36kr.com/p/4116931138767109"
         },
         {
-          "title": "GPT-6.3 封神视频被打假：AI 圈最厉害的技术是剪辑",
-          "source": "掘金文章榜",
-          "url": "https://juejin.cn/post/7720228514255011859"
-        },
-        {
-          "title": "刚封神就降智，大模型为什么总在反复横跳？",
+          "title": "Dario Amodei亲笔信：Claude挖出数万生物猜想，愿砸1亿美元验证",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4116903894845443"
+          "url": "https://www.36kr.com/p/4116931555084289"
         },
         {
-          "title": "可以给“大肥鱼”打电话了，DeepSeek 语音聊天功能上线",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1043783.htm"
+          "title": "谷歌新AI模型登场：编程成本降20%-30%。 谷歌推出Gemini Helium AI模型，能够降低编码成本。谷歌称，该模型可将部分编程任务成本降低20%至30%，处理编码任务的速度最高达到上一代日常使用模型Gemini Hydrogen",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1306283.html",
+          "original": {
+            "title": "Gemini Helium",
+            "source": "自然学科/计算机 / 互联网 / 软件",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+          }
         },
         {
-          "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "source": "Hugging Face 模型趋势",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+          "title": "OpenAI推出语音模型GPT-Live-1.2，原生支持全双工视频，可同时听、说、看，现已在ChatGPT和API中上线。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1306282.html",
+          "original": {
+            "title": "OpenAI：推出具备全双工视频能力的GPT‑LIVE‑1.2",
+            "source": "社会学科/宏观 / 市场",
+            "url": "https://wallstreetcn.com/articles/3788467"
+          }
+        },
+        {
+          "title": "谷歌发布面向大规模工作负载和复杂任务的 Gemini Helium，称其智能评分与 Hydrogen 的最高分持平，而输出 token 数减少了 40% 以上。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1306280.html",
+          "original": {
+            "title": "Gemini Helium",
+            "source": "自然学科/计算机 / 互联网 / 软件",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+          }
+        },
+        {
+          "title": "Introducing GPT-Live-1.2 with full-duplex video",
+          "source": "自然学科/AI / 人工智能",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2"
         }
       ],
       "insufficient": false,
       "tags": [
         "大模型",
-        "AI验证"
+        "多模态",
+        "AI商业化"
       ]
     },
     {
-      "topic": "苹果收紧Apple账户限制：大陆需绑定+86手机号、新增90天换区等待期",
-      "category": "科技/AI",
-      "overview": "苹果收紧Apple账户限制，中国大陆用户需绑定+86手机号，并新增90天换区等待期；另有报道称苹果永久锁定用户账户。",
-      "why": "影响大量中国用户的账号使用、跨区购买与数字服务体验。",
-      "implication": "跨区账号与数字内容获取门槛提高，用户迁移成本上升；政策动因现有材料不足，需核验官方说明。",
-      "next": "关注苹果官方细则、用户申诉案例及对开发者与跨境服务的影响。",
+      "topic": "存储芯片股重挫与内存长期协议违约风险",
+      "category": "财经/市场",
+      "overview": "美股存储芯片股重挫，闪迪、美光大跌超7%，SK海力士跌超5%；同时有消息称内存长期协议面临违约风险，明年5000万部新手机将用二手内存。",
+      "why": "存储芯片是AI与消费电子的基础环节，价格与供应波动会传导至终端成本。",
+      "implication": "若违约风险扩散，可能影响内存供应链稳定性与手机厂商成本；具体违约规模现有材料不足，需核验原文。",
+      "next": "关注存储原厂报价、长期协议履约情况及终端厂商应对方案。",
       "sources": [
         {
-          "title": "苹果收紧 Apple 账户限制：中国大陆需绑定 +86 手机号、新增 90 天换区等待期",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1043734.htm"
+          "title": "明年5000万部新手机用二手内存",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%98%8E%E5%B9%B45000%E4%B8%87%E9%83%A8%E6%96%B0%E6%89%8B%E6%9C%BA%E7%94%A8%E4%BA%8C%E6%89%8B%E5%86%85%E5%AD%98&sa=fyb_news"
         },
         {
-          "title": "Apple permanently locked my wife's account without explanation",
-          "source": "Reddit 讨论 · HN 收录",
-          "url": "https://www.reddit.com/r/DataHoarder/comments/1ylezej/",
+          "title": "内存长期协议面临违约风险",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E5%86%85%E5%AD%98%E9%95%BF%E6%9C%9F%E5%8D%8F%E8%AE%AE%E9%9D%A2%E4%B8%B4%E8%BF%9D%E7%BA%A6%E9%A3%8E%E9%99%A9"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "存储芯片",
+        "供应链",
+        "美股"
+      ]
+    },
+    {
+      "topic": "今冬首个暴雪橙色预警，南方多地暴雪与武汉65年最大降雪",
+      "category": "社会/民生",
+      "overview": "中央气象台发布今冬首个暴雪橙色预警，湖北、湖南、江西、浙江将有暴雪；武汉迎来65年来同期最大降雪，交警提示非必要不出门，长江干线部分航段实施临时交通管制。",
+      "why": "极端降雪影响交通、电力与民生保供，涉及多省大面积区域。",
+      "implication": "出行与物流受阻风险上升，需关注稳产保供措施；具体受灾数据需核验原文。",
+      "next": "关注预警升级或解除、交通管制范围及民生保供进展。",
+      "sources": [
+        {
+          "title": "南方冷得入心入肺",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%8D%97%E6%96%B9%E5%86%B7%E5%BE%97%E5%85%A5%E5%BF%83%E5%85%A5%E8%82%BA&sa=fyb_news"
+        },
+        {
+          "title": "中央气象台发布今冬首个暴雪橙色预警，湖北、湖南、江西、浙江将有暴雪，目前情况如何？你那里雪大吗？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117215231445427970"
+        },
+        {
+          "title": "武汉迎来 65 年来同期最大降雪，为何这场雪下得如此之大？你那里雪有多厚？出行还顺利吗？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116085636402902820"
+        },
+        {
+          "title": "特大暴雪来了",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E7%89%B9%E5%A4%A7%E6%9A%B4%E9%9B%AA%E6%9D%A5%E4%BA%86"
+        },
+        {
+          "title": "武汉交警提示：非必要不出门",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7720640268008951334/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720640268008951334%22%2C%22hot_board_impr_id%22%3A%222026121900524418FE595F26A20BB4696D%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%AD%A6%E6%B1%89%E4%BA%A4%E8%AD%A6%E6%8F%90%E7%A4%BA%EF%BC%9A%E9%9D%9E%E5%BF%85%E8%A6%81%E4%B8%8D%E5%87%BA%E9%97%A8%22%7D&rank=&style_id=40132&topic_id=7720640268008951334"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "暴雪",
+        "气象预警",
+        "交通"
+      ]
+    },
+    {
+      "topic": "美国芯片出口表态与英伟达股价波动",
+      "category": "财经/市场",
+      "overview": "贝森特称未来比H200更先进芯片或卖给中国，英伟达涨近12%，大空头伯里已买英伟达看涨期权；另有报道称美国为何突然愿意卖芯片给中国。",
+      "why": "芯片出口政策变化直接影响AI算力供应与相关企业估值。",
+      "implication": "市场对政策转向预期升温，但政策落地条件与范围现有材料不足，需核验原文。",
+      "next": "关注美方正式政策文件、英伟达对华销售许可及市场反应。",
+      "sources": [
+        {
+          "title": "贝森特称：未来比 H200 更先进芯片或卖给中国，英伟达涨近 12%，大空头伯里已买英伟达看涨期权，怎么看？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117197249088452464"
+        },
+        {
+          "title": "美国为何突然愿意卖芯片给中国",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7720143921174938121/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720143921174938121%22%2C%22hot_board_impr_id%22%3A%222026121900524418FE595F26A20BB4696D%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BE%8E%E5%9B%BD%E4%B8%BA%E4%BD%95%E7%AA%81%E7%84%B6%E6%84%BF%E6%84%8F%E5%8D%96%E8%8A%AF%E7%89%87%E7%BB%99%E4%B8%AD%E5%9B%BD%22%7D&rank=&style_id=40132&topic_id=7720143921174938121"
+        },
+        {
+          "title": "nvidia share price outlook 2031",
+          "source": "谷歌趋势",
+          "url": "https://trends.google.com/trends/explore?date=now%201-d&geo=US&q=nvidia%20share%20price%20outlook%202031",
           "original": {
-            "title": "GTA 6 Exploit Lets You Permanently Register a Tank, Or Any Other Restricted Vehicle of Your Choice - IGN",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPZFQ5NnppNFFqalFrQ2U5QVIwcW9FTUJ1Ul9VaGU2QUhUQWc4N05EejBJaXlZQTVTMzI0YjZWMFRMSlJyWkdSYURZOXcxeTNQUzVpYzlJV2lDTjJ0LWtZUXZEbm1wS0Q3Ukh2cmVNb18zb0xOR2czQkRXcVQ5ZWhxWS1NaW5hZWJWTkFnVA?oc=5"
+            "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+            "source": "自然学科/AI / 人工智能",
+            "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts"
           }
         }
       ],
       "insufficient": false,
       "tags": [
-        "苹果",
-        "账号政策"
+        "芯片出口",
+        "英伟达",
+        "中美科技"
       ]
     },
     {
-      "topic": "TikTok回应欧盟19.1亿欧元罚款并将上诉",
-      "category": "财经/市场",
-      "overview": "TikTok回应欧盟委员会19.1亿欧元罚款并表示将上诉，极客公园报道称欧盟重罚137亿元。",
-      "why": "这是大型平台与欧盟监管博弈的标志性事件，涉及数据合规与跨境经营成本。",
-      "implication": "全球平台监管趋严，合规成本与法律诉讼周期将拉长；罚款具体依据需核验欧盟决定原文。",
-      "next": "关注上诉进展、欧盟后续监管动作及其他平台是否面临类似处罚。",
+      "topic": "ISC 2027主办方移除中国大陆高校入围队伍",
+      "category": "科技/AI",
+      "overview": "知乎热榜讨论ISC 2027（国际超算竞赛）主办方静默移除所有入围的中国大陆高校队伍。",
+      "why": "国际学术竞赛中的队伍资格变动涉及科研交流与公平性问题。",
+      "implication": "可能影响相关高校参赛与后续国际赛事参与；主办方动机与规则依据现有材料不足，需核验原文。",
+      "next": "关注主办方声明、高校回应及赛事规则说明。",
       "sources": [
         {
-          "title": "8点1氪丨2027年2月1日起，机器人将有“身份证”；泡泡玛特星星人成羊年春晚吉祥物；TikTok回应欧盟委员会罚款19.1亿欧元",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4116971585914889"
-        },
-        {
-          "title": "欧盟重罚 137 亿元，TikTok 将上诉；苹果收紧 Apple 腾势 Z 刷新纽北量产电车纪录；硅谷打工人建避难所防「AI 末日」",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375591"
-        },
-        {
-          "title": "8点1氪丨2027年2月1日起，机器人将有“身份证”；泡泡玛特星星人成羊年春晚吉祥物；TikTok回应欧盟委员会罚款19.1亿欧元",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4116971585914889"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "平台监管",
-        "欧盟"
-      ]
-    },
-    {
-      "topic": "青年失业率降至16.7%，连续三个月下降",
-      "category": "财经/市场",
-      "overview": "国家统计局数据显示，11月全国城镇不包含在校生16-24岁劳动力失业率为16.7%，连续三个月下降。",
-      "why": "青年就业是宏观政策与民生稳定的核心观察指标。",
-      "implication": "就业压力边际缓解，但绝对水平仍高；结构性成因与可持续性现有材料不足，需核验统计口径与分项数据。",
-      "next": "关注后续月度数据、稳就业政策及高校毕业生就业情况。",
-      "sources": [
-        {
-          "title": "国家统计局：11月全国城镇不包含在校生16-24岁劳动力失业率为16.7%，连续三个月下降",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34723182"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "就业",
-        "宏观数据"
-      ]
-    },
-    {
-      "topic": "跨境ETF高溢价与黄金大跌，市场波动加剧",
-      "category": "财经/市场",
-      "overview": "跨境ETF涨幅霸榜，最高溢价达34%，14家连发公告、停牌成日常；同时现货黄金日内跌50美元报3644.44美元/盎司，头条热议“黄金能抄底了吗”。",
-      "why": "高溢价与贵金属急跌反映资金拥挤与风险偏好快速切换。",
-      "implication": "追高跨境ETF面临溢价回落风险，黄金短期波动加大；具体资金流向与成因需核验交易所与机构数据。",
-      "next": "关注溢价率变化、停牌公告及美联储与美元走势。",
-      "sources": [
-        {
-          "title": "跨境ETF涨幅霸榜，最高溢价34%，14家连发公告，停牌已成日常。 ①12月18日，纳指生物科技ETF汇添富涨3.69%领涨，一批纳斯达克、生物科技等跨境ETF涨幅居前；②16只跨境ETF溢价率超10%，纳指科技ETF景顺溢价率达33.63",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1306202.html"
-        },
-        {
-          "title": "金价一天跌掉50美元。 现货黄金日内跌50美元，现报3644.44美元/盎司，跌幅1.35%。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1306210.html"
-        },
-        {
-          "title": "黄金能抄底了吗",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720488331804429850/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720488331804429850%22%2C%22hot_board_impr_id%22%3A%222026121818425748A4B786A269C399A229%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%BB%84%E9%87%91%E8%83%BD%E6%8A%84%E5%BA%95%E4%BA%86%E5%90%97%22%7D&rank=&style_id=40132&topic_id=7720488331804429850"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "ETF",
-        "黄金"
-      ]
-    },
-    {
-      "topic": "西南交大女生泼热饮事件与隐私保护争议",
-      "category": "社会/民生",
-      "overview": "西南交大女生与库迪店员起争执后将热饮泼向店员面部，事后已道歉；校方呼吁保护涉事人员隐私，事件在知乎、贴吧持续发酵。",
-      "why": "事件涉及公共场所冲突、校园管理与网络暴力边界。",
-      "implication": "舆论对当事人隐私与追责尺度的讨论升温；责任认定与处理结果需核验官方通报。",
-      "next": "关注校方与警方后续处理、隐私保护措施及网络讨论走向。",
-      "sources": [
-        {
-          "title": "西南交大女生与库迪店员起争执，将热饮泼向店员面部，事后已道歉，怎么一步步发展到这一步的？本可怎样避免？",
+          "title": "如何看待 ISC 2027（国际超算竞赛）主办方静默移除所有入围的中国大陆高校队伍？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2117219070928015648"
-        },
-        {
-          "title": "西南交大呼吁保护涉事人员隐私",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E8%A5%BF%E5%8D%97%E4%BA%A4%E5%A4%A7%E5%91%BC%E5%90%81%E4%BF%9D%E6%8A%A4%E6%B6%89%E4%BA%8B%E4%BA%BA%E5%91%98%E9%9A%90%E7%A7%81&sa=fyb_news"
-        },
-        {
-          "title": "西南交大女生向店员泼热咖啡",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28375057&topic_name=%E8%A5%BF%E5%8D%97%E4%BA%A4%E5%A4%A7%E5%A5%B3%E7%94%9F%E5%90%91%E5%BA%97%E5%91%98%E6%B3%BC%E7%83%AD%E5%92%96%E5%95%A1"
+          "url": "https://www.zhihu.com/question/2116569673982657921"
         }
       ],
       "insufficient": false,
       "tags": [
-        "校园事件",
-        "隐私"
+        "超算竞赛",
+        "国际交流"
       ]
     },
     {
-      "topic": "消防员朱铭骏高位截瘫13年后去世",
-      "category": "社会/民生",
-      "overview": "高位截瘫13年的消防员朱铭骏去世，相关话题登上微博、百度、快手多个榜单。",
-      "why": "其经历长期受到公众关注，具有较强社会情感共鸣。",
-      "implication": "公众对伤残消防员保障与康复支持的讨论可能升温；具体保障政策细节现有材料不足，需核验。",
-      "next": "关注官方悼念与相关群体保障政策动向。",
+      "topic": "安卓版微信被曝安全漏洞，腾讯全量修复",
+      "category": "科技/AI",
+      "overview": "知乎热榜讨论安卓版微信被攻破，只需发送好友申请、无需同意即可执行恶意代码，腾讯已实现全量修复。",
+      "why": "即时通讯应用的安全漏洞涉及海量用户，修复时效与影响范围受关注。",
+      "implication": "漏洞细节与修复方式需核验腾讯官方说明；用户应关注版本更新。",
+      "next": "关注腾讯安全公告、漏洞技术细节披露及是否发现实际利用。",
       "sources": [
         {
-          "title": "高位截瘫13年后消防员朱铭骏去世",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E9%AB%98%E4%BD%8D%E6%88%AA%E7%98%AB13%E5%B9%B4%E5%90%8E%E6%B6%88%E9%98%B2%E5%91%98%E6%9C%B1%E9%93%AD%E9%AA%8F%E5%8E%BB%E4%B8%96"
-        },
-        {
-          "title": "消防员朱铭骏高位截瘫13年后去世",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%B6%88%E9%98%B2%E5%91%98%E6%9C%B1%E9%93%AD%E9%AA%8F%E9%AB%98%E4%BD%8D%E6%88%AA%E7%98%AB13%E5%B9%B4%E5%90%8E%E5%8E%BB%E4%B8%96&sa=fyb_news"
-        },
-        {
-          "title": "高位截瘫消防员朱铭骏去世",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%AB%98%E4%BD%8D%E6%88%AA%E7%98%AB%E6%B6%88%E9%98%B2%E5%91%98%E6%9C%B1%E9%93%AD%E9%AA%8F%E5%8E%BB%E4%B8%96&rankType=1"
+          "title": "如何看安卓版微信被攻破，只需发送好友申请，无需同意即可执行恶意代码，腾讯是如何实现全量修复的？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117254855265993985"
         }
       ],
       "insufficient": false,
       "tags": [
-        "人物",
-        "公共关怀"
+        "网络安全",
+        "微信",
+        "漏洞修复"
       ]
     },
     {
-      "topic": "春晚吉祥物“星星人”官宣，周边被炒至388元",
+      "topic": "《复仇者联盟5》上映首日退票率16%，口碑与票房预期分化",
       "category": "文娱/体育",
-      "overview": "春晚官宣吉祥物“星星人”，相关周边被炒到388元；泡泡玛特星星人成羊年春晚吉祥物，王一博、芒果跨年阵容等文娱话题同步上榜。",
-      "why": "春晚IP与潮玩联动反映文娱消费热度与二级市场炒作现象。",
-      "implication": "IP衍生品溢价与黄牛炒作可能引发监管与消费者权益讨论；具体销售与定价机制需核验官方信息。",
-      "next": "关注官方补货与限购措施、跨年晚会阵容公布及衍生品市场走势。",
+      "overview": "《复仇者联盟5》上映首日国内上百万人退票，大盘退票率16%；豆瓣评分低于“牛来”，贴吧讨论票房预期崩盘；同时有观众认为影片并不难看，观感差异引发讨论。",
+      "why": "高退票率反映观众预期与实际体验的落差，对院线与IP运营有参考意义。",
+      "implication": "退票率在院线中属何种水平需核验行业数据；口碑分化可能影响后续排片与票房走势。",
+      "next": "关注后续票房走势、退票率统计口径及片方回应。",
       "sources": [
         {
-          "title": "春晚官宣吉祥物 星星人被炒到388元",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%98%A5%E6%99%9A%E5%AE%98%E5%AE%A3%E5%90%89%E7%A5%A5%E7%89%A9+%E6%98%9F%E6%98%9F%E4%BA%BA%E8%A2%AB%E7%82%92%E5%88%B0388%E5%85%83&sa=fyb_news"
+          "title": "刚看完《复仇者联盟 5》，我觉得并不难看，为什么网上口碑普遍偏差？观感差异来自哪里？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116505117650449030"
         },
         {
-          "title": "春晚官宣吉祥物 星星人被炒到388元",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720226879085347355/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720226879085347355%22%2C%22hot_board_impr_id%22%3A%222026121818425748A4B786A269C399A229%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%98%A5%E6%99%9A%E5%AE%98%E5%AE%A3%E5%90%89%E7%A5%A5%E7%89%A9+%E6%98%9F%E6%98%9F%E4%BA%BA%E8%A2%AB%E7%82%92%E5%88%B0388%E5%85%83%22%7D&rank=&style_id=40132&topic_id=7720226879085347355"
+          "title": "如何评价《复仇者联盟 5》上映首日，国内上百万人退票，大盘退票率 16%？这个比例在院线里属于什么水平？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117004599957767852"
         },
         {
-          "title": "8点1氪丨2027年2月1日起，机器人将有“身份证”；泡泡玛特星星人成羊年春晚吉祥物；TikTok回应欧盟委员会罚款19.1亿欧元",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4116971585914889"
+          "title": "复联5豆瓣评分低于牛来",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28375030&topic_name=%E5%A4%8D%E8%81%945%E8%B1%86%E7%93%A3%E8%AF%84%E5%88%86%E4%BD%8E%E4%BA%8E%E7%89%9B%E6%9D%A5"
         },
         {
-          "title": "芒果跨年官宣了一半cp",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E8%8A%92%E6%9E%9C%E8%B7%A8%E5%B9%B4%E5%AE%98%E5%AE%A3%E4%BA%86%E4%B8%80%E5%8D%8Acp"
+          "title": "复联5票房预期已崩盘",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28375001&topic_name=%E5%A4%8D%E8%81%945%E7%A5%A8%E6%88%BF%E9%A2%84%E6%9C%9F%E5%B7%B2%E5%B4%A9%E7%9B%98"
         },
         {
-          "title": "王一博 春晚",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%8E%8B%E4%B8%80%E5%8D%9A%20%E6%98%A5%E6%99%9A"
+          "title": "復仇者聯盟：末日崛起",
+          "source": "中文维基百科热读",
+          "url": "https://zh.wikipedia.org/wiki/%E5%BE%A9%E4%BB%87%E8%80%85%E8%81%AF%E7%9B%9F%EF%BC%9A%E6%9C%AB%E6%97%A5%E5%B4%9B%E8%B5%B7"
         }
       ],
       "insufficient": false,
       "tags": [
-        "春晚",
-        "IP消费"
+        "电影",
+        "票房",
+        "退票率"
+      ]
+    },
+    {
+      "topic": "2027考研启幕与退役士兵免试读本科政策",
+      "category": "社会/民生",
+      "overview": "2027年考研今日正式启幕，教育部提醒考生诚信考试；多省发布退役士兵可免试读本科通知，涉及山东、广东、四川、福建等。",
+      "why": "考研与升学政策关系大量考生与退役士兵的教育路径。",
+      "implication": "免试读本科政策扩大退役士兵升学通道，具体资格条件需核验各省通知原文。",
+      "next": "关注各省报名细则、考试组织情况及政策执行反馈。",
+      "sources": [
+        {
+          "title": "2027考研今日正式启幕",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=2027%E8%80%83%E7%A0%94%E4%BB%8A%E6%97%A5%E6%AD%A3%E5%BC%8F%E5%90%AF%E5%B9%95&rankType=1"
+        },
+        {
+          "title": "2027考研加油",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=2027%E8%80%83%E7%A0%94%E5%8A%A0%E6%B2%B9&rankType=1",
+          "original": {
+            "title": "2027研考准备就绪！教育部提醒广大考生诚信考试",
+            "source": "社会学科/民生 / 热点",
+            "url": "https://www.chinanews.com.cn/edu/2026/12-18/10750776.shtml"
+          }
+        },
+        {
+          "title": "退役士兵可免试读本科！多省发布最新通知",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261218A0C8TR00"
+        },
+        {
+          "title": "退役士兵可免试读本科，山东、广东、四川、福建等发布通知",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34729414"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "考研",
+        "教育政策",
+        "退役士兵"
       ]
     }
   ],
-  "date": "2026-12-18",
-  "updatedAt": "2026-12-18T10:43:53.836Z",
-  "fingerprint": "64b69c3580275ef4",
+  "date": "2026-12-19",
+  "updatedAt": "2026-12-18T16:53:45.057Z",
+  "fingerprint": "a61963d2c7a95a85",
   "stale": false
 }

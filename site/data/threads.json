@@ -1,11 +1,11 @@
 {
-  "summary": "本月总榜围绕宏观政策定调、AI模型与安全争议、英伟达与芯片管制、中美元首G20会晤、甘肃会宁地震、纽约华人遇害案、珠海航展与国防议题、塞尔维亚军工厂爆炸等主线展开，多条线索跨日持续发酵。",
+  "summary": "本月总榜由四条主线贯穿：中央经济工作会议定调2027年经济与财政、消费、养老金政策；习近平赴美出席G20并实现中美元首会晤、芯片合作松动；AI模型密集发布与安全争议（GPT-6.3 Astra、DeepSeek V4.1、加密算法漏洞）；甘肃会宁地震、沈海高速隧道火灾等重大突发事件。另有纽约华人厨师遇害案、珠海航展、冬季暴雪等持续发酵。",
   "threads": [
     {
-      "title": "中央经济工作会议与2027年宏观政策定调",
+      "title": "中央经济工作会议定调2027年经济与政策落地",
       "category": "财经/市场",
       "importance": 92,
-      "development": "从12月7日中央政治局会议定调明年经济与货币政策起步，经12月11日国常会部署落实、12月13日中央经济工作会议释放政策信号，逐步延伸至12月14日消费税调整、养老金提高及12月15日11月经济数据与住房消费组合拳，形成完整的政策落地链条。",
+      "development": "12月初中央政治局会议率先定调明年经济与货币政策，随后中央经济工作会议召开，财政部、国常会密集部署落实，政策信号从稳房稳股扩展到更加积极有效的财政政策、提高养老金、调整消费税征收环节等具体举措。",
       "events": [
         {
           "date": "2026-12-07",
@@ -20,33 +20,33 @@
           "topic": "中央经济工作会议后政策密集落地：国常会部署、明年经济工作定调"
         },
         {
+          "date": "2026-12-12",
+          "topic": "2027年经济定调与对外开放新提法"
+        },
+        {
           "date": "2026-12-13",
           "topic": "中央经济工作会议与明年政策定调"
         },
         {
           "date": "2026-12-14",
-          "topic": "明年起调整部分消费税征收环节、税目、税率"
-        },
-        {
-          "date": "2026-12-15",
-          "topic": "11月经济运行总体平稳，中央经济工作会议解读与消费、住房政策组合拳"
+          "topic": "明年起调整部分消费税征收环节、税目、税率；财政部：明年适当提高养老金"
         }
       ],
       "sources": [
         {
-          "title": "高市早苗在G20上告了三状没人理",
+          "title": "大暴雪特大暴雪来了 预报图都紫了",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E5%9C%A8G20%E4%B8%8A%E5%91%8A%E4%BA%86%E4%B8%89%E7%8A%B6%E6%B2%A1%E4%BA%BA%E7%90%86&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%A4%A7%E6%9A%B4%E9%9B%AA%E7%89%B9%E5%A4%A7%E6%9A%B4%E9%9B%AA%E6%9D%A5%E4%BA%86+%E9%A2%84%E6%8A%A5%E5%9B%BE%E9%83%BD%E7%B4%AB%E4%BA%86&sa=fyb_news"
         },
         {
-          "title": "视频画报丨习近平主席的G20峰会时间",
+          "title": "冷冷冷！全国冰冻线地图来了，华南多地也将体验冰冻模式",
           "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261217A0BMO500"
+          "url": "https://view.inews.qq.com/a/20261218A0E36C00"
         },
         {
-          "title": "高市在G20告了中国三状被无视",
+          "title": "高市被批将日本变成能发动战争国家",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720192197462658586/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720192197462658586%22%2C%22hot_board_impr_id%22%3A%2220261217190906B5079458BE47D16B6DA2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%AB%98%E5%B8%82%E5%9C%A8G20%E5%91%8A%E4%BA%86%E4%B8%AD%E5%9B%BD%E4%B8%89%E7%8A%B6%E8%A2%AB%E6%97%A0%E8%A7%86%22%7D&rank=&style_id=40132&topic_id=7720192197462658586"
+          "url": "https://www.toutiao.com/trending/7719783222398209599/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719783222398209599%22%2C%22hot_board_impr_id%22%3A%222026121818425748A4B786A269C399A229%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%AB%98%E5%B8%82%E8%A2%AB%E6%89%B9%E5%B0%86%E6%97%A5%E6%9C%AC%E5%8F%98%E6%88%90%E8%83%BD%E5%8F%91%E5%8A%A8%E6%88%98%E4%BA%89%E5%9B%BD%E5%AE%B6%22%7D&rank=&style_id=40132&topic_id=7719783222398209599"
         },
         {
           "title": "荣梓杉被刑拘",
@@ -57,120 +57,10 @@
       "insufficient": false
     },
     {
-      "title": "AI模型密集发布与安全争议",
-      "category": "科技/AI",
-      "importance": 90,
-      "development": "12月5日DeepSeek发布开源AI风险管控文件、谷歌淘汰P-256 CA证书引发加密漏洞猜测，12月6日OpenAI与Anthropic联合声明称新模型发现加密算法重大缺陷，随后12月7日被曝叫停密码学研究并撤回模型；12月12日起GPT-6.3 Astra发布、12月14日DeepSeek V4.1-Flash-1214开源权重，12月15-16日ChatGPT Skydive与GPT-6.3 Astra同日竞争，形成安全争议与模型竞赛交织的持续主线。",
-      "events": [
-        {
-          "date": "2026-12-05",
-          "topic": "DeepSeek发布开源AI风险管控文件"
-        },
-        {
-          "date": "2026-12-06",
-          "topic": "OpenAI与Anthropic联合声明：新模型发现互联网加密算法重大缺陷"
-        },
-        {
-          "date": "2026-12-07",
-          "topic": "AI巨头被曝叫停密码学研究并撤回模型"
-        },
-        {
-          "date": "2026-12-12",
-          "topic": "GPT-6.3 Astra发布，AI模型竞争再升级"
-        },
-        {
-          "date": "2026-12-14",
-          "topic": "DeepSeek V4.1-Flash-1214发布并开源权重"
-        },
-        {
-          "date": "2026-12-16",
-          "topic": "DeepSeek V4.1-Flash与GPT-6.3 Astra同日发布"
-        }
-      ],
-      "sources": [
-        {
-          "title": "警方通报演员荣梓杉案，已将犯罪嫌疑人荣某某、周某某抓获并依法予以刑事拘留，有哪些信息值得关注？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2116969192071107224"
-        },
-        {
-          "title": "ChatGPT正式上线重大改版，Chat与Work合二为一",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4113327277999622"
-        },
-        {
-          "title": "刚刚，GPT-6.3 Astra 深夜掀桌！审美在线、额度爆涨，网友：该叫 GPT-7",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4108553687549700"
-        },
-        {
-          "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
-          "source": "Hacker News",
-          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
-        }
-      ],
-      "insufficient": false
-    },
-    {
-      "title": "英伟达与黄仁勋风波及对华芯片管制",
-      "category": "科技/AI",
-      "importance": 88,
-      "development": "12月4日黄仁勋听证会风波与美议员施压英伟达登上热榜，12月10日英伟达将黄仁勋年薪降至1美元，12月11日黄仁勋承诺收紧AI芯片管控并调整AI硬件供应模式；12月16日英伟达暂停对华出货合规芯片，12月17日特朗普称美国愿向中国出口更多芯片、双方同意芯片领域合作，同期英伟达股价腰斩、市值蒸发2.9万亿美元。",
-      "events": [
-        {
-          "date": "2026-12-04",
-          "topic": "黄仁勋听证会风波与美议员施压英伟达"
-        },
-        {
-          "date": "2026-12-10",
-          "topic": "英伟达将黄仁勋年薪降至1美元"
-        },
-        {
-          "date": "2026-12-11",
-          "topic": "黄仁勋承诺收紧AI芯片管控，外交部回应；英伟达调整AI硬件供应模式"
-        },
-        {
-          "date": "2026-12-16",
-          "topic": "英伟达暂停对华出货合规芯片"
-        },
-        {
-          "date": "2026-12-17",
-          "topic": "特朗普称美国愿向中国出口更多芯片，双方同意在芯片领域合作"
-        },
-        {
-          "date": "2026-12-17",
-          "topic": "英伟达股价较历史高点腰斩，市值蒸发 2.9 万亿美元"
-        }
-      ],
-      "sources": [
-        {
-          "title": "荣梓杉被刑拘",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98"
-        },
-        {
-          "title": "高市早苗在G20上告了三状没人理",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E5%9C%A8G20%E4%B8%8A%E5%91%8A%E4%BA%86%E4%B8%89%E7%8A%B6%E6%B2%A1%E4%BA%BA%E7%90%86&sa=fyb_news"
-        },
-        {
-          "title": "警方通报演员荣梓杉案，已将犯罪嫌疑人荣某某、周某某抓获并依法予以刑事拘留，有哪些信息值得关注？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2116969192071107224"
-        },
-        {
-          "title": "特朗普称支持放松对华芯片管制：即便美国不卖，中国也能造好芯片",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1043365.htm"
-        }
-      ],
-      "insufficient": false
-    },
-    {
-      "title": "中美元首G20峰会与外交互动",
+      "title": "习近平赴美出席G20峰会与中美元首会晤",
       "category": "国际/时政",
-      "importance": 86,
-      "development": "12月11日习近平将赴美出席G20峰会消息传出，12月13日离京赴美，12月14日抵达迈阿密出席第一阶段会议，12月15日会见多国领导人并抵达海湖庄园受特朗普夫妇迎接，12月16日中美元首会晤达成重要共识，12月17日峰会结束回京并涉及高市早苗“告状”未获回应等周边议题。",
+      "importance": 90,
+      "development": "从12月11日预告习近平将赴美出席G20，到13日离京、14日抵达迈阿密并出席第一阶段会议，15日会见多国领导人并赴海湖庄园，16日与特朗普举行年内第四次面对面会晤达成重要共识，随后特朗普表态愿向中国出口更多芯片，双方同意在芯片领域合作。",
       "events": [
         {
           "date": "2026-12-11",
@@ -194,24 +84,19 @@
         },
         {
           "date": "2026-12-17",
-          "topic": "G20 峰会：中国发出强音，高市早苗“告状”未获回应"
+          "topic": "特朗普称美国愿向中国出口更多芯片，双方同意在芯片领域合作"
         }
       ],
       "sources": [
         {
-          "title": "高市早苗在G20上告了三状没人理",
+          "title": "大暴雪特大暴雪来了 预报图都紫了",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E5%9C%A8G20%E4%B8%8A%E5%91%8A%E4%BA%86%E4%B8%89%E7%8A%B6%E6%B2%A1%E4%BA%BA%E7%90%86&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%A4%A7%E6%9A%B4%E9%9B%AA%E7%89%B9%E5%A4%A7%E6%9A%B4%E9%9B%AA%E6%9D%A5%E4%BA%86+%E9%A2%84%E6%8A%A5%E5%9B%BE%E9%83%BD%E7%B4%AB%E4%BA%86&sa=fyb_news"
         },
         {
-          "title": "菲律宾副总统莎拉被弹劾",
+          "title": "各地电力供应平稳有序",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%8F%B2%E5%BE%8B%E5%AE%BE%E5%89%AF%E6%80%BB%E7%BB%9F%E8%8E%8E%E6%8B%89%E8%A2%AB%E5%BC%B9%E5%8A%BE&rankType=1",
-          "original": {
-            "title": "菲律宾副总统莎拉被弹劾 不得继续担任公职 - 新华网",
-            "source": "社会学科/时政 / 要闻",
-            "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5mZk1XTy15Z00xeTlYUFlsc0JzUFJXVzdpNXp1WTdiSTRhVzhNUkNGNTROZzJVUFRhTmJ0RHl0MERkZGg1WndGamtXSFNHMXhJTFdGMnFKczlXbzU5SEd6cTRHUl9NeVRzRXRteC1DUG1pdGhORFAw?oc=5"
-          }
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%90%84%E5%9C%B0%E7%94%B5%E5%8A%9B%E4%BE%9B%E5%BA%94%E5%B9%B3%E7%A8%B3%E6%9C%89%E5%BA%8F&rankType=1"
         },
         {
           "title": "荣梓杉被刑拘",
@@ -219,9 +104,64 @@
           "url": "https://s.weibo.com/weibo?q=%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98"
         },
         {
-          "title": "高市在G20告了中国三状被无视",
+          "title": "高市被批将日本变成能发动战争国家",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720192197462658586/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720192197462658586%22%2C%22hot_board_impr_id%22%3A%2220261217190906B5079458BE47D16B6DA2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%AB%98%E5%B8%82%E5%9C%A8G20%E5%91%8A%E4%BA%86%E4%B8%AD%E5%9B%BD%E4%B8%89%E7%8A%B6%E8%A2%AB%E6%97%A0%E8%A7%86%22%7D&rank=&style_id=40132&topic_id=7720192197462658586"
+          "url": "https://www.toutiao.com/trending/7719783222398209599/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719783222398209599%22%2C%22hot_board_impr_id%22%3A%222026121818425748A4B786A269C399A229%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%AB%98%E5%B8%82%E8%A2%AB%E6%89%B9%E5%B0%86%E6%97%A5%E6%9C%AC%E5%8F%98%E6%88%90%E8%83%BD%E5%8F%91%E5%8A%A8%E6%88%98%E4%BA%89%E5%9B%BD%E5%AE%B6%22%7D&rank=&style_id=40132&topic_id=7719783222398209599"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "AI大模型密集发布与安全争议",
+      "category": "科技/AI",
+      "importance": 88,
+      "development": "月初DeepSeek发布开源AI风险管控文件、谷歌淘汰P-256证书，OpenAI与Anthropic联合声明称新模型发现加密算法重大缺陷并叫停密码学研究；中旬GPT-6.3 Astra与DeepSeek V4.1-Flash同日发布，AI操控电脑能力引发行业震动，同时AI冲击就业的讨论升温。",
+      "events": [
+        {
+          "date": "2026-12-05",
+          "topic": "DeepSeek发布开源AI风险管控文件；谷歌淘汰P-256 CA证书引AI攻破加密猜测"
+        },
+        {
+          "date": "2026-12-06",
+          "topic": "OpenAI与Anthropic联合声明：新模型发现互联网加密算法重大缺陷"
+        },
+        {
+          "date": "2026-12-07",
+          "topic": "AI巨头被曝叫停密码学研究并撤回模型"
+        },
+        {
+          "date": "2026-12-08",
+          "topic": "AI模型密集突破与安全争议；AI冲击就业与程序员转型讨论"
+        },
+        {
+          "date": "2026-12-12",
+          "topic": "GPT-6.3 Astra发布，AI模型竞争再升级"
+        },
+        {
+          "date": "2026-12-14",
+          "topic": "DeepSeek V4.1-Flash-1214发布并开源权重；GPT-6.3 Astra发布引发行业冲击"
+        }
+      ],
+      "sources": [
+        {
+          "title": "贝森特称：未来比 H200 更先进芯片或卖给中国，英伟达涨近 12%，大空头伯里已买英伟达看涨期权，怎么看？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117197249088452464"
+        },
+        {
+          "title": "DeepSeek V4.1 Flash 新版本发布，跑分不输 M4、K3.1 Pro；贾跃亭宣布放弃造车；Apple 智能正式登陆中国",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375375"
+        },
+        {
+          "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+          "source": "Hacker News",
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+        },
+        {
+          "title": "ChatGPT正式上线重大改版，Chat与Work合二为一",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4113327277999622"
         }
       ],
       "insufficient": false
@@ -229,8 +169,8 @@
     {
       "title": "甘肃白银会宁5.8级地震救援",
       "category": "社会/民生",
-      "importance": 84,
-      "development": "12月14日甘肃白银会宁县发生5.8级地震致62人遇难，习近平作出重要指示，中国地震局启动四级应急响应；12月15日震区全面恢复供电并部署安置点空地立体监测，12月16日持续报道遇难人数与投保、捐款等善后进展。",
+      "importance": 86,
+      "development": "12月14日甘肃白银市会宁县发生5.8级地震，造成62人遇难，习近平作出重要指示，中国地震局启动四级应急响应；15日震区全面恢复供电并部署安置点监测，16日当地此前已为常住人口投保、有00后小伙捐款100万等后续消息持续发酵。",
       "events": [
         {
           "date": "2026-12-14",
@@ -247,24 +187,19 @@
       ],
       "sources": [
         {
-          "title": "高市早苗在G20上告了三状没人理",
+          "title": "大暴雪特大暴雪来了 预报图都紫了",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E5%9C%A8G20%E4%B8%8A%E5%91%8A%E4%BA%86%E4%B8%89%E7%8A%B6%E6%B2%A1%E4%BA%BA%E7%90%86&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%A4%A7%E6%9A%B4%E9%9B%AA%E7%89%B9%E5%A4%A7%E6%9A%B4%E9%9B%AA%E6%9D%A5%E4%BA%86+%E9%A2%84%E6%8A%A5%E5%9B%BE%E9%83%BD%E7%B4%AB%E4%BA%86&sa=fyb_news"
         },
         {
-          "title": "菲律宾副总统莎拉被弹劾",
+          "title": "各地电力供应平稳有序",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%8F%B2%E5%BE%8B%E5%AE%BE%E5%89%AF%E6%80%BB%E7%BB%9F%E8%8E%8E%E6%8B%89%E8%A2%AB%E5%BC%B9%E5%8A%BE&rankType=1",
-          "original": {
-            "title": "菲律宾副总统莎拉被弹劾 不得继续担任公职 - 新华网",
-            "source": "社会学科/时政 / 要闻",
-            "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5mZk1XTy15Z00xeTlYUFlsc0JzUFJXVzdpNXp1WTdiSTRhVzhNUkNGNTROZzJVUFRhTmJ0RHl0MERkZGg1WndGamtXSFNHMXhJTFdGMnFKczlXbzU5SEd6cTRHUl9NeVRzRXRteC1DUG1pdGhORFAw?oc=5"
-          }
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%90%84%E5%9C%B0%E7%94%B5%E5%8A%9B%E4%BE%9B%E5%BA%94%E5%B9%B3%E7%A8%B3%E6%9C%89%E5%BA%8F&rankType=1"
         },
         {
-          "title": "言短意长｜地震前已为会宁常住人口投保，给当地政府点赞",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34704371"
+          "title": "荣梓杉被刑拘",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98"
         },
         {
           "title": "快手被罚4.17亿元",
@@ -283,7 +218,7 @@
       "title": "纽约华人厨师遇害案与在美华人安全议题",
       "category": "社会/民生",
       "importance": 80,
-      "development": "12月5日42岁华人厨师在纽约地铁被未成年人围殴身亡，12月6日案件因量刑表述引发热议、纽约市长回应，12月7日特朗普喊话介入，12月8日梁杰财遇害案震动中美舆论、吴彦祖杨紫琼等发声捐款，12月9日美众院议员集体默哀、捐款超630万美元，讨论延伸至在美华人如何自保。",
+      "development": "12月5日纽约地铁华人厨师被未成年人围殴身亡，6日起量刑争议与纽约市长回应引发热议，8日吴彦祖、杨紫琼等发声捐款、嫌疑人指控升级为谋杀罪，9日美众院议员集体默哀、捐款超630万美元，案件演变为在美华人安全议题。",
       "events": [
         {
           "date": "2026-12-05",
@@ -313,19 +248,58 @@
           "url": "https://s.weibo.com/weibo?q=%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98"
         },
         {
-          "title": "高市早苗在G20上告了三状没人理",
+          "title": "大暴雪特大暴雪来了 预报图都紫了",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E5%9C%A8G20%E4%B8%8A%E5%91%8A%E4%BA%86%E4%B8%89%E7%8A%B6%E6%B2%A1%E4%BA%BA%E7%90%86&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%A4%A7%E6%9A%B4%E9%9B%AA%E7%89%B9%E5%A4%A7%E6%9A%B4%E9%9B%AA%E6%9D%A5%E4%BA%86+%E9%A2%84%E6%8A%A5%E5%9B%BE%E9%83%BD%E7%B4%AB%E4%BA%86&sa=fyb_news"
         },
         {
-          "title": "警方通报演员荣梓杉案，已将犯罪嫌疑人荣某某、周某某抓获并依法予以刑事拘留，有哪些信息值得关注？",
+          "title": "中国外交部：这是日方不可推卸的国际法义务！",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEETO2IS0514EGPO.html"
+        },
+        {
+          "title": "贝森特称：未来比 H200 更先进芯片或卖给中国，英伟达涨近 12%，大空头伯里已买英伟达看涨期权，怎么看？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2116969192071107224"
+          "url": "https://www.zhihu.com/question/2117197249088452464"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "沈海高速隧道火灾致26人死亡",
+      "category": "社会/民生",
+      "importance": 78,
+      "development": "12月5日沈海高速宁德福鼎段隧道内交通事故起火致26人死亡，货车司机被控制、监控曝光；6日事故细节进一步披露，吉坑隧道货车车轮起火引燃编织袋产生浓烟，亲历大巴司机发声、司机逃离现场引发争议。",
+      "events": [
+        {
+          "date": "2026-12-05",
+          "topic": "沈海高速宁德福鼎隧道火灾致26人死亡"
         },
         {
-          "title": "高市在G20告了中国三状被无视",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720192197462658586/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720192197462658586%22%2C%22hot_board_impr_id%22%3A%2220261217190906B5079458BE47D16B6DA2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%AB%98%E5%B8%82%E5%9C%A8G20%E5%91%8A%E4%BA%86%E4%B8%AD%E5%9B%BD%E4%B8%89%E7%8A%B6%E8%A2%AB%E6%97%A0%E8%A7%86%22%7D&rank=&style_id=40132&topic_id=7720192197462658586"
+          "date": "2026-12-06",
+          "topic": "沈海高速吉坑隧道火灾致26人死亡"
+        }
+      ],
+      "sources": [
+        {
+          "title": "荣梓杉被刑拘",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98"
+        },
+        {
+          "title": "大暴雪特大暴雪来了 预报图都紫了",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%A4%A7%E6%9A%B4%E9%9B%AA%E7%89%B9%E5%A4%A7%E6%9A%B4%E9%9B%AA%E6%9D%A5%E4%BA%86+%E9%A2%84%E6%8A%A5%E5%9B%BE%E9%83%BD%E7%B4%AB%E4%BA%86&sa=fyb_news"
+        },
+        {
+          "title": "贝森特称：未来比 H200 更先进芯片或卖给中国，英伟达涨近 12%，大空头伯里已买英伟达看涨期权，怎么看？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117197249088452464"
+        },
+        {
+          "title": "中国外交部：这是日方不可推卸的国际法义务！",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEETO2IS0514EGPO.html"
         }
       ],
       "insufficient": false
@@ -334,7 +308,7 @@
       "title": "珠海航展与国防军事议题",
       "category": "军事/安全",
       "importance": 76,
-      "development": "12月6日珠海航展40国军方代表齐聚、四川舰做好入列准备，12月7日歼10女飞行员纪念与大国重器亮相、C919签下210架订单，12月8日国防部回应涉台涉太空议题，12月9日国防部回应“2027年攻台”说法、国台办同步表态，12月10日歼-35A与无人作战系统密集亮相。",
+      "development": "12月6日起40国军方代表齐聚珠海航展，四川舰做好入列准备；7日歼10女飞行员余旭牺牲十周年纪念、C919签下210架订单；10日歼-35A亮相、无人自主排首秀；同期国防部就2027年攻台说法、涉太空议题连续回应，日本通过新版安保三文件引发中方关注。",
       "events": [
         {
           "date": "2026-12-06",
@@ -355,6 +329,10 @@
         {
           "date": "2026-12-10",
           "topic": "珠海航展新装备密集亮相，歼-35A与无人作战系统受关注"
+        },
+        {
+          "date": "2026-12-18",
+          "topic": "日本通过新版安保三文件，中方与地区国家高度关注"
         }
       ],
       "sources": [
@@ -364,14 +342,9 @@
           "url": "https://s.weibo.com/weibo?q=%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98"
         },
         {
-          "title": "菲律宾副总统莎拉被弹劾",
+          "title": "各地电力供应平稳有序",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%8F%B2%E5%BE%8B%E5%AE%BE%E5%89%AF%E6%80%BB%E7%BB%9F%E8%8E%8E%E6%8B%89%E8%A2%AB%E5%BC%B9%E5%8A%BE&rankType=1",
-          "original": {
-            "title": "菲律宾副总统莎拉被弹劾 不得继续担任公职 - 新华网",
-            "source": "社会学科/时政 / 要闻",
-            "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5mZk1XTy15Z00xeTlYUFlsc0JzUFJXVzdpNXp1WTdiSTRhVzhNUkNGNTROZzJVUFRhTmJ0RHl0MERkZGg1WndGamtXSFNHMXhJTFdGMnFKczlXbzU5SEd6cTRHUl9NeVRzRXRteC1DUG1pdGhORFAw?oc=5"
-          }
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%90%84%E5%9C%B0%E7%94%B5%E5%8A%9B%E4%BE%9B%E5%BA%94%E5%B9%B3%E7%A8%B3%E6%9C%89%E5%BA%8F&rankType=1"
         },
         {
           "title": "荣梓杉被刑拘",
@@ -379,60 +352,55 @@
           "url": "https://search.bilibili.com/all?keyword=%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98"
         },
         {
-          "title": "高市在G20告了中国三状被无视",
+          "title": "高市被批将日本变成能发动战争国家",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720192197462658586/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720192197462658586%22%2C%22hot_board_impr_id%22%3A%2220261217190906B5079458BE47D16B6DA2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%AB%98%E5%B8%82%E5%9C%A8G20%E5%91%8A%E4%BA%86%E4%B8%AD%E5%9B%BD%E4%B8%89%E7%8A%B6%E8%A2%AB%E6%97%A0%E8%A7%86%22%7D&rank=&style_id=40132&topic_id=7720192197462658586"
+          "url": "https://www.toutiao.com/trending/7719783222398209599/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719783222398209599%22%2C%22hot_board_impr_id%22%3A%222026121818425748A4B786A269C399A229%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%AB%98%E5%B8%82%E8%A2%AB%E6%89%B9%E5%B0%86%E6%97%A5%E6%9C%AC%E5%8F%98%E6%88%90%E8%83%BD%E5%8F%91%E5%8A%A8%E6%88%98%E4%BA%89%E5%9B%BD%E5%AE%B6%22%7D&rank=&style_id=40132&topic_id=7719783222398209599"
         }
       ],
       "insufficient": false
     },
     {
-      "title": "塞尔维亚军工厂爆炸与欧洲弹药供应链",
-      "category": "国际/时政",
-      "importance": 70,
-      "development": "12月12日塞尔维亚首都郊区军工厂爆炸致700多人受伤，12月13日报道称超1000人受伤、武契奇称爆炸存疑并宣布全国哀悼三天，事件牵动饮用水化学污染风险与欧洲弹药供应链。",
+      "title": "冬季大范围暴雪冰冻天气与交通电力应对",
+      "category": "社会/民生",
+      "importance": 72,
+      "development": "12月15日冰冻、暴雪、低温三预警齐发，武汉、南京等地大雪，长江下游人船进港避风，西安部分列车晚点；18日中央气象台预报大暴雪、特大暴雪，交通运输部启动低温雨雪冰冻一级防御响应，长三角铁路部分线路列车临时停运。",
       "events": [
         {
-          "date": "2026-12-12",
-          "topic": "塞尔维亚军工厂爆炸致700多人受伤"
+          "date": "2026-12-15",
+          "topic": "冬季大范围暴雪冰冻天气：三预警齐发，多省交通电力受影响"
         },
         {
-          "date": "2026-12-13",
-          "topic": "塞尔维亚军工厂爆炸并全国哀悼"
+          "date": "2026-12-18",
+          "topic": "大暴雪特大暴雪来袭，交通运输部启动一级防御响应"
         }
       ],
       "sources": [
         {
-          "title": "荣梓杉被刑拘",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98"
-        },
-        {
-          "title": "高市早苗在G20上告了三状没人理",
+          "title": "大暴雪特大暴雪来了 预报图都紫了",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E5%9C%A8G20%E4%B8%8A%E5%91%8A%E4%BA%86%E4%B8%89%E7%8A%B6%E6%B2%A1%E4%BA%BA%E7%90%86&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%A4%A7%E6%9A%B4%E9%9B%AA%E7%89%B9%E5%A4%A7%E6%9A%B4%E9%9B%AA%E6%9D%A5%E4%BA%86+%E9%A2%84%E6%8A%A5%E5%9B%BE%E9%83%BD%E7%B4%AB%E4%BA%86&sa=fyb_news"
         },
         {
-          "title": "菲律宾副总统莎拉被弹劾",
+          "title": "各地电力供应平稳有序",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%8F%B2%E5%BE%8B%E5%AE%BE%E5%89%AF%E6%80%BB%E7%BB%9F%E8%8E%8E%E6%8B%89%E8%A2%AB%E5%BC%B9%E5%8A%BE&rankType=1",
-          "original": {
-            "title": "菲律宾副总统莎拉被弹劾 不得继续担任公职 - 新华网",
-            "source": "社会学科/时政 / 要闻",
-            "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5mZk1XTy15Z00xeTlYUFlsc0JzUFJXVzdpNXp1WTdiSTRhVzhNUkNGNTROZzJVUFRhTmJ0RHl0MERkZGg1WndGamtXSFNHMXhJTFdGMnFKczlXbzU5SEd6cTRHUl9NeVRzRXRteC1DUG1pdGhORFAw?oc=5"
-          }
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%90%84%E5%9C%B0%E7%94%B5%E5%8A%9B%E4%BE%9B%E5%BA%94%E5%B9%B3%E7%A8%B3%E6%9C%89%E5%BA%8F&rankType=1"
         },
         {
-          "title": "荣梓杉被刑拘",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98"
+          "title": "高市被批将日本变成能发动战争国家",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7719783222398209599/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719783222398209599%22%2C%22hot_board_impr_id%22%3A%222026121818425748A4B786A269C399A229%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%AB%98%E5%B8%82%E8%A2%AB%E6%89%B9%E5%B0%86%E6%97%A5%E6%9C%AC%E5%8F%98%E6%88%90%E8%83%BD%E5%8F%91%E5%8A%A8%E6%88%98%E4%BA%89%E5%9B%BD%E5%AE%B6%22%7D&rank=&style_id=40132&topic_id=7719783222398209599"
+        },
+        {
+          "title": "冷冷冷！全国冰冻线地图来了，华南多地也将体验冰冻模式",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261218A0E36C00"
         }
       ],
       "insufficient": false
     }
   ],
   "month": "2026-12",
-  "updatedDay": "2026-12-17",
-  "updatedAt": "2026-12-17T17:19:06.147Z",
+  "updatedDay": "2026-12-18",
+  "updatedAt": "2026-12-18T16:54:26.643Z",
   "stale": false
 }
