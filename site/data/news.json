@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T17:18:20.321Z",
+  "updatedAt": "2026-12-18T02:34:32.414Z",
   "categories": [
     {
       "id": "nature",
@@ -11,15 +11,94 @@
           "name": "AI / 人工智能",
           "items": [
             {
-              "title": "儿童搜索引擎内嵌AI，谷歌被罚10亿美元 - 新浪网",
-              "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUDdvV0dYVVpIWjM5d2REeENDYnZDVC1PT0c1VXNnQ1VVVXd3eFlodElNSkJsUDhuT0YySG9kUzBBNUNtSHBmcUx6VXFBTVFVVjhNY19NaFZVN3pvOV9aMzBQTUUxX0MxSE1nOWdWcEhqRkduRXozQ2JoY3lSWnlOUDlTUmpmQTNOSUNra2NkZw?oc=5",
-              "summary": "儿童搜索引擎内嵌AI，谷歌被罚10亿美元 新浪网",
-              "publishedAt": "2026-12-17T16:45:01.000Z",
+              "title": "Mistral AI与英伟达联合推出Mistral 5 Nano和Flash - 东方财富",
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE45MDZLTThhVDZrZERaUkJHMURVVmZIU2wtUzVFcGhxQTNiTy02Yk1uNjVpLWNwa3dLcVhwa3hQWGhjSlRWeTRQLWJQNGc4cl9ud0t5WUFkRllKUkZXVkRpdQ?oc=5",
+              "summary": "Mistral AI与英伟达联合推出Mistral 5 Nano和Flash 东方财富",
+              "publishedAt": "2026-12-18T02:29:31.000Z",
               "source": "谷歌新闻·AI",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "0b5bd14ab1c3"
+              "id": "6f0a58ed3d7e"
+            },
+            {
+              "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+              "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+              "summary": "",
+              "publishedAt": "2026-12-17T22:51:03.000Z",
+              "source": "Hugging Face 博客",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "微调 NVIDIA Nemotron 3.5 Decision，以便在代理中进行模型移交",
+              "id": "59f1bf3e6f68"
+            },
+            {
+              "title": "To adapt an AI model to a small device, keep its training notes concise",
+              "url": "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217",
+              "summary": "AI models tend to write out all their calculations during training, but a new method helps them summarize those calculations, saving memory on hardware with limited computing power.",
+              "publishedAt": "2026-12-17T21:00:00.000Z",
+              "source": "MIT 人工智能",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "要将人工智能模型适配到小型设备上，请保持其训练说明简洁明了",
+              "summaryZh": "人工智能模型在训练过程中往往会写出所有计算，但一种新方法可以帮助它们对这些计算进行总结，从而在计算能力有限的硬件上节省内存。",
+              "id": "4f53b7c642df"
+            },
+            {
+              "title": "Longevity seekers are usually the bad guys. One couple wants to flip the script.",
+              "url": "https://www.technologyreview.com/2026/12/17/1153912/longevity-seekers-bad-guys-flip-the-script/",
+              "summary": "Poor Demi Moore. Or, rather, her middle-aged character in The Substance, who went to desperate, gruesome lengths to recapture the beauty and vitality of her youth. The lead characters of Death Becomes Her met an equally …",
+              "publishedAt": "2026-12-17T18:30:17.000Z",
+              "source": "MIT 科技评论",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "追求长寿的人通常是坏人。一对夫妇想要颠覆这一套路。",
+              "summaryZh": "可怜的黛米·摩尔。或者更确切地说，是她在《阴风(The Substance)》中饰演的中年角色，她不惜采取绝望而可怕的手段来重拾青春的美丽与活力。《移魂女郎》的主角们也遭遇了同样……",
+              "id": "43560fdc0124"
+            },
+            {
+              "title": "Global post-election report",
+              "url": "https://openai.com/index/global-post-election-report",
+              "summary": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
+              "publishedAt": "2026-12-17T17:00:00.000Z",
+              "source": "OpenAI 发布",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "全球选举后报告",
+              "summaryZh": "OpenAI回顾了ChatGPT在2026年如何帮助选民找到可靠信息。该报告介绍了为遏制人工智能滥用和保护选举系统所做的努力。",
+              "id": "7379159793ef"
+            },
+            {
+              "title": "推理成本不到7分钱！36B国产具身模型刷新榜单，现免费开放API",
+              "url": "https://www.qbitai.com/2026/12/517829.html",
+              "summary": "跨本体跨任务零样本泛化",
+              "publishedAt": "2026-12-17T11:50:19.000Z",
+              "source": "量子位",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "117e77df9afb"
+            },
+            {
+              "title": "美国银行业面临AI加持的网络攻击，疑系中国等国家行为体所为 - 华尔街日报中文网",
+              "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNY0tzM0l3cndwR1BJdXcwdnl3S0F2SVJMUkpMdU1aa1ZmVHhIMjFOdnBWMlk3dTg5RGh6T3kzdzhmU2xhd2JjOUw4UHBBVFNrd3NUNndFX2c4XzNHYTh4NmZaNjJmRlBkQVVOVi1VRzBmVS1iY2R6UW03WEtqWEdzWlhxM0hkb2pCa2V2M0NDYWtId01wSEc3MVBqeTVKR3RZZDhrb0VtYkxsQQ?oc=5",
+              "summary": "美国银行业面临AI加持的网络攻击，疑系中国等国家行为体所为 华尔街日报中文网",
+              "publishedAt": "2026-12-18T02:27:00.000Z",
+              "source": "谷歌新闻·AI",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "af4d66947846"
+            },
+            {
+              "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+              "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+              "summary": "",
+              "publishedAt": "2026-12-17T19:24:18.000Z",
+              "source": "Hugging Face 博客",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "为 Molmo 3 的 vLLM 添加分割和无文本指向",
+              "id": "826ff95d406e"
             },
             {
               "title": "The Download: AI’s year in 10 charts and China’s grip on rare earths",
@@ -34,6 +113,16 @@
               "id": "70c82f599921"
             },
             {
+              "title": "还在让AI当打字机？文明奇点照进现实，你的AI也可以自主研究量子物理",
+              "url": "https://www.qbitai.com/2026/12/517821.html",
+              "summary": "24小时AI自主科研系统，完全开源",
+              "publishedAt": "2026-12-17T11:48:44.000Z",
+              "source": "量子位",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "757e7b3e0a7d"
+            },
+            {
               "title": "PerfectTed is making AI everyone’s advantage",
               "url": "https://openai.com/business/customer-stories/perfectted",
               "summary": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
@@ -46,27 +135,6 @@
               "id": "3bf7f4bcfffb"
             },
             {
-              "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-              "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
-              "summary": "",
-              "publishedAt": "2026-12-17T00:00:00.000Z",
-              "source": "Hugging Face 博客",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "绘制人工智能评估生态系统：专业知识、可及性和开放性",
-              "id": "2521eacaea28"
-            },
-            {
-              "title": "李连杰，已经在用Seedance 2.6了！",
-              "url": "https://www.qbitai.com/2026/12/517567.html",
-              "summary": "用上了5年前的芯片",
-              "publishedAt": "2026-12-16T10:43:47.000Z",
-              "source": "量子位",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "5a63369f1e55"
-            },
-            {
               "title": "Dan Huttenlocher to step down as dean of the MIT Schwarzman College of Computing",
               "url": "https://news.mit.edu/2026/dan-huttenlocher-steps-down-dean-mit-schwarzman-college-computing-1214",
               "summary": "As the college’s inaugural dean, Huttenlocher advanced research and educational programs at the forefront of computing and AI, reaching broadly across the Institute.",
@@ -77,74 +145,6 @@
               "titleZh": "丹·胡滕洛克尔将卸任麻省理工学院施瓦布曼计算机学院院长一职",
               "summaryZh": "作为该学院的首任院长，Huttenlocher 推动了计算和人工智能领域的前沿研究和教育项目，其影响遍及整个学院。",
               "id": "7f52488a4b75"
-            },
-            {
-              "title": "大厂开放底座、创作平台借道破圈，AI视频赛道打响AI办公入口争夺战 - 每日经济新闻",
-              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1RYXlCU1Y1QWhZQ2d6M0dIX2kxZXcxZi0yeWdvYW80Q0Q1VlE4c014REdsNERIQzdYbEUyZzhtVzJoSmwyMkV4MktrNXNUY29jX1FKRUxSVWE1NzNJQXNDTzRfb0dXUQ?oc=5",
-              "summary": "大厂开放底座、创作平台借道破圈，AI视频赛道打响AI办公入口争夺战 每日经济新闻",
-              "publishedAt": "2026-12-17T16:22:00.000Z",
-              "source": "谷歌新闻·AI",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "f10b92f9e965"
-            },
-            {
-              "title": "Why is the world so worried about China’s control of rare earths?",
-              "url": "https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china/",
-              "summary": "Leaders from the world’s largest economies met this week at the G20 summit, where they discussed huge topics like the war in Ukraine and how to govern artificial intelligence. Also on the agenda? Dysprosium. That’s right…",
-              "publishedAt": "2026-12-17T11:00:00.000Z",
-              "source": "MIT 科技评论",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "为什么世界如此担心中国对稀土的控制？",
-              "summaryZh": "来自世界最大经济体的领导人本周在 G20 峰会上举行会议，讨论了乌克兰战争以及如何治理人工智能等重大话题。也提上日程了吗？镝。这是正确的…",
-              "id": "024c88b8d64d"
-            },
-            {
-              "title": "SmolSwarm: learning to collaborate through self-distillation",
-              "url": "https://huggingface.co/blog/smolswarm",
-              "summary": "",
-              "publishedAt": "2026-12-17T00:00:00.000Z",
-              "source": "Hugging Face 博客",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "SmolSwarm：通过自我蒸馏学习协作",
-              "id": "824bc9422260"
-            },
-            {
-              "title": "花钱实测完谷歌Nano Banana 3拆图层：抱歉，这次还是国产更能打",
-              "url": "https://www.qbitai.com/2026/12/517585.html",
-              "summary": "早4个月的RabbitVis：能拆122层，还省一半钱",
-              "publishedAt": "2026-12-16T10:42:32.000Z",
-              "source": "量子位",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "8e5e5fdfd5ad"
-            },
-            {
-              "title": "How Deutsche Telekom turns conversation into connection",
-              "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
-              "summary": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
-              "publishedAt": "2026-12-16T00:00:00.000Z",
-              "source": "OpenAI 发布",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "德国电信如何将对话转化为联系",
-              "summaryZh": "了解德国电信如何使用OpenAI模型和Codex将实时AI翻译应用于电话通话，从而打破语言障碍并加速创新。",
-              "id": "bab42aca1526"
-            },
-            {
-              "title": "Reasoning system guides LLMs to choose the best problem-solving strategy",
-              "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
-              "summary": "A new technique called AlgoPilot would help LLMs tackle multifaceted tasks like robot task planning or supply chain optimization.",
-              "publishedAt": "2026-12-10T05:00:00.000Z",
-              "source": "MIT 人工智能",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "推理系统引导 LLM 选择最佳的解决问题策略",
-              "summaryZh": "一种名为AlgoPilot的新技术将帮助LLM应对多方面的任务，如机器人任务规划或供应链优化。",
-              "id": "2443fe47d4ad"
             }
           ],
           "sources": [
@@ -152,14 +152,14 @@
               "name": "OpenAI 发布",
               "url": "https://openai.com/news/rss.xml",
               "via": "RSS",
-              "count": 68,
+              "count": 66,
               "kept": 2
             },
             {
               "name": "Hugging Face 博客",
               "url": "https://huggingface.co/blog/feed.xml",
               "via": "RSS",
-              "count": 38,
+              "count": 37,
               "kept": 2
             },
             {
@@ -207,38 +207,116 @@
           "name": "计算机 / 互联网 / 软件",
           "items": [
             {
-              "title": "Meta 视频模型 Muse Video 2 杀疯了！视频生成三榜第一",
-              "url": "https://www.infoq.cn/article/ETLLqQ71SbDg9tDUNoF5?utm_source=rss&utm_medium=article",
+              "title": "Laravel for Rust 开放公测：引入异步运行时与编译期安全保障",
+              "url": "https://www.infoq.cn/article/5iZKUCNroi0pSY4u0HXa?utm_source=rss&utm_medium=article",
               "summary": "点击查看原文>",
-              "publishedAt": "2026-12-17T23:48:09.000Z",
+              "publishedAt": "2026-12-18T10:00:00.000Z",
               "source": "InfoQ 中文",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "df7944d0ccb4"
+              "id": "c7af50310513"
             },
             {
-              "title": "Tasklet (YC P26) Is Hiring for Customer Success in SF",
-              "url": "https://tasklet.ai/careers/customer-success-engineer",
-              "summary": "Article URL: https://tasklet.ai/careers/customer-success-engineer Comments URL: https://news.ycombinator.com/item?id=50938786 Points: 0 # Comments: 0",
-              "publishedAt": "2026-12-17T17:00:14.000Z",
-              "source": "Hacker News",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "Tasklet (YC P26) 正在招聘以促进 SF 的客户成功",
-              "summaryZh": "文章网址：https://tasklet.ai/careers/customer-success-engineer 评论网址：https://news.ycombinator.com/item?id=50938786 积分：0 # 评论：0",
-              "id": "3c1ae977ad99"
+              "title": "海光信息应志伟：AI正在攻破密码，逼着整个互联网加速“抗量子” - 凤凰网财经",
+              "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0zY1dHbWc1YmNidlVaV205OXlFaGdTMlZFQVJXS19FX0lFaVZ2dXNIZHNLZU10dlhDRmhDWkFNdVZFdmlpRXk2bFdVSFY1MlFO?oc=5",
+              "summary": "海光信息应志伟：AI正在攻破密码，逼着整个互联网加速“抗量子” 凤凰网财经",
+              "publishedAt": "2026-12-18T01:57:29.000Z",
+              "source": "谷歌新闻·互联网",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "1ef50d26ff14"
             },
             {
-              "title": "Pool introduces ‘Sign in with Photos’ to give apps smarter access to your camera roll",
-              "url": "https://techcrunch.com/2026/12/17/pool-introduces-sign-in-with-photos-to-give-apps-smarter-access-to-your-camera-roll/",
-              "summary": "The startup’s new developer tools let users share relevant photos and screenshots with apps without exposing their entire photo library.",
-              "publishedAt": "2026-12-17T17:00:00.000Z",
+              "title": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
+              "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+              "summary": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
+              "publishedAt": "2026-12-18T01:32:25.000Z",
               "source": "TechCrunch",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "Pool 推出“使用照片登录”功能，使应用程序能够更智能地访问您的相机胶卷",
-              "summaryZh": "该初创公司的新开发者工具允许用户与应用程序共享相关照片和屏幕截图，而无需暴露整个照片库。",
-              "id": "bf1d22588e66"
+              "titleZh": "Thinking Machines在首次展示约七个月后，推出了其实时人工智能模型的限量预览版",
+              "summaryZh": "经过坎坷的一年，Murati的Thinking Machines取得了一小步但却是实实在在的胜利——该公司称即将推出的实时人工智能模型。",
+              "id": "1fd9096066a5"
+            },
+            {
+              "title": "🔥Jync v2.7.5 · IoTDB 接入、ETL 工作流与 CDC 加固",
+              "url": "https://www.oschina.net/news/504379",
+              "summary": "Jync v2.7.5 · IoTDB 接入、ETL 工作流与 CDC 加固 本版概要 本版新增 IoTDB 源库与 ETL 目标、ETL 工作流 API 节点，并加固 MySQL / PG / 金仓 / 达梦 CDC。 新增 Apache IoTDB 源与 ETL 目标：支持 2.0 表模型作为实时同步源、ETL 源和仅 APPEND 的 ETL 目标，目标表须预先创建。 ETL 工作流增强：新增支持模板变量、...",
+              "publishedAt": "2026-12-18T01:26:24.000Z",
+              "source": "开源中国",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "87ccbed9ca30"
+            },
+            {
+              "title": "Mathocalypse Tracker",
+              "url": "https://defensesindepth.bio/mathocalypse-tracker/",
+              "summary": "Article URL: https://defensesindepth.bio/mathocalypse-tracker/ Comments URL: https://news.ycombinator.com/item?id=50945279 Points: 59 # Comments: 35",
+              "publishedAt": "2026-12-18T00:33:39.000Z",
+              "source": "Hacker News",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "数学启示录追踪器",
+              "summaryZh": "文章网址：https://defensesindepth.bio/mathocalypse-tracker/评论网址：https://news.ycombinator.com/item?id=50945279积分：59 # 评论数：35",
+              "id": "5c1623f0b86d"
+            },
+            {
+              "title": "36氪_让一部分人先看到未来 - 36Kr",
+              "url": "https://news.google.com/rss/articles/CBMiNkFVX3lxTE1HRUZNcUZONk50T2hMc2RIQlRPcUdoYUpPWUZyZXN2YmpTVncxYm45bS0wMFYxZw?oc=5",
+              "summary": "36氪_让一部分人先看到未来 36Kr",
+              "publishedAt": "2026-12-18T00:19:38.000Z",
+              "source": "36氪",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "c75e5306c49d"
+            },
+            {
+              "title": "字节发布Seedance 2.6，大模型ARR 突破 500 亿元；曝黄仁勋明年1 月将现身CES 2027；苹果大幅收缩Apple Vision 投入 | 极客早知道 - 极客公园",
+              "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAwai1lTTBOdkZNTEl3Q0ZjTHRTWGdRay1UcnpNdHhJWWxZT1pRX2JRbGpSUUd3clc4cFhfd3NFVl8wSUVfcHhFcHBFcm0?oc=5",
+              "summary": "字节发布Seedance 2.6，大模型ARR 突破 500 亿元；曝黄仁勋明年1 月将现身CES 2027；苹果大幅收缩Apple Vision 投入 | 极客早知道 极客公园",
+              "publishedAt": "2026-12-17T00:58:48.000Z",
+              "source": "极客公园",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "42559e2ebbd3"
+            },
+            {
+              "title": "英伟达、英特尔、AMD等都在列！美商务部长推追踪新规：软件内建GPS机制 受限芯片入境中国即关机 - 驱动之家",
+              "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9CUUVnRWlFQkpTTnJNNld4LUl3VTRJZVhjZUlMOTZoNTZwdTNNTFhrUTgzaFJIYUZXUERLb2Q4bERSMmdCTU1HMkw5eXlOeGpwbjl0TXpZQVA?oc=5",
+              "summary": "英伟达、英特尔、AMD等都在列！美商务部长推追踪新规：软件内建GPS机制 受限芯片入境中国即关机 驱动之家",
+              "publishedAt": "2026-12-18T01:45:00.000Z",
+              "source": "谷歌新闻·互联网",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "a4dd96248b41"
+            },
+            {
+              "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+              "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+              "summary": "Copperhead's fundraising struggles come as the number of Indian deep tech startups securing their first investment fell 53% in 2026.",
+              "publishedAt": "2026-12-18T01:02:00.000Z",
+              "source": "TechCrunch",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "印度的深度科技雄心与风险投资机构的风险偏好相冲突",
+              "summaryZh": "Copperhead在筹资方面遭遇困难，与此同时，2026年获得首笔投资的印度深度科技初创企业数量下降了53%。",
+              "id": "7496165dde4f"
+            },
+            {
+              "title": "Π1: Expanding the Horizon of Physical Autonomy",
+              "url": "https://www.pi.website/blog/pi1",
+              "summary": "Article URL: https://www.pi.website/blog/pi1 Comments URL: https://news.ycombinator.com/item?id=50945268 Points: 36 # Comments: 6",
+              "publishedAt": "2026-12-18T00:32:18.000Z",
+              "source": "Hacker News",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "Π1：拓宽身体自主的视野",
+              "summaryZh": "文章网址：https://www.pi.website/blog/pi1评论网址：https://news.ycombinator.com/item?id=50945268点赞数：36 # 评论数：6",
+              "id": "1b66b2a55ac5"
             },
             {
               "title": "预约直播 - 36kr.com",
@@ -252,91 +330,14 @@
               "id": "3b219d8a7f1f"
             },
             {
-              "title": "全双工实时交互系统 MOSS-Live 1.1 上线",
-              "url": "https://www.oschina.net/news/504373",
-              "summary": "语音 AI 的老规矩是轮流说话：你说完，它再说；它说的时候你得等。这套模式在技术上有个名字叫半双工，电话对讲机都是这么工作的。 MOSS-Live 想改掉的就是这条规矩。12 月 17 日，模思智能把 MOSS-Live 升级到了 1.1 版，距离 1.0 发布刚好一个月。 先解释清楚「全双工」在这个语境下到底指什么，因为这是理解整件事的前...",
-              "publishedAt": "2026-12-17T08:58:50.000Z",
-              "source": "开源中国",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "5599cc453588"
-            },
-            {
-              "title": "极客公园-Geek Things Up! - 极客公园",
-              "url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTE5uSmFTTG9hWjNiQW1jTEU2VmNGcHc0SElIa19MMGxHTUFZSXpqSVk1SjR5UURRWnFHY1I0TmdR?oc=5",
-              "summary": "极客公园-Geek Things Up! 极客公园",
-              "publishedAt": "2026-12-17T03:29:21.000Z",
-              "source": "极客公园",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "b25d08000115"
-            },
-            {
-              "title": "谷歌突然发布两款语音大模型！Gemini首次实现边看、边听、边说",
-              "url": "https://www.infoq.cn/article/ID6JaD188Bir1ildILN4?utm_source=rss&utm_medium=article",
+              "title": "Meta 视频模型 Muse Video 2 杀疯了！视频生成三榜第一",
+              "url": "https://www.infoq.cn/article/ETLLqQ71SbDg9tDUNoF5?utm_source=rss&utm_medium=article",
               "summary": "点击查看原文>",
-              "publishedAt": "2026-12-17T23:39:47.000Z",
+              "publishedAt": "2026-12-17T23:48:09.000Z",
               "source": "InfoQ 中文",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "bf883952adb5"
-            },
-            {
-              "title": "Pocket says it has sold 600k devices as it preps to launch an agent for work automation",
-              "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
-              "summary": "Pocket currently has annualized, run-rate revenue of $200 million, up from $100 million earlier this year, and software counts for 30% to 40% of its revenue.",
-              "publishedAt": "2026-12-17T17:00:00.000Z",
-              "source": "TechCrunch",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "Pocket 表示已售出 60 万台设备，准备推出工作自动化代理",
-              "summaryZh": "Pocket 目前的年化运行收入为 2 亿美元，高于今年早些时候的 1 亿美元，软件占其收入的 30% 至 40%。",
-              "id": "fbd471c91c49"
-            },
-            {
-              "title": "WebKit Features for Safari 27.3",
-              "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/",
-              "summary": "Article URL: https://webkit.org/blog/18661/webkit-features-for-safari-27-3/ Comments URL: https://news.ycombinator.com/item?id=50938459 Points: 14 # Comments: 0",
-              "publishedAt": "2026-12-17T16:40:27.000Z",
-              "source": "Hacker News",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "Safari 27.3 的 WebKit 功能",
-              "summaryZh": "文章网址：https://webkit.org/blog/18661/webkit-features-for-safari-27-3/ 评论网址：https://news.ycombinator.com/item?id=50938459 积分：14 # 评论：0",
-              "id": "80ce1a27b74a"
-            },
-            {
-              "title": "36Kr 直播 - 36kr.com",
-              "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4xb20tYUVLRlFlYmNla0JEVFJxYTdrd3p6TjJQTWJEc3IyY3RqT2dadnJzRVBkNlViRzQ1QVNZQ1ZPVC1fTk84MjhNZVVfOTNSNXpYU3VOYWVQVFRoZ3c?oc=5",
-              "summary": "36Kr 直播 36kr.com",
-              "publishedAt": "2026-12-17T11:47:59.000Z",
-              "source": "36氪",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "4ad12e4452e3"
-            },
-            {
-              "title": "Termexo 0.25.0 发布，支持跨仓库审查代码和按需读取远程终端历史",
-              "url": "https://www.oschina.net/news/504371",
-              "summary": "Termexo 是一款采用 MIT 许可证的跨平台 AI 编程终端工作台。开发者可以在同一项目中并排运行 Codex CLI、Claude Code 和普通命令行，跟踪任务状态、恢复会话，也可以从手机接回正在运行的终端。 0.25.0 的 Git 窗口支持独立选择仓库。例如，前端项目的助手还在运行时，可以选择后端目录检查差异，无需改变前端终端的工作...",
-              "publishedAt": "2026-12-17T08:20:21.000Z",
-              "source": "开源中国",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "aece9ac2ba30"
-            },
-            {
-              "title": "字节发布Seedance 2.6，大模型ARR 突破 500 亿元；曝黄仁勋明年1 月将现身CES 2027；苹果大幅收缩Apple Vision 投入 | 极客早知道 - 极客公园",
-              "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAwai1lTTBOdkZNTEl3Q0ZjTHRTWGdRay1UcnpNdHhJWWxZT1pRX2JRbGpSUUd3clc4cFhfd3NFVl8wSUVfcHhFcHBFcm0?oc=5",
-              "summary": "字节发布Seedance 2.6，大模型ARR 突破 500 亿元；曝黄仁勋明年1 月将现身CES 2027；苹果大幅收缩Apple Vision 投入 | 极客早知道 极客公园",
-              "publishedAt": "2026-12-17T00:58:48.000Z",
-              "source": "极客公园",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "42559e2ebbd3"
+              "id": "df7944d0ccb4"
             }
           ],
           "sources": [
@@ -345,16 +346,16 @@
               "url": "https://www.oschina.net/news/rss",
               "via": "RSS",
               "count": 50,
-              "kept": 2
+              "kept": 1
             },
             {
               "name": "极客公园",
               "url": "https://news.google.com/rss/search?q=site%3Ageekpark.net&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
-              "count": 19,
+              "count": 22,
               "error": "HTTP 403",
               "backup": true,
-              "kept": 2
+              "kept": 1
             },
             {
               "name": "InfoQ 中文",
@@ -367,7 +368,7 @@
               "name": "36氪",
               "url": "https://news.google.com/rss/search?q=site%3A36kr.com&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
-              "count": 96,
+              "count": 99,
               "kept": 2
             },
             {
@@ -388,9 +389,8 @@
               "name": "谷歌新闻·互联网",
               "url": "https://news.google.com/rss/search?q=%E4%BA%92%E8%81%94%E7%BD%91%20OR%20%E8%AE%A1%E7%AE%97%E6%9C%BA%20OR%20%E8%BD%AF%E4%BB%B6&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
-              "count": 0,
-              "error": "HTTP 429",
-              "kept": 0
+              "count": 100,
+              "kept": 2
             }
           ],
           "stale": false
@@ -400,28 +400,38 @@
           "name": "开发工具 / 开源动态",
           "items": [
             {
-              "title": "Secret risk assessments now show enterprise public leaks",
-              "url": "https://blog.github.com/changelog/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks/",
-              "summary": "You can now see how many secrets GitHub public monitoring has attributed to your enterprise in a secret risk assessment, even if your enterprise doesn't have GitHub Secret Protection. This feature is… The post Secret ris…",
-              "publishedAt": "2026-12-17T16:46:51.000Z",
+              "title": "Corrected VS Code agent counts in Copilot usage metrics",
+              "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+              "summary": "We fixed a bug in Copilot usage metrics that counted Copilot agent activity in Visual Studio Code twice. Your developers' actual Copilot usage hasn't changed. Only how it's counted has. The post Corrected VS Code agent c…",
+              "publishedAt": "2026-12-18T00:58:37.000Z",
               "source": "GitHub 更新",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "秘密风险评估现在显示企业公开泄密",
-              "summaryZh": "现在，即使您的企业没有 GitHub Secret Protection，您现在也可以在秘密风险评估中查看 GitHub 公共监控将多少秘密归因于您的企业。这个功能是……帖子的秘密是……",
-              "id": "90dc83743882"
+              "titleZh": "Copilot 使用指标中的 VS Code 代理计数已更正",
+              "summaryZh": "我们修复了 Copilot 使用指标中的一个漏洞，该漏洞导致 Visual Studio Code 中的 Copilot 代理活动被重复计数。开发人员的实际 Copilot 使用情况没有变化。只有计数方式发生了变化。帖子《已更正 VS Code 代理 c…》",
+              "id": "9f28c0960a3d"
             },
             {
-              "title": "Amazon SES now helps identify auto-replies in event notifications",
-              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-adds-autoreply-event/",
-              "summary": "Amazon Simple Email Service (SES) now helps you identify auto-replies, such as out-of-office messages through a new bounce subtype. Previously, SES reported an auto-reply the same way as a temporary delivery problem, whi…",
-              "publishedAt": "2026-12-17T08:00:00.000Z",
+              "title": "科技爱好者周刊（第 424 期）：Awesome 仓库不再 awesome",
+              "url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-424.html",
+              "summary": "这里记录每周值得分享的科技内容，周五发布。...",
+              "publishedAt": "2026-12-18T00:12:18.000Z",
+              "source": "阮一峰科技周刊",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "c4a9bf3b3200"
+            },
+            {
+              "title": "Apache Iceberg materialized views now build entire data lake pipelines in SQL and run queries up to 9x faster",
+              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/",
+              "summary": "AWS announces the ability to build an entire data lake pipeline in SQL with Apache Iceberg materialized views. A materialized view precomputes a query and stores the result as an Apache Iceberg table in the AWS Glue Data…",
+              "publishedAt": "2026-12-17T22:56:00.000Z",
               "source": "AWS 更新",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "Amazon SES 现在可以帮助识别事件通知中的自动回复",
-              "summaryZh": "Amazon Simple Email Service (SES) 现在可以帮助您识别自动回复，例如通过新的退回邮件子类型识别外出消息。此前，SES 报告了一个自动回复，就像临时投递问题一样，...",
-              "id": "8c585dad89c2"
+              "titleZh": "Apache Iceberg物化视图现在可以在SQL中构建完整的数据湖管道，并将查询速度提高多达9倍",
+              "summaryZh": "AWS 宣布，可以使用 Apache Iceberg 物化视图在 SQL 中构建整个数据湖管道。物化视图预先计算查询，并将结果作为Apache Iceberg表存储在AWS Glue Data中……",
+              "id": "081c5d102128"
             },
             {
               "title": "A year in milliseconds: 2026 Radar Year in Review",
@@ -448,38 +458,28 @@
               "id": "41b844c3ebbe"
             },
             {
-              "title": "科技爱好者周刊（第 423 期）：密码学发生了什么事",
-              "url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html",
-              "summary": "这里记录每周值得分享的科技内容，周五发布。...",
-              "publishedAt": "2026-12-10T23:55:00.000Z",
-              "source": "阮一峰科技周刊",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "e60468e362f4"
-            },
-            {
-              "title": "GitHub Code Quality checks billing before you enable it",
-              "url": "https://blog.github.com/changelog/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga/",
-              "summary": "On GitHub Team and GitHub Enterprise Cloud, you now need billing set up for your organization or enterprise to enable GitHub Code Quality on private or internal repositories. This check leaves existi… The post GitHub Cod…",
-              "publishedAt": "2026-12-17T16:20:31.000Z",
+              "title": "GitHub Copilot app versions now available in the usage metrics API",
+              "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/",
+              "summary": "You can now see the latest Copilot app version recorded for each user in per-user Copilot usage metrics reports. The post GitHub Copilot app versions now available in the usage metrics API appeared first on The GitHub Bl…",
+              "publishedAt": "2026-12-18T00:46:43.000Z",
               "source": "GitHub 更新",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "启用之前，GitHub 代码质量会检查计费",
-              "summaryZh": "在 GitHub Team 和 GitHub Enterprise Cloud 上，您现在需要为您的组织或企业设置计费，才能在私有或内部存储库上启用 GitHub 代码质量。这项检查留下了存在的…帖子 GitHub Cod…",
-              "id": "e400bfed8206"
+              "titleZh": "GitHub Copilot 应用版本现已在“使用情况指标”API 中提供",
+              "summaryZh": "您现在可以在每个用户的Copilot使用指标报告中查看为每个用户记录的最新Copilot应用程序版本。文章“GitHub Copilot 应用版本现已在使用情况指标 API 中提供”最初发布于 The GitHub Bl…",
+              "id": "7538f074915f"
             },
             {
-              "title": "AWS Identity and Access Management launches Cross Organization Delegation and Access",
-              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-crossorgdelegationaccess/",
-              "summary": "AWS Partners, Managed Service Providers (MSPs), and central IT teams can now use Cross Organization Delegation and Access (CODA), a new feature of AWS Identity and Access Management, to securely manage multiple customer …",
-              "publishedAt": "2026-12-16T23:00:00.000Z",
+              "title": "AWS CloudFormation introduces stack alias to simplify stack renaming",
+              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cloudformation-stack-aliases/",
+              "summary": "AWS CloudFormation now supports stack alias, a simple way to rename your stacks without touching the resources they manage. You can give any existing stack a new name in a single step and update that name as many times a…",
+              "publishedAt": "2026-12-17T22:00:00.000Z",
               "source": "AWS 更新",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "AWS Identity and Access Management 推出跨组织委派和访问",
-              "summaryZh": "AWS 合作伙伴、托管服务提供商 (MSP) 和中央 IT 团队现在可以使用跨组织委派和访问 (CODA)（AWS Identity and Access Management 的一项新功能）来安全地管理多个客户……",
-              "id": "d2c7303c64f6"
+              "titleZh": "AWS CloudFormation 引入了堆栈别名，以简化堆栈重命名",
+              "summaryZh": "AWS CloudFormation 现在支持堆栈别名，这是一种简单的方法，可以让您在不触及堆栈所管理资源的情况下重命名堆栈。您只需一个步骤即可为任何现有堆栈赋予新名称，并且可以多次更新该名称……",
+              "id": "4671ee24825f"
             },
             {
               "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
@@ -505,38 +505,38 @@
               "id": "a4c73d395d72"
             },
             {
-              "title": "科技爱好者周刊（第 422 期）：Anthropic 员工如何看待 AI",
-              "url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html",
+              "title": "科技爱好者周刊（第 423 期）：密码学发生了什么事",
+              "url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html",
               "summary": "这里记录每周值得分享的科技内容，周五发布。...",
-              "publishedAt": "2026-12-04T00:08:05.000Z",
+              "publishedAt": "2026-12-10T23:55:00.000Z",
               "source": "阮一峰科技周刊",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "9983a1270600"
+              "id": "e60468e362f4"
             },
             {
-              "title": "GitHub Copilot is now generally available in Xcode",
-              "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
-              "summary": "With Xcode 27.3, you can use GitHub Copilot directly in Xcode's built-in coding assistant without installing a beta version of Xcode. This integration brings Copilot's agentic coding capabilities int… The post GitHub Cop…",
-              "publishedAt": "2026-12-17T01:09:56.000Z",
+              "title": "List GitHub Code Quality findings with the GitHub MCP server",
+              "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+              "summary": "The GitHub MCP server now includes a list_code_quality_findings tool, so your AI agents can find and triage GitHub Code Quality findings in a repository without you looking up finding numbers first. The post List GitHub …",
+              "publishedAt": "2026-12-17T21:38:38.000Z",
               "source": "GitHub 更新",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "GitHub Copilot 现已在 Xcode 中全面可用",
-              "summaryZh": "使用 Xcode 27.3，您可以直接在 Xcode 的内置编码助手中使用 GitHub Copilot，而无需安装 beta 版本的 Xcode。这种集成将 Copilot 的代理编码功能引入... GitHub Cop 帖子...",
-              "id": "fb3d6ee26fd8"
+              "titleZh": "使用 GitHub MCP 服务器列出 GitHub 代码质量发现项",
+              "summaryZh": "GitHub MCP服务器现已包含list_code_quality_findings工具，因此您的AI代理可以在代码仓库中查找和分类GitHub代码质量结果，而无需您先查找结果编号。文章《列出 GitHub …》",
+              "id": "2407e9440e6d"
             },
             {
-              "title": "Amazon Aurora DSQL now supports savepoints",
-              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-savepoints/",
-              "summary": "Amazon Aurora DSQL now supports savepoints with the PostgreSQL SAVEPOINT, RELEASE SAVEPOINT, and ROLLBACK TO SAVEPOINT commands. You can undo part of a transaction, or recover from an error, without restarting the whole …",
-              "publishedAt": "2026-12-16T21:55:00.000Z",
+              "title": "Amazon Connect expands Answering Machine Detection to all outbound calls",
+              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-answering-machine-detection/",
+              "summary": "Amazon Connect now offers Answering Machine Detection (AMD) for agent-initiated outbound calls and agent-first callbacks. Previously available only for Outbound Campaigns and Customer First Callbacks, AMD is now supporte…",
+              "publishedAt": "2026-12-17T21:10:00.000Z",
               "source": "AWS 更新",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "Amazon Aurora DSQL 现在支持保存点",
-              "summaryZh": "Amazon Aurora DSQL 现在支持使用 PostgreSQL SAVEPOINT、RELEASE SAVEPOINT 和 ROLLBACK TO SAVEPOINT 命令的保存点。您可以撤消部分事务，或从错误中恢复，而无需重新启动整个事务……",
-              "id": "b03152022e88"
+              "titleZh": "Amazon Connect 将应答机检测功能扩展至所有呼出通话",
+              "summaryZh": "Amazon Connect现为座席发起的呼出呼叫和座席优先回呼提供应答机检测（AMD）功能。AMD 之前仅适用于外拨活动和客户优先回呼，现在已支持……",
+              "id": "1b004fbaeeb9"
             }
           ],
           "sources": [
@@ -583,27 +583,38 @@
           "name": "生物 / 生命科学",
           "items": [
             {
-              "title": "Far from passive, sea sponges actively sense ocean currents",
-              "url": "https://phys.org/news/2026-12-passive-sea-sponges-ocean-currents.html",
-              "summary": "They might look motionless and unreactive, but new research shows deep-sea glass sponges actively sense ocean currents, adjusting their efforts to save energy when feeding.",
-              "publishedAt": "2026-12-17T16:40:09.000Z",
-              "source": "Phys.org 生命科学",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "海绵并非被动，而是主动感知洋流",
-              "summaryZh": "它们可能看起来一动不动，反应迟钝，但新的研究表明，深海玻璃海绵会主动感知洋流，在进食时调整其努力以节省能量。",
-              "id": "a76de1fff238"
-            },
-            {
-              "title": "基于生物物理膜模拟与合成数据驱动的冷冻电子断层扫描膜分割模型TomoSegNet - 生物通",
-              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1mT05wWVJCRzh0R2ZUVXh5QmpueUtOdFdXUFZwaEI1cXJhcmZZakdyZlhSaFAtbXM4dlFqbGFHVjBqTEVpRlFzWG5EN0JRMEJaeVZ4VEstX0ZNSGlHNjV2dkw4N1VRMW5ta0hn?oc=5",
-              "summary": "基于生物物理膜模拟与合成数据驱动的冷冻电子断层扫描膜分割模型TomoSegNet 生物通",
-              "publishedAt": "2026-12-17T16:10:36.000Z",
+              "title": "擎科生物推出 AIDD 抗体验证服务， CHO 体系实现序列进、验证数据出，快至 6 个自然日交付 - m.capwhale.com",
+              "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNMWk2X3ZTcl9zVEx2RFB6Tm9lQ2ZDdk1xaTVFSEpVNUw0alI3Q3dsTFpteHpkeWg0RkNrbG85Zk02VktSZmFoV25XUlNmM1lDQncyY01PRkszU0lHd2dROExBTnNjU0FXbjdGSDRSVTczb21lQWZieDJKT2RxalZ3LVJ4dDhZWDRzNkRMakVpVWs3UQ?oc=5",
+              "summary": "擎科生物推出 AIDD 抗体验证服务， CHO 体系实现序列进、验证数据出，快至 6 个自然日交付 m.capwhale.com",
+              "publishedAt": "2026-12-18T02:24:51.000Z",
               "source": "谷歌新闻·生物",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "c061f58164e6"
+              "id": "3b94991831e0"
+            },
+            {
+              "title": "Cruelty toward wild animals exposes power struggles and political motives",
+              "url": "https://phys.org/news/2026-12-cruelty-wild-animals-exposes-power.html",
+              "summary": "The horrific details of an investigation into the torture and killing of dozens of black bears in North Carolina—along with the disruption of a bear-poaching ring in the state—are the latest in a long line of incidents d…",
+              "publishedAt": "2026-12-18T01:00:04.000Z",
+              "source": "Phys.org 生命科学",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "对野生动物的残忍行为暴露了权力斗争和政治动机",
+              "summaryZh": "对北卡罗来纳州数十只黑熊遭受酷刑和杀害的调查揭露了令人发指的细节，该州的一个熊类偷猎团伙也被捣毁。这是该州长期以来发生的众多事件中的最新一起……",
+              "id": "bb912b51e402"
+            },
+            {
+              "title": "Engineering a male-specific fluorescent reporter using doublesex alternative splicing in the Mediterranean fruit fly",
+              "url": "https://www.nature.com/articles/s41598-026-84157-z",
+              "summary": "",
+              "publishedAt": "2026-12-18T00:00:00.000Z",
+              "source": "Nature 生命科学",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "利用地中海果蝇的doublesex基因选择性剪接来改造一种雄性特异性荧光报告基因",
+              "id": "a4a7c4070520"
             },
             {
               "title": "Scientists discover a strange Arctic microbe that eats like an animal and captures carbon like a plant",
@@ -618,38 +629,38 @@
               "id": "4349a8f51f50"
             },
             {
-              "title": "Simulations reveal hybridization in Caribbean Acropora restoration poses low risk of genetic swamping but limited potential for adaptive introgression",
-              "url": "https://www.nature.com/articles/s42003-026-11543-8",
-              "summary": "",
-              "publishedAt": "2026-12-17T00:00:00.000Z",
-              "source": "Nature 生命科学",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "模拟显示加勒比鹿角珊瑚恢复中的杂交造成基因淹没的风险较低，但适应性渗入的潜力有限",
-              "id": "e7643691279b"
-            },
-            {
-              "title": "环境空间结构可能解耦早期生物圈产氧光合生物的存续与生态扩张 - 生物通",
-              "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1VVU5idl9iZ1RQdGVteFY0WTVqM0loa0N4MjZuX0ZtQ2MxTGI3VHVhZUl4TDZaNHJ4OWJDWXZzc2hfLW9hV2paa0psZ1NuNnBJUFcxMnpYUV9OMDMzTV8wS3N2SENaTG94Z3ppM3Zn?oc=5",
-              "summary": "环境空间结构可能解耦早期生物圈产氧光合生物的存续与生态扩张 生物通",
-              "publishedAt": "2026-12-17T16:04:40.000Z",
+              "title": "异动快报：贝瑞基因（000710）12月18日10点9分触及涨停板_股市直击 - 证券之星",
+              "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBTMVpXdjVrSlAxR0padC1jVmx5VVV5ZnNHVUlTWHJJcGNOVzB5bXBnWlRLTjBGZXpaWkdhcXRybXNmS1QtZmhmZzg1cmx1X3Vsd0JIRFB5blp2Q1FPY2NYeDhn?oc=5",
+              "summary": "异动快报：贝瑞基因（000710）12月18日10点9分触及涨停板_股市直击 证券之星",
+              "publishedAt": "2026-12-18T02:10:51.000Z",
               "source": "谷歌新闻·生物",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "5680eae31ca5"
+              "id": "334f4d700c33"
             },
             {
-              "title": "Growing hearts in heartless embryos: A potential new approach to addressing the donor organ shortage",
-              "url": "https://phys.org/news/2026-12-hearts-heartless-embryos-potential-approach.html",
-              "summary": "Heart transplantation is a lifesaving treatment for patients with end-stage heart failure, yet only about 10% of patients receive a transplant due to a shortage of donor organs. Among the alternative sources of donor hea…",
-              "publishedAt": "2026-12-17T16:00:07.000Z",
+              "title": "FDA approves first blood test to detect over 50 cancers—but caveats about its effectiveness remain",
+              "url": "https://phys.org/news/2026-12-fda-blood-cancers-caveats-effectiveness.html",
+              "summary": "When a blood test comes along that claims to be able to screen for over 50 cancers at once in a single blood draw before symptoms appear—as is the case for the Galleri test, by the biotech company GRAIL—it might seem lik…",
+              "publishedAt": "2026-12-18T00:20:03.000Z",
               "source": "Phys.org 生命科学",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "在无心胚胎中培育心脏：解决供体器官短缺问题的潜在新方法",
-              "summaryZh": "心脏移植是终末期心力衰竭患者的挽救生命的治疗方法，但由于供体器官短缺，只有约10%的患者接受移植。在供体热的替代来源中……",
-              "id": "e886a60ff25a"
+              "titleZh": "FDA批准了首项可检测50多种癌症的血液检测，但对其有效性的担忧仍然存在",
+              "summaryZh": "当出现一种声称能够在症状出现前一次性抽取血液即可筛查50多种癌症的血液检测时——例如生物技术公司GRAIL的Galleri检测——它可能看起来像……",
+              "id": "3a7076b5d682"
+            },
+            {
+              "title": "Unraveling the plastome structure and its evolutionary dynamics in Stephanopodium engleri Baill. (Dichapetalaceae), an endangered tree from Southeastern Brazil",
+              "url": "https://www.nature.com/articles/s41598-026-79856-6",
+              "summary": "",
+              "publishedAt": "2026-12-18T00:00:00.000Z",
+              "source": "Nature 生命科学",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "揭示巴西东南部濒危树种Stephanopodium engleri Baill. （二萼木科），一种来自巴西东南部的濒危树木",
+              "id": "c878b5e3ad70"
             },
             {
               "title": "Ancient “penis worms” hold genetic secrets from the dawn of animal life",
@@ -664,49 +675,38 @@
               "id": "ae2ead4d76a3"
             },
             {
-              "title": "Genomic signatures on fatty acid synthesis for energy storage in wild aquatic insect Chironomidae (Diptera) larvae",
-              "url": "https://www.nature.com/articles/s41598-026-83232-9",
-              "summary": "",
-              "publishedAt": "2026-12-17T00:00:00.000Z",
-              "source": "Nature 生命科学",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "野生水生昆虫摇蚊幼虫能量储存脂肪酸合成的基因组特征",
-              "id": "1a0720c71e41"
-            },
-            {
-              "title": "苏格兰松根系真菌群落结构：环境因素主导与基因型效应的地点特异性 - 生物通",
-              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5OT3o0bnNxbkpncXliaXd4UzdIRjNiNGx6RFQ2RVczWDFnUXY3OVUxMXNXWllxMjM4UGFIS0hwZURsOVh0QUd3QUg2TDBEWUd3S2VnYlZRSGJaMHZHNzlCREtUMFZZTy1zMXlj?oc=5",
-              "summary": "苏格兰松根系真菌群落结构：环境因素主导与基因型效应的地点特异性 生物通",
-              "publishedAt": "2026-12-17T16:00:34.000Z",
+              "title": "酝酿大动作？拟并购稀有人参皂苷CK专利，PFAI强势落子生物转化赛道_公司新闻 - 证券之星",
+              "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFA4VU4zZ0NXQzV6X2VlTFpnazF5TDNkcnpHS3lZTlNqbDY4NjJWMVNRaktUWmFLSEQxME5RSkVzRm1Pd215VjN1SGJqWDl3aE04em1GcEprV2hOUlUtSlZWUTh3?oc=5",
+              "summary": "酝酿大动作？拟并购稀有人参皂苷CK专利，PFAI强势落子生物转化赛道_公司新闻 证券之星",
+              "publishedAt": "2026-12-18T02:09:09.000Z",
               "source": "谷歌新闻·生物",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "f7987ff6aca2"
+              "id": "6c5db97f3481"
             },
             {
-              "title": "Giant panda pee could contain secrets to support the species' conservation",
-              "url": "https://phys.org/news/2026-12-giant-panda-pee-secrets-species.html",
-              "summary": "Giant pandas are a flagship species for biodiversity conservation. They also have a low reproductive rate: Females typically reproduce only about once every other year in the wild, and they have a fertility window lastin…",
-              "publishedAt": "2026-12-17T16:00:05.000Z",
+              "title": "Conversational AI tool makes it easier to learn what proteins do",
+              "url": "https://phys.org/news/2026-12-conversational-ai-tool-easier-proteins.html",
+              "summary": "A team led by engineers at the University of California San Diego has developed an artificial intelligence tool that can predict and explain what proteins do in everyday language, as well as suggest biological roles that…",
+              "publishedAt": "2026-12-18T00:20:01.000Z",
               "source": "Phys.org 生命科学",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "大熊猫的尿液可能蕴藏着支持该物种保护的秘密",
-              "summaryZh": "大熊猫是生物多样性保护的旗舰物种。它们的繁殖率也很低：雌性通常在野外大约每隔一年繁殖一次，而且它们的生育窗口很长……",
-              "id": "e7b7730a05f9"
+              "titleZh": "对话式人工智能工具让了解蛋白质的作用变得更加容易",
+              "summaryZh": "加州大学圣地亚哥分校的工程师领导的一个团队开发了一种人工智能工具，该工具可以用日常语言预测和解释蛋白质的作用，并提出……的生物学作用。",
+              "id": "dab1141ad536"
             },
             {
-              "title": "EG-FETs equipped with selected aptamers as specificity determinants for sensitive quantification of the WHO priority pathogenic yeast Cryptococcus neoformans",
-              "url": "https://www.nature.com/articles/s41598-026-83808-5",
+              "title": "Lactucin inhibits esophageal squamous cell carcinoma progression via targeting EGFR/AKT/mTOR signaling",
+              "url": "https://www.nature.com/articles/s41598-026-75997-w",
               "summary": "",
-              "publishedAt": "2026-12-17T00:00:00.000Z",
+              "publishedAt": "2026-12-18T00:00:00.000Z",
               "source": "Nature 生命科学",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "EG-FET 配备选定的适体作为特异性决定因素，用于对 WHO 优先致病酵母新型隐球菌进行灵敏定量",
-              "id": "2a5f6747e392"
+              "titleZh": "莴苣素通过靶向EGFR/AKT/mTOR信号通路抑制食管鳞状细胞癌的进展",
+              "id": "aac8174b5739"
             },
             {
               "title": "A deadly toxin has exposed bacteria’s hidden Achilles’ heel",
@@ -758,51 +758,51 @@
           "name": "化学 / 材料",
           "items": [
             {
-              "title": "我校教师受邀参加第5届材料科学与纳米技术国际会议并作学术报告 - 武汉科技大学",
-              "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5uaGVjMHdtQmtMN0V4aDM0M3BiNFpfUmtiaE9YYTY5NzJaQTJDWlV4dTdORnhSdHVEd2ZiR1dieWZOaFhzTDdONHM2ZlF5Qnh2bVBweEktSk8?oc=5",
-              "summary": "我校教师受邀参加第5届材料科学与纳米技术国际会议并作学术报告 武汉科技大学",
-              "publishedAt": "2026-12-17T16:27:09.000Z",
+              "title": "异动快报：利尔化学（002258）12月18日10点24分触及涨停板_股市直击 - 证券之星",
+              "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5oblZMaFE3YS0tRDlYcjNKOFRoZmV4X18zVVRaWDQwZ1VXREl0VUVTNmEyby1JTzBvMVFDYTdPWkZ2VVA3ckxMdlVjTEdZUWtTeTJURWdWRjV5OFo2S2t5RjZB?oc=5",
+              "summary": "异动快报：利尔化学（002258）12月18日10点24分触及涨停板_股市直击 证券之星",
+              "publishedAt": "2026-12-18T02:25:23.000Z",
               "source": "谷歌新闻·化学",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "20c1b5e62cac"
+              "id": "4ded86d3ce0f"
             },
             {
-              "title": "European Chemicals Agency committees back further restrictions on certain hexavalent chromium compounds - Chemistry World",
-              "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQLU1Qd0lBQ2xaWk40emhWdzM1cjdNOWtDaWdob3BrclNPaHU5bEljc2RvNWZYRDN3aG9yZ2cyMnhFSnNabHMyUkZKX0hEbm1PZGluZEJSNVpfamVSRGNJbDV5XzZibUQtRjc3MXRmQl9LX2NUdkxFa2lkSmVtbjJMWVptX2hEWUk0UUVwWjZNbjFsQ0R0TGoyRkNlcTFnWW5vRGFtc0hzeFNQc0ZrcDhLT1loTElvTzRGa294NmVHRnFycFdHb0dyWjh4WVFONmdnN1BEU3haNGNPV3RhMWVJT01ZSUw5LU5pMndN?oc=5",
-              "summary": "European Chemicals Agency committees back further restrictions on certain hexavalent chromium compounds Chemistry World",
-              "publishedAt": "2026-12-17T15:41:16.000Z",
+              "title": "Scientists measure the changing aroma of Christmas trees",
+              "url": "https://phys.org/news/2026-12-scientists-aroma-christmas-trees.html",
+              "summary": "As many as 30 million Christmas trees are sold each year in the United States, and their piney, nostalgic aroma is an important factor for buyers. Scientists at Washington State University are studying how that scent cha…",
+              "publishedAt": "2026-12-18T00:00:06.000Z",
+              "source": "Phys.org 化学",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "科学家测量圣诞树气味的变迁",
+              "summaryZh": "美国每年售出的圣诞树多达3000万棵，它们散发着松树的香气，令人怀旧，这是吸引购买者的重要因素。华盛顿州立大学的科学家正在研究这种香味如何……",
+              "id": "d637eda08eeb"
+            },
+            {
+              "title": "Evaluation of hydrogen-assisted mechanical degradation of metallic materials using the small punch test–a comprehensive overview",
+              "url": "https://www.nature.com/articles/s41529-026-00941-2",
+              "summary": "",
+              "publishedAt": "2026-12-18T00:00:00.000Z",
+              "source": "Nature 材料科学",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "使用小冲头试验评估金属材料的氢致机械降解——综合综述",
+              "id": "080b136502f9"
+            },
+            {
+              "title": "All AI articles - Chemistry World",
+              "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5MSy11dF9zeXJuNkM1QUNCR0hwMEViVjVFWXQwQmRKM0hxeWhOem5zb0VhR0FqRmhsc09zdm1FdG5TLVVnNExKQ3lMeXRfX0Z5Z3dwTWVqcw?oc=5",
+              "summary": "All AI articles Chemistry World",
+              "publishedAt": "2026-12-17T21:04:02.000Z",
               "source": "Chemistry World",
               "lang": "en",
               "machineTranslated": true,
               "via": "Google 新闻",
-              "titleZh": "欧洲化学品管理局委员会支持对某些六价铬化合物实施进一步限制 - 化学世界",
-              "summaryZh": "欧洲化学品管理局委员会支持对某些六价铬化合物实施进一步限制 - 化学世界",
-              "id": "1bb4d586a2fe"
-            },
-            {
-              "title": "The NIMO series makes AI more accessible in materials development",
-              "url": "https://phys.org/news/2026-12-nimo-series-ai-accessible-materials.html",
-              "summary": "A research team from NIMS has expanded the NIMO software series, which was developed in Japan and supports materials development from experimental planning to execution. In addition to conventional numerical data–based e…",
-              "publishedAt": "2026-12-17T12:10:01.000Z",
-              "source": "Phys.org 化学",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "NIMO 系列让 AI 在材料开发中更容易实现",
-              "summaryZh": "NIMS 的研究团队扩展了 NIMO 软件系列，该软件系列是在日本开发的，支持从实验规划到执行的材料开发。除了传统的基于数值数据的电子......",
-              "id": "5ea6f06a8fb9"
-            },
-            {
-              "title": "An automated transfer platform for two-dimensional device integration",
-              "url": "https://www.nature.com/articles/s41928-026-01749-3",
-              "summary": "",
-              "publishedAt": "2026-12-17T00:00:00.000Z",
-              "source": "Nature 材料科学",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "二维器件集成自动化传输平台",
-              "id": "ef9f32120f8b"
+              "titleZh": "所有人工智能文章 -《化学世界》",
+              "summaryZh": "《化学世界》的所有人工智能文章",
+              "id": "6992c8d1ac30"
             },
             {
               "title": "Publisher Correction: Multicopper oxidase-mediated single-carbon insertion for skeletal editing of aromatic sulfonamides",
@@ -828,51 +828,51 @@
               "id": "715a48d977b0"
             },
             {
-              "title": "【材料科学与工程学院】雪落心安抚心绪 指尖手作暖冬行 - 武汉科技大学",
-              "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1jYWlpT09jTXJDRUhCd21zME93b2VpYm9QbDJXR1dYblNZUll2a05sMlpGZVZMX2N5TEZqMWhldW14Q2poZGdkblNna1ZIekYzaExNbnRaLWg?oc=5",
-              "summary": "【材料科学与工程学院】雪落心安抚心绪 指尖手作暖冬行 武汉科技大学",
-              "publishedAt": "2026-12-17T16:06:43.000Z",
+              "title": "科普丨科学家给电子配对拍了张“指纹照” - 新华网客户端",
+              "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOM3hVOUJLOWVVaTVFOWpVb3RKYlFIdE9OUFJqcDJ0Q0tpUS1LSnJLR24xODh6NVZiejEtYWRQR2VubUE5dHY5azlVbnZuLWZab3NqMWJRazhaMUd2RW11bWhvWDV3bTcyMTUtTkEzR3pQZ3BPOUhRM19zN284WHpZaDZ3dXVpTFY4U1hZdzdpR1pLUU9FNHMxeXZ3?oc=5",
+              "summary": "科普丨科学家给电子配对拍了张“指纹照” 新华网客户端",
+              "publishedAt": "2026-12-18T02:02:20.000Z",
               "source": "谷歌新闻·化学",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "b7dfcb57c46f"
+              "id": "2f1a2fa73915"
             },
             {
-              "title": "Pharmaceuticals roundup 2026 - Chemistry World",
-              "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQY3FZb1IxVzExd1RSaGtobU0ydkk0MFdtYnh2QXRqejMtYnY1d1kxX1NtWHluWlNVZjBQVWJScnZCUWU0bDBRdzFmQmY1bE52bmF4ZFI3TUo2QzJBTjFJZHFtWWliNTVRR2NMbTRFeE43a0RZVUhNOUZDbk1pNDhHZ1RkZE9BYzQ?oc=5",
-              "summary": "Pharmaceuticals roundup 2026 Chemistry World",
-              "publishedAt": "2026-12-17T15:41:16.000Z",
+              "title": "Antiphase boundary-engineered ferroelectric domain wall hopping and electronic transport",
+              "url": "https://www.nature.com/articles/s41467-026-81253-6",
+              "summary": "",
+              "publishedAt": "2026-12-18T00:00:00.000Z",
+              "source": "Nature 材料科学",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "反相畴界工程化铁电畴壁跃迁和电子输运",
+              "id": "e6153f119df0"
+            },
+            {
+              "title": "Glowing DNA spools speed the search for drugs targeting two enzymes linked to pancreatic cancer",
+              "url": "https://phys.org/news/2026-12-dna-spools-drugs-enzymes-linked.html",
+              "summary": "Inside every cell, about 2 meters (6.6 feet) of DNA are packed by wrapping around proteins called histones. Each of these \"spools\" is a nucleosome. Chemical marks are deposited on the histones and act as labels, telling …",
+              "publishedAt": "2026-12-17T23:40:06.000Z",
+              "source": "Phys.org 化学",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "发光的DNA线圈加速了针对与胰腺癌相关的两种酶的药物的筛选",
+              "summaryZh": "在每个细胞内，约2米（6.6英尺）长的DNA通过缠绕在称为组蛋白的蛋白质上而被紧密包装。这些“线轴”中的每一个都是一个核小体。化学标记沉积在组蛋白上，充当标签，告知……",
+              "id": "6669b6b24fb6"
+            },
+            {
+              "title": "- Chemistry World",
+              "url": "https://news.google.com/rss/articles/CBMitANBVV95cUxPb1hmckhwTmp4cWNHZTE3QjZXTnF5VUZreDhmVTIyaThMNlQ2RnBPZVZxcEI1Ny14V1l2SmJ5OVdFaXB4U3Nfc3ktMXJoeFRNay1hODNyckdMR3YwRXg1eF9TVjBEMkJ4d1RkSWdQZjhpTWxxSnF1WHdjdUQ2Skw0NXY4X3NyM1NFVTgtdVIxTk5qV0VvR3NReGdWTWxRdEdieUtQWFJid1ZXRmN4ajdYSWFha2xIWWFPRFlqcEdpWUllY1FsREduLW1hTnU3S3h1ejhBMnZ3OXp2ZTRaRDJQOXIwU1J2WVd4UUtmaWlwRlBKejA5MEtUY09LRjBabS1sdXJkRzBSRjI3eE5TYXpHeEpaTFBSamI4TFdKMzhEZldJejFoYTZrOHpubFdsLWZLNmV6S0F6M2dCTXpnb2VKaXVuMTdZeVB2SGg3QzRDcERzSDIxTHdNeVZTejNZdjQyOFRXYmRaQjhGOTQ2MEVlTFV4NThrR0lyRHRseW1kNVh5cW9LbEdGVUpIejEyd1prWHl1d0t3d1pzcnZRNEk0Tks5aEdUbnZQbXpOWEZFRmZpb250?oc=5",
+              "summary": "Chemistry World",
+              "publishedAt": "2026-12-17T20:14:40.000Z",
               "source": "Chemistry World",
               "lang": "en",
               "machineTranslated": true,
               "via": "Google 新闻",
-              "titleZh": "2026 年药品综述 - 化学世界",
-              "summaryZh": "2026 年化学世界制药综述",
-              "id": "9813be1d1e01"
-            },
-            {
-              "title": "Adding just one electron to copper ions creates a versatile catalyst that remains stable even in water",
-              "url": "https://phys.org/news/2026-12-adding-electron-copper-ions-versatile.html",
-              "summary": "A research team led by Professor Nak Cheon Jeong of the Department of Physics and Chemistry at DGIST has successfully transformed a water-sensitive porous material known as a metal–organic framework (MOF) into a solid ca…",
-              "publishedAt": "2026-12-17T00:40:02.000Z",
-              "source": "Phys.org 化学",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "仅向铜离子添加一个电子即可产生一种多功能催化剂，即使在水中也能保持稳定",
-              "summaryZh": "由 DGIST 物理和化学系的 Nak Cheon Jeong 教授领导的研究小组成功地将一种被称为金属有机框架 (MOF) 的水敏多孔材料转化为固体钙…",
-              "id": "1ec500dcf561"
-            },
-            {
-              "title": "Electric field control of anisotropic spin traffic between spin-filtering and magnon-scattering in a layered antiferromagnet",
-              "url": "https://www.nature.com/articles/s41467-026-80134-2",
-              "summary": "",
-              "publishedAt": "2026-12-17T00:00:00.000Z",
-              "source": "Nature 材料科学",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "层状反铁磁体中自旋过滤和磁振子散射之间各向异性自旋流量的电场控制",
-              "id": "85eacab48b4c"
+              "titleZh": "- 《化学世界》",
+              "summaryZh": "",
+              "id": "ac465b1180a9"
             },
             {
               "title": "Facet-associated bidirectional lattice-oxygen redox at Cu/CeO2 interfaces",
@@ -949,39 +949,62 @@
           "name": "药物 / 药理 / 医疗",
           "items": [
             {
-              "title": "STAT+: Kennedy gives health department employees extra days off for the holidays",
-              "url": "https://www.statnews.com/2026/12/17/kennedy-gives-hhs-workers-extra-days-off-holidays/?utm_campaign=rss",
-              "summary": "Health secretary Robert F. Kennedy Jr. is giving HHS employees extra days off for the holidays, a major shift from how the Trump administration has previously treated federal workers.",
-              "publishedAt": "2026-12-17T16:54:29.000Z",
-              "source": "STAT 健康",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "STAT+：肯尼迪为卫生部门员工提供额外的假期",
-              "summaryZh": "卫生部长小罗伯特·F·肯尼迪 (Robert F. Kennedy Jr.) 为卫生与公众服务部 (HHS) 员工提供了额外的假期，这与特朗普政府此前对待联邦工作人员的方式发生了重大转变。",
-              "id": "dcf0f413ccec"
-            },
-            {
-              "title": "肠道微生物组组成与药物代谢：关于二甲双胍、地高辛、左旋多巴和伊立替康的机制比较及对个体化剂量的影响 - 生物通",
-              "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBqelhWV09zTXYxUGtMRW9ISFI2Ymk4dEtaeEpLZC1kOVhNSHVmRzlhalhYaTgzUkR0UndEWjFmbjNUZGVZYm5jbEpaM2w0VE9kRlltcWc5Z1FOUmF0a2RFUmZrSzVVUmlRQTlhZ0xn?oc=5",
-              "summary": "肠道微生物组组成与药物代谢：关于二甲双胍、地高辛、左旋多巴和伊立替康的机制比较及对个体化剂量的影响 生物通",
-              "publishedAt": "2026-12-17T16:04:52.000Z",
+              "title": "拓领博泰完成B轮融资，加码免疫调控新药研发 - DoNews",
+              "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB1WXVfclo4bWNnNW9FeXdCdURFWmFvdUNXTVBHTlNhaWluTENEYTVQa2l2YXZmdmh3a3gxbDNsOVhCVTFYRmpXV3ZNY1VhMXE4VEc4TENKb0h1eGR6cGc?oc=5",
+              "summary": "拓领博泰完成B轮融资，加码免疫调控新药研发 DoNews",
+              "publishedAt": "2026-12-18T02:12:28.000Z",
               "source": "谷歌新闻·医药",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "2ba6c7cef57e"
+              "id": "98b301a34aa4"
             },
             {
-              "title": "Airfield, backed by J&J, starts up with $285M and a lung drug from China",
-              "url": "https://www.biopharmadive.com/news/airfield-bio-copd-drug-china-il33-tslp/886150/",
-              "summary": "Armed with one of the year&rsquo;s larger venture funding rounds, the company joins a slew of biotechs in a race to find a better treatment for COPD.",
-              "publishedAt": "2026-12-17T16:04:00.000Z",
+              "title": "年末身心“过载”？这几招帮你卸下压力",
+              "url": "https://www.chinanews.com.cn/jk/2026/12-18/10750801.shtml",
+              "summary": "年末身心“过载”？这几招帮你卸下压力 | 心“晴”加油站",
+              "publishedAt": "2026-12-18T01:57:06.000Z",
+              "source": "中新网健康",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "56d28b0459b3"
+            },
+            {
+              "title": "STAT+: FDA approves next-generation weight loss treatment from Novo Nordisk",
+              "url": "https://www.statnews.com/2026/12/17/fda-approves-cagrisema-weight-loss-treatment-glemway/?utm_campaign=rss",
+              "summary": "A next-generation weight loss treatment from Novo Nordisk received FDA approval, making it the first approved obesity drug to target the amylin hormone.",
+              "publishedAt": "2026-12-17T22:22:42.000Z",
+              "source": "STAT 健康",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "STAT+：FDA批准诺和诺德的下一代减肥药物",
+              "summaryZh": "诺和诺德（Novo Nordisk）的下一代减肥药物获得了美国食品药品监督管理局（FDA）的批准，成为首款获批的靶向淀粉样蛋白激素的肥胖症药物。",
+              "id": "5a65f26e6538"
+            },
+            {
+              "title": "EyePoint makes more workforce cuts, totaling 80% since October - Fierce Pharma",
+              "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZUM2LThpcXhFNVZXSXFzQ1JSTks3MzZuSGk2NUhPZVJOc3FTRndXNmpsVnJ2UDNNcXpIb3VGT0FTNlhKX0RZYlpGYWRnMHl3TDhwamZnUDJpWDdreE9GT0xmLXpWd0czZ1ZQbkhoRW5ENXJFTnlyMHZreGJ5MUE1aXZvcVJUY0pBV21VbENRS2dpZzNi?oc=5",
+              "summary": "EyePoint makes more workforce cuts, totaling 80% since October Fierce Pharma",
+              "publishedAt": "2026-12-17T18:52:00.000Z",
+              "source": "Fierce Pharma",
+              "lang": "en",
+              "machineTranslated": true,
+              "via": "Google 新闻",
+              "titleZh": "EyePoint 再度裁员，自 10 月以来累计裁员 80% - Fierce Pharma",
+              "summaryZh": "EyePoint 再度裁员，自 10 月以来累计裁员 80% Fierce Pharma",
+              "id": "c6a521bdf5bb"
+            },
+            {
+              "title": "Moderna, Merck vaccine shows ‘early signal’ of activity in bladder cancer",
+              "url": "https://www.biopharmadive.com/news/moderna-intismeran-autogene-bladder-cancer-interim-analysis/886154/",
+              "summary": "News that intismeran cleared an interim study threshold suggested to investors that it could be useful treating more than just melanoma &mdash; and added billions to both companies' stock prices.",
+              "publishedAt": "2026-12-17T17:13:00.000Z",
               "source": "BioPharma Dive",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "Airfield 在强生 (J&J) 的支持下，以 2.85 亿美元和来自中国的肺部药物启动",
-              "summaryZh": "凭借今年最大的一轮风险投资，该公司与众多生物技术公司一起竞相寻找更好的慢性阻塞性肺病治疗方法。",
-              "id": "03234ef93970"
+              "titleZh": "莫德纳和默沙东的疫苗显示出对膀胱癌有作用的“早期迹象”",
+              "summaryZh": "Intismeran达到中期研究门槛的消息向投资者表明，该药物可能不仅对治疗黑色素瘤有用，而且还为两家公司的股价增加了数十亿美元。",
+              "id": "2efaa7da1a9c"
             },
             {
               "title": "肿瘤切缘的干净标准 - 丁香园",
@@ -993,29 +1016,6 @@
               "machineTranslated": false,
               "via": "Google 新闻",
               "id": "14e9d3e2ed36"
-            },
-            {
-              "title": "冬季一摔就不敢动？4个动作帮你稳住“底盘”",
-              "url": "https://www.chinanews.com.cn/jk/2026/12-17/10750276.shtml",
-              "summary": "冬季一摔就不敢动？4个动作帮你稳住“底盘” | 运动是良医",
-              "publishedAt": "2026-12-17T06:13:53.000Z",
-              "source": "中新网健康",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "3497c66638e5"
-            },
-            {
-              "title": "Novo's Wegovy drops into 2027 as a Times Square New Year's Eve celebration sponsor - Fierce Pharma",
-              "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQV0p5SHRMNkNKZU9uSWc5UE1FTHplUEVqLXFvaVBkNUJtQ3RGMEZ3TFA0MmRQWVZBcjYwQ05nMEpjMGw2aU1BWXowRGx6b2dwVjNPUlY2X3R0bjRWNDNWVHB4VWV0cVJfRGZ2VW13MDhWUkFHcVBWcENodEp5UzZab205QW5mRjA4dmV3cWxLTlJXNXh6aXBuQW9uQzBDR1VEREZJQzNUZmJOUTNwdUE?oc=5",
-              "summary": "Novo's Wegovy drops into 2027 as a Times Square New Year's Eve celebration sponsor Fierce Pharma",
-              "publishedAt": "2026-12-16T20:50:00.000Z",
-              "source": "Fierce Pharma",
-              "lang": "en",
-              "machineTranslated": true,
-              "via": "Google 新闻",
-              "titleZh": "Novo 旗下 Wegovy 将于 2027 年成为时代广场除夕庆祝活动赞助商 - Fierce Pharma",
-              "summaryZh": "Novo 旗下 Wegovy 进入 2027 年，成为时代广场除夕庆祝活动赞助商 Fierce Pharma",
-              "id": "3243f44872c2"
             },
             {
               "title": "AI platform designs dual-target peptides",
@@ -1030,27 +1030,49 @@
               "id": "2838281a4d55"
             },
             {
-              "title": "Iambic Therapeutics Inc.股价大涨，获FDA新药临床申请受理并触发武田制药里程碑付款提供者Investing.com - 英为财情 Investing.com",
-              "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBDeVFMeFZ0UWo5MkNLS3ZGcTZfTkNxeVVYZkwtbWRSQkdUeVJqdTRyLUM3dWtlaHc1TGVlRGsybEZqemQtN0VzR3RPazlBc2hRT19qSzRaOXBCaDlNYTItbWtxM3Q0Y2FsMmdITHBCdUE?oc=5",
-              "summary": "Iambic Therapeutics Inc.股价大涨，获FDA新药临床申请受理并触发武田制药里程碑付款提供者Investing.com 英为财情 Investing.com",
-              "publishedAt": "2026-12-17T16:03:00.000Z",
+              "title": "生鹜医药完成超亿元种子轮融资 - 大河财立方",
+              "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5WbVVtSnpuLWJYSi13Ri1RLVpZU1V5dWVfbGZxMUVGOERnMGtUWFhWcmdKYTVjRGJnMDlJM2RmV2VZbkNZRktLUHhBa3RrTTRJMGNv?oc=5",
+              "summary": "生鹜医药完成超亿元种子轮融资 大河财立方",
+              "publishedAt": "2026-12-18T02:11:04.000Z",
               "source": "谷歌新闻·医药",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "68014c847596"
+              "id": "6443857d71ba"
             },
             {
-              "title": "STAT+: CDC backs vaccines in measles fight",
-              "url": "https://www.statnews.com/2026/12/17/cdc-mmr-vaccines-measles-elimination-status-senate-health-package/?utm_campaign=rss",
-              "summary": "Time is running out for the Senate to pass a major health package, and vaccines are a major component of the CDC plan to fight measles.",
-              "publishedAt": "2026-12-17T15:16:50.000Z",
+              "title": "专爱找婴幼儿“下手”，这种病毒冬季活跃，家长小心！",
+              "url": "https://www.chinanews.com.cn/jk/2026/12-18/10750784.shtml",
+              "summary": "每到秋冬季，孩子感冒、咳嗽、拉肚子的情况就明显多了起来。除了大家熟知的流感病毒、呼吸道合胞病毒这些“常客”，还有一种容易被忽视的“隐形元凶”——人博卡病毒(human bocavirus，HBoV)。",
+              "publishedAt": "2026-12-18T01:36:43.000Z",
+              "source": "中新网健康",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "a4506a9938b9"
+            },
+            {
+              "title": "STAT+: Trump administration will restrict 340B eligibility for clinics serving people with STDs and tuberculosis",
+              "url": "https://www.statnews.com/pharmalot/2026/12/17/trump-administration-will-restrict-340b-eligibility-for-clinics-serving-people-with-stds-and-tb/?utm_campaign=rss",
+              "summary": "The Trump administration is tightening eligibility for a federal drug discount program after finding some clinics serving people with STD and tuberculosis “misused” it.",
+              "publishedAt": "2026-12-17T21:53:42.000Z",
               "source": "STAT 健康",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "STAT+：疾病预防控制中心支持疫苗对抗麻疹",
-              "summaryZh": "参议院通过一项重大卫生计划的时间已经不多了，而疫苗是疾病预防控制中心抗击麻疹计划的主要组成部分。",
-              "id": "f3dda816cd1b"
+              "titleZh": "STAT+：特朗普政府将限制为性传播疾病和结核病患者提供服务的诊所享受340B计划的资格",
+              "summaryZh": "特朗普政府在发现一些为性传播疾病和结核病患者提供服务的诊所“滥用”联邦药品折扣计划后，正在收紧该计划的资格条件。",
+              "id": "ddc7af313524"
+            },
+            {
+              "title": "Airfield, backed by J&J, starts up with $285M and a lung drug from China",
+              "url": "https://www.biopharmadive.com/news/airfield-bio-copd-drug-china-il33-tslp/886150/",
+              "summary": "Armed with one of the year&rsquo;s larger venture funding rounds, the company joins a slew of biotechs in a race to find a better treatment for COPD.",
+              "publishedAt": "2026-12-17T16:04:00.000Z",
+              "source": "BioPharma Dive",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "Airfield 在强生 (J&J) 的支持下，以 2.85 亿美元和来自中国的肺部药物启动",
+              "summaryZh": "凭借今年最大的一轮风险投资，该公司与众多生物技术公司一起竞相寻找更好的慢性阻塞性肺病治疗方法。",
+              "id": "03234ef93970"
             },
             {
               "title": "一次手术祛双瘤丨国文医院为双侧原发乳腺癌患者实施根治手术 - 丁香园",
@@ -1062,28 +1084,6 @@
               "machineTranslated": false,
               "via": "Google 新闻",
               "id": "06c37f264d4a"
-            },
-            {
-              "title": "吃对早餐有助改善脂肪肝、辅助控血脂 避开这3类错误搭配",
-              "url": "https://www.chinanews.com.cn/jk/2026/12-17/10750145.shtml",
-              "summary": "俗话说",
-              "publishedAt": "2026-12-17T02:04:50.000Z",
-              "source": "中新网健康",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "a06f4fe788ab"
-            },
-            {
-              "title": "GSK gains COPD drug in buyout of stealthy startup",
-              "url": "https://www.biopharmadive.com/news/gsk-acquire-clement-copd-drug-tcg-labs-soleil/877312/",
-              "summary": "A potentially $1.4 billion acquisition of Clement Therapeutics gives GSK a double-barreled antibody drug aimed at two popular lung disease targets.",
-              "publishedAt": "2026-12-16T21:00:00.000Z",
-              "source": "BioPharma Dive",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "葛兰素史克通过收购秘密初创公司获得慢性阻塞性肺病药物",
-              "summaryZh": "葛兰素史克 (GSK) 可能以 14 亿美元收购 Clement Therapeutics，从而获得针对两种流行肺部疾病目标的双管抗体药物。",
-              "id": "e8f892517a83"
             }
           ],
           "sources": [
@@ -1091,7 +1091,7 @@
               "name": "中新网健康",
               "url": "https://www.chinanews.com.cn/rss/health.xml",
               "via": "RSS",
-              "count": 30,
+              "count": 28,
               "kept": 2
             },
             {
@@ -1112,7 +1112,7 @@
               "name": "丁香园",
               "url": "https://news.google.com/rss/search?q=site%3Adxy.cn&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
-              "count": 27,
+              "count": 17,
               "kept": 2
             },
             {
@@ -1126,7 +1126,7 @@
               "name": "Fierce Pharma",
               "url": "https://news.google.com/rss/search?q=site%3Awww.fiercepharma.com&hl=en-US&gl=US&ceid=US:en",
               "via": "Google 新闻",
-              "count": 46,
+              "count": 41,
               "kept": 1
             },
             {
@@ -1144,25 +1144,25 @@
           "name": "研究 / 数据 / 核查",
           "items": [
             {
-              "title": "复旦一顶刊论文被指存在数据问题，第一作者回应",
-              "url": "http://news.sciencenet.cn/htmlnews/2026/12/576522.shtm",
-              "summary": "去年一项成果引起广泛关注。复旦大学高分子科学系高悦课题组和彭慧胜课题组合作，通过AI和有机电化学的结合成功设计了一种锂载体分子，为废旧电池&ldquo;打一针&rdquo;就可...",
-              "publishedAt": "2026-12-17T23:08:00.000Z",
+              "title": "Anthropic公布数百项AI生成的生物学研究线索",
+              "url": "http://news.sciencenet.cn/htmlnews/2026/12/576526.shtm",
+              "summary": "当地时间12月17日，人工智能公司Anthropic公布一项名为&ldquo;Claude Conjectures&rdquo;的生物学研究计划，开放数百项由Claude模型辅...",
+              "publishedAt": "2026-12-18T09:55:00.000Z",
               "source": "科学网",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "db92b2a9c071"
+              "id": "a2af95a8a756"
             },
             {
-              "title": "基于生物物理膜模拟与合成数据驱动的冷冻电子断层扫描膜分割模型TomoSegNet - 生物通",
-              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1mT05wWVJCRzh0R2ZUVXh5QmpueUtOdFdXUFZwaEI1cXJhcmZZakdyZlhSaFAtbXM4dlFqbGFHVjBqTEVpRlFzWG5EN0JRMEJaeVZ4VEstX0ZNSGlHNjV2dkw4N1VRMW5ta0hn?oc=5",
-              "summary": "基于生物物理膜模拟与合成数据驱动的冷冻电子断层扫描膜分割模型TomoSegNet 生物通",
-              "publishedAt": "2026-12-17T16:10:36.000Z",
+              "title": "数据会骗人？按预期进球赫尔城应排在第17位，上赛季更是降入英甲 - 直播吧",
+              "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1Oci1xNWxseDd3cEd6a1JXSVZhblg4Ml9uMnJPY1JqVTZlMWhNcEQyOV9YcE9GRTUyZEUyYVpNV29Wc3RXTVNQUU9qOWlfem81ZEE3dE1BczdPUEg0NmZBdElhRjdkVXRXTTdULTE4YzZHMEdaYm9HaQ?oc=5",
+              "summary": "数据会骗人？按预期进球赫尔城应排在第17位，上赛季更是降入英甲 直播吧",
+              "publishedAt": "2026-12-18T02:25:30.000Z",
               "source": "谷歌新闻·科学",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "c061f58164e6"
+              "id": "29538a8816ce"
             },
             {
               "title": "Excitement and career anxiety were mixed at a major AI conference",
@@ -1201,25 +1201,25 @@
               "id": "caa922ea108a"
             },
             {
-              "title": "金国藩院士逝世，享年97岁",
-              "url": "http://news.sciencenet.cn/htmlnews/2026/12/576521.shtm",
-              "summary": "中国共产党党员、中国工程院首批院士、我国著名的光学工程专家、教育家，我国光学仪器、光学信息处理和二元光学领域的主要奠基人之一，清华大学精密仪器系教授金国藩同志，因病医...",
-              "publishedAt": "2026-12-17T23:00:00.000Z",
+              "title": "怎样的一生，才能此生无悔，再许来生？",
+              "url": "http://news.sciencenet.cn/htmlnews/2026/12/576525.shtm",
+              "summary": "1916年12月18日，安徽芜湖将军巷8号，一户教师家庭添了个男孩。八岁那年，他走进芜湖最早的新式学堂芜关小学。放学后，鸡毛山后的坡地上，总有他和伙伴们追着竹蜻蜓奔跑的身影。...",
+              "publishedAt": "2026-12-18T08:50:00.000Z",
               "source": "科学网",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "5d3bc2fb09ef"
+              "id": "468289356b93"
             },
             {
-              "title": "12月17日常山北明（000158）龙虎榜数据：北向资金净卖出3.44亿元（3日） - 新浪网",
-              "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQdVhHa2FkeVo5elVrZUlKenJ5UkFleVBtY0t2WmktQWxuYUNkQzFjV3hYT2pzYVNTS0xhQWljYnVYUWhON2pIWENIVVQ1ZF85eF81azU3U2QzQ1cxTzk1UldGSG40cklTSmxYZHRwUkFOcnBnZTA4M0wzYm84djdUT3hn?oc=5",
-              "summary": "12月17日常山北明（000158）龙虎榜数据：北向资金净卖出3.44亿元（3日） 新浪网",
-              "publishedAt": "2026-12-17T16:08:54.000Z",
+              "title": "营销技能五维模型：从用户洞察到数据驱动的实战框架 - CSDN",
+              "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB6bnpua3REYmdmSXhtWl9qQmpiWnI1Sksxc2dNRnNsVjRFd2dEM0hlZkx5N0x6VHdLNUJSODNMSzl4YnlRc0N5QUVLVVhwdVVvaGxQM2tMcVVxcEtxczRN?oc=5",
+              "summary": "营销技能五维模型：从用户洞察到数据驱动的实战框架 CSDN",
+              "publishedAt": "2026-12-18T02:15:39.000Z",
               "source": "谷歌新闻·科学",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "f01acc7e46f5"
+              "id": "6b6062a19f71"
             },
             {
               "title": "For a galactic getaway, build a stellar engine",
@@ -1246,37 +1246,37 @@
               "id": "ae2ead4d76a3"
             },
             {
-              "title": "What does Jason Arday’s death mean for sociology?",
-              "url": "https://www.nature.com/articles/d41586-026-03873-8",
-              "summary": "Nature, Published online: 17 December 2026; doi:10.1038/d41586-026-03873-8 Sociologists and education researchers seek to draw lessons from a tragedy, and consider how academia should respond.",
+              "title": "Naked mole rats can breathe through their skin",
+              "url": "https://www.nature.com/articles/d41586-026-04132-6",
+              "summary": "Nature, Published online: 17 December 2026; doi:10.1038/d41586-026-04132-6 A substantial amount of oxygen flows through the nearly hairless skin of newborn mole rats, which live in deep burrows where fresh air is scarce.",
               "publishedAt": "2026-12-17T00:00:00.000Z",
               "source": "Nature",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "杰森·阿尔戴的去世对社会学意味着什么？",
-              "summaryZh": "《自然》，在线发表：2026 年 12 月 17 日； doi:10.1038/d41586-026-03873-8 社会学家和教育研究人员试图从悲剧中吸取教训，并考虑学术界应如何应对。",
-              "id": "16eb969f6d4d"
+              "titleZh": "裸鼹鼠可以通过皮肤呼吸。",
+              "summaryZh": "《自然》，在线发表日期：2026年12月17日；doi:10.1038/d41586-026-04132-6大量氧气流经新生裸鼹鼠的几乎无毛的皮肤，它们生活在新鲜空气稀缺的深层洞穴中。",
+              "id": "32a875c1610e"
             },
             {
-              "title": "2026年度博士后科研业绩评估考核资助结果公布",
-              "url": "http://news.sciencenet.cn/htmlnews/2026/12/576520.shtm",
-              "summary": "全国博士后管委会办公室中国博士后科学基金会关于印发2026年度博士后科研业绩评估考核资助结果的通知 博管办〔2026〕219号 各省、自治区、直辖市及新疆生产建...",
-              "publishedAt": "2026-12-17T22:42:00.000Z",
+              "title": "《科学》杂志评出2026年度十大科学突破",
+              "url": "http://news.sciencenet.cn/htmlnews/2026/12/576524.shtm",
+              "summary": "数学领域的AI革命获评《科学》杂志2026年度突破。 图片来源：《科学》杂志编辑部 最新一期美国《科学》杂志公布了2026年度十大科学突破，人工智能（AI）在数学...",
+              "publishedAt": "2026-12-18T07:56:00.000Z",
               "source": "科学网",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "4e9d9f72c86f"
+              "id": "866c2563ecff"
             },
             {
-              "title": "【化工学院】科研工具传经验 数据处理助科研 - 武汉科技大学",
-              "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB4MndaQlEzRzVSbEN6Vm03Y0VpYUYzdU5HU21nMzdab2xOOGgtdHAwRUZkZ2dfY0tDZmUxRVJ1UThrTDZRYWpEZmRsTnJ5Y25Tc09jY1Y3RUc?oc=5",
-              "summary": "【化工学院】科研工具传经验 数据处理助科研 武汉科技大学",
-              "publishedAt": "2026-12-17T15:57:06.000Z",
+              "title": "Reddit股价盘后下跌，谷歌数据协议进入最后120天，续约前景不明 提供者 Investing.com - 英为财情 Investing.com",
+              "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5udkxJU3p6UzVZWWRTaUFJRXljLVRGRDZXelJGcTFoUTNzRzF1RG9OUThYVF9US2NzTVVfZExfeTl5d0FEVGVPd19vYk5JNVNmTndlZXlxaFRRSlBIS3FJMG5OZUxaYlNnNWsxMk44UUg?oc=5",
+              "summary": "Reddit股价盘后下跌，谷歌数据协议进入最后120天，续约前景不明 提供者 Investing.com 英为财情 Investing.com",
+              "publishedAt": "2026-12-18T01:59:00.000Z",
               "source": "谷歌新闻·科学",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "7334cd8a0fcc"
+              "id": "1333d43256ff"
             }
           ],
           "sources": [
@@ -1323,28 +1323,16 @@
           "name": "航天 / 天文",
           "items": [
             {
-              "title": "Northern Coalsack Nebula",
-              "url": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
-              "summary": "This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation. First identified in images from Hubble, this dark and dusty scene is in the constellation Cy…",
-              "publishedAt": "2026-12-17T17:13:58.000Z",
-              "source": "NASA",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "北部煤袋星云",
-              "summaryZh": "这张来自 NASA/ESA 哈勃太空望远镜于 2026 年 12 月 15 日发布的新图像展示了一个罕见的恒星形成地点。这个黑暗而尘土飞扬的场景首先是在哈勃望远镜的图像中发现的，它位于 Cy 星座……",
-              "id": "c2ad49231e8f"
-            },
-            {
-              "title": "Satellites spot hidden wildfires in the Amazon | Space photo of the day for Dec. 17, 2026",
-              "url": "https://www.space.com/astronomy/earth/satellites-spot-hidden-wildfires-in-the-amazon-space-photo-of-the-day-for-dec-17-2026",
-              "summary": "Satellites hunting for secret wildfires in the Amazon have found unexpected burning across the rainforest.",
-              "publishedAt": "2026-12-17T15:00:00.000Z",
+              "title": "NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi",
+              "url": "https://www.space.com/space-exploration/launches-spacecraft/nasa-targeting-jan-19-for-bounceback-launch-of-boeings-starliner-astronaut-taxi",
+              "summary": "NASA announced today (Dec. 17) that it's targeting Jan. 19 for the next launch of Boeing's Starliner spacecraft, which will kick off an uncrewed mission to the International Space Station.",
+              "publishedAt": "2026-12-18T00:04:09.000Z",
               "source": "Space.com",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "卫星发现亚马逊地区隐藏的野火2026 年 12 月 17 日当天的太空照片",
-              "summaryZh": "卫星在亚马逊寻找秘密野火，发现整个雨林意外燃烧。",
-              "id": "43513b05a2ad"
+              "titleZh": "美国宇航局计划于1月19日再次发射波音公司的Starliner宇航员载人飞船",
+              "summaryZh": "美国宇航局今天（12月17日）宣布，计划于1月19日再次发射波音公司的Starliner（星际飞船）宇宙飞船，这将开启一次飞往国际空间站的无人飞行任务。",
+              "id": "d91323b971c1"
             },
             {
               "title": "How did a secret dust help blindly test BepiColombo’s instruments?",
@@ -1359,28 +1347,16 @@
               "id": "74b6d1800b94"
             },
             {
-              "title": "NASA Updates Exploration Architecture to Align with Space Policy",
-              "url": "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
-              "summary": "NASA released key documents Thursdaythat align NASA’s human exploration architecture with National Space Policy priorities. The documents signal a need to industry, international partners, and academia for research, tech…",
-              "publishedAt": "2026-12-17T16:52:46.000Z",
-              "source": "NASA",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "NASA 更新探索架构以符合太空政策",
-              "summaryZh": "美国宇航局周四发布了重要文件，使美国宇航局的人类探索架构与国家太空政策优先事项保持一致。这些文件表明工业界、国际合作伙伴和学术界需要研究、技术……",
-              "id": "6647ef55655b"
-            },
-            {
-              "title": "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS",
-              "url": "https://www.space.com/space-exploration/launches-spacecraft/ula-starts-preparing-atlas-v-rocket-for-new-starliner-mission-to-the-iss",
-              "summary": "The wheels are in motion for the next mission of Boeing's Starliner astronaut taxi, which could launch as soon as January.",
-              "publishedAt": "2026-12-17T13:00:00.000Z",
+              "title": "On this day in space! Dec. 17, 2012: NASA's twin GRAIL spacecraft crash into the moon after running out of fuel",
+              "url": "https://www.space.com/space-exploration/on-this-day-in-space-dec-17-2012-nasas-twin-grail-spacecraft-crash-into-the-moon-after-running-out-of-fuel",
+              "summary": "On Dec. 17, 2012, NASA's twin GRAIL spacecraft crashed into the moon after running out of fuel. Here's why it mattered.",
+              "publishedAt": "2026-12-17T21:57:09.000Z",
               "source": "Space.com",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "ULA 开始为前往国际空间站的新 Starliner 任务准备 Atlas V 火箭",
-              "summaryZh": "波音公司的 Starliner 宇航员出租车的下一次任务已经启动，最快可能在一月份发射。",
-              "id": "981c32d9b0a5"
+              "titleZh": "太空中的历史上的今天！2012年12月17日：美国宇航局的GRAIL双子飞船在燃料耗尽后撞上月球",
+              "summaryZh": "2012年12月17日，美国宇航局的GRAIL双子星飞船在燃料耗尽后撞向月球。以下是其重要性的原因。",
+              "id": "3b6752b8058a"
             },
             {
               "title": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
@@ -1395,28 +1371,16 @@
               "id": "776e1f2f5246"
             },
             {
-              "title": "This immersive star projector gets you closer to space — now 20% off in this Walmart deal just in time for the Holidays",
-              "url": "https://www.space.com/stargazing/skywatching-kit/this-immersive-star-projector-gets-you-closer-to-space-now-20-percent-off-in-this-walmart-deal",
-              "summary": "Ideal as a gift this festive season or even if you want to wow your party guests on New Years Eve, the Rosetta 3D Galaxy Star Projector is great for immersive space light shows and transporting you to another world.",
-              "publishedAt": "2026-12-17T11:09:01.000Z",
+              "title": "'Dune: Part 3' wraps up Denis Villeneuve's trilogy, but it was nearly directed by another famous filmmaker",
+              "url": "https://www.space.com/entertainment/space-movies-shows/dune-part-3-wraps-up-denis-villeneuves-trilogy-but-it-was-nearly-directed-by-another-famous-filmmaker",
+              "summary": "Before Denis Villeneuve brought a certain je ne sais quoi to Dune, Mark Wahlberg's BFF was gearing up to bring Arrakis to life.",
+              "publishedAt": "2026-12-17T21:00:00.000Z",
               "source": "Space.com",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "这款身临其境的星空投影仪让您更接近太空 - 现在在沃尔玛促销活动中，节日期间可享受 20% 的折扣",
-              "summaryZh": "Rosetta 3D Galaxy Star 投影仪非常适合作为节日礼物，或者即使您想在新年前夜让派对客人惊叹不已，它也非常适合进行沉浸式太空灯光表演，将您带到另一个世界。",
-              "id": "a01140718dab"
-            },
-            {
-              "title": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees",
-              "url": "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
-              "summary": "APOD Science APOD APOD: 2026 December 17 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photogra…",
-              "publishedAt": "2026-12-17T05:05:00.000Z",
-              "source": "NASA",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "APOD：2026 年 12 月 17 日 – 冬季核桃树之间的双子座流星雨",
-              "summaryZh": "APOD 科学 APOD APOD：2026 年 12 月 17 日 –… 今天的 APOD 存档提交索引 搜索日历 RSS 教育 关于 讨论 APOD 天文学 每日图片 探索宇宙！每天都有不同的图像或照片……",
-              "id": "a424d72a9e68"
+              "titleZh": "《沙丘3》将为丹尼斯·维伦纽夫的三部曲画上句号，但这部电影差点由另一位著名导演执导。",
+              "summaryZh": "在丹尼斯·维伦纽瓦（Denis Villeneuve）为《沙丘》（Dune）注入某种“难以言喻的魅力”之前，马克·沃尔伯格（Mark Wahlberg）的挚友正准备将阿拉基斯（Arrakis）带入现实。",
+              "id": "db1bbea04909"
             },
             {
               "title": "Latest updates: BepiColombo's arrival at Mercury",
@@ -1431,28 +1395,16 @@
               "id": "3ca53c14e317"
             },
             {
-              "title": "Astronomers discover a first-of-its-kind stellar partnership between a 'dead star' and a 'failed star'",
-              "url": "https://www.space.com/astronomy/stars/astronomers-discover-a-first-of-its-kind-stellar-partnership-between-a-dead-star-and-a-failed-star",
-              "summary": "Astronomers have discovered the first-ever pairing of a dead star, a white dwarf, and a failed star, a brown dwarf that never ignited at all.",
-              "publishedAt": "2026-12-17T11:00:00.000Z",
+              "title": "This stunning sci-fi short about an alien and an astronaut will break your heart in just 11 minutes (video)",
+              "url": "https://www.space.com/entertainment/space-movies-shows/this-stunning-sci-fi-short-about-an-alien-and-an-astronaut-will-break-your-heart-in-just-11-minutes-video",
+              "summary": "Even in space, your crush isn't always who you want them to be.",
+              "publishedAt": "2026-12-17T20:00:00.000Z",
               "source": "Space.com",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "天文学家发现“死亡恒星”和“失败恒星”之间存在史无前例的恒星伙伴关系",
-              "summaryZh": "天文学家首次发现了一颗死亡恒星（白矮星）和一颗失败恒星（一颗从未点燃的褐矮星）的配对。",
-              "id": "f4ec68361cb2"
-            },
-            {
-              "title": "Terra’s Parting Shot",
-              "url": "https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/",
-              "summary": "The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and atmosphere.",
-              "publishedAt": "2026-12-17T05:00:00.000Z",
-              "source": "NASA",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "泰拉的离别镜头",
-              "summaryZh": "NASA 卫星最后一次拍摄了密西西比河三角洲的图像，结束了近 27 年对地球陆地、海洋和大气的观测。",
-              "id": "f6bcb487265c"
+              "titleZh": "这部精彩的科幻短片讲述了一位外星人和一位宇航员的故事，短短11分钟就会让您心碎（视频）",
+              "summaryZh": "即使在太空中，你的心上人也不总是你希望的那样。",
+              "id": "79f5cf80760f"
             },
             {
               "title": "First images from Roman space telescope unveiled",
@@ -1472,8 +1424,9 @@
               "name": "NASA",
               "url": "https://www.nasa.gov/feed/",
               "via": "RSS",
-              "count": 10,
-              "kept": 4
+              "count": 0,
+              "error": "HTTP 429",
+              "kept": 0
             },
             {
               "name": "欧洲空间局",
@@ -1497,138 +1450,138 @@
           "name": "手机 / 电脑 / 硬件",
           "items": [
             {
-              "title": "六千到八千系统好的手机怎么选？3个维度说清ColorOS/鸿蒙/OriginOS真实差距+FAQ - 手机新浪网",
-              "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9nSFIwSk9uN0F4WndfbEVoWEhvVW01WEMtWmgxYnVzNkNYODVVVFVKMzFTUGV6N3RSdlZtdmpFWXM3ZG9IUVhzTVRqeFRVZzFZakY4cUNZVjd4dGFvamtj?oc=5",
-              "summary": "六千到八千系统好的手机怎么选？3个维度说清ColorOS/鸿蒙/OriginOS真实差距+FAQ 手机新浪网",
-              "publishedAt": "2026-12-17T17:09:18.000Z",
+              "title": "一英寸大底手机有哪些？2026年这4款闭眼选，2个代价要说清+FAQ - 新浪网",
+              "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1fUzRvRGpJZFkxMmVlVGlHTEp6SlFNYVFtemZJNzExaTExVWxmLVVUS2NYclBwTUo2ZGVJWkVsZm1tOU1ocDA3UnNGYjVzeG9pV2d5RUhiV2huemxKWnZUTHRfbUNiVUhlSWVET2V1cUduUQ?oc=5",
+              "summary": "一英寸大底手机有哪些？2026年这4款闭眼选，2个代价要说清+FAQ 新浪网",
+              "publishedAt": "2026-12-18T02:31:17.000Z",
               "source": "谷歌新闻·数码",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "3382845540ad"
+              "id": "966c32e170d4"
             },
             {
-              "title": "Police found $200 million worth of NVIDIA chips in stolen tractor-trailers",
-              "url": "https://www.engadget.com/2349346/police-found-200-million-worth-of-nvidia-chips-in-stolen-tractor-trailers/",
-              "summary": "These things are showing up just about everywhere.",
-              "publishedAt": "2026-12-17T16:37:24.000Z",
-              "source": "Engadget",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "警方在失窃的牵引拖车中发现了价值 2 亿美元的 NVIDIA 芯片",
-              "summaryZh": "这些东西几乎随处可见。",
-              "id": "4ace2d2bf103"
+              "title": "地平线余凯：智驾行业过度营销算力现象正在透支用户信任，呼吁算力回归真实",
+              "url": "https://www.ithome.com/1/043/877.htm",
+              "summary": "IT之家 12 月 18 日消息，2026 地平线技术生态大会于今日（12 月 18 日）举行，地平线创始人兼 CEO 余凯在大会上提出， 智驾行业过度营销算力现象，正在透支用户信任，呼吁算力回归真实 。 IT之家从大会获悉，余凯宣布，地平线与中国汽车芯片标准检测认证联盟，联合倡导行业采用科学严谨的算力宣传口径，地平线郑重承诺“ 未来采用 8bit 稠密算力作为统一算力口径 ”。 余凯还介绍称，地平线发布 HSD Next Versio…",
+              "publishedAt": "2026-12-18T02:30:32.000Z",
+              "source": "IT之家",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "53eb4422e115"
             },
             {
-              "title": "Broadcom-TOPPAN venture reportedly plans glass substrate pilot line for 2027",
-              "url": "https://www.tomshardware.com/tech-industry/manufacturing/broadcom-is-reportedly-adding-a-glass-substrate-pilot-line-to-its-ai-chip-supply-chain-toppan-joint-venture-plans-a-15-000-sheet-a-month-line-in-singapore-for-2027",
-              "summary": "Broadcom and TOPPAN’s AST joint venture reportedly plans a glass substrate pilot line in Singapore, targeting operation in 2027.",
-              "publishedAt": "2026-12-17T16:35:00.000Z",
-              "source": "Tom’s Hardware",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "据报道 Broadcom-凸版合资企业计划于 2027 年建立玻璃基板试验线",
-              "summaryZh": "据报道，博通和凸版的 AST 合资企业计划在新加坡建设一条玻璃基板试验线，目标于 2027 年投入运营。",
-              "id": "fd0da7b2b5bf"
-            },
-            {
-              "title": "The Fitbit Air and Fitbit Edge are both on sale for the first time",
-              "url": "https://www.theverge.com/gadgets/1057694/google-fitbit-air-edge-fitness-tracker-holiday-sale-2026-deals",
-              "summary": "For anyone looking to track their fitness progress in the new year, the Fitbit Air and Fitbit Edge are now on sale for $89.99 and $149.99, respectively, marking the first discount we’ve seen on either fitness tracker. Yo…",
-              "publishedAt": "2026-12-17T16:32:31.000Z",
+              "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+              "summary": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby residents with higher e…",
+              "publishedAt": "2026-12-18T02:01:55.000Z",
               "source": "The Verge",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "Fitbit Air 和 Fitbit Edge 均首次发售",
-              "summaryZh": "对于想要在新的一年追踪健身进度的人来说，Fitbit Air 和 Fitbit Edge 现已分别以 89.99 美元和 149.99 美元的价格出售，这是我们在这两款健身追踪器上看到的首次折扣。哟…",
-              "id": "76c879caa8eb"
+              "titleZh": "Meta的大型人工智能数据中心正在对国会的新许可法进行考验",
+              "summaryZh": "为了为Meta计划在路易斯安那州乡村地区建设的数据中心供电，当地公用事业公司Entergy希望新建七座燃气发电厂。这是一个骇人听闻的例子，说明了能源需求量极大的人工智能如何会让附近的居民承受更高的……",
+              "id": "51ece29d8d93"
             },
             {
-              "title": "PHP 8.6.1 等五大版本同步更新：修复多个高危漏洞",
-              "url": "https://www.ithome.com/1/043/786.htm",
-              "summary": "IT之家 12 月 18 日消息，PHP 团队于 12 月 17 日发布多项安全更新，包括 PHP 8.2.37、8.3.38、8.4.29、8.5.14 和 8.6.1，涉及目前受支持的多个 PHP 分支。 本次更新主要修复安全漏洞，官方建议所有相关版本用户尽快升级。 根据 PHP 官方公告，此次更新属于安全版本发布，共修复 15 个 CVE 安全漏洞，其中包含多个被评定为严重（Critical）等级的问题。其中，严重级别漏洞涉及多个…",
-              "publishedAt": "2026-12-17T16:10:39.000Z",
-              "source": "IT之家",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "a81550aa02dc"
-            },
-            {
-              "title": "macOS 27 vs. Linux Performance With The Apple M4 On Gravity Linux",
-              "url": "https://www.phoronix.com/review/macos-gravity-linux-m4",
-              "summary": "While Asahi Linux isn't yet officially supporting Apple M4 Macs and the upstream Linux kernel currently has only very basic support for the Apple M4 for being aboe to boot the kernel but not much more, Gravity Linux rece…",
-              "publishedAt": "2026-12-17T16:04:15.000Z",
+              "title": "Intel Xe3 Graphics On Linux See Up To +12.6% Performance From One Line Of Code",
+              "url": "https://www.phoronix.com/news/Intel-Xe3-Subgroup-32",
+              "summary": "For those on Intel Xe3 graphics with Panther Lake or Wildcat Lake as well as affecting Intel graphics hardware moving forward like Xe3P, altering what amounts to a single line of code is showing some nice performance gai…",
+              "publishedAt": "2026-12-18T01:56:46.000Z",
               "source": "Phoronix",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "Gravity Linux 上 Apple M4 的 macOS 27 与 Linux 性能比较",
-              "summaryZh": "虽然 Asahi Linux 尚未正式支持 Apple M4 Mac，并且上游 Linux 内核目前仅对 Apple M4 提供非常基本的支持，以便启动内核，但仅此而已，但 Gravity Linux 已经...",
-              "id": "5e66e8096a14"
+              "titleZh": "英特尔锐炫Xe3显卡在Linux上通过一行代码实现高达12.6%的性能提升",
+              "summaryZh": "对于使用搭载Panther Lake或Wildcat Lake的英特尔Xe3显卡的用户，以及未来将使用英特尔显卡硬件（如Xe3P）的用户来说，修改相当于一行代码的内容即可带来不错的性能提升……",
+              "id": "c4616ca31e52"
             },
             {
-              "title": "XCD 1,7/65E 评测：从哈苏新一代「镜皇」，看到中画幅摄影的未来",
-              "url": "https://www.ifanr.com/1701692?utm_source=rss&utm_medium=rss&utm_campaign",
-              "summary": "接下来哈苏大概率会补齐定焦大三元 E 系列镜头；而尚未榨干的性能或许意味着下一代机身的连拍、对焦性能会再进一步。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-              "publishedAt": "2026-12-17T12:21:36.000Z",
-              "source": "爱范儿",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "2258305a00c7"
-            },
-            {
-              "title": "你的隐私你做主，所有人都应该知道的 iPhone 隐私保护技巧",
-              "url": "https://sspai.com/post/99910",
-              "summary": "这篇文章整理了一些能够让你更好地保护 iPhone 数据和隐私安全的技巧，希望能对你有所帮助。 查看全文",
-              "publishedAt": "2026-12-17T09:18:05.000Z",
+              "title": "派早报：富士 X-T6 相机正式开售、大疆发布 Osmo Mobile 9 手机云台等",
+              "url": "https://sspai.com/post/120954",
+              "summary": "Anthropic 与 Arm 合作推进 MHS 标准、一加发布 Turbo 7 系列等。 查看全文",
+              "publishedAt": "2026-12-18T00:47:22.000Z",
               "source": "少数派",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "ee6314c5e43c"
+              "id": "83e4cd6e3e56"
             },
             {
-              "title": "防水好的手机打游戏散热强吗？3款主动散热机型实测告诉你答案+FAQ - 手机新浪网",
-              "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE90TW9CbHRrUjR0V2hMZDFDUkFuamFxRWJwLURvckRaTmtYNkE1WW55cEZtWlhQUEdBR0Mtd2VMUzlCRVlxaVBwaVRhbks4clJYQ1BFVTB0ZE5KUFFhX1RJ?oc=5",
-              "summary": "防水好的手机打游戏散热强吗？3款主动散热机型实测告诉你答案+FAQ 手机新浪网",
-              "publishedAt": "2026-12-17T17:07:14.000Z",
+              "title": "早报｜全球手机产量同比降近两成/微信语音新增清晰度增强/GTA6创美国首发销售纪录",
+              "url": "https://www.ifanr.com/1702325?utm_source=rss&utm_medium=rss&utm_campaign",
+              "summary": "· 《GTA VI》成为美国历史上首发规模最大的游戏 · 保时捷 CEO：911 永远不会推出纯电版 · 赛力斯首款消费级机器狗 Brio 亮相，搭载豆包大模型 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+              "publishedAt": "2026-12-18T00:30:11.000Z",
+              "source": "爱范儿",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "cb0f5afcf348"
+            },
+            {
+              "title": "Google knew schools and parents wouldn't like Gemini being forced on kids, report says",
+              "url": "https://www.engadget.com/2350084/google-knew-schools-and-parents-wouldnt-like-gemini-being-forced-on-kids-report-says/",
+              "summary": "Parents told the company in 2023 they were worried about the effect AI could have on their kids.",
+              "publishedAt": "2026-12-18T00:09:49.000Z",
+              "source": "Engadget",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "据报道，谷歌知道学校和家长不会愿意让Gemini强加给孩子。",
+              "summaryZh": "2023年，家长们向该公司表示，他们担心人工智能会对孩子产生影响。",
+              "id": "b8258198d3de"
+            },
+            {
+              "title": "Lutnick says smuggled Nvidia chips went from Dell and Supermicro to China",
+              "url": "https://www.tomshardware.com/tech-industry/policy/lutnick-says-smuggled-nvidia-chips-went-from-dell-and-supermicro-to-china-commerce-secretary-tells-senators-that-chips-likely-did-not-go-directly-from-nvidia-to-megaspeed",
+              "summary": "He also partially put the blame of export control failures to other members of the Trump administration.",
+              "publishedAt": "2026-12-17T20:30:00.000Z",
+              "source": "Tom’s Hardware",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "Lutnick称，走私的Nvidia芯片从戴尔和超微公司流向中国",
+              "summaryZh": "他还将出口管制失败的部分责任归咎于特朗普政府的其他成员。",
+              "id": "b897f824726b"
+            },
+            {
+              "title": "夜景拍照好的手机有哪些？5款旗舰实测横评+选购避坑指南+FAQ - 新浪网",
+              "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1yeG9LMmhBVERQS2RlVWljUm9LNmk2SE4zdnNsa190RTRfYng1WlVEQzBxOGU3VnZOYk5hOVBYZHF2ZnpVaFd4bHlmSE9NQUNvSVBZZ29qVk9kUmNXd0ozVXZsRTN0dWdWR3FEbXNDS1VjQQ?oc=5",
+              "summary": "夜景拍照好的手机有哪些？5款旗舰实测横评+选购避坑指南+FAQ 新浪网",
+              "publishedAt": "2026-12-18T02:29:21.000Z",
               "source": "谷歌新闻·数码",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "f02ddaa68c1f"
+              "id": "49aba0b123df"
             },
             {
-              "title": "Grab a 2TB SSD from MSI for 14 cents per GB right now, saving $160",
-              "url": "https://www.tomshardware.com/pc-components/ssds/grab-a-2tb-ssd-from-msi-for-14-cents-per-gb-right-now-saving-usd160-a-budget-friendly-upgrade-for-your-gaming-pc-is-the-cheapest-gen-5-drive-on-sale-right-now-down-to-usd279-99",
-              "summary": "There's a $160 saving on a 2TB MSI Spatium M560 SSD to be had right now, $60 cheaper than any other Gen 5 drive and down to $279.99 right now.",
-              "publishedAt": "2026-12-17T16:30:00.000Z",
-              "source": "Tom’s Hardware",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "立即购买 MSI 的 2TB SSD，每 GB 14 美分，节省 160 美元",
-              "summaryZh": "现在购买 2TB MSI Spatium M560 SSD 可节省 160 美元，比任何其他 Gen 5 硬盘便宜 60 美元，现在降至 279.99 美元。",
-              "id": "06b985758ebb"
-            },
-            {
-              "title": "Spotify will let you stream imported audio files on other devices",
-              "url": "https://www.engadget.com/2349286/spotify-will-let-you-stream-imported-audio-files-on-other-devices/",
-              "summary": "Spotify is revamping its Local Files feature, which will let you share uploads with up to 10 other people.",
-              "publishedAt": "2026-12-17T16:14:32.000Z",
-              "source": "Engadget",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "Spotify 将允许您在其他设备上流式传输导入的音频文件",
-              "summaryZh": "Spotify 正在改进其本地文件功能，该功能将允许您与最多 10 个人共享上传内容。",
-              "id": "8deb2902dcb7"
-            },
-            {
-              "title": "曝鸿海子公司近百颗英伟达 B200 芯片失窃，涉事员工已被羁押",
-              "url": "https://www.ithome.com/1/043/784.htm",
-              "summary": "IT之家 12 月 17 日消息，据《日经亚洲》今日报道，鸿海集团旗下 AI 服务器制造商工业富联子公司鸿佰科技解雇了数名涉嫌参与英伟达 B200 芯片盗窃事件的员工，涉案芯片数量达到近百颗。 鸿海表示，鸿佰科技在发现货运数据存在异常、并观察到包括生产线员工在内的多名员工行为可疑后，启动内部调查并报警处理。 鸿海发言人表示，公司发现异常后主动向警方报案，并全力配合调查，同时加强内部管理及安全管控机制。由于案件已经进入司法程序，公司暂不便…",
-              "publishedAt": "2026-12-17T15:55:19.000Z",
+              "title": "村民都没见过实物：研究人员在巴布亚新几内亚利用热成像无人机成功抓拍珍稀树袋鼠，10 天内记录 54 只",
+              "url": "https://www.ithome.com/1/043/873.htm",
+              "summary": "IT之家 12 月 18 日消息，据外媒 phys.org 报道，巴布亚新几内亚西北部的托里切利山脉（Torricelli Mountains）是全球唯一同时生活着三种珍惜树袋鼠（斯科特树袋鼠、金披肩树袋鼠、芬氏树袋鼠）的地区。然而这些树袋鼠基本都生活在茂密的热带雨林树冠层中，行动隐蔽且善于伪装，即使是长期居住在当地的居民，也很难亲眼见到它们。 近日，Emmeline Norris 研究团队与非营利组织 Tenkile Conserva…",
+              "publishedAt": "2026-12-18T02:26:47.000Z",
               "source": "IT之家",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "4fc3313ea8d2"
+              "id": "5d13a062a947"
+            },
+            {
+              "title": "NYC passes Delivery Protection Act that would limit Amazon’s third-party deliveries",
+              "url": "https://www.theverge.com/policy/1058863/new-york-city-delivery-protection-act-passed-amazon",
+              "summary": "The New York City Council approved the Delivery Protection Act on Thursday, which the New York Times says makes it the first city in the US to regulate \"last mile deliveries\" by Amazon and other companies. Amazon has bee…",
+              "publishedAt": "2026-12-17T23:52:44.000Z",
+              "source": "The Verge",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "纽约市通过《派送保障法案》，将限制亚马逊的第三方派送服务",
+              "summaryZh": "纽约市议会于周四批准了《派送保障法案》，据《纽约时报》报道，这使纽约成为美国首个对亚马逊及其他公司“最后一英里派送”进行监管的城市。亚马逊一直……",
+              "id": "378c5fc4fee3"
+            },
+            {
+              "title": "Scout Motors will manufacture an Audi vehicle in the US",
+              "url": "https://www.engadget.com/2350061/scout-motors-will-manufacture-an-audi-vehicle-in-the-us/",
+              "summary": "The vehicle will be the first US-made Audi (whenever it actually goes to production).",
+              "publishedAt": "2026-12-17T23:25:27.000Z",
+              "source": "Engadget",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "Scout Motors将在美国生产奥迪汽车",
+              "summaryZh": "这款车将是首款美国制造的奥迪（如果它真的投入生产的话）。",
+              "id": "bd3e74422fd5"
             }
           ],
           "sources": [
@@ -1644,7 +1597,7 @@
               "url": "https://www.tomshardware.com/feeds.xml",
               "via": "RSS",
               "count": 50,
-              "kept": 2
+              "kept": 1
             },
             {
               "name": "Phoronix",
@@ -1672,7 +1625,7 @@
               "url": "https://www.theverge.com/rss/index.xml",
               "via": "RSS",
               "count": 10,
-              "kept": 1
+              "kept": 2
             },
             {
               "name": "Engadget",
@@ -1685,7 +1638,7 @@
               "name": "谷歌新闻·数码",
               "url": "https://news.google.com/rss/search?q=%E6%95%B0%E7%A0%81%20OR%20%E6%89%8B%E6%9C%BA%20OR%20%E7%94%B5%E8%84%91%20OR%20%E7%A1%AC%E4%BB%B6&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
-              "count": 100,
+              "count": 98,
               "kept": 2
             }
           ],
@@ -1703,135 +1656,134 @@
           "name": "国际冲突 / 地缘 / 国防",
           "items": [
             {
-              "title": "US House rejects defense policy bill, raising concern it may fail for the first time",
-              "url": "https://www.defensenews.com/news/pentagon-congress/2026/12/17/us-house-rejects-defense-policy-bill-raising-concern-it-may-fail-for-the-first-time/",
-              "summary": "U.S. lawmakers scrambled on Wednesday to find a way to pass a $1.15 trillion defense policy bill after opposition stalled it in the House of Representatives.",
-              "publishedAt": "2026-12-17T16:59:43.000Z",
-              "source": "Defense News",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "美国众议院否决国防政策法案，引发人们对该法案可能首次失败的担忧",
-              "summaryZh": "1.15 万亿美元的国防政策法案在众议院遭到反对后陷入僵局，美国立法者周三忙于寻找通过该法案的方法。",
-              "id": "c9f3660f1750"
-            },
-            {
-              "title": "以色列与德国签署价值50亿美元的导弹协议，这是以色列最大的出口协议之一。 - Al-Monitor",
-              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5OV0NGdUpySjJhWkhxa3cyXy1kWEhQVlpMZUh5My12Z1Fza3RvR2lZY1VKQU5Sd1JrYVBlLVBhRWdHLUtWNDFDRmFkbS0zdmI5YUZrTkFNVVpYLXN1d0tWVmdKb3Q3dw?oc=5",
-              "summary": "以色列与德国签署价值50亿美元的导弹协议，这是以色列最大的出口协议之一。 Al-Monitor",
-              "publishedAt": "2026-12-17T16:49:06.000Z",
-              "source": "谷歌新闻·军事",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "bb93a5bc9dbf"
-            },
-            {
-              "title": "欧盟对俄罗斯发起第22轮制裁",
-              "url": "https://www.chinanews.com.cn/gj/2026/12-18/10750730.shtml",
-              "summary": "中新社布鲁塞尔12月17日电 (记者 德永健)欧盟17日对俄罗斯发起第22轮制裁，涉及能源、金融、贸易、体育、签证等多个领域，同时将针对俄罗斯的经济制裁延长至2029年12月末。",
-              "publishedAt": "2026-12-17T16:03:34.000Z",
-              "source": "中新网国际",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "cc8d2b3877e6"
-            },
-            {
-              "title": "马科斯回应 - 观察者网",
-              "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBDelY0dTRMM21iN3FHbHRYUmZtMjc0VmliSUYzWDdsOUJ1LWdnWjJUcC1XSTBPWlZoakM0TGVteFl0blBGV1B4ZlRmV2xwM1VQZkh3RWdRbjhLeHZvakhOQXFkbFRsWXBuZkc1MTJvYnN3U1k?oc=5",
-              "summary": "马科斯回应 观察者网",
-              "publishedAt": "2026-12-17T14:59:00.000Z",
+              "title": "火锅店劝阻带狗就餐未果后，永久关停：放纵低素质养狗人，是在惩罚守法者 - 观察者网",
+              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4zc0M4cVdtLVdyY3FST19JV1J4X2VabEdhd2xEeWliZ250U0hZaDNCMDhQR3hqeFAzYm1FczBQUEs3UVh2Qk0wM216RmJWU2stSlNFVnRKdzY0d2VuZEd3WlM4bWc3UQ?oc=5",
+              "summary": "火锅店劝阻带狗就餐未果后，永久关停：放纵低素质养狗人，是在惩罚守法者 观察者网",
+              "publishedAt": "2026-12-18T02:27:00.000Z",
               "source": "观察者网",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "feb3f47c556c"
+              "id": "4fbe9e4bc493"
             },
             {
-              "title": "蒂尔克敦促加纳总统不要签署反同性恋等性少数群体法案",
-              "url": "https://news.un.org/feed/view/zh/story/2026/12/1143374",
-              "summary": "联合国人权事务高级专员蒂尔克周三表示，他对加纳议会于12月14日通过一项严厉的反同性恋、双性恋、跨性别者和性别奇异者法案深感震惊，并敦促加纳总统不要签署该法案。",
-              "publishedAt": "2026-12-16T12:00:00.000Z",
-              "source": "联合国新闻",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "2c21a20def3f"
-            },
-            {
-              "title": "新加坡逃兵私自赴乌克兰参战负伤 军事法庭判监三年六个月 - 联合早报",
-              "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0zVjFka19kbGlQaGViUF9GRkFjUDhHUVdiMkM2V2tVZDh4MlBsR3JPX09waElOVFJtYVhrMVpqU1BCa2xWcnI2cC1FRFhCOUNkalVkUTdLcDUzS2hXWlcwWDdKRVRHSXNSTkZBS3VuZVg?oc=5",
-              "summary": "新加坡逃兵私自赴乌克兰参战负伤 军事法庭判监三年六个月 联合早报",
-              "publishedAt": "2026-12-17T16:29:35.000Z",
+              "title": "古巴加强国防部署应对美国军事威胁 - 京报网",
+              "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBwcDBjNG94aHFuRklLamNUMUNxMUFwYkNFYlVvbkJ0M0hSUkJJVHY1V2JhNnN4M1VHUnYyQUhMZmFUSEw2c19IUmNUY21zNmsxczlReVA1M01SRmFkRFE?oc=5",
+              "summary": "古巴加强国防部署应对美国军事威胁 京报网",
+              "publishedAt": "2026-12-18T02:22:45.000Z",
               "source": "谷歌新闻·军事",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "f59fa8d96f80"
+              "id": "3916df2ab0ff"
             },
             {
-              "title": "Hegseth announces expansion of Drone Dominance program to 8 categories",
-              "url": "https://www.defensenews.com/video/2026/12/17/hegseth-announces-expansion-of-drone-dominance-program-to-8-categories/",
-              "summary": "Defense Secretary Pete Hegseth announced that the Pentagon’s Drone Dominance program will expand beyond small attack drones to eight categories he dubbed the “Elite 8,” and include a wide range of systems.",
-              "publishedAt": "2026-12-17T16:00:02.000Z",
+              "title": "加纳东部发生交通事故已致18人死亡",
+              "url": "https://www.chinanews.com.cn/gj/2026/12-18/10750791.shtml",
+              "summary": "中新社北京12月18日电 阿克拉消息：当地时间17日，据加纳媒体报道，加纳东部地区16日发生一起交通事故，造成至少18人死亡，另有10人受伤。",
+              "publishedAt": "2026-12-18T02:06:14.000Z",
+              "source": "中新网国际",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "58e333b17f75"
+            },
+            {
+              "title": "GOP senator slams Kushner, Witkoff for refusing to say Russia invaded Ukraine",
+              "url": "https://www.defensenews.com/news/pentagon-congress/2026/12/17/gop-senator-slams-kushner-witkoff-for-refusing-to-say-russia-invaded-ukraine/",
+              "summary": "Senator Thom Tillis slammed the specially designated envoys attempting to broker peace between Russia and Ukraine for declining to say Russia illegally invaded Ukraine.",
+              "publishedAt": "2026-12-17T22:49:09.000Z",
               "source": "Defense News",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "Hegseth 宣布将无人机优势计划扩展至 8 个类别",
-              "summaryZh": "国防部长皮特·赫格塞斯 (Pete Hegseth) 宣布，五角大楼的无人机优势计划将从小型攻击无人机扩展到他称之为“Elite 8”的八个类别，并包括广泛的系统。",
-              "id": "12343f72980e"
+              "titleZh": "共和党参议员抨击库什纳和维特科夫拒绝承认俄罗斯入侵乌克兰",
+              "summaryZh": "参议员汤姆·蒂利斯（Thom Tillis）抨击了那些试图在俄罗斯与乌克兰之间斡旋和平的特别指定特使，因为他们拒绝承认俄罗斯非法入侵乌克兰。",
+              "id": "65f81397ddb9"
             },
             {
-              "title": "欧盟同意全面开启乌克兰入盟谈判，此前匈牙利是主要反对方 - 观察者网",
-              "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1CN3dHSE9mbWtwWHRPYmZaTl9Za09GSjFhZ0VJUG5KX1VxUTRHcXFWZ3IxcEw0ejZXSWdBLVl1NFZtSGxoLTBab3hPWWh0TDU4a1Q0ZHE5eVh6bHd5RHJxaXZIbVN2Z1RzMzdNRkNYOHlscVE?oc=5",
-              "summary": "欧盟同意全面开启乌克兰入盟谈判，此前匈牙利是主要反对方 观察者网",
-              "publishedAt": "2026-12-17T14:15:00.000Z",
+              "title": "安理会呼吁加强追究侵害维和人员罪行责任",
+              "url": "https://news.un.org/feed/view/zh/story/2026/12/1143380",
+              "summary": "安理会周四举行会议，讨论追究侵害联合国维和人员罪行的责任问题。联合国政治和建设和平事务部助理秘书长什佩哈尔通报说，自1948年以来，已有1098名维和人员因恶意行为丧生，至少3299人受伤。她呼吁加强政治接触、国家司法能力和国际合作，推动肇事者受到追究。",
+              "publishedAt": "2026-12-17T12:00:00.000Z",
+              "source": "联合国新闻",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "ae0dbdd50ccd"
+            },
+            {
+              "title": "国务院告诉美国之音：在G20就结束战争现分歧后，美国继续推进欧洲安全框架与俄乌和谈 - 美国之音",
+              "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNUHZESzQ2RnhVWFUweHdxZGdPU092Nmt6VUY0ODdlR1FNS2R2RG02d2R5YTllWVE5TFl3SjRxWXdTMXkyMThvUHVNZUJXN3VmNi1yRERPQ2RLZWVCZFI3azlJaW5sMmRZdXVEcmJhajlQa3IzLUxIbGE5MUlrWE5iaVNFV1pHSE5VWi1Od1RB0gGQAUFVX3lxTE9lNDFidzJENnduZXRaNWJ1UWhPSGtLaWVhQ1NPU0NoTlBFZVgxT1NkNTZLTEp1VlI3SDVBVjk0MTFUSVU4cmNJc0dRQUFZVGlaRmVrLUhDZ0g4cVkwcXBpRnRmOVE5M3o4ekctR2J4NVB0MndrT2YwUEQyb3hFeG55NXJhYWRfVE1ZSXZhVm1pNA?oc=5",
+              "summary": "国务院告诉美国之音：在G20就结束战争现分歧后，美国继续推进欧洲安全框架与俄乌和谈 美国之音",
+              "publishedAt": "2026-12-18T02:12:28.000Z",
+              "source": "谷歌新闻·军事",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "5863e120fcfd"
+            },
+            {
+              "title": "安理会通过决议，向即将卸任的联合国秘书长古特雷斯致敬 - 观察者网",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQempSUmt4a3c3elphOXNYbUx3RXlaaklxWVd0ZFpsSjVaVDZBTFZLaTF2dGM0elJpYXJ6NnNxREEwZWIwLU9adVF5bWpxaXBMbUdyX0ZvcHlXWWtBS3BsdkJPQVd2OW1PN2ZBc09FYlZwWVJYME5UR1U3UklKV01OaTFtWQ?oc=5",
+              "summary": "安理会通过决议，向即将卸任的联合国秘书长古特雷斯致敬 观察者网",
+              "publishedAt": "2026-12-18T02:11:00.000Z",
               "source": "观察者网",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "588ab4d7c2fa"
+              "id": "111dddd9a27e"
             },
             {
-              "title": "日本广岛市通过决议 要求坚持“无核三原则”",
-              "url": "https://www.chinanews.com.cn/gj/2026/12-17/10750711.shtml",
-              "summary": "日本广岛县广岛市议会17日通过决议案，要求日本政府今后继续坚持“无核三原则”。",
-              "publishedAt": "2026-12-17T13:56:22.000Z",
+              "title": "安理会致敬即将卸任的联合国秘书长古特雷斯",
+              "url": "https://www.chinanews.com.cn/gj/2026/12-18/10750805.shtml",
+              "summary": "中新网12月18日电 综合报道，联合国安理会17日通过一项决议，向即将卸任的联合国秘书长古特雷斯致敬。",
+              "publishedAt": "2026-12-18T01:51:03.000Z",
               "source": "中新网国际",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "e676017bcd7f"
+              "id": "f3da9ac9c37c"
             },
             {
-              "title": "以色列军方袭击戈兰高地联合国阵地，两名尼泊尔维和人员遇难",
-              "url": "https://news.un.org/feed/view/zh/story/2026/12/1143373",
-              "summary": "联合国秘书长古特雷斯在举行其最后一次正式记者会时向记者表示，周三凌晨，两名尼泊尔维和人员在位于以色列与叙利亚边境的一片非军事区戈兰高地的阵地遭到以色列国防军的炮击，不幸遇难。",
-              "publishedAt": "2026-12-16T12:00:00.000Z",
+              "title": "Senator says Army chief’s nomination held due to lack of confidence in Hegseth",
+              "url": "https://www.defensenews.com/video/2026/12/17/senator-says-army-chiefs-nomination-held-due-to-lack-of-confidence-in-hegseth/",
+              "summary": "Sen. Thom Tillis, R-N.C., said the rejected nomination of Gen. Christopher LaNeve for Army chief of staff amounts to a \"vote of no confidence\" in Defense Secretary Pete Hegseth.",
+              "publishedAt": "2026-12-17T20:45:09.000Z",
+              "source": "Defense News",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "参议员表示，由于对赫格塞斯缺乏信心，陆军参谋长的提名被搁置",
+              "summaryZh": "北卡罗来纳州共和党参议员汤姆·蒂利斯表示，拒绝提名克里斯托弗·拉内夫将军担任陆军参谋长相当于对国防部长皮特·赫格塞斯的“不信任投票”。",
+              "id": "4cf26b0a6f99"
+            },
+            {
+              "title": "安理会向即将离任的古特雷斯致敬",
+              "url": "https://news.un.org/feed/view/zh/story/2026/12/1143379",
+              "summary": "安理会周四举行会议，向即将结束任期的联合国秘书长古特雷斯致敬。会议由安理会12月轮值主席、利比里亚外交部长尼安蒂主持。安理会以鼓掌方式一致通过决议，确认古特雷斯对国际和平、安全与发展的贡献，赞赏他为解决国际问题、应对人道主义需求和促进人权所作的努力。",
+              "publishedAt": "2026-12-17T12:00:00.000Z",
               "source": "联合国新闻",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "772fd13aea42"
+              "id": "914408cafbfa"
             },
             {
-              "title": "德国明年发债规模拟创纪录 为扩大国防和基建支出筹资 - Sohu",
-              "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbmNTaG9XZnVrekM5VUNuMXFQaEFMbmRDWHlMdklqMDdDVjhEcUEwSi1KTGZ3MkhSTmlIOVJkRHJreklVVlBHVE8zbmxsSHgzSHVCa3IxMGpqa0tYSWNpZGxzSmRPZkQ4bmxFVmV0VDJScHZFb1J5TDl6QTZkZkRRdkZsb0lyeWRB?oc=5",
-              "summary": "德国明年发债规模拟创纪录 为扩大国防和基建支出筹资 Sohu",
-              "publishedAt": "2026-12-17T16:26:58.000Z",
+              "title": "美国防授权法案接连受阻，国会传统合作机制遭遇挑战 - 京报网",
+              "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5KalpqWjUyWHdxM1NxRExXZ0tDUXNTQnhoTi1CUmpsWUJiVXdUQjJmcU9JV2ZhbEloWUw5OTF4LWJfSmNfSVRvNlhjMkdqZlRKSU1odnJGSmJ6aWNqYjBhTHdYOERXYkIzbF9DdWpWREYtZw?oc=5",
+              "summary": "美国防授权法案接连受阻，国会传统合作机制遭遇挑战 京报网",
+              "publishedAt": "2026-12-18T02:09:00.000Z",
               "source": "谷歌新闻·军事",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "f1efa224d446"
+              "id": "d87320a08bc0"
             },
             {
-              "title": "77% of US military aircraft types have flunked mission-readiness goal, GAO finds",
-              "url": "https://www.defensenews.com/pentagon/2026/12/17/77-of-us-military-aircraft-types-have-flunked-mission-readiness-goal-gao-finds/",
-              "summary": "“When comparing 2016 to 2024, the services spent $3.8 billion more to fly aircraft 360,000 fewer flight hours,” a GAO official told Defense News.",
-              "publishedAt": "2026-12-17T14:49:49.000Z",
-              "source": "Defense News",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "GAO 发现 77% 的美国军用飞机类型未达到任务准备目标",
-              "summaryZh": "一位 GAO 官员告诉《防务新闻》：“与 2016 年和 2024 年相比，各军种增加了 38 亿美元，飞机的飞行时间减少了 36 万小时。”",
-              "id": "5115ad958007"
+              "title": "韩国严惩高考AI作弊： 6名作弊考生被禁考十年 - 观察者网",
+              "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9EUnZIbXBmUk1BbXg1WU94NUgxTjMtSndUcTJDWWRPWmNUSTJ1TV9ia1pPRWxTNkxCY3JRS0N0Rk9ZWnVDbUhhZy1pTVUyRHpDSEJMVnhUcDl3eEJfVTVXaVpKNDMxYlM2bk1JU0dtTTVscW8?oc=5",
+              "summary": "韩国严惩高考AI作弊： 6名作弊考生被禁考十年 观察者网",
+              "publishedAt": "2026-12-18T02:09:00.000Z",
+              "source": "观察者网",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "72614b5b2335"
             }
           ],
           "sources": [
@@ -1854,20 +1806,20 @@
               "url": "https://news.google.com/rss/search?q=site%3Awww.guancha.cn%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
               "count": 100,
-              "kept": 2
+              "kept": 3
             },
             {
               "name": "Defense News",
               "url": "https://www.defensenews.com/arc/outboundfeeds/rss/",
               "via": "RSS",
               "count": 10,
-              "kept": 3
+              "kept": 2
             },
             {
               "name": "谷歌新闻·军事",
               "url": "https://news.google.com/rss/search?q=%E5%86%9B%E4%BA%8B%20OR%20%E6%88%98%E4%BA%89%20OR%20%E5%9C%B0%E7%BC%98%20OR%20%E5%9B%BD%E9%98%B2&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
-              "count": 100,
+              "count": 97,
               "kept": 3
             }
           ],
@@ -1878,61 +1830,74 @@
           "name": "赛事 / 新游 / 行业",
           "items": [
             {
-              "title": "All Cheat Codes in GTA 6",
-              "url": "https://www.polygon.com/gta-6-cheat-codes-list-unlock/",
-              "summary": "Grand Theft Auto 6 features a huge list of cheats. Here's how to unlock them all, and what each one does.",
-              "publishedAt": "2026-12-17T17:08:20.000Z",
-              "source": "Polygon",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "GTA 6 中的所有作弊代码",
-              "summaryZh": "《侠盗猎车手 6》拥有大量秘籍。以下是如何解锁所有这些以及每个解锁的作用。",
-              "id": "fe517e5430fd"
+              "title": "《Fate/EXTRA Record》 今日推出试玩Demo",
+              "url": "https://www.gcores.com/articles/223677",
+              "summary": "株式会社 Aniplex 宣布， 由有限公司 Notes 负责企划的《 Fate/EXTRA Record 》 （ PlayStation 5 ｜ PlayStation 4 ｜ Nintendo Switch 2 ｜ Nintendo Switch ｜ Steam ） ， 已于今日开启体验版发布。 在体验版中， 玩家可完整游玩从游戏本篇开头直至第一轮结束的内容，并且可将存档数据继承至 2027 年 1 月 28 日 （ 周四） 发售的…",
+              "publishedAt": "2026-12-18T02:28:53.000Z",
+              "source": "机核",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "c86de60c27d7"
             },
             {
-              "title": "Matthew Mercer's 'very proud' of how Brennan Lee Mulligan has taken to Critical Role's dungeon master seat: 'He's killing it'",
-              "url": "https://www.pcgamer.com/movies-tv/matthew-mercers-very-proud-of-how-brennan-lee-mulligan-has-taken-to-critical-roles-dungeon-master-seat-hes-killing-it/",
-              "summary": "\"I saw that urge in him to write a little more classic, Tolkien-esque fantasy.\"",
-              "publishedAt": "2026-12-17T17:08:16.000Z",
-              "source": "PC Gamer",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "马修·默瑟 (Matthew Mercer) 对布伦南·李·穆里根 (Brennan Lee Mulligan) 坐上《关键角色》地下城大师席位感到“非常自豪”：“他简直太棒了”",
-              "summaryZh": "“我看到他渴望写出更经典的、托尔金式的奇幻作品。”",
-              "id": "c93a45bf41e2"
-            },
-            {
-              "title": "防水好的手机打游戏散热强吗？3款主动散热机型实测告诉你答案+FAQ - 手机新浪网",
-              "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE90TW9CbHRrUjR0V2hMZDFDUkFuamFxRWJwLURvckRaTmtYNkE1WW55cEZtWlhQUEdBR0Mtd2VMUzlCRVlxaVBwaVRhbks4clJYQ1BFVTB0ZE5KUFFhX1RJ?oc=5",
-              "summary": "防水好的手机打游戏散热强吗？3款主动散热机型实测告诉你答案+FAQ 手机新浪网",
-              "publishedAt": "2026-12-17T17:07:14.000Z",
+              "title": "每次拆一根、电脑仍正常开机！男子盗窃电竞酒店44台电脑内存条获刑拘 - 新浪网",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5SUVQxaGxmRXN1cmUtWUtOcWFnZnB2VGVTalFuLUdLQkVUU2tjN2ExN3RXMk9UT2tTMWR3MnJ5ekUtVXI5ZEJYWlFlQmpaOVFrdGplQTJXcEo0b3d4aUtMTGVzcm5vMVpZSXJYRjJNM0ZtRWtCWkRKZW43ODBDSjQ?oc=5",
+              "summary": "每次拆一根、电脑仍正常开机！男子盗窃电竞酒店44台电脑内存条获刑拘 新浪网",
+              "publishedAt": "2026-12-18T02:23:00.000Z",
               "source": "谷歌新闻·电竞",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "f02ddaa68c1f"
+              "id": "a0f5f901ca24"
             },
             {
-              "title": "UNIKAT Label Winter Sale Shennanigans",
-              "url": "https://store.steampowered.com/news/group/44955240/view/381280725229371458",
-              "summary": "Over where we are, Australia, it's freaking hot. Where you are, it's probably cold. Either way, a discount is a universal language of love. Grab some limited-time discounts on UNIKAT Label titles. Happy digging!",
-              "publishedAt": "2026-12-17T17:01:27.000Z",
+              "title": "Steam Winter Sale Is Now Live!",
+              "url": "https://store.steampowered.com/news/group/44544360/view/713420470262695734",
+              "summary": "The Steam Winter Sale is now live! Get your favorite HYPER REAL titles at discounts of up to 50%. SAEKO: Giantess Dating Sim – 30% OFF SKY THE SCRAPER – 40% OFF Telebbit – 50% OFF Plus, don't miss out on special bundles …",
+              "publishedAt": "2026-12-18T02:20:09.000Z",
               "source": "Steam 新闻",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "UNIKAT Label 冬季特卖 Shennanigans",
-              "summaryZh": "我们所在的澳大利亚，天气非常热。你所在的地方可能很冷。不管怎样，折扣是一种通用的爱的语言。购买 UNIKAT Label 图书可享受一些限时折扣。快乐挖掘！",
-              "id": "1ab0c77a33a9"
+              "titleZh": "Steam冬季特惠现已上线！",
+              "summaryZh": "Steam冬季特惠现已上线！以高达50%的折扣购买您最喜爱的HYPER REAL游戏。《SAEKO：女巨人恋爱模拟》——七折《SKY THE SCRAPER》——六折《Telebbit》——五折此外，别错过特别捆绑包……",
+              "id": "207d6abba5eb"
             },
             {
-              "title": "给不爱刷赛季的西蒙安利《流放之路2》，成了！｜《安利之王》第6期",
-              "url": "https://www.gcores.com/radios/223429",
-              "summary": "本期时间轴制作：猪猪米 我先声明啊，我就玩一遍剧情。",
-              "publishedAt": "2026-12-17T15:00:00.000Z",
-              "source": "机核",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "f1d7db2957c1"
+              "title": "The Best Tabletop Games You Can Actually Stuff Into a Stocking for Christmas - IGN",
+              "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1EcXA3d00tdm0tYVZzMFFqal9kY2REN0dtOVJueTM0RHBONklfaFlzRGo5QmVlRXkyQ2NBTEtVQXlsQ1psMnJZR2pfZ2oxR0I4cndpTTk2SUxnUVd5MXlSM283NlhRTFIyVTl1cWVDNzU4dmpOYmE1UGVR?oc=5",
+              "summary": "The Best Tabletop Games You Can Actually Stuff Into a Stocking for Christmas IGN",
+              "publishedAt": "2026-12-18T00:45:00.000Z",
+              "source": "IGN",
+              "lang": "en",
+              "machineTranslated": true,
+              "via": "Google 新闻",
+              "titleZh": "最适合塞进圣诞袜的桌游——IGN",
+              "summaryZh": "最适合塞进圣诞袜的桌游IGN",
+              "id": "64c708c2ef48"
+            },
+            {
+              "title": "6 underappreciated games to buy in the Steam Winter Sale",
+              "url": "https://www.pcgamer.com/games/6-underappreciated-games-to-buy-in-the-steam-winter-sale/",
+              "summary": "It's that time of year again! Here are some of our less obvious suggestions for your Steam Sale shopping cart.",
+              "publishedAt": "2026-12-18T00:27:20.000Z",
+              "source": "PC Gamer",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "Steam冬季特惠中值得购买的6款被低估的游戏",
+              "summaryZh": "一年一度的盛会又来了！以下是我们为您在Steam促销期间的购物车提供的一些不太明显的建议。",
+              "id": "79794bc32823"
+            },
+            {
+              "title": "Jurassic World Director Officially Tackles Attack on Titan Movie",
+              "url": "https://www.polygon.com/attack-on-titan-movie-news-jurassic-world-director/",
+              "summary": "Jurassic World: Fallen Kingdom and Society of the Snow director is helming a live-action Attack on Titan movie for Warner Bros.",
+              "publishedAt": "2026-12-17T22:21:34.000Z",
+              "source": "Polygon",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "《侏罗纪世界》导演正式接手《进击的巨人》电影",
+              "summaryZh": "《侏罗纪世界：陨落王国》和《雪国列车》的导演将为华纳兄弟执导真人版《进击的巨人》电影。",
+              "id": "84134a858d8a"
             },
             {
               "title": "【氵】赛博老昏君的2026年度游戏流水账 - 游研社",
@@ -1946,70 +1911,62 @@
               "id": "85f19aefef30"
             },
             {
-              "title": "OFFMOON 2026冬季特卖｜特价8折优惠",
-              "url": "https://store.steampowered.com/news/group/46158457/view/675139873430046367",
-              "summary": "❄️ OFFMOON 2026冬季特卖｜特价8折优惠！ 在寒冷的冬天里，正在寻找适合待在家里畅玩的游戏吗？ 12月17日至1月4日 举办的Steam冬季特卖期间，今年推出的 5款MoonDay游戏将以8折优惠 价格与大家见面！ 从累积卡片连击、用骰子一决胜负、挑战花式特技射击，到无厘头的动物大赛与猫咪相伴的射击游戏！快在这五款乐趣不同的游戏中，找出最合你胃口的那一款神作吧。 🔥 月光下的特价优惠（8折优惠） https/:/store…",
-              "publishedAt": "2026-12-17T17:00:27.000Z",
-              "source": "Steam 新闻",
+              "title": "《巫师3：狂猎》重制版冬季促销现已开启，限时 4 折",
+              "url": "https://www.gcores.com/articles/223676",
+              "summary": "《巫师3：狂猎 — 重制版》已于北京时间 12 月 18 日凌晨 2 点正式开启黑五促销，玩家现可享 4 折优惠。所有已拥有《巫师3：狂猎》玩家均可免费升级，体验这款传奇角色扮演游戏的一系列现代化升级与改进。 内容速览 《巫师3：狂猎 — 重制版》带来全面升级与改进，包括：增强的画面与性能表现、改进后的战斗系统、重新设计的技能系统、全面升级的动画、跨平台模组支持，以及更多。 PC 版加入路径追踪技术，并针对 PS5 Pro 提供专属支持…",
+              "publishedAt": "2026-12-18T02:23:14.000Z",
+              "source": "机核",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "4b396647f054"
+              "id": "b6ea7e3dfa2b"
             },
             {
-              "title": "When to Take a Bathroom Break During 'Avengers: Doomsday' Without Missing Anything Big",
-              "url": "https://www.polygon.com/avengers-doomsdays-funniest-joke-is-your-cue-to-use-the-restroom/",
-              "summary": "About 75 minutes into Avengers: Doomsday, one joke signals the best time for a bathroom break. Here’s when to go and what you’ll miss.",
-              "publishedAt": "2026-12-17T17:00:18.000Z",
-              "source": "Polygon",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "《复仇者联盟：世界末日》期间什么时候上厕所才不会错过任何大事",
-              "summaryZh": "在《复仇者联盟：世界末日》上映大约 75 分钟时，一个笑话预示着上厕所的最佳时间。以下是您该去的时间以及您会错过的事情。",
-              "id": "6a607d56c37c"
-            },
-            {
-              "title": "猫鼠游戏？美收紧芯片管制 中企又找到新办法 - 文学城",
-              "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA5NWs0S2xiNW80YjBicGJGUUJTdlJGb3JFcklzT0s4bGVQOXBWMDBUY0ZEWEYyUEx1NmhHZ01xYklWLTdXUDhaMU9PSGZ2Y28xUVpmbndJWHUtdjlKanJBOGlQS01HSF9w?oc=5",
-              "summary": "猫鼠游戏？美收紧芯片管制 中企又找到新办法 文学城",
-              "publishedAt": "2026-12-17T16:47:28.000Z",
+              "title": "RDNA 5显卡还得等：AMD CES另有游戏大招！老A卡也要帧率暴涨 - 驱动之家",
+              "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5OU21UaWtqNWRNUzEtOUl4TWhvU2NoeXQxNnBGU09uR2ZaSFdCWmhpaVdtRTNENDFhUFA0LXpNdlZqMWtLeDVtWmx5eUROUHNyZmtXYzI3RGc?oc=5",
+              "summary": "RDNA 5显卡还得等：AMD CES另有游戏大招！老A卡也要帧率暴涨 驱动之家",
+              "publishedAt": "2026-12-18T02:17:00.000Z",
               "source": "谷歌新闻·电竞",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "df49f51616fe"
+              "id": "af97be73e3a5"
             },
             {
-              "title": "The Witcher 4 won't ignore the The Witcher 3's multiple endings: 'we have a solution to that'",
-              "url": "https://www.pcgamer.com/games/the-witcher/the-witcher-4-wont-ignore-the-the-witcher-3s-multiple-endings-we-have-a-solution-to-that/",
-              "summary": "CD Projekt isn't ready to talk about it just now, but the conjunction of the spheres may play a role.",
-              "publishedAt": "2026-12-17T16:40:06.000Z",
-              "source": "PC Gamer",
+              "title": "ACE COMBAT 8 DEMO is available",
+              "url": "https://store.steampowered.com/news/app/2288340/view/374525325788315891",
+              "summary": "The ACE COMBAT 8: WINGS OF THEVE Demo is available now! Take your first steps into the skies of Strangereal and begin your fight for the fate of the FCU. Save data from this demo can be carried over to the full game, all…",
+              "publishedAt": "2026-12-18T01:51:22.000Z",
+              "source": "Steam 新闻",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "《巫师 4》不会忽视《巫师 3》的多重结局：“我们有解决方案”",
-              "summaryZh": "CD Projekt 现在还没有准备好谈论它，但球体的结合可能会发挥作用。",
-              "id": "478e7d1998d5"
+              "titleZh": "《皇牌空战8》试玩版现已上线",
+              "summaryZh": "《皇牌空战8：未知空域》试玩版现已上线！踏出您飞向斯兰利尔天空的第一步，开始为FCU的命运而战。此试玩版的存档数据可以转移到完整版游戏中，所有……",
+              "id": "450ac7b8c015"
             },
             {
-              "title": "“音乐将会与主线故事深度绑定”｜聊聊最新的《异于天堂》线下试玩",
-              "url": "https://www.gcores.com/radios/223659",
-              "summary": "感谢世嘉的邀请，让我有幸提前试玩到了《STRANGER THAN HEAVEN》（异于天堂）的五个切片。在超过3小时的试玩体验中，让我对游戏的战斗、BOSS、剧情，以及地图探索上有了一个初步的了解。操控两只手的战斗好玩吗，作为音乐制作人的玩法又是如何呈现的呢？",
-              "publishedAt": "2026-12-17T14:00:00.000Z",
-              "source": "机核",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "5207e0c971a1"
-            },
-            {
-              "title": "用户 - 游研社",
-              "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9kWHJ4clBFbExUVld2YkkwVHBUNVJJM2xFVlpoSVMzbVZxbi1ZaGJYbHRLNHpyeURFOW4wT1NvMTM1UGlF?oc=5",
-              "summary": "用户 游研社",
-              "publishedAt": "2026-12-16T20:45:56.000Z",
-              "source": "游研社",
-              "lang": "zh",
-              "machineTranslated": false,
+              "title": "The Crunchyroll Year End Sale Gives You Ad-Free Access to Hundreds of Animes Starting at $4/Month - IGN",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1hV3pRdGhUNWNCemIzT1FkNkt6aXF1eWhBb0FmWF9EOFB2U3NvQzNQOUZSaWJ4dE5sLU5oVTJ0MjJkSDdpdEdvZFhlVmZ3Wnd5WDJJOENQSHN5VXlIMnl2OUZ2cmlwaFhVOHA4?oc=5",
+              "summary": "The Crunchyroll Year End Sale Gives You Ad-Free Access to Hundreds of Animes Starting at $4/Month IGN",
+              "publishedAt": "2026-12-17T23:30:00.000Z",
+              "source": "IGN",
+              "lang": "en",
+              "machineTranslated": true,
               "via": "Google 新闻",
-              "id": "df259a3db4a9"
+              "titleZh": "Crunchyroll年终特惠，每月仅需4美元起，即可无广告观看数百部动漫 - IGN",
+              "summaryZh": "Crunchyroll年终特惠，每月仅需4美元起，即可无广告观看数百部动漫IGN",
+              "id": "d527d5994fe0"
+            },
+            {
+              "title": "Marvel's Baldur's Gate 3 Alternative Is Basically Free on Steam Right Now",
+              "url": "https://www.polygon.com/marvels-midnight-suns-discount-steam-xbox/",
+              "summary": "For people who like good RPGs, saving money, and spending time with their favorite characters, deals don’t get much better than this.",
+              "publishedAt": "2026-12-17T21:33:14.000Z",
+              "source": "Polygon",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "漫威的《博德之门3》替代游戏现在在Steam上基本上是免费的",
+              "summaryZh": "对于喜欢优质RPG游戏、想省钱并与自己喜爱的角色共度时光的人来说，再没有比这更好的优惠了。",
+              "id": "f070d3fbe388"
             }
           ],
           "sources": [
@@ -2025,7 +1982,7 @@
               "url": "https://www.pcgamer.com/rss/",
               "via": "RSS",
               "count": 50,
-              "kept": 2
+              "kept": 1
             },
             {
               "name": "Steam 新闻",
@@ -2039,7 +1996,7 @@
               "url": "https://news.google.com/rss/search?q=site%3Awww.yystv.cn&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
               "count": 86,
-              "kept": 2
+              "kept": 1
             },
             {
               "name": "Polygon",
@@ -2050,18 +2007,18 @@
             },
             {
               "name": "IGN",
-              "url": "https://www.ign.com/rss/articles/feed",
-              "via": "RSS",
-              "count": 0,
+              "url": "https://news.google.com/rss/search?q=site%3Aign.com&hl=en-US&gl=US&ceid=US:en",
+              "via": "Google 新闻",
+              "count": 100,
               "error": "HTTP 403",
-              "backupError": "HTTP 429",
-              "kept": 0
+              "backup": true,
+              "kept": 2
             },
             {
               "name": "谷歌新闻·电竞",
               "url": "https://news.google.com/rss/search?q=%E7%94%B5%E7%AB%9E%20OR%20%E6%B8%B8%E6%88%8F%20OR%20%E6%96%B0%E6%B8%B8&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
-              "count": 97,
+              "count": 100,
               "kept": 2
             }
           ],
@@ -2072,135 +2029,132 @@
           "name": "宏观 / 市场",
           "items": [
             {
-              "title": "Lutnick hit with bipartisan backlash as he defends his handling of Nvidia’s advanced chips at Senate hearing",
-              "url": "https://www.marketwatch.com/story/lutnick-defends-his-handling-of-nvidias-advanced-chips-at-senate-hearing-touting-his-much-much-stronger-rules-dfeff4d5?mod=mw_rss_topstories",
-              "summary": "Commerce secretary says an indictment is coming “very soon” for former Megaspeed executive Alice Huang.",
-              "publishedAt": "2026-12-17T17:09:00.000Z",
-              "source": "MarketWatch",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "卢特尼克在参议院听证会上为自己处理英伟达先进芯片的方式辩护，遭到了两党的强烈反对",
-              "summaryZh": "商务部长表示，对 Megaspeed 前高管 Alice Huang 的起诉“很快”就会到来。",
-              "id": "ab4ecc79afed"
-            },
-            {
-              "title": "ECB raises interest rates a quarter point to 2.75%",
-              "url": "https://www.ft.com/content/123215b3-f2d6-4384-893d-9215f625a83a?syn-25a6b1a6=1",
-              "summary": "Central bank revises up inflation forecasts despite sharp fall in energy prices",
-              "publishedAt": "2026-12-17T16:47:17.000Z",
-              "source": "FT 全球经济",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "欧洲央行将利率上调四分之一个百分点至2.75%",
-              "summaryZh": "尽管能源价格大幅下跌，央行仍上调通胀预测",
-              "id": "f17888bf2526"
-            },
-            {
-              "title": "72年来首次！美国净国际移民人数转负，人口增速创历史新低",
-              "url": "https://wallstreetcn.com/articles/3788369",
-              "summary": "截至2026年7月1日，美国人口同比仅增长0.15%，美国净国际移民人数降至负28,344人，为72年来首次转负。美国人口普查局预计，2027年人口增速将进一步放缓至0.05%，其中五个月或出现人口环比下降。移民锐减不仅将制约美国劳动力供给和经济增长，还可能改变市场对非农就业数据的传统解读逻辑。",
-              "publishedAt": "2026-12-17T16:29:16.000Z",
-              "source": "华尔街见闻",
+              "title": "加油后在“交易即开票”模式下能否汇总开票？国家税务总局回应",
+              "url": "https://www.chinanews.com.cn/cj/2026/12-18/10750838.shtml",
+              "summary": "自2026年11月1日起，全国成品油零售加油站全面推广“交易即开票”，实现加油交易与发票开具无缝衔接。",
+              "publishedAt": "2026-12-18T02:26:13.000Z",
+              "source": "中新网财经",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "227e2b55502e"
+              "id": "6fc1be1299bd"
             },
             {
-              "title": "30万级SUV市场标杆之争：大空间不再是唯一答案，体验才是新战场 - 东方财富",
-              "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE44VVE0WmZmMkg1U29LeUVZS1BGUzR2a0toZTJ4bU9xaDNDQ0tWVjRCVDlUN0dLc0x2NTNiMmtpNzBZemF3MjFYLWhpbE40MGVTY2kxM014cEJtZEZOeUVGTlRFNA?oc=5",
-              "summary": "30万级SUV市场标杆之争：大空间不再是唯一答案，体验才是新战场 东方财富",
-              "publishedAt": "2026-12-17T15:50:07.000Z",
+              "title": "制度红利加速落地见效 - 中金在线",
+              "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBBTzdxTkt5REt3WVpsVFpkWXlsdVhZT3VjMjBVeXd1REl3WFp3bWFaZ1pHNm00ckVCdUdtay1zbGlQWF9aUE5PanhGV295SmVJTzRGa2JPcFQ5MUNhTndGVEtyXzR0OVZHMUdpNA?oc=5",
+              "summary": "制度红利加速落地见效 中金在线",
+              "publishedAt": "2026-12-18T02:26:09.000Z",
               "source": "谷歌新闻·财经",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "1c4b9a6f2360"
+              "id": "b4eab5cb4c89"
             },
             {
-              "title": "美股三大指数集体上涨，芯片股走强，英伟达涨超6%",
-              "url": "http://www.eeo.com.cn/2026/1217/1130030.shtml",
-              "summary": "12月17日，美股三大指数集体高开，截至北京时间22:40，道琼斯指数涨0.83%，标普500指数涨1.60%，纳斯达克综合指数涨2.24%。 芯片股走强，费城半导体指数涨4.4%，ARM涨超7%，英伟达涨超6%，希捷科技涨超5%，拉姆研究、应用材料、闪迪、西部数据涨超4%，台积电、AMD、阿斯麦涨超3%。 Wolfspeed涨超29%，公司与美光宣布一项总额6亿美元的战略合作。Moderna涨超18%，其与默克合作公布的膀胱癌疫苗中期…",
-              "publishedAt": "2026-12-17T15:26:10.000Z",
+              "title": "德银：黄金定价逻辑已变！无惧高利率的背后，是四大资金在对冲“货币贬值”",
+              "url": "https://wallstreetcn.com/articles/3788398",
+              "summary": "德意志银行指出，黄金与实际利率的传统定价关系正在瓦解：本轮牛市最大涨幅出现在实际收益率攀升期间，黄金已从“利率镜像”演变为对冲货币价值侵蚀的工具。四大资金驱动为国债熊市机构配置、地缘碎片化央行储备、财富效应零售需求与流动性扩张。当前2年期美债实际收益率升至2.8%，但杠杆资金参与度跌至2008年以来最低，矛盾或指向政策失误或杠杆出清。",
+              "publishedAt": "2026-12-18T02:26:03.000Z",
+              "source": "华尔街见闻",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "2a84084e0500"
+            },
+            {
+              "title": "充电宝成“年抛”？民航局拟要求乘机携带符合新国标",
+              "url": "http://www.eeo.com.cn/2026/1218/1130325.shtml",
+              "summary": "如果新规正式实施，部分已经取得3C认证、但达不到新国标要求的充电宝，可能就无法带上飞机。",
+              "publishedAt": "2026-12-18T02:23:09.000Z",
               "source": "经济观察网",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "3c2748b9fd8e"
+              "id": "b32d5ab8dc0d"
             },
             {
-              "title": "金天钛业：董事、总经理、核心技术人员樊凯辞职 - 第一财经",
-              "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5fdkxtS0JnSUhjNXg2eUlza0hiVTkzMlpNa3JyeTBPbGRreURwdmg1U3VaY3FFX1hjeFFSYkJxc1hndUU0WDJ3Y0t6bmEzU3ZIZGdF?oc=5",
-              "summary": "金天钛业：董事、总经理、核心技术人员樊凯辞职 第一财经",
-              "publishedAt": "2026-12-17T14:00:09.000Z",
-              "source": "第一财经",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "3e3d49f295df"
+              "title": "I retired at 45 with $5 million and no debt. Why can I only justify splurging on business-class travel?",
+              "url": "https://www.marketwatch.com/story/i-cannot-get-my-head-around-spending-i-retired-at-45-with-5-million-and-no-kids-yet-i-only-splurge-on-business-class-flights-06fc8d3b?mod=mw_rss_topstories",
+              "summary": "“I cannot get my head around spending.”",
+              "publishedAt": "2026-12-18T01:45:00.000Z",
+              "source": "MarketWatch",
+              "lang": "en",
+              "machineTranslated": true,
+              "titleZh": "我45岁退休时有500万美元，没有债务。为什么我只能说服自己花钱乘坐商务舱？",
+              "summaryZh": "“我搞不懂怎么花钱。”",
+              "id": "2031527f4f63"
             },
             {
-              "title": "北京亦庄深入实施“人工智能+”行动 力争2030年智能经济产业规模突破4000亿元",
-              "url": "https://www.chinanews.com.cn/cj/2026/12-17/10750709.shtml",
-              "summary": "中新网北京12月17日电 (记者 杜燕)北京经济技术开发区(又称“北京亦庄”)今天表示，“十五五”时期，北京经开区将充分发挥人工智能核心牵引作用，深入实施“人工智能+”行动，统筹推进智能终端、智能软件两大优势产业迭代跃升，前瞻布局下一代移动通信、量子信息、太空算力等未来产业，到2030年，智能经济产业规模突破4000亿元，人工智能核心产业规模力争超过2000亿元。",
-              "publishedAt": "2026-12-17T13:55:42.000Z",
-              "source": "中新网财经",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "fc2c8703fb8e"
-            },
-            {
-              "title": "民航局建议非必要不携带充电宝乘机 - 财新",
-              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ZdExFczBQY0tDejZwMXN1S1N5ZEdpdk5HR3J5Z3ZrYTVpLXdlZzRkUHBHVTZOcndRVDNJNHBFZ3ZGaGgyamhxdzdPTXBwWlprR2FnQkJMTFJoZ1RtaFBHRElUMlo?oc=5",
-              "summary": "民航局建议非必要不携带充电宝乘机 财新",
-              "publishedAt": "2026-12-17T12:43:00.000Z",
+              "title": "震后会宁：倒塌的土坯房与帐篷里的冬天 - 财新",
+              "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9BSXVRQXRweWtqUFRBVFpiUnZSYUVzU0FxTlUzcGtqLUZlV0JtanQxOG9tTjlQekU1TnhLem03WXI5WHo3OTQwMG5qMVRsbzZXWjNJV0N4TDUyTF9HMkNB?oc=5",
+              "summary": "震后会宁：倒塌的土坯房与帐篷里的冬天 财新",
+              "publishedAt": "2026-12-18T01:34:00.000Z",
               "source": "财新网",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "2135f97c2249"
+              "id": "488de28292f5"
             },
             {
-              "title": "每周时事分析：中美在缓和经济竞争中博弈",
-              "url": "https://www.ftchinese.com/story/9cbcb970-d826-43aa-b3ca-dea9bc12efb2",
-              "summary": "曹辛：G20峰会中最重要的中美两国在试图缓和与管理两国间的经济和高科技领域竞争，但目前尚未见到实质性成果，这可能需要进一步博弈。",
-              "publishedAt": "2026-12-16T16:00:00.000Z",
-              "source": "FT中文网",
+              "title": "AI进化速递丨阿里MaaS ARR突破300亿元 - 第一财经",
+              "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9YLU5KOHQ2VU9rMW1PNjBCbTZ4dVF2ek4wUnFWelNDZUZVQ08yLTdNR3RTUFdJN19xMVZ5aG9QRXJhS3ZTdWRVTHc1Z1UwRUlMNFBV?oc=5",
+              "summary": "AI进化速递丨阿里MaaS ARR突破300亿元 第一财经",
+              "publishedAt": "2026-12-18T00:14:24.000Z",
+              "source": "第一财经",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "fbb19a1757af"
+              "via": "Google 新闻",
+              "id": "649d6eddf28a"
             },
             {
-              "title": "US passes bill to ban Chinese cars",
-              "url": "https://www.ft.com/content/e6350631-da3e-48c3-acf8-701787fb7be1?syn-25a6b1a6=1",
-              "summary": "Legislation prevents ‘extinction’ of American carmaking industry, say lawmakers",
-              "publishedAt": "2026-12-17T16:34:39.000Z",
+              "title": "Lutnick blames Bessent and other Trump officials over Nvidia scandal",
+              "url": "https://www.ft.com/content/76c7daff-165c-48a3-9091-5a840f5c0579?syn-25a6b1a6=1",
+              "summary": "US attorney-general casts doubt on commerce secretary’s claim that the suspected spy Alice Huang will soon be indicted",
+              "publishedAt": "2026-12-17T20:59:36.000Z",
               "source": "FT 全球经济",
               "lang": "en",
               "machineTranslated": true,
-              "titleZh": "美国通过法案禁止中国汽车",
-              "summaryZh": "立法者称立法防止美国汽车制造业“灭绝”",
-              "id": "8ee0e2cef167"
+              "titleZh": "卢特尼克指责贝森特和其他特朗普政府官员在英伟达丑闻中的行为",
+              "summaryZh": "美国司法部长对商务部长关于涉嫌间谍活动的爱丽丝·黄（Alice Huang）即将被起诉的说法表示怀疑",
+              "id": "0cc0c6058002"
             },
             {
-              "title": "阿里、腾讯、字节寻求缩减韩国存储芯片订单，AI算力需求变化冲击长期采购计划",
-              "url": "https://wallstreetcn.com/articles/3788370",
-              "summary": "据报道，阿里、字节和腾讯正寻求缩减此前与三星电子、SK海力士签订的多年期存储芯片采购承诺，其中部分企业还要求韩国厂商降价；业内高管称，随着国内厂商增加产量，中国服务器DRAM现货价已较近期高点跌约三分之一。",
-              "publishedAt": "2026-12-17T16:28:04.000Z",
+              "title": "对话刘建华：窑火烧灼，泥土生长",
+              "url": "https://www.ftchinese.com/story/ed85de64-54fc-4dac-b5f3-e64d77906651",
+              "summary": "这位艺术家表示，与泥土和窑火经年累月地打交道，让他的创作不断积蓄着新的可能，在“瑕疵”与“不可测”之中，持续发现丰富的质感。",
+              "publishedAt": "2026-12-17T16:00:00.000Z",
+              "source": "FT中文网",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "c6cdb8a61f16"
+            },
+            {
+              "title": "机器人走近生活尚需时日 - 中金在线",
+              "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE95cjMyRE1fSzYwTEVFYjBoVkN5VTR2Mllid2g1dFhkQUpiZWFLWjhLZmpUUElUTHRzX1ZyTjVHQjFCbHd4NVk4VFhyLXl1Zk9CZEN5QjhtVFpRWW1LVU5VMGNrdXA4WWhpbm5sSA?oc=5",
+              "summary": "机器人走近生活尚需时日 中金在线",
+              "publishedAt": "2026-12-18T02:26:07.000Z",
+              "source": "谷歌新闻·财经",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "a27b497d8085"
+            },
+            {
+              "title": "一个月举牌6家公司！这类ETF成科技股行情“中流砥柱”",
+              "url": "https://wallstreetcn.com/articles/3788400",
+              "summary": "科创半导体ETF华夏连续举牌",
+              "publishedAt": "2026-12-18T02:21:44.000Z",
               "source": "华尔街见闻",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "7b505a1cf31c"
+              "id": "a45b8666cf81"
             },
             {
-              "title": "Why AMD and Broadcom are among Wells Fargo’s top chip stocks for next year — but Micron isn’t",
-              "url": "https://www.marketwatch.com/story/why-amd-and-broadcom-are-among-wells-fargos-top-chip-stocks-for-next-year-but-micron-isnt-d9cadfe7?mod=mw_rss_topstories",
-              "summary": "Broadcom has an opportunity to reverse its severe underperformance, according to an analyst.",
-              "publishedAt": "2026-12-17T16:28:00.000Z",
-              "source": "MarketWatch",
-              "lang": "en",
-              "machineTranslated": true,
-              "titleZh": "为什么AMD和博通是富国银行明年的顶级芯片股之一，而美光却不是",
-              "summaryZh": "一位分析师表示，博通有机会扭转其严重表现不佳的局面。",
-              "id": "41dcf1aa0827"
+              "title": "做好投资工作的“加减乘除”",
+              "url": "https://www.chinanews.com.cn/cj/2026/12-18/10750822.shtml",
+              "summary": "今年以来，投资形势备受关注。一方面新动能投资强劲，宏观政策效力显现，“投资于人”力度加大；一方面增速下滑，也引起一些担忧。",
+              "publishedAt": "2026-12-18T02:20:13.000Z",
+              "source": "中新网财经",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "86038230f696"
             }
           ],
           "sources": [
@@ -2209,13 +2163,13 @@
               "url": "https://www.chinanews.com.cn/rss/finance.xml",
               "via": "RSS",
               "count": 30,
-              "kept": 1
+              "kept": 2
             },
             {
               "name": "经济观察网",
               "url": "https://www.eeo.com.cn/rss.xml",
               "via": "RSS",
-              "count": 1,
+              "count": 6,
               "kept": 1
             },
             {
@@ -2223,20 +2177,20 @@
               "url": "https://www.marketwatch.com/rss/topstories",
               "via": "RSS",
               "count": 10,
-              "kept": 2
+              "kept": 1
             },
             {
               "name": "FT 全球经济",
               "url": "https://www.ft.com/global-economy?format=rss",
               "via": "RSS",
               "count": 25,
-              "kept": 2
+              "kept": 1
             },
             {
               "name": "第一财经",
               "url": "https://news.google.com/rss/search?q=site%3Ayicai.com&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
-              "count": 99,
+              "count": 100,
               "kept": 1
             },
             {
@@ -2265,7 +2219,7 @@
               "url": "https://news.google.com/rss/search?q=%E8%B4%A2%E7%BB%8F%20OR%20%E5%AE%8F%E8%A7%82%E7%BB%8F%E6%B5%8E%20OR%20%E5%B8%82%E5%9C%BA&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
               "count": 100,
-              "kept": 1
+              "kept": 2
             }
           ],
           "stale": false
@@ -2275,46 +2229,98 @@
           "name": "民生 / 热点",
           "items": [
             {
-              "title": "向下扎根 向湾而行——民生银行广州分行与湾区共生长 - 新浪财经",
-              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5EWjc0TGl0UTVjMU9DdWZ0R3FpNGtpN2lpU2ZReHl4UlJLQkNnV0JXVVZZZmFaN3ZEVGh6N3NndzBSU3JMT1FfYjVoZk1IdUVtQ2tlUl9nNVA1MkVFYjJMZTJqc2JzREJRNmR1YTZwX09UZnF2TktLTXdXQVRHVE0?oc=5",
-              "summary": "向下扎根 向湾而行——民生银行广州分行与湾区共生长 新浪财经",
-              "publishedAt": "2026-12-17T16:32:28.000Z",
+              "title": "演员林青霞，获颁荣誉博士学位 - 新浪网",
+              "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ESjQ5dEo3VnlMSjJoYTA3UThhakpGVUdONzk1Sm4yb3prb0JfcURma3A2WkJvMk1JcnZlMW5HeGJwMHk1UmJnellwbG5hcGJrTE9jVTZRS05fb0N4cTRsZmFGWWN5RXlUVlM4NFJVWlY?oc=5",
+              "summary": "演员林青霞，获颁荣誉博士学位 新浪网",
+              "publishedAt": "2026-12-18T02:13:17.000Z",
               "source": "谷歌新闻·民生",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "cee0fdc457ff"
+              "id": "4d83b612f4f3"
             },
             {
-              "title": "博主伪造百万捐款截图、实际仅捐0.1元，法律责任如何认定？",
-              "url": "https://www.chinanews.com.cn/sh/2026/12-17/10750722.shtml",
-              "summary": "中新网北京12月17日电(王诗尧)近日，甘肃会宁发生5.8级地震，一名博主在社交平台发布捐款截图，声称已向甘肃省红十字会捐赠100万元，引发网络关注。然而，经核实，该博主的实际捐款金额仅为0.1元。",
-              "publishedAt": "2026-12-17T14:44:01.000Z",
+              "title": "家长们注意：这种病毒冬季活跃 专爱找婴幼儿“下手”",
+              "url": "https://www.chinanews.com.cn/sh/2026/12-18/10750821.shtml",
+              "summary": "每到秋冬季，孩子感冒、咳嗽、拉肚子的情况就明显多了起来。除了大家熟知的流感病毒、呼吸道合胞病毒这些“常客”，还有一种容易被忽视的“隐形元凶”——人博卡病毒(human bocavirus，HBoV)。",
+              "publishedAt": "2026-12-18T02:05:36.000Z",
               "source": "中新网社会",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "b33222738aae"
+              "id": "932e117833bd"
             },
             {
-              "title": "商务部公布绿色消费试点单位名单，辽宁两地入选 - ThePaper.cn",
-              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9hX3B6RHJtWmxSVXE4azZKNGtOajM1U0lPNGljQjlwWUoydnZPMV9qZ2lVdThwdWNCZTNZOFBmYkFvRkhnRjZqb2R6Z3BKaVhBbktzaXlHeXhYNktQdElSXw?oc=5",
-              "summary": "商务部公布绿色消费试点单位名单，辽宁两地入选 ThePaper.cn",
-              "publishedAt": "2026-12-17T13:29:00.000Z",
+              "title": "2027研考准备就绪！教育部提醒广大考生诚信考试",
+              "url": "https://www.chinanews.com.cn/edu/2026/12-18/10750776.shtml",
+              "summary": "中新网12月18日电 据“微言教育”微信公众号消息，2027年全国硕士研究生招生考试将于2026年12月19日至20日举行。教育部深入学习贯彻党的二十届五中全会精神，坚持以考生为中心，会同国家教育统一考试工作部际联席会议各成员单位，召开研考安全工作视频会议、印发专项工作文件，全面动员部署考试安全工作，指导各地全面落实安全责任、落细工作举措，建强考试安防体系，加强对智能作弊设备检测，严防利用AI大模型实施作弊，加强宣传报道、政策解读、信息…",
+              "publishedAt": "2026-12-18T01:06:11.000Z",
+              "source": "中新网教育",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "70a84cb03723"
+            },
+            {
+              "title": "12岁与17岁的法律分野，难以认定的仇恨犯罪：梁杰财案拷问美国司法 - ThePaper.cn",
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBGVHNieHdOTkRHWUtQQk1xdmloM2VVN0k0RzZEZGE2SGd3V3ByQ1cyeFdMcGtoY29QWmhuM1NCU0dOWkNqSFBMSHB5dmozQ3V5NGwzQ0ZFaHk3V1lpX2cwdw?oc=5",
+              "summary": "12岁与17岁的法律分野，难以认定的仇恨犯罪：梁杰财案拷问美国司法 ThePaper.cn",
+              "publishedAt": "2026-12-18T00:36:05.000Z",
               "source": "澎湃新闻",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "8f0cc247c68e"
+              "id": "2560e500231b"
             },
             {
-              "title": "雪地胎，什么时候换最合适？",
-              "url": "https://www.chinanews.com.cn/life/2026/12-17/10750308.shtml",
-              "summary": "今天(12月17日)夜间至19日",
-              "publishedAt": "2026-12-17T06:44:25.000Z",
+              "title": "这样洗衣服影响家人健康 安全使用清洁产品指南请收好",
+              "url": "https://www.chinanews.com.cn/life/2026/12-18/10750753.shtml",
+              "summary": "洗衣液、消毒液、爆炸盐",
+              "publishedAt": "2026-12-17T23:32:48.000Z",
               "source": "中新网生活",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "5a25a1e72e1f"
+              "id": "9d5f308130cd"
+            },
+            {
+              "title": "向下扎根、向湾而行，民生银行广州分行与湾区共生长_公司新闻_财经 - 证券之星",
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE55cHc2V2FUXzZpcHBMZHRVRVlpYkdSMzQyZ2JCRnpZblJVdGI0OFYybjNXLXB1NHF3a0NocU5nVjBlRTdFMzdIeGl0SEFzNF95UXhuTWFIazBLWGZPZnZ1RA?oc=5",
+              "summary": "向下扎根、向湾而行，民生银行广州分行与湾区共生长_公司新闻_财经 证券之星",
+              "publishedAt": "2026-12-18T02:08:23.000Z",
+              "source": "谷歌新闻·民生",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "88ee0dce8fd6"
+            },
+            {
+              "title": "湖北枝江长江大桥建成通车 长江中游新添过江通道",
+              "url": "https://www.chinanews.com.cn/sh/2026/12-18/10750793.shtml",
+              "summary": "中新社湖北宜昌12月18日电 (记者 梁婷)湖北枝江长江大桥18日0时正式建成通车，长江中游新添重要过江通道。与此同步，湖北当枝松高速公路全线通车，江汉平原与鄂西南间，新增南北向高速通道。长江中游最大江心洲——百里洲自此告别“以渡为路”历史，过江时间由2小时缩短至5分钟。",
+              "publishedAt": "2026-12-18T01:58:24.000Z",
+              "source": "中新网社会",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "3ee84204975c"
+            },
+            {
+              "title": "网传土豆减肥法靠谱吗？专家拆解土豆食用误区",
+              "url": "https://www.chinanews.com.cn/life/2026/12-18/10750748.shtml",
+              "summary": "最近，一种用土豆作为主食，减少热量摄入、控制体重的减肥方法在网络流行起来。这种减肥方法靠谱吗？到底有没有科学依据呢？来看专家的解读。",
+              "publishedAt": "2026-12-17T23:21:33.000Z",
+              "source": "中新网生活",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "b5cb339454e2"
+            },
+            {
+              "title": "孕期静息代谢升高16%是否意味着孕妇需要吃双人份饮食？ - ThePaper.cn",
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAtX2dvY1lfRGFnMzMzeGROZ3VLd3k0UTkzQVctTEdmNjVNeEZOT21OcHRsYnh2bWI0VDhSZ3hoSEFqWnYxbU5acEhGckdLRGxoSHFGbjFWWm1yMnBucm9Mdg?oc=5",
+              "summary": "孕期静息代谢升高16%是否意味着孕妇需要吃双人份饮食？ ThePaper.cn",
+              "publishedAt": "2026-12-17T22:37:00.000Z",
+              "source": "澎湃新闻",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "f3a96fb8fb5e"
             },
             {
               "title": "一片落叶的“高光时刻”：唐山乡村课堂刻出“人间万象”",
@@ -2327,77 +2333,25 @@
               "id": "58245f580d6f"
             },
             {
-              "title": "蔡云雷调研民生重点工作 用心办好群众实事 - Sohu",
-              "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeFlLSDhBNkdlQkJSQmNOU0ZwN0tqTXBac1p6azNMaElydXRFYnlWQ1Fkc21ZdF9FaG50d2ZHS3pubnR0VUpmZmxkcDYwazNtWk9QUDlZb1h1S2FzY2ZBWUFsMGlaV1JtZzBlMTQ5QjVpYU5YUmNSdzduNVl4YlUtM2ZpODVWS0Y2UFduWA?oc=5",
-              "summary": "蔡云雷调研民生重点工作 用心办好群众实事 Sohu",
-              "publishedAt": "2026-12-17T16:04:51.000Z",
+              "title": "努力培养合格的社会主义建设者和接班人——习近平总书记对高校思想政治工作作出的重要指示激励教育战线广大干部砥砺奋进 - 中国农业大学新闻网",
+              "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4wekQ0SGhERml4Z3VTLUg3V19xRWtIZms0cG96NmJxLU1MalFudlZuaFZiZVcwZF9hVUVYWmF0U0tTYTA1QzVwdTRkNFN6XzBvbTFzVWktWkl3YlZnOWl5SmFJREdrbzRteDVMS3laUldSZ3lITElR?oc=5",
+              "summary": "努力培养合格的社会主义建设者和接班人——习近平总书记对高校思想政治工作作出的重要指示激励教育战线广大干部砥砺奋进 中国农业大学新闻网",
+              "publishedAt": "2026-12-18T01:55:53.000Z",
               "source": "谷歌新闻·民生",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "593bff04096f"
+              "id": "b50f420a4894"
             },
             {
-              "title": "今年入境杭州外国人超49万人次 创历史新高",
-              "url": "https://www.chinanews.com.cn/sh/2026/12-17/10750715.shtml",
-              "summary": "中新社杭州12月17日电 (钱晨菲)杭州出入境边防检查站(以下简称“杭州边检”)17日发布消息称，截至当天18时许，杭州口岸今年出入境人员数量突破500万人次。",
-              "publishedAt": "2026-12-17T14:03:35.000Z",
+              "title": "老旧小区改造，如何让好房子长久宜居？",
+              "url": "https://www.chinanews.com.cn/sh/2026/12-18/10750792.shtml",
+              "summary": "原标题：《好房子是“管”出来的》",
+              "publishedAt": "2026-12-18T01:51:19.000Z",
               "source": "中新网社会",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "975ea6690b9d"
-            },
-            {
-              "title": "某高校教师周某，通过非法技术手段访问境外网站，翻译发布涉极端思想博文，被刑拘、开除！ - ThePaper.cn",
-              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBsd0xnWllQc2xnUFlJbkVKTU1VNHN3aWstQi00M3I3R0pIQW9lTFJqaTRUbkF1OHFqTVNqV1JQbGkyLW53Z2hDUlZzaWV5eW5RN25ocWhRZ0QyczdQckVEbQ?oc=5",
-              "summary": "某高校教师周某，通过非法技术手段访问境外网站，翻译发布涉极端思想博文，被刑拘、开除！ ThePaper.cn",
-              "publishedAt": "2026-12-17T13:28:00.000Z",
-              "source": "澎湃新闻",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "c8c7a5b05fe9"
-            },
-            {
-              "title": "新研究揭示“放空时刻”的大脑机制",
-              "url": "https://www.chinanews.com.cn/life/2026/12-17/10750309.shtml",
-              "summary": "很多人都体验过什么也不想的“放空时刻”。近日，法国国家健康与医学研究院参与的新研究发现，当感觉脑海里一片空白时，其实大脑可能处于多种不同的活动状态。这项研究有助人们理解大脑如何产生、维持或暂时中断思绪，也为意识研究以及神经退行性疾病等研究提供了新思路。",
-              "publishedAt": "2026-12-17T06:39:55.000Z",
-              "source": "中新网生活",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "defc5bd177bb"
-            },
-            {
-              "title": "教育部公布2027年全国硕士研究生招生考试违法违规行为举报电话",
-              "url": "https://www.chinanews.com.cn/edu/2026/12-17/10750109.shtml",
-              "summary": "中新网12月17日电 据教育部网站消息，2027年全国硕士研究生招生考试在即。为严肃考风考纪，维护国家教育考试公平和考生合法权益，国家教育统一考试工作部际联席会议有关成员单位联合部署、齐抓共管，严厉打击涉考违法违规活动，坚持零容忍，发现一起、查处一起，绝不姑息，坚决维护考试公平公正。",
-              "publishedAt": "2026-12-17T01:25:06.000Z",
-              "source": "中新网教育",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "63674500a722"
-            },
-            {
-              "title": "2026年12月18日数智市场热点 - 每日经济新闻",
-              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1Ya1JhSWx3cFhOMjgzbVVXMHR2ZnVKNVRDaENnazNZcE9YM2M4YktIVzR0bS15NWZqTDhtWXQzTmNqZzhhX2pmSG1TdmtHNTNKZ0hBRTIxRWNBbTF0V3RwbDNaN0ZRQQ?oc=5",
-              "summary": "2026年12月18日数智市场热点 每日经济新闻",
-              "publishedAt": "2026-12-17T15:47:00.000Z",
-              "source": "谷歌新闻·民生",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "71f6f2053f90"
-            },
-            {
-              "title": "杭州2026年入境过夜游客突破200万人次",
-              "url": "https://www.chinanews.com.cn/sh/2026/12-17/10750718.shtml",
-              "summary": "中新网杭州12月17日电(林波)12月17日，杭州市文化广电旅游局在杭州河坊街举办欢迎仪式，迎接2026年第200万名入境过夜游客。",
-              "publishedAt": "2026-12-17T14:02:51.000Z",
-              "source": "中新网社会",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "b2f06f424d72"
+              "id": "09af0ccaf3f9"
             }
           ],
           "sources": [
@@ -2412,28 +2366,28 @@
               "name": "中新网教育",
               "url": "https://www.chinanews.com.cn/rss/edu.xml",
               "via": "RSS",
-              "count": 20,
+              "count": 17,
               "kept": 2
             },
             {
               "name": "中新网生活",
               "url": "https://www.chinanews.com.cn/rss/life.xml",
               "via": "RSS",
-              "count": 23,
+              "count": 24,
               "kept": 2
             },
             {
               "name": "澎湃新闻",
               "url": "https://news.google.com/rss/search?q=site%3Athepaper.cn&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
-              "count": 88,
+              "count": 90,
               "kept": 2
             },
             {
               "name": "谷歌新闻·民生",
               "url": "https://news.google.com/rss/search?q=%E6%B0%91%E7%94%9F%20OR%20%E7%A4%BE%E4%BC%9A%20OR%20%E7%83%AD%E7%82%B9&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
-              "count": 94,
+              "count": 72,
               "kept": 3
             }
           ],
@@ -2444,26 +2398,100 @@
           "name": "时政 / 要闻",
           "items": [
             {
-              "title": "聚众淫乱传闻引爆热搜 20岁中国男星荣梓杉涉强奸被抓 - 联合早报",
-              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1MbEF0RnNZa0dfTEE1bVZWZ2tCT0pDUktBYVRLZVlUa0VualFTMmVsZTJaa0NRY09ob2NhaVdrODJwcG15VTFXdDB1cTFicjBuR3JnM3N5RkVrdGxlT2xhcGNEYUNUMWIzZjFR?oc=5",
-              "summary": "聚众淫乱传闻引爆热搜 20岁中国男星荣梓杉涉强奸被抓 联合早报",
-              "publishedAt": "2026-12-17T16:34:23.000Z",
-              "source": "联合早报",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "2b47a1c303b7"
-            },
-            {
-              "title": "英国首相宣布将推动立法以民选参议院取代议会上院 - 新华网",
-              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA3MFFaUjRpbmlqdFFBRDQ0ZUl2N01qdl8zaTJQaVRSMVh4MXlRYkgyczVPQkVnTDVzZjF2ekVQblVYb2NrckFvY0xVM1Aza2NHM1RGbmpEclZmTnFlT3dNOG9lLUF4d2xLQzRuVXRnamVWeVZxbnczNndJSXhuQTg?oc=5",
-              "summary": "英国首相宣布将推动立法以民选参议院取代议会上院 新华网",
-              "publishedAt": "2026-12-17T15:57:36.000Z",
+              "title": "秀我中国丨河南西峡：老界岭雪后初晴银装素裹 - 新华网",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBqdlZvNU9PSDNlNGFSYzZDcGNlelJNMzNxMXhrVzFGaHFibkliaG8xRE14X1ZlQ0paZlRuREZ6SDZFQklDRUdTR2puaEhWQl85WEJkUVRCcHQ0RDM0VW44OEt3ZEk4Y2FwcXB5dDJfRGF4NmdGVDR1MDB2Q25EMXc?oc=5",
+              "summary": "秀我中国丨河南西峡：老界岭雪后初晴银装素裹 新华网",
+              "publishedAt": "2026-12-18T02:17:48.000Z",
               "source": "新华网",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "93180ca5f125"
+              "id": "f4fbf00ba591"
+            },
+            {
+              "title": "海口将持续推进自贸港政策扩容增量 - 中国新闻网",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5NVklwYlItMTdNLThPcklsblpDNWNNUm9mdmV0bURlS0NtdG1FMjVHQmgtY1JrVmI2MHdpMDFpeXlmNHhsc29fMnRmVFZQSDVFdFlBU01JMFVuXzN4TzJqc1dOYW9jbGVPNEVn?oc=5",
+              "summary": "海口将持续推进自贸港政策扩容增量 中国新闻网",
+              "publishedAt": "2026-12-18T02:17:00.000Z",
+              "source": "谷歌新闻·时政",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "7f92d30d19aa"
+            },
+            {
+              "title": "习言道｜G20峰会期间唯一一场双边晚宴意味深远",
+              "url": "https://www.chinanews.com.cn/gn/2026/12-18/10750803.shtml",
+              "summary": "中新网12月18日电 题：G20峰会期间唯一一场双边晚宴意味深远",
+              "publishedAt": "2026-12-18T02:07:24.000Z",
+              "source": "中新网时政",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "c9fa2a9808b0"
+            },
+            {
+              "title": "中國企業為何聘請非洲年輕人打電子遊戲「代跑刀」？",
+              "url": "https://www.bbc.com/zhongwen/articles/c5wy44x4lep0o/trad?at_medium=RSS&at_campaign=rss",
+              "summary": "中國的《三角洲行動》玩家付費聘請非洲年輕玩家，代替他們完成遊戲中枯燥乏味的部分。",
+              "publishedAt": "2026-12-18T01:21:24.000Z",
+              "source": "BBC 中文",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "9f815c94d64e"
+            },
+            {
+              "title": "美商务部长称为换取中国稀土供应 美暂停一项出口管制 - 联合早报",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ZNXBuUTRNTHVPMjh2eVNVUWJMdmVDYVlYOHM0VFcwOThhTVQ0UXZxSGp4ZERVSzBHNFFvR3hJTmtia1JSRnh5RTU0b2J3Qk93TFhkQ3RNMWtHVFVQdEVvNFNxSWphZGtjUFdF?oc=5",
+              "summary": "美商务部长称为换取中国稀土供应 美暂停一项出口管制 联合早报",
+              "publishedAt": "2026-12-17T23:19:24.000Z",
+              "source": "联合早报",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "6487fd82f358"
+            },
+            {
+              "title": "人民币市场汇价（12月18日） - 新华网",
+              "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4ya0JHc3ZreVQ1b0c3ZXNRaVdDYnpSdWNyazNPNlQ0V2xxM2pFVTBRUXBNOUxldzlmNUZUUG5TVjFSYURra25vZmRYRGNJM3pFV3o5dWZpQ0V6aWg1WFNFWENHTDJGc0RwcU9ITG1xdmxvYzJpQ0tz?oc=5",
+              "summary": "人民币市场汇价（12月18日） 新华网",
+              "publishedAt": "2026-12-18T02:07:12.000Z",
+              "source": "新华网",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "c668faad93d2"
+            },
+            {
+              "title": "【新思想引领新征程】我国不断提升农业综合产能和质量效益",
+              "url": "https://www.chinanews.com.cn/gn/2026/12-18/10750782.shtml",
+              "summary": "央视网消息(新闻联播)：习近平总书记强调，保障粮食和重要农产品稳定安全供给始终是建设农业强国的头等大事。",
+              "publishedAt": "2026-12-18T02:06:22.000Z",
+              "source": "中新网时政",
+              "lang": "zh",
+              "machineTranslated": false,
+              "id": "6290c435f250"
+            },
+            {
+              "title": "2027款深蓝L06这波促销政策，该不该上车？ - 新浪汽车",
+              "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE16V3pkRmJ1Qmo3R1ZSck1iTHlNSl9sVXVrejJoVU9EZTUyM0lGWG9aLWo3UThsZnc5U3VjV1hKNFY2ekRENGxjVzdUUmhPUGdfR0RUMUl4WXdJdTBrempNU2lZczNocUZIY0ptOEsyTDg1OGYx?oc=5",
+              "summary": "2027款深蓝L06这波促销政策，该不该上车？ 新浪汽车",
+              "publishedAt": "2026-12-18T01:49:32.000Z",
+              "source": "谷歌新闻·时政",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "50df442050d8"
+            },
+            {
+              "title": "美共和党议员大举倒戈 推翻特朗普对爱泼斯坦法案否决 - 联合早报",
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE52UnpBZG42Q21RajZnOVhFbVVSNFFaWnp5eEZsVmFicG42bHd5MXFaVjFIdjRpMFd3YzFveWpiaGRoeG5LWmZzbjM4RTZXdm5HWk9FYlgyemZQVlFHMzJaazV2MWpWZVVqYVZR?oc=5",
+              "summary": "美共和党议员大举倒戈 推翻特朗普对爱泼斯坦法案否决 联合早报",
+              "publishedAt": "2026-12-17T23:09:42.000Z",
+              "source": "联合早报",
+              "lang": "zh",
+              "machineTranslated": false,
+              "via": "Google 新闻",
+              "id": "dd63da4b8db5"
             },
             {
               "title": "因涉華提問威脅殺掉記者 新西蘭市長將接受衝突解決培訓",
@@ -2476,100 +2504,25 @@
               "id": "f11b7ceac401"
             },
             {
-              "title": "日本蓄意给核政策松绑留后路，是何居心？ - 京报网",
-              "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9JcEZ0aEVTaGxhclR6VDhWT21ib3p5WUpfR3Fib3JlckxOZ3FJVV9ubDh2WUxMWmROQmlkdkNlY2JjOHB0c09kOGR6VTJLYXo3YnBjMkdKTTk1dmRLa2xhUmNKMDhoYW1yLUZLUFR4SFhEQQ?oc=5",
-              "summary": "日本蓄意给核政策松绑留后路，是何居心？ 京报网",
-              "publishedAt": "2026-12-17T15:53:00.000Z",
-              "source": "谷歌新闻·时政",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "af7d313ab22f"
-            },
-            {
-              "title": "第十三届大江论坛吁推动两岸交流、共图民族复兴",
-              "url": "https://www.chinanews.com.cn/gn/2026/12-17/10750723.shtml",
-              "summary": "中新社北京12月17日电 (记者 李百加)由台盟中央举办的第十三届大江论坛17日在北京开幕。活动以“推动两岸交流 共图民族复兴”为主题，吸引两岸学者、台湾政党及协会代表、台胞代表等300余人与会。",
-              "publishedAt": "2026-12-17T14:45:47.000Z",
+              "title": "习主席的外交故事：一本书，一座桥",
+              "url": "https://www.chinanews.com.cn/gn/2026/12-18/10750781.shtml",
+              "summary": "狂风和暴雨、巨浪和小船、老人和鲨鱼，美国作家海明威的《老人与海》，给青年时代的习近平留下了深刻的印象。在习近平主席看来，对不同的文化和文明，需要去深入了解。而对不同文化的好奇，也让一群来自美国的年轻人通过“5年5万”倡议踏上前往中国的旅途，并与中国的伙伴们搭建了一座“鲁班桥”。",
+              "publishedAt": "2026-12-18T02:06:08.000Z",
               "source": "中新网时政",
               "lang": "zh",
               "machineTranslated": false,
-              "id": "e6c5c119367e"
+              "id": "e620cd7050be"
             },
             {
-              "title": "台学者：美联储政策与英伟达国安监管 影响台湾AI与金融市场 - 联合早报",
-              "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1qWko5S2gxeTJ0NGN0bThwNHc1ZHF1aVliaXJQSWVUMHV5N0lWN2l3UTg5RWVEekZEZFlwQnNOZF9CWW9tZFdGbkRrSU1OMDA4YnZmaWF6ZlZEbW1CNnRVemdJMTRDZEIzVGNjdGRPOA?oc=5",
-              "summary": "台学者：美联储政策与英伟达国安监管 影响台湾AI与金融市场 联合早报",
-              "publishedAt": "2026-12-17T15:47:34.000Z",
-              "source": "谷歌新闻·时政",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "299ba24e0d82"
-            },
-            {
-              "title": "俄国防部称打击乌交通设施和海上船只 - 新华网",
-              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5sWHE4b1dzNzVxNUlDcDRrTUN3c1lmRE45V3hfbElOSFdEdnRXM09qN2w3SjlNa0hVcWM4YmFPNmVBNFljNmk3NjdJWmVDbGJnYXNKWS05YWlQdGNlN2hOdjlhTDVwUnBNQzlVTGVJSTZOVE9nUzc0eEZUMTRYQkU?oc=5",
-              "summary": "俄国防部称打击乌交通设施和海上船只 新华网",
-              "publishedAt": "2026-12-17T15:28:51.000Z",
+              "title": "规范多学科诊疗体系 胶质瘤治疗生态持续创新 - 新华网",
+              "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNMlFvaXlaRHE2TmpFUktUR29GRVhPazI3OEw4WDhmSDkyRlJFcVhNNGlReGZqdk51blhxdzJxeVhnWnVBVGFFTFdBeFRYX2tMaTRkTGdocC1tSUNSSDh6NXFPLVYtV2o0LWlHaUZ4YTRpQjMtaTFkMmR1dEJGTEtMTUNXWVV0Zw?oc=5",
+              "summary": "规范多学科诊疗体系 胶质瘤治疗生态持续创新 新华网",
+              "publishedAt": "2026-12-18T01:52:25.000Z",
               "source": "新华网",
               "lang": "zh",
               "machineTranslated": false,
               "via": "Google 新闻",
-              "id": "a099095f2337"
-            },
-            {
-              "title": "各國如何為公共廣播服務籌措經費？",
-              "url": "https://www.bbc.com/zhongwen/articles/cq8e007z83d8o/trad?at_medium=RSS&at_campaign=rss",
-              "summary": "公共廣播機構透過電視、廣播及數位平台，製作新聞、教育及娛樂節目。BBC Verify深入研究了其他國家如何為公共廣播服務籌措經費。",
-              "publishedAt": "2026-12-17T14:38:37.000Z",
-              "source": "BBC 中文",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "78aa89e2aa4e"
-            },
-            {
-              "title": "德国专家：中国倡议为全球经济治理改革注入新动力",
-              "url": "https://www.chinanews.com.cn/gn/2026/12-17/10750700.shtml",
-              "summary": "德国联邦经济发展和对外贸易协会主席米夏埃尔·舒曼日前接受新华社记者采访时表示，中国积极倡导以发展为导向的国际经济合作，推动发展中国家的诉求和利益得到更多关注，为改革全球经济治理体系、构建更加包容的国际秩序提供了重要理念。",
-              "publishedAt": "2026-12-17T14:00:10.000Z",
-              "source": "中新网时政",
-              "lang": "zh",
-              "machineTranslated": false,
-              "id": "ab532ab89c98"
-            },
-            {
-              "title": "国际版首页 | 联合早报 - 享誉新加坡与国际的新闻媒体 - 联合早报",
-              "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFA4Y0cxZFI4OVFJZ056N3hESEI1cG1sUVE0el9xQ1ByMzdhUklBQUZaQ05ERWtfMEg5RGZpRTVwRGdwTm1uZ2FJ?oc=5",
-              "summary": "国际版首页 | 联合早报 - 享誉新加坡与国际的新闻媒体 联合早报",
-              "publishedAt": "2026-12-17T13:46:52.000Z",
-              "source": "联合早报",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "42eaeb1c2e0e"
-            },
-            {
-              "title": "徐汇游戏产业今年营收约780亿元，他们亮出游戏产业政策生态“组合拳” - 上观新闻",
-              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5acHp1TEVrY2xOQk8xWWpKMFdvZ21nc2dIc1V3dktleGZjQUQwTkRLb2VKb2VzS1YxLXF0SVBCMDk2Nm5veG1uNTlGZkV0elJKMEMwcUc5TXdpQQ?oc=5",
-              "summary": "徐汇游戏产业今年营收约780亿元，他们亮出游戏产业政策生态“组合拳” 上观新闻",
-              "publishedAt": "2026-12-17T15:38:00.000Z",
-              "source": "谷歌新闻·时政",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "24829aa48234"
-            },
-            {
-              "title": "秘鲁山体滑坡造成至少13人死亡 - 新华网",
-              "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4tNG5fMi1PRkNUVXFjMzN2NlZLU1ZOVVlnRXhvOEdxRkNBa21tYkhJMUIwaTc4RUc5UElLVGlSeGNsSFpib1RYdDcyRXlvbWY4VEdXZDh0ZDBlVXRuaFl1Z2JqaUNGXzlqWWtERzJBUXVqYUZ6TVhv?oc=5",
-              "summary": "秘鲁山体滑坡造成至少13人死亡 新华网",
-              "publishedAt": "2026-12-17T14:41:46.000Z",
-              "source": "新华网",
-              "lang": "zh",
-              "machineTranslated": false,
-              "via": "Google 新闻",
-              "id": "389a84e9c7dc"
+              "id": "0f493b40f689"
             }
           ],
           "sources": [
@@ -2578,7 +2531,7 @@
               "url": "https://www.chinanews.com.cn/rss/china.xml",
               "via": "RSS",
               "count": 30,
-              "kept": 2
+              "kept": 3
             },
             {
               "name": "新华网",
@@ -2605,8 +2558,8 @@
               "name": "谷歌新闻·时政",
               "url": "https://news.google.com/rss/search?q=%E6%97%B6%E6%94%BF%20OR%20%E8%A6%81%E9%97%BB%20OR%20%E6%94%BF%E7%AD%96&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
               "via": "Google 新闻",
-              "count": 84,
-              "kept": 3
+              "count": 69,
+              "kept": 2
             }
           ],
           "stale": false
