@@ -37656,7 +37656,7 @@
       "metricLabel": "Arena Score",
       "description": "用户匿名对比回答，按默认的风格校正总榜计分。Arena Score 采用 Bradley–Terry 模型，分数越高越受偏好。",
       "date": "2026-12-15",
-      "updatedAt": "2026-12-17T17:19:10.965Z",
+      "updatedAt": "2026-12-19T02:27:31.469Z",
       "items": [
         {
           "rank": 1,
@@ -38356,8 +38356,7 @@
           "country": "美国",
           "flag": "🇺🇸"
         }
-      ],
-      "stale": true
+      ]
     },
     "arenaWebdev": {
       "title": "LMArena · WebDev",
@@ -38372,7 +38371,7 @@
       "metricLabel": "Arena Score",
       "description": "用户对比模型生成的网页应用。Arena Score 由 Bradley–Terry 模型估计，衡量用户偏好，不能直接推算代码通过率。",
       "date": "2026-12-15",
-      "updatedAt": "2026-12-18T16:54:33.573Z",
+      "updatedAt": "2026-12-19T02:27:31.466Z",
       "items": [
         {
           "rank": 1,
@@ -39509,7 +39508,7 @@
         }
       ],
       "date": "2026-12-17",
-      "updatedAt": "2026-12-18T16:54:48.472Z"
+      "updatedAt": "2026-12-19T02:27:31.720Z"
     },
     "valsFinance": {
       "title": "Vals AI · 金融",
@@ -40168,7 +40167,7 @@
         }
       ],
       "date": "2026-12-17",
-      "updatedAt": "2026-12-18T16:54:49.053Z"
+      "updatedAt": "2026-12-19T02:27:31.663Z"
     },
     "valsLegal": {
       "title": "Vals AI · 法律",
@@ -40731,7 +40730,7 @@
         }
       ],
       "date": "2026-12-17",
-      "updatedAt": "2026-12-18T16:54:49.102Z"
+      "updatedAt": "2026-12-19T02:27:31.780Z"
     },
     "valsScience": {
       "title": "Vals AI · 科学",
@@ -41140,7 +41139,7 @@
         }
       ],
       "date": "2026-12-12",
-      "updatedAt": "2026-12-18T16:54:49.212Z"
+      "updatedAt": "2026-12-19T02:27:31.778Z"
     },
     "sweVerified": {
       "title": "SWE-bench Verified · 系统榜",
@@ -41960,7 +41959,7 @@
           "flag": "🇺🇸"
         }
       ],
-      "updatedAt": "2026-12-18T16:54:49.430Z"
+      "updatedAt": "2026-12-19T02:27:32.052Z"
     },
     "sweBash": {
       "title": "SWE-bench Verified · Bash Only",
@@ -42776,7 +42775,7 @@
           "flag": "🇨🇳"
         }
       ],
-      "updatedAt": "2026-12-18T16:54:49.430Z"
+      "updatedAt": "2026-12-19T02:27:32.052Z"
     },
     "imageGen": {
       "title": "文生图",
@@ -47100,6 +47099,6 @@
   },
   "schemaVersion": 5,
   "date": "2026-12-19",
-  "updatedAt": "2026-12-18T16:54:49.431Z",
+  "updatedAt": "2026-12-19T02:27:32.053Z",
   "stale": false
 }
