@@ -1,74 +1,60 @@
 {
-  "summary": "今日信息面以政策与宏观信号为轴：中央农村工作会议定调2027年“三农”重点，G20峰会与中央经济工作会议解读延续对外开放与扩内需主线；科技侧AI模型与编程工具密集发布，同时尊界V800刹车踏板断裂调查结果公布并启动2.5万辆召回，成为消费安全焦点；国际方面日本上调大地震概率、安保文件修订引发抗议，地缘与安全风险抬头。",
+  "summary": "今日信息主线集中在三条：一是中国在G20迈阿密峰会上的外交动作与日本关西经济界约80人代表团访华，构成地缘与经贸互动的密集窗口；二是尊界V800制动踏板断裂调查结论公布并启动2.5万余辆召回，成为汽车安全与监管问责的焦点；三是AI领域密集动态，包括Anthropic开源编程语言Rattle、DeepSeek新模型与Gemini新版本等。此外，考研开考、澳门回归27周年、特朗普涉台芯片言论、日本安保文件修订抗议等也占据较高热度。",
   "items": [
     {
-      "topic": "中央农村工作会议定调2027年“三农”工作三大信号",
+      "topic": "中国在G20迈阿密峰会发出强音，习近平与多国领导人握手交流",
       "category": "国际/时政",
-      "overview": "中央农村工作会议召开，微博热搜提炼“三大信号”，腾讯新闻同步解读2027年“三农”工作重点，今日头条以“三农发展新图景”呼应。",
-      "why": "农村工作会议是来年农业农村政策的总纲，直接关系粮食安全、农民收入与县域经济。",
-      "implication": "政策信号将传导至农业投资、乡村基建与农产品供给预期；具体举措需以会议原文为准，现有材料不足，需核验原文。",
-      "next": "关注会议通稿全文与配套政策文件、地方落实方案。",
+      "overview": "习近平主席出席二十国集团领导人迈阿密峰会，相关纪实与握手交流画面登上微博、百度、腾讯多榜前列，官方表述强调为世界经济开辟更广阔发展空间。",
+      "why": "G20是当前主要多边经济协调平台，中方在此场合的表态与双边接触直接影响后续经贸与外交议程。",
+      "implication": "释放出中方继续参与全球经济治理、推动开放合作的信号；具体成果与承诺内容现有材料不足，需核验原文。",
+      "next": "关注峰会联合声明文本、中方与各国领导人的双边会见安排及后续经贸磋商动向。",
       "sources": [
         {
-          "title": "中央农村工作会议三大信号",
+          "title": "中国在G20发出强音",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%A4%AE%E5%86%9C%E6%9D%91%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E4%B8%89%E5%A4%A7%E4%BF%A1%E5%8F%B7"
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E5%9C%A8G20%E5%8F%91%E5%87%BA%E5%BC%BA%E9%9F%B3"
         },
-        {
-          "title": "2027年“三农”工作怎么干 中央农村工作会议划出重点",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261219A01G2Y00"
-        },
-        {
-          "title": "“三农”发展新图景",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/article/7720932287851889171"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "三农",
-        "政策定调"
-      ]
-    },
-    {
-      "topic": "习近平出席G20迈阿密峰会并密集双边交流",
-      "category": "国际/时政",
-      "overview": "腾讯新闻发布习近平出席G20领导人迈阿密峰会纪实，百度热搜显示其“再次同这些领导人握手交流”，另有“为世界经济开辟更广阔的发展空间”等议题。",
-      "why": "G20是多边经济治理核心平台，高层互动释放对外合作与全球经济主张信号。",
-      "implication": "对外经贸与多边合作议题或获更多政策关注；具体成果与承诺需核验官方通稿，现有材料不足。",
-      "next": "关注峰会联合声明、双边会见成果清单及后续经贸安排。",
-      "sources": [
         {
           "title": "习近平再次同这些领导人握手交流",
           "source": "百度热搜",
           "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%86%8D%E6%AC%A1%E5%90%8C%E8%BF%99%E4%BA%9B%E9%A2%86%E5%AF%BC%E4%BA%BA%E6%8F%A1%E6%89%8B%E4%BA%A4%E6%B5%81&sa=fyb_news"
         },
         {
-          "title": "习近平主席出席二十国集团领导人迈阿密峰会纪实",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261219A01X1Q00"
-        },
-        {
           "title": "为世界经济开辟更广阔的发展空间",
           "source": "百度热搜",
           "url": "https://m.baidu.com/s?word=%E4%B8%BA%E4%B8%96%E7%95%8C%E7%BB%8F%E6%B5%8E%E5%BC%80%E8%BE%9F%E6%9B%B4%E5%B9%BF%E9%98%94%E7%9A%84%E5%8F%91%E5%B1%95%E7%A9%BA%E9%97%B4&sa=fyb_news"
+        },
+        {
+          "title": "习近平主席出席二十国集团领导人迈阿密峰会纪实",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261219A01X1Q00"
         }
       ],
       "insufficient": false,
       "tags": [
         "G20",
-        "多边外交"
+        "多边外交",
+        "全球经济治理"
       ]
     },
     {
-      "topic": "尊界V800刹车踏板支架断裂调查结果公布，江淮召回25321辆",
+      "topic": "尊界V800制动踏板支架断裂调查结论公布，江淮召回25321辆并致歉",
       "category": "财经/市场",
-      "overview": "调查认定结构强度设计存在问题，央视披露检验细节，江汽集团致歉并公布召回计划，涉S800、V800、V680共25321辆，中汽协回应要求吸取教训。",
-      "why": "涉及制动安全的缺陷认定与大规模召回，直接关系消费者安全与国产高端品牌信任。",
-      "implication": "江淮称初步评估对当期业绩无重大影响，但品牌口碑与供应链质量管控将受审视；后续监管与行业标准影响需核验原文。",
-      "next": "关注召回执行进度、制动系统终身质保落地及监管是否推动同类排查。",
+      "overview": "调查认定断裂原因为结构强度设计存在问题，材料非直接原因；江淮汽车发表声明致歉，宣布召回涉S800、V800、V680共25321辆车，并提供免费上门取送车、制动系统终身质保等措施。",
+      "why": "制动踏板属直接关系行车安全的核心部件，涉及数万辆已交付车辆，是近期最受关注的汽车质量与监管事件之一。",
+      "implication": "显示监管调查与央视披露细节形成公开问责链条，中汽协会亦表态要求做好消费者权益保障；对品牌信任与高端车型口碑的影响需持续观察。",
+      "next": "关注召回执行进度、车主反馈、是否涉及其他车型或批次，以及后续监管处罚与行业标准调整。",
       "sources": [
+        {
+          "title": "尊界 V800 S800 等召回",
+          "source": "V2EX 热榜",
+          "url": "https://www.v2ex.com/t/1265929",
+          "original": {
+            "title": "尊界V800踏板断裂原因查明，材料非直接原因 - 新浪网",
+            "source": "自然学科/化学 / 材料",
+            "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAyUm9wdjVRUE1oUVN3c1V2VmZYRDdobnFjVG9QOUhQeWtZb1NrSnp3RE1vWW1KTVBveFFfZUdod3R1YmZYVGpqMU5NUmpDZXR1RmpsVHpFbExBcXdsdF9ycWpHOXJrLUlLQ2wtQnpFWW9JeHc?oc=5"
+          }
+        },
         {
           "title": "尊界 V800 汽车制动踏板总成支架断裂问题调查情况公布：结构强度设计存在问题",
           "source": "IT之家",
@@ -85,45 +71,329 @@
           "url": "https://m.ithome.com/html/1044392.htm"
         },
         {
+          "title": "尊界 V800 调查结果公布，江淮汽车将履行召回法定义务",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1044379.htm"
+        },
+        {
           "title": "极端情况可能造成制动踏板功能失效：江淮召回 25321 辆尊界汽车，涉 S800、V800、V680",
           "source": "IT之家",
           "url": "https://m.ithome.com/html/1044381.htm"
-        },
-        {
-          "title": "中汽协会回应尊界 V800 刹车踏板总成支架断裂调查结果：吸取经验教训，做好消费者权益保障",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1044383.htm"
-        },
-        {
-          "title": "江淮汽车：经初步评估，召回尊界车辆对公司当期经营业绩不产生重大影响",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1044406.htm"
         }
       ],
       "insufficient": false,
       "tags": [
-        "汽车召回",
-        "消费安全"
+        "汽车安全",
+        "召回",
+        "质量监管"
       ]
     },
     {
-      "topic": "日本上调8级或以上大地震概率，安保文件修订引发抗议",
-      "category": "国际/时政",
-      "overview": "日本未来一周发生8级或以上大地震概率提高，中领馆发布提醒；同时日本内阁通过安保三文件修订，东京国会附近爆发抗议，另有引进运输机发射远程导弹的计划。",
-      "why": "自然灾害风险与“再军事化”动向叠加，牵动区域安全与在日人员安全。",
-      "implication": "在日中国公民需关注领馆提醒；日本防务政策转向可能加剧周边安全博弈，具体影响需核验原文。",
-      "next": "关注地震监测预警、领馆后续提示及日本安保政策落地细节。",
+      "topic": "Anthropic开源编程语言Rattle，宣称目标比Rust快10倍",
+      "category": "科技/AI",
+      "overview": "36氪、掘金等平台集中报道Anthropic开源新语言Rattle，定位为终结“写给人看的代码”，并称目标性能比Rust快10倍；同期Lobsters讨论其验证解析器的三个bug。",
+      "why": "头部AI公司直接切入系统编程语言赛道，若性能主张成立将影响Rust等既有生态的竞争格局。",
+      "implication": "目前“快10倍”属发布方主张，第三方基准与社区反馈尚不充分，现有材料不足，需核验原文；解析器缺陷讨论提示工程成熟度仍待检验。",
+      "next": "关注独立基准测试结果、社区采用情况、解析器bug修复进展及Rust生态的回应。",
       "sources": [
         {
-          "title": "日本发生8级或以上大地震概率提高",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%97%A5%E6%9C%AC%E5%8F%91%E7%94%9F8%E7%BA%A7%E6%88%96%E4%BB%A5%E4%B8%8A%E5%A4%A7%E5%9C%B0%E9%9C%87%E6%A6%82%E7%8E%87%E6%8F%90%E9%AB%98&sa=fyb_news"
+          "title": "终结“写给人看的代码”：Anthropic开源新语言Rattle，目标是比Rust快10倍",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4118543804600585"
         },
         {
-          "title": "未来一周日本发生8级或8级以上大地震概率提高，中领馆提醒",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34741308"
+          "title": "刚刚，Anthropic开源编程语言Rattle！Rust危？",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4118320614428935"
         },
+        {
+          "title": "终结“写给人看的代码”：Anthropic开源新语言Rattle，目标是比Rust快10倍",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4118543804600585"
+        },
+        {
+          "title": "刚刚，Anthropic开源编程语言Rattle！Rust危？",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4118320614428935"
+        },
+        {
+          "title": "Three bugs in Anthropic's verified Rattle parser",
+          "source": "Lobsters 热议",
+          "url": "https://lobste.rs/s/22yiyc/three_bugs_anthropic_s_verified_rattle",
+          "original": {
+            "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+            "source": "自然学科/AI / 人工智能",
+            "url": "https://openai.com/index/human-oversight-of-ai-research"
+          }
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "编程语言",
+        "开源",
+        "Rust"
+      ]
+    },
+    {
+      "topic": "日本关西经济界约80人代表团访华，中日互动升温",
+      "category": "国际/时政",
+      "overview": "百度、知乎热榜显示日本关西经济界代表团约80人将于近日访问北京，同期日本政府通过内阁会议修订“安保三文件”后东京国会附近出现抗议。",
+      "why": "经济界大规模访华与安保政策调整同时发生，反映中日关系在经贸与安全两条线上的分化态势。",
+      "implication": "经贸层面存在恢复交流的意愿，但安保文件修订引发的“再军事化”争议可能构成干扰；访问成果与信号解读现有材料不足，需核验原文。",
+      "next": "关注代表团会见层级、是否达成具体经贸合作意向，以及日本安保文件后续落地措施。",
+      "sources": [
+        {
+          "title": "日本约80人代表团明起访华",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%97%A5%E6%9C%AC%E7%BA%A680%E4%BA%BA%E4%BB%A3%E8%A1%A8%E5%9B%A2%E6%98%8E%E8%B5%B7%E8%AE%BF%E5%8D%8E&sa=fyb_news"
+        },
+        {
+          "title": "日本关西经济界代表团将访问北京，访华团规模约 80 人，释放了哪些信号？哪些信息值得关注？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117654940298638639"
+        },
+        {
+          "title": "日本安保文件修订引发持续抗议。 今天（12月19日），日本政府通过内阁会议修订“安保三文件”的第二天，大批日本民众聚集在东京国会附近，抗议日本政府加速“再军事化”。日本国会参议院议员吉良佳子表示，每一个人的声音都蕴含着力量，只有靠大家发声才",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1306438.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中日关系",
+        "经贸交流",
+        "日本安保"
+      ]
+    },
+    {
+      "topic": "特朗普涉台芯片言论引发多方关注",
+      "category": "国际/时政",
+      "overview": "特朗普称芯片产自中国台湾、质疑为何不卖给“出产芯片的国家”，相关表述在微博、知乎、今日头条多榜上榜，并称泽连斯基丢掉28%国土。",
+      "why": "涉台表述与芯片供应链议题叠加，牵动中美经贸与半导体产业预期。",
+      "implication": "言论属政治表态，对实际政策的影响现有材料不足，需核验原文；对台当局与产业链的连带反应需观察。",
+      "next": "关注美方后续芯片出口政策动向、台方回应及半导体企业表态。",
+      "sources": [
+        {
+          "title": "特朗普称中国台湾让台当局气急败坏",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%89%B9%E6%9C%97%E6%99%AE%E7%A7%B0%E4%B8%AD%E5%9B%BD%E5%8F%B0%E6%B9%BE%E8%AE%A9%E5%8F%B0%E5%BD%93%E5%B1%80%E6%B0%94%E6%80%A5%E8%B4%A5%E5%9D%8F"
+        },
+        {
+          "title": "如何看待特朗普称「芯片产自中国，准确的说是中国台湾，有什么理由不卖芯片给出产芯片的国家」？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117742550350160135"
+        },
+        {
+          "title": "特朗普说芯片产自中国台湾",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7720983338218950171/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720983338218950171%22%2C%22hot_board_impr_id%22%3A%22202612200356035625D0793C78C0093968%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%89%B9%E6%9C%97%E6%99%AE%E8%AF%B4%E8%8A%AF%E7%89%87%E4%BA%A7%E8%87%AA%E4%B8%AD%E5%9B%BD%E5%8F%B0%E6%B9%BE%22%7D&rank=&style_id=40132&topic_id=7720983338218950171"
+        },
+        {
+          "title": "特朗普称泽连斯基丢掉28%国土，美国历史学家纠正：克里米亚被占时他还没从政",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEI4BU4P05528J01.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中美关系",
+        "半导体",
+        "涉台"
+      ]
+    },
+    {
+      "topic": "DeepSeek新模型与Gemini新版本密集发布，AI模型竞争加剧",
+      "category": "科技/AI",
+      "overview": "Hugging Face模型趋势榜出现DeepSeek-V4.1-Flash-1214、Qwen4-35B-A3B、Muse-Glimmer-1.5等；36氪报道Gemini Helium发布；DeepSeek回应Claude Code跑分争议，称不会只适配自家产品。",
+      "why": "多家厂商同期迭代模型并围绕跑分与生态适配公开交锋，反映基础模型竞争进入评测与生态绑定阶段。",
+      "implication": "跑分争议提示评测口径与适配范围可能影响结论可比性；具体性能优劣现有材料不足，需核验原文。",
+      "next": "关注第三方评测结果、开源权重发布与社区实测反馈。",
+      "sources": [
+        {
+          "title": "怎么看 DeepSeek 回应用 Claude Code 跑分，称绝不会像某些模型一样只适配自家产品？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117543860473684943"
+        },
+        {
+          "title": "刚刚，Gemini Helium来了",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4118320609660928",
+          "original": {
+            "title": "Hidden mononuclear catalysis within dirhodium(II)/phosphine systems revealing mechanism, active species, and stereoselec",
+            "source": "自然学科/化学 / 材料",
+            "url": "https://www.nature.com/articles/s41467-026-80536-2"
+          }
+        },
+        {
+          "title": "刚刚，Gemini Helium来了",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4118320609660928",
+          "original": {
+            "title": "Hidden mononuclear catalysis within dirhodium(II)/phosphine systems revealing mechanism, active species, and stereoselec",
+            "source": "自然学科/化学 / 材料",
+            "url": "https://www.nature.com/articles/s41467-026-80536-2"
+          }
+        },
+        {
+          "title": "DeepSeek-v4.1-Flash-1214",
+          "source": "Reddit 讨论 · HN 收录",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/"
+        },
+        {
+          "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "source": "Hugging Face 模型趋势",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "title": "Qwen/Qwen4-35B-A3B",
+          "source": "Hugging Face 模型趋势",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大模型",
+        "开源模型",
+        "评测争议"
+      ]
+    },
+    {
+      "topic": "2027年硕士研究生考试开考，考研英语难度成热议",
+      "category": "社会/民生",
+      "overview": "澎湃热榜显示2027年硕士研究生考试今日开考并提示新变化，快手热榜“考研英语一难度”“考研英语”上榜，贴吧出现“2027考研加油”。",
+      "why": "考研报名与考试规模庞大，命题难度与招生政策变化直接影响大量考生与高校。",
+      "implication": "英语难度讨论反映考生对命题风格变化的敏感；具体招生规模与政策调整现有材料不足，需核验原文。",
+      "next": "关注官方公布的报名人数、命题变化说明及后续成绩与复试安排。",
+      "sources": [
+        {
+          "title": "考研英语一难度",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%80%83%E7%A0%94%E8%8B%B1%E8%AF%AD%E4%B8%80%E9%9A%BE%E5%BA%A6&rankType=1"
+        },
+        {
+          "title": "考研英语",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%80%83%E7%A0%94%E8%8B%B1%E8%AF%AD&rankType=1"
+        },
+        {
+          "title": "2027考研加油",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28375131&topic_name=2027%E8%80%83%E7%A0%94%E5%8A%A0%E6%B2%B9"
+        },
+        {
+          "title": "2027年硕士研究生考试今日开考，这些新变化值得关注",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34732981"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "考研",
+        "教育",
+        "命题难度"
+      ]
+    },
+    {
+      "topic": "澳门回归27周年",
+      "category": "社会/民生",
+      "overview": "百度、快手、腾讯多榜出现澳门回归27周年相关内容，腾讯发布AI短片回顾回归当日，国产大飞机新开沪澳航线首航由C919执飞。",
+      "why": "属年度固定纪念节点，同时叠加沪澳航线与国产大飞机运营信息。",
+      "implication": "体现澳门与内地交通与经贸联系持续加密；具体纪念活动安排与航线运营数据现有材料不足，需核验原文。",
+      "next": "关注纪念活动官方表述、沪澳航线后续班次与C919运营范围扩展。",
+      "sources": [
+        {
+          "title": "澳门回归27周年",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%BE%B3%E9%97%A8%E5%9B%9E%E5%BD%9227%E5%91%A8%E5%B9%B4&sa=fyb_news"
+        },
+        {
+          "title": "澳门回归27周年",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%BE%B3%E9%97%A8%E5%9B%9E%E5%BD%9227%E5%91%A8%E5%B9%B4&rankType=1"
+        },
+        {
+          "title": "澳门回归27周年！AI短片带你回到激动人心的那一天",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261219A0F8Z600"
+        },
+        {
+          "title": "国产大飞机新开沪澳航线，首航由全球首架空地互联版C919执飞",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34740547"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "澳门",
+        "纪念日",
+        "国产大飞机"
+      ]
+    },
+    {
+      "topic": "博主谎称向甘肃灾区捐款100万元实际仅0.1元被行政拘留",
+      "category": "社会/民生",
+      "overview": "知乎热榜显示博主宣称捐款100万元实为0.1元，已被行政拘留，讨论聚焦其还需承担哪些法律责任。",
+      "why": "涉及灾情募捐中的虚假宣传与公众信任，具有典型性与警示意义。",
+      "implication": "行政拘留之外是否涉及民事赔偿或平台责任，现有材料不足，需核验原文；对网络募捐信息核验机制提出要求。",
+      "next": "关注后续法律程序、平台处置措施及类似虚假募捐案例的监管口径。",
+      "sources": [
+        {
+          "title": "博主称向甘肃灾区捐款 100 万元，实际仅捐 0.1 元，已被行政拘留，他还将承担哪些法律责任？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117004512871446450"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "网络募捐",
+        "法律责任",
+        "平台治理"
+      ]
+    },
+    {
+      "topic": "AI短剧与AI内容产业化争议：从“吃不了IP这碗饭”到GPT-6.3视频被打假",
+      "category": "科技/AI",
+      "overview": "36氪讨论AI短剧难吃IP红利，掘金文章指出GPT-6.3“封神视频”被打假、称AI圈最厉害的技术是剪辑；同期可灵、PixVerse等视频模型宣称榜单登顶与成本下降。",
+      "why": "AI生成内容在影视与短视频领域快速落地，但真实性与工业化能力仍存争议。",
+      "implication": "内容真实性与审核成本可能成为AI视频商业化的关键约束；各模型榜单主张现有材料不足，需核验原文。",
+      "next": "关注平台对AI生成内容的标注与审核规则、AI短剧的实际商业表现。",
+      "sources": [
+        {
+          "title": "AI短剧，吃不了IP这碗“饭”",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4118658869563401"
+        },
+        {
+          "title": "GPT-6.3 封神视频被打假：AI 圈最厉害的技术是剪辑",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7720228514255011859"
+        },
+        {
+          "title": "动画 SOTA、双榜登顶，可灵先交卷了",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375623"
+        },
+        {
+          "title": "AA 双榜第一，成本降七成：PixVerse V7 摸到了视频工业化门槛",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375616"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI视频",
+        "短剧",
+        "内容审核"
+      ]
+    },
+    {
+      "topic": "日本政府修订安保三文件引发持续抗议，并拟引进运输机发射远程导弹",
+      "category": "军事/安全",
+      "overview": "虎嗅报道日本内阁会议修订“安保三文件”后东京国会附近出现大批民众抗议；澎湃报道日本将引进运输机发射的远程导弹，专家称打造“准战略轰炸机”。",
+      "why": "安保文件修订与远程打击能力建设同步推进，涉及地区安全格局与日本国内政治争议。",
+      "implication": "抗议显示日本国内对“再军事化”存在分歧；具体装备部署时间与规模现有材料不足，需核验原文。",
+      "next": "关注安保文件具体条款、导弹采购与部署计划及周边国家反应。",
+      "sources": [
         {
           "title": "日本安保文件修订引发持续抗议。 今天（12月19日），日本政府通过内阁会议修订“安保三文件”的第二天，大批日本民众聚集在东京国会附近，抗议日本政府加速“再军事化”。日本国会参议院议员吉良佳子表示，每一个人的声音都蕴含着力量，只有靠大家发声才",
           "source": "虎嗅24小时",
@@ -137,293 +407,45 @@
       ],
       "insufficient": false,
       "tags": [
-        "地震预警",
-        "日本安保"
+        "日本安保",
+        "远程导弹",
+        "地区安全"
       ]
     },
     {
-      "topic": "AI模型与编程工具密集发布：Gemini Helium、Anthropic开源Rattle、DeepSeek-V4.1-Flash",
-      "category": "科技/AI",
-      "overview": "Gemini Helium发布登上36氪与Hacker News热榜；Anthropic开源编程语言Rattle，宣称目标比Rust快10倍，同时被指出解析器存在三个bug；DeepSeek-V4.1-Flash-1214登顶Hugging Face模型趋势，并回应Claude Code跑分争议。",
-      "why": "模型与工具链同步迭代，反映AI竞争从模型能力延伸到编程语言与生态适配。",
-      "implication": "开发者工具选择与成本结构可能变化；性能宣称与安全缺陷并存，实际效果需核验原文与实测。",
-      "next": "关注Rattle解析器修复、Gemini Helium评测数据及DeepSeek模型落地表现。",
-      "sources": [
-        {
-          "title": "刚刚，Gemini Helium来了",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4118320609660928",
-          "original": {
-            "title": "Hidden mononuclear catalysis within dirhodium(II)/phosphine systems revealing mechanism, active species, and stereoselec",
-            "source": "自然学科/化学 / 材料",
-            "url": "https://www.nature.com/articles/s41467-026-80536-2"
-          }
-        },
-        {
-          "title": "终结“写给人看的代码”：Anthropic开源新语言Rattle，目标是比Rust快10倍",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4118543804600585"
-        },
-        {
-          "title": "终结“写给人看的代码”：Anthropic开源新语言Rattle，目标是比Rust快10倍",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4118543804600585"
-        },
-        {
-          "title": "Anthropic's Rattle Language",
-          "source": "Hacker News",
-          "url": "https://github.com/anthropics/rattle",
-          "original": {
-            "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-            "source": "自然学科/计算机 / 互联网 / 软件",
-            "url": "https://twitter.com/mark_k/status/2134189805395120497"
-          }
-        },
-        {
-          "title": "Three bugs in Anthropic's verified Rattle parser",
-          "source": "Hacker News",
-          "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
-          "original": {
-            "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-            "source": "自然学科/计算机 / 互联网 / 软件",
-            "url": "https://twitter.com/mark_k/status/2134189805395120497"
-          }
-        },
-        {
-          "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "source": "Hugging Face 模型趋势",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "大模型",
-        "开源工具"
-      ]
-    },
-    {
-      "topic": "中央经济工作会议解读：扩内需稳收入与进出口延续",
-      "category": "财经/市场",
-      "overview": "21财经提出“扩大内需先要稳住居民钱袋子”，另有解读聚焦进出口增长如何延续，住房消费政策“组合拳”持续发力。",
-      "why": "内需与收入预期是明年宏观政策的核心变量，影响消费与投资节奏。",
-      "implication": "政策取向偏向稳收入、促消费与稳外贸；具体力度与工具需核验原文，现有材料不足。",
-      "next": "关注后续消费刺激、房地产与外贸支持政策的落地细则。",
-      "sources": [
-        {
-          "title": "视频丨住房消费政策“组合拳”持续发力",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261219A0EXV500"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "扩内需",
-        "宏观政策"
-      ]
-    },
-    {
-      "topic": "2027年硕士研究生考试开考，多所高校出现本研倒挂",
+      "topic": "考研之外的教育与就业民生议题：本研倒挂、2.5天休假、社保缴费",
       "category": "社会/民生",
-      "overview": "2027考研今日正式启幕，澎湃提示“这些新变化值得关注”；今日头条称多数985高校已出现本研倒挂现象，多所“小而精”大学扩大招生范围。",
-      "why": "考研规模与研究生结构变化关系高等教育资源配置与就业市场。",
-      "implication": "研究生扩招与本科生规模倒挂或改变学历竞争格局；具体招生数据需核验原文。",
-      "next": "关注报考人数、招生计划变化及高校培养结构调整。",
+      "overview": "今日头条热榜显示多数985高校出现本研倒挂现象，多地鼓励一周休2.5天，并讨论社保最低缴费年限已满是否还需缴费。",
+      "why": "研究生规模超过本科生、休假制度与社保缴费规则均直接关系青年就业与民生预期。",
+      "implication": "反映高等教育结构变化与劳动政策调整的讨论升温；具体政策落地范围现有材料不足，需核验原文。",
+      "next": "关注各高校招生结构调整、地方休假试点细则与社保政策官方解读。",
       "sources": [
-        {
-          "title": "2027考研今日正式启幕",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=2027%E8%80%83%E7%A0%94%E4%BB%8A%E6%97%A5%E6%AD%A3%E5%BC%8F%E5%90%AF%E5%B9%95&rankType=1"
-        },
-        {
-          "title": "2027年硕士研究生考试今日开考，这些新变化值得关注",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34732981"
-        },
         {
           "title": "多数985高校已出现本研倒挂现象",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720818658071364147/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720818658071364147%22%2C%22hot_board_impr_id%22%3A%222026121923590920C92ED986DD4E46D630%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A4%9A%E6%95%B0985%E9%AB%98%E6%A0%A1%E5%B7%B2%E5%87%BA%E7%8E%B0%E6%9C%AC%E7%A0%94%E5%80%92%E6%8C%82%E7%8E%B0%E8%B1%A1%22%7D&rank=&style_id=40132&topic_id=7720818658071364147"
+          "url": "https://www.toutiao.com/trending/7720818658071364147/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720818658071364147%22%2C%22hot_board_impr_id%22%3A%22202612200356035625D0793C78C0093968%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A4%9A%E6%95%B0985%E9%AB%98%E6%A0%A1%E5%B7%B2%E5%87%BA%E7%8E%B0%E6%9C%AC%E7%A0%94%E5%80%92%E6%8C%82%E7%8E%B0%E8%B1%A1%22%7D&rank=&style_id=40132&topic_id=7720818658071364147"
         },
         {
-          "title": "多所小而精大学扩大招生范围",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261219A0C1UU00"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "考研",
-        "高等教育"
-      ]
-    },
-    {
-      "topic": "雨雪冰冻天气收尾，全国迎降水间歇期",
-      "category": "社会/民生",
-      "overview": "本轮雨雪冰冻天气今日过后迅速收尾，明日起全国迎来降水间歇期；河北预计24到25号再迎降雪，上海下雨浙江暴雪，杭州断桥追雪人群聚集。",
-      "why": "极端天气影响交通、电力与民生保障，也牵动冬季能源保供。",
-      "implication": "短期出行与物流压力缓解，但局地仍有降雪；国家电投日发电量创历史新高显示迎峰度冬保供压力。",
-      "next": "关注24-25日河北等地降雪及春运前天气趋势。",
-      "sources": [
-        {
-          "title": "天气转折要出现了",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A4%A9%E6%B0%94%E8%BD%AC%E6%8A%98%E8%A6%81%E5%87%BA%E7%8E%B0%E4%BA%86&sa=fyb_news"
-        },
-        {
-          "title": "明日起全国迎来降水间歇期",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%98%8E%E6%97%A5%E8%B5%B7%E5%85%A8%E5%9B%BD%E8%BF%8E%E6%9D%A5%E9%99%8D%E6%B0%B4%E9%97%B4%E6%AD%87%E6%9C%9F&rankType=1"
-        },
-        {
-          "title": "河北预计24到25号再迎降雪",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B2%B3%E5%8C%97%E9%A2%84%E8%AE%A124%E5%88%B025%E5%8F%B7%E5%86%8D%E8%BF%8E%E9%99%8D%E9%9B%AA&rankType=1"
-        },
-        {
-          "title": "上海下雨浙江暴雪",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%8A%E6%B5%B7%E4%B8%8B%E9%9B%A8%E6%B5%99%E6%B1%9F%E6%9A%B4%E9%9B%AA&rankType=1"
-        },
-        {
-          "title": "本轮雨雪冰冻天气今日过后迅速收尾",
+          "title": "多地鼓励一周休2.5天",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720800900356604466/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720800900356604466%22%2C%22hot_board_impr_id%22%3A%222026121923590920C92ED986DD4E46D630%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%9C%AC%E8%BD%AE%E9%9B%A8%E9%9B%AA%E5%86%B0%E5%86%BB%E5%A4%A9%E6%B0%94%E4%BB%8A%E6%97%A5%E8%BF%87%E5%90%8E%E8%BF%85%E9%80%9F%E6%94%B6%E5%B0%BE%22%7D&rank=&style_id=40132&topic_id=7720800900356604466"
+          "url": "https://www.toutiao.com/trending/7720214222348714003/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720214222348714003%22%2C%22hot_board_impr_id%22%3A%22202612200356035625D0793C78C0093968%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A4%9A%E5%9C%B0%E9%BC%93%E5%8A%B1%E4%B8%80%E5%91%A8%E4%BC%912.5%E5%A4%A9%22%7D&rank=&style_id=40132&topic_id=7720214222348714003"
         },
         {
-          "title": "国家电投集团：12月18日集团全口径日发电量达24.30亿千瓦时，创历史新高。 国家电投集团消息，国家电投集团全力保障迎峰度冬能源电力供应。12月16日，集团火电板块煤电机组开机率、负荷率分别达90.69%和70.37%，日发电量达14.0",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1306431.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "天气",
-        "能源保供"
-      ]
-    },
-    {
-      "topic": "特朗普涉台言论与芯片产地表态引发关注",
-      "category": "国际/时政",
-      "overview": "微博热搜称特朗普相关言论让台当局“气急败坏”，今日头条报道其称芯片产自中国台湾，环球时报称民进党“颤抖着招架”。",
-      "why": "涉台与半导体供应链表态牵动中美关系与台海预期。",
-      "implication": "相关言论可能影响市场对芯片供应链与地缘风险的判断；具体政策含义需核验原文。",
-      "next": "关注美方后续政策动作与台当局回应。",
-      "sources": [
-        {
-          "title": "特朗普称中国台湾让台当局气急败坏",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%89%B9%E6%9C%97%E6%99%AE%E7%A7%B0%E4%B8%AD%E5%9B%BD%E5%8F%B0%E6%B9%BE%E8%AE%A9%E5%8F%B0%E5%BD%93%E5%B1%80%E6%B0%94%E6%80%A5%E8%B4%A5%E5%9D%8F"
-        },
-        {
-          "title": "特朗普说芯片产自中国台湾",
+          "title": "社保最低缴费年限已满就不用缴费了吗",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720983338218950171/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720983338218950171%22%2C%22hot_board_impr_id%22%3A%222026121923590920C92ED986DD4E46D630%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%89%B9%E6%9C%97%E6%99%AE%E8%AF%B4%E8%8A%AF%E7%89%87%E4%BA%A7%E8%87%AA%E4%B8%AD%E5%9B%BD%E5%8F%B0%E6%B9%BE%22%7D&rank=&style_id=40132&topic_id=7720983338218950171"
-        },
-        {
-          "title": "环球时报：特朗普再点台湾 民进党颤抖着“招架”",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LEHK98TJ0514R9OJ.html"
+          "url": "https://www.toutiao.com/trending/7719786375876657714/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719786375876657714%22%2C%22hot_board_impr_id%22%3A%22202612200356035625D0793C78C0093968%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%A4%BE%E4%BF%9D%E6%9C%80%E4%BD%8E%E7%BC%B4%E8%B4%B9%E5%B9%B4%E9%99%90%E5%B7%B2%E6%BB%A1%E5%B0%B1%E4%B8%8D%E7%94%A8%E7%BC%B4%E8%B4%B9%E4%BA%86%E5%90%97%22%7D&rank=&style_id=40132&topic_id=7719786375876657714"
         }
       ],
       "insufficient": false,
       "tags": [
-        "台海",
-        "芯片供应链"
-      ]
-    },
-    {
-      "topic": "博主谎报捐款100万元实捐0.1元被行政拘留",
-      "category": "社会/民生",
-      "overview": "知乎热榜讨论博主称向甘肃灾区捐款100万元、实际仅捐0.1元，已被行政拘留，并追问其还将承担哪些法律责任。",
-      "why": "涉及慈善捐赠诚信与灾后募捐秩序，具有公共示范意义。",
-      "implication": "或推动平台对捐赠信息的核验与法律追责讨论；具体法律责任认定需核验原文。",
-      "next": "关注后续处罚决定与平台治理措施。",
-      "sources": [
-        {
-          "title": "博主称向甘肃灾区捐款 100 万元，实际仅捐 0.1 元，已被行政拘留，他还将承担哪些法律责任？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2117004512871446450"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "慈善诚信",
-        "法律责任"
-      ]
-    },
-    {
-      "topic": "笔记本电脑涨价、显卡出货量暴跌56%",
-      "category": "科技/AI",
-      "overview": "微博热搜称笔记本电脑价格“涨疯了”商家发愁，B站热榜讨论显卡出货量为何暴跌56%，另有Nvidia新规要求AI云追踪GPU租用方。",
-      "why": "硬件价格与出货波动反映AI算力需求与消费电子供需的结构性变化。",
-      "implication": "终端涨价可能抑制消费需求，算力监管趋严影响云服务成本；具体原因需核验原文。",
-      "next": "关注内存/显卡价格走势与厂商季度出货数据。",
-      "sources": [
-        {
-          "title": "笔记本电脑价格涨疯了商家愁死了",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E4%BB%B7%E6%A0%BC%E6%B6%A8%E7%96%AF%E4%BA%86%E5%95%86%E5%AE%B6%E6%84%81%E6%AD%BB%E4%BA%86"
-        },
-        {
-          "title": "显卡出货量为何暴跌56%",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E6%98%BE%E5%8D%A1%E5%87%BA%E8%B4%A7%E9%87%8F%E4%B8%BA%E4%BD%95%E6%9A%B4%E8%B7%8C56%25"
-        },
-        {
-          "title": "Nvidia’s new rules force AI clouds to track who really rents their AI GPUs",
-          "source": "自然学科/手机 / 电脑 / 硬件",
-          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "硬件价格",
-        "算力监管"
-      ]
-    },
-    {
-      "topic": "《复仇者联盟5》口碑与票房争议",
-      "category": "文娱/体育",
-      "overview": "知乎热榜称复联5口碑塌了、上映首日遭百万退票、预测总票房砍半，36氪称“第一批受害者已欲哭无泪”，豆瓣与维基热读同步升温。",
-      "why": "头部IP续作表现关系好莱坞大片在华市场与IP运营信心。",
-      "implication": "若退票与口碑数据属实，将影响后续排片与系列开发策略；数据需核验原文。",
-      "next": "关注首周实际票房、退票率与片方回应。",
-      "sources": [
-        {
-          "title": "复联 5 口碑塌了，上映首日遭百万退票，预测总票房将砍半，你认为这是什么造成的？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2117224982627591986"
-        },
-        {
-          "title": "第一批《复联5》受害者，已经欲哭无泪",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4118689403998464"
-        },
-        {
-          "title": "復仇者聯盟：末日崛起",
-          "source": "中文维基百科热读",
-          "url": "https://zh.wikipedia.org/wiki/%E5%BE%A9%E4%BB%87%E8%80%85%E8%81%AF%E7%9B%9F%EF%BC%9A%E6%9C%AB%E6%97%A5%E5%B4%9B%E8%B5%B7"
-        },
-        {
-          "title": "Avengers: Doomsday",
-          "source": "英文维基百科热读",
-          "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
-          "original": {
-            "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-            "source": "自然学科/AI / 人工智能",
-            "url": "https://openai.com/index/human-oversight-of-ai-research"
-          }
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "电影票房",
-        "IP口碑"
+        "高等教育",
+        "休假制度",
+        "社保"
       ]
     }
   ],
   "date": "2026-12-20",
-  "updatedAt": "2026-12-19T16:00:28.573Z",
-  "fingerprint": "5b7b5c4bb33a0111",
+  "updatedAt": "2026-12-19T19:57:16.265Z",
+  "fingerprint": "6205f66b4c0b8cab",
   "stale": false
 }
