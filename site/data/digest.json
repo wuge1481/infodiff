@@ -1,140 +1,130 @@
 {
-  "summary": "今日最核心的话题是尊界V800制动踏板断裂事件的三部门联合调查结果公布，认定结构强度设计存在问题，江淮汽车致歉并启动超2.5万辆召回及补偿方案，成为汽车安全监管的标志性事件。同时，中央农村工作会议与“三农”政策密集释放信号，2027考研开考（347万人报名），以及AI领域多项进展（Gemini Helium、DeepSeek-V4.1、Claude输入法替代等）构成主要信息面。",
+  "summary": "今日信息面以时政外交与AI产业两条主线最为突出：习近平主席出席G20峰会并同多国领导人交流，特朗普就中美关系发表表态；同时AI领域密集出现新模型、新编程语言与商业化数据。国内方面，2027年考研开考、多地暴雪致列车停运、尊界V800刹车踏板调查结果公布与召回、中央整治外包用工等构成民生与监管焦点。",
   "items": [
     {
-      "topic": "尊界V800制动踏板断裂调查结果公布，江淮致歉并召回",
-      "category": "社会/民生",
-      "overview": "工信部、中央网信办、市场监管总局联合调查组发布“尊界V800事件”调查结果，认定制动踏板总成支架断裂系结构强度设计存在问题；江淮汽车公开致歉，宣布召回超2.5万辆尊界汽车，并发布补偿方案（2万App积分、制动系统终身质保、2年整车零部件包修期延长）。",
-      "why": "这是涉及行驶安全的重大质量事件，由三部门联合调查并公开结论，直接关系消费者权益与汽车行业安全监管标准。",
-      "implication": "中国汽车工业协会已表态要求企业吸取教训、保障消费者权益，事件可能推动制动等安全部件的设计验证与召回机制更严格；对江淮及尊界品牌信任度构成直接压力。",
-      "next": "关注召回执行进度、补偿方案落地情况，以及监管是否出台针对制动系统设计验证的进一步要求。",
-      "sources": [
-        {
-          "title": "尊界V800调查结果公布",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%B0%8A%E7%95%8CV800%E8%B0%83%E6%9F%A5%E7%BB%93%E6%9E%9C%E5%85%AC%E5%B8%83",
-          "original": {
-            "title": "“尊界 V800 事件”调查结果发布，央视详解如何明确断裂原因是在结构强度设计上",
-            "source": "自然学科/手机 / 电脑 / 硬件",
-            "url": "https://www.ithome.com/1/044/392.htm"
-          }
-        },
-        {
-          "title": "尊界V800召回",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%B0%8A%E7%95%8CV800%E5%8F%AC%E5%9B%9E",
-          "original": {
-            "title": "“尊界 V800 事件”调查结果发布，央视详解如何明确断裂原因是在结构强度设计上",
-            "source": "自然学科/手机 / 电脑 / 硬件",
-            "url": "https://www.ithome.com/1/044/392.htm"
-          }
-        },
-        {
-          "title": "“尊界V800事件”调查结果发布",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E2%80%9C%E5%B0%8A%E7%95%8CV800%E4%BA%8B%E4%BB%B6%E2%80%9D%E8%B0%83%E6%9F%A5%E7%BB%93%E6%9E%9C%E5%8F%91%E5%B8%83&sa=fyb_news",
-          "original": {
-            "title": "“尊界 V800 事件”调查结果发布，央视详解如何明确断裂原因是在结构强度设计上",
-            "source": "自然学科/手机 / 电脑 / 硬件",
-            "url": "https://www.ithome.com/1/044/392.htm"
-          }
-        },
-        {
-          "title": "江淮汽车道歉",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%B1%9F%E6%B7%AE%E6%B1%BD%E8%BD%A6%E9%81%93%E6%AD%89&sa=fyb_news",
-          "original": {
-            "title": "安徽江淮汽车集团股份有限公司召回部分尊界汽车 - 财新",
-            "source": "社会学科/宏观 / 市场",
-            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBzUXUyOU9Xd2JuMW1RSDh5R1psd21GR19nb1pRT2l1djFLUXhodXljMzBOU2lEdk1ac0FSbzU3MnZ6emFKQlBQZ2p3VjMtSjNOdHUxLUktc1BDT1h6VENMR3BQZ3k?oc=5"
-          }
-        },
-        {
-          "title": "尊界汽车发布召回补偿方案",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%B0%8A%E7%95%8C%E6%B1%BD%E8%BD%A6%E5%8F%91%E5%B8%83%E5%8F%AC%E5%9B%9E%E8%A1%A5%E5%81%BF%E6%96%B9%E6%A1%88&sa=fyb_news"
-        },
-        {
-          "title": "尊界V800制动踏板断裂原因",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%B0%8A%E7%95%8CV800%E5%88%B6%E5%8A%A8%E8%B8%8F%E6%9D%BF%E6%96%AD%E8%A3%82%E5%8E%9F%E5%9B%A0&sa=fyb_news",
-          "original": {
-            "title": "“尊界 V800 事件”调查结果发布，央视详解如何明确断裂原因是在结构强度设计上",
-            "source": "自然学科/手机 / 电脑 / 硬件",
-            "url": "https://www.ithome.com/1/044/392.htm"
-          }
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "汽车安全",
-        "召回",
-        "质量监管"
-      ]
-    },
-    {
-      "topic": "中央农村工作会议与“三农”政策密集释放信号",
+      "topic": "习近平主席出席G20峰会并开展多边外交",
       "category": "国际/时政",
-      "overview": "中央农村工作会议召开并释放三个信号，热搜与新闻集中出现“推动农业农村现代化迈出坚实步伐”“端稳中国饭碗 我们有底气”“2027年‘三农’工作怎么干”等议题，并配发“三农”成绩单与千里沃野微视频。",
-      "why": "“三农”工作是中国年度经济与社会政策的基础议题，会议信号通常定调来年粮食安全、农业现代化与乡村振兴方向。",
-      "implication": "粮食安全与农业现代化继续被置于优先位置，相关财政、科技与产业政策预期升温；具体政策细节现有材料不足，需核验原文。",
-      "next": "关注会议公报与后续配套政策文件，以及粮食产量、种业、农机等细分领域的落地举措。",
+      "overview": "习近平主席出席G20峰会，同与会多国领导人友好交流，相关纪实与视频登上百度、腾讯热搜首位。",
+      "why": "G20是中国参与全球经济治理的核心多边平台，峰会期间的双边互动往往预示后续外交与经贸议程。",
+      "implication": "显示中国在峰会期间保持高频多边接触；具体成果与双边议题现有材料不足，需核验原文。",
+      "next": "关注峰会联合声明内容及后续双边会晤安排。",
       "sources": [
         {
-          "title": "推动农业农村现代化迈出坚实步伐",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%8E%A8%E5%8A%A8%E5%86%9C%E4%B8%9A%E5%86%9C%E6%9D%91%E7%8E%B0%E4%BB%A3%E5%8C%96%E8%BF%88%E5%87%BA%E5%9D%9A%E5%AE%9E%E6%AD%A5%E4%BC%90"
-        },
-        {
-          "title": "端稳中国饭碗 我们有底气",
+          "title": "习近平主席出席G20峰会纪实",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%AB%AF%E7%A8%B3%E4%B8%AD%E5%9B%BD%E9%A5%AD%E7%A2%97+%E6%88%91%E4%BB%AC%E6%9C%89%E5%BA%95%E6%B0%94&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E4%B8%BB%E5%B8%AD%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A%E7%BA%AA%E5%AE%9E&sa=fyb_news"
         },
         {
-          "title": "中央农村工作会议释放三个信号",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%AD%E5%A4%AE%E5%86%9C%E6%9D%91%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E9%87%8A%E6%94%BE%E4%B8%89%E4%B8%AA%E4%BF%A1%E5%8F%B7&rankType=1"
-        },
-        {
-          "title": "2027年“三农”工作怎么干",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/article/7720698803765985832"
-        },
-        {
-          "title": "微视频｜千里沃野 向“新”而生",
+          "title": "独家视频丨习近平同G20与会多国领导人友好交流",
           "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261217A0EKVF00"
-        },
-        {
-          "title": "望海楼：端稳中国饭碗，我们有底气",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261219A04SH300"
+          "url": "https://view.inews.qq.com/a/20261218A0G8RX00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "三农",
-        "粮食安全",
-        "政策"
+        "G20",
+        "元首外交"
       ]
     },
     {
-      "topic": "2027考研开考，347万人报名",
-      "category": "社会/民生",
-      "overview": "2027年全国硕士研究生招生考试初试开考，今年共有347万人报名，多平台热搜与提示信息集中出现。",
-      "why": "考研报名规模是观察青年就业压力与高等教育分流的重要指标，涉及数百万考生与家庭。",
-      "implication": "报名人数与录取结构变化将影响高校研究生培养规模与就业市场预期；现有材料未提供与往年对比数据，趋势判断需核验原文。",
-      "next": "关注考试组织情况、后续国家线与录取数据，以及“本研倒挂”等高校培养结构话题的讨论。",
+      "topic": "特朗普密集就中美关系、芯片与朝鲜问题表态",
+      "category": "国际/时政",
+      "overview": "特朗普称中美关系有史以来最好、归功于与习近平主席的关系并共进近4小时晚餐；另称芯片在中国台湾生产、将于明年与金正恩会晤。",
+      "why": "美方最高层对华表态与芯片产地言论，直接牵动中美经贸、半导体供应链与半岛局势预期。",
+      "implication": "表态偏积极但属单方表述，实际政策走向现有材料不足，需核验原文与后续官方回应。",
+      "next": "关注中美官方是否跟进确认，以及芯片、朝鲜议题的实质动作。",
       "sources": [
         {
-          "title": "考研",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E8%80%83%E7%A0%94",
+          "title": "特朗普：中美关系有史以来最好，归功于我与习主席的关系好，我们共进了近4小时晚餐",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261219A09GJL00"
+        },
+        {
+          "title": "特朗普称芯片是在中国台湾生产的",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E7%89%B9%E6%9C%97%E6%99%AE%E7%A7%B0%E8%8A%AF%E7%89%87%E6%98%AF%E5%9C%A8%E4%B8%AD%E5%9B%BD%E5%8F%B0%E6%B9%BE%E7%94%9F%E4%BA%A7%E7%9A%84"
+        },
+        {
+          "title": "特朗普称将于明年与金正恩会晤",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7720796670057349683/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720796670057349683%22%2C%22hot_board_impr_id%22%3A%2220261219181424CC113E58C70F21557EF8%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%89%B9%E6%9C%97%E6%99%AE%E7%A7%B0%E5%B0%86%E4%BA%8E%E6%98%8E%E5%B9%B4%E4%B8%8E%E9%87%91%E6%AD%A3%E6%81%A9%E4%BC%9A%E6%99%A4%22%7D&rank=&style_id=40132&topic_id=7720796670057349683"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中美关系",
+        "半导体",
+        "朝鲜半岛"
+      ]
+    },
+    {
+      "topic": "AI产业密集发布：新模型、新编程语言与商业化数据",
+      "category": "科技/AI",
+      "overview": "Gemini Helium发布、Anthropic开源编程语言Rattle、GPT-6.3 Astra与DeepSeek-V4.1-Flash等模型登上多平台热榜；赛迪顾问预计2027年中国智能体市场规模达337.4亿元、同比增长85.3%。",
+      "why": "模型与工具链的密集迭代叠加智能体市场高增长预期，反映AI竞争正从模型能力转向应用与商业化落地。",
+      "implication": "开发者生态与企业级应用可能加速重构；各模型实际性能与市场份额现有材料不足，需核验原文。",
+      "next": "关注新模型的实测口碑、Rattle语言生态进展及智能体商业化订单。",
+      "sources": [
+        {
+          "title": "刚刚，Gemini Helium来了",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4118320609660928"
+        },
+        {
+          "title": "刚刚，Anthropic开源编程语言Rattle！Rust危？",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4118320614428935",
           "original": {
-            "title": "今日考研！这份提示出门前必看",
-            "source": "社会学科/民生 / 热点",
-            "url": "https://www.chinanews.com.cn/edu/2026/12-19/10751446.shtml"
+            "title": "Anthropic开源编程语言Rattle！Rust危？",
+            "source": "社会学科/宏观 / 市场",
+            "url": "https://wallstreetcn.com/articles/3788508"
           }
+        },
+        {
+          "title": "为什么全网都在刷 GPT-6.3 Astra？3 倍额度、成本降九成，我拿 Codex 实测了 4 场硬仗！",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7717966830875017266"
+        },
+        {
+          "title": "机构预计2027年中国智能体市场规模将达337.4亿元。 赛迪顾问日前在北京举办“2027年IT趋势”发布会。会上披露的报告数据显示，2027年中国智能体市场规模预计将达到337.4亿元，同比增长85.3%，到2030年有望突破1200亿元",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1306389.html"
+        },
+        {
+          "title": "DeepSeek-v4.1-Flash-1214",
+          "source": "Reddit 讨论 · HN 收录",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/"
+        },
+        {
+          "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "source": "Hugging Face 模型趋势",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大模型",
+        "智能体",
+        "开源"
+      ]
+    },
+    {
+      "topic": "2027年考研开考，英语一难度与政治试题成热议",
+      "category": "社会/民生",
+      "overview": "2027年考研初试开考，共347万人报名；考研英语一、英语二、政治登上微博热搜，考生吐槽英语一难过专八，政治试题涉及人工智能、短剧等。",
+      "why": "考研是数百万考生与家庭关注的年度大事，试题难度与命题风向影响备考策略与教育评价讨论。",
+      "implication": "报名规模维持高位，反映升学竞争持续；试题融入AI、短剧等新题材，体现命题贴近现实热点。",
+      "next": "关注成绩公布时间、国家线走势及后续复试安排。",
+      "sources": [
+        {
+          "title": "考研英语一",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E8%80%83%E7%A0%94%E8%8B%B1%E8%AF%AD%E4%B8%80"
+        },
+        {
+          "title": "英语一 难过专八",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E8%8B%B1%E8%AF%AD%E4%B8%80%20%E9%9A%BE%E8%BF%87%E4%B8%93%E5%85%AB"
         },
         {
           "title": "2027 考研初试开考，今年共有 347 万人报名，你有什么话想送给今年的考研人？",
@@ -147,71 +137,254 @@
           "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=2027%E8%80%83%E7%A0%94%E4%BB%8A%E6%97%A5%E6%AD%A3%E5%BC%8F%E5%90%AF%E5%B9%95&rankType=1"
         },
         {
-          "title": "2027考研加油",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28375131&topic_name=2027%E8%80%83%E7%A0%94%E5%8A%A0%E6%B2%B9"
+          "title": "“考研政治”热搜第一，人工智能、短剧等进入试题",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261219A0AKWD00"
+        },
+        {
+          "title": "2027年硕士研究生考试今日开考，这些新变化值得关注",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34732981"
         }
       ],
       "insufficient": false,
       "tags": [
-        "教育",
         "考研",
-        "就业"
+        "教育"
       ]
     },
     {
-      "topic": "AI模型与产品密集更新：Gemini Helium、DeepSeek-V4.1、Claude输入法替代",
-      "category": "科技/AI",
-      "overview": "Google DeepMind发布新通用模型Gemini Helium引发知乎与HN讨论；Hugging Face趋势榜出现DeepSeek-V4.1-Flash-1214、Qwen4-35B-A3B等；36氪报道“今天起，Claude要把电脑上的输入法送走了”，并有AI科技2026十大关键词与2027预测。",
-      "why": "头部模型与产品迭代节奏加快，直接影响开发者工具链、企业AI落地与终端交互方式。",
-      "implication": "模型竞争从参数转向应用与工具生态，输入法、Agent、存储等环节可能被重构；具体性能与商业影响现有材料不足，需核验原文。",
-      "next": "关注Gemini Helium的评测与开放范围、DeepSeek/Qwen新模型的实际表现，以及Claude相关功能的用户反馈。",
+      "topic": "尊界V800刹车踏板断裂调查结果公布，江淮召回2.5万余辆",
+      "category": "财经/市场",
+      "overview": "调查认定制动踏板总成支架断裂系结构强度设计问题，江淮汽车致歉并召回25321辆尊界汽车，涉S800、V800、V680，提供免费上门取送车与制动系统终身质保。",
+      "why": "涉及制动安全的缺陷认定与召回，是汽车质量监管与消费者权益的典型案例。",
+      "implication": "调查全过程留痕、启用南北两家检验机构，显示监管对智能电动车安全问题的处理趋于透明严格；对品牌信任的影响需持续观察。",
+      "next": "关注召回执行进度、车主反馈及中汽协后续行业性提示。",
       "sources": [
         {
-          "title": "如何评价 Google DeepMind 于 12 月 18 日发布的新通用模型 Gemini Helium？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2117404159565620833"
+          "title": "尊界 V800 汽车制动踏板总成支架断裂问题调查情况公布：结构强度设计存在问题",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1044376.htm"
         },
         {
-          "title": "AI 时代除了睡大觉还能干嘛，25 个预测看懂 10 倍速的 2027",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4117145920456966"
+          "title": "尊界 V800 刹车踏板总成支架断裂调查结果公布，江汽集团发表声明致歉",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1044387.htm"
         },
         {
-          "title": "十大关键词看懂AI科技的2026年：存储涨价影响每个人，智能体应用革命才刚开始",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4117475843298949"
+          "title": "尊界 V800 调查结果公布，江淮汽车将履行召回法定义务",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1044379.htm"
         },
         {
-          "title": "今天起，Claude要把电脑上的输入法送走了",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4117518123471104"
+          "title": "极端情况可能造成制动踏板功能失效：江淮召回 25321 辆尊界汽车，涉 S800、V800、V680",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1044381.htm"
         },
         {
-          "title": "AI 时代除了睡大觉还能干嘛，25 个预测看懂 10 倍速的 2027",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4117145920456966"
-        },
-        {
-          "title": "十大关键词看懂AI科技的2026年：存储涨价影响每个人，智能体应用革命才刚开始",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4117475843298949"
+          "title": "中汽协会回应尊界 V800 刹车踏板总成支架断裂调查结果：吸取经验教训，做好消费者权益保障",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1044383.htm"
         }
       ],
       "insufficient": false,
       "tags": [
-        "大模型",
-        "AI产品",
-        "开发者生态"
+        "汽车召回",
+        "质量安全"
       ]
     },
     {
-      "topic": "复联5口碑与票房争议",
+      "topic": "中央整治外包用工乱象，社保与养老金话题升温",
+      "category": "社会/民生",
+      "overview": "百度热搜称中央出手整治外包用工乱象；今日头条热榜同时出现养老金上调、社保最低缴费年限等话题。",
+      "why": "外包用工规范与社保、养老金直接关系大量劳动者的权益与预期。",
+      "implication": "若整治落地，可能影响企业用工结构与劳务派遣、外包模式；具体政策文本现有材料不足，需核验原文。",
+      "next": "关注相关部门发布的整治文件与地方执行细则。",
+      "sources": [
+        {
+          "title": "中央出手！整治外包用工乱象",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E5%87%BA%E6%89%8B%EF%BC%81%E6%95%B4%E6%B2%BB%E5%A4%96%E5%8C%85%E7%94%A8%E5%B7%A5%E4%B9%B1%E8%B1%A1&sa=fyb_news"
+        },
+        {
+          "title": "养老金上调到底谁涨钱",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7720838005795422250/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720838005795422250%22%2C%22hot_board_impr_id%22%3A%2220261219181424CC113E58C70F21557EF8%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%85%BB%E8%80%81%E9%87%91%E4%B8%8A%E8%B0%83%E5%88%B0%E5%BA%95%E8%B0%81%E6%B6%A8%E9%92%B1%22%7D&rank=&style_id=40132&topic_id=7720838005795422250"
+        },
+        {
+          "title": "社保最低缴费年限已满就不用缴费了吗",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7719786375876657714/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719786375876657714%22%2C%22hot_board_impr_id%22%3A%2220261219181424CC113E58C70F21557EF8%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%A4%BE%E4%BF%9D%E6%9C%80%E4%BD%8E%E7%BC%B4%E8%B4%B9%E5%B9%B4%E9%99%90%E5%B7%B2%E6%BB%A1%E5%B0%B1%E4%B8%8D%E7%94%A8%E7%BC%B4%E8%B4%B9%E4%BA%86%E5%90%97%22%7D&rank=&style_id=40132&topic_id=7719786375876657714"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "劳动用工",
+        "社保"
+      ]
+    },
+    {
+      "topic": "多地暴雪致部分列车停运，强冷空气南下",
+      "category": "社会/民生",
+      "overview": "部分列车因大雪、暴雪停运，上海下雨、浙江暴雪，河北预计24至25日再迎降雪，广东0℃以下大降温或有雨夹雪；快手称明日起全国迎来降水间歇期。",
+      "why": "极端天气直接影响春运前出行、电力与农业生产，是短期民生焦点。",
+      "implication": "交通部门需持续调整运力，公众出行计划面临不确定性；灾害损失规模现有材料不足，需核验原文。",
+      "next": "关注铁路停运恢复公告与后续降温、降雪预报。",
+      "sources": [
+        {
+          "title": "部分列车停运！大雪、暴雪来了",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%83%A8%E5%88%86%E5%88%97%E8%BD%A6%E5%81%9C%E8%BF%90%EF%BC%81%E5%A4%A7%E9%9B%AA%E3%80%81%E6%9A%B4%E9%9B%AA%E6%9D%A5%E4%BA%86&sa=fyb_news"
+        },
+        {
+          "title": "上海下雨浙江暴雪",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%8A%E6%B5%B7%E4%B8%8B%E9%9B%A8%E6%B5%99%E6%B1%9F%E6%9A%B4%E9%9B%AA&rankType=1"
+        },
+        {
+          "title": "河北预计24到25号再迎降雪",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B2%B3%E5%8C%97%E9%A2%84%E8%AE%A124%E5%88%B025%E5%8F%B7%E5%86%8D%E8%BF%8E%E9%99%8D%E9%9B%AA&rankType=1"
+        },
+        {
+          "title": "停运！大雪、暴雪来了！大降温",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261219A0ASBR00"
+        },
+        {
+          "title": "0℃以下！强冷空气发货！广东明天起大降温，或有雨夹雪……",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEHELOUK0514TALH.html"
+        },
+        {
+          "title": "明日起全国迎来降水间歇期",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%98%8E%E6%97%A5%E8%B5%B7%E5%85%A8%E5%9B%BD%E8%BF%8E%E6%9D%A5%E9%99%8D%E6%B0%B4%E9%97%B4%E6%AD%87%E6%9C%9F&rankType=1"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "极端天气",
+        "交通"
+      ]
+    },
+    {
+      "topic": "缅北44名中国籍涉诈人员被抓，涉诈治理持续",
+      "category": "社会/民生",
+      "overview": "缅甸掸邦北部孟崖镇44名涉嫌电信诈骗的中国籍人员被逮捕，自称专挑中国富裕人群下手，被月薪过万招聘广告吸引，从事诈骗月余未获报酬。",
+      "why": "跨境电诈持续危害公民财产，抓捕与遣返进展关系境外涉诈治理成效。",
+      "implication": "显示跨境联合打击仍在推进，也提示高薪招聘诱骗风险；后续司法处理现有材料不足，需核验原文。",
+      "next": "关注人员遣返、案件侦办及缅北其他园区清剿进展。",
+      "sources": [
+        {
+          "title": "缅北44名中国籍涉诈人员被抓 自称专挑中国富裕人群下手",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEHG6D0K05345ARG.html"
+        },
+        {
+          "title": "缅北44名中国籍涉诈人员被抓，吃住都在帐篷里，自称专挑中国富裕人群下手，被月薪过万招聘广告吸引，从事网络诈骗活动月余未获得任何报酬。 缅甸掸邦北部消息，孟崖镇内44名涉嫌参与电信诈骗的中国籍人员17日被逮捕，同时查获他们用于网络赌博和网络诈",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1306388.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "电信诈骗",
+        "跨境治理"
+      ]
+    },
+    {
+      "topic": "博主P图编造捐款100万元被行拘",
+      "category": "社会/民生",
+      "overview": "博主称向甘肃灾区捐款100万元，实际仅捐0.1元，已被行政拘留；知乎讨论其还将承担哪些法律责任。",
+      "why": "灾情募捐中的虚假宣传触及公众信任与慈善秩序，具有警示意义。",
+      "implication": "平台与监管对借灾情博流量的行为处置趋严；是否涉及民事赔偿等现有材料不足，需核验原文。",
+      "next": "关注警方通报细节与平台对类似账号的处置规则。",
+      "sources": [
+        {
+          "title": "男子p图编造捐款100万元被行拘",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%94%B7%E5%AD%90p%E5%9B%BE%E7%BC%96%E9%80%A0%E6%8D%90%E6%AC%BE100%E4%B8%87%E5%85%83%E8%A2%AB%E8%A1%8C%E6%8B%98"
+        },
+        {
+          "title": "博主称向甘肃灾区捐款 100 万元，实际仅捐 0.1 元，已被行政拘留，他还将承担哪些法律责任？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117004512871446450"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "网络诚信",
+        "慈善"
+      ]
+    },
+    {
+      "topic": "中央巡查组检查遇“领导不在”，多名官员主动投案",
+      "category": "国际/时政",
+      "overview": "百度热搜称中央巡查组要看材料被告知领导不在；今日头条、网易报道国家发改委一司原副司长、原司长接连主动投案，另有副省级女官员刚卸任被查。",
+      "why": "巡查与反腐动态反映监督执纪力度，是时政领域高关注议题。",
+      "implication": "显示监督压力下官员主动投案现象增多；具体案情与处理结果现有材料不足，需核验原文。",
+      "next": "关注纪检监察机关后续通报与巡查整改情况。",
+      "sources": [
+        {
+          "title": "中央巡查组要看材料 被告知领导不在",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E5%B7%A1%E6%9F%A5%E7%BB%84%E8%A6%81%E7%9C%8B%E6%9D%90%E6%96%99+%E8%A2%AB%E5%91%8A%E7%9F%A5%E9%A2%86%E5%AF%BC%E4%B8%8D%E5%9C%A8&sa=fyb_news"
+        },
+        {
+          "title": "一部委原副司长、原司长接连主动投案",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7720932207275019819/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720932207275019819%22%2C%22hot_board_impr_id%22%3A%2220261219181424CC113E58C70F21557EF8%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%80%E9%83%A8%E5%A7%94%E5%8E%9F%E5%89%AF%E5%8F%B8%E9%95%BF%E3%80%81%E5%8E%9F%E5%8F%B8%E9%95%BF%E6%8E%A5%E8%BF%9E%E4%B8%BB%E5%8A%A8%E6%8A%95%E6%A1%88%22%7D&rank=&style_id=40132&topic_id=7720932207275019819"
+        },
+        {
+          "title": "国家发改委一司原副司长、原司长接连主动投案",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEHDJGJQ0514BE2Q.html"
+        },
+        {
+          "title": "副省级女官员刚卸任就被查 其履历引人注目",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEGTCT760541B1OQ.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "反腐",
+        "监督执纪"
+      ]
+    },
+    {
+      "topic": "朝鲜、俄罗斯、韩国同一天谴责日本",
+      "category": "国际/时政",
+      "overview": "朝鲜、俄罗斯、韩国在同一天谴责日本，相关话题登上百度与网易热榜；另有评论批评日本新版“安保三文件”。",
+      "why": "多国同日表态反映东北亚围绕日本安全政策的分歧升温。",
+      "implication": "地区安全互信承压，可能影响后续外交与军事互动；各国具体诉求现有材料不足，需核验原文。",
+      "next": "关注日本方面回应及周边国家后续外交动作。",
+      "sources": [
+        {
+          "title": "朝鲜俄罗斯韩国同一天谴责日本",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%9C%9D%E9%B2%9C%E4%BF%84%E7%BD%97%E6%96%AF%E9%9F%A9%E5%9B%BD%E5%90%8C%E4%B8%80%E5%A4%A9%E8%B0%B4%E8%B4%A3%E6%97%A5%E6%9C%AC&sa=fyb_news"
+        },
+        {
+          "title": "同一天 朝鲜、俄罗斯、韩国谴责日本",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEH33HS00514BQ68.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "东北亚",
+        "地区安全"
+      ]
+    },
+    {
+      "topic": "《复联5》口碑与票房承压，多元宇宙题材受质疑",
       "category": "文娱/体育",
-      "overview": "知乎与贴吧热议《复联5》口碑塌陷、上映首日遭百万退票、预测总票房砍半，并讨论剧情时间线漏洞及舍弃“康之王朝”主线对MCU的影响；维基热读出现Avengers: Doomsday与Secret Wars。",
-      "why": "漫威IP是全球文娱市场的重要风向标，口碑与票房波动反映超英电影模式与观众预期的变化。",
-      "implication": "若退票与票房预测属实，将影响后续MCU项目排期与投资信心；具体票房数据现有材料不足，需核验原文。",
-      "next": "关注实际票房走势、豆瓣评分变化及漫威后续项目的调整信号。",
+      "overview": "知乎热榜称《复联5》口碑塌了、上映首日遭百万退票、预测总票房将砍半；贴吧称提前上映造势变埋雷；维基热读显示Avengers: Doomsday与Secret Wars受关注。",
+      "why": "超级英雄大片表现是影视工业与IP运营的风向标。",
+      "implication": "若退票与口碑数据属实，可能影响后续漫威项目排期与营销策略；票房预测数据现有材料不足，需核验原文。",
+      "next": "关注首周末实际票房、评分走势与片方回应。",
       "sources": [
         {
           "title": "复联 5 口碑塌了，上映首日遭百万退票，预测总票房将砍半，你认为这是什么造成的？",
@@ -219,248 +392,35 @@
           "url": "https://www.zhihu.com/question/2117224982627591986"
         },
         {
-          "title": "如果《复联 5》按原计划拍成康之王朝，观感会不会好很多？因演员风波舍弃征服者康主线，对 MCU 影响有多大？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2116531966413758546"
-        },
-        {
-          "title": "复联5剧情时间线有何漏洞",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E5%A4%8D%E8%81%945%E5%89%A7%E6%83%85%E6%97%B6%E9%97%B4%E7%BA%BF%E6%9C%89%E4%BD%95%E6%BC%8F%E6%B4%9E"
-        },
-        {
-          "title": "《复联5》的多元宇宙靠谱吗？现实里至少有4种，你想信哪个？",
-          "source": "果壳科学",
-          "url": "https://www.guokr.com/article/470925"
-        },
-        {
-          "title": "复联5豆瓣评分低于牛来",
+          "title": "复联5提前上映造势变埋雷",
           "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28375030&topic_name=%E5%A4%8D%E8%81%945%E8%B1%86%E7%93%A3%E8%AF%84%E5%88%86%E4%BD%8E%E4%BA%8E%E7%89%9B%E6%9D%A5"
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28375152&topic_name=%E5%A4%8D%E8%81%945%E6%8F%90%E5%89%8D%E4%B8%8A%E6%98%A0%E9%80%A0%E5%8A%BF%E5%8F%98%E5%9F%8B%E9%9B%B7"
         },
         {
           "title": "復仇者聯盟：末日崛起",
           "source": "中文维基百科热读",
           "url": "https://zh.wikipedia.org/wiki/%E5%BE%A9%E4%BB%87%E8%80%85%E8%81%AF%E7%9B%9F%EF%BC%9A%E6%9C%AB%E6%97%A5%E5%B4%9B%E8%B5%B7"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "电影",
-        "漫威",
-        "票房"
-      ]
-    },
-    {
-      "topic": "南京地铁机场线弓网打火，乘客破窗逃生",
-      "category": "社会/民生",
-      "overview": "南京地铁机场线列车进站时发生弓网打火，乘客破窗逃生，知乎讨论故障原因及类似情况是否应破窗。",
-      "why": "城市轨道交通安全直接关系公共出行，弓网故障与应急疏散处置是运营安全的关键环节。",
-      "implication": "事件可能引发对地铁应急指引、破窗条件与设备维护的讨论；故障具体原因现有材料不足，需核验原文。",
-      "next": "关注运营方通报与故障调查结论，以及应急疏散规范的后续说明。",
-      "sources": [
-        {
-          "title": "南京地铁机场线列车进站时发生弓网打火，乘客破窗逃生，故障可能由什么引起？遇到类似情况该不该破窗？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2117255931318891964"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "轨道交通",
-        "公共安全",
-        "应急"
-      ]
-    },
-    {
-      "topic": "西南交大女生泼咖啡事件与高校通报争议",
-      "category": "社会/民生",
-      "overview": "西南交大女生与店员起争执后用热咖啡泼店员致其被烫，校方通报对其严肃批评、学生道歉并获谅解，被泼店员已获经济补偿；澎湃评论质疑通报难以服众。",
-      "why": "事件涉及公共场所暴力、高校学生管理与舆论对处理尺度的争议，具有广泛社会讨论度。",
-      "implication": "高校处分透明度与“情绪不稳定”能否成为免责理由成为讨论焦点；后续是否升级处理现有材料不足，需核验原文。",
-      "next": "关注校方是否补充说明、警方是否介入，以及舆论对处理结果的持续反馈。",
-      "sources": [
-        {
-          "title": "西南交大女生与店员起争执称「我情绪不稳定」，用热咖啡泼店员致其被烫，「情绪不稳定」能成为泼人理由吗？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2117286898104325528"
         },
         {
-          "title": "被泼咖啡店员已获经济补偿",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28375112&topic_name=%E8%A2%AB%E6%B3%BC%E5%92%96%E5%95%A1%E5%BA%97%E5%91%98%E5%B7%B2%E8%8E%B7%E7%BB%8F%E6%B5%8E%E8%A1%A5%E5%81%BF"
-        },
-        {
-          "title": "马上评｜女大学生泼咖啡，这份高校通报为何难以服众",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34731962"
-        },
-        {
-          "title": "西南交大通报学生向店员泼咖啡：对其严肃批评，学生道歉并获谅解",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34730540"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "校园",
-        "公共秩序",
-        "舆论"
-      ]
-    },
-    {
-      "topic": "章莹颖遇害近10年仍无遗骸线索",
-      "category": "社会/民生",
-      "overview": "章莹颖遇害近10年“连头发都找不到”登上微博与百度热搜，引发对案件遗留问题与家属处境的关注。",
-      "why": "长期未破的遗骸寻找问题牵动公众对司法与受害者家属权益的关注。",
-      "implication": "话题更多体现社会记忆与家属诉求，是否伴随新的司法或搜寻进展现有材料不足，需核验原文。",
-      "next": "关注是否有新的搜寻或案件相关信息披露。",
-      "sources": [
-        {
-          "title": "章莹颖遇害近10年连头发都找不到",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%AB%A0%E8%8E%B9%E9%A2%96%E9%81%87%E5%AE%B3%E8%BF%9110%E5%B9%B4%E8%BF%9E%E5%A4%B4%E5%8F%91%E9%83%BD%E6%89%BE%E4%B8%8D%E5%88%B0"
-        },
-        {
-          "title": "章莹颖遇害近10年连头发都找不到",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%AB%A0%E8%8E%B9%E9%A2%96%E9%81%87%E5%AE%B3%E8%BF%9110%E5%B9%B4%E8%BF%9E%E5%A4%B4%E5%8F%91%E9%83%BD%E6%89%BE%E4%B8%8D%E5%88%B0&sa=fyb_news"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "司法",
-        "社会关注"
-      ]
-    },
-    {
-      "topic": "安卓版微信被曝可经好友申请执行恶意代码并全量修复",
-      "category": "科技/AI",
-      "overview": "知乎热榜讨论安卓版微信被攻破，只需发送好友申请、无需同意即可执行恶意代码，以及腾讯如何实现全量修复。",
-      "why": "即时通讯应用的安全漏洞涉及海量用户，漏洞利用门槛低使其风险等级高。",
-      "implication": "事件凸显移动端应用安全审核与快速修复机制的重要性；漏洞细节与影响范围现有材料不足，需核验原文。",
-      "next": "关注腾讯官方说明、漏洞技术分析与用户侧安全建议。",
-      "sources": [
-        {
-          "title": "如何看安卓版微信被攻破，只需发送好友申请，无需同意即可执行恶意代码，腾讯是如何实现全量修复的？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2117254855265993985"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "网络安全",
-        "移动应用"
-      ]
-    },
-    {
-      "topic": "中央气象台四预警齐发，多地降雪与低温",
-      "category": "社会/民生",
-      "overview": "中央气象台发布大风、冰冻、低温、暴雪四预警，河北预计24到25号再迎降雪，江苏出现中到大雪、局部暴雪，上海是否雨转雪受关注。",
-      "why": "大范围低温雨雪冰冻天气影响交通、能源与民生保障。",
-      "implication": "需关注道路结冰、供暖与出行安全风险；具体影响范围与强度以气象部门发布为准。",
-      "next": "关注预警更新、交通管制与各地应急响应。",
-      "sources": [
-        {
-          "title": "河北预计24到25号再迎降雪",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B2%B3%E5%8C%97%E9%A2%84%E8%AE%A124%E5%88%B025%E5%8F%B7%E5%86%8D%E8%BF%8E%E9%99%8D%E9%9B%AA&rankType=1"
-        },
-        {
-          "title": "上海会由雨转雪吗",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E4%B8%8A%E6%B5%B7%E4%BC%9A%E7%94%B1%E9%9B%A8%E8%BD%AC%E9%9B%AA%E5%90%97"
-        },
-        {
-          "title": "大风+冰冻+低温+暴雪 中央气象台四预警齐发",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261219A04FI300"
-        },
-        {
-          "title": "刚刚，江苏下雪了！中到大雪，局部暴雪！即将影响常州",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LEGJHB450550C6KL.html"
-        },
-        {
-          "title": "winter storm warning",
-          "source": "谷歌趋势",
-          "url": "https://trends.google.com/trends/explore?date=now%201-d&geo=US&q=winter%20storm%20warning",
+          "title": "Avengers: Doomsday",
+          "source": "英文维基百科热读",
+          "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
           "original": {
-            "title": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-year mission to study our home",
-            "source": "自然学科/航天 / 天文",
-            "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-18-2026"
+            "title": "'Avengers: Doomsday’s Stark Solutions Easter Egg Goes Back to ’90s Marvel Comics",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.polygon.com/avengers-doomsday-stark-solutions-ending-explained-marvel-comics-history/"
           }
         }
       ],
       "insufficient": false,
       "tags": [
-        "天气",
-        "公共安全"
-      ]
-    },
-    {
-      "topic": "AI投资与美债风险、AI商业化硬账",
-      "category": "财经/市场",
-      "overview": "专家称AI投资和美债危机正在形成恶性循环，另有“黑天鹅”被华尔街忽视；CSDN报道400万亿Token、500亿ARR与500家万亿俱乐部等AI商业化数据；36氪/AI预测聚焦2027年十倍速变化。",
-      "why": "AI资本开支与宏观金融风险的关联正在成为市场关注点，商业化数据反映行业从投入转向收入验证。",
-      "implication": "若AI投资回报不及预期，可能放大市场波动；具体数据口径与结论现有材料不足，需核验原文。",
-      "next": "关注AI企业财报、资本开支指引与美债利率走势。",
-      "sources": [
-        {
-          "title": "AI 时代除了睡大觉还能干嘛，25 个预测看懂 10 倍速的 2027",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4117145920456966"
-        },
-        {
-          "title": "400万亿Token、500亿ARR与500家万亿俱乐部：2026冬季FORCE大会算清了AI商业化这笔硬账",
-          "source": "CSDN博客",
-          "url": "https://blog.csdn.net/2401_87629362/article/details/172570490"
-        },
-        {
-          "title": "AI 时代除了睡大觉还能干嘛，25 个预测看懂 10 倍速的 2027",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4117145920456966"
-        },
-        {
-          "title": "a16z对2027年的46个预测：AI反过来“雇佣”人类、硬件迎来“万物降本”、企业安全即壁垒",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4116999019972871"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "AI投资",
-        "宏观市场"
-      ]
-    },
-    {
-      "topic": "路易吉枪杀美医保巨头CEO被判35年",
-      "category": "国际/时政",
-      "overview": "路易吉因枪杀美国联合健康保险CEO布莱恩·汤普森被判35年以上监禁，知乎与STAT+均有报道。",
-      "why": "案件涉及美国医保体系争议与暴力犯罪，具有跨国舆论影响。",
-      "implication": "判决可能继续引发对医保制度与司法量刑的讨论；案件后续上诉情况现有材料不足，需核验原文。",
-      "next": "关注量刑细节、上诉动向及美国医保政策讨论。",
-      "sources": [
-        {
-          "title": "路易吉因枪杀美医保巨头 CEO 被判 35 年监禁，如何解读这一判决？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2117518434930128048"
-        },
-        {
-          "title": "STAT+: Luigi Mangione gets more than 35 years in prison in the killing of UnitedHealthcare’s Brian Thompson",
-          "source": "自然学科/药物 / 药理 / 医疗",
-          "url": "https://www.statnews.com/2026/12/18/luigi-mangione-sentenced-killing-unitedhealthcare-ceo-brian-thompson/?utm_campaign=rss"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "美国司法",
-        "医保"
+        "电影",
+        "IP运营"
       ]
     }
   ],
   "date": "2026-12-19",
-  "updatedAt": "2026-12-19T02:27:31.068Z",
-  "fingerprint": "a1655a11083eb255",
+  "updatedAt": "2026-12-19T10:15:21.567Z",
+  "fingerprint": "b6173e8fa66a8ab3",
   "stale": false
 }
