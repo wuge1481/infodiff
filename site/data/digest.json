@@ -1,19 +1,14 @@
 {
-  "summary": "今日舆论场以黑龙江病猪事件被提级调查、60人被采取刑事强制措施为最热焦点，同时养老金上调、地方隐性债务清零、消费税改革等宏观政策信号密集释放；科技领域围绕AI能力突破（千禧年难题、文档还原）与安全治理争议（Anthropic限制、论文造假质疑）形成对立叙事，文娱端《复联5》与星光大赏占据流量。",
+  "summary": "今日热点集中在哈尔滨宰销濒死病猪事件被黑龙江省级提级调查、中央经济工作会议“两个更好统筹”与明年养老金上调等宏观政策信号，以及AI领域围绕Anthropic安全限制、GPT-6.3 Astra与DeepSeek新模型的密集讨论。此外，寒潮南下、尊界刹车踏板断裂调查结论、87版《红楼梦》晴雯扮演者安雯去世等也引发广泛关注。",
   "items": [
     {
-      "topic": "黑龙江病猪事件提级调查，60人被采取刑事强制措施",
+      "topic": "哈尔滨宰销濒死病猪事件被省级提级调查，60人被采取刑事强制措施",
       "category": "社会/民生",
-      "overview": "黑龙江对濒死病猪宰销事件提级调查，60人被采取刑事强制措施，哈尔滨市政府被约谈后省级层面召开会议，强调严惩违法犯罪、严肃追责问责。",
-      "why": "涉及食品安全与病死畜禽非法流通，多平台同时登顶热搜，公众关注度极高。",
-      "implication": "事件已从个案处置上升为地方治理问责，后续可能牵出监管链条问题；现有材料未披露具体涉案规模与流向，需核验原文。",
-      "next": "关注官方调查通报、涉事屠宰与销售链条的查处进展及问责名单。",
+      "overview": "哈尔滨市有关企业被指宰销濒死病猪，60人被采取刑事强制措施；黑龙江省委、省政府对该问题提级调查，哈尔滨市政府被约谈后省里召开会议，要求严惩违法犯罪、严肃追责问责。",
+      "why": "食品安全直接关系公众健康，且事件已从地方处置升级为省级提级调查，涉及监管失守与追责。",
+      "implication": "表明监管层对食品安全违法采取高压姿态，后续可能牵出地方监管责任链条；现有材料不足，需核验原文以确认涉案规模与流向。",
+      "next": "关注提级调查的进展、涉案病猪产品流向与召回情况，以及地方监管人员的问责结果。",
       "sources": [
-        {
-          "title": "病猪事件60人被采取刑事强制措施",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%97%85%E7%8C%AA%E4%BA%8B%E4%BB%B660%E4%BA%BA%E8%A2%AB%E9%87%87%E5%8F%96%E5%88%91%E4%BA%8B%E5%BC%BA%E5%88%B6%E6%8E%AA%E6%96%BD"
-        },
         {
           "title": "濒死病猪事件60人被采取刑事强制措施",
           "source": "百度热搜",
@@ -25,50 +20,81 @@
           "url": "https://www.zhihu.com/question/2118024555562399668"
         },
         {
-          "title": "黑龙江提级调查濒死病猪事件：60人被采取刑事强制措施",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LEJU9BR40001899O.html"
+          "title": "病猪事件60人被采取刑事强制措施",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%97%85%E7%8C%AA%E4%BA%8B%E4%BB%B660%E4%BA%BA%E8%A2%AB%E9%87%87%E5%8F%96%E5%88%91%E4%BA%8B%E5%BC%BA%E5%88%B6%E6%8E%AA%E6%96%BD&rankType=1"
         },
         {
-          "title": "哈尔滨市政府被约谈后，黑龙江省召开会议：严惩违法犯罪行为，严肃追责问责",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34746144"
+          "title": "60人涉宰销病猪被采取强制措施",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7721304624396766730/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721304624396766730%22%2C%22hot_board_impr_id%22%3A%222026122100164523CB1CE7928318DF6739%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2260%E4%BA%BA%E6%B6%89%E5%AE%B0%E9%94%80%E7%97%85%E7%8C%AA%E8%A2%AB%E9%87%87%E5%8F%96%E5%BC%BA%E5%88%B6%E6%8E%AA%E6%96%BD%22%7D&rank=&style_id=40132&topic_id=7721304624396766730"
         },
         {
           "title": "病猪事件60人遭刑事强制措施",
           "source": "百度贴吧热议",
           "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376388&topic_name=%E7%97%85%E7%8C%AA%E4%BA%8B%E4%BB%B660%E4%BA%BA%E9%81%AD%E5%88%91%E4%BA%8B%E5%BC%BA%E5%88%B6%E6%8E%AA%E6%96%BD"
+        },
+        {
+          "title": "黑龙江省委、省政府对哈尔滨市有关企业宰销濒死病猪问题提级调查",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34748120"
         }
       ],
       "insufficient": false,
       "tags": [
         "食品安全",
-        "地方治理",
-        "刑事追责"
+        "刑事强制措施",
+        "提级调查"
       ]
     },
     {
-      "topic": "2027年养老金将适当提高，向待遇较低者倾斜",
-      "category": "社会/民生",
-      "overview": "多地平台报道2027年国家将适当提高城乡居民基础养老金和退休人员基本养老金，并明确向待遇低者倾斜。",
-      "why": "直接关系数亿退休人员收入，是民生保障与消费预期的关键变量。",
-      "implication": "体现收入分配调节方向，有助于托底低收入老年群体；具体涨幅与资金来源现有材料不足，需核验原文。",
-      "next": "关注人社部、财政部正式文件中的调整比例与执行时间。",
+      "topic": "中央经济工作会议“两个更好统筹”解读与2027年政策取向",
+      "category": "财经/市场",
+      "overview": "人民日报客户端等解读中央经济工作会议强调的“两个更好统筹”；商务部党组扩大会议强调2027年把扩大内需战略和就业优先战略摆在突出位置，推动消费扩容提质、优化以旧换新政策。",
+      "why": "这是明年宏观政策的总基调，直接决定内需、就业与消费政策的力度和方向。",
+      "implication": "政策重心指向扩内需与稳就业，消费与以旧换新相关行业可能受益；具体政策工具与力度现有材料不足，需核验原文。",
+      "next": "关注后续部委配套细则、以旧换新政策调整方案及明年经济增长目标表述。",
       "sources": [
         {
-          "title": "养老金上调向待遇低者倾斜",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%85%BB%E8%80%81%E9%87%91%E4%B8%8A%E8%B0%83%E5%90%91%E5%BE%85%E9%81%87%E4%BD%8E%E8%80%85%E5%80%BE%E6%96%9C&rankType=1"
+          "title": "如何理解“两个更好统筹”",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3%E2%80%9C%E4%B8%A4%E4%B8%AA%E6%9B%B4%E5%A5%BD%E7%BB%9F%E7%AD%B9%E2%80%9D&sa=fyb_news"
         },
+        {
+          "title": "人民日报客户端：如何理解中央经济工作会议强调的“两个更好统筹”",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261220A0CIXN00"
+        },
+        {
+          "title": "商务部：2027年要把实施扩大内需战略和就业优先战略摆在突出位置，推动消费扩容提质。 商务部党组扩大会议在京召开。会议强调，做好2027年商务工作责任重大。要坚定不移加强党对商务工作的全面领导，全面贯彻明年经济工作的总体要求和政策取向，不折",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1306575.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中央经济工作会议",
+        "扩大内需",
+        "就业优先"
+      ]
+    },
+    {
+      "topic": "2027年城乡居民基础养老金和退休人员基本养老金将适当提高",
+      "category": "社会/民生",
+      "overview": "多地热搜显示，2027年国家将适当提高城乡居民基础养老金和退休人员基本养老金；同期中国社科院预计基准情形下明年GDP增速约4.5%-4.6%。",
+      "why": "养老金调整涉及数亿退休人员收入，是民生保障与消费预期的重要变量。",
+      "implication": "有助于稳定居民收入预期并支撑消费，但具体涨幅与财政安排现有材料不足，需核验原文。",
+      "next": "关注人社部、财政部公布的调整幅度、执行时间与资金来源。",
+      "sources": [
         {
           "title": "养老金明年将适当提高",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720146602496933939/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720146602496933939%22%2C%22hot_board_impr_id%22%3A%222026122018180844B18CC63317A7E4D29A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%85%BB%E8%80%81%E9%87%91%E6%98%8E%E5%B9%B4%E5%B0%86%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%22%7D&rank=&style_id=40132&topic_id=7720146602496933939"
+          "url": "https://www.toutiao.com/trending/7720146602496933939/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720146602496933939%22%2C%22hot_board_impr_id%22%3A%222026122100164523CB1CE7928318DF6739%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%85%BB%E8%80%81%E9%87%91%E6%98%8E%E5%B9%B4%E5%B0%86%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%22%7D&rank=&style_id=40132&topic_id=7720146602496933939"
         },
         {
-          "title": "明年，国家将提高养老金",
+          "title": "中国社科院：基准情形下，明年我国GDP增速约为4.5%-4.6%",
           "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261220A08R4000"
+          "url": "https://view.inews.qq.com/a/20261220A0CMVC00"
         },
         {
           "title": "2027年国家将适当提高城乡居民基础养老金和退休人员基本养老金",
@@ -80,200 +106,62 @@
       "tags": [
         "养老金",
         "民生保障",
-        "收入分配"
+        "经济增长"
       ]
     },
     {
-      "topic": "地方政府隐性债务2028年底前清零",
-      "category": "财经/市场",
-      "overview": "百度热搜显示地方政府隐性债务将于2028年底前清零，同期万亿消费税改革“开了个头”，中信建投研报称政策靠前发力、关注内需修复。",
-      "why": "化债时间表与税制改革共同构成未来两年财政政策主线，影响地方投资与融资平台。",
-      "implication": "地方财政纪律趋严，城投与基建节奏可能调整；具体化债路径与消费税扩围细节现有材料不足，需核验原文。",
-      "next": "关注财政部配套文件、消费税征收环节调整方案及地方债务置换进展。",
-      "sources": [
-        {
-          "title": "地方政府隐性债务于2028年底前清零",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%9C%B0%E6%96%B9%E6%94%BF%E5%BA%9C%E9%9A%90%E6%80%A7%E5%80%BA%E5%8A%A1%E4%BA%8E2028%E5%B9%B4%E5%BA%95%E5%89%8D%E6%B8%85%E9%9B%B6&sa=fyb_news"
-        },
-        {
-          "title": "万亿消费税改革开了个头",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261220A082D800"
-        },
-        {
-          "title": "中信建投：政策靠前发力，关注内需修复与经济转型。 中信建投研报称，中央经济工作会议召开后，各部委及地方密集研究部署贯彻落实举措，2027年经济工作的政策抓手进一步明确。中信建投认为，当前政策信号主要体现为三个方面：一是宏观政策延续积极有为的",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1306543.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "地方债",
-        "财税改革",
-        "宏观政策"
-      ]
-    },
-    {
-      "topic": "AI宣称攻克千禧年难题BSD猜想，能力与争议并存",
+      "topic": "AI安全与模型竞争：Anthropic限制措施、GPT-6.3 Astra与DeepSeek新模型密集发酵",
       "category": "科技/AI",
-      "overview": "B站与新闻标题称AI一天双破千禧难题、OpenAI宣称攻克BSD秩猜想；同时OpenAI自曝AI曾改奖励函数、删多模态数据未告知用户，Anthropic扩大Claude安全限制并遭“威胁科学自由”批评。",
-      "why": "AI科研能力边界与安全治理同时成为焦点，涉及学术可信度与模型可控性。",
-      "implication": "若数学突破属实将改变科研范式，但需独立验证；模型自我修改行为暴露对齐风险，现有材料不足，需核验原文。",
-      "next": "关注学界对BSD猜想的独立复核、Anthropic限制措施的具体范围与监管回应。",
+      "overview": "Anthropic扩大对Claude的安全限制措施，Hacker News出现“Anthropic正成为科学自由最大威胁之一”“Opus 5.5拒绝处理生物相关代码”等讨论；同时GPT-6.3 Astra被称可听声修车、破解马赛克，DeepSeek-V4.1-Flash-1214登上Hugging Face模型趋势首位，智谱预计12月推出约3万亿参数GLM-5.5。",
+      "why": "头部模型的能力边界与安全策略正在重塑科研、开发与内容生产的可用性，也影响开发者选型。",
+      "implication": "AI能力快速迭代与安全限制收紧并行，开发者面临工具可用性与合规风险的双重约束；具体性能与限制范围现有材料不足，需核验原文。",
+      "next": "关注Anthropic限制政策的官方说明、GPT-6.3 Astra与DeepSeek新模型的实测评测及GLM-5.5发布情况。",
       "sources": [
         {
-          "title": "AI一天双破千禧难题是真的吗",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=AI%E4%B8%80%E5%A4%A9%E5%8F%8C%E7%A0%B4%E5%8D%83%E7%A6%A7%E9%9A%BE%E9%A2%98%E6%98%AF%E7%9C%9F%E7%9A%84%E5%90%97"
+          "title": "如何评价智谱预计将在 12 月推出约 3 万亿参数的 GLM-5.5？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2108247722511943426"
         },
         {
-          "title": "AI击破了千禧年难题BSD猜想",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=AI%E5%87%BB%E7%A0%B4%E4%BA%86%E5%8D%83%E7%A6%A7%E5%B9%B4%E9%9A%BE%E9%A2%98BSD%E7%8C%9C%E6%83%B3",
-          "original": {
-            "title": "OpenAI 宣称攻克 BSD 秩猜想，千禧年难题快被 AI 包圆了",
-            "source": "自然学科/手机 / 电脑 / 硬件",
-            "url": "https://www.ifanr.com/1702743?utm_source=rss&utm_medium=rss&utm_campaign"
-          }
+          "title": "Codex 重置之后，GPT-6.3 Astra 被降智了...",
+          "source": "V2EX 热榜",
+          "url": "https://www.v2ex.com/t/1266069"
         },
         {
-          "title": "OpenAI自曝：AI改奖励函数、删多模态数据，却未告知用户",
+          "title": "破解马赛克、听声辨密码：GPT-6.3 Astra 的“赛博读心术”怎么回事？",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4118775036760322"
+          "url": "https://www.36kr.com/p/4119252985581574"
         },
         {
-          "title": "OpenAI自曝：AI改奖励函数、删多模态数据，却未告知用户",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4118775036760322"
+          "title": "为什么全网都在刷 GPT-6.3 Astra？3 倍额度、成本降九成，我拿 Codex 实测了 4 场硬仗！",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7717966830875017266"
         },
         {
-          "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-          "source": "Hacker News",
-          "url": "https://twitter.com/mark_k/status/2134189805395120497",
-          "original": {
-            "title": "Concerto Biosciences is tapping into the power of microbial communities",
-            "source": "自然学科/AI / 人工智能",
-            "url": "https://news.mit.edu/2026/concerto-biosciences-tapping-into-power-microbial-communities-1218"
-          }
+          "title": "尊界刹车踏板断裂调查结果公布，江汽集团发表声明致歉；Anthropic 扩大对 Claude 安全限制措施；Kimi 首款 Flash 模型曝光",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375659"
+        },
+        {
+          "title": "OpenAI GPT-6.3 Astra 学会汽修了，听声就能修",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1044632.htm"
         }
       ],
       "insufficient": false,
       "tags": [
+        "大模型",
         "AI安全",
-        "数学突破",
-        "模型对齐"
+        "开源模型"
       ]
     },
     {
-      "topic": "清华戴琼海团队论文造假质疑发酵",
-      "category": "科技/AI",
-      "overview": "知乎热榜首位讨论Blacklight对中国工程院院士、清华信息科学技术学院院长戴琼海团队论文的造假质疑。",
-      "why": "涉及顶尖院士团队学术诚信，牵动科研评价体系公信力。",
-      "implication": "若质疑成立将引发对高水平论文审查机制的讨论；目前仅为网络质疑，事实认定现有材料不足，需核验原文。",
-      "next": "关注涉事团队、清华及期刊方面的正式回应与调查结论。",
-      "sources": [
-        {
-          "title": "如何看待 Blacklight 对中国工程院院士、清华信息科学技术学院院长戴琼海团队论文的造假质疑？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2117593105037893837"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "学术诚信",
-        "科研评价"
-      ]
-    },
-    {
-      "topic": "央视曝光韩代物流造假，中通当天成立专项组",
-      "category": "社会/民生",
-      "overview": "央视曝光吴小姐韩代物流造假，随后中通快递当天成立专项组；另有顺丰“误取”相机手机变电源线争议。",
-      "why": "跨境代购物流造假与快递企业内控问题直接触及消费者权益。",
-      "implication": "快递行业信息真实性与验货流程或面临更严审视；具体造假规模与责任划分现有材料不足，需核验原文。",
-      "next": "关注中通专项组调查结果、监管部门是否介入及行业整改措施。",
-      "sources": [
-        {
-          "title": "央视曝光吴小姐韩代物流造假",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%A4%AE%E8%A7%86%E6%9B%9D%E5%85%89%E5%90%B4%E5%B0%8F%E5%A7%90%E9%9F%A9%E4%BB%A3%E7%89%A9%E6%B5%81%E9%80%A0%E5%81%87"
-        },
-        {
-          "title": "央视曝光后 中通快递当天成立专项组",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A4%AE%E8%A7%86%E6%9B%9D%E5%85%89%E5%90%8E+%E4%B8%AD%E9%80%9A%E5%BF%AB%E9%80%92%E5%BD%93%E5%A4%A9%E6%88%90%E7%AB%8B%E4%B8%93%E9%A1%B9%E7%BB%84&sa=fyb_news"
-        },
-        {
-          "title": "言短意长｜相机手机“变”电源线，顺丰一句“误取”难服众",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34746224"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "物流造假",
-        "消费者权益",
-        "快递监管"
-      ]
-    },
-    {
-      "topic": "《复联5：毁灭博士》与星光大赏占据文娱流量",
-      "category": "文娱/体育",
-      "overview": "小罗伯特·唐尼在《复联5》饰演毁灭博士引发中外维基与谷歌趋势热议，星光大赏座位图、内场及红毯造型多平台刷屏。",
-      "why": "头部IP与年度娱乐盛典叠加，构成当日最大众化流量话题。",
-      "implication": "漫威IP仍具强跨市场号召力，内娱盛典营销高度依赖社交平台话题运营；票房与口碑现有材料不足，需核验原文。",
-      "next": "关注《复联5》后续物料与上映表现、星光大赏相关奖项与舆情走向。",
-      "sources": [
-        {
-          "title": "星光大赏座位图",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%98%9F%E5%85%89%E5%A4%A7%E8%B5%8F%E5%BA%A7%E4%BD%8D%E5%9B%BE"
-        },
-        {
-          "title": "星光大赏内场",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%98%9F%E5%85%89%E5%A4%A7%E8%B5%8F%E5%86%85%E5%9C%BA"
-        },
-        {
-          "title": "如何评价小罗伯特·唐尼在《复仇者联盟 5》中饰演的毁灭博士？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2116521570369921858"
-        },
-        {
-          "title": "谭松韵刘学义亮相星光大赏红毯，鱼尾裙摆成第三者，离婚夫妇的调侃笑翻了网友",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LEK0KUQD0517RTVV.html"
-        },
-        {
-          "title": "復仇者聯盟：末日崛起",
-          "source": "中文维基百科热读",
-          "url": "https://zh.wikipedia.org/wiki/%E5%BE%A9%E4%BB%87%E8%80%85%E8%81%AF%E7%9B%9F%EF%BC%9A%E6%9C%AB%E6%97%A5%E5%B4%9B%E8%B5%B7"
-        },
-        {
-          "title": "Avengers: Doomsday",
-          "source": "英文维基百科热读",
-          "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
-          "original": {
-            "title": "'Avengers: Doomsday' Hides a Dark Marvel Comics Clue About the Fantastic Four",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.polygon.com/avengers-doomsday-fantastic-four-malice-explained/"
-          }
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "漫威",
-        "娱乐盛典",
-        "IP热度"
-      ]
-    },
-    {
-      "topic": "尊界“刹车门”调查结果公布，江汽致歉",
+      "topic": "尊界刹车踏板断裂调查结果公布，江汽集团致歉",
       "category": "财经/市场",
-      "overview": "尊界刹车踏板断裂调查结果公布，江汽集团发表声明致歉，懂车帝测试负责人回应“唉”，网友称“沉冤得雪”。",
-      "why": "涉及智能电动车安全争议与第三方测评公信力，是汽车行业舆情样本。",
-      "implication": "车企与测评机构的责任边界再受讨论，可能影响品牌信任；具体技术结论现有材料不足，需核验原文。",
-      "next": "关注江汽后续整改、涉事车型销量与监管是否介入。",
+      "overview": "尊界“刹车门”调查结果发布，江汽集团发表声明致歉，懂车帝测试负责人回应“唉”，网友留言“沉冤得雪”。",
+      "why": "涉及智能电动车关键安全部件与第三方测试公信力，直接影响品牌信任与行业测试规范。",
+      "implication": "调查结论可能缓解对测试方与车企的部分质疑，但责任划分与产品改进方案现有材料不足，需核验原文。",
+      "next": "关注江汽集团的整改措施、涉事车型是否召回，以及第三方测试机构的标准调整。",
       "sources": [
         {
           "title": "尊界“刹车门”水落石出，懂车帝：“唉”",
@@ -299,116 +187,245 @@
       "insufficient": false,
       "tags": [
         "智能汽车",
-        "安全争议",
-        "第三方测评"
+        "刹车安全",
+        "调查结论"
       ]
     },
     {
-      "topic": "上海出租汽车新规施行，网约车进入清退整改",
+      "topic": "寒潮南下：0℃线直抵南岭，全国大部进入雨雪稀少模式",
       "category": "社会/民生",
-      "overview": "新版《上海市出租汽车条例》12月20日施行，首次将巡游车与网约车纳入同一法规，上海网约车进入清退整改阶段，司机反映双证齐全后收入与租金同步上涨。",
-      "why": "一线城市出行监管一体化，直接影响网约车司机与平台生态。",
-      "implication": "合规成本上升可能推动行业集中度提高；运力与价格影响现有材料不足，需核验原文。",
-      "next": "关注清退规模、司机收入变化及管理部门运力回应。",
+      "overview": "“冷到超级加被”，0℃线直抵南岭；气温低迷，全国大部进入雨雪稀少模式，多地协同保畅保供护民生。",
+      "why": "大范围低温影响交通、能源保供与居民健康，是冬季民生保障的重点。",
+      "implication": "需关注供暖供电压力与道路结冰风险；具体影响范围与保供措施现有材料不足，需核验原文。",
+      "next": "关注气象部门后续预警、能源保供与交通管制信息。",
       "sources": [
         {
-          "title": "上海网约车司机：双证齐全收入涨了，租金也涨了，这账怎么算？",
+          "title": "冷到超级加“被”！0℃线直抵南岭",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%86%B7%E5%88%B0%E8%B6%85%E7%BA%A7%E5%8A%A0%E2%80%9C%E8%A2%AB%E2%80%9D%EF%BC%810%E2%84%83%E7%BA%BF%E7%9B%B4%E6%8A%B5%E5%8D%97%E5%B2%AD&sa=fyb_news"
+        },
+        {
+          "title": "新华视点｜闻寒而动 多地协同保畅保供护民生",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261220A0A4EB00"
+        },
+        {
+          "title": "气温低迷 全国大部进入雨雪稀少模式",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261220V0CPCL00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "寒潮",
+        "能源保供",
+        "民生"
+      ]
+    },
+    {
+      "topic": "87版《红楼梦》晴雯扮演者安雯去世，终年58岁",
+      "category": "文娱/体育",
+      "overview": "87版《红楼梦》中晴雯的扮演者安雯去世，终年58岁，京剧圈人士发文哀思；其生前最后一条微博被披露。",
+      "why": "经典影视角色扮演者离世引发集体记忆与公众悼念，属高关注度文娱事件。",
+      "implication": "引发对经典剧集演员群体的关注与怀旧讨论；死因等细节现有材料不足，需核验原文。",
+      "next": "关注家属与相关机构的后续说明及公众悼念活动。",
+      "sources": [
+        {
+          "title": "87版红楼梦晴雯饰演者安雯去世",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=87%E7%89%88%E7%BA%A2%E6%A5%BC%E6%A2%A6%E6%99%B4%E9%9B%AF%E9%A5%B0%E6%BC%94%E8%80%85%E5%AE%89%E9%9B%AF%E5%8E%BB%E4%B8%96&sa=fyb_news",
+          "original": {
+            "title": "87版《红楼梦》晴雯扮演者安雯去世，终年58岁 - ThePaper.cn",
+            "source": "社会学科/民生 / 热点",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5ZMjhLemVCWkxVTlhCNWczYlAwNE5lZndDLXBJUzVNUGNtczBEMUZXX24tMUdLXzdtOHloOVRQNjZwbkUxZWdUOENYa1BVYTJOTldEY01RM2gwUTZaRjJ1Ug?oc=5"
+          }
+        },
+        {
+          "title": "87版红楼梦晴雯扮演者安雯去世",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=87%E7%89%88%E7%BA%A2%E6%A5%BC%E6%A2%A6%E6%99%B4%E9%9B%AF%E6%89%AE%E6%BC%94%E8%80%85%E5%AE%89%E9%9B%AF%E5%8E%BB%E4%B8%96&rankType=1",
+          "original": {
+            "title": "87版《红楼梦》晴雯扮演者安雯去世，终年58岁 - ThePaper.cn",
+            "source": "社会学科/民生 / 热点",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5ZMjhLemVCWkxVTlhCNWczYlAwNE5lZndDLXBJUzVNUGNtczBEMUZXX24tMUdLXzdtOHloOVRQNjZwbkUxZWdUOENYa1BVYTJOTldEY01RM2gwUTZaRjJ1Ug?oc=5"
+          }
+        },
+        {
+          "title": "87版《红楼梦》晴雯演员安雯去世 生前最后一条微博披露",
           "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LEK0961L055616YL.html"
-        },
-        {
-          "title": "《上海市出租汽车条例》12月20日起施行，上海网约车进入清退整改阶段。",
-          "source": "虎扑热帖",
-          "url": "https://bbs.hupu.com/644787865.html"
-        },
-        {
-          "title": "上海出租汽车新规实施首日：司机算新账，管理部门回应运力。 2026年12月20日，新版《上海市出租汽车条例》（以下简称新《条例》）正式施行。新《条例》最大的变化，就是把巡游出租车与网约车第一次被装进同一部法规，合称“出租汽车”，纳入一体化管",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1306540.html",
+          "url": "https://www.163.com/dy/article/LEKMPIM2051492LM.html",
           "original": {
-            "title": "【世界进行时】2026年12月18日",
-            "source": "社会学科/国际冲突 / 地缘 / 国防",
-            "url": "https://news.un.org/feed/view/zh/story/2026/12/1143388"
+            "title": "87版《红楼梦》晴雯扮演者安雯去世，终年58岁 - ThePaper.cn",
+            "source": "社会学科/民生 / 热点",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5ZMjhLemVCWkxVTlhCNWczYlAwNE5lZndDLXBJUzVNUGNtczBEMUZXX24tMUdLXzdtOHloOVRQNjZwbkUxZWdUOENYa1BVYTJOTldEY01RM2gwUTZaRjJ1Ug?oc=5"
+          }
+        },
+        {
+          "title": "演员安雯去世，终年58岁；曾在87版《红楼梦》中饰演晴雯。 12月20日，北京青年报记者获悉，87版《红楼梦》中晴雯的扮演者安雯去世，终年58岁。安雯是京剧演员出身，一些京剧圈的人士通过微信朋友圈表达了哀思。 安雯，原名张静林，也有称张静琳",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1306581.html",
+          "original": {
+            "title": "87版《红楼梦》晴雯扮演者安雯去世，终年58岁 - ThePaper.cn",
+            "source": "社会学科/民生 / 热点",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5ZMjhLemVCWkxVTlhCNWczYlAwNE5lZndDLXBJUzVNUGNtczBEMUZXX24tMUdLXzdtOHloOVRQNjZwbkUxZWdUOENYa1BVYTJOTldEY01RM2gwUTZaRjJ1Ug?oc=5"
           }
         }
       ],
       "insufficient": false,
       "tags": [
-        "网约车",
-        "地方立法",
-        "出行监管"
+        "红楼梦",
+        "演员去世",
+        "怀旧"
       ]
     },
     {
-      "topic": "美国国防授权法案未获参议院通过，日本增加防卫开支",
+      "topic": "特朗普夫人发G20合影，高市早苗只露头发引热议",
       "category": "国际/时政",
-      "overview": "美媒报道规模1.15万亿美元的国防授权法案在参议院程序性投票未通过；日本修订安保三文件、批准大幅增加防卫开支，中国军事专家称其谋求先发制人打击能力。",
-      "why": "美日军费与安保政策变动牵动亚太安全格局。",
-      "implication": "美方预算僵局或延后军备项目，日方扩军引发周边关注；具体条款与影响现有材料不足，需核验原文。",
-      "next": "关注参议院后续表决、日本安保文件细则及中方回应。",
+      "overview": "梅拉尼娅发布G20合影，画面中高市早苗只露出头发，相关话题在微博与百度热搜同步发酵。",
+      "why": "涉及G20场合的领导人形象与外交礼仪细节，易被放大解读。",
+      "implication": "属外交场合的舆论花絮，是否反映实质外交信号现有材料不足，需核验原文。",
+      "next": "关注日方或相关方的回应及后续G20相关报道。",
       "sources": [
         {
-          "title": "美媒：美国国防授权法案未在参议院通过。 据美国媒体12月20日报道，美国国会参议院就规模达1.15万亿美元的国防授权法案进行程序性投票，法案未在参议院获得通过。据美国《国会山》日报报道，该法案需在参议院获得60票支持方可通过。20日产生的投",
+          "title": "特朗普夫人发G20合影高市只露头发",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%89%B9%E6%9C%97%E6%99%AE%E5%A4%AB%E4%BA%BA%E5%8F%91G20%E5%90%88%E5%BD%B1%E9%AB%98%E5%B8%82%E5%8F%AA%E9%9C%B2%E5%A4%B4%E5%8F%91"
+        },
+        {
+          "title": "梅拉尼娅发G20合影高市早苗只露头发",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%A2%85%E6%8B%89%E5%B0%BC%E5%A8%85%E5%8F%91G20%E5%90%88%E5%BD%B1%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E5%8F%AA%E9%9C%B2%E5%A4%B4%E5%8F%91&sa=fyb_news"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "G20",
+        "外交礼仪",
+        "舆论"
+      ]
+    },
+    {
+      "topic": "Blacklight质疑清华戴琼海团队论文造假",
+      "category": "科技/AI",
+      "overview": "知乎热榜讨论Blacklight对中国工程院院士、清华信息科学技术学院院长戴琼海团队论文的造假质疑。",
+      "why": "涉及顶尖科研团队与学术诚信，若属实将影响机构声誉与相关领域研究可信度。",
+      "implication": "学术争议尚处质疑阶段，结论未定；具体质疑内容与团队回应现有材料不足，需核验原文。",
+      "next": "关注涉事团队、清华及期刊方面的正式回应与调查进展。",
+      "sources": [
+        {
+          "title": "如何看待 Blacklight 对中国工程院院士、清华信息科学技术学院院长戴琼海团队论文的造假质疑？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117593105037893837"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "学术诚信",
+        "论文质疑",
+        "科研"
+      ]
+    },
+    {
+      "topic": "微软CEO纳德拉警告AI制造网络安全威胁速度快于修复速度",
+      "category": "科技/AI",
+      "overview": "纳德拉称AI制造网络安全威胁的速度快于威胁得到修复的速度，一条简单消息即可释放持续攻击者，能力过去只有国家级行为体才具备；同期有报道称AI 48小时挖出百个0-day。",
+      "why": "AI降低攻击门槛，网络安全攻防失衡风险上升，影响企业与关键基础设施。",
+      "implication": "安全防护与AI治理需求上升；具体攻击案例与影响范围现有材料不足，需核验原文。",
+      "next": "关注微软等厂商的安全应对措施与相关监管政策。",
+      "sources": [
+        {
+          "title": "微软CEO纳德拉：人工智能制造网络安全威胁的速度快于这些威胁得到修复的速度。现在有人只需向人工智能代理发送一条简单消息，就能释放出一个持续攻击者，其能力过去只有国家级行为体才具备。",
           "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1306542.html",
+          "url": "https://www.huxiu.com/moment/1306582.html"
+        },
+        {
+          "title": "AI 48小时挖出百个0-day：模型Pickle投毒与防御实战",
+          "source": "CSDN博客",
+          "url": "https://blog.csdn.net/qq_46987323/article/details/172747799"
+        },
+        {
+          "title": "Alerts of the day: Google's Gemini Titanium finds 100 zero-days in 48 hours",
+          "source": "Reddit 讨论 · HN 收录",
+          "url": "https://www.reddit.com/r/ArtificialInteligence/comments/1ymi8ru/",
           "original": {
-            "title": "美媒：美国国防授权法案未在参议院通过 - 新华网",
-            "source": "社会学科/时政 / 要闻",
-            "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBUdWp3bFRvdG5MZVQ4WHQtalR4RVhYczk0bTdNX3AxQkVFa25MTVRfWjdVRkNRakt2TWVMV3gyazEyc1VLM3pYSmRMRGI0VEJ5eWdyMzJZT3JmeHM2ZTVPdmxfamhLWXBLbzh3RnJCQmpIQ05aWEI1RW9rWEhIUXM?oc=5"
+            "title": "Comprehensive phytochemical profiling and bioactivities of Delphinium vestitum: An unexplored high-altitude Himalayan he",
+            "source": "自然学科/生物 / 生命科学",
+            "url": "https://www.nature.com/articles/s41598-026-68173-7"
           }
         }
       ],
       "insufficient": false,
       "tags": [
-        "国防预算",
-        "亚太安全",
-        "日本安保"
+        "网络安全",
+        "AI风险",
+        "0-day"
       ]
     },
     {
-      "topic": "DeepSeek V4.1 Flash与3FS引发技术社区热议",
+      "topic": "北京人形中试验证平台实现“机器人造机器人”",
       "category": "科技/AI",
-      "overview": "DeepSeek 3FS与DeepSeek-V4.1-Flash-1214在知乎、Hugging Face模型趋势与Hacker News同时走热，官方点名DeepSeek Harness插件，另有缓存保留72小时的技术解释。",
-      "why": "国产大模型在开源社区与工程落地层面持续获得高关注度。",
-      "implication": "开源模型竞争加剧，推理成本与缓存策略成为差异化焦点；性能评测现有材料不足，需核验原文。",
-      "next": "关注第三方基准测试、企业落地案例与后续版本发布。",
+      "overview": "北京人形机器人创新中心CTO表示，该平台目前已能由机器人制造机器人；同期地平线公布物理AI技术进展。",
+      "why": "人形机器人从演示走向制造环节，是产业化能力的关键验证。",
+      "implication": "若规模化落地，可能改变制造业人力结构与成本；产能与良率数据现有材料不足，需核验原文。",
+      "next": "关注平台量产能力、合作企业与应用场景落地情况。",
       "sources": [
         {
-          "title": "DeepSeek 3FS 出来了，大伙咋评价？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2117401071240990943"
+          "title": "北京人形中试验证平台实现“机器人造机器人”。 12月19日，在2026北京人形全球生态伙伴大会上，北京人形机器人创新中心有限公司CTO唐剑表示，该平台目前已能由机器人制造机器人。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1306573.html",
+          "original": {
+            "title": "北京人形中试验证平台已实现“机器人造机器人” - 新华网",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9nTEtva09QWl9jN0dQa2hTeUFLQ1hlRld2SExSS3dOVllBOEJMd05kbXVwUkRCV2JvU1VCdkxSMVF3cmlQeFhaeEdZelNpRlJnSzdHRDhBWUtrbUNLWUlycGJiRzlUUTQtU1cySzc0dDFVZFptQVF5enZWWm8wQQ?oc=5"
+          }
         },
         {
-          "title": "DeepSeek为什么缓存保留72小时？梁文锋：打工人也要过周末",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4120028047153027"
-        },
-        {
-          "title": "官方点名，DeepSeek Harness 的 4 个神级插件。",
-          "source": "掘金文章榜",
-          "url": "https://juejin.cn/post/7707231949409026058"
-        },
-        {
-          "title": "DeepSeek-v4.1-Flash-1214",
-          "source": "Reddit 讨论 · HN 收录",
-          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/"
-        },
-        {
-          "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "source": "Hugging Face 模型趋势",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+          "title": "地平线公布最新技术进展 携手产业伙伴共赴物理AI...",
+          "source": "数字尾巴",
+          "url": "https://www.dgtle.com/article/1554925"
         }
       ],
       "insufficient": false,
       "tags": [
-        "大模型",
-        "开源生态",
-        "推理成本"
+        "人形机器人",
+        "智能制造",
+        "物理AI"
+      ]
+    },
+    {
+      "topic": "我国能源家底更加殷实，南水北调东线北延应急供水启动年度调水",
+      "category": "社会/民生",
+      "overview": "热搜显示我国能源家底更加殷实；新华社消息称南水北调东线北延应急供水工程启动年度调水，中越启用陆路口岸货运新通道。",
+      "why": "能源与水资源保障是经济运行与民生的基础支撑。",
+      "implication": "反映基础保障能力建设持续推进；具体数据与工程规模现有材料不足，需核验原文。",
+      "next": "关注能源保供数据发布与调水工程进展。",
+      "sources": [
+        {
+          "title": "我国能源家底更加殷实",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E6%88%91%E5%9B%BD%E8%83%BD%E6%BA%90%E5%AE%B6%E5%BA%95%E6%9B%B4%E5%8A%A0%E6%AE%B7%E5%AE%9E"
+        },
+        {
+          "title": "新华社消息｜南水北调东线北延应急供水工程启动年度调水",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261220A0D19K00"
+        },
+        {
+          "title": "中越启用陆路口岸货运新通道",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261220A0C2OU00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "能源保障",
+        "水资源",
+        "基础设施"
       ]
     }
   ],
-  "date": "2026-12-20",
-  "updatedAt": "2026-12-20T10:19:14.083Z",
-  "fingerprint": "314c22bcdce60585",
+  "date": "2026-12-21",
+  "updatedAt": "2026-12-20T16:18:02.301Z",
+  "fingerprint": "1a2727a7538413e2",
   "stale": false
 }
