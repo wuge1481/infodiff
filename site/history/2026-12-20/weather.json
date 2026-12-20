@@ -1,0 +1,161 @@
+{
+  "cities": [
+    {
+      "name": "珠海",
+      "current": {
+        "temp": 12,
+        "apparent": 8,
+        "humidity": 64,
+        "wind": 18,
+        "code": 0,
+        "text": "晴",
+        "icon": "☀️"
+      },
+      "daily": [
+        {
+          "date": "2026-12-20",
+          "code": 81,
+          "text": "阵雨",
+          "icon": "🌦️",
+          "tmax": 14,
+          "tmin": 8,
+          "precipProb": 90
+        },
+        {
+          "date": "2026-12-21",
+          "code": 1,
+          "text": "大部晴",
+          "icon": "🌤️",
+          "tmax": 14,
+          "tmin": 6,
+          "precipProb": 0
+        },
+        {
+          "date": "2026-12-22",
+          "code": 3,
+          "text": "阴",
+          "icon": "☁️",
+          "tmax": 18,
+          "tmin": 13,
+          "precipProb": 2
+        },
+        {
+          "date": "2026-12-23",
+          "code": 3,
+          "text": "阴",
+          "icon": "☁️",
+          "tmax": 23,
+          "tmin": 17,
+          "precipProb": 8
+        },
+        {
+          "date": "2026-12-24",
+          "code": 3,
+          "text": "阴",
+          "icon": "☁️",
+          "tmax": 22,
+          "tmin": 17,
+          "precipProb": 8
+        },
+        {
+          "date": "2026-12-25",
+          "code": 3,
+          "text": "阴",
+          "icon": "☁️",
+          "tmax": 21,
+          "tmin": 13,
+          "precipProb": 12
+        },
+        {
+          "date": "2026-12-26",
+          "code": 3,
+          "text": "阴",
+          "icon": "☁️",
+          "tmax": 16,
+          "tmin": 10,
+          "precipProb": 2
+        }
+      ],
+      "stale": false
+    },
+    {
+      "name": "澳门",
+      "current": {
+        "temp": 12,
+        "apparent": 8,
+        "humidity": 63,
+        "wind": 19,
+        "code": 0,
+        "text": "晴",
+        "icon": "☀️"
+      },
+      "daily": [
+        {
+          "date": "2026-12-20",
+          "code": 81,
+          "text": "阵雨",
+          "icon": "🌦️",
+          "tmax": 14,
+          "tmin": 8,
+          "precipProb": 90
+        },
+        {
+          "date": "2026-12-21",
+          "code": 1,
+          "text": "大部晴",
+          "icon": "🌤️",
+          "tmax": 14,
+          "tmin": 6,
+          "precipProb": 0
+        },
+        {
+          "date": "2026-12-22",
+          "code": 3,
+          "text": "阴",
+          "icon": "☁️",
+          "tmax": 18,
+          "tmin": 12,
+          "precipProb": 2
+        },
+        {
+          "date": "2026-12-23",
+          "code": 3,
+          "text": "阴",
+          "icon": "☁️",
+          "tmax": 22,
+          "tmin": 16,
+          "precipProb": 8
+        },
+        {
+          "date": "2026-12-24",
+          "code": 3,
+          "text": "阴",
+          "icon": "☁️",
+          "tmax": 22,
+          "tmin": 17,
+          "precipProb": 8
+        },
+        {
+          "date": "2026-12-25",
+          "code": 3,
+          "text": "阴",
+          "icon": "☁️",
+          "tmax": 21,
+          "tmin": 13,
+          "precipProb": 12
+        },
+        {
+          "date": "2026-12-26",
+          "code": 3,
+          "text": "阴",
+          "icon": "☁️",
+          "tmax": 15,
+          "tmin": 10,
+          "precipProb": 2
+        }
+      ],
+      "stale": false
+    }
+  ],
+  "updatedAt": "2026-12-20T10:18:41.567Z"
+}
