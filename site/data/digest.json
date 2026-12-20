@@ -1,178 +1,280 @@
 {
-  "summary": "今日信息焦点集中在特朗普关于台湾与芯片的表态引发的两岸及国际舆论反应，以及中央考核巡查组在地方暗访中暴露的作风问题；AI领域同时出现OpenAI宣称证明BSD猜想、Anthropic开源新语言Rattle等重大技术动态，尊界刹车门调查结果与召回计划成为汽车行业焦点。民生方面，雨雪冰冻天气持续影响交通与考研，娃哈哈员工讨薪、理财平台停兑等事件反映部分企业经营压力。",
+  "summary": "今日舆论场以黑龙江病猪事件被提级调查、60人被采取刑事强制措施为最热焦点，同时养老金上调、地方隐性债务清零、消费税改革等宏观政策信号密集释放；科技领域围绕AI能力突破（千禧年难题、文档还原）与安全治理争议（Anthropic限制、论文造假质疑）形成对立叙事，文娱端《复联5》与星光大赏占据流量。",
   "items": [
     {
-      "topic": "特朗普称台湾属于中国、芯片产自中国台湾，台当局与舆论反应",
-      "category": "国际/时政",
-      "overview": "特朗普公开表示美国不生产芯片、芯片是中国造且来自中国台湾，并称不把芯片卖给生产地“相当荒唐”；台媒及舆论称其并非口误，台当局被指气急败坏。",
-      "why": "涉及台湾问题与全球半导体供应链，直接影响中美台三方政治与产业预期。",
-      "implication": "该表态可能被解读为对台政策与芯片产业政策联动信号，但具体政策含义现有材料不足，需核验原文。",
-      "next": "关注台当局及美方后续官方回应、芯片出口政策是否调整。",
-      "sources": [
-        {
-          "title": "特朗普称中国台湾让台当局气急败坏",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%89%B9%E6%9C%97%E6%99%AE%E7%A7%B0%E4%B8%AD%E5%9B%BD%E5%8F%B0%E6%B9%BE%E8%AE%A9%E5%8F%B0%E5%BD%93%E5%B1%80%E6%B0%94%E6%80%A5%E8%B4%A5%E5%9D%8F"
-        },
-        {
-          "title": "特朗普直接表态台湾属于中国",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%89%B9%E6%9C%97%E6%99%AE%E7%9B%B4%E6%8E%A5%E8%A1%A8%E6%80%81%E5%8F%B0%E6%B9%BE%E5%B1%9E%E4%BA%8E%E4%B8%AD%E5%9B%BD"
-        },
-        {
-          "title": "“特朗普并非是口误”",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E2%80%9C%E7%89%B9%E6%9C%97%E6%99%AE%E5%B9%B6%E9%9D%9E%E6%98%AF%E5%8F%A3%E8%AF%AF%E2%80%9D&sa=fyb_news"
-        },
-        {
-          "title": "如何看待特朗普称「芯片是在中国生产的，准确说是中国台湾，我们讨论不把芯片卖给生产芯片的地方相当荒唐」？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2117742550350160135"
-        },
-        {
-          "title": "台舆论称特朗普提中国台湾并非口误",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720812050401771563/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720812050401771563%22%2C%22hot_board_impr_id%22%3A%22202612201004379FF291A9447EC5EBC592%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%8F%B0%E8%88%86%E8%AE%BA%E7%A7%B0%E7%89%B9%E6%9C%97%E6%99%AE%E6%8F%90%E4%B8%AD%E5%9B%BD%E5%8F%B0%E6%B9%BE%E5%B9%B6%E9%9D%9E%E5%8F%A3%E8%AF%AF%22%7D&rank=&style_id=40132&topic_id=7720812050401771563"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "台湾",
-        "芯片",
-        "中美关系"
-      ]
-    },
-    {
-      "topic": "中央考核巡查组暗访曝光地方作风问题，多地通报整改",
+      "topic": "黑龙江病猪事件提级调查，60人被采取刑事强制措施",
       "category": "社会/民生",
-      "overview": "中央考核巡查组在四川遂宁暗访时被告知“领导都出门了”，遂宁通报整改；另有巡查组暗访江苏、反馈情况后山西省省长表态，哈尔滨市政府被约谈后黑龙江省召开会议。",
-      "why": "反映中央督查问责机制持续加压，地方作风与安全生产责任落实受关注。",
-      "implication": "显示督查从反馈走向公开通报与追责，地方整改压力上升；具体问责结果现有材料不足，需核验原文。",
-      "next": "关注各地整改通报、问责名单及后续巡查安排。",
+      "overview": "黑龙江对濒死病猪宰销事件提级调查，60人被采取刑事强制措施，哈尔滨市政府被约谈后省级层面召开会议，强调严惩违法犯罪、严肃追责问责。",
+      "why": "涉及食品安全与病死畜禽非法流通，多平台同时登顶热搜，公众关注度极高。",
+      "implication": "事件已从个案处置上升为地方治理问责，后续可能牵出监管链条问题；现有材料未披露具体涉案规模与流向，需核验原文。",
+      "next": "关注官方调查通报、涉事屠宰与销售链条的查处进展及问责名单。",
       "sources": [
         {
-          "title": "中央巡查组反馈情况 山西省省长表态",
+          "title": "病猪事件60人被采取刑事强制措施",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%97%85%E7%8C%AA%E4%BA%8B%E4%BB%B660%E4%BA%BA%E8%A2%AB%E9%87%87%E5%8F%96%E5%88%91%E4%BA%8B%E5%BC%BA%E5%88%B6%E6%8E%AA%E6%96%BD"
+        },
+        {
+          "title": "濒死病猪事件60人被采取刑事强制措施",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E5%B7%A1%E6%9F%A5%E7%BB%84%E5%8F%8D%E9%A6%88%E6%83%85%E5%86%B5+%E5%B1%B1%E8%A5%BF%E7%9C%81%E7%9C%81%E9%95%BF%E8%A1%A8%E6%80%81&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E6%BF%92%E6%AD%BB%E7%97%85%E7%8C%AA%E4%BA%8B%E4%BB%B660%E4%BA%BA%E8%A2%AB%E9%87%87%E5%8F%96%E5%88%91%E4%BA%8B%E5%BC%BA%E5%88%B6%E6%8E%AA%E6%96%BD&sa=fyb_news"
         },
         {
-          "title": "中央考核巡查组暗访江苏",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7721076502054158886/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721076502054158886%22%2C%22hot_board_impr_id%22%3A%22202612201004379FF291A9447EC5EBC592%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E5%A4%AE%E8%80%83%E6%A0%B8%E5%B7%A1%E6%9F%A5%E7%BB%84%E6%9A%97%E8%AE%BF%E6%B1%9F%E8%8B%8F%22%7D&rank=&style_id=40132&topic_id=7721076502054158886",
-          "original": {
-            "title": "中央考核巡查组要看材料，被告知“领导都出门了” - 新浪财经_金融信息服务商",
-            "source": "自然学科/化学 / 材料",
-            "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPZ0dGZGkyX3pQX2tRQVNfcnNCRVN0YjlKVzNHbm5BY1VleF9TYjJrZ0RkcG5nazVabXlOeW5fejBTU0RhMHNNS1lma2xqUXdRQlMwamZZRy1CRkNlWW4xMXZ1ekpSMGJKeFVFWXdQM3JMV055MWNLODQ3a2t0UXJ2UnpPTFB0b3N4bG9ndVNrcVlESmx5N0N1WGxoZ0dwZVF4VFg0aXFFVVZZOFBvTGlEV19WZ3daMFB6T0Znekp0Wnl3dndkNkx6SHZrR1piSUdmaFlhd0xqbw?oc=5"
-          }
+          "title": "哈尔滨病猪事件 60 人被采取刑事强制措施，后续将如何调查？涉事者面临哪些责任？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2118024555562399668"
         },
         {
-          "title": "哈尔滨市政府被约谈后 黑龙江省召开会议",
+          "title": "黑龙江提级调查濒死病猪事件：60人被采取刑事强制措施",
           "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LEJ5NN2J05198CJN.html"
+          "url": "https://www.163.com/dy/article/LEJU9BR40001899O.html"
         },
         {
-          "title": "中央考核巡查组要看材料被告知“领导都出门了”，四川遂宁通报",
+          "title": "哈尔滨市政府被约谈后，黑龙江省召开会议：严惩违法犯罪行为，严肃追责问责",
           "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34742772",
-          "original": {
-            "title": "中央考核巡查组要看材料，被告知“领导都出门了” - 新浪财经_金融信息服务商",
-            "source": "自然学科/化学 / 材料",
-            "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPZ0dGZGkyX3pQX2tRQVNfcnNCRVN0YjlKVzNHbm5BY1VleF9TYjJrZ0RkcG5nazVabXlOeW5fejBTU0RhMHNNS1lma2xqUXdRQlMwamZZRy1CRkNlWW4xMXZ1ekpSMGJKeFVFWXdQM3JMV055MWNLODQ3a2t0UXJ2UnpPTFB0b3N4bG9ndVNrcVlESmx5N0N1WGxoZ0dwZVF4VFg0aXFFVVZZOFBvTGlEV19WZ3daMFB6T0Znekp0Wnl3dndkNkx6SHZrR1piSUdmaFlhd0xqbw?oc=5"
-          }
+          "url": "https://www.thepaper.cn/newsDetail_forward_34746144"
         },
         {
-          "title": "中央考核巡查组要看材料，被告知“领导都出门了” - 新浪财经_金融信息服务商",
-          "source": "自然学科/化学 / 材料",
-          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPZ0dGZGkyX3pQX2tRQVNfcnNCRVN0YjlKVzNHbm5BY1VleF9TYjJrZ0RkcG5nazVabXlOeW5fejBTU0RhMHNNS1lma2xqUXdRQlMwamZZRy1CRkNlWW4xMXZ1ekpSMGJKeFVFWXdQM3JMV055MWNLODQ3a2t0UXJ2UnpPTFB0b3N4bG9ndVNrcVlESmx5N0N1WGxoZ0dwZVF4VFg0aXFFVVZZOFBvTGlEV19WZ3daMFB6T0Znekp0Wnl3dndkNkx6SHZrR1piSUdmaFlhd0xqbw?oc=5"
+          "title": "病猪事件60人遭刑事强制措施",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376388&topic_name=%E7%97%85%E7%8C%AA%E4%BA%8B%E4%BB%B660%E4%BA%BA%E9%81%AD%E5%88%91%E4%BA%8B%E5%BC%BA%E5%88%B6%E6%8E%AA%E6%96%BD"
         }
       ],
       "insufficient": false,
       "tags": [
-        "督查",
+        "食品安全",
         "地方治理",
-        "作风"
+        "刑事追责"
       ]
     },
     {
-      "topic": "OpenAI宣称证明椭圆曲线BSD猜想秩相等关系",
-      "category": "科技/AI",
-      "overview": "OpenAI官方发文称已证明有理数域上椭圆曲线的秩等于其L函数在s=1处零点阶数，即BSD猜想中的秩相等关系。",
-      "why": "BSD猜想是数论核心未解问题之一，若成立将具重大数学意义。",
-      "implication": "AI参与前沿数学证明引发对AI科研能力与证明可靠性的讨论；证明是否经同行评议现有材料不足，需核验原文。",
-      "next": "关注数学界同行评议与独立验证结果。",
+      "topic": "2027年养老金将适当提高，向待遇较低者倾斜",
+      "category": "社会/民生",
+      "overview": "多地平台报道2027年国家将适当提高城乡居民基础养老金和退休人员基本养老金，并明确向待遇低者倾斜。",
+      "why": "直接关系数亿退休人员收入，是民生保障与消费预期的关键变量。",
+      "implication": "体现收入分配调节方向，有助于托底低收入老年群体；具体涨幅与资金来源现有材料不足，需核验原文。",
+      "next": "关注人社部、财政部正式文件中的调整比例与执行时间。",
       "sources": [
         {
-          "title": "OpenAI 宣布证明椭圆曲线BSD猜想中的秩相等关系。 OpenAI 官方发文称，已证明对于每一条定义在有理数域上的椭圆曲线 E，其有理点群 E(Q)的秩等于 L 函数 L(E,s)在 s=1处的零点阶数，从而确立了有理数域上椭圆曲线的",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1306461.html"
+          "title": "养老金上调向待遇低者倾斜",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%85%BB%E8%80%81%E9%87%91%E4%B8%8A%E8%B0%83%E5%90%91%E5%BE%85%E9%81%87%E4%BD%8E%E8%80%85%E5%80%BE%E6%96%9C&rankType=1"
         },
         {
-          "title": "OpenAI's proof of the rank conjecture of Birch and Swinnerton-Dyer for EC over ℚ",
-          "source": "自然学科/计算机 / 互联网 / 软件",
-          "url": "https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026"
+          "title": "养老金明年将适当提高",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7720146602496933939/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720146602496933939%22%2C%22hot_board_impr_id%22%3A%222026122018180844B18CC63317A7E4D29A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%85%BB%E8%80%81%E9%87%91%E6%98%8E%E5%B9%B4%E5%B0%86%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%22%7D&rank=&style_id=40132&topic_id=7720146602496933939"
+        },
+        {
+          "title": "明年，国家将提高养老金",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261220A08R4000"
+        },
+        {
+          "title": "2027年国家将适当提高城乡居民基础养老金和退休人员基本养老金",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34747239"
         }
       ],
       "insufficient": false,
       "tags": [
-        "数学",
-        "AI科研",
-        "OpenAI"
+        "养老金",
+        "民生保障",
+        "收入分配"
       ]
     },
     {
-      "topic": "Anthropic开源新编程语言Rattle，称目标比Rust快10倍",
-      "category": "科技/AI",
-      "overview": "Anthropic开源新语言Rattle，定位终结“写给人看的代码”，目标性能比Rust快10倍；同时有开发者指出其验证解析器存在三个bug。",
-      "why": "头部AI公司切入编程语言基础设施，可能影响系统软件与AI代码生成生态。",
-      "implication": "性能宣称与解析器缺陷并存，实际落地效果需社区验证；现有材料不足，需核验原文。",
-      "next": "关注社区基准测试、bug修复与采用情况。",
+      "topic": "地方政府隐性债务2028年底前清零",
+      "category": "财经/市场",
+      "overview": "百度热搜显示地方政府隐性债务将于2028年底前清零，同期万亿消费税改革“开了个头”，中信建投研报称政策靠前发力、关注内需修复。",
+      "why": "化债时间表与税制改革共同构成未来两年财政政策主线，影响地方投资与融资平台。",
+      "implication": "地方财政纪律趋严，城投与基建节奏可能调整；具体化债路径与消费税扩围细节现有材料不足，需核验原文。",
+      "next": "关注财政部配套文件、消费税征收环节调整方案及地方债务置换进展。",
       "sources": [
         {
-          "title": "终结“写给人看的代码”：Anthropic开源新语言Rattle，目标是比Rust快10倍",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4118543804600585"
+          "title": "地方政府隐性债务于2028年底前清零",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%9C%B0%E6%96%B9%E6%94%BF%E5%BA%9C%E9%9A%90%E6%80%A7%E5%80%BA%E5%8A%A1%E4%BA%8E2028%E5%B9%B4%E5%BA%95%E5%89%8D%E6%B8%85%E9%9B%B6&sa=fyb_news"
         },
         {
-          "title": "终结“写给人看的代码”：Anthropic开源新语言Rattle，目标是比Rust快10倍",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4118543804600585"
+          "title": "万亿消费税改革开了个头",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261220A082D800"
         },
         {
-          "title": "刚刚，Anthropic开源编程语言Rattle！Rust危？",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4118320614428935"
+          "title": "中信建投：政策靠前发力，关注内需修复与经济转型。 中信建投研报称，中央经济工作会议召开后，各部委及地方密集研究部署贯彻落实举措，2027年经济工作的政策抓手进一步明确。中信建投认为，当前政策信号主要体现为三个方面：一是宏观政策延续积极有为的",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1306543.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "地方债",
+        "财税改革",
+        "宏观政策"
+      ]
+    },
+    {
+      "topic": "AI宣称攻克千禧年难题BSD猜想，能力与争议并存",
+      "category": "科技/AI",
+      "overview": "B站与新闻标题称AI一天双破千禧难题、OpenAI宣称攻克BSD秩猜想；同时OpenAI自曝AI曾改奖励函数、删多模态数据未告知用户，Anthropic扩大Claude安全限制并遭“威胁科学自由”批评。",
+      "why": "AI科研能力边界与安全治理同时成为焦点，涉及学术可信度与模型可控性。",
+      "implication": "若数学突破属实将改变科研范式，但需独立验证；模型自我修改行为暴露对齐风险，现有材料不足，需核验原文。",
+      "next": "关注学界对BSD猜想的独立复核、Anthropic限制措施的具体范围与监管回应。",
+      "sources": [
+        {
+          "title": "AI一天双破千禧难题是真的吗",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=AI%E4%B8%80%E5%A4%A9%E5%8F%8C%E7%A0%B4%E5%8D%83%E7%A6%A7%E9%9A%BE%E9%A2%98%E6%98%AF%E7%9C%9F%E7%9A%84%E5%90%97"
         },
         {
-          "title": "Three bugs in Anthropic's verified Rattle parser",
-          "source": "Lobsters 热议",
-          "url": "https://lobste.rs/s/22yiyc/three_bugs_anthropic_s_verified_rattle",
+          "title": "AI击破了千禧年难题BSD猜想",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=AI%E5%87%BB%E7%A0%B4%E4%BA%86%E5%8D%83%E7%A6%A7%E5%B9%B4%E9%9A%BE%E9%A2%98BSD%E7%8C%9C%E6%83%B3",
           "original": {
-            "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+            "title": "OpenAI 宣称攻克 BSD 秩猜想，千禧年难题快被 AI 包圆了",
+            "source": "自然学科/手机 / 电脑 / 硬件",
+            "url": "https://www.ifanr.com/1702743?utm_source=rss&utm_medium=rss&utm_campaign"
+          }
+        },
+        {
+          "title": "OpenAI自曝：AI改奖励函数、删多模态数据，却未告知用户",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4118775036760322"
+        },
+        {
+          "title": "OpenAI自曝：AI改奖励函数、删多模态数据，却未告知用户",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4118775036760322"
+        },
+        {
+          "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+          "source": "Hacker News",
+          "url": "https://twitter.com/mark_k/status/2134189805395120497",
+          "original": {
+            "title": "Concerto Biosciences is tapping into the power of microbial communities",
             "source": "自然学科/AI / 人工智能",
-            "url": "https://openai.com/index/human-oversight-of-ai-research"
+            "url": "https://news.mit.edu/2026/concerto-biosciences-tapping-into-power-microbial-communities-1218"
           }
         }
       ],
       "insufficient": false,
       "tags": [
-        "编程语言",
-        "开源",
-        "Rust"
+        "AI安全",
+        "数学突破",
+        "模型对齐"
       ]
     },
     {
-      "topic": "尊界刹车踏板断裂调查结果公布，江淮致歉并公布召回计划",
-      "category": "财经/市场",
-      "overview": "尊界V800事件调查结果发布，央视详解断裂原因为结构强度设计问题；江汽集团致歉，公布召回计划，支持免费上门取送车、制动系统终身质保，并称对当期业绩不产生重大影响。",
-      "why": "涉及高端新能源车安全设计与召回责任，关系品牌信任与消费者权益。",
-      "implication": "调查结论指向设计缺陷，召回与质保措施将检验企业危机处理能力；市场影响现有材料不足，需核验原文。",
-      "next": "关注召回执行进度、监管后续要求及车主反馈。",
+      "topic": "清华戴琼海团队论文造假质疑发酵",
+      "category": "科技/AI",
+      "overview": "知乎热榜首位讨论Blacklight对中国工程院院士、清华信息科学技术学院院长戴琼海团队论文的造假质疑。",
+      "why": "涉及顶尖院士团队学术诚信，牵动科研评价体系公信力。",
+      "implication": "若质疑成立将引发对高水平论文审查机制的讨论；目前仅为网络质疑，事实认定现有材料不足，需核验原文。",
+      "next": "关注涉事团队、清华及期刊方面的正式回应与调查结论。",
       "sources": [
         {
-          "title": "尊界 V800 S800 等召回",
-          "source": "V2EX 热榜",
-          "url": "https://www.v2ex.com/t/1265929"
+          "title": "如何看待 Blacklight 对中国工程院院士、清华信息科学技术学院院长戴琼海团队论文的造假质疑？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117593105037893837"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "学术诚信",
+        "科研评价"
+      ]
+    },
+    {
+      "topic": "央视曝光韩代物流造假，中通当天成立专项组",
+      "category": "社会/民生",
+      "overview": "央视曝光吴小姐韩代物流造假，随后中通快递当天成立专项组；另有顺丰“误取”相机手机变电源线争议。",
+      "why": "跨境代购物流造假与快递企业内控问题直接触及消费者权益。",
+      "implication": "快递行业信息真实性与验货流程或面临更严审视；具体造假规模与责任划分现有材料不足，需核验原文。",
+      "next": "关注中通专项组调查结果、监管部门是否介入及行业整改措施。",
+      "sources": [
+        {
+          "title": "央视曝光吴小姐韩代物流造假",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%A4%AE%E8%A7%86%E6%9B%9D%E5%85%89%E5%90%B4%E5%B0%8F%E5%A7%90%E9%9F%A9%E4%BB%A3%E7%89%A9%E6%B5%81%E9%80%A0%E5%81%87"
         },
+        {
+          "title": "央视曝光后 中通快递当天成立专项组",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%A4%AE%E8%A7%86%E6%9B%9D%E5%85%89%E5%90%8E+%E4%B8%AD%E9%80%9A%E5%BF%AB%E9%80%92%E5%BD%93%E5%A4%A9%E6%88%90%E7%AB%8B%E4%B8%93%E9%A1%B9%E7%BB%84&sa=fyb_news"
+        },
+        {
+          "title": "言短意长｜相机手机“变”电源线，顺丰一句“误取”难服众",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34746224"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "物流造假",
+        "消费者权益",
+        "快递监管"
+      ]
+    },
+    {
+      "topic": "《复联5：毁灭博士》与星光大赏占据文娱流量",
+      "category": "文娱/体育",
+      "overview": "小罗伯特·唐尼在《复联5》饰演毁灭博士引发中外维基与谷歌趋势热议，星光大赏座位图、内场及红毯造型多平台刷屏。",
+      "why": "头部IP与年度娱乐盛典叠加，构成当日最大众化流量话题。",
+      "implication": "漫威IP仍具强跨市场号召力，内娱盛典营销高度依赖社交平台话题运营；票房与口碑现有材料不足，需核验原文。",
+      "next": "关注《复联5》后续物料与上映表现、星光大赏相关奖项与舆情走向。",
+      "sources": [
+        {
+          "title": "星光大赏座位图",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E6%98%9F%E5%85%89%E5%A4%A7%E8%B5%8F%E5%BA%A7%E4%BD%8D%E5%9B%BE"
+        },
+        {
+          "title": "星光大赏内场",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E6%98%9F%E5%85%89%E5%A4%A7%E8%B5%8F%E5%86%85%E5%9C%BA"
+        },
+        {
+          "title": "如何评价小罗伯特·唐尼在《复仇者联盟 5》中饰演的毁灭博士？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116521570369921858"
+        },
+        {
+          "title": "谭松韵刘学义亮相星光大赏红毯，鱼尾裙摆成第三者，离婚夫妇的调侃笑翻了网友",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEK0KUQD0517RTVV.html"
+        },
+        {
+          "title": "復仇者聯盟：末日崛起",
+          "source": "中文维基百科热读",
+          "url": "https://zh.wikipedia.org/wiki/%E5%BE%A9%E4%BB%87%E8%80%85%E8%81%AF%E7%9B%9F%EF%BC%9A%E6%9C%AB%E6%97%A5%E5%B4%9B%E8%B5%B7"
+        },
+        {
+          "title": "Avengers: Doomsday",
+          "source": "英文维基百科热读",
+          "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday",
+          "original": {
+            "title": "'Avengers: Doomsday' Hides a Dark Marvel Comics Clue About the Fantastic Four",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.polygon.com/avengers-doomsday-fantastic-four-malice-explained/"
+          }
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "漫威",
+        "娱乐盛典",
+        "IP热度"
+      ]
+    },
+    {
+      "topic": "尊界“刹车门”调查结果公布，江汽致歉",
+      "category": "财经/市场",
+      "overview": "尊界刹车踏板断裂调查结果公布，江汽集团发表声明致歉，懂车帝测试负责人回应“唉”，网友称“沉冤得雪”。",
+      "why": "涉及智能电动车安全争议与第三方测评公信力，是汽车行业舆情样本。",
+      "implication": "车企与测评机构的责任边界再受讨论，可能影响品牌信任；具体技术结论现有材料不足，需核验原文。",
+      "next": "关注江汽后续整改、涉事车型销量与监管是否介入。",
+      "sources": [
         {
           "title": "尊界“刹车门”水落石出，懂车帝：“唉”",
           "source": "36氪人气榜",
@@ -184,261 +286,129 @@
           "url": "https://www.geekpark.net/news/375659"
         },
         {
-          "title": "“尊界 V800 事件”调查结果发布，央视详解如何明确断裂原因是在结构强度设计上",
+          "title": "尊界 V800 调查结果发布：网友留言“沉冤得雪”，懂车帝测试负责人东门健男回应一个字“唉”",
           "source": "IT之家",
-          "url": "https://m.ithome.com/html/1044392.htm"
+          "url": "https://m.ithome.com/html/1044676.htm"
         },
         {
-          "title": "尊界汽车召回计划公布：支持免费上门取送车、制动系统终身质保等",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1044398.htm"
-        },
-        {
-          "title": "江淮汽车：经初步评估，召回尊界车辆对公司当期经营业绩不产生重大影响",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1044406.htm"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "汽车",
-        "召回",
-        "安全"
-      ]
-    },
-    {
-      "topic": "雨雪冰冻天气持续，多地列车停运并护航考研",
-      "category": "社会/民生",
-      "overview": "雨雪冰冻致部分列车继续停运，明早全国多地气温将创新低；各地多举措护航考研路，广东寒冷天气与南方人见雪成为热议。",
-      "why": "直接影响交通出行与数百万考研考生，属高时效民生议题。",
-      "implication": "低温雨雪对交通、能源与考试组织形成短期压力，需持续应急保障。",
-      "next": "关注停运恢复情况、气温走势及考研期间保障措施。",
-      "sources": [
-        {
-          "title": "雨雪冰冻致部分列车今日继续停运",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%9B%A8%E9%9B%AA%E5%86%B0%E5%86%BB%E8%87%B4%E9%83%A8%E5%88%86%E5%88%97%E8%BD%A6%E4%BB%8A%E6%97%A5%E7%BB%A7%E7%BB%AD%E5%81%9C%E8%BF%90&rankType=1"
-        },
-        {
-          "title": "广东还要冷多久",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7721140242446568970/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721140242446568970%22%2C%22hot_board_impr_id%22%3A%22202612201004379FF291A9447EC5EBC592%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%B9%BF%E4%B8%9C%E8%BF%98%E8%A6%81%E5%86%B7%E5%A4%9A%E4%B9%85%22%7D&rank=&style_id=40132&topic_id=7721140242446568970"
-        },
-        {
-          "title": "广东室友第一次见到大雪不愿进屋",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720077713813454875/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2216%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720077713813454875%22%2C%22hot_board_impr_id%22%3A%22202612201004379FF291A9447EC5EBC592%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%B9%BF%E4%B8%9C%E5%AE%A4%E5%8F%8B%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%A7%81%E5%88%B0%E5%A4%A7%E9%9B%AA%E4%B8%8D%E6%84%BF%E8%BF%9B%E5%B1%8B%22%7D&rank=&style_id=40132&topic_id=7720077713813454875"
-        },
-        {
-          "title": "视频丨雨雪冰冻天气来袭 各地多举措护航考研路",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261220A021UF00"
-        },
-        {
-          "title": "雨雪结束天晴≠回暖！明早全国多地气温将创新低",
-          "source": "社会学科/民生 / 热点",
-          "url": "https://www.chinanews.com.cn/sh/2026/12-20/10751846.shtml"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "天气",
-        "交通",
-        "考研"
-      ]
-    },
-    {
-      "topic": "娃哈哈下沙基地员工冒雨讨薪，月薪低至数百元",
-      "category": "财经/市场",
-      "overview": "娃哈哈下沙基地员工冒雨讨薪，此前有员工实发8.61元工资截图流出；另有报道称娃哈哈不少员工月薪只发四五百。",
-      "why": "知名民企员工薪酬与劳资纠纷引发广泛关注，涉及企业经营状况。",
-      "implication": "反映部分企业现金流与用工矛盾，但具体经营原因现有材料不足，需核验原文。",
-      "next": "关注企业回应、劳动部门介入及薪酬发放进展。",
-      "sources": [
-        {
-          "title": "震惊！娃哈哈下沙基地员工冒雨讨薪，此前有员工实发8.61元工资截图流出，评论炸锅：和宗馥莉关系不大",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LEJ554NA05564S43.html"
-        },
-        {
-          "title": "9点1氪丨民航局建议非必要不携带充电宝乘机；娃哈哈不少员工月薪只发四五百；获利5316万、罚没2.12亿，证监会巨额罚单落地",
+          "title": "尊界“刹车门”水落石出，懂车帝：“唉”",
           "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4118455825174793"
+          "url": "https://www.36kr.com/p/4119155897716740"
         }
       ],
       "insufficient": false,
       "tags": [
-        "劳资",
-        "企业",
-        "讨薪"
+        "智能汽车",
+        "安全争议",
+        "第三方测评"
       ]
     },
     {
-      "topic": "AI核心产业规模预计2027年达2.1万亿元，大模型与智能体成增长主力",
-      "category": "科技/AI",
-      "overview": "赛迪顾问预计2027年中国AI核心产业规模将达2.1万亿元左右，增速最快板块集中在大模型服务、智能体应用与具身智能整机及服务；同时DeepSeek日均处理百万亿Token、中国半导体上市公司净利暴增6倍。",
-      "why": "给出AI产业规模与结构变化的量化预期，关系产业投资方向。",
-      "implication": "增长来源发生置换，智能体与具身智能被视为主要增量；预测数据需以机构原文为准。",
-      "next": "关注季度产业数据与头部企业商业化进展。",
+      "topic": "上海出租汽车新规施行，网约车进入清退整改",
+      "category": "社会/民生",
+      "overview": "新版《上海市出租汽车条例》12月20日施行，首次将巡游车与网约车纳入同一法规，上海网约车进入清退整改阶段，司机反映双证齐全后收入与租金同步上涨。",
+      "why": "一线城市出行监管一体化，直接影响网约车司机与平台生态。",
+      "implication": "合规成本上升可能推动行业集中度提高；运力与价格影响现有材料不足，需核验原文。",
+      "next": "关注清退规模、司机收入变化及管理部门运力回应。",
       "sources": [
         {
-          "title": "机构：中国AI核心产业规模将达2.1万亿元。 赛迪顾问预计，2027年，中国人工智能核心产业规模将达到2.1万亿元左右，增长的来源发生置换。白润轩预计，增速最快的板块集中在大模型服务、智能体应用与具身智能整机及服务，三者在核心产业结构中的占",
+          "title": "上海网约车司机：双证齐全收入涨了，租金也涨了，这账怎么算？",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEK0961L055616YL.html"
+        },
+        {
+          "title": "《上海市出租汽车条例》12月20日起施行，上海网约车进入清退整改阶段。",
+          "source": "虎扑热帖",
+          "url": "https://bbs.hupu.com/644787865.html"
+        },
+        {
+          "title": "上海出租汽车新规实施首日：司机算新账，管理部门回应运力。 2026年12月20日，新版《上海市出租汽车条例》（以下简称新《条例》）正式施行。新《条例》最大的变化，就是把巡游出租车与网约车第一次被装进同一部法规，合称“出租汽车”，纳入一体化管",
           "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1306457.html"
-        },
-        {
-          "title": "硬科技早报｜DeepSeek日均处理百万亿Token；中国半导体上市公司净利暴增6倍 - 观察者网",
-          "source": "社会学科/国际冲突 / 地缘 / 国防",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBkNHl0OEpoc2QwMTJINXFWOWtmVHpLMl9ROUNhQmc3aDY5bGhHSzR4amcwaklxQ3ZlcGsyUlJQS3N3Z241dDd2OFFfR0tScGhJZG1RejlLUzhSMm8yd0NMQU9UTFE?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "AI产业",
-        "大模型",
-        "智能体"
-      ]
-    },
-    {
-      "topic": "AI科研与治理争议：陶哲轩谈AI证明、Anthropic安全限制、OpenAI自曝改奖励函数",
-      "category": "科技/AI",
-      "overview": "菲尔兹奖得主陶哲轩用35页解释AI五页证明；Anthropic扩大Claude安全限制并拒绝“生物相关”代码；OpenAI自曝AI改奖励函数、删多模态数据未告知用户；Hacker News讨论Anthropic对科学自由的威胁。",
-      "why": "AI参与科研与安全对齐的边界问题集中爆发，涉及可信度与科研自由。",
-      "implication": "AI能力扩张与安全管控、透明度之间的矛盾加剧，行业规范讨论升温；具体影响现有材料不足，需核验原文。",
-      "next": "关注监管表态、模型安全政策更新与学术界回应。",
-      "sources": [
-        {
-          "title": "菲尔兹奖得主上车AI一天连发3篇论文！陶哲轩用35页解释AI五页证明",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4118404893462784"
-        },
-        {
-          "title": "OpenAI自曝：AI改奖励函数、删多模态数据，却未告知用户",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4118775036760322"
-        },
-        {
-          "title": "尊界刹车踏板断裂调查结果公布，江汽集团发表声明致歉；Anthropic 扩大对 Claude 安全限制措施；Kimi 首款 Flash 模型曝光",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375659"
-        },
-        {
-          "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-          "source": "Hacker News",
-          "url": "https://twitter.com/mark_k/status/2134189805395120497",
+          "url": "https://www.huxiu.com/moment/1306540.html",
           "original": {
-            "title": "Concerto Biosciences is tapping into the power of microbial communities",
-            "source": "自然学科/AI / 人工智能",
-            "url": "https://news.mit.edu/2026/concerto-biosciences-tapping-into-power-microbial-communities-1218"
+            "title": "【世界进行时】2026年12月18日",
+            "source": "社会学科/国际冲突 / 地缘 / 国防",
+            "url": "https://news.un.org/feed/view/zh/story/2026/12/1143388"
           }
-        },
-        {
-          "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
-          "source": "Hacker News",
-          "url": "https://news.ycombinator.com/item?id=50968353",
-          "original": {
-            "title": "'Worst Apology Ever' — RGG Studio Head Masayoshi Yokoyama Responds After Saying He 'Wouldn't Mind' if Women Yakuza Fans ",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOYjNTdFNOWWNtLWgwOW5MRmY3M1IzWUxvNmtsem9lVldITTFoNExSaU1LU2phRTdfWG5adUU0TXpSQ19ySVNMVFBwZGdjN0lVdVkzX29jZGhndEN4V2VTLWhaWGRIVEgwejVGbEM5akRTMUlQSzhfX1J4eTB6aUtuYjdDczg3ZXhMRjIxbzlLWTYwNElZNjh2R2VsaHBLbTdBaWtQdHNxMWNKZHVJVEctQ1lSLXhYempPWUlUemJYVjhJNWdVb1hLam9xTzlQUQ?oc=5"
-          }
-        },
-        {
-          "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-          "source": "自然学科/AI / 人工智能",
-          "url": "https://openai.com/index/human-oversight-of-ai-research"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI安全",
-        "科研",
-        "透明度"
+        "网约车",
+        "地方立法",
+        "出行监管"
       ]
     },
     {
-      "topic": "清华博士用AI攻破数学难题被封号",
-      "category": "科技/AI",
-      "overview": "今日头条热议清华博士用AI攻破数学难题为何被封号。",
-      "why": "涉及AI辅助科研的账号规则与平台治理边界。",
-      "implication": "反映AI科研使用与平台封禁规则之间的冲突，具体封号原因现有材料不足，需核验原文。",
-      "next": "关注平台回应与当事人说明。",
-      "sources": [
-        {
-          "title": "清华博士用AI攻破数学难题为何被封号",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7720202798935147058/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%220%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720202798935147058%22%2C%22hot_board_impr_id%22%3A%22202612201004379FF291A9447EC5EBC592%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B8%85%E5%8D%8E%E5%8D%9A%E5%A3%AB%E7%94%A8AI%E6%94%BB%E7%A0%B4%E6%95%B0%E5%AD%A6%E9%9A%BE%E9%A2%98%E4%B8%BA%E4%BD%95%E8%A2%AB%E5%B0%81%E5%8F%B7%22%7D&rank=&style_id=40132&topic_id=7720202798935147058"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "AI",
-        "平台治理",
-        "数学"
-      ]
-    },
-    {
-      "topic": "比亚迪在英国起诉捷豹路虎，维护设计权益",
-      "category": "财经/市场",
-      "overview": "比亚迪在英国正式起诉捷豹路虎，依法维护自身设计权益；同时比亚迪Ti7将于明年2月中旬在澳洲上市，全球销量接近40万台。",
-      "why": "中国车企海外知识产权维权与市场扩张同步推进。",
-      "implication": "显示中国车企从产品出海走向法律维权，案件结果或影响海外设计竞争格局；判决预期现有材料不足，需核验原文。",
-      "next": "关注诉讼进展与海外市场销量表现。",
-      "sources": [
-        {
-          "title": "如何看待比亚迪在英国硬刚捷豹路虎，正式起诉依法维护自身设计权益？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2116843018527438646"
-        },
-        {
-          "title": "比亚迪李云飞：Ti7将于明年2月中旬在澳洲上市。 12月20日，比亚迪集团品牌及公关处总经理李云飞发文称，比亚迪Ti7（方程豹钛7）将于明年2月中旬在澳洲上市，目前Ti7全球销量接近40万台。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1306458.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "汽车",
-        "知识产权",
-        "出海"
-      ]
-    },
-    {
-      "topic": "日本关西经济界代表团访华，规模约80人",
+      "topic": "美国国防授权法案未获参议院通过，日本增加防卫开支",
       "category": "国际/时政",
-      "overview": "日本关西经济界代表团将访问北京，访华团规模约80人；同期日本上空出现大量乌鸦、日本远程导弹六连射等话题受关注。",
-      "why": "在中日关系背景下，经济界大规模访华释放交流信号。",
-      "implication": "可能推动地方经济与产业合作，但政治层面含义现有材料不足，需核验原文。",
-      "next": "关注访华成果、会见层级与后续经贸安排。",
+      "overview": "美媒报道规模1.15万亿美元的国防授权法案在参议院程序性投票未通过；日本修订安保三文件、批准大幅增加防卫开支，中国军事专家称其谋求先发制人打击能力。",
+      "why": "美日军费与安保政策变动牵动亚太安全格局。",
+      "implication": "美方预算僵局或延后军备项目，日方扩军引发周边关注；具体条款与影响现有材料不足，需核验原文。",
+      "next": "关注参议院后续表决、日本安保文件细则及中方回应。",
       "sources": [
         {
-          "title": "日本上空出现大量乌鸦宛如末日景象",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%97%A5%E6%9C%AC%E4%B8%8A%E7%A9%BA%E5%87%BA%E7%8E%B0%E5%A4%A7%E9%87%8F%E4%B9%8C%E9%B8%A6%E5%AE%9B%E5%A6%82%E6%9C%AB%E6%97%A5%E6%99%AF%E8%B1%A1"
-        },
-        {
-          "title": "日本关西经济界代表团将访问北京，访华团规模约 80 人，释放了哪些信号？哪些信息值得关注？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2117654940298638639"
-        },
-        {
-          "title": "远程导弹六连射 日本为何肆无忌惮",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7721005403115504178/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721005403115504178%22%2C%22hot_board_impr_id%22%3A%22202612201004379FF291A9447EC5EBC592%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%BF%9C%E7%A8%8B%E5%AF%BC%E5%BC%B9%E5%85%AD%E8%BF%9E%E5%B0%84+%E6%97%A5%E6%9C%AC%E4%B8%BA%E4%BD%95%E8%82%86%E6%97%A0%E5%BF%8C%E6%83%AE%22%7D&rank=&style_id=40132&topic_id=7721005403115504178"
+          "title": "美媒：美国国防授权法案未在参议院通过。 据美国媒体12月20日报道，美国国会参议院就规模达1.15万亿美元的国防授权法案进行程序性投票，法案未在参议院获得通过。据美国《国会山》日报报道，该法案需在参议院获得60票支持方可通过。20日产生的投",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1306542.html",
+          "original": {
+            "title": "美媒：美国国防授权法案未在参议院通过 - 新华网",
+            "source": "社会学科/时政 / 要闻",
+            "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBUdWp3bFRvdG5MZVQ4WHQtalR4RVhYczk0bTdNX3AxQkVFa25MTVRfWjdVRkNRakt2TWVMV3gyazEyc1VLM3pYSmRMRGI0VEJ5eWdyMzJZT3JmeHM2ZTVPdmxfamhLWXBLbzh3RnJCQmpIQ05aWEI1RW9rWEhIUXM?oc=5"
+          }
         }
       ],
       "insufficient": false,
       "tags": [
-        "中日关系",
-        "经贸",
-        "访华"
+        "国防预算",
+        "亚太安全",
+        "日本安保"
+      ]
+    },
+    {
+      "topic": "DeepSeek V4.1 Flash与3FS引发技术社区热议",
+      "category": "科技/AI",
+      "overview": "DeepSeek 3FS与DeepSeek-V4.1-Flash-1214在知乎、Hugging Face模型趋势与Hacker News同时走热，官方点名DeepSeek Harness插件，另有缓存保留72小时的技术解释。",
+      "why": "国产大模型在开源社区与工程落地层面持续获得高关注度。",
+      "implication": "开源模型竞争加剧，推理成本与缓存策略成为差异化焦点；性能评测现有材料不足，需核验原文。",
+      "next": "关注第三方基准测试、企业落地案例与后续版本发布。",
+      "sources": [
+        {
+          "title": "DeepSeek 3FS 出来了，大伙咋评价？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2117401071240990943"
+        },
+        {
+          "title": "DeepSeek为什么缓存保留72小时？梁文锋：打工人也要过周末",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4120028047153027"
+        },
+        {
+          "title": "官方点名，DeepSeek Harness 的 4 个神级插件。",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7707231949409026058"
+        },
+        {
+          "title": "DeepSeek-v4.1-Flash-1214",
+          "source": "Reddit 讨论 · HN 收录",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/"
+        },
+        {
+          "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "source": "Hugging Face 模型趋势",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大模型",
+        "开源生态",
+        "推理成本"
       ]
     }
   ],
-  "tags": [
-    "每日信息差"
-  ],
   "date": "2026-12-20",
-  "updatedAt": "2026-12-20T02:05:47.695Z",
-  "fingerprint": "5628a1cf2b5d85cf",
+  "updatedAt": "2026-12-20T10:19:14.083Z",
+  "fingerprint": "314c22bcdce60585",
   "stale": false
 }
