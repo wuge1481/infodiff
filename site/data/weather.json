@@ -5,11 +5,11 @@
       "current": {
         "temp": 12,
         "apparent": 10,
-        "humidity": 74,
-        "wind": 9,
-        "code": 1,
-        "text": "大部晴",
-        "icon": "🌤️"
+        "humidity": 77,
+        "wind": 7,
+        "code": 0,
+        "text": "晴",
+        "icon": "☀️"
       },
       "daily": [
         {
@@ -81,10 +81,10 @@
     {
       "name": "澳门",
       "current": {
-        "temp": 12,
+        "temp": 11,
         "apparent": 10,
-        "humidity": 74,
-        "wind": 8,
+        "humidity": 78,
+        "wind": 6,
         "code": 1,
         "text": "大部晴",
         "icon": "🌤️"
@@ -157,5 +157,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-21T11:12:12.243Z"
+  "updatedAt": "2026-12-21T12:08:53.973Z"
 }
