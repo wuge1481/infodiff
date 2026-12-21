@@ -57,3 +57,37 @@ export function mergeHot(fresh,old) {
       updatedAt:last.updatedAt||(!last.stale?old.updatedAt:null)};
   });
 }
+
+// 仅已获授权的应用使用 OAuth。原榜的链接指向讨论，避免把外链或 HN 分数当成 Reddit 口径。
+export async function redditBoard({readJSON,clientId,clientSecret,now=Date.now()}) {
+  const page='https://www.reddit.com/r/technology+worldnews+science/';
+  let note='未配置获批的 Reddit API 访问';
+  if(clientId && clientSecret){
+    const ua={'User-Agent':'node:infodiff:17 (https://github.com/wuge1481/infodiff)'};
+    try {
+      const token=await readJSON('https://www.reddit.com/api/v1/access_token',{
+        method:'POST',redirect:'error',body:'grant_type=client_credentials',
+        headers:{...ua,Authorization:'Basic '+Buffer.from(clientId+':'+clientSecret).toString('base64'),'Content-Type':'application/x-www-form-urlencoded'}
+      });
+      if(!token?.access_token||typeof token.access_token!=='string')throw Error('OAuth');
+      const data=await readJSON('https://oauth.reddit.com/r/technology+worldnews+science/hot?limit=25',{
+        headers:{...ua,Authorization:'Bearer '+token.access_token},redirect:'error'
+      });
+      const rows=[];
+      for(const [i,entry] of (data?.data?.children||[]).entries()){
+        const p=entry?.data;
+        if(!p||p.over_18||p.stickied||p.removed_by_category||typeof p.title!=='string'||!p.title.trim())continue;
+        const m=String(p.permalink||'').match(/^\/r\/(technology|worldnews|science)\/comments\/([a-z0-9]+)\//i);
+        if(!m)continue;
+        rows.push({title:p.title,url:'https://www.reddit.com'+m[0],rank:i+1,community:'r/'+m[1],
+          hot:Number.isFinite(p.score)?'▲'+p.score:''});
+      }
+      if(rows.length)return {rows,extra:{url:page,description:'Reddit 科技、世界新闻与科学社区的 Hot 原榜，保留原始顺序。'}};
+      note='原榜没有可显示的讨论';
+    }catch{note='本轮未能取得已授权的原榜'}
+  }
+  const rows=redditMentions(await readJSON(redditIndex),now);
+  return {rows,extra:{name:'Reddit 讨论 · HN 收录',alternate:true,
+    url:'https://hn.algolia.com/?query=reddit.com&sort=byDate&type=story&searchBy=url',
+    description:note+'。以下是 Hacker News 近 14 天收录的 Reddit 讨论，标题、时间和分数来自 HN。点击标题查看原帖。'}};
+}

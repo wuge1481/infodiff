@@ -71,12 +71,33 @@ function wallstreet(text) {
     return [{title:clean(r.title),url,summary:clean(String(r.content_short||'')).slice(0,220),publishedAt:date.toISOString()}];
   });
 }
-function readList(xml,url,domain,now,format) {
+// 两个栏目复用原站首页。只取公开文章字段，不转存作者资料或原始响应。
+export const geekParkApi='https://mainssl.geekpark.net/api/v2';
+export function geekParkPosts(text,now=Date.now()){
+  const rows=JSON.parse(text)?.homepage_posts;
+  if(!Array.isArray(rows))return [];
+  const seen=new Set(),posts=[];
+  for(const item of rows){
+    const p=item?.post;
+    if(!p||p.state!=='published'||p.hidden||!Number.isSafeInteger(p.id)||p.id<=0||seen.has(p.id))continue;
+    const date=Date.parse(p.published_at);
+    const title=typeof p.title==='string'?clean(decodeEntities(p.title)):'';
+    if(!title||!Number.isFinite(date)||date>now||now-date>maxAge)continue;
+    seen.add(p.id);
+    posts.push({title,url:'https://www.geekpark.net/news/'+p.id,publishedAt:new Date(date).toISOString(),
+      summary:clean(decodeEntities(p.abstract||'')).slice(0,220),
+      hot:Number.isSafeInteger(p.views)&&p.views>=0?'👀 '+p.views:''});
+  }
+  return posts;
+}
+function readList(xml,url,domain,now,format,publisher) {
   const seen=new Set();
-  const rows=format==='wallstreet'?wallstreet(xml):parseRSS(xml,url);
+  const rows=format==='wallstreet'?wallstreet(xml):format==='geekpark'?geekParkPosts(xml,now):parseRSS(xml,url);
   return rows.filter(it=>{
     if(fromDomain(it.url,'fiercepharma.com')&&/^\/(resource|sponsored|premium)\//i.test(new URL(it.url).pathname)) return false;
     if(it.url===url||seen.has(it.url)) return false;
+    if(publisher&&(!fromDomain(it.url,publisher)||!it.publishedAt||!it.url.startsWith('https://')))return false;
+    if(publisher==='ign.com'&&!new URL(it.url).pathname.startsWith('/articles/'))return false;
     if(domain&&!fromDomain(it.publisher,domain)&&!fromDomain(it.url,domain)) return false;
     if(it.publishedAt) {
       const age=now-Date.parse(it.publishedAt);
@@ -90,26 +111,28 @@ const reason=e=>/^HTTP \d{3}$/.test(e.message)?e.message:
   ['TimeoutError','AbortError'].includes(e.name)?'请求超时':'暂时无法连接';
 export async function readFeed(feed,readText,now=Date.now()) {
   const url=feed.url||gnewsUrl(feed);
-  const report={name:feed.name,url,via:feed.format==='wallstreet'?'原站接口':feed.url?'RSS':'Google 新闻',count:0};
+  const report={name:feed.name,url,via:feed.format==='wallstreet'||feed.format==='geekpark'?'原站接口':feed.url?'RSS':'Google 新闻',count:0};
   const attempts=[{url,domain:feed.gnews?.match(/^site:([\w.-]+)(?:\s|$)/)?.[1]}];
+  if(feed.syndicated&&feed.publisher) attempts.push({url:feed.syndicated,syndicated:true});
   if(feed.mirror) attempts.push({url:feed.mirror,mirror:true});
-  if(feed.fallback) attempts.push({url:gnewsUrl({...feed,gnews:'site:'+feed.fallback}),domain:feed.fallback});
+  if(feed.fallback) attempts.push({url:gnewsUrl({...feed,gnews:['site:'+feed.fallback,feed.keywords].filter(Boolean).join(' ')}),domain:feed.fallback});
   for(const [index,attempt] of attempts.entries()) {
     let message;
     try {
       const xml=await readText(attempt.url,{timeoutMs:10000,encoding:feed.encoding});
-      const list=readList(xml,attempt.url,attempt.domain,now,index&&!attempt.mirror?null:feed.format);
+      const list=readList(xml,attempt.url,attempt.domain,now,index&&!attempt.mirror?null:feed.format,attempt.domain?null:feed.publisher);
       if(list.length) {
         report.count=list.length;
-        if(index) {report.via=attempt.mirror?'原站网页':'Google 新闻';report.backup=true;report.url=attempt.url}
+        if(attempt.syndicated){report.via='发行方 RSS · FeedBurner';report.url=attempt.url}
+        else if(index) {report.via=attempt.mirror?'原站网页':'Google 新闻';report.backup=true;report.url=attempt.url}
         const items=list.slice(0,12).map(({title,url,summary,publishedAt})=>({
           title,url,summary,publishedAt,source:feed.name,
           lang:feed.lang||(/[\u3400-\u9fff]/.test(title)?'zh':'en'),machineTranslated:false,
-          ...(report.via==='Google 新闻'?{via:report.via}:{})
+          ...(report.via!=='RSS'?{via:report.via}:{})
         }));
         return {report,items};
       }
-      message='没有近期有效条目';
+      message=/^\s*(?:<!doctype html|<html[\s>])/i.test(xml)?'返回网页，未取得订阅':'没有近期有效条目';
     } catch(e) {message=reason(e)}
     if(index) report.backupError=message;
     else report.error=message;

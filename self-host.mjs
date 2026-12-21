@@ -52,7 +52,7 @@ async function run(directory,script) {
     if (process.env[name]) env[name]=process.env[name];
   }
   if (script==='fetch.mjs') {
-    for (const name of ['ZHIHU_COOKIE','REDDIT_COOKIE','REDDIT_CLIENT_ID','REDDIT_CLIENT_SECRET',
+    for (const name of ['ZHIHU_COOKIE','REDDIT_CLIENT_ID','REDDIT_CLIENT_SECRET',
       'AI_BASE_URL','AI_MODEL','AI_API_KEY','DEEPSEEK_API_KEY','LOCAL_AI','LOCAL_AI_PORT',
       'LOCAL_AI_MODEL','AI_CALL_LIMIT','PUBLISH_STEAM_LIBRARY','STEAM_ID','STEAM_API_KEY','FORCE_NIGHTLY']) {
       if (process.env[name]) env[name]=process.env[name];

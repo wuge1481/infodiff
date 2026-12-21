@@ -1,5 +1,6 @@
-import { esc, matches, icon, external, stamp } from './ui.js?v=16';
-import { localModels } from './catalog.js?v=16';
+import { esc, matches, icon, external, stamp } from './ui.js?v=17';
+import { localModels } from './catalog.js?v=17';
+import { architecture, renderLandscape } from './discover.js?v=17';
 
 const labels = {all:'综合',text:'对话',code:'编程',image:'图像',video:'视频',voice:'语音',music:'音乐',research:'专业',local:'本地模型'};
 const names = {benchlm:'BenchLM 综合',intelligence:'智能指数',epoch:'Epoch ECI',livebench:'LiveBench',text:'网页生成',image:'图像生成'};
@@ -215,7 +216,7 @@ function row(r,b,selected,extent) {
     <div class="ascore"><strong>${metric(r,b)}</strong>
       ${b.metric!=='catalog'?`<i aria-hidden="true"><span style="width:${fraction.toFixed(2)}%"></span></i>`:''}
       ${hint?`<small>${esc(hint)}</small>`:''}</div>
-    <div class="apurpose">${esc(r.purpose)}<small>${esc(r.arch||context(r.contextLength)||evidence(r)||r.agent||'')}</small></div>
+    <div class="apurpose">${esc(r.purpose)}<small>${esc(architecture(r,b.key)||context(r.contextLength)||evidence(r)||r.agent||'')}</small></div>
     <div class="aprice"><span class="${r.open===true?'unlocked':''}">${esc(access(r))}</span>${r.license?`<small>${esc(r.license)}</small>`:''}<small>${esc(money(r))}${r.tieredPrice?' 起':''}</small></div>
     <div class="aright">${action('pin',r.id,selected?'✓':'+',`aria-label="${esc(label)}" title="${esc(label)}" aria-pressed="${selected}"`)}
       ${action('inspect',r.id,icon('right',16),`aria-label="查看 ${esc(r.name)} 详情"`)}</div>
@@ -224,7 +225,7 @@ function row(r,b,selected,extent) {
 function details(r,b) {
   const stats=[
     ['评测',b.title],['名次与分数',str([r.rank?'#'+r.rank:'',r.tier,b.metric==='catalog'?r.params:`${b.metricLabel||metrics[b.metric]||'分数'} ${r.value}${b.unit||''}`])],
-    ['证据',str([evidence(r),r.preliminary?'初步结果':''])],['估计区间',interval(r)],['发布者',shortOrg(r)],['功能',r.purpose],['架构',r.arch||'未公开或未核实'],
+    ['证据',str([evidence(r),r.preliminary?'初步结果':''])],['估计区间',interval(r)],['发布者',shortOrg(r)],['功能',r.purpose],['架构',architecture(r,b.key)||'未公开或未核实'],
     ['输入',tokens(r.inputModalities)],['输出',tokens(r.outputModalities)],['上下文',context(r.contextLength)],
     ['开放性',str([access(r),r.license])],['调用价格',money(r)+(known(r.priceIn)||known(r.priceOut)?' 美元／百万 token（输入 / 输出）'+(r.tieredPrice?'，阶梯起价':''):'')],
     ['版本',r.model!==r.name?r.model:''],['发布日期',r.releaseDate],['有效票数',r.votes],['不确定性',r.uncertainty],['评测样本',r.samples],['系统开放性',typeof r.systemOpen==='boolean'?(r.systemOpen?'开放':'未开放'):''],['提交日',r.date],['耗时',r.duration],['代理',r.agent],['代理机构',r.agentCompany],['推理配置',r.effort||r.reasoningType],
@@ -240,7 +241,7 @@ function details(r,b) {
 }
 function comparison(list) {
   const entries=[['原榜',(r,b)=>b.title],['原始成绩',(r,b)=>metric(r,b)],['名次',r=>r.rank?'#'+r.rank:''],['梯队',r=>r.tier],['得分区间',interval],
-    ['证据',evidence],['机构与地区',shortOrg],['用途',r=>r.purpose],['架构',r=>r.arch],['上下文',r=>context(r.contextLength)],
+    ['证据',evidence],['机构与地区',shortOrg],['用途',r=>r.purpose],['架构',(r,b)=>architecture(r,b.key)],['上下文',r=>context(r.contextLength)],
     ['开放性',access],['权重许可',r=>r.license],['费用',money],
     ['示例成本',r=>known(r.priceIn)&&known(r.priceOut)&&!r.tieredPrice?'$'+Number((r.priceIn+r.priceOut*.25).toFixed(6)):'']];
   return `<p class="note">各榜量纲不同，请在同一评测内比较成绩。示例成本按 100 万输入和 25 万输出 token 估算，不含折扣。</p>
@@ -286,6 +287,7 @@ function renderAtlas(data,state,empty) {
       <div class="alede"><span>${n} 个榜单</span><span>${count.toLocaleString('zh-CN')} 条评测记录</span>${action('guide','',`来源与规则 ${icon('arrow',15)}`)}</div>
     </div>${action('edition','','外观设置','class="aedition" aria-label="外观设置，可切换经典版"')}</header>
     ${data.stale?'<p class="warn">本期更新失败，当前沿用上一份有效数据。</p>':''}
+    ${renderLandscape(data,state.query)}
     <div class="adomains" role="group" aria-label="模型领域">${menu}</div>
     <div class="atable panel">
       <div class="atools">
@@ -300,6 +302,7 @@ function renderAtlas(data,state,empty) {
         ${b.licenseUrl?external(b.licenseUrl,esc(b.license)):esc(b.license||'')}
       </div>
       ${b.description?`<p class="adesc">${esc(b.description)}</p>`:''}
+      ${['text','image','intelligence'].includes(b.key)&&b.items.some(r=>r.arch)?'<p class="adesc">架构由 AI 标注或按赛道推断，实际实现请核对厂商资料。</p>':''}
       ${next}
       ${rows.length?`<div class="atable-head"><span>${isLocal?'类别':'排名'}</span><span>${isLocal?'模型与发布者':'模型 / 机构'}</span><span>${esc(b.metricLabel||metrics[b.metric]||'原始分')}</span><span>功能 / 架构与上下文</span><span>开放性 / 费用</span><span>对比</span></div>
         ${rows.slice(0,a.limit).map(r=>row(r,b,a.compare.includes(r.id),max)).join('')}

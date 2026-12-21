@@ -2,6 +2,12 @@ name: 离线回归
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'site/data/**'
+      - 'site/history/**'
+      - '**/*.md'
   workflow_dispatch:
 
 permissions:
@@ -20,3 +26,54 @@ jobs:
           node-version: 22
       - name: 校验公开文件和离线测试
         run: node check.mjs
+
+  docker-smoke:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COMPOSE_PROJECT_NAME: infodiff-ci-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: 构建并启动独立看板，验证备份和重启恢复
+        shell: bash
+        run: |
+          set -euo pipefail
+          # 保留默认启动命令，测试期间不触发计划抓取。北京时间比 UTC 快 8 小时。
+          cat > "$RUNNER_TEMP/smoke.yaml" <<EOF
+          services:
+            reader:
+              environment:
+                INFODIFF_SCHEDULE: "$(date -u -d '+9 hours' +%H:%M)"
+          EOF
+          export COMPOSE_FILE="compose.yaml:$RUNNER_TEMP/smoke.yaml"
+          docker compose up --build --detach --wait --wait-timeout 100 reader
+          check_snapshot() {
+            for path in index.html data/meta.json data/news.json data/digest.json history/index.json; do
+              curl -fsS --max-time 15 "http://127.0.0.1:8787/$path" | cmp "site/$path" -
+            done
+          }
+          check_snapshot
+
+          # 专用卷里的校验文件只存在于备份中。若误用镜像内置快照，重启后的比对会失败。
+          docker compose exec -T reader sh -ec '
+            test "$(id -u)" != 0
+            test "$AI_CALL_LIMIT" = 0
+            d=/state/current/data
+            test ! -e "$d/ci-probe.json"
+            cp "$d/meta.json" "$d/ci-probe.json"
+            node self-host.mjs backup
+            cp "$d/news.json" "$d/ci-probe.json"
+            set -- /state/backups/manual-*.json.gz
+            test "$#" = 1
+            test -s "$1"
+            node self-host.mjs restore "$1"
+          '
+          docker compose up --force-recreate --detach --wait --wait-timeout 100 reader
+          check_snapshot
+          curl -fsS --max-time 15 http://127.0.0.1:8787/data/ci-probe.json | cmp site/data/meta.json -
+      - name: 清理本次测试的容器、卷和镜像
+        if: always() && hashFiles('compose.yaml') != ''
+        run: docker compose down --volumes --rmi local

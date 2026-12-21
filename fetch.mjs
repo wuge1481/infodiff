@@ -5,14 +5,14 @@
 // 零依赖, 仅用 Node 原生 fetch (Node >= 18)
 // ============================================================
 import { beijingDate, boardDateAt, precedingDay, belongsTo, selectSnapshot } from "./archive.mjs";
-import {collectNews, decodeEntities} from "./rss.mjs";
-import {platformResult, redditIndex, redditMentions, trendRows, mergeHot} from "./hot-sources.mjs";
+import {collectNews, decodeEntities, geekParkApi, geekParkPosts} from "./rss.mjs";
+import {platformResult, redditBoard, trendRows, mergeHot} from "./hot-sources.mjs";
 import {communityItems, communityPlatforms} from "./community-rank.mjs";
 import {cnItems, cnPlatforms} from "./cn-rank.mjs";
 import { applyTranslation } from "./translation.mjs";
 import { labBoards } from "./lab-rank.mjs";
 import { mediaBoards } from "./media-rank.mjs";
-import { AIRANK_VERSION, fetchModelRank, hasRankings, vendorMeta } from "./model-rank.mjs";
+import { AIRANK_VERSION, fetchModelRank, hasRankings, vendorMeta, exactModel } from "./model-rank.mjs";
 import { fetchSteam } from "./steam.mjs";
 import { assertPublicSite, safeError } from "./public-safety.mjs";
 import { fileURLToPath } from "node:url";
@@ -21,6 +21,7 @@ import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, statSy
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { createGenerator } from "./generation.mjs";
+import { buildDataIndex, archiveLine, resolveCitations } from "./citations.mjs";
 import { ruleBrief, canUseRules } from "./rule-brief.mjs";
 import { gunzipSync } from "node:zlib";
 import {
@@ -230,6 +231,13 @@ async function fetchWeather() {
   return { cities, updatedAt: new Date().toISOString() };
 }
 
+// 一轮抓取内新闻与热榜共用极客公园的同一次响应。请求失败仍可重试。
+let geekParkResponse;
+function readFeedText(url,options) {
+  if(url!==geekParkApi)return fetchText(url,options);
+  return geekParkResponse??=fetchText(url,options).catch(err=>{geekParkResponse=null;throw err});
+}
+
 // ---------------- 热搜 ----------------
 async function fetchHotPlatform(p) {
   const mk=(rows,extra)=>platformResult(p,rows,OPTIONS.perHotMax,extra);
@@ -424,65 +432,13 @@ async function fetchHotPlatform(p) {
         })));
       }
       case "geekpark": {
-        const j = await fetchJSON("https://mainssl.geekpark.net/api/v2");
-        const list = (j.homepage_posts || []).slice(0, OPTIONS.perHotMax);
-        return mk(list.map((it, i) => ({
-          rank: i + 1, title: it.post?.title,
-          hot: it.post?.views ? `👀 ${it.post.views}` : "",
-          url: `https://www.geekpark.net/news/${it.post?.id}`,
-        })));
+        const list=geekParkPosts(await readFeedText(geekParkApi));
+        return mk(list.map(({title,url,publishedAt,hot})=>({title,url,publishedAt,hot})),
+          {url:'https://www.geekpark.net/',description:'极客公园首页 · 原站顺序，附文章浏览量。'});
       }
       case "reddit": {
-        const cookie = process.env.REDDIT_COOKIE || "";
-        const clientId = process.env.REDDIT_CLIENT_ID || "";
-        const clientSecret = process.env.REDDIT_CLIENT_SECRET || "";
-        let children = [];
-        // 方式一: 用户 session cookie (用户只需导出一次, 最简单)
-        if (cookie) {
-          try {
-            const j = await fetchJSON("https://www.reddit.com/r/technology+worldnews+science/hot.json?limit=15", {
-              headers: { "User-Agent": "infodiff/1.0", Cookie: cookie },
-            });
-            children = j.data?.children || [];
-            if (children.length) log("Reddit: 使用 session cookie");
-          } catch (e) {
-            warn(`Reddit cookie 方式失败: ${safeError(e)}`);
-          }
-        }
-        // 方式二: 官方 OAuth (最稳)
-        if (!children.length && clientId && clientSecret) {
-          try {
-            const tokenRes = await fetchText("https://www.reddit.com/api/v1/access_token", {
-              method: "POST",
-              headers: {
-                "User-Agent": "infodiff/1.0",
-                Authorization: "Basic " + Buffer.from(`${clientId}:${clientSecret}`).toString("base64"),
-                "Content-Type": "application/x-www-form-urlencoded",
-              },
-              body: "grant_type=client_credentials",
-            });
-            const tok = JSON.parse(tokenRes);
-            if (tok.access_token) {
-              const j = await fetchJSON("https://oauth.reddit.com/r/technology+worldnews+science/hot?limit=15", {
-                headers: { "User-Agent": "infodiff/1.0", Authorization: `Bearer ${tok.access_token}` },
-              });
-              children = j.data?.children || [];
-              if (children.length) log("Reddit: 使用 OAuth");
-            }
-          } catch (e) {
-            warn(`Reddit OAuth 方式失败: ${safeError(e)}`);
-          }
-        }
-        if (!children.length) {
-          const rows=redditMentions(await fetchJSON(redditIndex));
-          return mk(rows,{name:'Reddit 讨论 · HN 收录',alternate:true,url:'https://hn.algolia.com/?query=reddit.com&sort=byDate&type=story&searchBy=url',
-            description:'原榜暂不可用。展示 Hacker News 最近收录的 Reddit 讨论，限近 14 天，标题和排序分数来自 HN。点击标题看原帖。'});
-        }
-        const list = children.slice(0, OPTIONS.perHotMax);
-        return mk(list.map((c, i) => ({
-          rank: i + 1, title: c.data.title, hot: `▲${c.data.ups ?? c.data.score ?? 0}`,
-          url: c.data.url_overridden_by_dest || c.data.url || `https://www.reddit.com${c.data.permalink}`,
-        })));
+        const {rows,extra}=await redditBoard({readJSON:fetchJSON,clientId:process.env.REDDIT_CLIENT_ID,clientSecret:process.env.REDDIT_CLIENT_SECRET});
+        return mk(rows,extra);
       }
       case "hn": {
         const j = await fetchJSON("https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=15");
@@ -557,7 +513,7 @@ async function translateMany(texts) {
 
 // ---------------- 新闻抓取 ----------------
 function fetchNews() {
-  return collectNews(CATEGORIES,{readText:fetchText,limit:OPTIONS.perSubMax,delay:OPTIONS.requestDelayMs,log,warn});
+  return collectNews(CATEGORIES,{readText:readFeedText,limit:OPTIONS.perSubMax,delay:OPTIONS.requestDelayMs,log,warn});
 }
 
 // ---------------- 合并旧数据(容错回退) ----------------
@@ -661,62 +617,11 @@ function normalizeCategory(s) {
   return "其他";
 }
 
-function bigrams(s) {
-  const clean = String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
-  const set = new Set();
-  for (let i = 0; i + 1 < clean.length; i++) set.add(clean.slice(i, i + 2));
-  return set;
-}
-
-function titleSim(a, b) {
-  const A = bigrams(a), B = bigrams(b);
-  if (!A.size || !B.size) return 0;
-  let inter = 0;
-  for (const x of A) if (B.has(x)) inter++;
-  return inter / Math.min(A.size, B.size);
-}
-
-function buildDataIndex(newsCategories, hotPlatforms) {
-  const index = [];
-  const hotLines = [];
-  for (const p of hotPlatforms) {
-    for (const it of (p.items || []).slice(0, 10)) {
-      const id = `H${index.length + 1}`;
-      index.push({ id, title: it.title, source: p.name, url: it.url, kind: "hot" });
-      hotLines.push(`[${id}] ${p.name} #${it.rank}: ${it.title}`);
-    }
-  }
-  const newsLines = [];
-  for (const cat of newsCategories) {
-    for (const sub of cat.subs) {
-      for (const it of sub.items.slice(0, 5)) {
-        const id = `N${index.length + 1}`;
-        index.push({ id, title: it.title, source: `${cat.name}/${sub.name}`, url: it.url, kind: "news" });
-        newsLines.push(`[${id}] ${cat.name}/${sub.name}: ${it.title}`);
-      }
-    }
-  }
-  // 热搜依据若能在新闻中找到同事件的真实报道, 附上「原始报道」标注与链接(找不到不强求)
-  const hotItems = index.filter((x) => x.kind === "hot");
-  const newsItems = index.filter((x) => x.kind === "news");
-  for (const h of hotItems) {
-    let best = null, bestSim = 0.4;
-    for (const n of newsItems) {
-      if (n.url === h.url) continue;
-      const s = titleSim(h.title, n.title);
-      if (s > bestSim) { bestSim = s; best = n; }
-    }
-    if (best) h.original = { title: String(best.title).slice(0, 120), source: best.source, url: best.url };
-  }
-  const dataText = `【热搜榜】\n${hotLines.join("\n")}\n\n【新闻标题】\n${newsLines.slice(0, 120).join("\n")}`;
-  return { index, dataText };
-}
-
 async function generateDigest(newsCategories, hotPlatforms) {
   if (!generator.enabled) { warn("本轮未启用模型，跳过 AI 解读生成"); return null; }
   const { index, dataText } = buildDataIndex(newsCategories, hotPlatforms);
   const digest = await aiJson(
-    "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题(按重要性从高到低,前 4-6 条为当日最重要的核心话题),每个话题说明:发生了什么、为什么重要、意味着什么、接下来关注什么,并标注所属领域。硬性要求:①每个话题必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接;②只依据给定数据,数据中没有的信息不要写,重要影响或预测若无材料支持,明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
+    "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题(按重要性从高到低,前 4-6 条为当日最重要的核心话题),每个话题说明:发生了什么、为什么重要、意味着什么、接下来关注什么,并标注所属领域。硬性要求:①每个话题必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接，只选直接相关的条目，热搜词与讨论不能作为独立事实确认;②只依据给定数据,数据中没有的信息不要写,重要影响或预测若无材料支持,明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
     `今天的数据(每条都有编号,引用依据时用编号):\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"整体形势 2-3 句","items":[{"topic":"话题","category":"领域(只能从以下选:科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["H3","N12"],"tags":["细分标签1"]}]}。items 按全局重要性从高到低排序, 共 10-12 条(前 4-6 条是最重要核心话题); sources 为依据编号数组, 每项 1-6 个编号。`,
     5000
   );
@@ -725,12 +630,7 @@ async function generateDigest(newsCategories, hotPlatforms) {
   digest.items = digest.items
     .slice(0, 12)
     .map((it) => {
-      const srcs = (Array.isArray(it.sources) ? it.sources : [])
-        .map(String).map((s) => s.trim())
-        .map((s) => idxMap.get(s))
-        .filter(Boolean)
-        .slice(0, 6)
-        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url, ...(x.original ? { original: x.original } : {}) }));
+      const srcs = resolveCitations(it.sources, idxMap);
       return {
         topic: String(it.topic || "").slice(0, 80),
         category: normalizeCategory(it.category || it.tags?.join(" ") || ""),
@@ -915,28 +815,21 @@ async function generateWeekly(boardDate) {
     try {
       const j = JSON.parse(readFileSync(p, "utf8"));
       for (const it of (j.items || []).slice(0, 8)) {
-        const ev = (it.sources || []).map((s) => s.source).filter(Boolean);
-        for (const s of it.sources || []) if (s.source && s.url) evidenceMap.set(s.source, s);
-        lines.push(`[${ds} 总榜·${it.importance || "?"}分] ${it.topic} —— ${it.overview || ""} | 依据来源: ${ev.join(", ") || "无"}`);
+        lines.push(archiveLine(ds,it,evidenceMap));
       }
     } catch { /* skip */ }
   }
   if (lines.length < 5) { warn("周榜材料不足(历史归档尚未积累), 跳过"); return null; }
   const dataText = lines.slice(0, 80).join("\n");
   const weekly = await aiJson(
-    "你是资深信息分析师,生成「每周信息总榜」。基于提供的近 7 天每日总榜话题,总结本周真正重要的事件。数量不固定(通常 5-10 个,大事多就多列)。每件给出 importance 评分(0-100),说明发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①sources 字段只能填给定话题的「依据来源」里出现过的来源名,严禁编造;②只依据给定材料,不足时写「现有材料不足,需核验原文」;③客观中立;④输出严格 JSON。",
-    `近 7 天每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"本周总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["来源名1","来源名2"],"tags":["标签"]}]}。items 按 importance 降序, 5-10 个; sources 每项 1-4 个来源名。`,
+    "你是资深信息分析师,生成「每周信息总榜」。基于提供的近 7 天每日总榜话题,总结本周真正重要的事件。数量不固定(通常 5-10 个,大事多就多列)。每件给出 importance 评分(0-100),说明发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①sources 字段只能填与该事件直接相关的「依据编号」(如 R3)，不填媒体名，缺少依据时填空数组;②只依据给定材料,不足时写「现有材料不足,需核验原文」;③客观中立;④输出严格 JSON。",
+    `近 7 天每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"本周总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["R3","R7"],"tags":["标签"]}]}。items 按 importance 降序, 5-10 个; sources 每项 1-4 个来源名。`,
     4000
   );
   if (!weekly || !Array.isArray(weekly.items) || !weekly.items.length) throw new Error("周榜返回格式无效");
   weekly.items = weekly.items
     .map((it) => {
-      const srcs = (Array.isArray(it.sources) ? it.sources : [])
-        .map(String).map((s) => s.trim())
-        .map((s) => evidenceMap.get(s))
-        .filter(Boolean)
-        .slice(0, 4)
-        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url, ...(x.original ? { original: x.original } : {}) }));
+      const srcs = resolveCitations(it.sources, evidenceMap, 4);
       const score = Math.max(0, Math.min(100, parseInt(it.importance, 10) || 0));
       return {
         topic: String(it.topic || "").slice(0, 80),
@@ -973,9 +866,8 @@ function collectMonthMaterial(histDir, yearMonth) {
     try {
       const j = JSON.parse(readFileSync(p, "utf8"));
       for (const it of (j.items || []).slice(0, 6)) {
-        const ev = (it.sources || []).map((s) => s.source).filter(Boolean);
-        for (const s of it.sources || []) if (s.source && s.url) evidenceMap.set(s.source, s);
-        lines.push(`[${ds} 总榜·${it.importance || "?"}分] ${it.topic} —— ${it.overview || ""} | 依据来源: ${ev.join(", ") || "无"}`);
+        if(lines.length===150) return {lines,evidenceMap};
+        lines.push(archiveLine(ds,it,evidenceMap));
       }
     } catch { /* skip */ }
   }
@@ -990,19 +882,14 @@ async function generateMonthly(yearMonth) {
   if (lines.length < 5) { warn("月榜材料不足(本月归档尚少), 跳过"); return null; }
   const dataText = lines.slice(0, 150).join("\n");
   const monthly = await aiJson(
-    "你是资深信息分析师,生成「每月信息总榜」。基于提供的本月每日总榜话题(每条带日期),总结本月真正重要的事件。数量不固定(通常 5-10 个)。每件给出 importance 评分(0-100),说明发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①sources 字段只能填给定话题的「依据来源」里出现过的来源名,严禁编造;②只依据给定材料,不足时写「现有材料不足,需核验原文」;③客观中立;④输出严格 JSON。",
-    `本月每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"本月总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["来源名1","来源名2"],"tags":["标签"]}]}。items 按 importance 降序, 5-10 个; sources 每项 1-4 个来源名。`,
+    "你是资深信息分析师,生成「每月信息总榜」。基于提供的本月每日总榜话题(每条带日期),总结本月真正重要的事件。数量不固定(通常 5-10 个)。每件给出 importance 评分(0-100),说明发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①sources 字段只能填与该事件直接相关的「依据编号」(如 R3)，不填媒体名，缺少依据时填空数组;②只依据给定材料,不足时写「现有材料不足,需核验原文」;③客观中立;④输出严格 JSON。",
+    `本月每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"本月总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["R3","R7"],"tags":["标签"]}]}。items 按 importance 降序, 5-10 个; sources 每项 1-4 个来源名。`,
     4000
   );
   if (!monthly || !Array.isArray(monthly.items) || !monthly.items.length) throw new Error("月榜返回格式无效");
   monthly.items = monthly.items
     .map((it) => {
-      const srcs = (Array.isArray(it.sources) ? it.sources : [])
-        .map(String).map((s) => s.trim())
-        .map((s) => evidenceMap.get(s))
-        .filter(Boolean)
-        .slice(0, 4)
-        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url, ...(x.original ? { original: x.original } : {}) }));
+      const srcs = resolveCitations(it.sources, evidenceMap, 4);
       const score = Math.max(0, Math.min(100, parseInt(it.importance, 10) || 0));
       return {
         topic: String(it.topic || "").slice(0, 80),
@@ -1034,19 +921,14 @@ async function generateThreads(yearMonth) {
   if (lines.length < 5) { warn("脉络材料不足(本月归档尚少), 跳过"); return null; }
   const dataText = lines.slice(0, 150).join("\n");
   const t = await aiJson(
-    "你是资深信息分析师,生成「事件脉络」:从提供的本月每日总榜话题中,识别 4-8 条跨越时间的事件线索(同一事件或主题的持续发展,如某轮政策、某场风波、某场冲突)。每条线索给出:title(线索名)、category、importance(0-100)、development(该线索的发展脉络总结 2-3 句)、events(该线索涉及的关键节点,按时间升序,每节点含日期与该日期的话题,最多 6 个;日期必须写成 12-04 这样的格式)、sources(来源名,只能从给定话题的「依据来源」里选)。硬性要求:只依据给定材料,严禁编造,不要把无关事件硬合并;输出严格 JSON。",
-    `本月每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"脉络总览 2 句","threads":[{"title":"线索名","category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","importance":85,"development":"发展脉络总结 2-3 句","events":[{"date":"12-04","topic":"当时的话题"}],"sources":["来源名1"]}]}。threads 按 importance 降序, 4-8 条; events 的 date 必须是 12-04 这样的两位月-两位日格式。`,
+    "你是资深信息分析师,生成「事件脉络」:从提供的本月每日总榜话题中,识别 4-8 条跨越时间的事件线索(同一事件或主题的持续发展,如某轮政策、某场风波、某场冲突)。每条线索给出:title(线索名)、category、importance(0-100)、development(该线索的发展脉络总结 2-3 句)、events(该线索涉及的关键节点,按时间升序,每节点含日期与该日期的话题,最多 6 个;日期必须写成 12-04 这样的格式)、sources(编号,仅选与该事件直接相关的依据编号如 R3)。硬性要求:只依据给定材料,严禁编造,不要把无关事件硬合并;输出严格 JSON。",
+    `本月每日总榜材料:\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"脉络总览 2 句","threads":[{"title":"线索名","category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","importance":85,"development":"发展脉络总结 2-3 句","events":[{"date":"12-04","topic":"当时的话题"}],"sources":["R3"]}]}。threads 按 importance 降序, 4-8 条; events 的 date 必须是 12-04 这样的两位月-两位日格式。`,
     3500
   );
   if (!t || !Array.isArray(t.threads) || !t.threads.length) throw new Error("事件脉络返回格式无效");
   t.threads = t.threads
     .map((th) => {
-      const srcs = (Array.isArray(th.sources) ? th.sources : [])
-        .map(String).map((s) => s.trim())
-        .map((s) => evidenceMap.get(s))
-        .filter(Boolean)
-        .slice(0, 4)
-        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url, ...(x.original ? { original: x.original } : {}) }));
+      const srcs = resolveCitations(th.sources, evidenceMap, 4);
       return {
         title: String(th.title || "").slice(0, 80),
         category: normalizeCategory(th.category || ""),
@@ -1079,7 +961,7 @@ async function generateDaily(newsCategories, hotPlatforms) {
   if (!generator.enabled) { warn("本轮未启用模型，跳过每日总榜生成"); return null; }
   const { index, dataText } = buildDataIndex(newsCategories, hotPlatforms);
   const daily = await aiJson(
-    "你是资深信息分析师,生成「全天新闻总榜」。基于今天全天收集的热搜与新闻,列出今天真正重要的新闻事件。数量不固定:只挑真正重要的(通常 3-10 个,大事多就多列,大事少就少列,没有大事可只列 1-2 个)。每件给出 importance 重要性评分(0-100 整数,综合考虑影响面、深远程度、关注度),并说明:发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①每件必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接;②只依据给定数据,无材料支持时明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
+    "你是资深信息分析师,生成「全天新闻总榜」。基于今天全天收集的热搜与新闻,列出今天真正重要的新闻事件。数量不固定:只挑真正重要的(通常 3-10 个,大事多就多列,大事少就少列,没有大事可只列 1-2 个)。每件给出 importance 重要性评分(0-100 整数,综合考虑影响面、深远程度、关注度),并说明:发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①每件必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接，只选直接相关的条目，热搜词与讨论不能作为独立事实确认;②只依据给定数据,无材料支持时明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
     `今天的数据(每条都有编号,引用依据时用编号):\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"全天总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["H3","N12"],"tags":["标签"]}]}。items 按 importance 从高到低排序, 数量灵活(3-10 个)。`,
     4000
   );
@@ -1087,12 +969,7 @@ async function generateDaily(newsCategories, hotPlatforms) {
   const idxMap = new Map(index.map((x) => [x.id, x]));
   daily.items = daily.items
     .map((it) => {
-      const srcs = (Array.isArray(it.sources) ? it.sources : [])
-        .map(String).map((s) => s.trim())
-        .map((s) => idxMap.get(s))
-        .filter(Boolean)
-        .slice(0, 6)
-        .map((x) => ({ title: String(x.title).slice(0, 120), source: x.source, url: x.url, ...(x.original ? { original: x.original } : {}) }));
+      const srcs = resolveCitations(it.sources, idxMap);
       const score = Math.max(0, Math.min(100, parseInt(it.importance, 10) || 0));
       return {
         topic: String(it.topic || "").slice(0, 80),
@@ -1320,7 +1197,7 @@ async function annotateAiRank(out) {
   if (!out || !out.text?.items?.length) return out;
   try {
     const tagPool = [
-      ...(out.text.items || []).slice(0, 20).map((r) => ({ name: r.name, company: r.company, board: "文本" })),
+      ...(out.text.items || []).slice(0, 20).map((r) => ({ name: r.name, company: r.company, board: "网页生成偏好" })),
       ...(out.image?.items || []).slice(0, 10).map((r) => ({ name: r.name, company: r.company, board: "图像" })),
     ];
     const seen = new Set();
@@ -1330,11 +1207,14 @@ async function annotateAiRank(out) {
         "你是 AI 模型专家。对给定的每个模型输出「arch」实现架构标签(从「自回归Transformer(MoE),自回归Transformer(稠密),扩散模型(DiT),原生多模态自回归,流匹配音频,其他」选 1 个);不确定就写「未知」。只依据你的知识,不要编造。输出严格 JSON。",
         "模型列表:\n" + uniq.map((m, i) => "[" + (i + 1) + "] " + m.name + " (厂商 " + (m.company || "?") + ", 榜单: " + m.board + ")").join("\n") + "\n\n输出:{\"items\":[{\"name\":\"模型名\",\"arch\":\"...\"}]}"
       );
-      const normN = (s) => String(s || "").toLowerCase().split(": ").pop().trim();
-      const entries = [...new Map(((ann && ann.items) || []).map((x) => [String(x.name).trim(), x])).entries()];
+      const lookup=exactModel(uniq);
+      const annotations=new Map();
+      for(const result of Array.isArray(ann?.items)?ann.items:[]){
+        const model=lookup(result?.name);
+        if(model)annotations.set(model.name,result);
+      }
       const apply = (row, board) => {
-        const n = normN(row.name);
-        const t = entries.find(([k]) => { const kn = normN(k); return kn === n || kn.includes(n) || n.includes(kn); })?.[1];
+        const t=annotations.get(row.name);
         let arch = t ? String(t.arch || "").slice(0, 40) : "";
         if (!arch || arch === "未知") arch = board === "图像" ? "扩散/原生多模态(推断)" : "自回归Transformer(推断)";
         return { ...row, arch };
@@ -1347,36 +1227,32 @@ async function annotateAiRank(out) {
     warn("AI 榜架构标注失败: " + safeError(e));
   }
   try {
-    const tList = (out.text.items || []).slice(0, 30).map((r) => r.name + "(Elo " + r.elo + ", " + (r.open ? "开源" : "闭源") + ", " + r.company + "/" + r.country + ")");
-    const iList = (out.intelligence?.items || []).slice(0, 20).map((r) => r.name + "(指数 " + r.intelligence + ", " + (r.open ? "开源" : "闭源") + ", " + r.company + "/" + r.country + ")");
+    const tList = (out.text.items || []).slice(0, 30).map((r) => r.name + "(Elo " + r.elo + ", " + (r.open===true?"开放权重":r.open===false?"闭源":"开放性未知") + ", " + r.company + "/" + r.country + ")");
+    const iList = (out.intelligence?.items || []).slice(0, 20).map((r) => r.name + "(指数 " + r.intelligence + ", " + (r.open===true?"开放权重":r.open===false?"闭源":"开放性未知") + ", " + r.company + "/" + r.country + ")");
     if (tList.length) {
       const ann = await aiAnnotate(
-        "你是 AI 行业观察员。基于给定的真实榜单数据(只允许使用其中出现的模型,严禁编造),输出「全球大模型格局榜」:按综合实力分梯队 T0(绝对巅峰, 2-4 个)、T1(顶级主力, 3-6 个)、T2(中国及追赶阵营, 4-8 个)、T3(其他地区代表, 1-5 个)。每个模型给: name(必须与给定名称完全一致)、company、country、open(true/false)、score(综合分 0-100,参考 Elo 与指数换算)、note(一句话点评)。最后 summary 写 3-4 句中文格局总结。输出严格 JSON。",
-        "榜单数据:\n文本榜: " + tList.join("; ") + "\n能力指数: " + iList.join("; ") + "\n\n输出:{\"summary\":\"...\",\"tiers\":[{\"tier\":\"T0\",\"name\":\"绝对巅峰\",\"models\":[{\"name\":\"...\",\"company\":\"...\",\"country\":\"...\",\"open\":true,\"score\":95,\"note\":\"...\"}]}]}"
+        "你是 AI 行业观察员。基于给定的真实榜单数据(只允许使用其中出现的模型,严禁编造),输出「全球大模型格局榜」:按本期给出的成绩分为 T0、T1、T2、T3 四档，每档 1 至 6 项。禁止按厂商或地区预分档，同一型号只能出现一次。网页生成偏好 Elo 只反映网页任务，不能代表通用文本能力。禁止外推市场份额或行业垄断。每个模型给: name(必须与给定名称完全一致)、company、country、open(true/false)、score(综合分 0-100,参考 Elo 与指数换算)、note(一句话点评)。最后 summary 写 3-4 句中文格局总结。输出严格 JSON。",
+        "榜单数据:\n网页生成偏好榜: " + tList.join("; ") + "\n能力指数: " + iList.join("; ") + "\n\n输出:{\"summary\":\"...\",\"tiers\":[{\"tier\":\"T0\",\"name\":\"本期领先\",\"models\":[{\"name\":\"...\",\"company\":\"...\",\"country\":\"...\",\"open\":true,\"score\":95,\"note\":\"...\"}]}]}"
       );
-      const liveRows = [...(out.text?.items || []), ...(out.intelligence?.items || [])];
-      const norm = (s) => String(s || "").toLowerCase().split(": ").pop().trim();
-      const byNorm = new Map(liveRows.map((r) => [norm(r.name), r]));
-      const lookup = (n) => {
-        const nn = norm(n);
-        if (byNorm.has(nn)) return byNorm.get(nn);
-        return [...byNorm.entries()].find(([k]) => k.includes(nn) || nn.includes(k))?.[1] || null;
-      };
-      const tiers = (ann?.tiers || [])
+      const lookup=exactModel([...out.text.items.slice(0,30),...(out.intelligence?.items||[]).slice(0,20)]);
+      const used=new Set();
+      const tiers = (Array.isArray(ann?.tiers)?ann.tiers:[])
+        .filter(t=>/^T[0-3]$/.test(t?.tier))
         .map((t) => ({
           tier: String(t.tier || "").slice(0, 4),
           name: String(t.name || "").slice(0, 20),
           models: (Array.isArray(t.models) ? t.models : [])
             .map((m) => {
-              const live = lookup(String(m.name || ""));
-              if (!live) return null;
+              const live=lookup(m?.name);
+              if(!live||used.has(live.name)||!Number.isFinite(m.score)||m.score<0||m.score>100)return null;
+              used.add(live.name);
               return {
                 name: live.name,
-                company: String(m.company || live.company || "").slice(0, 30),
-                country: String(m.country || live.country || "").slice(0, 20),
+                company: String(live.company || "").slice(0, 30),
+                country: String(live.country || "").slice(0, 20),
                 flag: live.flag || "",
-                open: typeof m.open === "boolean" ? m.open : !!live.open,
-                score: Math.max(0, Math.min(100, parseInt(m.score, 10) || 0)),
+                open: typeof live.open==="boolean"?live.open:null,
+                score: Math.round(m.score),
                 note: String(m.note || "").slice(0, 120),
               };
             })

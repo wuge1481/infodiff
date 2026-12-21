@@ -339,7 +339,9 @@ export function hasRankings(data) {
 const options = {timeoutMs:45000, headers:{'User-Agent':'infodiff'}};
 
 export async function fetchModelRank({readJSON,readText,previous,recover=()=>null,warn=()=>{},retry=false}) {
-  const old = previous?.schemaVersion === AIRANK_VERSION ? previous : null;
+  // schema 6 只恢复解读和架构标注，v5 的原始分榜仍能在上游故障时按旧日期回退。
+  const old = previous?.schemaVersion===AIRANK_VERSION ||
+    (AIRANK_VERSION===6 && previous?.schemaVersion===5) ? previous : null;
   const out = {
     text:null, image:null, intelligence:null, benchlm:null, epoch:null, livebench:null,
     video:null, music:null, domains:null, landscape:null, summary:'', boards:{},
@@ -407,4 +409,26 @@ export async function fetchModelRank({readJSON,readText,previous,recover=()=>nul
     };
   }
   return out;
+}
+
+// 允许省略厂商前缀，限唯一的完整型号。保留后缀、推理档位和版本号。
+export function exactModel(rows){
+  const norm=s=>typeof s==='string'?s.normalize('NFKC').toLowerCase().trim():'';
+  const suffix=s=>s.replace(/^[^:]+:\s*/,'');
+  const full=new Map(),short=new Map();
+  for(const row of rows){
+    const name=norm(row?.name);
+    if(!name)continue;
+    const label=suffix(name);
+    const prev=full.get(name);
+    if(prev&&(prev.model||prev.company)!==(row.model||row.company))full.set(name,null);
+    else if(!full.has(name))full.set(name,row);
+    short.set(label,short.has(label)&&short.get(label)!==name?null:name);
+  }
+  return value=>{
+    const key=norm(value);
+    if(!key)return null;
+    if(full.has(key))return full.get(key);
+    return key.includes(':')?null:full.get(short.get(key))||null;
+  };
 }

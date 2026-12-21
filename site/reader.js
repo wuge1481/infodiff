@@ -1,7 +1,7 @@
-import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=16';
-import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=16';
-import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=16';
-import {community} from './community.js?v=16';
+import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=17';
+import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=17';
+import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=17';
+import {community} from './community.js?v=17';
 
 export const research={pulse:'报道对照',changes:'上次以来',outside:'视野之外',timeline:'追踪',globe:'世界地图',annals:'历史今天'};
 export const personal={desk:'工作台',library:'稍后读',follow:'关注',subscriptions:'订阅',status:'运行状态',community:'共建'};
@@ -196,7 +196,14 @@ export function createReader({main,state,notify,render}){
       '<p class="fx-hint">'+external(url,'维基百科贡献者 · '+esc(day.slice(5))+' ↗')+' · '+external('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')+' · 事件摘选及排版调整</p>';
   }
   function watched(){
-    return [...base().rows,...feedRows(book)].filter(it=>book.follows.some(k=>hitFollow(it,k)));
+    const {groups,rows}=base();
+    const pinned=groups.filter(g=>book.follows.includes(text(g.title,96))).flatMap(g=>g.items);
+    const threads=(state.data.threads?.threads||[]).filter(t=>book.follows.includes(text(t.title,96)))
+      .flatMap(t=>t.sources||[]).filter(s=>s.title&&safeUrl(s.url));
+    const hits=book.follows.length?[...rows,...feedRows(book)].filter(it=>book.follows.some(k=>hitFollow(it,k))):[];
+    const unique=new Map();
+    for(const row of [...pinned,...threads,...hits])if(!unique.has(row.url))unique.set(row.url,row);
+    return [...unique.values()];
   }
   function follow(){
     const rows=watched();
@@ -242,7 +249,13 @@ export function createReader({main,state,notify,render}){
   }
   function status(){
     const d=state.data,j=d.journal,a=d.meta?.ai,age=(Date.now()-Date.parse(d.meta?.updatedAt))/36e5;
-    const records=j?.status||[];
+    const details=new Map();
+    for(const p of d.hot?.platforms||[])details.set('hot/'+p.id,{href:'#hot/'+encodeURIComponent(p.id),info:p.alternate?p.description:p.error||''});
+    for(const c of d.news?.categories||[])for(const sub of c.subs||[])for(const f of sub.sources||[]){
+      const info=[f.via,Number.isInteger(f.kept)?'选入 '+f.kept+' 条':'',f.error?'首选入口 · '+f.error:'',f.backupError?'备用 · '+f.backupError:''].filter(Boolean).join(' / ');
+      details.set(c.id+'/'+sub.id+'/'+f.name,{href:f.kept?'#news/'+encodeURIComponent(f.name):'',info});
+    }
+    const records=(j?.status||[]).map(r=>({...r,...details.get(r.key)}));
     const flagged=records.filter(r=>r.reason);
     return mast('我的  /  运行','站点运行状态','快照时间 '+(stamp(d.meta?.updatedAt)||'未知')+' · 北京时间。异常按本轮来源状态和过去 13 轮的数量中位数判断。',stat(records.length,'检查项'))+
       (age>12?none('数据超过 12 小时未更新，请检查网络或自动任务。'):'')+
@@ -253,8 +266,8 @@ export function createReader({main,state,notify,render}){
       <p>调用失败 ${esc(a.failed)} 次，拦截 ${esc(a.blocked)} 次。</p>`:hint('当前快照没有模型用量记录。')}
       ${hint('统计本轮后台生成次数，不含个人问答或供应商账单。来源无条目、沿用、使用备用，或条数低于历史中位数的 35%（至少 3 轮且中位数 ≥ 5）都会提示。')}</section></div>`+
       tabs([['all','全部 '+records.length],['flag','需关注 '+flagged.length]],issue,'issue')+
-      '<div class="panel fx-box">'+(issue==='flag'?flagged:records).filter(r=>matches(query(),r.name,r.reason)).map(r=>
-        `<div class="fx-between fx-health"><span>${esc(r.name)}</span><small>${esc(r.count)} 条 ${r.median!=null?'· 中位 '+esc(r.median):''} ${tag(r.reason||'正常')}</small></div>`).join('')+'</div>';
+      '<div class="panel fx-box">'+(issue==='flag'?flagged:records).filter(r=>matches(query(),r.name,r.reason,r.info)).map(r=>
+        `<div class="fx-between fx-health"><span>${r.href?'<a href="'+esc(r.href)+'">'+esc(r.name)+' ↗</a>':esc(r.name)}${r.info?'<small class="fx-source-note">'+esc(r.info)+'</small>':''}</span><small>${esc(r.count)} 条 ${r.median!=null?'· 中位 '+esc(r.median):''} ${tag(r.reason||'正常')}</small></div>`).join('')+'</div>';
   }
   function desk(){
     const d=state.data,groups=base().groups;

@@ -1,5 +1,5 @@
-import { icon, esc, external, chip, matches, dayLabel, stamp } from './ui.js?v=16';
-import { panorama } from './landscape.js?v=16';
+import { icon, esc, external, safeUrl, chip, matches, dayLabel, stamp } from './ui.js?v=17';
+import { panorama } from './landscape.js?v=17';
 
 // 清除模型生成的内部编号，保留可核对的来源与全文链接。
 const clean = text => String(text ?? '').replace(/[（(]\s*[HN]\d+(?:[\s、,，]+[HN]\d+)*\s*[）)]/g,'');
@@ -9,7 +9,7 @@ function selectedItems(data, state) {
     (state.category === 'all' || category(it) === state.category) &&
     matches(state.query, it.topic, it.title, it.category, it.tags, it.overview, it.why,
       it.implication, it.next, it.development, it.events?.map(e=>e.topic),
-      it.sources?.map(s=>[s.title,s.source,s.original?.title].join(' '))));
+      it.sources?.map(s=>[s?.title,s?.source].join(' '))));
 }
 
 // 归档路径用于导航，简报自身的日期才是正文日期。复制时也要带上异常提示。
@@ -29,8 +29,7 @@ function copyText(data, state) {
     [`${i+1}. ${it.topic || it.title}`, clean(it.overview || it.development), it.why && '为什么重要　'+clean(it.why),
       it.implication && '可能影响　'+clean(it.implication), it.next && '后续关注　'+clean(it.next),
       it.insufficient && '材料有限，请核对原文。',
-      ...(it.sources||[]).map(s=>`[${s.source}] ${s.title} ${s.url}`+
-        (s.original ? `\n关联报道　${s.original.title} ${s.original.url}` : ''))
+      ...references(it).map(s=>`[${s.type} · ${s.source}] ${s.title} ${s.url}`)
     ].filter(Boolean).join('\n')
   )].filter(Boolean).join('\n\n');
 }
@@ -87,16 +86,35 @@ function hero(data, state, count) {
   </section>`;
 }
 
+// v16 及更早的 original 根据标题相似度追加，旧档仍可读，但不把这些自动关联当成引用。
+function references(it) {
+  const links=[],seen=new Set();
+  for(const s of it.sources||[]) {
+    const url=safeUrl(s?.url);
+    if(!url||!s.title||seen.has(url))continue;
+    seen.add(url);
+    const {hostname:host,pathname}=new URL(url);
+    const lookup=/^(?:s\.weibo\.com|(?:m|www)\.baidu\.com|index\.e\.kuaishou\.com|news\.google\.com|trends\.google\.com)$/i.test(host)||/\/(?:search|results|trending)(?:\/|$)/i.test(pathname);
+    const forum=/(?:^|\.)(?:reddit\.com|lemmy\.world|zhihu\.com|v2ex\.com|news\.ycombinator\.com|weibo\.com|tieba\.baidu\.com|stackoverflow\.com|stackexchange\.com|hupu\.com|douban\.com|lobste\.rs)$/i.test(host);
+    const type=lookup?'待核验入口':forum?'社区讨论':'报道与原始链接';
+    links.push({url,title:s.title,source:s.source||host,type});
+  }
+  return links;
+}
 function sourceList(it) {
-  const links = it.sources || [];
-  const sources = [...new Set(links.map(s=>s.source).filter(Boolean))].slice(0,2).join('、');
-  return `${it.insufficient ? '<small class="warn">材料有限，请核对原文</small>' : ''}
-    ${links.length ? `<details class="sources">
+  const links=references(it);
+  const sources=[...new Set(links.map(s=>s.source))].slice(0,2).join('、');
+  const groups=['报道与原始链接','社区讨论','待核验入口'].map(type=>{
+    const list=links.filter(s=>s.type===type);
+    if(!list.length)return '';
+    return '<div class="ref-group"><small>'+type+' · '+list.length+'</small>'+list.map(s=>
+      external(s.url,`<b>${esc(s.source)}</b>${esc(s.title)}${icon('arrow',15)}`)
+    ).join('')+'</div>';
+  }).join('');
+  return `${it.insufficient?'<small class="warn">材料有限，请核对原文</small>':''}
+    ${links.length?`<details class="sources">
       <summary>${icon('link',15)}${links.length} 条来源 ${icon('down',14)}<span class="source-hint">${esc(sources)}</span></summary>
-      <div class="source-list">${links.map(s=>
-        external(s.url,`<b>${esc(s.source)}</b>${esc(s.title)}${icon('arrow',15)}`)+
-        (s.original ? external(s.original.url,`<b>关联报道</b>${esc(s.original.title)}${icon('arrow',15)}`) : '')
-      ).join('')}</div></details>` : ''}`;
+      <div class="source-list">${groups}<small>按链接类型整理。多个入口可能指向同一报道，请核对正文与时间。</small></div></details>`:''}`;
 }
 
 // 速览只保留标题，展开某一项时仍可查看完整内容和证据。
@@ -161,7 +179,7 @@ function renderBrief(data, state, empty) {
         </div>
         ${state.query ? `<div class="result-info" role="status">找到 ${subset.length} 条相关内容<button data-clear>清除搜索</button></div>` : ''}
         ${cards && state.mode==='scan' ? `<div class="panel scan">${cards}</div>` : cards || empty(items.length ? '' : '本期暂无内容，请切换日期或稍后再试。')}
-        <p class="note">${data.method==='rules'?'本期由规则整理，依据标题与来源归组，未调用 AI 生成摘要。':isDigest?'解读仅依据标题和摘要整理，关联报道由程序匹配。':'重要性由 AI 根据影响范围、持续时间和关注度综合评分。'}请以原始报道为准。</p>
+        <p class="note">${data.method==='rules'?'本期由规则整理，依据标题与来源归组，未调用 AI 生成摘要。':isDigest?'解读依据所收录的标题整理。热度和讨论量无法证明消息属实。':'重要性由 AI 根据影响范围、持续时间和关注度综合评分。'}请以原始报道为准。</p>
       </section>
       <aside class="rail" id="rail" aria-label="最新天气与热搜"></aside>
     </div>`;

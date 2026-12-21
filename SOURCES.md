@@ -10,6 +10,15 @@
 - 历史上的今天按北京时间选取 Wikimedia 的同日事件，优先中文，失败再取英文。文字摘自对应语言的维基百科贡献者，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 标注，部分截短和重新排版。各日页面可查贡献历史。最近 14 期留在站点索引，旧资料保留原日期。另列本站同月同日归档。历史索引只展示最近 31 个归档日期的日榜或简报，原始存档另行保存。
 - 运行状态的数量下降提示需要至少 3 次对照，取过去最多 13 个快照的中位数，基数至少 5、当前低于 35% 才提示。沿用、备用或零条目另列。提示用于排查数据变化，不意味着来源存在恶意。
 
+## 新闻和讨论的获取方式
+
+- [机器之心](https://www.jiqizhixin.com/) 原 RSS 现转到[数据服务页](https://www.jiqizhixin.com/data-service)。保留手动阅读入口，历史稿件维持原署名。中文 AI 栏补入[新智元自己的订阅](https://aiera.com.cn/feed/)，单独署名。
+- [极客公园](https://www.geekpark.net/) 的[原站首页接口](https://mainssl.geekpark.net/api/v2)供新闻与热榜共用，筛选近 30 天公开文章。新闻按日期排序，热榜保留原站首页顺序，不按浏览量重排。
+- IGN 先读[游戏新闻专栏](https://www.ign.com/rss/articles/feed?tags=games%2Cnews)，再试[游戏专栏订阅](https://feeds.feedburner.com/ign/games-all)。后者经 FeedBurner 分发，可能含新发布的评测。两者均须直达 IGN 文章。聚合备用另标「Google 新闻」。另收录 [GamesIndustry.biz 行业报道](https://www.gamesindustry.biz/feed/news)。
+- [Reddit 授权规则](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy)要求批准。只应为已获批且允许此用途的应用配置 OAuth，采集不再使用个人 Cookie。无权访问或原榜不可用时，展示 [Hacker News 索引](https://hn.algolia.com/?query=reddit.com&sort=byDate&type=story&searchBy=url)中的讨论入口。HN 时间、标题及票数不能用作 Reddit 热度。
+- [Lemmy.World 科技](https://lemmy.world/c/technology?sort=Hot)按社区 Hot 排序，保留讨论链接和统计。访问原站请遵守[年龄要求和条款](https://legal.lemmy.world/tos/)。[Physics Stack Exchange](https://physics.stackexchange.com/?tab=hot) 与 Stack Overflow 热问展示作者、来源和每项许可，译题如有则保留原题。见[许可说明](https://physics.stackexchange.com/help/licensing)。
+- 简报和榜单用材料编号解析出处。旧版按近似标题附加的关联链接不再作为引用展示或复制。来源类型按链接识别，模型仍可能误选编号，请打开原文核对。
+
 ## 模型和其他信息
 
 [模型实验室](docs/MODELS.md) 列出原榜、权重、发布版本匹配和使用限制。历史备用测评记录标有样本和日期，不与新榜拼接。免费文本报价不保证额度和可用性。本地显存按量化和上下文条件估算。

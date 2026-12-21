@@ -1,6 +1,6 @@
-import { safeUrl, matches } from './ui.js?v=16';
+import { safeUrl, matches } from './ui.js?v=17';
 
-// 只用公开标题和已标注的关联报道。哈希用于本机比较，不把阅读记录提交给服务器。
+// 只用公开标题和明确引用的链接。哈希用于本机比较，不把阅读记录提交给服务器。
 export function keyOf(value) {
   let n=2166136261;
   for(let i=0;i<value.length;i++) n=Math.imul(n^value.charCodeAt(i),16777619);
@@ -48,9 +48,6 @@ export function entries(data) {
     add(it,it.source,s.name,'news',s.stale);
   for(const p of data.hot?.platforms||[]) for(const it of p.items)
     add(it,p.name,p.name,'hot',p.stale);
-  for(const it of data.digest?.items||[])for(const s of it.sources||[]) {
-    if(s.original?.url) add(s.original,s.original.source,it.category,'news');
-  }
   return out;
 }
 export function coverage(list){
@@ -70,7 +67,10 @@ export function coverage(list){
 // 用简报的来源为锚，再把高度重叠的标题与组内首条比较，避免相似度沿链条漂移。
 export function cluster(data,rows=entries(data)){
   const groups=[],byUrl=new Map(),used=new Set(),index=new Map();
-  for(const it of rows)byUrl.set(canonical(it.url),it);
+  for(const it of rows){
+    const url=canonical(it.url);
+    if(!byUrl.has(url)||it.channel==='news')byUrl.set(url,it);
+  }
   function start(title,info={}){
     const group={title,info,items:[],tokens:terms(title)};
     groups.push(group);
@@ -87,8 +87,8 @@ export function cluster(data,rows=entries(data)){
   }
   for(const topic of data.digest?.items||[]){
     if(!topic.topic)continue;
-    const g=start(topic.topic,topic);
-    for(const s of (topic.sources||[]).flatMap(x=>x.original?[x,x.original]:[x])){
+    const g=start(topic.topic,{overview:topic.overview,category:topic.category});
+    for(const s of topic.sources||[]){
       const url=canonical(s.url);
       if(!url||used.has(url))continue;
       const it=byUrl.get(url);

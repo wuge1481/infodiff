@@ -1,14 +1,14 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=16';
-import { initModelLab, renderModelLab } from './model-lab.js?v=16';
-import { icon, esc, prefs } from './ui.js?v=16';
-import { createLoader, readJson } from './data.js?v=16';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=16';
-import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=16';
-import { renderDiscover } from './discover.js?v=16';
-import { renderSteam } from './steam.js?v=16';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=16';
-import { initStudio } from './appearance.js?v=16';
-import { initAssistant } from './assistant.js?v=16';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=17';
+import { initModelLab, renderModelLab } from './model-lab.js?v=17';
+import { icon, esc, prefs } from './ui.js?v=17';
+import { createLoader, readJson } from './data.js?v=17';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=17';
+import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=17';
+import { renderDiscover } from './discover.js?v=17';
+import { renderSteam } from './steam.js?v=17';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=17';
+import { initStudio } from './appearance.js?v=17';
+import { initAssistant } from './assistant.js?v=17';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
@@ -219,6 +219,9 @@ function route() {
   state.date=['digest','daily'].includes(page) && /^\d{4}-\d\d-\d\d$/.test(param)?param:'';
   state.platform=page==='hot'?param:'';
   reset();
+  if(page==='news'&&param&&param.length<=600){
+    try{state.newsSource=decodeURIComponent(param).trim().slice(0,100)}catch{/* 无效来源链接回到全部 */}
+  }
   search.placeholder=({models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型'})[state.view] || '搜索当前板块';
   closeSearch();
   window.scrollTo(0,0);
@@ -246,6 +249,7 @@ main.addEventListener('load',e=>{
 main.addEventListener('change',e=>{
   if (e.target.matches('[data-news-source]')) {
     state.newsSource=e.target.value;
+    history.replaceState(null,'',state.newsSource?'#news/'+encodeURIComponent(state.newsSource):'#news');
     render();
     main.querySelector('[data-news-source]')?.focus({preventScroll:true});
     return;
@@ -334,7 +338,10 @@ main.addEventListener('click', async e=>{
     if (!prop) return;
     state[prop]=ds[prop];
     if (prop==='group') state.sub='all';
-    if (prop==='group'||prop==='sub') state.newsSource='';
+    if (prop==='group'||prop==='sub') {
+      if(state.view==='news'&&state.newsSource)history.replaceState(null,'','#news');
+      state.newsSource='';
+    }
     if (prop==='platform') {
       state.expansions.delete('platforms');
       if(state.view==='hot') history.replaceState(null,'','#hot/'+state.platform);
