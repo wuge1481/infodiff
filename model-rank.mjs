@@ -2,7 +2,7 @@
 import { loadLiveBench } from './livebench.mjs';
 import { arenaBoard } from './lab-rank.mjs';
 
-export const AIRANK_VERSION = 5;
+export const AIRANK_VERSION = 6;
 const routerUrl = 'https://openrouter.ai/api/v1/models';
 const benchUrl = 'https://benchlm.ai/data/leaderboard.json';
 const epochUrl = 'https://epoch.ai/data/eci_scores.csv';
