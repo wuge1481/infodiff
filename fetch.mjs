@@ -19,7 +19,9 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { execFileSync, execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
+import { createGenerator } from "./generation.mjs";
+import { ruleBrief, canUseRules } from "./rule-brief.mjs";
 import { gunzipSync } from "node:zlib";
 import {
   CITIES, WEATHER_CODES, CATEGORIES, HOT_PLATFORMS, OPTIONS,
@@ -566,6 +568,7 @@ function readJson(name) {
 
 // 恢复上一版数据时只读本地历史。浅克隆或没有 Git 时由调用方降级。
 function historyGit(...args) {
+  if (process.env.INFODIFF_STAGED === "true") throw new Error("独立刷新，无 Git 历史");
   return execFileSync("git", args, {
     cwd: __dirname, encoding: "utf8", timeout: 5000, maxBuffer: 16 * 1024 * 1024,
     stdio: ["ignore", "pipe", "ignore"], windowsHide: true,
@@ -631,41 +634,8 @@ function addIds(newsCategories, hotPlatforms) {
 }
 
 // ---------------- AI 调用(可切换任意 OpenAI 兼容端点, 服务商不绑定) ----------------
-function aiConfig() {
-  const deepseek = "https://api.deepseek.com";
-  const base = String(process.env.AI_BASE_URL || deepseek).trim().replace(/\/+$/, "");
-  const model = process.env.AI_MODEL || (base === deepseek ? "deepseek-chat" : "");
-  // 其他供应商必须使用独立配置，避免把原有 DeepSeek 密钥发送给自定义接口。
-  let key = process.env.AI_API_KEY || (base === deepseek ? process.env.DEEPSEEK_API_KEY : "") || "";
-  try {
-    const url = new URL(base);
-    if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash || !model) key = "";
-  } catch { key = ""; }
-  return { base, key, model };
-}
-
-async function aiJson(system, user, maxTokens = 3000) {
-  const { base, key, model } = aiConfig();
-  if (!key) throw new Error("未配置 AI key");
-  const resp = await fetchText(`${base}/chat/completions`, {
-    method: "POST",
-    timeoutMs: 120000,
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-    body: JSON.stringify({
-      model,
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-      temperature: 0.4,
-      max_tokens: maxTokens,
-      response_format: { type: "json_object" },
-    }),
-  });
-  const j = JSON.parse(resp);
-  const content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
-  return JSON.parse(content.replace(/```(?:json)?/g, "").trim());
-}
+const generator = createGenerator(process.env,fetchText);
+const aiJson = generator.generate;
 
 // ---------------- AI 每日解读 (DeepSeek) ----------------
 function digestFingerprint(newsCategories, hotPlatforms) {
@@ -743,8 +713,7 @@ function buildDataIndex(newsCategories, hotPlatforms) {
 }
 
 async function generateDigest(newsCategories, hotPlatforms) {
-  const cfg = aiConfig();
-  if (!cfg.key) { warn("未配置 AI key, 跳过 AI 解读生成"); return null; }
+  if (!generator.enabled) { warn("本轮未启用模型，跳过 AI 解读生成"); return null; }
   const { index, dataText } = buildDataIndex(newsCategories, hotPlatforms);
   const digest = await aiJson(
     "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题(按重要性从高到低,前 4-6 条为当日最重要的核心话题),每个话题说明:发生了什么、为什么重要、意味着什么、接下来关注什么,并标注所属领域。硬性要求:①每个话题必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接;②只依据给定数据,数据中没有的信息不要写,重要影响或预测若无材料支持,明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
@@ -779,14 +748,47 @@ async function generateDigest(newsCategories, hotPlatforms) {
   return digest;
 }
 
-function markDigestStale(oldDigest, reason) {
-  if (oldDigest && oldDigest.items?.length) {
-    oldDigest.stale = true;
-    writeFileSync(join(DATA_DIR, "digest.json"), JSON.stringify(oldDigest, null, 2));
-    warn(`保留旧版解读并标注 stale (${reason})`);
-  } else {
-    warn("无旧版解读可保留");
+// 从上一份有效结果切换到新日期前保留存档，即使不在 Git 仓库里也可跨日阅读。
+function keepPrior(file, previous, date) {
+  const day = previous?.date;
+  if (!/^\d{4}-\d\d-\d\d$/.test(day) || day>=date || !belongsTo(day,file,previous)) return;
+  const dir = join(__dirname, "site", "history", day);
+  mkdirSync(dir,{recursive:true});
+  if (!existsSync(join(dir,file))) writeFileSync(join(dir,file),JSON.stringify(previous,null,2));
+}
+
+async function updateBrief(file, date, categories, platforms) {
+  const old = readJson(file);
+  const fp = digestFingerprint(categories,platforms);
+  if (old?.date>date && old.items?.length) return;
+  if (belongsTo(date,file,old) && old.fingerprint===fp && (old.method!=="rules" || !generator.enabled)) {
+    log(file+" 内容未变，沿用同日结果");
+    return;
   }
+  let next;
+  if (generator.enabled) {
+    try {
+      next = file==="digest.json" ? await generateDigest(categories,platforms) : await generateDaily(categories,platforms);
+      if (!next?.items?.length) throw new Error("没有可用话题");
+      // 不让模型指定额外的顶层字段。
+      next = {summary:next.summary, items:next.items, method:generator.stats.mode};
+    } catch (err) {
+      next = null;
+      warn(file+" 模型生成未完成，"+safeError(err));
+    }
+  }
+  if (!next && canUseRules(old,date)) {
+    next = ruleBrief(categories,platforms,file==="digest.json"?12:10);
+  }
+  if (!next) {
+    if (old?.items?.length) writeFileSync(join(DATA_DIR,file),JSON.stringify({...old,stale:true},null,2));
+    warn(file+" 缺少新材料或已有同日模型稿，保留上一份并标记沿用");
+    return;
+  }
+  keepPrior(file,old,date);
+  const record={...next,date,updatedAt:new Date().toISOString(),fingerprint:fp,stale:false};
+  writeFileSync(join(DATA_DIR,file),JSON.stringify(record,null,2));
+  log(file+" 已更新，方式 "+record.method+"，共 "+record.items.length+" 个话题");
 }
 
 // ---------------- 历史归档 / 回填 / 周榜 ----------------
@@ -843,18 +845,11 @@ function backfillHistory(today) {
       for (const f of ["daily.json", "digest.json", "hot.json"]) {
         const target = join(histDir, ds, f);
         if (existsSync(target)) continue;
-        let sha = "";
         try {
-          sha = execSync(`git log --format=%H --before="${ds}T23:59:59+08:00" -1 -- site/data/${f}`, { encoding: "utf8" }).trim();
-        } catch { sha = ""; }
-        if (!sha) continue;
-        try {
-          const content = execSync(`git show "${sha}:site/data/${f}"`, { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
-          const parsed = JSON.parse(content);
-          // 校验内部日期与目录日期一致, 避免"当天没生成却沿用前一天"的张冠李戴
-          if (!belongsTo(ds, f, parsed)) continue;
+          const parsed = gitFileAt(ds,f);
+          if (!parsed) continue;
           mkdirSync(join(histDir, ds), { recursive: true });
-          writeFileSync(target, content);
+          writeFileSync(target, JSON.stringify(parsed,null,2));
           filled++;
         } catch { /* skip */ }
       }
@@ -868,9 +863,9 @@ function backfillHistory(today) {
 
 function gitFileAt(ds, file) {
   try {
-    const sha = execSync(`git log --format=%H --before="${ds}T23:59:59+08:00" -1 -- site/data/${file}`, { encoding: "utf8" }).trim();
+    const sha = historyGit("log","--format=%H","--before="+ds+"T23:59:59+08:00","-1","--","site/data/"+file).trim();
     if (!sha) return null;
-    const record = JSON.parse(execSync(`git show "${sha}:site/data/${file}"`, { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
+    const record = JSON.parse(historyGit("show",sha+":site/data/"+file));
     return belongsTo(ds, file, record) ? record : null;
   } catch { return null; }
 }
@@ -905,8 +900,7 @@ async function selfHealDailies(boardDate) {
 }
 
 async function generateWeekly(boardDate) {
-  const cfg = aiConfig();
-  if (!cfg.key) { warn("未配置 AI key, 跳过周榜生成"); return null; }
+  if (!generator.enabled) { warn("本轮未启用模型，跳过周榜生成"); return null; }
   const histDir = join(__dirname, "site", "history");
   const days = [];
   for (let i = 0; i < 7; i++) {
@@ -989,8 +983,7 @@ function collectMonthMaterial(histDir, yearMonth) {
 }
 
 async function generateMonthly(yearMonth) {
-  const cfg = aiConfig();
-  if (!cfg.key) { warn("未配置 AI key, 跳过月榜生成"); return null; }
+  if (!generator.enabled) { warn("本轮未启用模型，跳过月榜生成"); return null; }
   const histDir = join(__dirname, "site", "history");
 
   const { lines, evidenceMap } = collectMonthMaterial(histDir, yearMonth);
@@ -1034,8 +1027,7 @@ async function generateMonthly(yearMonth) {
 }
 
 async function generateThreads(yearMonth) {
-  const cfg = aiConfig();
-  if (!cfg.key) { warn("未配置 AI key, 跳过事件脉络生成"); return null; }
+  if (!generator.enabled) { warn("本轮未启用模型，跳过事件脉络生成"); return null; }
   const histDir = join(__dirname, "site", "history");
 
   const { lines, evidenceMap } = collectMonthMaterial(histDir, yearMonth);
@@ -1084,8 +1076,7 @@ async function generateThreads(yearMonth) {
   return t;
 }
 async function generateDaily(newsCategories, hotPlatforms) {
-  const cfg = aiConfig();
-  if (!cfg.key) { warn("未配置 AI key, 跳过每日总榜生成"); return null; }
+  if (!generator.enabled) { warn("本轮未启用模型，跳过每日总榜生成"); return null; }
   const { index, dataText } = buildDataIndex(newsCategories, hotPlatforms);
   const daily = await aiJson(
     "你是资深信息分析师,生成「全天新闻总榜」。基于今天全天收集的热搜与新闻,列出今天真正重要的新闻事件。数量不固定:只挑真正重要的(通常 3-10 个,大事多就多列,大事少就少列,没有大事可只列 1-2 个)。每件给出 importance 重要性评分(0-100 整数,综合考虑影响面、深远程度、关注度),并说明:发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①每件必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接;②只依据给定数据,无材料支持时明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
@@ -1198,7 +1189,7 @@ async function fetchGitHubTrending() {
 }
 
 async function aiAnnotate(system, user) {
-  if (!aiConfig().key) return null;
+  if (!generator.enabled) return null;
   try {
     return await aiJson(system, user, 3000);
   } catch {
@@ -1404,35 +1395,14 @@ async function main() {
       untranslated: (titles.total - titles.done) + (summaries.total - summaries.done),
     },
     generatedBy: "fetch.mjs",
+    ai: generator.stats,
   };
 
   const snapshots = {
     "news.json": {updatedAt, categories}, "hot.json": {updatedAt, platforms},
     "weather.json": weather, "meta.json": meta,
   };
-  const fp = digestFingerprint(categories, platforms);
-  const oldDigest = readJson("digest.json");
-  const reuse = oldDigest && oldDigest.date === today && !oldDigest.stale && oldDigest.fingerprint === fp && oldDigest.items?.length;
-  if (reuse) {
-    log(`内容指纹未变 (${fp}), 复用已有解读`);
-  } else {
-    try {
-      const gen = await generateDigest(categories, platforms);
-      if (gen) {
-        gen.date = today;
-        gen.updatedAt = new Date().toISOString();
-        gen.fingerprint = fp;
-        gen.stale = false;
-        writeFileSync(join(DATA_DIR, "digest.json"), JSON.stringify(gen, null, 2));
-        log(`AI 解读已生成 (${gen.items.length} 个话题, 指纹 ${fp})`);
-      } else {
-        markDigestStale(oldDigest, "未配置 API key 或生成返回空");
-      }
-    } catch (e) {
-      warn(`AI 解读生成失败: ${safeError(e)}`);
-      markDigestStale(oldDigest, safeError(e));
-    }
-  }
+  await updateBrief("digest.json",today,categories,platforms);
 
   log("== 每日总榜 ==");
   const bjHour = parseInt(bjNow.toLocaleString("en-GB", { timeZone: "Asia/Shanghai", hour: "2-digit", hour12: false }), 10);
@@ -1467,37 +1437,20 @@ async function main() {
   }
 
   // 自愈: 补生成最近缺失日期的总榜(每次运行都检查)
-  await selfHealDailies(boardDate);
+  if (generator.enabled) await selfHealDailies(boardDate);
 
   if (inNightly) {
-    const oldDaily = readJson("daily.json");
     const late = today !== boardDate;
-    if (belongsTo(boardDate, "daily.json", oldDaily) && (late || oldDaily.fingerprint === fp)) {
-      log("今日总榜已生成且数据未变, 跳过");
-    } else {
-      try {
-        const sourceNews = late ? gitFileAt(boardDate, "news.json")?.categories : categories;
-        const sourceHot = late ? gitFileAt(boardDate, "hot.json")?.platforms : platforms;
-        if (!sourceNews || !sourceHot) throw new Error("补跑时缺少对应日期的新闻或热搜");
-        const dl = await generateDaily(sourceNews, sourceHot);
-        if (dl) {
-          dl.date = boardDate;
-          dl.updatedAt = new Date().toISOString();
-          dl.fingerprint = late ? digestFingerprint(sourceNews, sourceHot) : fp;
-          dl.stale = false;
-          writeFileSync(join(DATA_DIR, "daily.json"), JSON.stringify(dl, null, 2));
-          log(`每日总榜已生成 (${dl.items.length} 个事件)`);
-        } else if (oldDaily && oldDaily.items?.length) {
-          oldDaily.stale = true;
-          writeFileSync(join(DATA_DIR, "daily.json"), JSON.stringify(oldDaily, null, 2));
-          warn("每日总榜未生成(无 key), 保留旧版并标注");
-        }
-      } catch (e) {
-        warn(`每日总榜生成失败: ${safeError(e)}`);
-        if (oldDaily && oldDaily.items?.length) {
-          oldDaily.stale = true;
-          writeFileSync(join(DATA_DIR, "daily.json"), JSON.stringify(oldDaily, null, 2));
-        }
+    const oldDaily = readJson("daily.json");
+    if (!late || !belongsTo(boardDate, "daily.json", oldDaily)) {
+      // 本地定时任务延迟跨日时仍可用尚未覆盖的昨日采集文件，不将今日内容标为昨日。
+      const previous = (file, record) => belongsTo(boardDate,file,record) ? record : gitFileAt(boardDate,file);
+      const sourceNews = late ? previous("news.json",oldNews)?.categories : categories;
+      const sourceHot = late ? previous("hot.json",oldHot)?.platforms : platforms;
+      if (sourceNews && sourceHot) {
+        await updateBrief("daily.json",boardDate,sourceNews,sourceHot);
+      } else {
+        warn("补跑时缺少对应日期的新闻或热搜");
       }
     }
 
@@ -1588,7 +1541,7 @@ async function main() {
       }
     }
   } else {
-    log(`当前北京时间 ${bjHour} 点, 不在夜间流程窗口(22:00-次日01:59; FORCE_NIGHTLY=true 可强制)`);
+    log(`当前北京时间 ${bjHour} 点, 不在夜间流程窗口(21:00-次日01:59; FORCE_NIGHTLY=true 可强制)`);
   }
 
   log("== 排行榜: GitHub 热门 / DSH 插件 / AI 模型 ==");
@@ -1624,6 +1577,7 @@ async function main() {
   const needsRetry = sameDay && (
     ["text","image","intelligence","benchlm","epoch","livebench"].some(k => !oldAi[k]?.items?.length || oldAi[k].stale)
     || [...labKeys,...mediaKeys].some(k=>missingBoard(oldAi.boards?.[k]))
+    || ['arenaChinese','summaryConsistency','freeApi'].some(k=>missingBoard(oldAi.boards?.[k]))
     || Object.values(oldAi.boards || {}).some(board => board.stale)
   );
   if (sameDay && !needsRetry) {
@@ -1654,7 +1608,7 @@ async function main() {
   let steam;
   try {
     steam = await fetchSteam({
-      read: fetchJSON, generate: aiConfig().key ? aiJson : null,
+      read: fetchJSON, generate: generator.enabled ? aiJson : null,
       steamId: publishLibrary ? process.env.STEAM_ID?.trim() : "",
       steamKey: publishLibrary ? process.env.STEAM_API_KEY?.trim() : "",
       categories, previous: oldSteam,
@@ -1668,6 +1622,9 @@ async function main() {
   }
   writeFileSync(join(DATA_DIR, "steam.json"), JSON.stringify(steam, null, 2));
 
+  if (generator.stats.blocked || generator.stats.failed) {
+    warn("本轮模型请求 " + generator.stats.calls + " 次，失败 " + generator.stats.failed + " 次，因限额拦截 " + generator.stats.blocked + " 次");
+  }
   writeFileSync(join(DATA_DIR, "meta.json"), JSON.stringify(meta, null, 2));
   writeFileSync(join(DATA_DIR, "news.json"), JSON.stringify(snapshots["news.json"], null, 2));
   writeFileSync(join(DATA_DIR, "weather.json"), JSON.stringify(weather, null, 2));

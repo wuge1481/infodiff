@@ -35,7 +35,7 @@ jobs:
           fetch-depth: 0   # 完整历史, 供历史回填使用
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 20
+          node-version: 22
       - name: 抓取数据
         run: node fetch.mjs
         env:
@@ -46,12 +46,15 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          AI_CALL_LIMIT: ${{ vars.AI_CALL_LIMIT }}
           AI_MODEL: ${{ secrets.AI_MODEL }}
           PUBLISH_STEAM_LIBRARY: ${{ vars.PUBLISH_STEAM_LIBRARY }}
           STEAM_ID: ${{ secrets.STEAM_ID }}
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
           FORCE_NIGHTLY: ${{ github.event.inputs.nightly }}
           RETRO_DAILY: ${{ github.event.inputs.retro }}
+      - name: 生成历史回看和来源健康索引
+        run: node extras.mjs
       - name: 校验数据
         run: node validate.mjs
       - name: 提交数据更新

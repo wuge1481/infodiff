@@ -1,5 +1,6 @@
 // 公开榜单保持各自的分数、名次和原始链接，不跨榜折算。
 import { loadLiveBench } from './livebench.mjs';
+import { arenaBoard } from './lab-rank.mjs';
 
 export const AIRANK_VERSION = 5;
 const routerUrl = 'https://openrouter.ai/api/v1/models';
@@ -74,6 +75,7 @@ export function vendorMeta(vendor, origin) {
 function routerFields(m) {
   const priceIn = price(m.pricing?.prompt);
   const priceOut = price(m.pricing?.completion);
+  const maxOutput = number(m.top_provider?.max_completion_tokens);
   const inputModalities = m.architecture?.input_modalities;
   const outputModalities = m.architecture?.output_modalities;
   return {
@@ -83,6 +85,7 @@ function routerFields(m) {
     open:typeof m.is_open_weight === 'boolean' ? m.is_open_weight : null,
     hfId:supportedId(m.hugging_face_id) ? m.hugging_face_id : undefined,
     contextLength:number(m.context_length), inputModalities, outputModalities,
+    maxOutputTokens:positiveRank(maxOutput) ? maxOutput : undefined,
   };
 }
 function purposes(fields, track) {
@@ -119,6 +122,27 @@ function selectModels(models) {
 function routerBoards(json, lookup) {
   const boards = {};
   const indices = new Map(), arenas = new Map();
+  // 免费路由按原始 ID 单独列出。不能将付费主路由的上下文上限带入免费版。
+  const routes=new Map();
+  for (const m of json.data) {
+    if (!supportedId(m?.id) || (m.id.includes(':') && !m.id.endsWith(':free'))) continue;
+    const fields=routerFields(m);
+    if (!fields.free || !positiveRank(fields.contextLength) || !fields.outputModalities?.includes('text')
+        || (m.pricing?.request!=null && number(m.pricing.request)!==0)) continue;
+    const name=m.name || m.id;
+    const vendor=name.includes(': ') ? name.split(': ')[0] : m.id.split('/')[0];
+    routes.set(m.id,{...fields,...vendorMeta(vendor),model:m.id,name,url:fields.priceUrl,purpose:purposes(fields,'免费路由')});
+  }
+  const free=[...routes.values()].sort((a,b)=>b.contextLength-a.contextLength);
+  if (free.length) {
+    for (const [i,row] of free.entries()) row.rank=i && free[i-1].contextLength===row.contextLength ? free[i-1].rank : i+1;
+    boards.freeApi={
+      title:'免费 API · 上下文',source:'OpenRouter',metric:'contextLength',metricLabel:'上下文',unit:' tokens',domain:'text',
+      url:'https://openrouter.ai/models?max_price=0',dataUrl:routerUrl,methodUrl:'https://openrouter.ai/docs/api-reference/limits',
+      description:'只纳入输入与输出文本报价均为零的路由，按上下文长度排序。限额、可用性及其他模态费用以平台为准。',
+      items:free,
+    };
+  }
   for (const {model:m, freeUrl} of selectModels(json.data)) {
     const vendor = m.name?.includes(': ') ? m.name.split(': ')[0] : m.id.split('/')[0];
     const meta = vendorMeta(vendor);
@@ -272,6 +296,42 @@ function epochBoards(csv, lookup) {
   }};
 }
 
+const hhemSource='https://github.com/vectara/hallucination-leaderboard';
+const hhemRaw='https://raw.githubusercontent.com/vectara/hallucination-leaderboard/main/README.md';
+// 只读取 Vectara 发布的摘要评估表。数据集、评估器、回答率都影响解读。
+export function summaryBoard(raw) {
+  const date=raw.match(/^Last updated on ([A-Z][a-z]+ \d{1,2}, \d{4})\s*$/m)?.[1];
+  const time=Date.parse(date+' UTC');
+  const header='|Model|Hallucination Rate|Factual Consistency Rate|Answer Rate|Average Summary Length (Words)|';
+  const lines=raw.split(/\r?\n/).map(s=>s.trim());
+  const start=lines.indexOf(header);
+  if (start<0 || !Number.isFinite(time) || !/^\|[-:|]+$/.test(lines[start+1])) throw new Error('评估表结构变化');
+  const items=[], seen=new Set();
+  for (const line of lines.slice(start+2)) {
+    if (!line.startsWith('|')) break;
+    const fields=line.slice(1,-1).split('|').map(s=>s.trim());
+    const [model,rate,consistent,answered,length]=fields;
+    if (fields.length!==5 || !model || model.length>160 || seen.has(model) || !line.endsWith('|')
+      || ![rate,consistent,answered].every(x=>/^\d+(?:\.\d+)?\s*%$/.test(x) && parseFloat(x)<=100)
+      || Math.abs(parseFloat(rate)+parseFloat(consistent)-100)>0.11 || !(number(length)>0))
+      throw new Error('评估表内容变化');
+    seen.add(model);
+    const vendor=model.includes('/') ? model.split('/')[0] : '';
+    items.push({name:model,model,...vendorMeta(vendor),purpose:'摘要一致性',score:parseFloat(consistent),
+      hallucination:parseFloat(rate),answerRate:parseFloat(answered),avgWords:number(length)});
+  }
+  if (!items.length) throw new Error('评估为空');
+  items.sort((a,b)=>b.score-a.score);
+  for (const [i,item] of items.entries()) item.rank=i && item.score===items[i-1].score ? items[i-1].rank : i+1;
+  return {
+    title:'摘要事实一致性',source:'Vectara · HHEM',domain:'text',metric:'score',metricLabel:'一致率',unit:'%',
+    url:hhemSource,dataUrl:hhemRaw,license:'Apache-2.0',licenseUrl:hhemSource+'/blob/main/LICENSE',
+    date:new Date(time).toISOString().slice(0,10),
+    description:'按原文摘要的事实一致率排序。还应参照回答率与摘要长度。仅评价这一摘要任务，不能推断通用问答的正确率。',
+    items,
+  };
+}
+
 const top = ['text','image','intelligence','benchlm','epoch','livebench','video','music'];
 export function hasRankings(data) {
   return [...top.map(key=>data?.[key]), ...Object.values(data?.boards || {})].some(b=>b?.items?.length && !b.stale);
@@ -291,7 +351,7 @@ export async function fetchModelRank({readJSON,readText,previous,recover=()=>nul
     if (top.includes(key)) out[key] = board;
     else out.boards[key] = board;
   }
-  const router = key=>['text','image','intelligence'].includes(key) || key.startsWith('arena_') || key.startsWith('aa_');
+  const router = key=>['text','image','intelligence','freeApi'].includes(key) || key.startsWith('arena_') || key.startsWith('aa_');
   const bench = key=>key === 'benchlm' || key.startsWith('benchlm_');
   const epoch = key=>key === 'epoch';
   // 每个来源单独保留日期。若只缺一组，同日重试不会改写可用榜单的抓取时间。
@@ -320,9 +380,19 @@ export async function fetchModelRank({readJSON,readText,previous,recover=()=>nul
   const refreshBench = needs(bench,['benchlm']);
   const refreshEpoch = needs(epoch,['epoch']);
   // 只重试 BenchLM 或 ECI 时也要重新读取完整的价格映射，避免从已截取的榜单反推唯一匹配。
-  await load('OpenRouter',router,refreshRouter || refreshBench || refreshEpoch,
+  await load('OpenRouter',router,refreshRouter || refreshBench || refreshEpoch || !existing.freeApi?.items?.length,
     async()=>routerBoards(await readJSON(routerUrl,options),lookup));
   await Promise.all([
+    load('Arena 中文',k=>k==='arenaChinese',needs(k=>k==='arenaChinese',['arenaChinese']),async()=>({
+      arenaChinese:await arenaBoard(readText,{
+        config:'text_style_control',category:'chinese',title:'LMArena · 中文对话',domain:'text',purpose:'中文对话',
+        url:'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest',
+        description:'中文分类下的风格校正对战偏好，保留原始配置及票数。文风偏好和知识题正确率需分别解读。',
+      }),
+    })),
+    load('Vectara',k=>k==='summaryConsistency',needs(k=>k==='summaryConsistency',['summaryConsistency']),async()=>({
+      summaryConsistency:summaryBoard(await readText(hhemRaw,{timeoutMs:15000,headers:{Accept:'text/plain'}})),
+    })),
     load('BenchLM',bench,refreshBench || refreshRouter,async()=>benchBoards(await readJSON(benchUrl,options),lookup)),
     load('Epoch',epoch,refreshEpoch || refreshRouter,async()=>epochBoards(await readText(epochUrl,options),lookup)),
   ]);

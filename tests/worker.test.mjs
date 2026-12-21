@@ -223,3 +223,22 @@ test('代理拒绝无效自定义地址，不向数据源转发任何凭证，�
   assert.equal(error.status,500);
   assert.doesNotMatch(await error.text(),/private details/);
 });
+
+test('独立部署按数据目录推断来源，来源白名单不改变读取目录，畸形配置拒绝外发', async t => {
+  const trace = [];
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    const u=new URL(url);
+    if (u.hostname==='model.invalid') return Response.json({choices:[{message:{content:'ok'}}]});
+    trace.push([url,options.headers]);
+    return Response.json(news);
+  });
+  const body=JSON.stringify({id:'n1', DATA_BASE:'https://ignore.invalid'});
+  for (const DATA_BASE of ['https://key@reader.invalid/','http://reader.invalid','https://reader.invalid/?secret']) {
+    assert.equal((await invoke('explain',{body,env:{...services,DATA_BASE}})).status,503);
+  }
+  const env={...services,DATA_BASE:origin+'/reader/data/',ALLOW_ORIGIN:undefined};
+  assert.equal((await invoke('explain',{body,env,headers:{Origin:'https://other.invalid'}})).status,403);
+  assert.equal((await invoke('explain',{body,env})).status,200);
+  assert.equal((await invoke('explain',{body,env:{...services,DATA_BASE:'https://data.invalid/site/data'}})).status,200);
+  assert.deepEqual(trace,[[origin+'/reader/data/news.json',undefined],['https://data.invalid/site/data/news.json',undefined]]);
+});

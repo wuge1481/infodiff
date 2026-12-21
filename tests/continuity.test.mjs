@@ -14,7 +14,7 @@ function drill(t, mode, expose = false) {
   const dir = mkdtempSync(join(tmpdir(), 'infodiff-drill-'));
   t.after(() => rmSync(dir, {recursive:true, force:true}));
   mkdirSync(join(dir,'site/data'), {recursive:true});
-  for (const file of ['fetch.mjs','config.mjs','archive.mjs','translation.mjs','steam.mjs','livebench.mjs','public-safety.mjs',
+  for (const file of ['fetch.mjs','generation.mjs','rule-brief.mjs','config.mjs','archive.mjs','translation.mjs','steam.mjs','livebench.mjs','public-safety.mjs',
     'model-rank.mjs','lab-rank.mjs','media-rank.mjs',
     'rss.mjs','cn-rank.mjs','community-rank.mjs','hot-sources.mjs',
     'site/data/news.json','site/data/hot.json','site/data/weather.json']) {
@@ -28,6 +28,7 @@ function drill(t, mode, expose = false) {
   const env = {DRILL:mode, STEAM_ID:'mock-account', STEAM_API_KEY:'simulated-credential'};
   if (mode === 'success') env.PUBLISH_STEAM_LIBRARY = 'true';
   if (expose) writeFileSync(join(dir,'site/mock.js'), JSON.stringify(env.STEAM_API_KEY));
+  if (mode === 'rules') env.AI_CALL_LIMIT = '0';
   if (mode !== 'no-key') env.DEEPSEEK_API_KEY = 'offline-test';
   const result = spawnSync(process.execPath, ['--import',fixture,'fetch.mjs'], {
     cwd:dir, env, encoding:'utf8', timeout:30000, maxBuffer:4*1024*1024
@@ -45,7 +46,7 @@ function drill(t, mode, expose = false) {
   if (mode === 'success') assert.ok(library?.error, '同意公开时尝试请求游戏库，模拟离线后提供提示');
   else assert.equal(library, null, '默认不公开个人库，也不沿用上一轮游戏列表');
   const calls = read('model-calls.json');
-  if (mode === 'no-key') assert.deepEqual(calls,[]);
+  if (mode === 'no-key' || mode === 'rules') assert.deepEqual(calls,[]);
   else assert.deepEqual([...new Set(calls)],['https://api.deepseek.com/chat/completions']);
   assert.ok(read('site/data/meta.json').newsCount > 0, '信源中断后应保留已有新闻');
   assert.ok(read('site/data/hot.json').platforms.some(p=>p.stale && p.items.length));
@@ -58,7 +59,13 @@ function drill(t, mode, expose = false) {
   } else {
     assert.deepEqual(ai,{...rankings,stale:true},'全部榜单来源失败时保留原日期与内容');
   }
-  if (mode === 'success') {
+  if (mode === 'rules') {
+    assert.equal(read('site/data/meta.json').ai.mode,'rules');
+    assert.equal(digest.method,'rules');
+    assert.equal(digest.stale,false);
+    assert.equal(digest.items[0].sources[0].url,'https://offline.invalid/item');
+    assert.equal(digest.items[0].topic,'开源软件可持续性研讨会发布日程');
+  } else if (mode === 'success') {
     assert.equal(digest.items[0].topic,'模拟解读');
     assert.equal(digest.stale,false);
   } else {
@@ -70,3 +77,4 @@ test('仅配置 DeepSeek 时可以独立生成简报', t=>drill(t,'success'));
 test('DeepSeek 返回 503 时保留旧简报和原日期', t=>drill(t,'unavailable'));
 test('没有任何模型密钥时保留新闻、热搜和旧简报', t=>drill(t,'no-key'));
 test('抓取完成时拦截公开目录中误写的本轮密钥', t=>drill(t,'success',true));
+test('AI 限额归零后不请求接口，仍用新材料生成可核实的规则简报', t=>drill(t,'rules'));

@@ -2,12 +2,13 @@
 // 用法: node serve.mjs  然后浏览器打开 http://127.0.0.1:8787
 import http from "node:http";
 import { createReadStream } from "node:fs";
+import { realpathSync } from "node:fs";
 import { realpath, stat } from "node:fs/promises";
 import { join, extname, sep } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { pathToFileURL } from "node:url";
 
-const root = await realpath(new URL("./site", import.meta.url));
+const defaultRoot = new URL("./site", import.meta.url);
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -33,7 +34,7 @@ function unchanged(headers, etag, mtimeMs) {
   return Math.floor(mtimeMs / 1000) * 1000 <= Date.parse(headers["if-modified-since"]);
 }
 
-async function serve(req, res) {
+async function serve(req, res, root) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "no-referrer");
   res.setHeader("X-Frame-Options", "DENY");
@@ -65,9 +66,10 @@ async function serve(req, res) {
   await pipeline(createReadStream(file), res);
 }
 
-export function createPreviewServer() {
+export function createPreviewServer(directory = defaultRoot) {
+  const root = realpathSync.native(directory);
   return http.createServer((req, res) => {
-    serve(req, res).catch(error => {
+    serve(req, res, root).catch(error => {
       if (res.destroyed || res.headersSent) return res.destroy();
       if (error instanceof URIError) return fail(res, 400);
       if (["ENOENT", "ENOTDIR", "ENAMETOOLONG"].includes(error.code)) return fail(res, 404);
