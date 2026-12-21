@@ -1,10 +1,12 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v15';
+const CACHE = 'infodiff-reader-v16';
 const scope = self.registration.scope;
-const shell = ['./', './index.html', './styles.css?v=15', './app.js?v=15',
-  './manifest.webmanifest?v=15', './icons/icon-192.png?v=15', './icons/icon-512.png?v=15',
-  './studio.css?v=15', './daylight.js?v=15', './appearance.js?v=15', './artwork.js?v=15', './cosmos.js?v=15',
-  './atlas.css?v=15', './atlas.js?v=15', './catalog.js?v=15', './ui.js?v=15', './brief.js?v=15', './data.js?v=15', './discover.js?v=15', './feeds.js?v=15', './assistant.js?v=15', './vault.js?v=15', './landscape.js?v=15', './steam.js?v=15'];
+const shell = ['./reader.css?v=16','./reader.js?v=16','./reader-store.js?v=16','./signals.js?v=16','./land.svg?v=16','./community.js?v=16',
+  './model-lab.css?v=16','./model-lab.js?v=16','./model-metrics.js?v=16','./model-cards.js?v=16','./scenes.js?v=16',
+  './', './index.html', './styles.css?v=16', './app.js?v=16',
+  './manifest.webmanifest?v=16', './icons/icon-192.png?v=16', './icons/icon-512.png?v=16',
+  './studio.css?v=16', './daylight.js?v=16', './appearance.js?v=16', './artwork.js?v=16', './cosmos.js?v=16',
+  './atlas.css?v=16', './atlas.js?v=16', './catalog.js?v=16', './ui.js?v=16', './brief.js?v=16', './data.js?v=16', './discover.js?v=16', './feeds.js?v=16', './assistant.js?v=16', './vault.js?v=16', './landscape.js?v=16', './steam.js?v=16'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。
