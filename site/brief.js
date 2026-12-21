@@ -1,5 +1,5 @@
-import { icon, esc, external, chip, matches, dayLabel, stamp } from './ui.js?v=15';
-import { panorama } from './landscape.js?v=15';
+import { icon, esc, external, chip, matches, dayLabel, stamp } from './ui.js?v=16';
+import { panorama } from './landscape.js?v=16';
 
 // 清除模型生成的内部编号，保留可核对的来源与全文链接。
 const clean = text => String(text ?? '').replace(/[（(]\s*[HN]\d+(?:[\s、,，]+[HN]\d+)*\s*[）)]/g,'');
@@ -78,7 +78,7 @@ function hero(data, state, count) {
       ${status(data,state)}
       <div class="hero-title">
         <h1>${label}</h1>
-        <span class="ai">${icon('sparkle',15)}AI ${full?'生成':'评分'}</span>
+        <span class="ai">${icon('sparkle',15)}${data.method==='rules'?'规则整理':full?'AI 生成':'AI 评分'}</span>
       </div>
       ${data.summary && !state.query ? `<p id="summary">${esc(clean(data.summary))}</p>
         <button class="read-summary" aria-expanded="false" aria-controls="summary">展开摘要 ${icon('down',14)}</button>`:''}
@@ -153,6 +153,7 @@ function renderBrief(data, state, empty) {
     `<button class="chip" data-mode="${key}" aria-pressed="${state.mode===key}" title="${hint}">${label}</button>`).join('');
   const cards = subset.map((it,i)=>story(it,i,state)).join('');
   return `${heading}
+    ${isDigest&&!state.date?'<nav class="fx-strip" aria-label="阅读捷径"><a href="#changes">上次以来'+(state.newTopics!=null?' · '+state.newTopics+' 个新话题':'')+'</a><a href="#pulse">对照报道</a><a href="#follow">我的关注</a><a href="#desk">工作台 ↗</a></nav>':''}
     <div class="columns">
       <section class="feed">
         <div class="filters"><div class="chips">${filters}</div>
@@ -160,7 +161,7 @@ function renderBrief(data, state, empty) {
         </div>
         ${state.query ? `<div class="result-info" role="status">找到 ${subset.length} 条相关内容<button data-clear>清除搜索</button></div>` : ''}
         ${cards && state.mode==='scan' ? `<div class="panel scan">${cards}</div>` : cards || empty(items.length ? '' : '本期暂无内容，请切换日期或稍后再试。')}
-        <p class="note">${isDigest?'解读仅依据标题和摘要整理，关联报道由程序匹配。':'重要性由 AI 根据影响范围、持续时间和关注度综合评分。'}请以原始报道为准。</p>
+        <p class="note">${data.method==='rules'?'本期由规则整理，依据标题与来源归组，未调用 AI 生成摘要。':isDigest?'解读仅依据标题和摘要整理，关联报道由程序匹配。':'重要性由 AI 根据影响范围、持续时间和关注度综合评分。'}请以原始报道为准。</p>
       </section>
       <aside class="rail" id="rail" aria-label="最新天气与热搜"></aside>
     </div>`;

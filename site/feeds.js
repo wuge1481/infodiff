@@ -1,4 +1,4 @@
-import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=15';
+import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=16';
 
 function weatherIcon(code) {
   const sun = code <= 2;
@@ -134,6 +134,7 @@ function article(it,state) {
   return `<article class="news-item${state.read.has(it.url)?' read':''}" data-url="${esc(it.url)}">
     ${external(it.url,`<h3>${esc(title)}</h3>${meta}${summary&&!duplicate?`<p>${esc(summary)}</p>`:''}`,'news-link')}
     <div class="actions"><small>${esc(it.source)}${it.via?` · 经${esc(it.via)}`:''}　${esc(timeAgo(it.publishedAt))}</small>
+      <button data-later>${state.saved?.(it.url)?'已存':'稍后读'}</button>
       <button data-detail>${icon('sparkle',16)}详解</button>
       <button data-star aria-pressed="${fav}" aria-label="${fav?'取消收藏':'收藏'}">${icon('bookmark',17)}</button>
     </div></article>`;

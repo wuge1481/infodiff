@@ -1,21 +1,22 @@
-import { icon, esc, prefs } from './ui.js?v=15';
-import { createLoader, readJson } from './data.js?v=15';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=15';
-import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=15';
-import { renderDiscover } from './discover.js?v=15';
-import { renderSteam } from './steam.js?v=15';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=15';
-import { initStudio } from './appearance.js?v=15';
-import { initAssistant } from './assistant.js?v=15';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=16';
+import { initModelLab, renderModelLab } from './model-lab.js?v=16';
+import { icon, esc, prefs } from './ui.js?v=16';
+import { createLoader, readJson } from './data.js?v=16';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=16';
+import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=16';
+import { renderDiscover } from './discover.js?v=16';
+import { renderSteam } from './steam.js?v=16';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=16';
+import { initStudio } from './appearance.js?v=16';
+import { initAssistant } from './assistant.js?v=16';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
-const sections = [
-  ['digest','今日解读'],['news','新闻'],['hot','热搜'],['daily','榜单'],['threads','事件脉络'],['github','发现']
-];
-const boards = {daily:'日榜',weekly:'周榜',monthly:'月榜'};
+const sections = [['digest','今日解读'],['pulse','信息差'],['news','新闻'],['hot','热搜'],['daily','榜单'],['airank','AI 榜'],['github','发现'],['desk','我的']];
+const boards = {daily:'日榜',weekly:'周榜',monthly:'月榜',threads:'事件脉络'};
 const tools = {github:'GitHub 项目',plugins:'DSH 插件',airank:'AI 模型',weather:'天气',steam:'游戏'};
 const renderers = {
+  models:renderModelLab,...Object.fromEntries(Object.keys(deskViews).map(k=>[k,()=>reader.page()])),
   digest:renderBrief, daily:renderBrief, weekly:renderBrief, monthly:renderBrief, threads:renderBrief,
   news:renderNews, weather:renderWeather, hot:renderHot, plugins:renderDiscover, github:renderDiscover, airank:renderDiscover, steam:renderSteam
 };
@@ -41,12 +42,12 @@ function empty(message='') {
     <button class="more" data-reset>清除筛选</button></div>`;
 }
 function navigation() {
-  const inAtlas=state.view==='airank' && !state.classic;
-  const section=inAtlas?'airank':Object.hasOwn(boards,state.view)?'daily':Object.hasOwn(tools,state.view)?'github':state.view;
-  const menu=state.classic ? sections : [...sections.slice(0,5),['airank','AI 榜'],sections[5]];
-  $('#nav').innerHTML=menu.map(([id,label])=>
+  const v=state.view;
+  const section=Object.hasOwn(research,v)?'pulse':Object.hasOwn(personal,v)?'desk':
+    ['models','airank'].includes(v)?'airank':Object.hasOwn(boards,v)?'daily':Object.hasOwn(tools,v)?'github':v;
+  $('#nav').innerHTML=sections.map(([id,label])=>
     `<a href="#${id}" ${id===section?'aria-current="page"':''}>${label}</a>`).join('');
-  const group=section==='daily'?boards:section==='github'?tools:null;
+  const group=({daily:boards,github:tools,airank:{airank:'原始榜单',models:'模型实验室'},pulse:research,desk:personal})[section];
   return group?`<nav class="subnav" aria-label="子板块">${Object.entries(group).map(([key,label])=>
     `<a href="#${key}" ${key===state.view?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`:'';
 }
@@ -162,9 +163,14 @@ async function show(refresh=false) {
     if (ticket===n && history!==state.data.history) updateArchive();
   });
   try {
-    const data=await loader.load(key);
+    const readerView=Object.hasOwn(deskViews,state.view);
+    if(readerView)await loadData(dependencies(state.view));
+    const data=readerView?{}:await loader.load(key==='models'?'airank':key);
     if (n!==ticket) return;
     state.data[key]=data;
+    if(readerView)reader.capture(state.data,dependencies(state.view).filter(k=>['digest','hot','news'].includes(k)));
+    else if(['digest','hot','news'].includes(key))reader.capture(state.data,[key]);
+    state.newTopics=reader.count();
     render();
     extras();
     if (refresh) notify('已重新读取数据');
@@ -208,11 +214,12 @@ function reset() {
 }
 function route() {
   const [page,param='']=location.hash.slice(1).split('/');
-  state.view=Object.hasOwn(renderers,page)?page:'digest';
+  state.view=Object.hasOwn(renderers,page)?page:!page&&prefs.get('home')==='desk'?'desk':'digest';
+  reader.reset(param);
   state.date=['digest','daily'].includes(page) && /^\d{4}-\d\d-\d\d$/.test(param)?param:'';
   state.platform=page==='hot'?param:'';
   reset();
-  search.placeholder=({hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型'})[state.view] || '搜索当前板块';
+  search.placeholder=({models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型'})[state.view] || '搜索当前板块';
   closeSearch();
   window.scrollTo(0,0);
   show();
@@ -311,6 +318,10 @@ main.addEventListener('click', async e=>{
   } else if ('mode' in ds) {
     state.mode=ds.mode;
     prefs.set('mode',state.mode);
+  } else if ('later' in ds) {
+    const article=state.data.news.categories.flatMap(c=>c.subs.flatMap(s=>s.items)).find(x=>x.url===row.dataset.url);
+    if (article) reader.save({...article,title:article.titleZh||article.title,summary:article.summaryZh||article.summary});
+    return;
   } else if ('star' in ds) {
     toggleSet(state.favs,row.dataset.url); storeList('favs');
   } else if ('detail' in ds) {
@@ -375,6 +386,9 @@ function theme() {
 
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon,20));
 if ('serviceWorker' in navigator && location.protocol!=='file:') navigator.serviceWorker.register('./sw.js').catch(()=>{});
+const reader=createReader({main,state,notify,render});
+state.saved=reader.has;
+initModelLab({main,state,render,notify});
 initStudio({state,render,theme,notify});
 configureRefresh();
 route();

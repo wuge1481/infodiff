@@ -1,6 +1,7 @@
 // 同一路径的并发请求共享一个 Promise。手动刷新开始后，旧响应不再写入新一轮缓存。
 const checks = {
   steam: d=>[d.specials,d.newReleases,d.comingSoon,d.brief?.items,d.myGames?.games].some(Array.isArray),
+  journal: d=>Array.isArray(d.status)&&Array.isArray(d.past)&&Array.isArray(d.calendar),
   news: d=>Array.isArray(d.categories)&&d.categories.every(c=>Array.isArray(c.subs)&&c.subs.every(s=>Array.isArray(s.items))),
   hot: d=>Array.isArray(d.platforms)&&d.platforms.every(p=>Array.isArray(p.items)),
   weather: d=>Array.isArray(d.cities),
