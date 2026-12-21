@@ -99,6 +99,24 @@ main.wrap {padding-top:24px}
 .alede button {color:#dcff97;margin-left:7px}
 .alede button:hover,.aedition:hover {color:white;text-decoration:underline}
 .aedition {position:absolute;right:18px;top:14px;color:#fff;font-size:.8rem;padding:0 12px;border-radius:20px;background:#10352d80;border:1px solid #d5f3da59}
+.atlas .rank-summary {margin-top:12px;background:linear-gradient(105deg,color-mix(in srgb,var(--tint) 45%,transparent),transparent 72%),var(--card)}
+.atlas .rank-summary>summary {min-height:48px}
+.atlas .rank-summary>summary small {border-radius:6px;background:var(--card);color:var(--blue);padding:2px 7px;font-size:.76rem}
+.atlas .rank-summary>p {font-size:.91rem;padding-bottom:15px;margin:0}
+.atlas .rank-summary>.note {font-size:.8rem;line-height:1.7;padding-bottom:9px}
+.atlas .rank-summary a {font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.atlas .rank-board {background:none;border:none;border-top:1px solid var(--line);padding:20px 0 12px;box-shadow:none;border-radius:0;margin:0}
+.atlas .rank-board>small {display:none}
+.atlas .rank-board h2 {font-size:1.02rem;margin-bottom:10px}
+.atlas .rank-board .model {border:0;padding:12px 0}
+.atlas .rank-board .model+.model {border-top:1px solid var(--line)}
+.atlas .rank-board .model-value strong {font-size:.92rem}
+.atlas .rank-board .model-note {font-size:.86rem}
+@media(min-width:741px){
+  .atlas .rank-board .model {grid-template-columns:minmax(0,1fr) fit-content(30%)}
+  .atlas .rank-board .model-info {grid-column:1}
+  .atlas .rank-board .model-value {grid-column:2}
+}
 .adomains {display:flex;gap:9px;margin:20px 0;flex-wrap:wrap}
 .adomains button {flex:1;white-space:nowrap;font-size:.95rem;color:var(--body);gap:9px;font-weight:560;padding:10px 12px;border:1px solid transparent;border-radius:12px}
 .adomains button[aria-pressed=true] {border-color:var(--line);background:var(--card);color:var(--blue);box-shadow:0 3px 8px #1b372812}

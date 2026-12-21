@@ -5,7 +5,7 @@ import { communityPlatforms, communityItems } from '../community-rank.mjs';
 const run = (id, data, limit) => communityItems(id, { readJSON: async () => data, limit });
 
 test('社区平台使用唯一标识和公开来源，未知项和空额度不发起网络请求', async () => {
-  assert.equal(new Set(communityPlatforms.map(p => p.id)).size, 7);
+  assert.equal(new Set(communityPlatforms.map(p => p.id)).size, 9);
   for (const p of communityPlatforms) {
     assert.ok(p.name && p.description && p.url.startsWith('https://'));
     assert.equal(p.kind, p.id === 'wiki-zh' ? 'cn' : 'intl');

@@ -540,3 +540,10 @@ dialog input,dialog select,#qaInput,#qaProvider {width:100%;border-radius:9px;pa
 .key-actions .more,#clearLegacy {padding:6px 0;color:var(--blue);font-weight:600}
 dialog .key-choice input {width:18px;height:18px;accent-color:var(--blue)}
 #keyStatus {color:var(--blue);font-size:.92rem}
+
+.ref-group { overflow-wrap:anywhere; padding:4px 0 10px }
+.ref-group+.ref-group { border-top:1px solid var(--line); padding-top:12px }
+.ref-group>small { color:var(--soft); font-weight:650; letter-spacing:.06em }
+.source-list>small { color:var(--soft); line-height:1.6 }
+.post-author { overflow-wrap:anywhere }
+.post-author a:hover,.source-note a { text-decoration:underline; text-underline-offset:3px }

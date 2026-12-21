@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-21 · v17 来源修复
+
+从 main 066ae33 在 `codex/feeds-recovery` 继续，保留 DeepSeek 0308be1 的模型字段。见 [#4](https://github.com/wuge1481/infodiff/issues/4)、[采集与授权说明](../SOURCES.md)。
+
+- `config.mjs` 与 `rss.mjs` 负责独立署名的新闻、同发布者的第二入口和聚合回退。检查正式快照的 via、backup、error、count、kept，以及热榜 alternate、stale。Reddit 仅允许已获批的 OAuth，不再传递个人 Cookie。备选社区分榜保留独立名称。
+- `citations.mjs` 的 H/N/R 编号只在本轮输入内有效。同名媒体不能充当材料编号。简报、复制和对照不再使用旧版自动附加的 original 链接，归档文件保留。模型榜要保留 arch、landscape、summary，区分 AI 解读和原始分数。
+- 静态资源统一 v17。运行 `node check.mjs`，查看 `#status`、`#news/IGN`、`#hot/reddit`、`#hot/lemmy-tech`、`#hot/physics` 与两版 `#airank`。main 的代码推送也会令 check.yml 在 Ubuntu 非特权容器演练备份、恢复和重建，发版前后区分这个检查与 Pages 部署。
+
 ## 2026-12-21 · v16 阅读与开放协作
 
 `codex/commons-v16` 从 `c7b62b9` 开始。见 [协作留言 #4](https://github.com/wuge1481/infodiff/issues/4) 和 [使用指南](../README.md)。自有代码为 AGPL-3.0-only。原站主分支禁止删除和强推，正常数据写入仍开放。请不要改写已发布历史。

@@ -3,6 +3,8 @@ export const communityPlatforms = [
   { id: 'hf-papers', name: 'Hugging Face 热门论文', kind: 'intl', url: 'https://huggingface.co/papers?sort=trending', description: 'Daily Papers 趋势榜，按平台热度排序。' },
   { id: 'hf-models', name: 'Hugging Face 模型趋势', kind: 'intl', url: 'https://huggingface.co/models?sort=trending', description: '按社区趋势分排序，反映关注度，不能代表模型能力。' },
   { id: 'stackoverflow', name: 'Stack Overflow 热问', kind: 'intl', url: 'https://stackoverflow.com/?tab=hot', description: '按 Stack Overflow 热门问题算法排序。' },
+  { id: 'lemmy-tech', name: 'Lemmy 科技热议', kind: 'intl', url: 'https://lemmy.world/c/technology?sort=Hot', description: 'Lemmy.World 科技社区的 Hot 原榜，显示近 30 天公开讨论的净得分和评论数。原站限年满 18 岁且达到当地最低年龄的用户访问。' },
+  { id: 'physics', name: 'Physics Stack Exchange 物理热问', kind: 'intl', url: 'https://physics.stackexchange.com/?tab=hot', description: '物理学社区 Hot 原榜，选取近 30 天开放回答且有作者与许可信息的提问。保留原始名次。' },
   { id: 'lobsters', name: 'Lobsters 热议', kind: 'intl', url: 'https://lobste.rs/', description: '首页热门技术讨论，点开查看社区评论与原文。' },
   { id: 'devto', name: 'DEV 社区周榜', kind: 'intl', url: 'https://dev.to/top/week', description: '近 7 天热门文章，按 DEV 社区的榜单顺序展示。' },
   ...['zh','en'].map(lang => ({
@@ -32,6 +34,55 @@ function link(raw, host, pattern) {
 const count = (n, unit) => Number.isSafeInteger(n) && n >= 0 ? n.toLocaleString('zh-CN') + ' ' + unit : '';
 const heat = (...parts) => parts.filter(Boolean).join(' · ');
 const options = { timeoutMs: 12000, headers: { Accept:'application/json', 'User-Agent':'infodiff/1.0 (https://github.com/wuge1481/infodiff)' } };
+
+function recent(time) {
+  const age=Date.now()-time;
+  if (age >= -15*60*1000 && age <= 30*86400000) return new Date(time).toISOString();
+}
+
+// 联邦帖子可能来自其他实例。只保留本社区提供的公开讨论地址和统计，不转存正文、作者或外部链接。
+async function technology(read) {
+  const data=await read('https://lemmy.world/api/v3/post/list?community_name=technology&sort=Hot&limit=30', options);
+  if (!Array.isArray(data?.posts)) return [];
+  return data.posts.map(row=>{
+    const {post:p,community:c,counts}=row||{};
+    if (c?.actor_id!=='https://lemmy.world/c/technology' || c.visibility!=='Public' ||
+        c.nsfw!==false || c.removed!==false || c.deleted!==false || c.hidden || row.hidden ||
+        !Number.isSafeInteger(c.id) || p?.community_id!==c.id || !Number.isSafeInteger(p.id) || p.id<=0 ||
+        p.deleted!==false || p.removed!==false || p.nsfw!==false) return;
+    const publishedAt=typeof p.published==='string' && recent(Date.parse(p.published));
+    if (!publishedAt) return;
+    const stats=counts?.post_id===p.id ? counts : {};
+    return { title:p.name, url:'https://lemmy.world/post/'+p.id, publishedAt,
+      hot:heat(Number.isSafeInteger(stats.score) ? stats.score+' 分' : '',count(stats.comments,'评论')) };
+  });
+}
+
+// 两个站点共用 Stack Exchange 的 /questions 方法，遵守同一轮抓取中返回的退避秒数。
+const backoffUntil=new WeakMap();
+async function questions(site, read) {
+  if (Date.now() < backoffUntil.get(read)) throw new Error('HTTP 429');
+  const host=site==='physics' ? 'physics.stackexchange.com' : 'stackoverflow.com';
+  const data=await read('https://api.stackexchange.com/2.3/questions?site='+site+'&sort=hot&order=desc&pagesize=30', options);
+  if (Number.isSafeInteger(data?.backoff) && data.backoff>0) backoffUntil.set(read, Date.now()+data.backoff*1000);
+  if (!Array.isArray(data?.items)) return [];
+  return data.items.map(r=>{
+    const url=link(r?.link,host,/^\/questions\/\d+(?:\/|$)/);
+    if (!url) return;
+    const item={title:decode(r.title), url,
+      hot:heat(count(r.answer_count,'回答'),count(r.view_count,'浏览')),
+      author:decode(r.owner?.display_name), authorUrl:link(r.owner?.link,host,/^\/users\/\d+(?:\/|$)/),
+      license:r.content_license};
+    if (site==='physics') {
+      item.publishedAt=Number.isSafeInteger(r.creation_date) && recent(r.creation_date*1000);
+      if (!item.publishedAt || r.closed_date || r.locked_date || !item.author.trim() || !item.authorUrl ||
+          !['CC BY-SA 2.5','CC BY-SA 3.0','CC BY-SA 4.0'].includes(item.license) ||
+          !Number.isSafeInteger(r.owner.user_id) || new URL(item.authorUrl).pathname.split('/')[2]!==String(r.owner.user_id) ||
+          !Number.isSafeInteger(r.question_id) || new URL(url).pathname.split('/')[2]!==String(r.question_id)) return;
+    }
+    return item;
+  });
+}
 
 async function wiki(lang, read) {
   // 日榜有发布延迟。仅在昨日尚无数据时回查前一日，采集失败由调用方沿用旧榜。
@@ -80,15 +131,8 @@ async function entries(id, read) {
         return { title:r.id, url:'https://huggingface.co/' + r.id, hot:heat(score,count(r.likes,'赞')) };
       });
     }
-    case 'stackoverflow': {
-      const data = await read('https://api.stackexchange.com/2.3/questions?site=stackoverflow&sort=hot&order=desc&pagesize=30', options);
-      return data.items.map(r => ({
-        title:decode(r?.title), url:link(r?.link,'stackoverflow.com',/^\/questions\/\d+(?:\/|$)/),
-        hot:heat(count(r?.answer_count,'回答'),count(r?.view_count,'浏览')),
-        author:decode(r?.owner?.display_name), authorUrl:link(r?.owner?.link,'stackoverflow.com',/^\/users\/\d+/),
-        license:r?.content_license,
-      }));
-    }
+    case 'lemmy-tech': return technology(read);
+    case 'stackoverflow': case 'physics': return questions(id,read);
     case 'lobsters': {
       const rows = await read('https://lobste.rs/hottest.json', options);
       return rows.map(r => ({

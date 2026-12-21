@@ -1,4 +1,4 @@
-import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=16';
+import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=17';
 
 function weatherIcon(code) {
   const sun = code <= 2;
@@ -21,11 +21,19 @@ function cityRow(c) {
     ${now ? `<strong>${esc(now.temp)}°</strong>`:''}
     ${day?`<small>${esc(day.tmin)}° / ${esc(day.tmax)}°</small>`:''}</div>`;
 }
+function credit(it){
+  const license=String(it.license||'').match(/^CC BY-SA (2\.5|3\.0|4\.0)$/);
+  const by=it.author&&it.authorUrl?external(it.authorUrl,esc(it.author)):'';
+  const rights=license?external('https://creativecommons.org/licenses/by-sa/'+license[1]+'/',esc(license[0])):'';
+  const hn=it.discussion?external(it.discussion,'HN 讨论 ↗'):'';
+  const parts=[by,rights,esc(it.community),hn].filter(Boolean);
+  return parts.length?'<span class="post-author">'+parts.join(' · ')+'</span>':'';
+}
 function hotRows(items, compact=false) {
   return `<ol class="hot-list${compact?' compact':''}">${items.map(it=>
     `<li><i>${esc(it.rank)}</i>${external(it.url,`${esc(it.titleZh || it.title)}
       ${!compact && it.titleZh && it.titleZh!==it.title?`<small>机翻 · ${esc(it.title)}</small>`:''}`)}
-      ${!compact && it.author && it.authorUrl?external(it.authorUrl,esc(it.author),'post-author'):''}
+      ${!compact?credit(it):''}
       ${!compact&&it.hot?`<small>${esc(it.hot)}</small>`:''}
     </li>`).join('')}</ol>`;
 }
@@ -57,8 +65,8 @@ function renderWeather(data,state,empty) {
 
 // 将平台按用途放进同一个入口，保留小屏快捷键和直达链接。
 const sections=[
-  ['科技与开发','v2ex kr36 kr36-24h juejin huxiu dgtle geekpark ithome csdn cnblogs hellogithub github producthunt hn hf-papers hf-models stackoverflow lobsters devto'],
-  ['新闻与知识','toutiao tencent netease thepaper guokr zhihu-daily earthquake wiki-zh wiki-en'],
+  ['科技与开发','v2ex kr36 kr36-24h juejin huxiu dgtle geekpark ithome csdn cnblogs hellogithub github producthunt hn hf-papers hf-models stackoverflow lemmy-tech lobsters devto'],
+  ['新闻与知识','toutiao tencent netease thepaper guokr zhihu-daily earthquake physics wiki-zh wiki-en'],
   ['文娱与游戏','bilibili hupu douban-movie acfun dongqiudi taptap bangumi-anime'],
   ['社交与趋势','weibo baidu zhihu douyin kuaishou tieba douban-group reddit gtrends']
 ];
@@ -91,6 +99,7 @@ function renderHot(data,state,empty) {
       ${status?`<small class="warn">${status}${esc(cache)}</small>`:''}
       ${p.url?external(p.url,'查看来源 ↗','source-link'):''}</h2>
       ${note?`<p class="source-note">${esc(note)}</p>`:''}
+      ${p.id==='reddit'&&p.alternate?'<p class="source-note">也可直接看 <a href="#hot/lemmy-tech">科技社区</a> · <a href="#hot/physics">物理热问</a> · '+external('https://www.reddit.com/r/technology+worldnews+science/','Reddit 原站 ↗')+'</p>':''}
       ${rows.length?hotRows(rows):empty('本轮没有可展示的条目，可以选择其他平台。')}</section>`;
   }).join('');
   const available=platforms.filter(p=>p.items.length).length;
@@ -114,10 +123,12 @@ function newsSources(subs,selected) {
   const counts=new Map();
   for(const item of subs.flatMap(s=>s.items)) counts.set(item.source,(counts.get(item.source)||0)+1);
   const options=Array.from(counts,([name,n])=>`<option value="${esc(name)}"${selected===name?' selected':''}>${esc(name)} · ${n}</option>`);
+  if(selected&&!counts.has(selected))options.unshift('<option selected value="'+esc(selected)+'">'+esc(selected)+' · 本轮未选入</option>');
   const reports=sources.slice().sort((a,b)=>Number(!!a.count)-Number(!!b.count));
   return `<div class="source-tools"><label>新闻来源<select data-news-source aria-label="筛选新闻来源"><option value="">全部来源</option>${options.join('')}</select></label>
     <details class="feed-report"><summary>${active}/${sources.length}  个来源有内容 · 查看状态</summary>
     <p class="source-note">统计本轮近 30 天内的可用条目。每个分类最多选入 12 条，同一来源最多 4 条。未注明日期的原站条目也可入选。</p>
+    ${sources.some(f=>f.name==='新智元')?'<p class="source-note">中文 AI 报道现由新智元等来源提供。机器之心的旧订阅已停止公开返回文章，可前往 '+external('https://www.jiqizhixin.com/','机器之心原站 ↗')+' 阅读。</p>':''}
     <div class="feed-status">${reports.map(f=>{
       const note=f.count?(f.backup?'备用 · ':'')+f.via+' · 选入 '+f.kept+' 条':f.error||'暂无数据';
       return `<span>${external(f.url,esc(f.name)+' ↗')}<small class="${f.count?'':'warn'}">${esc(note)}</small></span>`;
