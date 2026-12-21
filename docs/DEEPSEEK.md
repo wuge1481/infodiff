@@ -12,7 +12,7 @@
 
 | 事项 | 由谁执行 | 需要保留的条件 |
 | --- | --- | --- |
-| 看板显示和定时更新 | GitHub Pages 托管 `site/`，Actions 运行 `fetch.mjs` 并部署 | 仓库、Actions、Pages、工作流写入及部署权限、可用信源。现有代码不调用 Codex 或 Gemini 来维护自身 |
+| 看板显示和定时更新 | GitHub Pages 托管 `site/`，Actions 依次运行 `fetch.mjs`、`extras.mjs`、`validate.mjs` 并部署 | 仓库、Actions、Pages、工作流写入及部署权限、可用信源。现有代码不调用 Codex 或 Gemini 来维护自身 |
 | 生成简报、榜单及在线问答 | 抓取脚本、可选 Worker、浏览器分别配置 | 在线生成需要可用 API。停用协作助手时无需移除前端中的可选服务 |
 | 看日志、写代码和修复 | 具备相应工具和仓库授权的 DeepSeek 会话或任务 | 能读写仓库、运行 Node 和 Git、查看 Actions。若仅能聊天，可产出补丁，执行和发布需要有权限的环境 |
 
@@ -31,7 +31,7 @@ node check.mjs
 node serve.mjs
 ```
 
-2. 建议使用 Node.js 20 或更新版本，不需要安装 npm 包。`node check.mjs` 运行数据校验、全部回归测试和当前简报检查。测试只用临时副本、模拟响应和本机端口，包含仅 DeepSeek、无密钥、接口失败、Worker 自动选择和 PWA 缓存。非零退出时先看首个失败项。单跑接管演练可用 `node --test tests/continuity.test.mjs`。
+2. 建议使用 Node.js 22 或更新版本，不需要安装 npm 包。`node check.mjs` 运行数据校验、全部回归测试和当前简报检查。测试只用临时副本、模拟响应和本机端口，包含仅 DeepSeek、无密钥、接口失败、Worker 自动选择和 PWA 缓存。非零退出时先看首个失败项。单跑接管演练可用 `node --test tests/continuity.test.mjs`。
 3. 打开 [本地预览](http://127.0.0.1:8787/)，用 320 像素窄屏和电脑宽屏查看简报、新闻、热搜。检查日夜主题、历史日期、分类复制、收藏、问答和详情。结束预览用 Ctrl+C。直接解压备份可从第二步开始。
 4. 对照最近一次 `update` 和 `deploy`，检查线上 `meta.json` 的 `updatedAt`、`newsCount`、`hotPlatforms`、`translation.untranslated`，再看 [简报](https://wuge1481.github.io/infodiff/data/digest.json) 的 `date`、`stale` 和内容条数。时间戳末尾 Z 表示 UTC，北京时间需加 8 小时。检查各来源的 `stale`，单凭任务成功或时间变新无法确定信源已恢复。
 
@@ -40,7 +40,7 @@ node serve.mjs
 如果服务正常，不必因停订其他助手改设置。迁回 DeepSeek 时分三处检查，禁止把密钥值发到聊天、代码、日志或 Issues。
 
 - **定时生成**。在 Actions 的 Secrets 核对 `DEEPSEEK_API_KEY` 是否可用。默认使用 `https://api.deepseek.com` 和代码指定的模型。纯 DeepSeek 配置下，通用覆盖项 `AI_API_KEY`、`AI_BASE_URL`、`AI_MODEL` 应留空。通用密钥优先于专用密钥，换回时请一并检查三项，避免单独切换地址。自定义端点失败不会自动改用另一家。若模型不可用，先核对供应商当前可用模型及 JSON 输出支持。
-- **页面问答**。阅读设置可选本机检索或 DeepSeek。直连密钥只在当前页面内存中使用，浏览器跨域受限时可选自有代理。页面设置不改变全站定时任务。旧浏览器若还选着已停用的服务，手动切换即可。
+- **页面问答**。阅读设置可选本机检索或 DeepSeek。直连密钥默认只在当前页面使用，也可选择用独立口令加密保存，浏览器跨域受限时可选自有代理。页面设置不改变全站定时任务。旧浏览器若还选着已停用的服务，手动切换即可。
 - **可选代理**。Worker 需要独立设置 `DEEPSEEK_API_KEY` 和允许的站点来源 `ALLOW_ORIGIN`。选择自动模式时优先 DeepSeek。用 `/providers` 核对服务名，获准后再用小请求验证 `/chat`、`/explain`。修改 `worker/worker.js` 后要在 Cloudflare 单独发布。Pages 部署不更新 Worker，代理失效时仍可切回本机检索。
 
 ## 常见故障和修复入口
@@ -50,7 +50,7 @@ node serve.mjs
 | 页面空白、手机仍显示旧版 | 看浏览器控制台和模块请求。核对 `site/index.html`、`app.js` 的版本化导入、`sw.js` 预缓存清单和缓存名、`manifest.webmanifest` 图标路径。发新版时同步递增相关版本。用新窗口比对，再关闭旧窗口重开 |
 | 界面、分类或复制异常 | 先查 `site/app.js` 路由和 `data.js` 的加载，再查 `brief.js`、`feeds.js`、`discover.js`。样式在 `styles.css`，问答在 `assistant.js`。模块清单见 [README](../README.md) |
 | 新闻变少、热搜或天气不变 | 查 `config.mjs` 与 `fetch.mjs` 的信源和日志，比较近期记录。确认是抓取失败、旧数据沿用还是过滤规则变化。译文按相同原文复用，见 `translation.mjs` |
-| 简报沿用旧版、空白或无日期 | 查 API 配置、响应格式和 `generateDigest`。失败时有有效旧版才可沿用，没有可读简报时首页会尝试热搜。还要检查模型返回的条目经过标题过滤后是否为空。若为空，自检报错，修复前保留最近有效简报及原日期，不能伪造当日内容 |
+| 简报沿用旧版、空白或无日期 | 查 API 配置、响应格式和 `generateDigest`。无凭据或模型失败时，有新材料才按规则组织简报和日榜，查看 method 字段。必要时沿用有明确日期的旧版，没有可读简报时首页会尝试热搜。还要检查模型返回的条目经过标题过滤后是否为空。若为空，自检报错，修复前保留最近有效简报及原日期，不能伪造当日内容 |
 | 跨日归档错位 | 检查 `archive.mjs`、`site/history/index.json` 和对应目录内的日期。北京时间 00:00 至 01:59 补跑的日榜可属于前一天，简报按生成日归档。用完整 Git 历史核验原件，`retro` 只补指定日期日榜 |
 | 工作流停滞或部署后仍是旧数据 | 分开查看抓取、校验、提交、上传和部署各步骤。推送冲突可能采用远端快照。核对分支、Pages 来源、权限和线上时间，再判断是否需要手动执行一次正常更新。勿反复触发付费调用 |
 
@@ -61,4 +61,4 @@ node serve.mjs
 - 有问题时，从最新 main 新建修复分支。纯代码提交可用 `git revert <故障提交>` 生成反向提交。若混有数据或后续修改，先用 `git show <提交> -- <文件>` 定位，只反向修改出错部分。前端回退要再升缓存版本。复测后按原权限发布，禁止用旧整站覆盖新数据。Worker 需独立回退并复核。
 - 确认当前分支是已同步的 main，再用 `git archive --format=zip --output=../infodiff.zip HEAD` 备份源码和站点。完整历史可用 `git bundle create ../infodiff.bundle main HEAD` 备份，在仓库内执行 `git bundle verify ../infodiff.bundle` 检查。恢复时进入备份文件所在目录，运行 `git clone --branch main infodiff.bundle infodiff-restored`，再进入新目录运行 `node check.mjs`。明确指定 main 可兼容缺少默认分支指针的旧包。恢复后的 origin 指向本地文件，重新连接线上仓库前先核对远端地址和提交差异。
 - 压缩包与 bundle 不含托管平台的 Secrets、授权、DSH 巡查任务或浏览器收藏，恢复发布前由所有者在新环境重新配置。
-- 网络或平台不可用时使用 `node serve.mjs` 阅读随附数据。抓取新内容需要联网，`node fetch.mjs` 会写入数据并可能调用收费 API，应在独立副本中按授权运行。迁移站点时核对 Worker 的 `DATA_BASE`、允许来源及 Pages 地址。
+- 网络或平台不可用时使用 `node serve.mjs` 阅读随附数据。抓取新内容需要联网，`node fetch.mjs` 会写入数据并可能调用收费 API，应在独立副本中按授权运行。若 Actions 不可用请参照 [自托管](SELF_HOST.md) 运行定时更新、备份与恢复。迁移站点时核对 Worker 的 `DATA_BASE`、允许来源及 Pages 地址。

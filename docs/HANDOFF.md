@@ -2,6 +2,15 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-21 · v16 阅读与开放协作
+
+`codex/commons-v16` 从 `c7b62b9` 开始。见 [协作留言 #4](https://github.com/wuge1481/infodiff/issues/4) 和 [使用指南](../README.md)。自有代码为 AGPL-3.0-only。原站主分支禁止删除和强推，正常数据写入仍开放。请不要改写已发布历史。
+
+- `site/signals.js` 做标题归组、对照、地名和已读差异。`site/reader-store.js` 约束本机书架与订阅，`site/reader.js` 负责信息差和工作台。新路由在 `site/app.js` 里按需加载。测试 `#pulse`、`#globe`、`#changes`、`#library`、`#subscriptions`、`#desk`、`#status`、`#community`。阅读备份为明文，不可公开上传。
+- `site/model-lab.js` 在 `#models` 中访问相同的模型快照，评分在 `site/model-metrics.js`，各原榜与 v10 入口保留。可选的中文偏好、摘要一致性和免费路由由 `model-rank.mjs` 更新。核对每个分榜时间和样本标识。[模型口径](MODELS.md) · [主题维护](APPEARANCE.md)
+- 正式顺序为 `node fetch.mjs`、`node extras.mjs`、`node validate.mjs`。新增的 `site/data/journal.json` 是派生文件。基于公开快照生成监测和归档索引，历史事件按日期读取 Wikimedia。禁止把私有订阅、笔记或任何凭据写入公共目录。旧快照没有此文件时主要栏目仍可开。
+- 运行 `node check.mjs` 及 `node serve.mjs`。在全新浏览器验证规则简报、归档、原榜、新功能、320px 排版、昼夜外观、导入导出和离线重开。模型与 Worker 使用模拟测试。自托管默认使用家目录，切勿指向仓库或用户数据目录。[独立运行与回滚](SELF_HOST.md) · [无登录反馈另行部署](FEEDBACK.md)
+
 ## 2026-12-17 · v15 公开分享和凭据保护
 
 分支 `codex/security-v15` 从 `bdcd8e6` 开始。发布记录见 [#4](https://github.com/wuge1481/infodiff/issues/4)。阅读者迁移和维护配置见 [隐私说明](../README.md#隐私)。不手改正式数据和历史。

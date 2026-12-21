@@ -1,0 +1,42 @@
+name: 分享方案
+description: 发布可复用的外观主题、工作台布局或公开关键词方案。
+title: "[分享] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里的内容公开可见。请保留标题里的 [分享]，便于其他读者查找。**
+        仅使用「导出主题」「导出布局」或「导出纯关键词方案」。请先打开文件核对每一个字段。
+        **请勿提交「导出阅读备份」生成的文件。** 它可能包含私人笔记、订阅、收藏和已读记录。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 分享的类型
+      options:
+        - 外观主题
+        - 工作台布局
+        - 公开关键词方案
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 适合谁，如何使用
+      description: 说明方案用途、预览方式和已测试的设备。可选用已遮住个人资料的截图。
+    validations:
+      required: true
+  - type: textarea
+    id: scheme
+    attributes:
+      label: 方案 JSON
+      description: 请只粘贴一份已核对的主题、布局或关键词 JSON。读者可将代码块正文另存为 .json 文件。
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: reviewed
+    attributes:
+      label: 公开前核对
+      options:
+        - label: 我有权分享此方案，已检查内容，不含私密关键词、订阅、阅读备份、凭据或个人资料。
+          required: true

@@ -1,0 +1,43 @@
+name: 核实与翻译
+description: 报告误译、简报偏差、同题误配、地图或历史日期问题。
+title: "[纠错] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请用公开证据帮助核实。引用内容保持简短，避免转贴全文。不要附带私人笔记或聊天记录。
+        如涉及信息泄露，请[私密报告](https://github.com/wuge1481/infodiff/security/advisories/new)。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及的内容
+      options:
+        - 新闻标题或翻译
+        - 简报、日榜或摘要
+        - 报道配对或来源标注
+        - 事件时间线或历史资料
+        - 地图分类
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 站内页面、日期和条目标题
+      description: 动态榜单会更新，保留日期和标题有助于查找当时的内容。
+    validations:
+      required: true
+  - type: textarea
+    id: discrepancy
+    attributes:
+      label: 哪里可能有误
+      description: 简述当前文字或分组、建议修改以及仍不确定之处。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 核对依据
+      description: 请给出可公开的原文、首发时间或公告链接。若原文已失效，可说明现状。
+    validations:
+      required: true
