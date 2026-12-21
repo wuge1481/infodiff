@@ -35,7 +35,7 @@ jobs:
           # 队列中的事件可能早于上一轮数据提交。开始执行时读取分支最新快照。
           ref: ${{ github.ref }}
           fetch-depth: 0   # 完整历史, 供历史回填使用
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: 抓取数据
