@@ -2,6 +2,8 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [更新与部署](https://github.com/wuge1481/infodiff/actions/workflows/update.yml) · [线上数据时间](https://wuge1481.github.io/infodiff/data/meta.json) · [待办](https://github.com/wuge1481/infodiff/issues) · [交接记录](HANDOFF.md)
 
+**排队与冲突。** 更新任务启动时取分支最新快照，避免沿用排队前的旧数据。若抓取期间另有提交，推送会停止，避免不同版本的代码与旧数据一起部署。请核对最新任务的提交、数据时间和来源明细，若无成功的后续任务，在 main 上重新执行更新工作流。不要强推。
+
 ## 给新会话的接手指令
 
 > 请独立维护 wuge1481/infodiff。Codex 和 Gemini 可能长期不可用。先读 AGENTS.md、docs/DEEPSEEK.md、docs/HANDOFF.md 和 docs/COLLABORATION.md，核对远端 main、最近部署、Issues 和未合并 PR。从最新 main 新建 dsh/ 分支，先跑 node check.mjs，再复现和修复问题。你可以独立处理前端、数据、定时任务、代理和发布验证。按仓库权限和用户授权操作，保留定时生成的数据。报告改动、测试、发布状态、仍需处理的风险和回退方法。
