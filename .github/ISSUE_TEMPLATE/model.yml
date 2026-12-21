@@ -1,0 +1,42 @@
+name: 模型数据
+description: 补充模型档案、价格、量化配置，反馈评测或选型计算差异。
+title: "[模型] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可先查看[模型实验室的评分规则](https://github.com/wuge1481/infodiff/blob/main/docs/MODELS.md)。请勿提交密钥、私有账单、未公开测试集或完整对话。
+  - type: input
+    id: identity
+    attributes:
+      label: 模型名和精确版本
+      description: 包括厂商、日期后缀、推理档位或量化规格。若为通用算法建议，请填写涉及的榜单。
+    validations:
+      required: true
+  - type: dropdown
+    id: dimension
+    attributes:
+      label: 主要涉及的内容
+      options:
+        - 版本或模型档案
+        - 任务评测或可靠性
+        - 价格、免费额度或上下文
+        - 本地硬件与内存估算
+        - 综合评分、权重或排序
+        - 其他模型建议
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: 公开依据及日期
+      description: 请提供原榜、官方文档或模型卡链接，写明评测或查阅日期，以及数据的许可或引用要求。
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: 建议与复现方法
+      description: 列出当前值、建议值与单位。涉及计算时，请补上任务、筛选项、各项权重、用量或显存设置。
+    validations:
+      required: true

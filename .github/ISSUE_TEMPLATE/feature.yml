@@ -1,0 +1,46 @@
+name: 功能与组件
+description: 提出功能、适配与自托管改进，或报告普通界面故障。
+title: "[功能] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先[查找相近讨论](https://github.com/wuge1481/infodiff/issues)。涉及安全或隐私风险时，请改用[私密报告](https://github.com/wuge1481/infodiff/security/advisories/new)。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 提案方向
+      options:
+        - 阅读与工作台
+        - 界面问题或无障碍
+        - 模块或组件
+        - 主题、季节或离线体验
+        - 独立部署、备份或恢复
+        - 文档或社区
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 在什么场景遇到什么问题
+      description: 反馈故障时请附页面、复现步骤和结果。避免填写可识别个人身份的资料。
+    validations:
+      required: true
+  - type: textarea
+    id: expectation
+    attributes:
+      label: 期待的效果
+      description: 描述一个能验证是否做好的具体例子。也可以说明希望保留的现有行为。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 设备与运行环境
+      placeholder: 例如，安卓手机、浏览器名称及版本，或本机 Node.js 版本
+  - type: textarea
+    id: implementation
+    attributes:
+      label: 实现建议或已有工作
+      description: 可附公开的提案或拉取请求链接。请说明是否需要新账号、额外联网、付费服务或个人数据。

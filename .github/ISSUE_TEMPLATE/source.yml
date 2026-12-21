@@ -1,0 +1,46 @@
+name: 来源与修复
+description: 推荐公共信息源，反馈空榜、旧数据、订阅或原文链接失效。
+title: "[来源] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此提案会公开。仅提供公开网址，去掉账号、凭据和访问参数。请勿上传私人订阅文件或完整抓取日志。
+        如涉及信息泄露，请[私密报告](https://github.com/wuge1481/infodiff/security/advisories/new)。
+  - type: dropdown
+    id: request
+    attributes:
+      label: 希望处理什么
+      options:
+        - 推荐信息源
+        - 热榜或新闻缺失、过期
+        - 原文链接或跳转异常
+        - RSS 或 Atom 读取失败
+        - 其他来源问题
+    validations:
+      required: true
+  - type: input
+    id: channel
+    attributes:
+      label: 信息源与栏目
+      placeholder: 例如，某研究机构的航天新闻
+    validations:
+      required: true
+  - type: input
+    id: origin
+    attributes:
+      label: 原站或公开订阅地址
+      description: 没有公开网址时可以留空，在下方说明如何找到栏目。
+      placeholder: https://example.org/news
+  - type: textarea
+    id: details
+    attributes:
+      label: 观察结果或推荐理由
+      description: 报错请写明看到问题的时间、时区、页面和预期结果。推荐请写明补充了哪些信息。
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: 已知访问与转载条件
+      description: 可附官方使用说明、更新频率或授权链接。无需提供登录资料或尝试绕过访问限制。
