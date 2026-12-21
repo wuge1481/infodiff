@@ -1315,6 +1315,87 @@ const labKeys = ['arenaText','arenaWebdev','valsIndex','valsFinance','valsLegal'
 const mediaKeys = ['imageGen','imageEdit','multiImageEdit','textToVideo','imageToVideo','videoEdit','tts','musicGen'];
 const missingBoard = b => !b?.items?.length || b.stale;
 
+// ---------------- AI 榜标注: 实现架构 + 全球格局(DeepSeek 补回) ----------------
+async function annotateAiRank(out) {
+  if (!out || !out.text?.items?.length) return out;
+  try {
+    const tagPool = [
+      ...(out.text.items || []).slice(0, 20).map((r) => ({ name: r.name, company: r.company, board: "文本" })),
+      ...(out.image?.items || []).slice(0, 10).map((r) => ({ name: r.name, company: r.company, board: "图像" })),
+    ];
+    const seen = new Set();
+    const uniq = tagPool.filter((x) => x.name && !seen.has(x.name) && seen.add(x.name));
+    if (uniq.length) {
+      const ann = await aiAnnotate(
+        "你是 AI 模型专家。对给定的每个模型输出「arch」实现架构标签(从「自回归Transformer(MoE),自回归Transformer(稠密),扩散模型(DiT),原生多模态自回归,流匹配音频,其他」选 1 个);不确定就写「未知」。只依据你的知识,不要编造。输出严格 JSON。",
+        "模型列表:\n" + uniq.map((m, i) => "[" + (i + 1) + "] " + m.name + " (厂商 " + (m.company || "?") + ", 榜单: " + m.board + ")").join("\n") + "\n\n输出:{\"items\":[{\"name\":\"模型名\",\"arch\":\"...\"}]}"
+      );
+      const normN = (s) => String(s || "").toLowerCase().split(": ").pop().trim();
+      const entries = [...new Map(((ann && ann.items) || []).map((x) => [String(x.name).trim(), x])).entries()];
+      const apply = (row, board) => {
+        const n = normN(row.name);
+        const t = entries.find(([k]) => { const kn = normN(k); return kn === n || kn.includes(n) || n.includes(kn); })?.[1];
+        let arch = t ? String(t.arch || "").slice(0, 40) : "";
+        if (!arch || arch === "未知") arch = board === "图像" ? "扩散/原生多模态(推断)" : "自回归Transformer(推断)";
+        return { ...row, arch };
+      };
+      if (out.text) out.text.items = out.text.items.map((r) => apply(r, "文本"));
+      if (out.image) out.image.items = out.image.items.map((r) => apply(r, "图像"));
+      if (out.intelligence) out.intelligence.items = out.intelligence.items.map((r) => apply(r, "文本"));
+    }
+  } catch (e) {
+    warn("AI 榜架构标注失败: " + safeError(e));
+  }
+  try {
+    const tList = (out.text.items || []).slice(0, 30).map((r) => r.name + "(Elo " + r.elo + ", " + (r.open ? "开源" : "闭源") + ", " + r.company + "/" + r.country + ")");
+    const iList = (out.intelligence?.items || []).slice(0, 20).map((r) => r.name + "(指数 " + r.intelligence + ", " + (r.open ? "开源" : "闭源") + ", " + r.company + "/" + r.country + ")");
+    if (tList.length) {
+      const ann = await aiAnnotate(
+        "你是 AI 行业观察员。基于给定的真实榜单数据(只允许使用其中出现的模型,严禁编造),输出「全球大模型格局榜」:按综合实力分梯队 T0(绝对巅峰, 2-4 个)、T1(顶级主力, 3-6 个)、T2(中国及追赶阵营, 4-8 个)、T3(其他地区代表, 1-5 个)。每个模型给: name(必须与给定名称完全一致)、company、country、open(true/false)、score(综合分 0-100,参考 Elo 与指数换算)、note(一句话点评)。最后 summary 写 3-4 句中文格局总结。输出严格 JSON。",
+        "榜单数据:\n文本榜: " + tList.join("; ") + "\n能力指数: " + iList.join("; ") + "\n\n输出:{\"summary\":\"...\",\"tiers\":[{\"tier\":\"T0\",\"name\":\"绝对巅峰\",\"models\":[{\"name\":\"...\",\"company\":\"...\",\"country\":\"...\",\"open\":true,\"score\":95,\"note\":\"...\"}]}]}"
+      );
+      const liveRows = [...(out.text?.items || []), ...(out.intelligence?.items || [])];
+      const norm = (s) => String(s || "").toLowerCase().split(": ").pop().trim();
+      const byNorm = new Map(liveRows.map((r) => [norm(r.name), r]));
+      const lookup = (n) => {
+        const nn = norm(n);
+        if (byNorm.has(nn)) return byNorm.get(nn);
+        return [...byNorm.entries()].find(([k]) => k.includes(nn) || nn.includes(k))?.[1] || null;
+      };
+      const tiers = (ann?.tiers || [])
+        .map((t) => ({
+          tier: String(t.tier || "").slice(0, 4),
+          name: String(t.name || "").slice(0, 20),
+          models: (Array.isArray(t.models) ? t.models : [])
+            .map((m) => {
+              const live = lookup(String(m.name || ""));
+              if (!live) return null;
+              return {
+                name: live.name,
+                company: String(m.company || live.company || "").slice(0, 30),
+                country: String(m.country || live.country || "").slice(0, 20),
+                flag: live.flag || "",
+                open: typeof m.open === "boolean" ? m.open : !!live.open,
+                score: Math.max(0, Math.min(100, parseInt(m.score, 10) || 0)),
+                note: String(m.note || "").slice(0, 120),
+              };
+            })
+            .filter(Boolean)
+            .slice(0, 8),
+        }))
+        .filter((t) => t.models.length);
+      if (tiers.length) {
+        const sm = String(ann?.summary || "").slice(0, 500);
+        out.landscape = { tiers, summary: sm };
+        out.summary = sm;
+      }
+    }
+  } catch (e) {
+    warn("AI 榜全球格局生成失败: " + safeError(e));
+  }
+  return out;
+}
+
 async function fetchAiRank(oldAi, retry = false) {
   const previous = oldAi?.boards || {};
   async function supplement(keys, load) {
@@ -1343,6 +1424,7 @@ async function fetchAiRank(oldAi, retry = false) {
     warn: message => warn(message.split("，", 1)[0]),
   });
   Object.assign(out.boards, ...await extra);
+  await annotateAiRank(out);
   return out;
 }
 
@@ -1579,6 +1661,7 @@ async function main() {
     || [...labKeys,...mediaKeys].some(k=>missingBoard(oldAi.boards?.[k]))
     || ['arenaChinese','summaryConsistency','freeApi'].some(k=>missingBoard(oldAi.boards?.[k]))
     || Object.values(oldAi.boards || {}).some(board => board.stale)
+    || (generator.enabled && (!(oldAi.landscape?.tiers?.length) || !oldAi.text?.items?.some(r => r.arch)))
   );
   if (sameDay && !needsRetry) {
     log("AI 榜今日已抓取, 跳过");
