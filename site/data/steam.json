@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-21T12:09:17.269Z",
+  "updatedAt": "2026-12-21T12:14:37.572Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam 多款大作限时特价",
+        "topic": "Steam多款游戏特价促销",
         "category": "折扣",
-        "overview": "Steam 上多款游戏正在降价促销，其中《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《艾尔登法环》降价 35% 现价 ¥193.7（原价 ¥298）。",
+        "overview": "Steam平台多款游戏开启特价促销，包括《双人成行》降价80%现价¥39.6、《Stardew Valley》降价40%现价¥28.8、《Grand Theft Auto V 增强版》降价50%现价¥74.5、《博德之门3》降价35%现价¥174.2等。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -15,21 +15,26 @@
             "url": "https://store.steampowered.com/app/1426210/"
           },
           {
-            "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
+            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
             "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1174180/"
+            "url": "https://store.steampowered.com/app/413150/"
           },
           {
-            "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
+            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
             "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1245620/"
+            "url": "https://store.steampowered.com/app/3240220/"
+          },
+          {
+            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1086940/"
           }
         ]
       },
       {
-        "topic": "Steam 新品上架促销",
+        "topic": "Steam新品上架促销",
         "category": "新品",
-        "overview": "Steam 新品《Yomi-no-kuni》降价 60% 现价 ¥4（原价 ¥10），《狐霖的后室 RPG》降价 10% 现价 ¥19.8（原价 ¥22），《Hearth Rail》降价 20% 现价 ¥43.2（原价 ¥54）。",
+        "overview": "Steam多款新品上架并开启促销，包括《Yomi-no-kuni》降价60%现价¥4、《狐霖的后室 RPG》降价10%现价¥19.8、《Hearth Rail》降价20%现价¥43.2等。",
         "sources": [
           {
             "title": "Yomi-no-kuni 降价 60% 现价 ¥4 原价 ¥10",
@@ -45,13 +50,18 @@
             "title": "Hearth Rail 降价 20% 现价 ¥43.2 原价 ¥54",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/5572590/"
+          },
+          {
+            "title": "Finish Your Meatballs! 降价 20% 现价 ¥20 原价 ¥25",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/4751230/"
           }
         ]
       },
       {
         "topic": "世嘉冬季促销开幕",
         "category": "折扣",
-        "overview": "主机平台“世嘉冬季促销”现已开幕。",
+        "overview": "主机平台“世嘉冬季促销”现已隆重开幕。",
         "sources": [
           {
             "title": "主机平台“世嘉冬季促销”现已隆重开幕",
@@ -61,9 +71,21 @@
         ]
       },
       {
-        "topic": "全球累计销量突破300万份",
+        "topic": "1047 Games转型开发预算型独立游戏",
         "category": "动态",
-        "overview": "有游戏宣布全球累计销量突破300万份。",
+        "overview": "Splitgate开发商1047 Games宣布放弃实时服务型游戏，转而专注于预算型独立游戏。",
+        "sources": [
+          {
+            "title": "\"We're a small team with no server costs, we don't need to sell millions\" – Splitgate dev 1047 Games abandons live-service titles to focus on budget-priced indies",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.gamesindustry.biz/were-a-small-team-with-no-server-costs-we-dont-need-to-sell-millions-splitgate-dev-1047-games-abandons-live-service-titles-to-focus-on-budget-priced-indies"
+          }
+        ]
+      },
+      {
+        "topic": "某游戏全球累计销量突破300万份",
+        "category": "动态",
+        "overview": "一款游戏全球累计销量突破300万份。",
         "sources": [
           {
             "title": "全球累计销量突破300万份！",
@@ -73,41 +95,14 @@
         ]
       },
       {
-        "topic": "中国游戏产业规模创新高",
-        "category": "动态",
-        "overview": "报道称中国游戏产业达到 3714 亿元新高，并探讨其增长新坐标。",
+        "topic": "演员Lance Henriksen去世",
+        "category": "瓜",
+        "overview": "曾出演《异形》、《终结者》和《质量效应》的演员Lance Henriksen去世。",
         "sources": [
           {
-            "title": "3714亿元新高背后：中国游戏产业的增长新坐标 - 21财经",
+            "title": "Lance Henriksen, actor in Aliens, The Terminator and Mass Effect, has died",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOeFZLV205b1ViVGx4R3luM25uR29IcFItMmNaZU4yRE1iOURZNERMMmFPbVRXSXUwcExiREF1alBOZFhEQUptTEZWeFFsTktIV2ptODRsSGYyRjhpLTdXVGV6WFJJY2lfNjNCLWFWQjhGTWQ4YlNrUTBkRnBFTlRwcUt2Yjc2RHNuM0UyUQ?oc=5"
-          }
-        ]
-      },
-      {
-        "topic": "Steam 即将推出多款新作",
-        "category": "新品",
-        "overview": "Steam 即将推出《灰燼之歌》《Cry Wolf》《再来一颗蛋 Demo》《Final Buzzer : Idle Basketball Manager 🏀》《Sort Them Bears》《Glitchhunter》等作品。",
-        "sources": [
-          {
-            "title": "灰燼之歌",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5522040/"
-          },
-          {
-            "title": "Cry Wolf",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5076310/"
-          },
-          {
-            "title": "再来一颗蛋 Demo",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5878560/"
-          },
-          {
-            "title": "Final Buzzer : Idle Basketball Manager 🏀",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/4708690/"
+            "url": "https://www.pcgamer.com/movies-tv/lance-henriksen-actor-in-aliens-the-terminator-and-mass-effect-has-died/"
           }
         ]
       }
@@ -510,6 +505,6 @@
     }
   ],
   "myGames": null,
-  "fp": "8c0d588ea5c53a59",
+  "fp": "432c739b827687f0",
   "note": ""
 }
