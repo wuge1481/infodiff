@@ -3,7 +3,7 @@ import childProcess from 'node:child_process';
 import { syncBuiltinESMExports } from 'node:module';
 import { writeFileSync } from 'node:fs';
 
-if (!['success','unavailable','no-key'].includes(process.env.DRILL)) throw new Error('仅由接管演练启动');
+if (!['success','unavailable','no-key','rules'].includes(process.env.DRILL)) throw new Error('仅由接管演练启动');
 childProcess.execSync = childProcess.execFileSync = () => { throw new Error('无 Git 历史'); };
 syncBuiltinESMExports();
 const timer = globalThis.setTimeout;
@@ -11,6 +11,9 @@ globalThis.setTimeout = (fn, ms, ...args) => timer(fn, ms < 10000 ? 0 : ms, ...a
 
 const models = [];
 globalThis.fetch = async (url, options = {}) => {
+  if (process.env.DRILL === 'rules' && String(url)==='https://openai.com/news/rss.xml') {
+    return new Response('<rss><channel><item><title>开源软件可持续性研讨会发布日程</title><link>https://offline.invalid/item</link><description>新日程</description></item></channel></rss>');
+  }
   if (process.env.DRILL === 'no-key' && String(url) === 'https://openrouter.ai/api/v1/models') {
     const prices = [{}, {prompt:'0',completion:'0'}, {prompt:'0.000000001',completion:'0'}, {prompt:'-1',completion:''}];
     return Response.json({data:prices.map((pricing,i)=>({

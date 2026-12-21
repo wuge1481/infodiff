@@ -1,0 +1,19 @@
+services:
+  reader:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      AI_CALL_LIMIT: "0"
+      INFODIFF_SCHEDULE: "07:30,12:30,19:00,23:30,00:30"
+    volumes:
+      - reader-data:/state
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  reader-data:

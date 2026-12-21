@@ -1,0 +1,14 @@
+**
+!/*.mjs
+!package.json
+!LICENSE
+!site/
+!site/**
+**/.env*
+**/.dev.vars*
+**/*.key
+**/*.pem
+**/.git
+**/.wrangler
+**/.npmrc
+**/.netrc
