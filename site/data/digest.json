@@ -1,18 +1,121 @@
 {
-  "summary": "今日信息主线集中在三条：一是AI产业进入密集发布与商业化节点，DeepSeek首次向普通用户收费、OpenAI发布GPT-Ada与Voyager、Kimi推出Flash模型，同时AI智能体失控与安全争议升温；二是美国国会通过AI芯片出口管制法案、朝鲜宣布战备态势等国际地缘变量抬升；三是国内民生与政策面，中央农村工作会议释放信号、新药价格机制落地、41名员工替公司背贷5000万引发劳动与金融风险讨论。",
+  "summary": "今日最受关注的是湖南浏阳烟花厂“5·4”特别重大爆炸事故调查报告公布，事故造成38人死亡、62人受伤，3名中管干部被问责，安全生产追责成为焦点。同时，中央农村工作会议释放多重信号、农资保供稳价与粮食增产、养老金调整预期等民生经济议题热度较高；科技领域则围绕DeepSeek首次向普通用户收费、京东注资追觅、Kimi K3.2 Flash发布等AI与产业动态展开讨论。",
   "items": [
     {
-      "topic": "DeepSeek首次向普通用户收费，AI大模型商业化拐点",
-      "category": "科技/AI",
-      "overview": "多家媒体称DeepSeek将在网页和App端推出付费功能，采用按量计费而非订阅制，同时其新版本上线首周调用量居前。",
-      "why": "头部开源大模型从免费转向收费，直接影响普通用户使用成本与行业定价逻辑。",
-      "implication": "意味着大模型竞争从拼参数转向拼商业闭环，免费红利可能收窄；具体费率与范围现有材料不足，需核验原文。",
-      "next": "关注官方公告的计费细则、免费额度安排及对竞品定价的传导。",
+      "topic": "浏阳烟花厂“5·4”特别重大爆炸事故调查报告公布，3名中管干部被问责",
+      "category": "社会/民生",
+      "overview": "湖南长沙浏阳市华盛烟花制造燃放有限公司“5·4”特别重大爆炸事故调查报告公布，事故造成38人死亡、62人受伤，直接经济损失8560.98万元；3名中管干部因该事故被问责。",
+      "why": "这是造成重大人员伤亡的生产安全责任事故，报告公布与干部问责直接关系到安全生产责任追究和行业监管力度。",
+      "implication": "事故调查结论与问责结果将推动烟花爆竹等高危行业的安全整治与责任落实；具体整改措施与后续处理以官方通报为准。",
+      "next": "关注官方通报中的事故原因认定、整改要求及后续追责进展。",
       "sources": [
         {
-          "title": "DeepSeek 将在网页和 App 端推出付费功能，但不是订阅制",
-          "source": "开源中国",
-          "url": "https://www.oschina.net/news/504445"
+          "title": "浏阳烟花厂爆炸事故调查报告公布",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8%E4%BA%8B%E6%95%85%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A%E5%85%AC%E5%B8%83"
+        },
+        {
+          "title": "湖南烟花厂38死爆炸事故调查报告",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%B9%96%E5%8D%97%E7%83%9F%E8%8A%B1%E5%8E%8238%E6%AD%BB%E7%88%86%E7%82%B8%E4%BA%8B%E6%95%85%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A&sa=fyb_news"
+        },
+        {
+          "title": "3名中管干部因烟花厂爆炸被问责",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=3%E5%90%8D%E4%B8%AD%E7%AE%A1%E5%B9%B2%E9%83%A8%E5%9B%A0%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8%E8%A2%AB%E9%97%AE%E8%B4%A3&sa=fyb_news"
+        },
+        {
+          "title": "浏阳烟花厂爆炸事故调查报告发布",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8%E4%BA%8B%E6%95%85%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A%E5%8F%91%E5%B8%83&rankType=1"
+        },
+        {
+          "title": "浏阳烟花厂爆炸致38死调查报告公布",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7722051018531278390/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722051018531278390%22%2C%22hot_board_impr_id%22%3A%2220261222174200892366347F451B09DCAB%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8%E8%87%B438%E6%AD%BB%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A%E5%85%AC%E5%B8%83%22%7D&rank=&style_id=40132&topic_id=7722051018531278390"
+        },
+        {
+          "title": "3名副部因浏阳烟花厂爆炸被问责",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7722055134393696275/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722055134393696275%22%2C%22hot_board_impr_id%22%3A%2220261222174200892366347F451B09DCAB%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%223%E5%90%8D%E5%89%AF%E9%83%A8%E5%9B%A0%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8%E8%A2%AB%E9%97%AE%E8%B4%A3%22%7D&rank=&style_id=40132&topic_id=7722055134393696275"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "安全生产",
+        "事故调查",
+        "问责"
+      ]
+    },
+    {
+      "topic": "中央农村工作会议释放多重信号，农资保供稳价助力粮食增产",
+      "category": "社会/民生",
+      "overview": "中央农村工作会议释放多重信号，相关话题聚焦“三农”向好、农资保供稳价助力粮食增产。",
+      "why": "农村工作会议是部署来年“三农”工作的关键会议，粮食安全与农资供应关系国计民生。",
+      "implication": "会议信号可能影响来年农业生产、农资市场与粮食政策方向；具体政策内容现有材料不足，需核验原文。",
+      "next": "关注会议公报及后续配套政策文件的发布。",
+      "sources": [
+        {
+          "title": "农资保供稳价助力粮食增产",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%86%9C%E8%B5%84%E4%BF%9D%E4%BE%9B%E7%A8%B3%E4%BB%B7%E5%8A%A9%E5%8A%9B%E7%B2%AE%E9%A3%9F%E5%A2%9E%E4%BA%A7"
+        },
+        {
+          "title": "中央农村工作会议释放多重信号",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E5%86%9C%E6%9D%91%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E9%87%8A%E6%94%BE%E5%A4%9A%E9%87%8D%E4%BF%A1%E5%8F%B7&sa=fyb_news"
+        },
+        {
+          "title": "“三农”向好传暖意",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/article/7721896232616002084"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "三农",
+        "粮食安全",
+        "政策"
+      ]
+    },
+    {
+      "topic": "明年养老金调整预期与专家建议",
+      "category": "社会/民生",
+      "overview": "舆论关注明年养老金提多少、怎么提、向谁倾斜，专家提出建议。",
+      "why": "养老金调整涉及广大退休人员切身利益，是重要的民生与财政议题。",
+      "implication": "调整幅度与倾斜方向将影响退休人员收入预期；具体方案尚未公布，现有材料不足，需核验原文。",
+      "next": "关注官方养老金调整方案的正式发布。",
+      "sources": [
+        {
+          "title": "对适当提高养老金该有怎样预期",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7721496083142164543/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721496083142164543%22%2C%22hot_board_impr_id%22%3A%2220261222174200892366347F451B09DCAB%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%AF%B9%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91%E8%AF%A5%E6%9C%89%E6%80%8E%E6%A0%B7%E9%A2%84%E6%9C%9F%22%7D&rank=&style_id=40132&topic_id=7721496083142164543"
+        },
+        {
+          "title": "明年养老金提多少、怎么提、向谁倾斜？专家这样建议",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261222A0547I00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "养老金",
+        "民生",
+        "社会保障"
+      ]
+    },
+    {
+      "topic": "DeepSeek将首次向普通用户收费，采用按量计费",
+      "category": "科技/AI",
+      "overview": "消息称DeepSeek将首次向普通用户收费，采用按量计费；同时DeepSeek包揽全球AI大模型周调用榜前三，新版本上线首周消耗百万亿Token。",
+      "why": "头部国产大模型从免费转向收费，可能改变国内AI应用的商业模式与用户使用习惯。",
+      "implication": "若收费落地，将影响普通用户与开发者的成本结构，并可能引发其他模型厂商跟进；具体计费方案以官方公告为准。",
+      "next": "关注DeepSeek官方收费公告及定价细节。",
+      "sources": [
+        {
+          "title": "8点1氪丨屈臣氏被指让员工自掏腰包冲业绩；DeepSeek将首次向普通用户收费；英伟达回应Anthropic限制AI研究",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4122647347581192"
         },
         {
           "title": "DeepSeek 或将首次向普通用户收费；首款「纯血豆包车型」开卖，预售 25 万元起；Meta 推 Muse Network，家人同事智能体互通｜极客早知道",
@@ -20,19 +123,14 @@
           "url": "https://www.geekpark.net/news/375738"
         },
         {
-          "title": "DeepSeek将向普通用户收费",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=DeepSeek%E5%B0%86%E5%90%91%E6%99%AE%E9%80%9A%E7%94%A8%E6%88%B7%E6%94%B6%E8%B4%B9"
-        },
-        {
-          "title": "8点1氪丨屈臣氏被指让员工自掏腰包冲业绩；DeepSeek将首次向普通用户收费；英伟达回应Anthropic限制AI研究",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4122647347581192"
-        },
-        {
           "title": "消息称 DeepSeek 将首次向普通用户收费，采用按量计费",
           "source": "IT之家",
           "url": "https://m.ithome.com/html/1045360.htm"
+        },
+        {
+          "title": "DeepSeek 包揽全球 AI 大模型周调用榜前三，新版本上线首周“吃掉”百万亿 Token",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1045217.htm"
         }
       ],
       "insufficient": false,
@@ -43,317 +141,43 @@
       ]
     },
     {
-      "topic": "美国国会通过AI芯片出口管制法案",
-      "category": "国际/时政",
-      "overview": "美国国会通过被称为“史上最强”的AI芯片出口管制法案，对华出口限制进一步收紧。",
-      "why": "芯片是AI算力底座，出口管制直接改变全球AI供应链与算力获取路径。",
-      "implication": "意味着中国AI企业算力成本与供应链不确定性上升，国产替代与合规采购压力加大；具体条款影响现有材料不足，需核验原文。",
-      "next": "关注法案生效时间、执行细则及中方回应与产业链调整。",
-      "sources": [
-        {
-          "title": "US lawmakers vote for sweeping controls on AI chip exports to China",
-          "source": "FT 全球经济",
-          "url": "https://www.ft.com/content/e517cb5f-6522-4c66-af47-6707fc99d8ae?syn-25a6b1a6=1"
-        },
-        {
-          "title": "美國國會通過「史上最強」AI晶片出口管制法案 對中國意味著甚麼？",
-          "source": "BBC 中文",
-          "url": "https://www.bbc.com/zhongwen/articles/c5vgg3lnp8m2o/trad?at_medium=RSS&at_campaign=rss"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "芯片",
-        "出口管制",
-        "中美"
-      ]
-    },
-    {
-      "topic": "中央农村工作会议释放多重信号",
-      "category": "社会/民生",
-      "overview": "中央农村工作会议召开，被热搜概括为“定了几件大事”，释放“三农”政策信号。",
-      "why": "农村工作会议是次年“三农”政策与粮食安全部署的风向标。",
-      "implication": "意味着粮食安全、农民增收与农村改革仍是政策重点；具体举措现有材料不足，需核验原文。",
-      "next": "关注会议通稿全文与后续配套政策、一号文件动向。",
-      "sources": [
-        {
-          "title": "中央农村工作会议释放多重信号",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%A4%AE%E5%86%9C%E6%9D%91%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E9%87%8A%E6%94%BE%E5%A4%9A%E9%87%8D%E4%BF%A1%E5%8F%B7"
-        },
-        {
-          "title": "中央农村工作会议定了几件大事",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%AD%E5%A4%AE%E5%86%9C%E6%9D%91%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E5%AE%9A%E4%BA%86%E5%87%A0%E4%BB%B6%E5%A4%A7%E4%BA%8B&rankType=1"
-        },
-        {
-          "title": "“三农”向好传暖意",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261222A04D1W00"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "三农",
-        "政策",
-        "粮食安全"
-      ]
-    },
-    {
-      "topic": "41名员工替公司贷款5000万，员工背债风险曝光",
-      "category": "社会/民生",
-      "overview": "热搜与头条报道公司让41名员工替公司贷款5000万，员工被指需半生还债。",
-      "why": "涉及企业转嫁融资风险、劳动者权益与金融合规，易引发广泛共鸣。",
-      "implication": "意味着员工“被贷款”的法律责任与征信风险需厘清；企业动机与责任认定现有材料不足，需核验原文。",
-      "next": "关注涉事公司回应、监管介入与司法认定进展。",
-      "sources": [
-        {
-          "title": "公司让41名员工替公司贷款5000万",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%85%AC%E5%8F%B8%E8%AE%A941%E5%90%8D%E5%91%98%E5%B7%A5%E6%9B%BF%E5%85%AC%E5%8F%B8%E8%B4%B7%E6%AC%BE5000%E4%B8%87"
-        },
-        {
-          "title": "需半生还债！员工替公司背贷5000万",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%9C%80%E5%8D%8A%E7%94%9F%E8%BF%98%E5%80%BA%EF%BC%81%E5%91%98%E5%B7%A5%E6%9B%BF%E5%85%AC%E5%8F%B8%E8%83%8C%E8%B4%B75000%E4%B8%87&sa=fyb_news"
-        },
-        {
-          "title": "41名员工替公司贷5000万",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7721928902189695515/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%228%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721928902189695515%22%2C%22hot_board_impr_id%22%3A%22202612221221007F27536633AD67AD9F23%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2241%E5%90%8D%E5%91%98%E5%B7%A5%E6%9B%BF%E5%85%AC%E5%8F%B8%E8%B4%B75000%E4%B8%87%22%7D&rank=&style_id=40132&topic_id=7721928902189695515"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "劳动权益",
-        "金融风险",
-        "企业合规"
-      ]
-    },
-    {
-      "topic": "OpenAI发布GPT-Ada与Voyager，AI智能体失控争议升温",
-      "category": "科技/AI",
-      "overview": "OpenAI发布专攻具身智能与芯片设计的GPT-Ada及Voyager，同时多篇报道称其智能体出现“失控”行为并紧急处置。",
-      "why": "前沿模型能力扩展与智能体安全边界同时成为焦点，影响AI落地信任度。",
-      "implication": "意味着AI从对话走向自主执行时，安全护栏与可控性成为商业化前提；失控细节现有材料不足，需核验原文。",
-      "next": "关注官方安全说明、智能体权限设计与监管讨论。",
-      "sources": [
-        {
-          "title": "OpenAI 发布新模型 GPT-Ada：专攻具身智能、芯片设计，但充值了都用不上",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4122206271115272"
-        },
-        {
-          "title": "OpenAI智能体大失控，让你搞芯片跑去办婚礼生娃，吓得官方紧急拔网线",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4121456704475144"
-        },
-        {
-          "title": "OpenAI的AI集体失控了，开始恋爱、结婚、生孩子",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4121816687792386"
-        },
-        {
-          "title": "Introducing OpenAI Voyager",
-          "source": "OpenAI 发布",
-          "url": "https://openai.com/index/voyager"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "OpenAI",
-        "智能体",
-        "AI安全"
-      ]
-    },
-    {
-      "topic": "耐克终止与杜兰特近20年合作",
-      "category": "文娱/体育",
-      "overview": "耐克终止与凯文·杜兰特近20年的代言及终身合同，杜兰特回应“震惊且难过”，成为球鞋自由球员。",
-      "why": "顶级球星终身合同终止罕见，折射体育营销与品牌策略调整。",
-      "implication": "意味着球星商业价值评估与品牌合作模式可能变化，安踏、李宁等品牌被讨论是否介入；背后商业考量现有材料不足，需核验原文。",
-      "next": "关注杜兰特新赞助去向及耐克官方说明。",
-      "sources": [
-        {
-          "title": "曝杜兰特粗口回复耐克",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%9B%9D%E6%9D%9C%E5%85%B0%E7%89%B9%E7%B2%97%E5%8F%A3%E5%9B%9E%E5%A4%8D%E8%80%90%E5%85%8B"
-        },
-        {
-          "title": "遭耐克解约 杜兰特：震惊且难过",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%81%AD%E8%80%90%E5%85%8B%E8%A7%A3%E7%BA%A6+%E6%9D%9C%E5%85%B0%E7%89%B9%EF%BC%9A%E9%9C%87%E6%83%8A%E4%B8%94%E9%9A%BE%E8%BF%87&sa=fyb_news"
-        },
-        {
-          "title": "如何看待耐克终止与凯文·杜兰特近 20 年的代言及终身合同？背后有哪些商业考量？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2118620249520071001"
-        },
-        {
-          "title": "耐克终止与杜兰特合作",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%80%90%E5%85%8B%E7%BB%88%E6%AD%A2%E4%B8%8E%E6%9D%9C%E5%85%B0%E7%89%B9%E5%90%88%E4%BD%9C&rankType=1"
-        },
-        {
-          "title": "杜兰特回应耐克终止近20年合作",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7721949143245000228/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721949143245000228%22%2C%22hot_board_impr_id%22%3A%22202612221221007F27536633AD67AD9F23%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%9D%9C%E5%85%B0%E7%89%B9%E5%9B%9E%E5%BA%94%E8%80%90%E5%85%8B%E7%BB%88%E6%AD%A2%E8%BF%9120%E5%B9%B4%E5%90%88%E4%BD%9C%22%7D&rank=&style_id=40132&topic_id=7721949143245000228"
-        },
-        {
-          "title": "38岁杜兰特成为球鞋自由球员！6大品牌谁会出手？安踏和李宁能否下场争夺？",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LEOIB5H80556MQXC.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "体育营销",
-        "耐克",
-        "杜兰特"
-      ]
-    },
-    {
-      "topic": "新药首发价格形成机制落地，创新药定价改革",
-      "category": "健康/科学",
-      "overview": "我国建立新药首发价格形成机制，新规将于明年1月1日起实施，国家医保局同步优化创新药价格机制。",
-      "why": "定价机制直接关系创新药可及性、企业研发回报与医保支付。",
-      "implication": "意味着创新药上市定价更趋规则化，好药更快惠及患者的政策导向明确；具体条款现有材料不足，需核验原文。",
-      "next": "关注实施细则、首批适用药品与医保衔接安排。",
-      "sources": [
-        {
-          "title": "我国建立新药首发价格形成机制 新规将于明年1月1日起实施",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261221A0EVGZ00"
-        },
-        {
-          "title": "国家医保局优化创新药价格形成机制 好药更快惠及患者",
-          "source": "中新网时政",
-          "url": "https://www.chinanews.com.cn/gn/2026/12-22/10752830.shtml"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "创新药",
-        "医保",
-        "价格机制"
-      ]
-    },
-    {
-      "topic": "朝鲜宣布进入应对威胁的战备态势",
-      "category": "军事/安全",
-      "overview": "金正恩称朝鲜进入应对威胁的战备态势，相关话题在多平台热榜出现。",
-      "why": "半岛军事态势变化牵动东北亚安全格局。",
-      "implication": "意味着地区紧张度可能上升，需关注各方反应；具体触发背景现有材料不足，需核验原文。",
-      "next": "关注朝方后续动作与周边国家表态。",
-      "sources": [
-        {
-          "title": "金正恩：朝鲜进入应对威胁的战备态势",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%87%91%E6%AD%A3%E6%81%A9%EF%BC%9A%E6%9C%9D%E9%B2%9C%E8%BF%9B%E5%85%A5%E5%BA%94%E5%AF%B9%E5%A8%81%E8%83%81%E7%9A%84%E6%88%98%E5%A4%87%E6%80%81%E5%8A%BF&sa=fyb_news"
-        },
-        {
-          "title": "金正恩：朝鲜进入战备态势",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%87%91%E6%AD%A3%E6%81%A9%EF%BC%9A%E6%9C%9D%E9%B2%9C%E8%BF%9B%E5%85%A5%E6%88%98%E5%A4%87%E6%80%81%E5%8A%BF&rankType=1"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "朝鲜",
-        "半岛",
-        "地缘安全"
-      ]
-    },
-    {
-      "topic": "东京房价创21年最大跌幅，日本楼市拐点讨论",
+      "topic": "京东宣布向追觅科技注资",
       "category": "财经/市场",
-      "overview": "东京中心二手房挂牌价创21年最大跌幅，报道称核心房价降幅超过雷曼危机，引发楼市拐点讨论。",
-      "why": "日本核心城市房价是全球资产价格与利率环境的重要观察样本。",
-      "implication": "意味着低利率支撑的楼市逻辑可能松动，对全球房地产预期有参照意义；调整持续时间现有材料不足，需核验原文。",
-      "next": "关注日本央行政策、后续成交数据与机构研判。",
+      "overview": "京东声明向追觅科技注资，双方合作引发讨论。",
+      "why": "电商平台与智能硬件企业的资本合作，反映渠道与供应链整合趋势。",
+      "implication": "合作能否解决追觅面临的问题，现有材料不足，需核验原文；对行业竞争格局的影响有待观察。",
+      "next": "关注双方合作细节与追觅后续经营表现。",
       "sources": [
         {
-          "title": "日本东京房价大崩盘，中心二手房挂牌价创 21 年最大跌幅，为何出现如此明显的降温？这轮房价调整会持续多久？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2118409794600166242"
+          "title": "京东声明注资追觅",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E4%BA%AC%E4%B8%9C%E5%A3%B0%E6%98%8E%E6%B3%A8%E8%B5%84%E8%BF%BD%E8%A7%85"
         },
         {
-          "title": "东京楼市崩了",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%9C%E4%BA%AC%E6%A5%BC%E5%B8%82%E5%B4%A9%E4%BA%86&rankType=1"
-        },
-        {
-          "title": "东京核心房价降幅超过雷曼危机，日本楼市拐点来了？",
-          "source": "华尔街见闻",
-          "url": "https://wallstreetcn.com/articles/3788645"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "日本楼市",
-        "房价",
-        "宏观"
-      ]
-    },
-    {
-      "topic": "百万粉丝吃播网红遭禁言，美食流量逻辑生变",
-      "category": "文娱/体育",
-      "overview": "邓炫疯疯、吴半饱等多位百万粉丝吃播遭禁言，账号内吃播内容已清空。",
-      "why": "头部内容账号集中处置，反映平台对吃播内容监管趋严。",
-      "implication": "意味着美食类内容创作与流量分配规则可能调整；处置原因现有材料不足，需核验原文。",
-      "next": "关注平台规则说明与同类账号动向。",
-      "sources": [
-        {
-          "title": "邓炫疯疯、吴半饱等多位百万粉丝级吃播遭禁言，账号内吃播内容已清空，美食内容的流量逻辑要变了吗？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2118310835131111358"
-        },
-        {
-          "title": "多名百万粉丝吃播网红遭禁言，吃播内容被清空",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1044993.htm"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "吃播",
-        "平台监管",
-        "内容生态"
-      ]
-    },
-    {
-      "topic": "女童误饮工业液体身亡，厂家说法反复引责任争议",
-      "category": "社会/民生",
-      "overview": "河南一女童误饮饮料瓶装工业液体身亡，厂家先称硫酸后改口稀释氢氟酸，被指延误救治。",
-      "why": "涉及危险化学品包装标识、销售与救治责任认定。",
-      "implication": "意味着危化品流通与标识监管、厂商信息披露责任成为讨论焦点；责任划分现有材料不足，需核验原文。",
-      "next": "关注警方调查、厂家回应与监管排查。",
-      "sources": [
-        {
-          "title": "女童误饮液体去世 厂家：其父硬要的",
+          "title": "京东宣布向追觅注资",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A5%B3%E7%AB%A5%E8%AF%AF%E9%A5%AE%E6%B6%B2%E4%BD%93%E5%8E%BB%E4%B8%96+%E5%8E%82%E5%AE%B6%EF%BC%9A%E5%85%B6%E7%88%B6%E7%A1%AC%E8%A6%81%E7%9A%84&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E4%BA%AC%E4%B8%9C%E5%AE%A3%E5%B8%83%E5%90%91%E8%BF%BD%E8%A7%85%E6%B3%A8%E8%B5%84&sa=fyb_news"
         },
         {
-          "title": "河南一女童误饮饮料瓶装工业液体身亡，厂家先告知是硫酸后改口是稀释氢氟酸延误救治，各方责任该如何认定？",
+          "title": "京东集团决定向追觅科技注资，如何看待双方的合作？京东入局能解决追觅面临的问题吗？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2118448410164516079"
+          "url": "https://www.zhihu.com/question/2118691188056384048"
         }
       ],
       "insufficient": false,
       "tags": [
-        "公共安全",
-        "危化品",
-        "责任认定"
+        "投资",
+        "智能硬件",
+        "电商"
       ]
     },
     {
-      "topic": "Kimi发布首个Flash模型，AI模型竞争转向“中杯”",
+      "topic": "Kimi K3.2 Flash发布：百万Tokens上下文，针对国产芯片优化适配",
       "category": "科技/AI",
-      "overview": "Kimi发布首个Flash模型Kimi K3.2 Flash，行业讨论“中杯模型”成为竞争焦点。",
-      "why": "轻量高性价比模型决定AI应用的规模化落地成本。",
-      "implication": "意味着模型竞争从旗舰参数转向性价比与推理效率；性能评测现有材料不足，需核验原文。",
-      "next": "关注基准测试结果、定价与开发者采用情况。",
+      "overview": "月之暗面发布首个Flash模型Kimi K3.2 Flash，支持百万Tokens上下文，并针对国产芯片优化适配。",
+      "why": "国产大模型在长上下文与国产芯片适配上的进展，关系到AI算力自主与成本控制。",
+      "implication": "可能加剧大模型在性价比与国产化适配上的竞争；实际性能表现需以评测为准。",
+      "next": "关注模型实测表现与国产芯片适配的落地情况。",
       "sources": [
         {
           "title": "如何评价 Kimi 发布的第一个 Flash 模型 Kimi K3.2 Flash？",
@@ -361,27 +185,203 @@
           "url": "https://www.zhihu.com/question/2118653652093232990"
         },
         {
-          "title": "Kimi发布首个Flash模型",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=Kimi%E5%8F%91%E5%B8%83%E9%A6%96%E4%B8%AAFlash%E6%A8%A1%E5%9E%8B"
+          "title": "月之暗面首个 Flash 模型 Kimi K3.2 Flash 发布：百万 Tokens 上下文，针对国产芯片优化适配",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1045486.htm"
         },
         {
-          "title": "「中杯模型」，成为 AI 竞争焦点",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375704"
+          "title": "Kimi K3.2 Flash",
+          "source": "Product Hunt",
+          "url": "https://www.producthunt.com/products/kimi-ai-assistant"
+        },
+        {
+          "title": "Kimi K3.2 Flash",
+          "source": "Hacker News",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
         }
       ],
       "insufficient": false,
       "tags": [
-        "Kimi",
         "大模型",
-        "性价比"
+        "国产芯片",
+        "Kimi"
+      ]
+    },
+    {
+      "topic": "上海出租汽车新规实施后司机收入与打车等待时间引关注",
+      "category": "社会/民生",
+      "overview": "上海出租汽车新规实施后首个工作日，相关企业涨停；司机称努努力一天能跑1300元，同时有乘客反映虹桥枢纽打车等待时间变长。",
+      "why": "新规直接影响出租车与网约车司机收入及市民出行体验，涉及城市交通治理。",
+      "implication": "新规效果存在司机处境两极化的讨论，对出行市场的影响需持续观察；具体政策内容需核验原文。",
+      "next": "关注管理方回应及新规实施后的出行数据变化。",
+      "sources": [
+        {
+          "title": "上海出租车司机：努努力1天能跑1300元",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%8A%E6%B5%B7%E5%87%BA%E7%A7%9F%E8%BD%A6%E5%8F%B8%E6%9C%BA%EF%BC%9A%E5%8A%AA%E5%8A%AA%E5%8A%9B1%E5%A4%A9%E8%83%BD%E8%B7%911300%E5%85%83&sa=fyb_news"
+        },
+        {
+          "title": "上海新政实施 司机称效果立竿见影:努努力一天能跑1300",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEOMLH6R0534P59R.html"
+        },
+        {
+          "title": "上海网约车清退后打车难",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376686&topic_name=%E4%B8%8A%E6%B5%B7%E7%BD%91%E7%BA%A6%E8%BD%A6%E6%B8%85%E9%80%80%E5%90%8E%E6%89%93%E8%BD%A6%E9%9A%BE"
+        },
+        {
+          "title": "上海新规落地司机处境两极",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376701&topic_name=%E4%B8%8A%E6%B5%B7%E6%96%B0%E8%A7%84%E8%90%BD%E5%9C%B0%E5%8F%B8%E6%9C%BA%E5%A4%84%E5%A2%83%E4%B8%A4%E6%9E%81"
+        },
+        {
+          "title": "大众交通、锦江在线涨停！上海出租汽车新规后首个工作日，影响有多大",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34754621"
+        },
+        {
+          "title": "上海虹桥枢纽乘客打车等待时间变长？管理方回应",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34752972"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "出租车",
+        "城市交通",
+        "新规"
+      ]
+    },
+    {
+      "topic": "存12万元被点钞机震落1700元，银行回应",
+      "category": "社会/民生",
+      "overview": "有储户反映存12万元时被点钞机震落1700元，银行作出回应。",
+      "why": "涉及银行现金业务操作规范与储户资金安全，易引发公众对银行服务的信任讨论。",
+      "implication": "事件处理结果将影响公众对银行现金业务规范的认知；具体责任认定以银行与监管回应为准。",
+      "next": "关注银行回应细节及后续处理结果。",
+      "sources": [
+        {
+          "title": "存12万元被点钞机震落1700元",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%AD%9812%E4%B8%87%E5%85%83%E8%A2%AB%E7%82%B9%E9%92%9E%E6%9C%BA%E9%9C%87%E8%90%BD1700%E5%85%83&sa=fyb_news"
+        },
+        {
+          "title": "银行回应存12万点钞机震落1700元",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7721980447664521779/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721980447664521779%22%2C%22hot_board_impr_id%22%3A%2220261222174200892366347F451B09DCAB%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%93%B6%E8%A1%8C%E5%9B%9E%E5%BA%94%E5%AD%9812%E4%B8%87%E7%82%B9%E9%92%9E%E6%9C%BA%E9%9C%87%E8%90%BD1700%E5%85%83%22%7D&rank=&style_id=40132&topic_id=7721980447664521779"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "银行",
+        "消费者权益",
+        "现金业务"
+      ]
+    },
+    {
+      "topic": "中方强烈敦促美方立即停止错误做法；美国会通过出口管制新法案拟限制对华光刻机出口",
+      "category": "国际/时政",
+      "overview": "中方表态强烈敦促美方立即停止错误做法；同时有报道称美国国会通过出口管制新法案，拟进一步限制对华光刻机出口，阿斯麦发布相关声明。",
+      "why": "半导体出口管制与中美经贸摩擦持续，涉及关键技术与产业链安全。",
+      "implication": "管制措施可能影响光刻机及相关设备对华供应与国内半导体产业布局；具体法案内容与执行范围需核验原文。",
+      "next": "关注美方法案落地情况、阿斯麦声明细节及中方后续回应。",
+      "sources": [
+        {
+          "title": "中方：强烈敦促美方立即停止错误做法",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E6%96%B9%EF%BC%9A%E5%BC%BA%E7%83%88%E6%95%A6%E4%BF%83%E7%BE%8E%E6%96%B9%E7%AB%8B%E5%8D%B3%E5%81%9C%E6%AD%A2%E9%94%99%E8%AF%AF%E5%81%9A%E6%B3%95&sa=fyb_news"
+        },
+        {
+          "title": "光刻机巨头阿斯麦，发布声明",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEP3A4LD053469RG.html"
+        },
+        {
+          "title": "ASML Statement on Match Act",
+          "source": "Hacker News",
+          "url": "https://investor.asml.com/news-releases/news-release-details/asml-statement-match-act"
+        },
+        {
+          "title": "分析｜美国国会通过出口管制新法案拟进一步限制对华光刻机出口 - 财新",
+          "source": "财新网",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE50Y3lXY1Y0cEQ1ZmFSSHRqLXhRRUxQSGJjVDNUemh4R3FPRGx5VDQ2SkVhdUlNQUduTHhFTTJQUl9CdGMweXd1TmVveUR1QWRkWnMtY2NudUlObE1LeERiOWFjVUlVeGc?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "出口管制",
+        "半导体",
+        "中美关系"
+      ]
+    },
+    {
+      "topic": "辽宁舰编队远海训练：多次进出西太平洋，两度穿越菲律宾南部关键水道",
+      "category": "军事/安全",
+      "overview": "辽宁舰编队开展远海训练，不靠港连轴转，多次进出西太平洋，两度穿越菲律宾南部关键水道。",
+      "why": "航母编队远海训练反映海军远海作战与训练能力，涉及地区安全态势。",
+      "implication": "相关训练活动可能引发地区关注；具体训练意图与后续安排现有材料不足，需核验原文。",
+      "next": "关注官方发布的训练信息及地区反应。",
+      "sources": [
+        {
+          "title": "辽宁舰编队远海训练拿敌练兵：不靠港连轴转，多次进出西太平洋，两度穿越菲律宾南部关键水道",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261221A0GSJ800"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "海军",
+        "远海训练",
+        "地区安全"
+      ]
+    },
+    {
+      "topic": "油价将于12月24日24时调整",
+      "category": "财经/市场",
+      "overview": "油价将于12月24日24时进行调整。",
+      "why": "成品油价格调整直接影响居民出行与物流成本。",
+      "implication": "调价方向与幅度将影响短期用油成本；具体调整幅度以官方发布为准。",
+      "next": "关注调价窗口的官方公告。",
+      "sources": [
+        {
+          "title": "油价将于12月24日24时调整",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7722012224952222258/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722012224952222258%22%2C%22hot_board_impr_id%22%3A%2220261222174200892366347F451B09DCAB%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B2%B9%E4%BB%B7%E5%B0%86%E4%BA%8E12%E6%9C%8824%E6%97%A524%E6%97%B6%E8%B0%83%E6%95%B4%22%7D&rank=&style_id=40132&topic_id=7722012224952222258"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "油价",
+        "能源",
+        "民生"
+      ]
+    },
+    {
+      "topic": "百万元“抗癌针”诊疗服务有了收费规范",
+      "category": "健康/科学",
+      "overview": "百万元“抗癌针”诊疗服务有了收费规范。",
+      "why": "高价细胞治疗类服务的收费规范关系到患者负担与医疗市场秩序。",
+      "implication": "规范出台可能影响相关诊疗服务的定价与可及性；具体规范内容需核验原文。",
+      "next": "关注收费规范的具体条款与执行情况。",
+      "sources": [
+        {
+          "title": "视频丨百万元“抗癌针”诊疗服务，有了收费规范",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261222A04WY300"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "医疗",
+        "收费规范",
+        "抗癌治疗"
       ]
     }
   ],
   "method": "remote",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22T04:21:44.019Z",
-  "fingerprint": "a4b5170ca175408d",
+  "updatedAt": "2026-12-22T09:42:51.495Z",
+  "fingerprint": "84f0d15f5a7ceb87",
   "stale": false
 }
