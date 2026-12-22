@@ -1,58 +1,13 @@
 {
-  "summary": "今日信息主线集中在三条：一是湖南浏阳烟花厂特别重大爆炸事故调查报告公布并大规模问责，成为最突出的公共安全议题；二是中央政治局常委会部署甘肃会宁抗震救灾、中央农村工作会议与2027年楼市定调等政策信号密集释放；三是AI领域动作频繁，OpenAI发布GPT-Ada、DeepSeek拟首次向普通用户收费、京东注资追觅等引发关注。此外，商务部对美欧贸易表态、养老金调整预期、快递年业务量首超2000亿件等构成经济民生侧重点。",
+  "summary": "当日信息以时政安全、宏观政策与AI产业动态为主线：中共中央政治局常委会部署甘肃会宁抗震救灾，湖南浏阳烟花厂38死爆炸事故调查报告公布并问责73名公职人员；中央农村工作会议、2027年楼市定调、养老金调整预期与商务部对美欧表态构成政策密集窗口。产业侧，AI模型迭代与商业化（DeepSeek拟收费、GPT-Ada、Claude 5.6、Kimi K3.2 Flash）及京东注资追觅成为热点，快递年业务量首超2000亿件、金饰克价跌破1100元等消费信号值得跟踪。",
   "items": [
     {
-      "topic": "浏阳烟花厂特别重大爆炸事故调查报告公布，73名公职人员被问责",
-      "category": "社会/民生",
-      "overview": "湖南长沙浏阳市华盛烟花制造燃放有限公司“5·4”特别重大爆炸事故调查报告公布，事故致38人死亡，公安机关对37名涉案人员立案侦查，纪检监察机关严肃问责73名公职人员，3名中管干部被问责。",
-      "why": "这是当日多平台头条级议题，涉及重大人员伤亡与系统性责任追究，直接关系安全生产监管问责力度。",
-      "implication": "表明事故追责从企业延伸到监管链条，后续可能推动烟花爆竹等高危行业安全整治；具体整改措施现有材料不足，需核验调查报告原文。",
-      "next": "关注调查报告披露的事故原因、整改要求及后续司法程序进展。",
-      "sources": [
-        {
-          "title": "浏阳烟花厂爆炸事故调查报告公布",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8%E4%BA%8B%E6%95%85%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A%E5%85%AC%E5%B8%83"
-        },
-        {
-          "title": "湖南烟花厂38死爆炸事故调查报告",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%B9%96%E5%8D%97%E7%83%9F%E8%8A%B1%E5%8E%8238%E6%AD%BB%E7%88%86%E7%82%B8%E4%BA%8B%E6%95%85%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A&sa=fyb_news"
-        },
-        {
-          "title": "浏阳烟花厂爆炸事故调查报告发布",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8%E4%BA%8B%E6%95%85%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A%E5%8F%91%E5%B8%83&rankType=1"
-        },
-        {
-          "title": "浏阳烟花厂爆炸致38死调查报告公布",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7722051018531278390/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722051018531278390%22%2C%22hot_board_impr_id%22%3A%222026122219380814C2A4B2885DA7690157%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8%E8%87%B438%E6%AD%BB%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A%E5%85%AC%E5%B8%83%22%7D&rank=&style_id=40132&topic_id=7722051018531278390"
-        },
-        {
-          "title": "浏阳烟花厂爆炸 73名公职人员被问责",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7722064289913114122/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722064289913114122%22%2C%22hot_board_impr_id%22%3A%222026122219380814C2A4B2885DA7690157%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8+73%E5%90%8D%E5%85%AC%E8%81%8C%E4%BA%BA%E5%91%98%E8%A2%AB%E9%97%AE%E8%B4%A3%22%7D&rank=&style_id=40132&topic_id=7722064289913114122"
-        },
-        {
-          "title": "华盛烟花公司特别重大生产安全责任事故相关责任人被严肃查处 公安机关对37名涉案人员立案侦查 纪检监察机关严肃问责73名公职人员",
-          "source": "中新网时政",
-          "url": "https://www.chinanews.com.cn/gn/2026/12-22/10753003.shtml"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "安全生产",
-        "事故问责"
-      ]
-    },
-    {
-      "topic": "中共中央政治局常务委员会召开会议，研究部署甘肃会宁抗震救灾工作",
+      "topic": "中共中央政治局常务委员会召开会议，部署甘肃会宁抗震救灾",
       "category": "国际/时政",
-      "overview": "中共中央政治局常务委员会召开会议，研究部署甘肃会宁抗震救灾工作，中共中央总书记习近平主持会议。",
-      "why": "最高层级会议专题部署抗震救灾，属当日时政要闻首位，反映灾情应对进入统筹阶段。",
-      "implication": "意味着救灾与灾后重建将获高层级资源协调；具体灾情规模与救援进展现有材料不足，需核验原文。",
-      "next": "关注会宁震情通报、救援安置与重建部署的后续信息。",
+      "overview": "中共中央政治局常务委员会召开会议，研究部署甘肃会宁抗震救灾工作，习近平总书记主持会议。",
+      "why": "最高层级会议直接部署救灾，反映灾情处置进入统筹调度阶段，是当日最重要的时政信号。",
+      "implication": "后续救灾资源投放、灾后重建与地方责任落实节奏将加快；具体灾情规模与伤亡数据现有材料不足，需核验原文。",
+      "next": "关注救灾进展通报、重建资金安排及地方配套措施。",
       "sources": [
         {
           "title": "中共中央政治局常务委员会召开会议",
@@ -68,22 +23,62 @@
       "insufficient": false,
       "tags": [
         "抗震救灾",
-        "时政"
+        "政治局常委会"
       ]
     },
     {
-      "topic": "中央农村工作会议与2027年楼市定调等政策信号密集释放",
-      "category": "国际/时政",
-      "overview": "中央农村工作会议释放多重信号，被概括为“定了几件大事”；同时“中央定调2027年楼市”登上热搜，成都延续住房公积金贷款支持政策至2027年底、购买现房最高贷款额度上浮50%。",
-      "why": "农业与房地产是宏观政策两大关键领域，会议定调与地方公积金政策延续共同构成对明年经济预期的指引。",
-      "implication": "显示政策在“三农”与住房消费两端持续发力；具体政策条款与楼市定调表述现有材料不足，需核验会议通稿与地方文件原文。",
-      "next": "关注中央农村工作会议通稿要点及各地楼市支持政策的跟进落地。",
+      "topic": "湖南浏阳烟花厂38死爆炸事故调查报告公布，73名公职人员被问责",
+      "category": "社会/民生",
+      "overview": "湖南长沙浏阳市华盛烟花制造燃放有限公司“5·4”特别重大爆炸事故调查报告公布，公安机关对37名涉案人员立案侦查，纪检监察机关严肃问责73名公职人员，其中含3名中管干部。",
+      "why": "38人死亡的特别重大事故问责到中管干部层级，是安全生产责任追究的标志性案例。",
+      "implication": "烟花爆竹等高风险行业将面临更严监管与排查；事故原因与整改要求需以调查报告原文为准，现有材料不足。",
+      "next": "关注调查报告披露的事故原因、行业专项整治与涉事企业处置。",
       "sources": [
         {
-          "title": "中央定调2027年楼市",
+          "title": "湖南烟花厂38死爆炸事故调查报告",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%832027%E5%B9%B4%E6%A5%BC%E5%B8%82&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E6%B9%96%E5%8D%97%E7%83%9F%E8%8A%B1%E5%8E%8238%E6%AD%BB%E7%88%86%E7%82%B8%E4%BA%8B%E6%95%85%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A&sa=fyb_news"
         },
+        {
+          "title": "浏阳烟花厂爆炸事故调查报告发布",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8%E4%BA%8B%E6%95%85%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A%E5%8F%91%E5%B8%83&rankType=1"
+        },
+        {
+          "title": "浏阳烟花厂爆炸致38死调查报告公布",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7722051018531278390/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722051018531278390%22%2C%22hot_board_impr_id%22%3A%2220261222195116A3E5F176E27459BFA844%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8%E8%87%B438%E6%AD%BB%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A%E5%85%AC%E5%B8%83%22%7D&rank=&style_id=40132&topic_id=7722051018531278390"
+        },
+        {
+          "title": "浏阳烟花厂爆炸 73名公职人员被问责",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7722064289913114122/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722064289913114122%22%2C%22hot_board_impr_id%22%3A%2220261222195116A3E5F176E27459BFA844%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8+73%E5%90%8D%E5%85%AC%E8%81%8C%E4%BA%BA%E5%91%98%E8%A2%AB%E9%97%AE%E8%B4%A3%22%7D&rank=&style_id=40132&topic_id=7722064289913114122"
+        },
+        {
+          "title": "3名中管干部因浏阳烟花厂爆炸被问责",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7722055134393696275/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722055134393696275%22%2C%22hot_board_impr_id%22%3A%2220261222195116A3E5F176E27459BFA844%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%223%E5%90%8D%E4%B8%AD%E7%AE%A1%E5%B9%B2%E9%83%A8%E5%9B%A0%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8%E8%A2%AB%E9%97%AE%E8%B4%A3%22%7D&rank=&style_id=40132&topic_id=7722055134393696275"
+        },
+        {
+          "title": "湖南长沙浏阳市华盛烟花制造燃放有限公司“5·4”特别重大爆炸事故调查报告公布",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261222A0CDQW00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "安全生产",
+        "事故问责"
+      ]
+    },
+    {
+      "topic": "中央农村工作会议释放多重信号",
+      "category": "国际/时政",
+      "overview": "中央农村工作会议召开，释放多重政策信号，被概括为“定了几件大事”，“三农”向好传暖意。",
+      "why": "农村工作会议是来年“三农”政策的总定调，直接关系粮食安全、农民收入与乡村振兴投入。",
+      "implication": "具体政策条目与量化目标现有材料不足，需核验原文；市场关注农业、种业与农村消费相关方向。",
+      "next": "关注会议通稿全文、一号文件发布及配套财政安排。",
+      "sources": [
         {
           "title": "中央农村工作会议释放多重信号",
           "source": "百度热搜",
@@ -98,76 +93,51 @@
           "title": "“三农”向好传暖意",
           "source": "今日头条",
           "url": "https://www.toutiao.com/article/7721896232616002084"
-        },
-        {
-          "title": "成都：住房公积金贷款支持政策延长至2027年12月31日。 12月22日，据成都住房公积金消息，为进一步提振住房消费、促进房地产市场稳定发展、更好满足居民多样化住房消费需求，结合成都市实际出台《关于进一步优化住房公积金贷款政策的通知》《关于",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307078.html"
-        },
-        {
-          "title": "成都延续住房公积金多项贷款支持政策 2027年购买现房最高贷款额度上浮50% - 川观新闻",
-          "source": "谷歌新闻·时政",
-          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9OUlZIVmVUNWhObUZXWmtxdXZZX1hwV2dMb21ibHhNVEdiaTNGcnJVa3Y4ZV90Y3hkS2lHa1pVd1B1N1YzZXUtOVEwem5hdw?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
         "三农",
-        "房地产政策"
+        "中央农村工作会议"
       ]
     },
     {
-      "topic": "AI大模型密集动态：OpenAI发布GPT-Ada，DeepSeek拟首次向普通用户收费",
-      "category": "科技/AI",
-      "overview": "OpenAI发布新模型GPT-Ada，主打具身智能与芯片设计；消息称DeepSeek将首次向普通用户收费、采用按量计费；月之暗面发布Kimi K3.2 Flash，Claude 5.6登场，Anthropic称11月约50%的AI研发工作达到4级自动化。",
-      "why": "头部模型厂商在同一天集中发布与商业化调整，直接影响开发者成本结构与AI应用生态走向。",
-      "implication": "意味着AI竞争从能力比拼延伸到定价与自动化研发效率；收费细节与模型能力表现现有材料不足，需核验官方公告。",
-      "next": "关注DeepSeek收费方案落地、GPT-Ada可用性与各家模型实测反馈。",
+      "topic": "中央定调2027年楼市，养老金调整预期升温",
+      "category": "财经/市场",
+      "overview": "百度热搜显示“中央定调2027年楼市”；同时多地讨论明年养老金提多少、怎么提、向谁倾斜，专家提出建议。",
+      "why": "楼市与养老金是居民资产负债表两端的关键变量，政策定调影响预期与消费意愿。",
+      "implication": "楼市具体表述与养老金调整幅度现有材料不足，需核验原文；若落地将影响房地产链与银发消费。",
+      "next": "关注官方文件表述、养老金调整方案公布时间。",
       "sources": [
         {
-          "title": "OpenAI 发布新模型 GPT-Ada：专攻具身智能、芯片设计，但充值了都用不上",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4122206271115272"
+          "title": "中央定调2027年楼市",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%832027%E5%B9%B4%E6%A5%BC%E5%B8%82&sa=fyb_news"
         },
         {
-          "title": "8点1氪丨屈臣氏被指让员工自掏腰包冲业绩；DeepSeek将首次向普通用户收费；英伟达回应Anthropic限制AI研究",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4122647347581192"
+          "title": "对适当提高养老金该有怎样预期",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7721496083142164543/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721496083142164543%22%2C%22hot_board_impr_id%22%3A%2220261222195116A3E5F176E27459BFA844%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%AF%B9%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91%E8%AF%A5%E6%9C%89%E6%80%8E%E6%A0%B7%E9%A2%84%E6%9C%9F%22%7D&rank=&style_id=40132&topic_id=7721496083142164543"
         },
         {
-          "title": "Claude 5.6 深夜登场：能力越来越强，禁区越来越多",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4122560022728963"
-        },
-        {
-          "title": "Anthropic 表示，11月，其约50%的AI研发工作达到4级自动化，即由人类监督、AI智能体执行大部分任务；这一比例在2月还不到1%。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307082.html"
-        },
-        {
-          "title": "消息称 DeepSeek 将首次向普通用户收费，采用按量计费",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1045360.htm"
-        },
-        {
-          "title": "月之暗面首个 Flash 模型 Kimi K3.2 Flash 发布：百万 Tokens 上下文，针对国产芯片优化适配",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1045486.htm"
+          "title": "明年养老金提多少、怎么提、向谁倾斜？专家这样建议",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261222A0547I00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "大模型",
-        "商业化"
+        "房地产",
+        "养老金"
       ]
     },
     {
       "topic": "商务部：如美方一意孤行中方必反制；对欧盟乳制品反补贴措施符合世贸规则",
       "category": "国际/时政",
-      "overview": "商务部表态如美方一意孤行中方必反制，同时表示中方对欧盟乳制品反补贴措施符合世贸规则。",
-      "why": "在中美、中欧贸易摩擦背景下，官方表态释放明确的贸易政策立场，影响相关行业预期。",
-      "implication": "意味着贸易反制与规则博弈可能延续；具体涉及商品清单与时间表现有材料不足，需核验商务部原文。",
-      "next": "关注美欧后续动作及中方反制措施的具体落地。",
+      "overview": "商务部表态如美方一意孤行中方必反制，并称中方对欧盟乳制品反补贴措施符合世贸规则。",
+      "why": "中美、中欧经贸摩擦同步升温，直接关系出口企业与相关农产品贸易。",
+      "implication": "反制措施的具体清单与时间表现有材料不足，需核验原文；乳制品、农产品及涉美出口链短期波动风险上升。",
+      "next": "关注美欧后续动作与中方反制清单公布。",
       "sources": [
         {
           "title": "商务部：如美方一意孤行中方必反制",
@@ -182,17 +152,57 @@
       ],
       "insufficient": false,
       "tags": [
-        "贸易摩擦",
-        "商务部"
+        "中美经贸",
+        "中欧贸易"
+      ]
+    },
+    {
+      "topic": "AI模型密集迭代与商业化：DeepSeek拟首次向普通用户收费，GPT-Ada、Claude 5.6、Kimi K3.2 Flash发布",
+      "category": "科技/AI",
+      "overview": "消息称DeepSeek将首次向普通用户收费、采用按量计费；OpenAI发布专攻具身智能与芯片设计的GPT-Ada；Claude 5.6登场；月之暗面发布Kimi K3.2 Flash，百万Tokens上下文并针对国产芯片优化。",
+      "why": "头部模型同步进入能力升级与收费变现阶段，标志AI竞争从参数转向成本、场景与合规。",
+      "implication": "用户侧免费红利可能收窄，企业侧推理成本与国产算力适配成为竞争焦点；各模型实际能力与定价细节需核验原文。",
+      "next": "关注DeepSeek收费方案落地、GPT-Ada可用性与国产芯片适配进展。",
+      "sources": [
+        {
+          "title": "OpenAI 发布新模型 GPT-Ada：专攻具身智能、芯片设计，但充值了都用不上",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4122206271115272"
+        },
+        {
+          "title": "Claude 5.6 深夜登场：能力越来越强，禁区越来越多",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4122560022728963"
+        },
+        {
+          "title": "消息称 DeepSeek 将首次向普通用户收费，采用按量计费",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1045360.htm"
+        },
+        {
+          "title": "月之暗面首个 Flash 模型 Kimi K3.2 Flash 发布：百万 Tokens 上下文，针对国产芯片优化适配",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1045486.htm"
+        },
+        {
+          "title": "Kimi K3.2 Flash",
+          "source": "Product Hunt",
+          "url": "https://www.producthunt.com/products/kimi-ai-assistant"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "大模型",
+        "商业化"
       ]
     },
     {
       "topic": "京东集团宣布向追觅科技注资",
       "category": "财经/市场",
-      "overview": "京东集团决定向追觅科技注资，双方合作引发知乎等平台讨论，关注京东入局能否解决追觅面临的问题。",
-      "why": "电商巨头对智能硬件公司的战略投资，涉及渠道与供应链协同，是当日商业领域高热度事件。",
-      "implication": "意味着智能清洁/硬件赛道可能迎来渠道与资本整合；投资金额与条款现有材料不足，需核验公告原文。",
-      "next": "关注注资金额、合作范围及追觅后续产品与渠道变化。",
+      "overview": "京东集团决定向追觅科技注资，双方合作引发讨论，京东入局能否解决追觅面临的问题成为焦点。",
+      "why": "电商平台以资本方式绑定智能硬件品牌，反映渠道与供应链整合的新路径。",
+      "implication": "注资金额、股权比例与业务协同条款现有材料不足，需核验原文；智能清洁与家电赛道竞争格局或生变。",
+      "next": "关注交易细节披露与双方合作落地情况。",
       "sources": [
         {
           "title": "京东声明注资追觅",
@@ -212,7 +222,7 @@
         {
           "title": "京东向追觅科技注资",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7722057140822609449/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722057140822609449%22%2C%22hot_board_impr_id%22%3A%222026122219380814C2A4B2885DA7690157%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BA%AC%E4%B8%9C%E5%90%91%E8%BF%BD%E8%A7%85%E7%A7%91%E6%8A%80%E6%B3%A8%E8%B5%84%22%7D&rank=&style_id=40132&topic_id=7722057140822609449"
+          "url": "https://www.toutiao.com/trending/7722057140822609449/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722057140822609449%22%2C%22hot_board_impr_id%22%3A%2220261222195116A3E5F176E27459BFA844%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BA%AC%E4%B8%9C%E5%90%91%E8%BF%BD%E8%A7%85%E7%A7%91%E6%8A%80%E6%B3%A8%E8%B5%84%22%7D&rank=&style_id=40132&topic_id=7722057140822609449"
         },
         {
           "title": "京东集团宣布向追觅科技注资",
@@ -222,17 +232,17 @@
       ],
       "insufficient": false,
       "tags": [
-        "战略投资",
+        "京东",
         "智能硬件"
       ]
     },
     {
       "topic": "我国快递年业务量首超2000亿件",
       "category": "财经/市场",
-      "overview": "我国快递年业务量首次超过2000亿件，登上微博热搜。",
-      "why": "快递业务量是消费与物流活跃度的直观指标，突破2000亿件具有标志性意义。",
-      "implication": "反映电商与物流规模持续扩张；增速、区域结构等细节现有材料不足，需核验邮政管理部门数据。",
-      "next": "关注年度快递业务量最终统计与行业价格、时效竞争态势。",
+      "overview": "我国快递年业务量首次突破2000亿件。",
+      "why": "快递量是消费与电商活跃度的直接指标，突破2000亿件具有规模里程碑意义。",
+      "implication": "反映线上消费与物流网络扩张，但单票收入与盈利质量现有材料不足，需核验原文。",
+      "next": "关注年度快递业务量与单票价格、行业盈利数据。",
       "sources": [
         {
           "title": "我国快递年业务量首超2000亿件",
@@ -242,83 +252,43 @@
       ],
       "insufficient": false,
       "tags": [
-        "物流",
+        "快递",
         "消费"
       ]
     },
     {
-      "topic": "养老金调整预期升温：明年提多少、怎么提、向谁倾斜",
-      "category": "社会/民生",
-      "overview": "“对适当提高养老金该有怎样预期”登上头条热榜，专家就明年养老金提多少、怎么提、向谁倾斜提出建议。",
-      "why": "养老金调整关系大量退休人员切身利益，是民生领域高关注度议题。",
-      "implication": "意味着调整方案与倾斜方向将成为后续政策焦点；具体涨幅与方案现有材料不足，需核验官方发布。",
-      "next": "关注人社部门与官方渠道的正式调整通知。",
-      "sources": [
-        {
-          "title": "对适当提高养老金该有怎样预期",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7721496083142164543/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721496083142164543%22%2C%22hot_board_impr_id%22%3A%222026122219380814C2A4B2885DA7690157%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%AF%B9%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91%E8%AF%A5%E6%9C%89%E6%80%8E%E6%A0%B7%E9%A2%84%E6%9C%9F%22%7D&rank=&style_id=40132&topic_id=7721496083142164543"
-        },
-        {
-          "title": "明年养老金提多少、怎么提、向谁倾斜？专家这样建议",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261222A0547I00"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "养老金",
-        "民生"
-      ]
-    },
-    {
-      "topic": "新能源汽车与车企动态：小米订单破万、奥迪宝马终端降价、智驾讨论降温",
+      "topic": "金饰克价跌破1100元",
       "category": "财经/市场",
-      "overview": "小米汽车上周新增订单再度破万、11月交付超5万辆；奥迪回应A6L终端价低至26万元、宝马回应5系起售价不足23万，均称官方建议零售价未调整；知乎热议车企越来越少提智驾。",
-      "why": "销量、价格与智驾叙事同时变化，反映新能源车市场竞争与营销重点的调整。",
-      "implication": "意味着价格战与渠道终端优惠仍在延续，智驾宣传趋于谨慎；具体销量与价格数据以厂商口径为准，需核验原文。",
-      "next": "关注年末车企交付数据与终端价格政策变化。",
+      "overview": "今日头条显示金饰克价跌破1100元。",
+      "why": "金价与金饰零售价是居民资产配置与消费情绪的敏感指标。",
+      "implication": "金价波动原因与后续走势现有材料不足，需核验原文；可能影响黄金消费与相关零售股。",
+      "next": "关注国际金价走势与品牌金饰调价。",
       "sources": [
         {
-          "title": "新能源汽车",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%96%B0%E8%83%BD%E6%BA%90%E6%B1%BD%E8%BD%A6"
-        },
-        {
-          "title": "发现没，今年的车企越来越少提智驾问题了，是什么原因呢？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2076444880646289204"
-        },
-        {
-          "title": "小米汽车上周新增订单再度破万 11月交付超过5万辆",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LEPANIEQ051191D6.html"
-        },
-        {
-          "title": "奥迪回应A6L降至26万。 奥迪回应 A6L 终端价低至26万元：官方建议零售价未调整，以经销商实际说明为准 上周有网友发现，在懂车帝等平台上，部分经销商给出的一汽奥迪 A6L（旧款车型）起步价已低至26万元。针对一汽奥迪 A6L 终端价格",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307086.html"
-        },
-        {
-          "title": "宝马回应 5 系起售价不足 23 万：官方建议零售价没有调整，以经销商实际说明为准",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1045333.htm"
+          "title": "金饰克价跌破1100元",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7721952718147322394/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721952718147322394%22%2C%22hot_board_impr_id%22%3A%2220261222195116A3E5F176E27459BFA844%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%87%91%E9%A5%B0%E5%85%8B%E4%BB%B7%E8%B7%8C%E7%A0%B41100%E5%85%83%22%7D&rank=&style_id=40132&topic_id=7721952718147322394"
         }
       ],
       "insufficient": false,
       "tags": [
-        "新能源汽车",
-        "价格战"
+        "黄金",
+        "消费"
       ]
     },
     {
-      "topic": "流感三种毒株同流行，防重症别只盯体温",
+      "topic": "新一轮寒潮来袭，局地降温或超12℃；三种流感毒株同流行",
       "category": "健康/科学",
-      "overview": "腾讯新闻提示三种流感毒株同时流行，防重症不能只盯体温。",
-      "why": "冬季呼吸道疾病高发期，多毒株同流行增加防控与就诊压力。",
-      "implication": "意味着公众需关注重症预警信号与疫苗接种；具体流行强度与毒株构成现有材料不足，需核验疾控通报。",
-      "next": "关注疾控部门流感监测周报与医疗机构就诊提示。",
+      "overview": "明起新一轮寒潮来袭，局地降温或超12℃；同时三种流感毒株同流行，防重症别只盯体温。",
+      "why": "极端降温叠加多毒株流感流行，对公共卫生与能源保供形成双重压力。",
+      "implication": "呼吸道疾病就诊量与防寒保供需求上升；具体流行强度与医疗资源数据现有材料不足，需核验原文。",
+      "next": "关注气象预警、流感监测周报与医疗资源调度。",
       "sources": [
+        {
+          "title": "明起，新一轮寒潮来袭！局地降温或超12℃",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261222A0CRG400"
+        },
         {
           "title": "三种流感毒株同流行，防重症别只盯体温",
           "source": "腾讯新闻热搜",
@@ -327,84 +297,59 @@
       ],
       "insufficient": false,
       "tags": [
-        "流感",
-        "公共卫生"
-      ]
-    },
-    {
-      "topic": "新一轮寒潮来袭，局地降温或超12℃；冬至相关消费与民俗热度高",
-      "category": "社会/民生",
-      "overview": "明起新一轮寒潮来袭，局地降温或超12℃；冬至当天饺子店排队超20000桌、黄牛价200元，冬至民俗与保暖话题多平台登榜。",
-      "why": "寒潮影响出行、能源与健康，冬至消费热度则反映节日经济与民生关注。",
-      "implication": "意味着需关注降温对交通、供暖与用电的影响；排队与黄牛现象的具体规模现有材料不足，需核验报道。",
-      "next": "关注气象部门寒潮预警与各地供暖、交通应对措施。",
-      "sources": [
-        {
-          "title": "冬至",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%86%AC%E8%87%B3"
-        },
-        {
-          "title": "饺子店排队超20000桌 黄牛价200元",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%A5%BA%E5%AD%90%E5%BA%97%E6%8E%92%E9%98%9F%E8%B6%8520000%E6%A1%8C+%E9%BB%84%E7%89%9B%E4%BB%B7200%E5%85%83&sa=fyb_news"
-        },
-        {
-          "title": "今日冬至",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%BB%8A%E6%97%A5%E5%86%AC%E8%87%B3&rankType=1"
-        },
-        {
-          "title": "冬至团圆饭",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%86%AC%E8%87%B3%E5%9B%A2%E5%9C%86%E9%A5%AD&rankType=1"
-        },
-        {
-          "title": "明起，新一轮寒潮来袭！局地降温或超12℃",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261222A0CRG400"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
         "寒潮",
-        "节日消费"
+        "流感"
       ]
     },
     {
-      "topic": "国际与安全动态：金正恩称朝鲜进入战备态势、伊朗化学武器项目负责人遭暗杀、乌克兰获欧盟近100亿欧元",
+      "topic": "辽宁舰编队远海训练，多次进出西太平洋",
       "category": "军事/安全",
-      "overview": "快手热榜显示金正恩称朝鲜进入战备态势；美媒称伊朗化学武器项目负责人遭暗杀；乌克兰总理表示已从欧盟额外获得近100亿欧元，其中84亿欧元用于优先国防需求。",
-      "why": "多条地缘安全事件同日出现，涉及半岛、中东与俄乌方向，影响国际局势预期。",
-      "implication": "意味着地区紧张与外部援助并行；事件细节与各方回应现有材料不足，需核验权威报道原文。",
-      "next": "关注相关方官方回应与局势后续发展。",
+      "overview": "辽宁舰编队远海训练“拿敌练兵”，不靠港连轴转，多次进出西太平洋，两度穿越菲律宾南部关键水道。",
+      "why": "航母编队高强度远海训练反映海军远洋作战与持续部署能力建设。",
+      "implication": "区域海空活动频次与相关方反应值得关注；训练细节与官方通报口径需核验原文。",
+      "next": "关注官方通报与周边海域动态。",
       "sources": [
         {
-          "title": "金正恩：朝鲜进入战备态势",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%87%91%E6%AD%A3%E6%81%A9%EF%BC%9A%E6%9C%9D%E9%B2%9C%E8%BF%9B%E5%85%A5%E6%88%98%E5%A4%87%E6%80%81%E5%8A%BF&rankType=1"
-        },
-        {
-          "title": "乌克兰总理表示，根据‘乌克兰支持贷款’金融工具，乌克兰已从欧盟额外获得近100亿欧元。其中84亿欧元将用于优先国防需求，14.5亿欧元宏观金融援助将用于优先预算支出。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307084.html"
-        },
-        {
-          "title": "美媒：伊朗化学武器项目负责人遭暗杀。 据美国阿克西奥斯新闻网站12月22日报道，三名知情人士透露，20日在德黑兰郊区遭暗杀的伊朗科学家，此前正主导伊朗的化学武器项目。报道说，目前尚无任何国家或组织声称制造了礼萨·沙赫拉比·法拉哈尼遭汽车炸弹",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307083.html"
+          "title": "辽宁舰编队远海训练拿敌练兵：不靠港连轴转，多次进出西太平洋，两度穿越菲律宾南部关键水道",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261221A0GSJ800"
         }
       ],
       "insufficient": false,
       "tags": [
-        "地缘安全",
-        "国际局势"
+        "海军",
+        "远海训练"
+      ]
+    },
+    {
+      "topic": "AI研发自动化与算力安全：Anthropic称约50%研发工作达4级自动化，AI使用成本上升催生被盗算力交易",
+      "category": "科技/AI",
+      "overview": "Anthropic表示11月约50%的AI研发工作达到4级自动化（人类监督、AI智能体执行大部分任务），2月还不到1%；同时AI使用成本飙升，催生被盗算力交易市场。",
+      "why": "研发自动化比例跃升与算力黑市兴起，说明AI产业进入效率与安全并重的新阶段。",
+      "implication": "企业需重估研发人力结构与算力安全投入；相关数据为单一公司口径，需核验原文。",
+      "next": "关注更多厂商披露自动化比例与算力安全事件。",
+      "sources": [
+        {
+          "title": "Anthropic 表示，11月，其约50%的AI研发工作达到4级自动化，即由人类监督、AI智能体执行大部分任务；这一比例在2月还不到1%。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1307082.html"
+        },
+        {
+          "title": "AI使用成本飙升，催生被盗算力交易市场。 AI初创企业正警惕一种新型攻击，其目标直指一项价值日益攀升的资产：算力。人工智能研究公司Perplexity、软件公司n8n等企业的高管警告称，过去几个月，不法分子试图通过网络攻击或以欺诈手段注册免",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1307080.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI研发自动化",
+        "算力安全"
       ]
     }
   ],
   "method": "remote",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22T11:38:51.066Z",
-  "fingerprint": "8b980dc432e13710",
+  "updatedAt": "2026-12-22T11:52:13.044Z",
+  "fingerprint": "c9a3eff60ca27182",
   "stale": false
 }
