@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-22T11:52:13.148Z",
+  "updatedAt": "2026-12-22T11:57:32.634Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam多款游戏限时特价",
+        "topic": "Steam 多款游戏大幅折扣",
         "category": "折扣",
-        "overview": "Steam平台多款游戏正在打折，其中双人成行降价80%现价¥39.6，Red Dead Redemption 2降价75%现价¥69.75，Stardew Valley降价40%现价¥28.8。",
+        "overview": "Steam 特价中，《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《Overcooked! 2》降价 75% 现价 ¥24.5（原价 ¥98）。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -15,9 +15,9 @@
             "url": "https://store.steampowered.com/app/1426210/"
           },
           {
-            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
+            "title": "Overcooked! 2 降价 75% 现价 ¥24.5 原价 ¥98",
             "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/413150/"
+            "url": "https://store.steampowered.com/app/728880/"
           },
           {
             "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
@@ -27,9 +27,33 @@
         ]
       },
       {
-        "topic": "Steam新品上架",
+        "topic": "《白色相簿2》视觉强化版公布",
         "category": "新品",
-        "overview": "Steam上架多款新品，Sea of Silence现价¥15，鲸鲸社区现价¥28，LOOT MULE降价30%现价¥17.5。",
+        "overview": "《白色相簿2》视觉强化版正式公布，将于 3 月 25 日登陆 Steam 及 NS。",
+        "sources": [
+          {
+            "title": "《白色相簿2》视觉强化版正式公布，3月25日登陆Steam及NS",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.gcores.com/articles/223851"
+          }
+        ]
+      },
+      {
+        "topic": "《Destiny: Rising》宣布停运",
+        "category": "动态",
+        "overview": "NetEase 运营的 live-service 游戏《Destiny: Rising》将于 2027 年 2 月“cease operations”。",
+        "sources": [
+          {
+            "title": "NetEase live-service title Destiny: Rising to \"cease operations\" in February 2027",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.gamesindustry.biz/netease-live-service-title-destiny-rising-to-cease-operations-in-february-2027"
+          }
+        ]
+      },
+      {
+        "topic": "Steam 新品上架",
+        "category": "新品",
+        "overview": "Steam 新品包括《LOOT MULE》降价 30% 现价 ¥17.5（原价 ¥25）、《Sea of Silence》现价 ¥15、《鲸鲸社区》现价 ¥28。",
         "sources": [
           {
             "title": "LOOT MULE 降价 30% 现价 ¥17.5 原价 ¥25",
@@ -49,38 +73,36 @@
         ]
       },
       {
-        "topic": "《白色相簿2》视觉强化版公布",
+        "topic": "Steam 即将推出多款作品",
         "category": "新品",
-        "overview": "《白色相簿2》视觉强化版正式公布，将于3月25日登陆Steam及NS。",
+        "overview": "Steam 即将推出《Keep the Corpsy Rollin' Demo》《Snowband》《La Revolution Simulator》等作品。",
         "sources": [
           {
-            "title": "《白色相簿2》视觉强化版正式公布，3月25日登陆Steam及NS",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.gcores.com/articles/223851"
+            "title": "Keep the Corpsy Rollin' Demo",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5803610/"
+          },
+          {
+            "title": "Snowband",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5686620/"
+          },
+          {
+            "title": "La Revolution Simulator",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5664800/"
           }
         ]
       },
       {
-        "topic": "Destiny: Rising将停止运营",
-        "category": "动态",
-        "overview": "NetEase live-service title Destiny: Rising将于2027年2月停止运营。",
+        "topic": "EMIKA GAMES 冬季恐怖促销",
+        "category": "折扣",
+        "overview": "EMIKA GAMES 推出 Winter Horror Sale 冬季恐怖促销活动。",
         "sources": [
           {
-            "title": "NetEase live-service title Destiny: Rising to \"cease operations\" in February 2027",
+            "title": "EMIKA GAMES — Winter Horror Sale",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.gamesindustry.biz/netease-live-service-title-destiny-rising-to-cease-operations-in-february-2027"
-          }
-        ]
-      },
-      {
-        "topic": "《魔兽世界》开发者谈平衡调整",
-        "category": "动态",
-        "overview": "《魔兽世界》开发者表示，近期频繁的平衡调整不会成为常态。",
-        "sources": [
-          {
-            "title": "World of Warcraft: Forever's rapid-fire balance changes 'will not be the norm' going forward, say devs",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.pcgamer.com/games/world-of-warcraft/world-of-warcraft-forevers-rapid-fire-balance-changes-will-not-be-the-norm-going-forward-say-devs/"
+            "url": "https://store.steampowered.com/news/group/43187754/view/726931999235770026"
           }
         ]
       }
@@ -389,7 +411,7 @@
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5803610/a70c71fadb2b05f2d2119542036be37318fb9e37/capsule_616x353.jpg?t=1797777928"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5803610/a70c71fadb2b05f2d2119542036be37318fb9e37/capsule_616x353.jpg?t=1797940292"
     },
     {
       "name": "Snowband",
@@ -483,6 +505,6 @@
     }
   ],
   "myGames": null,
-  "fp": "0a994861bd79e590",
+  "fp": "5f4a061b6a95c8e0",
   "note": ""
 }
