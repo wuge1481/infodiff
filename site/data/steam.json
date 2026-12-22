@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T11:38:51.138Z",
+  "updatedAt": "2026-12-22T11:52:13.148Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
@@ -7,7 +7,7 @@
       {
         "topic": "Steam多款游戏限时特价",
         "category": "折扣",
-        "overview": "Steam多款游戏开启特价，其中《双人成行》降价80%现价¥39.6，《Red Dead Redemption 2》降价75%现价¥69.75，《Stardew Valley》降价40%现价¥28.8。",
+        "overview": "Steam平台多款游戏正在打折，其中双人成行降价80%现价¥39.6，Red Dead Redemption 2降价75%现价¥69.75，Stardew Valley降价40%现价¥28.8。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -27,6 +27,28 @@
         ]
       },
       {
+        "topic": "Steam新品上架",
+        "category": "新品",
+        "overview": "Steam上架多款新品，Sea of Silence现价¥15，鲸鲸社区现价¥28，LOOT MULE降价30%现价¥17.5。",
+        "sources": [
+          {
+            "title": "LOOT MULE 降价 30% 现价 ¥17.5 原价 ¥25",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5577780/"
+          },
+          {
+            "title": "Sea of Silence 现价 ¥15",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/4919750/"
+          },
+          {
+            "title": "鲸鲸社区 现价 ¥28",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5595470/"
+          }
+        ]
+      },
+      {
         "topic": "《白色相簿2》视觉强化版公布",
         "category": "新品",
         "overview": "《白色相簿2》视觉强化版正式公布，将于3月25日登陆Steam及NS。",
@@ -39,9 +61,9 @@
         ]
       },
       {
-        "topic": "《Destiny: Rising》将停运",
+        "topic": "Destiny: Rising将停止运营",
         "category": "动态",
-        "overview": "网易运营的《Destiny: Rising》将于2027年2月停止运营。",
+        "overview": "NetEase live-service title Destiny: Rising将于2027年2月停止运营。",
         "sources": [
           {
             "title": "NetEase live-service title Destiny: Rising to \"cease operations\" in February 2027",
@@ -51,26 +73,14 @@
         ]
       },
       {
-        "topic": "深圳AI公司获3000万元融资",
+        "topic": "《魔兽世界》开发者谈平衡调整",
         "category": "动态",
-        "overview": "一家深圳AI公司获得3000万元融资，计划将体感游戏做成学习机。",
+        "overview": "《魔兽世界》开发者表示，近期频繁的平衡调整不会成为常态。",
         "sources": [
           {
-            "title": "获3000万元融资，这家深圳AI公司要把体感游戏做成学习机 - 多知网",
+            "title": "World of Warcraft: Forever's rapid-fire balance changes 'will not be the norm' going forward, say devs",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE43QXZBRjQ4VWNlWkhsVjZxbHEzSXFqRV9PQ0dyY3BES1g3U0FYWTBxcXRiZ3ctZkdCRC1wb0EzTThzY3UtbEYtSVF4U3RWek90NENBQ1dxc3p5d0RnbEJMVE1CUnBQSF9mSEE?oc=5"
-          }
-        ]
-      },
-      {
-        "topic": "ChatGPT克隆独立游戏引发争议",
-        "category": "瓜",
-        "overview": "有人用ChatGPT在20分钟内克隆了一款独立开发者的游戏，并称想以此教训对方反AI。",
-        "sources": [
-          {
-            "title": "Person Who Used ChatGPT to Clone Indie Dev's Game in 20 Minutes Says He Wanted to Teach Him a Lesson for Being anti-AI",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.ign.com/articles/person-who-used-chatgpt-to-clone-indie-devs-game-in-20-minutes-says-he-wanted-to-teach-him-a-lesson-for-being-anti-ai"
+            "url": "https://www.pcgamer.com/games/world-of-warcraft/world-of-warcraft-forevers-rapid-fire-balance-changes-will-not-be-the-norm-going-forward-say-devs/"
           }
         ]
       }
@@ -108,16 +118,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
     },
     {
-      "name": "Sons Of The Forest",
-      "appid": 1326470,
-      "url": "https://store.steampowered.com/app/1326470/",
-      "discount": 73,
-      "price": 29.16,
-      "original": 108,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
-    },
-    {
       "name": "Grand Theft Auto V 增强版",
       "appid": 3240220,
       "url": "https://store.steampowered.com/app/3240220/",
@@ -126,6 +126,16 @@
       "original": 149,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
+    },
+    {
+      "name": "Sons Of The Forest",
+      "appid": 1326470,
+      "url": "https://store.steampowered.com/app/1326470/",
+      "discount": 73,
+      "price": 29.16,
+      "original": 108,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
     },
     {
       "name": "艾尔登法环",
@@ -473,6 +483,6 @@
     }
   ],
   "myGames": null,
-  "fp": "55a48df2fb8e1be6",
+  "fp": "0a994861bd79e590",
   "note": ""
 }
