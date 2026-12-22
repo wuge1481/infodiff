@@ -8,6 +8,7 @@ const checks = {
   threads: d=>Array.isArray(d.threads),
   history: d=>Array.isArray(d.dates),
   airank: d=>typeof d==='object',
+  learn: d=>Array.isArray(d.concepts)&&Array.isArray(d.paths)&&Array.isArray(d.resources)&&Array.isArray(d.quiz),
   meta: d=>typeof d.updatedAt==='string'
 };
 const paths = {history:'./history/index.json', plugins:'./data/dshplugins.json'};
