@@ -7411,8 +7411,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 95,
-            "note": "能力指数 65 居首，通用能力领先。"
+            "score": 96,
+            "note": "能力指数 65 居首，综合实力本期最强。"
           },
           {
             "name": "Anthropic: Claude Fable 5.2",
@@ -7420,8 +7420,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 92,
-            "note": "能力指数 62 且网页生成 Elo 1412，双榜均靠前。"
+            "score": 93,
+            "note": "能力指数 62 且网页生成 Elo 1412，双榜均处前列。"
           },
           {
             "name": "OpenAI: GPT-6.3 Astra",
@@ -7429,8 +7429,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 91,
-            "note": "网页生成 Elo 1434 居首，能力指数 61。"
+            "score": 92,
+            "note": "网页生成 Elo 1434 为本期最高，能力指数 61 亦居前三。"
           },
           {
             "name": "Anthropic: Claude Sonnet 5.6",
@@ -7439,7 +7439,7 @@
             "flag": "🇺🇸",
             "open": false,
             "score": 88,
-            "note": "能力指数 59，闭源中游偏上。"
+            "note": "能力指数 59，Sonnet 系列本期表现亮眼。"
           },
           {
             "name": "Google: Gemini 4 Neon",
@@ -7448,16 +7448,7 @@
             "flag": "🇺🇸",
             "open": false,
             "score": 88,
-            "note": "能力指数 59 且网页生成 Elo 1386。"
-          },
-          {
-            "name": "Meta: Muse Wonder",
-            "company": "Meta",
-            "country": "美国",
-            "flag": "🇺🇸",
-            "open": false,
-            "score": 84,
-            "note": "网页生成 Elo 1425 居第二，能力指数 40。"
+            "note": "能力指数 59 且网页生成 Elo 1386，Google 阵营最强型号。"
           }
         ]
       },
@@ -7466,22 +7457,13 @@
         "name": "第一梯队",
         "models": [
           {
-            "name": "Google: Gemini Helium",
-            "company": "Google",
-            "country": "美国",
-            "flag": "🇺🇸",
-            "open": false,
-            "score": 82,
-            "note": "能力指数 55，通用能力较强。"
-          },
-          {
             "name": "Google: Gemini 4 Carbon",
             "company": "Google",
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 82,
-            "note": "能力指数 55 且网页生成 Elo 1384。"
+            "score": 84,
+            "note": "能力指数 55，网页生成 Elo 1384，综合表现稳健。"
           },
           {
             "name": "Anthropic: Claude Opus 5.5",
@@ -7489,8 +7471,17 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 82,
-            "note": "能力指数 55 且网页生成 Elo 1379。"
+            "score": 84,
+            "note": "能力指数 55 且网页生成 Elo 1379，Opus 系列中坚。"
+          },
+          {
+            "name": "Meta: Muse Wonder",
+            "company": "Meta",
+            "country": "美国",
+            "flag": "🇺🇸",
+            "open": false,
+            "score": 83,
+            "note": "网页生成 Elo 1425 位列第二，但能力指数 40 显示通用能力偏弱。"
           },
           {
             "name": "OpenAI: GPT-6.2 Sol",
@@ -7498,26 +7489,26 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 81,
-            "note": "能力指数 54，闭源主力。"
+            "score": 82,
+            "note": "能力指数 54，OpenAI 第二梯队主力。"
           },
           {
-            "name": "Meta: Muse Spark 1.3",
-            "company": "Meta",
+            "name": "Google: Gemini Helium",
+            "company": "Google",
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 80,
-            "note": "网页生成 Elo 1407，网页任务表现突出。"
+            "score": 82,
+            "note": "能力指数 55，Google 多型号布局中的高能力型号。"
           },
           {
-            "name": "MoonshotAI: Kimi K3",
+            "name": "MoonshotAI: Kimi K3.1 Pro",
             "company": "Moonshot AI",
             "country": "中国",
             "flag": "🇨🇳",
             "open": true,
-            "score": 79,
-            "note": "网页生成 Elo 1395，开放权重中最高。"
+            "score": 80,
+            "note": "能力指数 43 且网页生成 Elo 1377，开放权重阵营本期最强之一。"
           }
         ]
       },
@@ -7531,8 +7522,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 76,
-            "note": "能力指数 52 且网页生成 Elo 1362。"
+            "score": 78,
+            "note": "能力指数 52，网页生成 Elo 1362，表现均衡。"
           },
           {
             "name": "Google: Gemini 4 Hydrogen",
@@ -7540,17 +7531,8 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 75,
-            "note": "能力指数 50 且网页生成 Elo 1353。"
-          },
-          {
-            "name": "MoonshotAI: Kimi K3.1 Pro",
-            "company": "Moonshot AI",
-            "country": "中国",
-            "flag": "🇨🇳",
-            "open": true,
-            "score": 74,
-            "note": "能力指数 43 且网页生成 Elo 1377，开放权重代表。"
+            "score": 76,
+            "note": "能力指数 50，网页生成 Elo 1353，中上游稳定型号。"
           },
           {
             "name": "OpenAI: GPT-6.1 Terra",
@@ -7558,26 +7540,35 @@
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 73,
-            "note": "能力指数 47，闭源中游。"
+            "score": 74,
+            "note": "能力指数 47，OpenAI 中游型号。"
           },
           {
-            "name": "Meta: Muse Ember",
+            "name": "Meta: Muse Ember 1.1",
             "company": "Meta",
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
             "score": 72,
-            "note": "网页生成 Elo 1392，网页任务表现较好。"
+            "note": "能力指数 37，Meta 通用能力梯队中的中游型号。"
           },
           {
-            "name": "Thinking Machines: Inkling 2 Small",
-            "company": "Thinking Machines Lab",
-            "country": "美国",
-            "flag": "🇺🇸",
+            "name": "MiniMax: MiniMax M4",
+            "company": "MiniMax",
+            "country": "中国",
+            "flag": "🇨🇳",
+            "open": false,
+            "score": 72,
+            "note": "能力指数 43，中国闭源阵营中游代表。"
+          },
+          {
+            "name": "MoonshotAI: Kimi K3",
+            "company": "Moonshot AI",
+            "country": "中国",
+            "flag": "🇨🇳",
             "open": true,
-            "score": 71,
-            "note": "网页生成 Elo 1388，开放权重中表现靠前。"
+            "score": 72,
+            "note": "网页生成 Elo 1395 居开放权重前列，但未入能力指数榜。"
           }
         ]
       },
@@ -7586,22 +7577,13 @@
         "name": "第三梯队",
         "models": [
           {
-            "name": "MiniMax: MiniMax M4",
-            "company": "MiniMax",
-            "country": "中国",
-            "flag": "🇨🇳",
-            "open": false,
-            "score": 68,
-            "note": "能力指数 43，闭源中游。"
-          },
-          {
             "name": "Qwen: Qwen4 Max",
             "company": "Alibaba",
             "country": "中国",
             "flag": "🇨🇳",
             "open": false,
-            "score": 66,
-            "note": "能力指数 39，闭源中游。"
+            "score": 70,
+            "note": "能力指数 39，Qwen 系列本期最高型号。"
           },
           {
             "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
@@ -7609,8 +7591,8 @@
             "country": "中国",
             "flag": "🇨🇳",
             "open": true,
-            "score": 65,
-            "note": "能力指数 38 且网页生成 Elo 1360。"
+            "score": 69,
+            "note": "能力指数 38 且网页生成 Elo 1360，开放权重中游。"
           },
           {
             "name": "Mistral: Mistral 5 Flash",
@@ -7618,8 +7600,8 @@
             "country": "法国",
             "flag": "🇫🇷",
             "open": true,
-            "score": 64,
-            "note": "能力指数 37 且网页生成 Elo 1367，开放权重。"
+            "score": 68,
+            "note": "能力指数 37 且网页生成 Elo 1367，欧洲开放权重代表。"
           },
           {
             "name": "Subquadratic: SubQ Savant 1.5",
@@ -7627,24 +7609,33 @@
             "country": "未知",
             "flag": "🌐",
             "open": false,
-            "score": 63,
-            "note": "能力指数 37，闭源。"
+            "score": 67,
+            "note": "能力指数 37，来源地区未标注。"
           },
           {
-            "name": "Meta: Muse Ember 1.1",
+            "name": "Meta: Muse Ember",
             "company": "Meta",
             "country": "美国",
             "flag": "🇺🇸",
             "open": false,
-            "score": 63,
-            "note": "能力指数 37，闭源。"
+            "score": 66,
+            "note": "网页生成 Elo 1392 较高，但通用能力指数未入榜。"
+          },
+          {
+            "name": "Thinking Machines: Inkling 2 Small",
+            "company": "Thinking Machines Lab",
+            "country": "美国",
+            "flag": "🇺🇸",
+            "open": true,
+            "score": 65,
+            "note": "网页生成 Elo 1388，开放权重新势力。"
           }
         ]
       }
     ],
-    "summary": "本期榜单显示，网页生成偏好与通用能力指数呈现不同侧重：网页生成偏好榜前列由 OpenAI、Meta、Anthropic 等闭源模型占据，而能力指数中 Anthropic 的 Claude Opus 5.6 以 65 分领先。开放权重模型在网页生成偏好榜中表现活跃，Kimi K3、Kimi K3.1 Pro 等进入较高档位，但整体仍与头部闭源模型存在差距。需要强调，网页生成偏好 Elo 仅反映网页任务表现，不能代表通用文本能力，也不应据此外推市场份额或行业垄断。"
+    "summary": "本期榜单呈现多极竞争格局：Anthropic 与 OpenAI 在综合能力上领先，Meta 在网页生成偏好上表现突出，Google 则以多型号覆盖中上游。开放权重阵营中，Moonshot AI 的 Kimi K3.1 Pro 与 DeepSeek、Mistral 等模型进入中游，显示开放权重路线仍具竞争力。需注意网页生成偏好 Elo 仅反映网页任务表现，不能直接等同于通用文本能力，且本榜不构成市场份额或行业垄断的判断。"
   },
-  "summary": "本期榜单显示，网页生成偏好与通用能力指数呈现不同侧重：网页生成偏好榜前列由 OpenAI、Meta、Anthropic 等闭源模型占据，而能力指数中 Anthropic 的 Claude Opus 5.6 以 65 分领先。开放权重模型在网页生成偏好榜中表现活跃，Kimi K3、Kimi K3.1 Pro 等进入较高档位，但整体仍与头部闭源模型存在差距。需要强调，网页生成偏好 Elo 仅反映网页任务表现，不能代表通用文本能力，也不应据此外推市场份额或行业垄断。",
+  "summary": "本期榜单呈现多极竞争格局：Anthropic 与 OpenAI 在综合能力上领先，Meta 在网页生成偏好上表现突出，Google 则以多型号覆盖中上游。开放权重阵营中，Moonshot AI 的 Kimi K3.1 Pro 与 DeepSeek、Mistral 等模型进入中游，显示开放权重路线仍具竞争力。需注意网页生成偏好 Elo 仅反映网页任务表现，不能直接等同于通用文本能力，且本榜不构成市场份额或行业垄断的判断。",
   "boards": {
     "freeApi": {
       "title": "免费 API · 上下文",
@@ -43382,7 +43373,7 @@
         }
       ],
       "date": "2026-12-21",
-      "updatedAt": "2026-12-22T09:42:56.533Z"
+      "updatedAt": "2026-12-22T09:52:16.348Z"
     },
     "valsFinance": {
       "title": "Vals AI · 金融",
@@ -44077,7 +44068,7 @@
         }
       ],
       "date": "2026-12-21",
-      "updatedAt": "2026-12-22T09:42:56.516Z"
+      "updatedAt": "2026-12-22T09:52:16.345Z"
     },
     "valsLegal": {
       "title": "Vals AI · 法律",
@@ -44676,7 +44667,7 @@
         }
       ],
       "date": "2026-12-21",
-      "updatedAt": "2026-12-22T09:42:56.580Z"
+      "updatedAt": "2026-12-22T09:52:16.395Z"
     },
     "valsScience": {
       "title": "Vals AI · 科学",
@@ -45109,7 +45100,7 @@
         }
       ],
       "date": "2026-12-21",
-      "updatedAt": "2026-12-22T09:42:56.585Z"
+      "updatedAt": "2026-12-22T09:52:16.381Z"
     },
     "sweVerified": {
       "title": "SWE-bench Verified · 系统榜",
@@ -45929,7 +45920,7 @@
           "flag": "🇺🇸"
         }
       ],
-      "updatedAt": "2026-12-22T09:42:56.858Z"
+      "updatedAt": "2026-12-22T09:52:16.473Z"
     },
     "sweBash": {
       "title": "SWE-bench Verified · Bash Only",
@@ -46745,7 +46736,7 @@
           "flag": "🇨🇳"
         }
       ],
-      "updatedAt": "2026-12-22T09:42:56.859Z"
+      "updatedAt": "2026-12-22T09:52:16.473Z"
     },
     "imageGen": {
       "title": "文生图",
@@ -50364,7 +50355,7 @@
       "description": "英语盲听对比，按 Bradley–Terry 评分的置信区间下限排名。低于 300 票为初评，日期为北京时间采集日。",
       "date": "2026-12-22",
       "dateType": "collected",
-      "updatedAt": "2026-12-22T09:43:06.257Z",
+      "updatedAt": "2026-12-22T09:52:26.374Z",
       "items": [
         {
           "rank": 1,
@@ -50948,7 +50939,7 @@
       "metric": "score",
       "metricLabel": "SongBench Avg",
       "date": "2026-09-12",
-      "updatedAt": "2026-12-22T09:43:06.103Z",
+      "updatedAt": "2026-12-22T09:52:25.688Z",
       "items": [
         {
           "rank": 1,
@@ -51075,6 +51066,6 @@
   },
   "schemaVersion": 6,
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22T09:43:12.663Z",
+  "updatedAt": "2026-12-22T09:52:32.708Z",
   "stale": false
 }
