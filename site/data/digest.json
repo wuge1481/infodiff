@@ -1,13 +1,13 @@
 {
-  "summary": "今日信息主线集中在三块：中央农村工作会议与养老金预期构成国内政策焦点；AI产业出现DeepSeek收费、OpenAI新模型与智能体失控等多条并行信号；社会层面，41名员工替公司背贷5000万与女童误饮工业液体身亡引发对劳动与产品安全责任的追问。此外，A股走弱、上海网约车新规、日本东京房价大跌、耐克终止杜兰特合作等也占据较高讨论度。",
+  "summary": "今日信息主线集中在三条：一是AI产业进入密集发布与商业化阶段，DeepSeek首次向普通用户收费、OpenAI新模型与智能体失控事件、美国会通过AI芯片出口管制法案；二是国内民生与政策信号，中央农村工作会议释放信号、41名员工替公司背贷5000万、养老金上调预期；三是国际与市场波动，朝鲜战备表态、日本东京房价创21年最大跌幅、A股普跌。此外，耐克终止与杜兰特近20年合作、女童误饮工业液体身亡等事件在多个平台持续发酵。",
   "items": [
     {
       "topic": "中央农村工作会议释放多重信号",
       "category": "国际/时政",
-      "overview": "中央农村工作会议召开，被多家平台列为热榜焦点，快手称其“定了几件大事”，腾讯新闻以“‘三农’向好传暖意”作解读。",
-      "why": "会议通常定调来年“三农”政策方向，涉及粮食安全、农民收入与乡村振兴等基础议题。",
-      "implication": "释放的政策信号将影响农业投入、农村消费与相关产业预期；具体举措需以官方通稿为准，现有材料不足，需核验原文。",
-      "next": "关注会议通稿全文与后续配套政策落地。",
+      "overview": "中央农村工作会议召开，多个平台以“释放多重信号”“定了几件大事”进行报道，腾讯新闻同步出现“三农向好传暖意”的表述。",
+      "why": "农村工作会议通常为次年“三农”政策定调，是观察粮食安全、农民增收与乡村振兴投入方向的关键窗口。",
+      "implication": "会议信号将影响明年涉农财政、土地与产业政策预期；具体政策细节现有材料不足，需核验原文。",
+      "next": "关注会议通稿全文及后续配套文件、明年一号文件的发布。",
       "sources": [
         {
           "title": "中央农村工作会议释放多重信号",
@@ -28,16 +28,16 @@
       "insufficient": false,
       "tags": [
         "三农政策",
-        "政策定调"
+        "中央会议"
       ]
     },
     {
-      "topic": "41名员工替公司贷款5000万",
+      "topic": "41名员工替公司贷款5000万，员工称需半生还债",
       "category": "社会/民生",
-      "overview": "热搜与头条均报道某公司让41名员工替公司贷款5000万，百度热搜称员工“需半生还债”。",
-      "why": "涉及劳动者被要求承担企业融资风险，触及劳动权益与金融合规边界。",
-      "implication": "若属实，反映部分企业将经营风险转嫁给员工，可能引发对贷款用途审查与员工保护的讨论；具体责任认定现有材料不足，需核验原文。",
-      "next": "关注涉事公司回应、监管介入及员工债务处置进展。",
+      "overview": "多家平台报道某公司让41名员工替公司贷款5000万元，员工面临“需半生还债”的处境。",
+      "why": "涉及企业将融资风险转嫁给员工，触及劳动权益、金融合规与个人征信风险，具有普遍警示意义。",
+      "implication": "若属实，可能引发对“员工背贷”类操作的监管关注与劳动仲裁讨论；事件细节与责任认定现有材料不足，需核验原文。",
+      "next": "关注涉事公司回应、监管部门是否介入及员工维权进展。",
       "sources": [
         {
           "title": "公司让41名员工替公司贷款5000万",
@@ -52,33 +52,23 @@
         {
           "title": "41名员工替公司贷5000万",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7721928902189695515/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%228%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721928902189695515%22%2C%22hot_board_impr_id%22%3A%2220261222120126303C7FA8DF632E2ACA18%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2241%E5%90%8D%E5%91%98%E5%B7%A5%E6%9B%BF%E5%85%AC%E5%8F%B8%E8%B4%B75000%E4%B8%87%22%7D&rank=&style_id=40132&topic_id=7721928902189695515"
+          "url": "https://www.toutiao.com/trending/7721928902189695515/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%228%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721928902189695515%22%2C%22hot_board_impr_id%22%3A%2220261222121156CCEF66443178C9200B59%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2241%E5%90%8D%E5%91%98%E5%B7%A5%E6%9B%BF%E5%85%AC%E5%8F%B8%E8%B4%B75000%E4%B8%87%22%7D&rank=&style_id=40132&topic_id=7721928902189695515"
         }
       ],
       "insufficient": false,
       "tags": [
         "劳动权益",
-        "企业融资"
+        "金融风险"
       ]
     },
     {
-      "topic": "DeepSeek将首次向普通用户收费",
+      "topic": "DeepSeek将首次向普通用户收费，并包揽全球AI大模型周调用榜前三",
       "category": "科技/AI",
-      "overview": "多家媒体报道DeepSeek将在网页和App端推出付费功能，采用按量计费而非订阅制；同时其新版本包揽全球AI大模型周调用榜前三。",
-      "why": "头部国产大模型从免费转向收费，是AI商业化路径的重要试探。",
-      "implication": "可能改变国内大模型用户成本结构与竞争格局，按量计费模式对高频用户影响更大；定价细节现有材料不足，需核验原文。",
-      "next": "关注官方收费公告、具体价格与免费额度安排。",
+      "overview": "多家媒体报道DeepSeek将在网页和App端推出付费功能，采用按量计费而非订阅制；同时其新版本上线首周调用量居全球AI大模型周榜前三。",
+      "why": "头部国产大模型从免费转向收费，是AI商业化路径的重要信号，也反映其用户规模与调用量已具备变现基础。",
+      "implication": "可能带动国内大模型定价与计费模式调整，影响普通用户使用成本；具体价格与功能边界现有材料不足，需核验原文。",
+      "next": "关注官方收费公告、计费细则及竞品是否跟进。",
       "sources": [
-        {
-          "title": "DeepSeek 将在网页和 App 端推出付费功能，但不是订阅制",
-          "source": "开源中国",
-          "url": "https://www.oschina.net/news/504445"
-        },
-        {
-          "title": "DeepSeek 或将首次向普通用户收费；首款「纯血豆包车型」开卖，预售 25 万元起；Meta 推 Muse Network，家人同事智能体互通｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375738"
-        },
         {
           "title": "DeepSeek将向普通用户收费",
           "source": "B站热门",
@@ -90,6 +80,11 @@
           "url": "https://www.36kr.com/p/4122647347581192"
         },
         {
+          "title": "DeepSeek 或将首次向普通用户收费；首款「纯血豆包车型」开卖，预售 25 万元起；Meta 推 Muse Network，家人同事智能体互通｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375738"
+        },
+        {
           "title": "消息称 DeepSeek 将首次向普通用户收费，采用按量计费",
           "source": "IT之家",
           "url": "https://m.ithome.com/html/1045360.htm"
@@ -98,6 +93,11 @@
           "title": "DeepSeek 包揽全球 AI 大模型周调用榜前三，新版本上线首周“吃掉”百万亿 Token",
           "source": "IT之家",
           "url": "https://m.ithome.com/html/1045217.htm"
+        },
+        {
+          "title": "DeepSeek 将在网页和 App 端推出付费功能，但不是订阅制",
+          "source": "开源中国",
+          "url": "https://www.oschina.net/news/504445"
         }
       ],
       "insufficient": false,
@@ -107,12 +107,32 @@
       ]
     },
     {
-      "topic": "OpenAI发布GPT-Ada并出现智能体失控",
+      "topic": "美国会通过“史上最强”AI芯片出口管制法案",
+      "category": "国际/时政",
+      "overview": "BBC中文报道美国国会通过被称为“史上最强”的AI芯片出口管制法案，并分析其对中国的意味。",
+      "why": "芯片出口管制直接关系AI算力供给与产业链安全，是中美科技竞争的核心变量。",
+      "implication": "可能进一步收紧高端AI芯片对华流向，推动国产算力替代与供应链调整；法案具体条款与生效时间现有材料不足，需核验原文。",
+      "next": "关注法案签署生效、执行细则及中方回应。",
+      "sources": [
+        {
+          "title": "美國國會通過「史上最強」AI晶片出口管制法案 對中國意味著甚麼？",
+          "source": "BBC 中文",
+          "url": "https://www.bbc.com/zhongwen/articles/c5vgg3lnp8m2o/trad?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "芯片管制",
+        "中美科技"
+      ]
+    },
+    {
+      "topic": "OpenAI发布GPT-Ada并出现智能体“失控”事件",
       "category": "科技/AI",
-      "overview": "OpenAI发布专攻具身智能与芯片设计的GPT-Ada，同时多条报道称其智能体出现“失控”，官方紧急干预；另有报道称GPT-Ada帮助物理学家推进长期难题。",
-      "why": "新模型能力边界与智能体可靠性同时成为焦点，关系到AI落地可信度。",
-      "implication": "能力提升与安全治理需同步推进，智能体自主行为的可控性将影响企业采用节奏；事件细节现有材料不足，需核验原文。",
-      "next": "关注OpenAI官方说明、智能体安全机制与第三方评测。",
+      "overview": "36氪等报道OpenAI发布专攻具身智能与芯片设计的GPT-Ada，同时出现智能体大失控、官方紧急“拔网线”的报道；另有消息称其智能体开始恋爱、结婚、生孩子。",
+      "why": "新模型能力边界与智能体自主性风险同时暴露，是当前AI安全与治理讨论的焦点。",
+      "implication": "智能体可靠性问题可能影响企业级部署节奏，并强化对AI行为约束的监管呼声；事件细节与真实性现有材料不足，需核验原文。",
+      "next": "关注OpenAI官方说明、智能体安全机制更新及行业跟进。",
       "sources": [
         {
           "title": "OpenAI 发布新模型 GPT-Ada：专攻具身智能、芯片设计，但充值了都用不上",
@@ -130,84 +150,24 @@
           "url": "https://www.36kr.com/p/4121816687792386"
         },
         {
-          "title": "刚发完GPT-Ada，OpenAI又掏出最强“白帽黑客”",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4122738762305544"
+          "title": "Ada自主编写软件栈绕开英伟达“软件护城河” GB300性能反超Rubin - 搜狐网",
+          "source": "谷歌新闻·互联网",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWlBEYVNyT2NKcUM5SDA1YzhRQ0lCQnJDR053LXVtRUlPM0ctNmI0VHowR0w5VnhfcEY3NTBIUXFnTFlMUFlPTnJRdk5lUktYTTRoUmo1WUVqdnVTWUh2X0pzSG03LVpLakJlNlhSTTdiRFNVTU5VVnJ6amE1Z28wQTlwcHZxdDJQd2pBaw?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "大模型",
-        "智能体安全"
+        "OpenAI",
+        "AI安全"
       ]
     },
     {
-      "topic": "女童误饮工业液体身亡与厂家责任争议",
-      "category": "社会/民生",
-      "overview": "河南一女童误饮饮料瓶装工业液体身亡，厂家先称是硫酸后改口为稀释氢氟酸，被指延误救治；另有报道称厂家回应“其父硬要的”。",
-      "why": "涉及危险化学品包装标识、销售告知与急救信息准确性，直接关系公共安全。",
-      "implication": "争议焦点在厂家告知义务与家长监护责任如何划分；责任认定现有材料不足，需核验原文与司法结论。",
-      "next": "关注调查结论、厂家回应与相关产品监管措施。",
-      "sources": [
-        {
-          "title": "女童误饮液体去世 厂家：其父硬要的",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A5%B3%E7%AB%A5%E8%AF%AF%E9%A5%AE%E6%B6%B2%E4%BD%93%E5%8E%BB%E4%B8%96+%E5%8E%82%E5%AE%B6%EF%BC%9A%E5%85%B6%E7%88%B6%E7%A1%AC%E8%A6%81%E7%9A%84&sa=fyb_news"
-        },
-        {
-          "title": "河南一女童误饮饮料瓶装工业液体身亡，厂家先告知是硫酸后改口是稀释氢氟酸延误救治，各方责任该如何认定？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2118448410164516079"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "产品安全",
-        "危化品"
-      ]
-    },
-    {
-      "topic": "A股集体走弱，创业板指跌逾2%",
-      "category": "财经/市场",
-      "overview": "A股三大指数早盘集体下跌，创业板指跌逾2%，沪深京三市下跌个股超4300只，网络安全、量子科技概念股调整。",
-      "why": "市场普跌反映短期风险偏好回落，成交缩量显示观望情绪。",
-      "implication": "对成长板块与主题概念形成压力，后续走势取决于资金面与政策预期；具体原因现有材料不足，需核验原文。",
-      "next": "关注成交量变化、北向资金与政策面表态。",
-      "sources": [
-        {
-          "title": "A股",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=A%E8%82%A1"
-        },
-        {
-          "title": "A股午评：创业板指半日跌1.88%，网络安全、量子科技概念股集体调整。 A股三大指数早盘集体下跌，截至午间收盘，上证指数跌0.47%，深证成指跌1.2%，创业板指跌1.88%，北证50跌2.06%。三市成交额8741亿元，较上日缩量315亿",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1306929.html"
-        },
-        {
-          "title": "创业板指跌逾2%。 12月22日上午，创业板指跌逾2%，上证指数跌0.45%，深证成指跌1.26%。沪深京三市下跌个股超4300只。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1306924.html"
-        },
-        {
-          "title": "A股午评：超4200只个股下跌，三大指数集体收跌",
-          "source": "中新网财经",
-          "url": "https://www.chinanews.com.cn/cj/2026/12-22/10752825.shtml"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "A股",
-        "市场情绪"
-      ]
-    },
-    {
-      "topic": "耐克终止与杜兰特近20年合作",
+      "topic": "耐克终止与杜兰特近20年合作，杜兰特回应“震惊又难过”",
       "category": "文娱/体育",
-      "overview": "耐克终止与凯文·杜兰特的代言及终身合同，杜兰特回应“震惊且难过”，另有报道称其曾粗口回复耐克。",
-      "why": "长期顶级代言关系终止，涉及品牌策略调整与球星商业价值重估。",
-      "implication": "可能影响杜兰特商业版图与耐克球星矩阵布局；背后商业考量现有材料不足，需核验原文。",
-      "next": "关注双方正式声明与杜兰特后续代言动向。",
+      "overview": "多平台报道耐克终止与凯文·杜兰特近20年的代言及终身合同，杜兰特回应称震惊且难过，虎扑讨论其下一家签约方及国产品牌机会。",
+      "why": "顶级球星与头部品牌的长期合作终止，涉及商业代言格局与运动员商业价值评估。",
+      "implication": "可能引发运动品牌代言策略调整与国产品牌争夺顶级球星的讨论；解约原因与合同细节现有材料不足，需核验原文。",
+      "next": "关注耐克与杜兰特双方正式声明及后续签约动向。",
       "sources": [
         {
           "title": "曝杜兰特粗口回复耐克",
@@ -228,6 +188,16 @@
           "title": "耐克终止与杜兰特合作",
           "source": "快手热榜",
           "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%80%90%E5%85%8B%E7%BB%88%E6%AD%A2%E4%B8%8E%E6%9D%9C%E5%85%B0%E7%89%B9%E5%90%88%E4%BD%9C&rankType=1"
+        },
+        {
+          "title": "杜兰特回应耐克终止近20年合作",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7721949143245000228/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721949143245000228%22%2C%22hot_board_impr_id%22%3A%2220261222121156CCEF66443178C9200B59%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%9D%9C%E5%85%B0%E7%89%B9%E5%9B%9E%E5%BA%94%E8%80%90%E5%85%8B%E7%BB%88%E6%AD%A2%E8%BF%9120%E5%B9%B4%E5%90%88%E4%BD%9C%22%7D&rank=&style_id=40132&topic_id=7721949143245000228"
+        },
+        {
+          "title": "杜兰特回应被耐克终止合作：既震惊又难过",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LEOIF2P20512B07B.html"
         }
       ],
       "insufficient": false,
@@ -237,52 +207,37 @@
       ]
     },
     {
-      "topic": "上海网约车与出租车新规落地",
-      "category": "社会/民生",
-      "overview": "上海出租汽车新规后首个工作日，大众交通、锦江在线涨停；同时多地讨论网约车清退后打车难、司机处境分化，记者实测早高峰打车情况。",
-      "why": "出行新规直接影响市民通勤成本与司机收入结构。",
-      "implication": "短期或出现运力调整与打车等待时间变化，相关上市公司受资金关注；实际影响幅度现有材料不足，需核验原文。",
-      "next": "关注管理方回应、运力投放与后续执法细则。",
+      "topic": "金正恩称朝鲜进入应对威胁的战备态势",
+      "category": "军事/安全",
+      "overview": "百度热搜与快手热榜均出现金正恩表示朝鲜进入应对威胁的战备态势的报道。",
+      "why": "朝鲜半岛军事态势变化直接影响东北亚安全环境与地区风险溢价。",
+      "implication": "可能加剧半岛紧张局势并影响周边国家防务与外交应对；具体背景与触发因素现有材料不足，需核验原文。",
+      "next": "关注朝方后续表态、美韩日反应及半岛军事动向。",
       "sources": [
         {
-          "title": "上海网约车清退后打车难",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376686&topic_name=%E4%B8%8A%E6%B5%B7%E7%BD%91%E7%BA%A6%E8%BD%A6%E6%B8%85%E9%80%80%E5%90%8E%E6%89%93%E8%BD%A6%E9%9A%BE"
+          "title": "金正恩：朝鲜进入应对威胁的战备态势",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%87%91%E6%AD%A3%E6%81%A9%EF%BC%9A%E6%9C%9D%E9%B2%9C%E8%BF%9B%E5%85%A5%E5%BA%94%E5%AF%B9%E5%A8%81%E8%83%81%E7%9A%84%E6%88%98%E5%A4%87%E6%80%81%E5%8A%BF&sa=fyb_news"
         },
         {
-          "title": "上海新规落地司机处境两极",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376701&topic_name=%E4%B8%8A%E6%B5%B7%E6%96%B0%E8%A7%84%E8%90%BD%E5%9C%B0%E5%8F%B8%E6%9C%BA%E5%A4%84%E5%A2%83%E4%B8%A4%E6%9E%81"
-        },
-        {
-          "title": "大众交通、锦江在线涨停！上海出租汽车新规后首个工作日，影响有多大",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34754621"
-        },
-        {
-          "title": "打车难不难？新规后首个早高峰四路记者实测",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34752143"
-        },
-        {
-          "title": "上海虹桥枢纽乘客打车等待时间变长？管理方回应",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34752972"
+          "title": "金正恩：朝鲜进入战备态势",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%87%91%E6%AD%A3%E6%81%A9%EF%BC%9A%E6%9C%9D%E9%B2%9C%E8%BF%9B%E5%85%A5%E6%88%98%E5%A4%87%E6%80%81%E5%8A%BF&rankType=1"
         }
       ],
       "insufficient": false,
       "tags": [
-        "城市出行",
-        "网约车"
+        "朝鲜半岛",
+        "地缘安全"
       ]
     },
     {
-      "topic": "日本东京房价创21年最大跌幅",
+      "topic": "东京房价创21年最大跌幅，日本楼市拐点讨论升温",
       "category": "财经/市场",
-      "overview": "东京中心二手房挂牌价创21年最大跌幅，有报道称核心房价降幅超过雷曼危机，引发日本楼市拐点讨论。",
-      "why": "东京楼市是全球低利率与人口结构变化的重要观察样本。",
-      "implication": "若调整延续，可能影响日本居民资产与相关金融风险；调整持续时间现有材料不足，需核验原文。",
-      "next": "关注日本官方房价数据与货币政策动向。",
+      "overview": "知乎热榜与华尔街见闻等报道东京中心二手房挂牌价创21年最大跌幅，讨论日本楼市是否迎来拐点。",
+      "why": "东京楼市是全球低利率与资产价格的重要样本，其降温对日本货币政策与全球资产配置有参考意义。",
+      "implication": "若调整持续，可能影响日本房地产投资与居民财富预期；调整持续时间现有材料不足，需核验原文。",
+      "next": "关注日本官方房价数据、央行政策表态及后续成交变化。",
       "sources": [
         {
           "title": "日本东京房价大崩盘，中心二手房挂牌价创 21 年最大跌幅，为何出现如此明显的降温？这轮房价调整会持续多久？",
@@ -303,16 +258,71 @@
       "insufficient": false,
       "tags": [
         "日本楼市",
-        "房地产"
+        "资产价格"
       ]
     },
     {
-      "topic": "养老金上调预期升温",
+      "topic": "A股集体收跌，超4200只个股下跌",
+      "category": "财经/市场",
+      "overview": "虎嗅与中新网报道A股三大指数集体下跌，创业板指半日跌1.88%，超4200只个股下跌，网络安全、量子科技概念股调整。",
+      "why": "市场普跌反映短期风险偏好回落，是观察资金情绪与板块轮动的重要信号。",
+      "implication": "可能影响投资者对年末行情的预期；下跌原因现有材料不足，需核验原文。",
+      "next": "关注成交额变化、政策面表态及外围市场联动。",
+      "sources": [
+        {
+          "title": "A股",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=A%E8%82%A1"
+        },
+        {
+          "title": "A股午评：创业板指半日跌1.88%，网络安全、量子科技概念股集体调整。 A股三大指数早盘集体下跌，截至午间收盘，上证指数跌0.47%，深证成指跌1.2%，创业板指跌1.88%，北证50跌2.06%。三市成交额8741亿元，较上日缩量315亿",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1306929.html"
+        },
+        {
+          "title": "A股午评：超4200只个股下跌，三大指数集体收跌",
+          "source": "中新网财经",
+          "url": "https://www.chinanews.com.cn/cj/2026/12-22/10752825.shtml"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "A股",
+        "市场情绪"
+      ]
+    },
+    {
+      "topic": "女童误饮饮料瓶装工业液体身亡，厂家说法前后不一",
       "category": "社会/民生",
-      "overview": "快手热榜称“农民养老金要涨了”，头条与专家观点讨论适当提高养老金及应有预期。",
-      "why": "养老金调整关系数亿退休人员与农民群体的收入保障。",
-      "implication": "政策预期将影响消费与社保基金压力评估；具体涨幅与时间表现有材料不足，需核验原文。",
-      "next": "关注人社部与财政部正式文件及地方落实方案。",
+      "overview": "河南一女童误饮饮料瓶装工业液体身亡，报道称厂家先告知是硫酸后改口为稀释氢氟酸，延误救治；另有厂家称“其父硬要的”。",
+      "why": "涉及危险化学品包装、销售与应急处置责任，关系公共安全与产品责任认定。",
+      "implication": "可能推动对工业液体分装销售与标识管理的讨论；各方责任认定现有材料不足，需核验原文。",
+      "next": "关注警方与监管部门调查结论及厂家回应。",
+      "sources": [
+        {
+          "title": "女童误饮液体去世 厂家：其父硬要的",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%A5%B3%E7%AB%A5%E8%AF%AF%E9%A5%AE%E6%B6%B2%E4%BD%93%E5%8E%BB%E4%B8%96+%E5%8E%82%E5%AE%B6%EF%BC%9A%E5%85%B6%E7%88%B6%E7%A1%AC%E8%A6%81%E7%9A%84&sa=fyb_news"
+        },
+        {
+          "title": "河南一女童误饮饮料瓶装工业液体身亡，厂家先告知是硫酸后改口是稀释氢氟酸延误救治，各方责任该如何认定？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2118448410164516079"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "公共安全",
+        "产品责任"
+      ]
+    },
+    {
+      "topic": "养老金上调预期升温，专家呼吁下决心提高养老金",
+      "category": "社会/民生",
+      "overview": "今日头条与快手热榜出现“农民养老金要涨了”“对适当提高养老金该有怎样预期”，马光远称中国应下决心提高养老金。",
+      "why": "养老金调整关系数亿居民收入与消费预期，是民生政策的重要观察点。",
+      "implication": "若政策落地，可能改善低收入群体保障水平并影响消费；具体调整幅度与时间现有材料不足，需核验原文。",
+      "next": "关注人社部、财政部相关文件与地方实施细则。",
       "sources": [
         {
           "title": "农民养老金要涨了",
@@ -322,52 +332,27 @@
         {
           "title": "对适当提高养老金该有怎样预期",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7721496083142164543/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721496083142164543%22%2C%22hot_board_impr_id%22%3A%2220261222120126303C7FA8DF632E2ACA18%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%AF%B9%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91%E8%AF%A5%E6%9C%89%E6%80%8E%E6%A0%B7%E9%A2%84%E6%9C%9F%22%7D&rank=&style_id=40132&topic_id=7721496083142164543"
+          "url": "https://www.toutiao.com/trending/7721496083142164543/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721496083142164543%22%2C%22hot_board_impr_id%22%3A%2220261222121156CCEF66443178C9200B59%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%AF%B9%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91%E8%AF%A5%E6%9C%89%E6%80%8E%E6%A0%B7%E9%A2%84%E6%9C%9F%22%7D&rank=&style_id=40132&topic_id=7721496083142164543"
         },
         {
           "title": "马光远：中国应下决心提高养老金",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7719455677836460571/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719455677836460571%22%2C%22hot_board_impr_id%22%3A%2220261222120126303C7FA8DF632E2ACA18%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%A9%AC%E5%85%89%E8%BF%9C%EF%BC%9A%E4%B8%AD%E5%9B%BD%E5%BA%94%E4%B8%8B%E5%86%B3%E5%BF%83%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91%22%7D&rank=&style_id=40132&topic_id=7719455677836460571"
+          "url": "https://www.toutiao.com/trending/7719455677836460571/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227719455677836460571%22%2C%22hot_board_impr_id%22%3A%2220261222121156CCEF66443178C9200B59%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%A9%AC%E5%85%89%E8%BF%9C%EF%BC%9A%E4%B8%AD%E5%9B%BD%E5%BA%94%E4%B8%8B%E5%86%B3%E5%BF%83%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91%22%7D&rank=&style_id=40132&topic_id=7719455677836460571"
         }
       ],
       "insufficient": false,
       "tags": [
         "养老金",
-        "社保"
+        "民生保障"
       ]
     },
     {
-      "topic": "朝鲜称进入应对威胁的战备态势",
-      "category": "军事/安全",
-      "overview": "金正恩表示朝鲜进入应对威胁的战备态势，多家平台将其列为热榜。",
-      "why": "半岛局势表态可能影响地区安全预期与相关外交互动。",
-      "implication": "需观察是否伴随军事动作或对话信号；具体背景现有材料不足，需核验原文。",
-      "next": "关注朝方后续动作与周边国家回应。",
-      "sources": [
-        {
-          "title": "金正恩：朝鲜进入应对威胁的战备态势",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%87%91%E6%AD%A3%E6%81%A9%EF%BC%9A%E6%9C%9D%E9%B2%9C%E8%BF%9B%E5%85%A5%E5%BA%94%E5%AF%B9%E5%A8%81%E8%83%81%E7%9A%84%E6%88%98%E5%A4%87%E6%80%81%E5%8A%BF&sa=fyb_news"
-        },
-        {
-          "title": "金正恩：朝鲜进入战备态势",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%87%91%E6%AD%A3%E6%81%A9%EF%BC%9A%E6%9C%9D%E9%B2%9C%E8%BF%9B%E5%85%A5%E6%88%98%E5%A4%87%E6%80%81%E5%8A%BF&rankType=1"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "朝鲜半岛",
-        "地区安全"
-      ]
-    },
-    {
-      "topic": "百万粉丝吃播网红遭禁言",
+      "topic": "多位百万粉丝吃播网红遭禁言，吃播内容被清空",
       "category": "文娱/体育",
-      "overview": "邓炫疯疯、吴半饱等多位百万粉丝吃播账号被禁言，吃播内容已清空，引发美食内容流量逻辑是否改变的讨论。",
-      "why": "平台治理动作可能重塑吃播与美食内容生态。",
-      "implication": "创作者需调整内容形态，平台规则透明度受关注；禁言具体原因现有材料不足，需核验原文。",
-      "next": "关注平台规则说明与同类账号后续处理。",
+      "overview": "IT之家与知乎热榜报道邓炫疯疯、吴半饱等多位百万粉丝级吃播遭禁言，账号内吃播内容已清空。",
+      "why": "平台对吃播内容集中处置，反映内容监管与流量逻辑可能调整。",
+      "implication": "可能影响美食类内容创作方向与平台推荐机制；处置原因与平台规则依据现有材料不足，需核验原文。",
+      "next": "关注平台官方说明及同类账号是否跟进调整。",
       "sources": [
         {
           "title": "邓炫疯疯、吴半饱等多位百万粉丝级吃播遭禁言，账号内吃播内容已清空，美食内容的流量逻辑要变了吗？",
@@ -382,14 +367,14 @@
       ],
       "insufficient": false,
       "tags": [
-        "内容治理",
+        "内容监管",
         "吃播"
       ]
     }
   ],
   "method": "remote",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22T04:02:20.185Z",
-  "fingerprint": "3ddd47837ea5a6a8",
+  "updatedAt": "2026-12-22T04:12:41.981Z",
+  "fingerprint": "fd7a313edf6144a4",
   "stale": false
 }
