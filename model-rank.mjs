@@ -405,11 +405,11 @@ export async function fetchModelRank({readJSON,readText,previous,recover=()=>nul
   }
   const live = retry && old?.livebench?.items?.length && !old.livebench.stale ? old.livebench :
     loadLiveBench(readJSON, previous?.livebench, recover, warn, readText);
-  const refreshRouter = needs(router,['text','image','intelligence','fresh']);
+  const refreshRouter = needs(router,['text','image','intelligence']);
   const refreshBench = needs(bench,['benchlm']);
   const refreshEpoch = needs(epoch,['epoch']);
   // 只重试 BenchLM 或 ECI 时也要重新读取完整的价格映射，避免从已截取的榜单反推唯一匹配。
-  await load('OpenRouter',router,refreshRouter || refreshBench || refreshEpoch || !existing.freeApi?.items?.length,
+  await load('OpenRouter',router,refreshRouter || refreshBench || refreshEpoch || !existing.freeApi?.items?.length || !existing.fresh?.items?.length,
     async()=>routerBoards(await readJSON(routerUrl,options),lookup));
   await Promise.all([
     load('Arena 中文',k=>k==='arenaChinese',needs(k=>k==='arenaChinese',['arenaChinese']),async()=>({
