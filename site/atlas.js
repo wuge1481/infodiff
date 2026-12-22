@@ -1,6 +1,6 @@
-import { esc, matches, icon, external, stamp } from './ui.js?v=17';
-import { localModels } from './catalog.js?v=17';
-import { architecture, renderLandscape } from './discover.js?v=17';
+import { esc, matches, icon, external, stamp } from './ui.js?v=18';
+import { localModels } from './catalog.js?v=18';
+import { architecture, renderLandscape } from './discover.js?v=18';
 
 const labels = {all:'综合',text:'对话',code:'编程',image:'图像',video:'视频',voice:'语音',music:'音乐',research:'专业',local:'本地模型'};
 const names = {benchlm:'BenchLM 综合',intelligence:'智能指数',epoch:'Epoch ECI',livebench:'LiveBench',text:'网页生成',image:'图像生成'};
