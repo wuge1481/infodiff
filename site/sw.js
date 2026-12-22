@@ -1,9 +1,9 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v17';
+const CACHE = 'infodiff-reader-v18';
 const scope = self.registration.scope;
 const shell = ['./reader.css?v=17','./reader.js?v=17','./reader-store.js?v=17','./signals.js?v=17','./land.svg?v=17','./community.js?v=17',
   './model-lab.css?v=17','./model-lab.js?v=17','./model-metrics.js?v=17','./model-cards.js?v=17','./scenes.js?v=17',
-  './', './index.html', './styles.css?v=17', './app.js?v=17',
+  './', './index.html', './styles.css?v=17', './app.js?v=18', './learn.js?v=18', './learn.css?v=18',
   './manifest.webmanifest?v=17', './icons/icon-192.png?v=17', './icons/icon-512.png?v=17',
   './studio.css?v=17', './daylight.js?v=17', './appearance.js?v=17', './artwork.js?v=17', './cosmos.js?v=17',
   './atlas.css?v=17', './atlas.js?v=17', './catalog.js?v=17', './ui.js?v=17', './brief.js?v=17', './data.js?v=17', './discover.js?v=17', './feeds.js?v=17', './assistant.js?v=17', './vault.js?v=17', './landscape.js?v=17', './steam.js?v=17'];

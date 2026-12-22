@@ -1,0 +1,1129 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22",
+  "title": "AI 学习",
+  "intro": "把「刷新闻的焦虑」变成「学一点、用一点」。每天 5 分钟：一个概念、一句人话、一个今天就能用上的例子。",
+  "areas": [
+    {
+      "id": "basics",
+      "name": "基础概念",
+      "desc": "先搞懂 AI 怎么读、怎么算、怎么用。"
+    },
+    {
+      "id": "llm",
+      "name": "大模型原理",
+      "desc": "Transformer、MoE、训练与对齐——看懂新闻里的术语。"
+    },
+    {
+      "id": "prompt",
+      "name": "提示词与应用",
+      "desc": "会问、会查、会接工具。"
+    },
+    {
+      "id": "agent",
+      "name": "智能体与工具",
+      "desc": "从「答得好」到「做得好」。"
+    },
+    {
+      "id": "safety",
+      "name": "安全与伦理",
+      "desc": "能力越强，方向越重要。"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "token",
+      "term": "Token（词元）",
+      "area": "basics",
+      "level": 1,
+      "oneLiner": "模型读写文本的最小单位",
+      "analogy": "把句子切成乐高小块，模型按块来算长度、算钱。",
+      "detail": "中文大约 1 个字≈1~2 token，英文约 4 个字母≈1 token。上下文窗口与 API 价格都按 token 计。",
+      "why": "看懂它就懂了为什么长文档更贵、模型为什么会「忘掉」前面说的话。",
+      "example": "1000 字中文约 1500~2000 token；账单上的「输入 $2 / 百万 token」就是这个单位。",
+      "related": [
+        "context-window",
+        "embedding"
+      ]
+    },
+    {
+      "id": "context-window",
+      "term": "上下文窗口（Context Window）",
+      "area": "basics",
+      "level": 1,
+      "oneLiner": "模型一次能「看见」的 token 上限",
+      "analogy": "像一张一次只能摊开这么多字的书桌，新东西进来旧东西就得挪走。",
+      "detail": "窗口 = 输入 + 输出上限。长对话要么做摘要压缩，要么用检索只捞相关片段。",
+      "why": "决定你能塞多少材料给它；别把整本书直接丢进去。",
+      "example": "128K 窗口约十万多字；300 页的书约 20 万 token，放不下。",
+      "related": [
+        "token",
+        "rag"
+      ]
+    },
+    {
+      "id": "embedding",
+      "term": "向量嵌入（Embedding）",
+      "area": "basics",
+      "level": 2,
+      "oneLiner": "把文字变成一串数字坐标，意思近的离得近",
+      "analogy": "给每个词一个地图坐标：「猫」和「猫科动物」住得近，「猫」和「螺丝刀」离得远。",
+      "detail": "Embedding 是语义搜索、RAG、推荐、聚类的底层。",
+      "why": "让机器能「按意思」找东西，而不是按关键词。",
+      "example": "你搜「电脑开不了机」，向量检索能找到标题写着「无法启动」的文章。",
+      "related": [
+        "rag"
+      ]
+    },
+    {
+      "id": "transformer",
+      "term": "Transformer",
+      "area": "basics",
+      "level": 1,
+      "oneLiner": "几乎所有大模型的骨架（2017 年《Attention Is All You Need》提出）",
+      "analogy": "一屋子人开会，每个人都能同时听见所有人的话（注意力），再做下一轮发言。",
+      "detail": "核心是自注意力 + 层层堆叠；GPT 系列就是它的「只解码」版本。",
+      "why": "知道这个词，新闻里的「架构」就不陌生了。",
+      "example": "GPT、Claude、Gemini、DeepSeek 的底层都写着 Transformer。",
+      "related": [
+        "attention",
+        "moe"
+      ]
+    },
+    {
+      "id": "training-inference",
+      "term": "训练 vs 推理",
+      "area": "basics",
+      "level": 1,
+      "oneLiner": "训练是「上学学习」，推理是「考试答题」",
+      "analogy": "训练=刷万套题改脑子；推理=你问一句它答一句，脑子不再变。",
+      "detail": "训练一次极贵（几百万美元起），推理按次收费；平时用的都是推理。",
+      "why": "「模型会记住我这次说的话吗」——不会，除非另做记忆或微调。",
+      "example": "你问 ChatGPT 一个问题是推理；OpenAI 训练新模型是训练。",
+      "related": [
+        "pre-training",
+        "quantization"
+      ]
+    },
+    {
+      "id": "hallucination",
+      "term": "幻觉（Hallucination）",
+      "area": "basics",
+      "level": 1,
+      "oneLiner": "模型一本正经地说错话、编来源",
+      "analogy": "一个没复习的考生，为了交卷把答案编得像真的。",
+      "detail": "模型预测「最像真的下一个词」，不是查数据库；所以事实要核对来源。",
+      "why": "AI 的回答要当「初稿」而不是「判决书」，重要数字必须查原文。",
+      "example": "它可能给你编一篇根本不存在的论文标题和作者。",
+      "related": [
+        "rag",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "attention",
+      "term": "注意力机制（Attention）",
+      "area": "llm",
+      "level": 2,
+      "oneLiner": "让模型在处理一个词时，知道该重点看前面哪些词",
+      "analogy": "读「猫追老鼠因为它饿了」——你会把「它」和「猫」联系起来。",
+      "detail": "通过 Q/K/V 给上下文每个位置打分，再加权求和；多头注意力=从多个角度同时看。",
+      "why": "是 Transformer 的心脏，也是长上下文能力的关键。",
+      "example": "翻译「苹果」时，注意力会看前面是「吃」还是「公司」。",
+      "related": [
+        "transformer"
+      ]
+    },
+    {
+      "id": "moe",
+      "term": "MoE（混合专家）",
+      "area": "llm",
+      "level": 2,
+      "oneLiner": "一个模型里装着多个「专家」子网络，每次只叫醒其中几个",
+      "analogy": "大医院挂号，分诊台只让当前科室的医生上班，不是全员到齐。",
+      "detail": "总参数可以很大，但每次推理只激活一小部分，省算力；多数前沿模型都用。",
+      "why": "看到模型标「MoE」就知道为什么它「参数巨大却不慢」。",
+      "example": "标称 671B 参数的模型，每次可能只跑 37B。",
+      "related": [
+        "transformer",
+        "quantization"
+      ]
+    },
+    {
+      "id": "pre-training",
+      "term": "预训练（Pre-training）",
+      "area": "llm",
+      "level": 2,
+      "oneLiner": "在海量文本上做「猜下一个词」，学语言规律和世界知识",
+      "analogy": "婴儿听了一亿句话，自然就学会了说话。",
+      "detail": "预训练之后还要微调、对齐，才变成能听话的助手。",
+      "why": "预训练数据很大程度上决定模型的知识面和偏见。",
+      "example": "「预训练语料」就是模型读过的全部书和网页。",
+      "related": [
+        "training-inference",
+        "rlhf"
+      ]
+    },
+    {
+      "id": "rlhf",
+      "term": "RLHF 与 SFT",
+      "area": "llm",
+      "level": 2,
+      "oneLiner": "SFT 用示范教它听话，RLHF 用人类偏好打分教它说话得体",
+      "analogy": "SFT=老师照标准答案演示一遍；RLHF=你给它的回答打分，它学着更合你心意。",
+      "detail": "SFT 监督微调 → RLHF 人类反馈强化学习（也有更省事的 DPO 等做法）。",
+      "why": "这是「基座模型」变成「聊天助手」的关键两步。",
+      "example": "同一个基座，经过 RLHF 后回答更礼貌、更安全。",
+      "related": [
+        "pre-training",
+        "rlvr"
+      ]
+    },
+    {
+      "id": "rlvr",
+      "term": "RLVR（可验证奖励强化学习）",
+      "area": "llm",
+      "level": 3,
+      "oneLiner": "用「答案对不对」当奖励，训练会推理的模型",
+      "analogy": "数学题有标准答案——做对了才给糖，模型就自己学会打草稿验算。",
+      "detail": "推理模型的核心配方：在数学、代码等可自动判对错的任务上强化学习。",
+      "why": "理解「为什么现在的模型都会先想一想」。",
+      "example": "解数学题 → 自动校验答案 → 对错作为奖励 → 学会一步步推理。",
+      "related": [
+        "rlhf"
+      ]
+    },
+    {
+      "id": "quantization",
+      "term": "量化（Quantization）",
+      "area": "llm",
+      "level": 2,
+      "oneLiner": "把模型参数从高精度压成低精度，省显存更快，略微掉点智商",
+      "analogy": "把高清照片压成 jpg——小了很多，肉眼看差不多。",
+      "detail": "常见 4-bit/8-bit；开源模型能在消费级显卡上跑，靠的就是它。",
+      "why": "想在本地跑模型时，第一个要看的词就是量化。",
+      "example": "一个 70B 模型 fp16 要 140GB 显存，4-bit 量化后约 40GB。",
+      "related": [
+        "open-weights",
+        "moe"
+      ]
+    },
+    {
+      "id": "prompt",
+      "term": "提示词（Prompt）",
+      "area": "prompt",
+      "level": 1,
+      "oneLiner": "你给模型的那段话——任务、背景、要求",
+      "analogy": "给新来的实习生派活：说清目标、材料、格式，他就能干好。",
+      "detail": "好提示词 = 角色/目标 + 背景材料 + 约束 + 输出格式。",
+      "why": "同一个模型，会问的人效果好 10 倍。",
+      "example": "「把这段话总结成 3 条要点，每条不超过 20 字」比「总结一下」强。",
+      "related": [
+        "few-shot",
+        "cot",
+        "system-prompt"
+      ]
+    },
+    {
+      "id": "system-prompt",
+      "term": "系统提示词（System Prompt）",
+      "area": "prompt",
+      "level": 2,
+      "oneLiner": "给模型的「岗位说明」，管住它的身份和底线",
+      "analogy": "公司给员工的岗位职责，而不是今天这一单活。",
+      "detail": "常用来设定角色、语气、禁止事项；和用户消息分开传。",
+      "why": "做自己的助手/机器人时，先写清系统提示词。",
+      "example": "「你是严谨的中文技术编辑，只依据给定材料回答」。",
+      "related": [
+        "prompt"
+      ]
+    },
+    {
+      "id": "few-shot",
+      "term": "少样本示例（Few-shot）",
+      "area": "prompt",
+      "level": 2,
+      "oneLiner": "在问题前给 2~3 个「输入→输出」范例，它就照着学",
+      "analogy": "教新同事：别解释了，你看我做的这三个样例。",
+      "detail": "示例要典型、格式一致；示例质量比数量更重要。",
+      "why": "想要固定格式的输出，给例子通常比描述规则更有效。",
+      "example": "给两条「商品评论→情绪标签」的例子，第三条它就会照做。",
+      "related": [
+        "prompt",
+        "structured-output"
+      ]
+    },
+    {
+      "id": "cot",
+      "term": "思维链（Chain-of-Thought）",
+      "area": "prompt",
+      "level": 2,
+      "oneLiner": "让它「一步一步想」，再给答案，准确率常更高",
+      "analogy": "解应用题要先写过程，不能直接报答案。",
+      "detail": "「请一步步推理」；现代推理模型已内建这种能力，不用再手动劝。",
+      "why": "复杂题别只要答案，要过程——也更方便你检查它错在哪。",
+      "example": "「先列出已知条件，再计算，最后检查」。",
+      "related": [
+        "prompt",
+        "rlvr"
+      ]
+    },
+    {
+      "id": "rag",
+      "term": "RAG（检索增强生成）",
+      "area": "prompt",
+      "level": 2,
+      "oneLiner": "先从资料库里查相关片段，再让模型基于材料回答",
+      "analogy": "开卷考试：先翻到那几页，再作答——而不是凭记忆。",
+      "detail": "流程：切块 → 向量化 → 检索 top-k → 拼进提示词 → 生成；能减少幻觉、能给出处。",
+      "why": "想让 AI 回答「你们公司文档」里的问题，靠的就是它。",
+      "example": "把 100 篇新闻塞进向量库，问「今天 AI 圈有啥大事」→ 先捞 5 篇再答。",
+      "related": [
+        "embedding",
+        "hallucination",
+        "context-window"
+      ]
+    },
+    {
+      "id": "function-calling",
+      "term": "工具调用（Function Calling）",
+      "area": "prompt",
+      "level": 2,
+      "oneLiner": "让模型不只说话，还能「伸手」去查天气、搜网页、跑代码",
+      "analogy": "给员工一部电话：需要查资料时他自己打过去，而不是凭印象说。",
+      "detail": "把工具的消息格式告诉模型 → 模型输出「调哪个工具、什么参数」→ 程序执行 → 结果再喂回去。",
+      "why": "这是「聊天机器人」变成「能干事」的分水岭。",
+      "example": "问「明天珠海天气」→ 模型不猜，调天气 API 再回答。",
+      "related": [
+        "mcp",
+        "agent"
+      ]
+    },
+    {
+      "id": "structured-output",
+      "term": "结构化输出（JSON）",
+      "area": "prompt",
+      "level": 2,
+      "oneLiner": "要求模型按固定格式（如 JSON）交卷，方便程序直接使用",
+      "analogy": "别写作文，按表格填空。",
+      "detail": "用「只输出 JSON、字段如下」或 API 的 JSON 模式/Schema。",
+      "why": "自动化流程里，机器需要的是字段，不是散文。",
+      "example": "「输出 {\"topic\":\"…\",\"importance\":1-5}」。",
+      "related": [
+        "function-calling",
+        "few-shot"
+      ]
+    },
+    {
+      "id": "agent",
+      "term": "智能体（Agent）",
+      "area": "agent",
+      "level": 2,
+      "oneLiner": "能自己定计划、用工具、看结果、再调整的 AI",
+      "analogy": "不是只会答题的考生，而是能自己跑图书馆、写报告、交作业的实习生。",
+      "detail": "三要素：大脑（模型）+ 工具（搜索/代码/浏览器）+ 循环（边做边改）。",
+      "why": "2026 年最热的方向——从「答得好」走向「做得好」。",
+      "example": "「帮我查三家公司财报做对比」→ 自己搜→读→算→写报告。",
+      "related": [
+        "agent-loop",
+        "function-calling"
+      ]
+    },
+    {
+      "id": "agent-loop",
+      "term": "智能体循环（Agent Loop）",
+      "area": "agent",
+      "level": 2,
+      "oneLiner": "想 → 做 → 看结果 → 再想，直到任务完成",
+      "analogy": "写作业时的草稿纸：写一步、擦一步、改一步。",
+      "detail": "每一步模型输出「思考 / 工具调用 / 最终回答」；工具结果回灌给模型。",
+      "why": "理解它就知道 Agent 为什么慢、为什么贵、为什么会卡住。",
+      "example": "调用搜索 → 拿到网页 → 判断信息不够 → 再搜一次。",
+      "related": [
+        "agent",
+        "function-calling"
+      ]
+    },
+    {
+      "id": "mcp",
+      "term": "MCP（模型上下文协议）",
+      "area": "agent",
+      "level": 2,
+      "oneLiner": "给模型接工具的「通用插口」，像 USB-C",
+      "analogy": "一次做好插座，任何电器插上就能用。",
+      "detail": "开源协议；工具/数据源做成 MCP Server，客户端（如 DSH、Claude 等）接上即用。",
+      "why": "你不用为每个模型单独造轮子，工具写一遍处处可用。",
+      "example": "一个「查数据库」的 MCP Server，DSH 和别的客户端都能连。",
+      "related": [
+        "function-calling",
+        "agent"
+      ]
+    },
+    {
+      "id": "multi-agent",
+      "term": "多智能体（Multi-Agent）",
+      "area": "agent",
+      "level": 3,
+      "oneLiner": "让几个各有所长的 AI 分工协作：一个写、一个审、一个改",
+      "analogy": "一个项目组：产品、开发、测试各司其职。",
+      "detail": "常见模式：主控 + 子代理、批评者/审稿人、并行分工；也能避免一个模型「自己检查自己」。",
+      "why": "更好的一致性来自「换个角度再看一遍」。",
+      "example": "DeepSeek 写代码 → Codex 审 → Gemini 复核。",
+      "related": [
+        "agent"
+      ]
+    },
+    {
+      "id": "memory",
+      "term": "记忆（Memory）",
+      "area": "agent",
+      "level": 2,
+      "oneLiner": "模型本来不记事；记忆是外部系统帮它「记住」",
+      "analogy": "金鱼只有七秒记忆，你在它旁边放个笔记本。",
+      "detail": "短期=当前上下文窗口；长期=把对话/资料存数据库，需要时检索回来（RAG）。",
+      "why": "想让 AI 记住你的偏好，就得自己存。",
+      "example": "把「你喜欢简洁回答」写进长期记忆，下次自动带上。",
+      "related": [
+        "context-window",
+        "rag"
+      ]
+    },
+    {
+      "id": "coding-agent",
+      "term": "编程智能体（Coding Agent）",
+      "area": "agent",
+      "level": 2,
+      "oneLiner": "能读写代码、跑命令、看报错自己修的 AI",
+      "analogy": "一个会自己动手的实习生：给需求、它改代码、你验收。",
+      "detail": "常见工具有 Claude Code、Codex、Cursor 等；核心是文件读写 + 终端执行 + 循环修复。",
+      "why": "现在最成熟的生产力场景之一。",
+      "example": "「修一下这个 bug」→ 读代码→改→跑测试→提交。",
+      "related": [
+        "agent",
+        "function-calling"
+      ]
+    },
+    {
+      "id": "alignment",
+      "term": "对齐（Alignment）",
+      "area": "safety",
+      "level": 2,
+      "oneLiner": "让 AI 的目标和行为符合人的意图与价值",
+      "analogy": "给新员工定规矩：别光效率高，方向得对。",
+      "detail": "包括有用、诚实、无害；RLHF 是其常用手段之一。",
+      "why": "能力越强，方向越重要。",
+      "example": "「帮我写简历」它不会顺手编造你没做过的经历。",
+      "related": [
+        "rlhf",
+        "guardrails"
+      ]
+    },
+    {
+      "id": "guardrails",
+      "term": "护栏（Guardrails）",
+      "area": "safety",
+      "level": 2,
+      "oneLiner": "在 AI 之前/之后设检查，拦掉危险、越权或跑偏的输出",
+      "analogy": "机场安检：登机前过一遍闸。",
+      "detail": "输入过滤、权限控制、白名单、输出审核、人类确认（human-in-the-loop）。",
+      "why": "让 Agent 自动执行操作（发邮件、改文件）前，先给它装护栏。",
+      "example": "Agent 想删文件 → 需要你点确认才执行。",
+      "related": [
+        "alignment",
+        "privacy"
+      ]
+    },
+    {
+      "id": "privacy",
+      "term": "隐私（Privacy）",
+      "area": "safety",
+      "level": 1,
+      "oneLiner": "别把个人数据随手喂给不信任的模型/网站",
+      "analogy": "把身份证复印件交给陌生人之前，先想清楚。",
+      "detail": "核对服务的数据政策；本地模型（开放权重）是选项之一；密钥别写进代码。",
+      "why": "你的账号、聊天、地址都可能被记录。",
+      "example": "用 API key 只放自己的环境变量/Secrets，不贴进公开 issue。",
+      "related": [
+        "open-weights"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "term": "评测（Eval / Benchmark）",
+      "area": "safety",
+      "level": 2,
+      "oneLiner": "用统一考卷比较模型，也检验自己的 AI 产品",
+      "analogy": "月考成绩单——考得好不好要看卷子出的是哪科。",
+      "detail": "基准如 ARC-AGI、SWE-bench、LiveBench、AA 指数、LMArena 盲评；注意「刷榜」与数据污染。",
+      "why": "看榜要多个来源交叉看，别信单一榜。",
+      "example": "AI 工具里的「模型实验室」就是在帮你做交叉比对。",
+      "related": [
+        "hallucination"
+      ]
+    },
+    {
+      "id": "bias",
+      "term": "偏见（Bias）",
+      "area": "safety",
+      "level": 2,
+      "oneLiner": "训练数据里的人类偏见会被模型学去并放大",
+      "analogy": "孩子学的是大人说话的样子。",
+      "detail": "可能表现为刻板印象、覆盖不均、对某些语言/文化不擅长。",
+      "why": "做产品或写提示词时，要留意样本是否公正。",
+      "example": "招聘筛选模型如果学的是「历史录取数据」，可能复制旧偏见。",
+      "related": [
+        "alignment"
+      ]
+    },
+    {
+      "id": "open-weights",
+      "term": "开放权重（Open Weights）",
+      "area": "safety",
+      "level": 1,
+      "oneLiner": "模型的权重可以下载，自己部署、改、跑",
+      "analogy": "能拿回家的菜谱，想怎么改就怎么改（对比只能去饭店点菜）。",
+      "detail": "≠ 开源（还涉及数据/代码/许可证）；可本地跑=隐私可控、成本可控；也有许可限制。",
+      "why": "想省钱/保隐私/离线用，就多关注开放权重模型。",
+      "example": "Qwen、DeepSeek、Llama 系列都有开放权重版本。",
+      "related": [
+        "quantization",
+        "privacy"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "starter",
+      "name": "入门 · 0 基础",
+      "weeks": 2,
+      "audience": "完全没接触过 AI，想搞清楚它是什么",
+      "goal": "能讲清大模型怎么读文字、怎么回答；会写一个稳定好用的提示词。",
+      "stages": [
+        {
+          "name": "第一周 · 搞懂术语",
+          "goal": "能说清模型怎么读文字、怎么算",
+          "concepts": [
+            "token",
+            "context-window",
+            "transformer",
+            "training-inference"
+          ],
+          "task": "用「问 AI」让它用大白话解释 Transformer，然后自己复述一遍"
+        },
+        {
+          "name": "第二周 · 学会提问",
+          "goal": "写出一个稳定好用的提示词",
+          "concepts": [
+            "prompt",
+            "few-shot",
+            "cot",
+            "hallucination"
+          ],
+          "task": "写一个属于你的提示词模板（角色+目标+格式）并保存"
+        }
+      ]
+    },
+    {
+      "id": "builder",
+      "name": "进阶 · 用 AI 做事",
+      "weeks": 3,
+      "audience": "日常已经在用对话 AI 的人",
+      "goal": "让回答更可靠、会接工具、懂选型省钱。",
+      "stages": [
+        {
+          "name": "第一周 · 让它可靠",
+          "goal": "知道怎么减少胡说、给出处",
+          "concepts": [
+            "structured-output",
+            "rag",
+            "evaluation"
+          ],
+          "task": "给一个常问的问题做「先查资料（RAG）再回答」的小流程"
+        },
+        {
+          "name": "第二周 · 接工具",
+          "goal": "理解 function calling 和 Agent 循环",
+          "concepts": [
+            "function-calling",
+            "mcp",
+            "agent-loop"
+          ],
+          "task": "用 DSH 的 MCP 或插件，把一个小任务自动化"
+        },
+        {
+          "name": "第三周 · 省钱与速度",
+          "goal": "懂模型选型",
+          "concepts": [
+            "quantization",
+            "open-weights",
+            "memory"
+          ],
+          "task": "对比一个开放权重模型的量化版和云端 API 的价格/速度"
+        }
+      ]
+    },
+    {
+      "id": "maker",
+      "name": "实战 · 搭个小项目",
+      "weeks": 4,
+      "audience": "想动手做一个自己的 AI 应用",
+      "goal": "从点子到上线：选型、搭原型、装护栏。",
+      "stages": [
+        {
+          "name": "第一周 · 选型",
+          "goal": "选对模型和方案",
+          "concepts": [
+            "evaluation",
+            "open-weights",
+            "moe"
+          ],
+          "task": "为你的点子写 1 页选型：预算、模型、部署方式"
+        },
+        {
+          "name": "第二周 · 搭原型",
+          "goal": "跑通一个最小闭环",
+          "concepts": [
+            "agent",
+            "coding-agent",
+            "rag"
+          ],
+          "task": "让编程智能体帮你搭一个能问答的小工具"
+        },
+        {
+          "name": "第三周 · 安全上线",
+          "goal": "装上护栏",
+          "concepts": [
+            "guardrails",
+            "privacy",
+            "alignment"
+          ],
+          "task": "列出你的应用可能出错的 3 个地方并加检查"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "吴恩达《AI for Everyone》",
+      "url": "https://www.coursera.org/learn/ai-for-everyone",
+      "type": "课程",
+      "level": "入门",
+      "free": true,
+      "lang": "中文字幕",
+      "duration": "约 6 小时",
+      "note": "面向所有人的 AI 通识课：AI 是什么、能做什么、不能做什么。"
+    },
+    {
+      "name": "吴恩达《ChatGPT Prompt Engineering for Developers》",
+      "url": "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/",
+      "type": "课程",
+      "level": "入门",
+      "free": true,
+      "lang": "英文",
+      "duration": "约 1.5 小时",
+      "note": "提示词四原则 + 迭代开发，普通人和程序员都能看。"
+    },
+    {
+      "name": "DeepLearning.AI 短课列表",
+      "url": "https://www.deeplearning.ai/short-courses/",
+      "type": "课程",
+      "level": "入门",
+      "free": true,
+      "lang": "英文",
+      "duration": "按需",
+      "note": "每门 1~2 小时的专题课：RAG、Agent、评测等。"
+    },
+    {
+      "name": "3Blue1Brown《神经网络》系列",
+      "url": "https://www.3blue1brown.com/topics/neural-networks",
+      "type": "视频",
+      "level": "入门",
+      "free": true,
+      "lang": "中文字幕",
+      "duration": "约 1 小时",
+      "note": "用动画讲清神经网络和 Transformer 的直觉。"
+    },
+    {
+      "name": "《动手学深度学习》",
+      "url": "https://zh.d2l.ai/",
+      "type": "课程/书",
+      "level": "进阶",
+      "free": true,
+      "lang": "中文",
+      "duration": "长期",
+      "note": "李沐等：从线性回归一路做到 Transformer。"
+    },
+    {
+      "name": "李宏毅《生成式 AI 导论》",
+      "url": "https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php",
+      "type": "课程",
+      "level": "入门",
+      "free": true,
+      "lang": "中文",
+      "duration": "一学期",
+      "note": "台大公开课，中文里最清楚的大模型入门之一。"
+    },
+    {
+      "name": "fast.ai《Practical Deep Learning for Coders》",
+      "url": "https://course.fast.ai/",
+      "type": "课程",
+      "level": "进阶",
+      "free": true,
+      "lang": "英文",
+      "duration": "约 8 周",
+      "note": "自顶向下、边写代码边学。"
+    },
+    {
+      "name": "HuggingFace LLM Course",
+      "url": "https://huggingface.co/learn/llm-course",
+      "type": "课程",
+      "level": "进阶",
+      "free": true,
+      "lang": "英文",
+      "duration": "按需",
+      "note": "大模型从 tokenizer 到微调、部署的实践课。"
+    },
+    {
+      "name": "HuggingFace Agents Course",
+      "url": "https://huggingface.co/learn/agents-course",
+      "type": "课程",
+      "level": "进阶",
+      "free": true,
+      "lang": "英文",
+      "duration": "按需",
+      "note": "从零理解并亲手搭一个 Agent。"
+    },
+    {
+      "name": "Kaggle Learn",
+      "url": "https://www.kaggle.com/learn",
+      "type": "课程",
+      "level": "入门",
+      "free": true,
+      "lang": "英文",
+      "duration": "短",
+      "note": "免费短课合集，带练习环境。"
+    },
+    {
+      "name": "MIT 6.S191 Introduction to Deep Learning",
+      "url": "https://introtodeeplearning.com/",
+      "type": "课程",
+      "level": "入门",
+      "free": true,
+      "lang": "英文",
+      "duration": "约 10 小时",
+      "note": "MIT 经典深度学习入门课，有 LLM/生成模型专题。"
+    },
+    {
+      "name": "Karpathy《Zero to Hero》",
+      "url": "https://karpathy.ai/zero-to-hero.html",
+      "type": "视频",
+      "level": "进阶",
+      "free": true,
+      "lang": "英文",
+      "duration": "约 12 小时",
+      "note": "从零手写神经网络到 GPT，最推荐的「理解底层」路线。"
+    },
+    {
+      "name": "Anthropic Prompt Engineering 文档",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+      "type": "文档",
+      "level": "入门",
+      "free": true,
+      "lang": "英文",
+      "duration": "1 小时",
+      "note": "官方系统提示词写法与技巧。"
+    },
+    {
+      "name": "OpenAI Prompt Engineering 指南",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+      "type": "文档",
+      "level": "入门",
+      "free": true,
+      "lang": "英文",
+      "duration": "1 小时",
+      "note": "官方提示词最佳实践。"
+    },
+    {
+      "name": "Google Gemini Prompting 指南",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+      "type": "文档",
+      "level": "入门",
+      "free": true,
+      "lang": "英文",
+      "duration": "1 小时",
+      "note": "Google 的提示词策略与例子。"
+    },
+    {
+      "name": "《Attention Is All You Need》",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "type": "论文",
+      "level": "进阶",
+      "free": true,
+      "lang": "英文",
+      "duration": "1 小时",
+      "note": "Transformer 的原始论文，可以只读摘要+图 1。"
+    },
+    {
+      "name": "The Illustrated Transformer",
+      "url": "https://jalammar.github.io/illustrated-transformer/",
+      "type": "文章",
+      "level": "入门",
+      "free": true,
+      "lang": "英文",
+      "duration": "1 小时",
+      "note": "图解 Transformer，比论文好懂十倍。"
+    },
+    {
+      "name": "Lilian Weng《LLM Powered Autonomous Agents》",
+      "url": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+      "type": "文章",
+      "level": "进阶",
+      "free": true,
+      "lang": "英文",
+      "duration": "1 小时",
+      "note": "Agent 的经典综述：规划、记忆、工具。"
+    },
+    {
+      "name": "Anthropic《Building Effective Agents》",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "type": "文章",
+      "level": "进阶",
+      "free": true,
+      "lang": "英文",
+      "duration": "30 分钟",
+      "note": "讲清 Agent 的真实设计模式（何时该用工作流）。"
+    },
+    {
+      "name": "MCP 官方文档",
+      "url": "https://modelcontextprotocol.io/",
+      "type": "文档",
+      "level": "进阶",
+      "free": true,
+      "lang": "英文",
+      "duration": "1 小时",
+      "note": "模型上下文协议：给模型接工具的通用标准。"
+    },
+    {
+      "name": "OpenAI Function Calling 指南",
+      "url": "https://platform.openai.com/docs/guides/function-calling",
+      "type": "文档",
+      "level": "进阶",
+      "free": true,
+      "lang": "英文",
+      "duration": "30 分钟",
+      "note": "工具调用的官方说明与例子。"
+    },
+    {
+      "name": "Claude Code 文档",
+      "url": "https://docs.anthropic.com/en/docs/claude-code/overview",
+      "type": "文档",
+      "level": "进阶",
+      "free": true,
+      "lang": "英文",
+      "duration": "30 分钟",
+      "note": "编程智能体的典型产品与用法。"
+    },
+    {
+      "name": "Aider 文档",
+      "url": "https://aider.chat/docs/",
+      "type": "文档",
+      "level": "进阶",
+      "free": true,
+      "lang": "英文",
+      "duration": "30 分钟",
+      "note": "开源终端编程助手，有公开评测榜可看模型能力。"
+    },
+    {
+      "name": "AISafety.info",
+      "url": "https://aisafety.info/",
+      "type": "文章",
+      "level": "入门",
+      "free": true,
+      "lang": "英文",
+      "duration": "按需",
+      "note": "AI 安全与对齐的问答百科。"
+    },
+    {
+      "name": "《ReAct》论文",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "type": "论文",
+      "level": "进阶",
+      "free": true,
+      "lang": "英文",
+      "duration": "1 小时",
+      "note": "推理+行动（Agent 循环）的经典论文。"
+    },
+    {
+      "name": "《InstructGPT》论文",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "type": "论文",
+      "level": "进阶",
+      "free": true,
+      "lang": "英文",
+      "duration": "1 小时",
+      "note": "RLHF 对齐方法的奠基论文。"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "q": "中文里大约 1 个字约等于多少个 token？",
+      "options": [
+        "0.1 个",
+        "1~2 个",
+        "10 个",
+        "100 个"
+      ],
+      "answer": 1,
+      "explain": "中文大约 1 字≈1~2 token，所以上下文长度和价格都按 token 算。",
+      "area": "basics"
+    },
+    {
+      "id": "q2",
+      "q": "模型的「上下文窗口」指的是什么？",
+      "options": [
+        "模型训练用的数据量",
+        "一次对话能处理的 token 上限",
+        "模型的参数数量",
+        "模型的回答速度"
+      ],
+      "answer": 1,
+      "explain": "上下文窗口=一次能吃的输入+输出 token 上限，大了才装得下长文档。",
+      "area": "basics"
+    },
+    {
+      "id": "q3",
+      "q": "下面哪个最接近「向量嵌入（Embedding）」？",
+      "options": [
+        "把文字压缩成 zip",
+        "把文字变成一串数字，按语义排坐标",
+        "把文字翻译成别的语言",
+        "把文字加密"
+      ],
+      "answer": 1,
+      "explain": "Embedding 把语义映射为向量，意思近的向量距离近，是 RAG/语义搜索的基础。",
+      "area": "basics"
+    },
+    {
+      "id": "q4",
+      "q": "「训练」和「推理」的区别，正确的是？",
+      "options": [
+        "训练是回答问题，推理是学习",
+        "两者是同一件事",
+        "训练是学习阶段（改参数），推理是用模型回答（不改参数）",
+        "推理比训练贵得多"
+      ],
+      "answer": 2,
+      "explain": "训练极贵（改参数），日常你用的是推理（不改参数）。",
+      "area": "basics"
+    },
+    {
+      "id": "q5",
+      "q": "Transformer 里「注意力机制」主要解决什么问题？",
+      "options": [
+        "加快下载速度",
+        "让模型在处理一个词时重点看上下文里相关的词",
+        "把模型压缩变小",
+        "给模型加记忆"
+      ],
+      "answer": 1,
+      "explain": "注意力给上下文每个位置打分，决定该关注谁。",
+      "area": "llm"
+    },
+    {
+      "id": "q6",
+      "q": "「MoE（混合专家）」的核心思路是？",
+      "options": [
+        "每次让所有专家一起算",
+        "每次只激活一小部分专家，省算力",
+        "只训练一个专家",
+        "把模型删掉一部分"
+      ],
+      "answer": 1,
+      "explain": "MoE 总参数大但每次只激活一部分，所以又大又不算太慢。",
+      "area": "llm"
+    },
+    {
+      "id": "q7",
+      "q": "把 70B 模型从 16 位压到 4 位，靠的是？",
+      "options": [
+        "量化（Quantization）",
+        "蒸馏",
+        "微调",
+        "预训练"
+      ],
+      "answer": 0,
+      "explain": "量化降低参数精度省显存；4-bit 约只有 16-bit 的四分之一大小。",
+      "area": "llm"
+    },
+    {
+      "id": "q8",
+      "q": "RLHF 在训练里起什么作用？",
+      "options": [
+        "让模型背更多单词",
+        "用人类偏好打分，教模型回答得更合人意",
+        "压缩模型体积",
+        "把模型变成数据库"
+      ],
+      "answer": 1,
+      "explain": "SFT 教它听话，RLHF 用人的偏好让回答更得体、更安全。",
+      "area": "llm"
+    },
+    {
+      "id": "q9",
+      "q": "想让模型稳定输出固定格式（比如 JSON），最有效的做法通常是？",
+      "options": [
+        "大声说三遍",
+        "给一个输出示例或 JSON Schema",
+        "把问题重复提问",
+        "换个更贵的模型"
+      ],
+      "answer": 1,
+      "explain": "结构化输出（示例/JSON 模式/Schema）能把格式钉死。",
+      "area": "prompt"
+    },
+    {
+      "id": "q10",
+      "q": "「思维链（CoT）」的做法是？",
+      "options": [
+        "让它只给最终答案",
+        "让它一步一步推理，再给结论",
+        "让它用诗回答",
+        "让它联网搜索"
+      ],
+      "answer": 1,
+      "explain": "让它一步步想能提升复杂推理准确率，也方便你检查它错在哪。",
+      "area": "prompt"
+    },
+    {
+      "id": "q11",
+      "q": "RAG（检索增强生成）的流程，正确的是？",
+      "options": [
+        "先让模型编一个答案再找资料",
+        "先从资料库检索相关片段，再让模型基于材料回答",
+        "把整个资料库塞进训练数据",
+        "只用关键词搜索，不用模型"
+      ],
+      "answer": 1,
+      "explain": "RAG=检索+生成，能减少幻觉、给出处。",
+      "area": "prompt"
+    },
+    {
+      "id": "q12",
+      "q": "「系统提示词（System Prompt）」一般是用来做什么的？",
+      "options": [
+        "给模型定角色、语气、底线",
+        "当作用户的问题",
+        "用来压缩模型",
+        "用于计费"
+      ],
+      "answer": 0,
+      "explain": "系统提示词是给模型的「岗位说明」。",
+      "area": "prompt"
+    },
+    {
+      "id": "q13",
+      "q": "「智能体（Agent）」的关键特征是？",
+      "options": [
+        "只会聊天",
+        "能自己规划、调用工具、根据结果调整",
+        "只能回答一次",
+        "不会出错"
+      ],
+      "answer": 1,
+      "explain": "Agent=模型+工具+循环：自己走一步看一步。",
+      "area": "agent"
+    },
+    {
+      "id": "q14",
+      "q": "MCP 是什么？",
+      "options": [
+        "一种新的 AI 模型",
+        "给模型接工具的通用协议（像 USB-C）",
+        "一种加密算法",
+        "一家公司"
+      ],
+      "answer": 1,
+      "explain": "Model Context Protocol：把工具做成服务端，任何兼容客户端都能接。",
+      "area": "agent"
+    },
+    {
+      "id": "q15",
+      "q": "Function Calling 通常怎么工作？",
+      "options": [
+        "模型直接联网下载文件",
+        "模型输出「调用哪个工具+参数」，程序执行后把结果喂回去",
+        "用户手动复制粘贴",
+        "模型不参与"
+      ],
+      "answer": 1,
+      "explain": "模型只决定调什么，真正执行的是你的程序。",
+      "area": "agent"
+    },
+    {
+      "id": "q16",
+      "q": "想让 AI「记住」你的长期偏好，通常需要？",
+      "options": [
+        "每次多打几遍",
+        "外部记忆机制（存下来，用时检索）",
+        "换个更贵的模型",
+        "把上下文调小"
+      ],
+      "answer": 1,
+      "explain": "模型本身不记事，长期记忆要靠外部存储+检索。",
+      "area": "agent"
+    },
+    {
+      "id": "q17",
+      "q": "「对齐（Alignment）」的目标是？",
+      "options": [
+        "让模型回答更快",
+        "让模型的目标和行为符合人的意图与价值",
+        "让模型变得更便宜",
+        "让模型记住更多"
+      ],
+      "answer": 1,
+      "explain": "让 AI 有用、诚实、无害，方向正确。",
+      "area": "safety"
+    },
+    {
+      "id": "q18",
+      "q": "给自动执行任务（如发邮件、改文件）的 Agent 加「护栏」，指的是？",
+      "options": [
+        "加速模型",
+        "在输入/输出/权限上加检查，必要时人工确认",
+        "让模型少说话",
+        "禁用互联网"
+      ],
+      "answer": 1,
+      "explain": "护栏=权限控制、白名单、审核、人工确认等。",
+      "area": "safety"
+    },
+    {
+      "id": "q19",
+      "q": "关于把个人隐私交给 AI 工具，下面哪个做法更稳妥？",
+      "options": [
+        "把密钥写进前端代码",
+        "用别人的账号登录",
+        "密钥放在自己的环境变量/Secrets，个人数据按需脱敏",
+        "把聊天记录都发到公开 issue"
+      ],
+      "answer": 2,
+      "explain": "密钥与隐私数据不要进公开仓库/日志；本地模型也是选项。",
+      "area": "safety"
+    },
+    {
+      "id": "q20",
+      "q": "看到一个模型在某个榜上第一，正确的读榜方式是？",
+      "options": [
+        "它一定全面最强",
+        "只信这一个榜",
+        "多个来源交叉看，并看榜单测什么/样本范围",
+        "谁第一谁就是真的"
+      ],
+      "answer": 2,
+      "explain": "榜单有口径和样本差异，要交叉比对。",
+      "area": "safety"
+    }
+  ]
+}

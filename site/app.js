@@ -9,13 +9,15 @@ import { renderSteam } from './steam.js?v=17';
 import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=17';
 import { initStudio } from './appearance.js?v=17';
 import { initAssistant } from './assistant.js?v=17';
+import { renderLearn, initLearn } from './learn.js?v=18';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
-const sections = [['digest','今日解读'],['pulse','信息差'],['news','新闻'],['hot','热搜'],['daily','榜单'],['airank','AI 榜'],['github','发现'],['desk','我的']];
+const sections = [['digest','今日解读'],['pulse','信息差'],['news','新闻'],['hot','热搜'],['daily','榜单'],['airank','AI 榜'],['learn','学习'],['github','发现'],['desk','我的']];
 const boards = {daily:'日榜',weekly:'周榜',monthly:'月榜',threads:'事件脉络'};
 const tools = {github:'GitHub 项目',plugins:'DSH 插件',airank:'AI 模型',weather:'天气',steam:'游戏'};
 const renderers = {
+  learn:renderLearn,
   models:renderModelLab,...Object.fromEntries(Object.keys(deskViews).map(k=>[k,()=>reader.page()])),
   digest:renderBrief, daily:renderBrief, weekly:renderBrief, monthly:renderBrief, threads:renderBrief,
   news:renderNews, weather:renderWeather, hot:renderHot, plugins:renderDiscover, github:renderDiscover, airank:renderDiscover, steam:renderSteam
@@ -222,7 +224,7 @@ function route() {
   if(page==='news'&&param&&param.length<=600){
     try{state.newsSource=decodeURIComponent(param).trim().slice(0,100)}catch{/* 无效来源链接回到全部 */}
   }
-  search.placeholder=({models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型'})[state.view] || '搜索当前板块';
+  search.placeholder=({learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型'})[state.view] || '搜索当前板块';
   closeSearch();
   window.scrollTo(0,0);
   show();
@@ -396,6 +398,7 @@ if ('serviceWorker' in navigator && location.protocol!=='file:') navigator.servi
 const reader=createReader({main,state,notify,render});
 state.saved=reader.has;
 initModelLab({main,state,render,notify});
+initLearn({main,state,render,notify});
 initStudio({state,render,theme,notify});
 configureRefresh();
 route();
