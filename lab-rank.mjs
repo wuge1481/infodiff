@@ -19,9 +19,19 @@ function validDate(value) {
 }
 
 async function load(read, url, maxBytes, accept = 'text/html') {
-  const text = await read(url, { timeoutMs: 15000, maxBytes, headers: { Accept: accept } });
-  requireData(typeof text === 'string' && text.length && Buffer.byteLength(text) <= maxBytes);
-  return text;
+  // 数据源偶发 503(服务器繁忙)时短暂重试; 重试等待 1.5s / 3s, 仍失败再交给上层沿用旧榜。
+  let last;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const text = await read(url, { timeoutMs: 15000, maxBytes, headers: { Accept: accept } });
+      requireData(typeof text === 'string' && text.length && Buffer.byteLength(text) <= maxBytes);
+      return text;
+    } catch (e) {
+      last = e;
+      if (attempt < 2) await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+    }
+  }
+  throw last;
 }
 
 // Arena 官方将各分类一起发布。只取指定分类的 latest，避免将不同评测或日期拼成一个榜。
