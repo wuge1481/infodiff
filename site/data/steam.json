@@ -1,9 +1,31 @@
 {
-  "updatedAt": "2026-12-22T11:31:34.746Z",
+  "updatedAt": "2026-12-22T11:38:51.138Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
+      {
+        "topic": "Steam多款游戏限时特价",
+        "category": "折扣",
+        "overview": "Steam多款游戏开启特价，其中《双人成行》降价80%现价¥39.6，《Red Dead Redemption 2》降价75%现价¥69.75，《Stardew Valley》降价40%现价¥28.8。",
+        "sources": [
+          {
+            "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1426210/"
+          },
+          {
+            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/413150/"
+          },
+          {
+            "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1174180/"
+          }
+        ]
+      },
       {
         "topic": "《白色相簿2》视觉强化版公布",
         "category": "新品",
@@ -17,9 +39,9 @@
         ]
       },
       {
-        "topic": "《Destiny: Rising》宣布停运",
+        "topic": "《Destiny: Rising》将停运",
         "category": "动态",
-        "overview": "NetEase live-service title Destiny: Rising to \"cease operations\" in February 2027。",
+        "overview": "网易运营的《Destiny: Rising》将于2027年2月停止运营。",
         "sources": [
           {
             "title": "NetEase live-service title Destiny: Rising to \"cease operations\" in February 2027",
@@ -31,7 +53,7 @@
       {
         "topic": "深圳AI公司获3000万元融资",
         "category": "动态",
-        "overview": "一家深圳AI公司获3000万元融资，要把体感游戏做成学习机。",
+        "overview": "一家深圳AI公司获得3000万元融资，计划将体感游戏做成学习机。",
         "sources": [
           {
             "title": "获3000万元融资，这家深圳AI公司要把体感游戏做成学习机 - 多知网",
@@ -41,83 +63,14 @@
         ]
       },
       {
-        "topic": "Steam多款游戏特价",
-        "category": "折扣",
-        "overview": "Steam特价包括《双人成行》降价80%现价¥39.6（原价¥198）、《博德之门3》降价35%现价¥174.2（原价¥268）、《Stardew Valley》降价40%现价¥28.8（原价¥48）、《Grand Theft Auto V 增强版》降价50%现价¥74.5（原价¥149）、《Sons Of The Forest》降价73%现价¥29.16（原价¥108）、《艾尔登法环》降价35%现价¥193.7（原价¥298）、《Ov",
+        "topic": "ChatGPT克隆独立游戏引发争议",
+        "category": "瓜",
+        "overview": "有人用ChatGPT在20分钟内克隆了一款独立开发者的游戏，并称想以此教训对方反AI。",
         "sources": [
           {
-            "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1426210/"
-          },
-          {
-            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1086940/"
-          },
-          {
-            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/413150/"
-          },
-          {
-            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam新品上架",
-        "category": "新品",
-        "overview": "Steam新品包括《JUST CLIMB, AI!》降价15%现价¥26.35（原价¥31）、《灰烬远征》降价10%现价¥25.2（原价¥28）、《Open Or Not》降价15%现价¥16.15（原价¥19）、《Code: Stella》现价¥13、《Driving Home for Christmas》现价¥19、《Idle Isle》降价20%现价¥10.4（原价¥13）。",
-        "sources": [
-          {
-            "title": "JUST CLIMB, AI! 降价 15% 现价 ¥26.35 原价 ¥31",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5588290/"
-          },
-          {
-            "title": "灰烬远征 降价 10% 现价 ¥25.2 原价 ¥28",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5659500/"
-          },
-          {
-            "title": "Open Or Not 降价 15% 现价 ¥16.15 原价 ¥19",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5678790/"
-          },
-          {
-            "title": "Code: Stella 现价 ¥13",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/3044780/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam即将推出游戏",
-        "category": "新品",
-        "overview": "Steam即将推出《Hit Snooze Demo》、《LOOT MULE》降价30%现价¥17.5（原价¥25）、《Keep the Corpsy Rollin' Demo》、《Snowband》、《Honel's Identification》、《La Revolution Simulator》。",
-        "sources": [
-          {
-            "title": "Hit Snooze Demo",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5405880/"
-          },
-          {
-            "title": "LOOT MULE 降价 30% 现价 ¥17.5 原价 ¥25",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5577780/"
-          },
-          {
-            "title": "Keep the Corpsy Rollin' Demo",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5803610/"
-          },
-          {
-            "title": "Snowband",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5686620/"
+            "title": "Person Who Used ChatGPT to Clone Indie Dev's Game in 20 Minutes Says He Wanted to Teach Him a Lesson for Being anti-AI",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.ign.com/articles/person-who-used-chatgpt-to-clone-indie-devs-game-in-20-minutes-says-he-wanted-to-teach-him-a-lesson-for-being-anti-ai"
           }
         ]
       }
@@ -135,16 +88,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
     },
     {
-      "name": "博德之门3",
-      "appid": 1086940,
-      "url": "https://store.steampowered.com/app/1086940/",
-      "discount": 35,
-      "price": 174.2,
-      "original": 268,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
-    },
-    {
       "name": "Stardew Valley",
       "appid": 413150,
       "url": "https://store.steampowered.com/app/413150/",
@@ -155,14 +98,14 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
     },
     {
-      "name": "Grand Theft Auto V 增强版",
-      "appid": 3240220,
-      "url": "https://store.steampowered.com/app/3240220/",
-      "discount": 50,
-      "price": 74.5,
-      "original": 149,
+      "name": "博德之门3",
+      "appid": 1086940,
+      "url": "https://store.steampowered.com/app/1086940/",
+      "discount": 35,
+      "price": 174.2,
+      "original": 268,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
     },
     {
       "name": "Sons Of The Forest",
@@ -173,6 +116,16 @@
       "original": 108,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
+    },
+    {
+      "name": "Grand Theft Auto V 增强版",
+      "appid": 3240220,
+      "url": "https://store.steampowered.com/app/3240220/",
+      "discount": 50,
+      "price": 74.5,
+      "original": 149,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
     },
     {
       "name": "艾尔登法环",
@@ -217,6 +170,36 @@
   ],
   "newReleases": [
     {
+      "name": "LOOT MULE",
+      "appid": 5577780,
+      "url": "https://store.steampowered.com/app/5577780/",
+      "discount": 30,
+      "price": 17.5,
+      "original": 25,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5577780/79991bb3affbf137ab79543c0be2041f87e07d74/capsule_616x353.jpg?t=1797937207"
+    },
+    {
+      "name": "Sea of Silence",
+      "appid": 4919750,
+      "url": "https://store.steampowered.com/app/4919750/",
+      "discount": null,
+      "price": 15,
+      "original": 15,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4919750/ca159fb06ca7e7e950642eada4300108a937ccac/capsule_616x353_schinese.jpg?t=1797935471"
+    },
+    {
+      "name": "天谴棋圣",
+      "appid": 5552700,
+      "url": "https://store.steampowered.com/app/5552700/",
+      "discount": 10,
+      "price": 16.2,
+      "original": 18,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5552700/980719866b163584e4124257541fa1c99167a82d/capsule_616x353_schinese.jpg?t=1797935292"
+    },
+    {
       "name": "JUST CLIMB, AI!",
       "appid": 5588290,
       "url": "https://store.steampowered.com/app/5588290/",
@@ -225,6 +208,16 @@
       "original": 31,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5588290/dd56155f1e6130c62eb0f48bc289beb9b8c3108b/capsule_616x353.jpg?t=1797933633"
+    },
+    {
+      "name": "鲸鲸社区",
+      "appid": 5595470,
+      "url": "https://store.steampowered.com/app/5595470/",
+      "discount": null,
+      "price": 28,
+      "original": 28,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5595470/5fe795c29381b413d8ebe810248e5a9b5233a5cb/capsule_616x353_schinese.jpg?t=1797930675"
     },
     {
       "name": "灰烬远征",
@@ -285,6 +278,26 @@
       "original": 25,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5695110/9091fe2b40523c7fb66e53cacce4c9e8670d8d81/capsule_616x353.jpg?t=1797927741"
+    },
+    {
+      "name": "Assign",
+      "appid": 5661840,
+      "url": "https://store.steampowered.com/app/5661840/",
+      "discount": 15,
+      "price": 12.75,
+      "original": 15,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5661840/fc73b30cdf449319f77d5f01e874417cd65bafda/capsule_616x353.jpg?t=1797927551"
+    },
+    {
+      "name": "懒人挂机修仙传",
+      "appid": 5802410,
+      "url": "https://store.steampowered.com/app/5802410/",
+      "discount": null,
+      "price": 10,
+      "original": 10,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5802410/aa3864a2b9c59ac46ecb1a952d098280dbc55ea6/capsule_616x353_schinese.jpg?t=1797927234"
     },
     {
       "name": "Nostalgia OS",
@@ -355,89 +368,9 @@
       "original": 42,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5676360/6d6544981b6adcf17f781014bd4cfce3f2eb84a7/capsule_616x353_schinese.jpg?t=1797915225"
-    },
-    {
-      "name": "重锁：救赎之链",
-      "appid": 5057880,
-      "url": "https://store.steampowered.com/app/5057880/",
-      "discount": null,
-      "price": 49,
-      "original": 49,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5057880/ea2b01f737ea1378bb06d1ae796e59f18d78793a/capsule_616x353.jpg?t=1797912016"
-    },
-    {
-      "name": "Dark Sanctum",
-      "appid": 5470330,
-      "url": "https://store.steampowered.com/app/5470330/",
-      "discount": null,
-      "price": 35,
-      "original": 35,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5470330/2e80da4ce1dde552a6c394772280aea9d59bc943/capsule_616x353.jpg?t=1797911169"
-    },
-    {
-      "name": "SCRAPFLUX",
-      "appid": 5538470,
-      "url": "https://store.steampowered.com/app/5538470/",
-      "discount": 10,
-      "price": 17.1,
-      "original": 19,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5538470/61b7d695d715bc3fc2c934fcad533f035cf03550/capsule_616x353.jpg?t=1797914466"
-    },
-    {
-      "name": "Mud and Blood",
-      "appid": 1391530,
-      "url": "https://store.steampowered.com/app/1391530/",
-      "discount": null,
-      "price": 43,
-      "original": 43,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1391530/3fa9a5b3c02142c88cfd3003c789bbcb4193d6ea/capsule_616x353.jpg?t=1797917170"
-    },
-    {
-      "name": "PRAGMATA: CUPNOODLES PACK",
-      "appid": 5547230,
-      "url": "https://store.steampowered.com/app/5547230/",
-      "discount": null,
-      "price": 0,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5547230/707972688ac4f98834c200ef1984438fdea0f476/capsule_616x353.jpg?t=1797908429"
-    },
-    {
-      "name": "单人卡牌狼人：私立爆狼学园",
-      "appid": 5633030,
-      "url": "https://store.steampowered.com/app/5633030/",
-      "discount": 20,
-      "price": 15.2,
-      "original": 19,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5633030/aa59fb0f8557304ee453532312513dbb8f51925f/capsule_616x353_schinese.jpg?t=1797937407"
     }
   ],
   "comingSoon": [
-    {
-      "name": "Hit Snooze Demo",
-      "appid": 5405880,
-      "url": "https://store.steampowered.com/app/5405880/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5405880/4063a78e4629952483f165d0116bd2823f2b36cc/capsule_616x353.jpg?t=1794845898"
-    },
-    {
-      "name": "LOOT MULE",
-      "appid": 5577780,
-      "url": "https://store.steampowered.com/app/5577780/",
-      "discount": 30,
-      "price": 17.5,
-      "original": 25,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5577780/79991bb3affbf137ab79543c0be2041f87e07d74/capsule_616x353.jpg?t=1797937207"
-    },
     {
       "name": "Keep the Corpsy Rollin' Demo",
       "appid": 5803610,
@@ -457,16 +390,6 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5686620/d7b7fef893333fb1ce878b3592a0ac9d3b7f2684/capsule_616x353.jpg?t=1797358292"
-    },
-    {
-      "name": "Honel's Identification",
-      "appid": 4604660,
-      "url": "https://store.steampowered.com/app/4604660/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4604660/f3b23ed461ec6e0909f638d395675cb4f30d55b2/capsule_616x353.jpg?t=1797927653"
     },
     {
       "name": "La Revolution Simulator",
@@ -489,6 +412,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5183520/56c091c52edde72d710cea8a2f3c75d085a41160/capsule_616x353.jpg?t=1796623234"
     },
     {
+      "name": "Honel's Identification",
+      "appid": 4604660,
+      "url": "https://store.steampowered.com/app/4604660/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4604660/f3b23ed461ec6e0909f638d395675cb4f30d55b2/capsule_616x353.jpg?t=1797927653"
+    },
+    {
       "name": "Los Fantasmas del Parque",
       "appid": 5412480,
       "url": "https://store.steampowered.com/app/5412480/",
@@ -497,6 +430,16 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5412480/6009f612909b4d2a02138ea6741b9501d8f4087e/capsule_616x353.jpg?t=1796143378"
+    },
+    {
+      "name": "涂鸦奇美拉",
+      "appid": 5676340,
+      "url": "https://store.steampowered.com/app/5676340/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5676340/f51497d54fb4c07485bea2303282f07a27a6504d/capsule_616x353_schinese.jpg?t=1797881487"
     },
     {
       "name": "Dungeon Town Life",
@@ -509,17 +452,27 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5059190/a259d8fb8d058935a3bb6e202a9ab5e1c4533b1b/capsule_616x353.jpg?t=1797325660"
     },
     {
-      "name": "涂鸦奇美拉",
-      "appid": 5676340,
-      "url": "https://store.steampowered.com/app/5676340/",
+      "name": "Prevent the Big Crunch",
+      "appid": 5681080,
+      "url": "https://store.steampowered.com/app/5681080/",
       "discount": null,
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5676340/f51497d54fb4c07485bea2303282f07a27a6504d/capsule_616x353_schinese.jpg?t=1797881487"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5681080/f6a4e4038afdb95dbf7ae2c3d91fec4d9f22c20e/capsule_616x353.jpg?t=1797538106"
+    },
+    {
+      "name": "王国英雄：餘音",
+      "appid": 5131800,
+      "url": "https://store.steampowered.com/app/5131800/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5131800/320a6d8d1d7530e2c60cc8b10c48d802adebf21b/capsule_616x353.jpg?t=1797861267"
     }
   ],
   "myGames": null,
-  "fp": "3f2f78e917911782",
+  "fp": "55a48df2fb8e1be6",
   "note": ""
 }
