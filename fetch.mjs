@@ -12,6 +12,7 @@ import {cnItems, cnPlatforms} from "./cn-rank.mjs";
 import { applyTranslation } from "./translation.mjs";
 import { labBoards } from "./lab-rank.mjs";
 import { mediaBoards } from "./media-rank.mjs";
+import { benchBoards } from "./bench-rank.mjs";
 import { AIRANK_VERSION, fetchModelRank, hasRankings, vendorMeta, exactModel } from "./model-rank.mjs";
 import { fetchSteam } from "./steam.mjs";
 import { assertPublicSite, safeError } from "./public-safety.mjs";
@@ -1190,6 +1191,7 @@ async function fetchDshPlugins(prev) {
 // ---------------- AI 模型榜 ----------------
 const labKeys = ['arenaText','arenaWebdev','valsIndex','valsFinance','valsLegal','valsScience','sweVerified','sweBash'];
 const mediaKeys = ['imageGen','imageEdit','multiImageEdit','textToVideo','imageToVideo','videoEdit','tts','musicGen'];
+const benchExtraKeys = ['arcPrize','usage'];
 const missingBoard = b => !b?.items?.length || b.stale;
 
 // ---------------- AI 榜标注: 实现架构 + 全球格局(DeepSeek 补回) ----------------
@@ -1293,7 +1295,7 @@ async function fetchAiRank(oldAi, retry = false) {
       return Object.fromEntries(Object.entries(saved).map(([k,b])=>[k,{...b,stale:true}]));
     }
   }
-  const extra = Promise.all([supplement(labKeys,labBoards),supplement(mediaKeys,mediaBoards)]);
+  const extra = Promise.all([supplement(labKeys,labBoards),supplement(mediaKeys,mediaBoards),supplement(benchExtraKeys,benchBoards)]);
   const out = await fetchModelRank({
     readJSON:fetchJSON, readText:fetchText, previous:oldAi, recover:priorLiveBench, retry,
     // 只保留模块提供的榜单名与回退状态，省略后缀中的第三方错误。
@@ -1534,7 +1536,7 @@ async function main() {
   const sameDay = oldAi?.schemaVersion === AIRANK_VERSION && oldAi.date === today && !oldAi.stale;
   const needsRetry = sameDay && (
     ["text","image","intelligence","benchlm","epoch","livebench"].some(k => !oldAi[k]?.items?.length || oldAi[k].stale)
-    || [...labKeys,...mediaKeys].some(k=>missingBoard(oldAi.boards?.[k]))
+    || [...labKeys,...mediaKeys,...benchExtraKeys,'fresh'].some(k=>missingBoard(oldAi.boards?.[k]))
     || ['arenaChinese','summaryConsistency','freeApi'].some(k=>missingBoard(oldAi.boards?.[k]))
     || Object.values(oldAi.boards || {}).some(board => board.stale)
     || (generator.enabled && (!(oldAi.landscape?.tiers?.length) || !oldAi.text?.items?.some(r => r.arch)))
