@@ -199,6 +199,33 @@ function routerBoards(json, lookup) {
     board.items = board.items.sort((a,b)=>a.rank-b.rank).slice(0,30);
     boards[key] = board;
   }
+
+  // 新模型: 近 30 天上架(按 OpenRouter created 字段), 不编造名次; 无指数/票数的也列出。
+  const cutoff = Date.now() / 1000 - 30 * 86400;
+  const fresh = new Map();
+  for (const m of json.data) {
+    if (!supportedId(m?.id) || !Number.isFinite(m.created) || m.created < cutoff || m.id.includes(':')) continue;
+    const canon = m.canonical_slug || m.id;
+    if (fresh.has(canon)) continue;
+    const vendor = m.name?.includes(': ') ? m.name.split(': ')[0] : m.id.split('/')[0];
+    const fields = routerFields(m);
+    const label = m.name || m.id;
+    fresh.set(canon, {
+      ...fields, ...vendorMeta(vendor), model: m.id, name: label, vendor, url: fields.priceUrl,
+      purpose: purposes(fields, '新模型'), created: new Date(m.created * 1000).toISOString().slice(0, 10),
+      intelligence: number(m.benchmarks?.artificial_analysis?.intelligence_index),
+    });
+  }
+  if (fresh.size) {
+    const rows = [...fresh.values()].sort((a, b) => b.created.localeCompare(a.created));
+    boards.fresh = {
+      title: '新模型 · 近 30 天上架', source: 'OpenRouter', metric: 'created',
+      url: 'https://openrouter.ai/models?order=newest', dataUrl: routerUrl,
+      description: '按 OpenRouter 上架时间列出的近 30 天新模型, 不是质量排名; 无指数/票数的模型同样列出, 缺失即未收录。',
+      date: rows[0].created,
+      items: rows.slice(0, 50).map((r) => ({ ...r, note: '上架 ' + r.created })),
+    };
+  }
   return boards;
 }
 
@@ -353,7 +380,7 @@ export async function fetchModelRank({readJSON,readText,previous,recover=()=>nul
     if (top.includes(key)) out[key] = board;
     else out.boards[key] = board;
   }
-  const router = key=>['text','image','intelligence','freeApi'].includes(key) || key.startsWith('arena_') || key.startsWith('aa_');
+  const router = key=>['text','image','intelligence','freeApi','fresh'].includes(key) || key.startsWith('arena_') || key.startsWith('aa_');
   const bench = key=>key === 'benchlm' || key.startsWith('benchlm_');
   const epoch = key=>key === 'epoch';
   // 每个来源单独保留日期。若只缺一组，同日重试不会改写可用榜单的抓取时间。
@@ -378,7 +405,7 @@ export async function fetchModelRank({readJSON,readText,previous,recover=()=>nul
   }
   const live = retry && old?.livebench?.items?.length && !old.livebench.stale ? old.livebench :
     loadLiveBench(readJSON, previous?.livebench, recover, warn, readText);
-  const refreshRouter = needs(router,['text','image','intelligence']);
+  const refreshRouter = needs(router,['text','image','intelligence','fresh']);
   const refreshBench = needs(bench,['benchlm']);
   const refreshEpoch = needs(epoch,['epoch']);
   // 只重试 BenchLM 或 ECI 时也要重新读取完整的价格映射，避免从已截取的榜单反推唯一匹配。
