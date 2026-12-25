@@ -5,7 +5,7 @@
 // 零依赖, 仅用 Node 原生 fetch (Node >= 18)
 // ============================================================
 import { beijingDate, boardDateAt, precedingDay, belongsTo, selectSnapshot } from "./archive.mjs";
-import {collectNews, decodeEntities, geekParkApi, geekParkPosts} from "./rss.mjs";
+import {collectNews, decodeEntities, geekParkApi, geekParkPosts, parseRSS} from "./rss.mjs";
 import {platformResult, redditBoard, trendRows, mergeHot} from "./hot-sources.mjs";
 import {communityItems, communityPlatforms} from "./community-rank.mjs";
 import {cnItems, cnPlatforms} from "./cn-rank.mjs";
@@ -294,15 +294,24 @@ async function fetchHotPlatform(p) {
         })));
       }
       case "zhihu": {
-        const cookie = process.env.ZHIHU_COOKIE || "";
-        const headers = { Referer: "https://www.zhihu.com" };
-        if (cookie) headers.Cookie = cookie;
-        const j = await fetchJSON("https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total?limit=50", { headers });
-        const list = (j.data || []).slice(0, OPTIONS.perHotMax);
-        return mk(list.map((it, i) => ({
-          rank: i + 1, title: it.target?.title || it.target?.title_area?.text || "",
-          hot: it.detail_text || "", url: it.target?.url || `https://www.zhihu.com/question/${it.target?.id || ""}`,
-        })).filter((x) => x.title));
+        const parseZ = (raw) => (raw.data || []).slice(0, OPTIONS.perHotMax).map((it, i) => {
+          const link = String(it.target?.url || "");
+          const qid = (link.match(/questions\/(\d+)/) || [])[1] || it.target?.id || "";
+          return { rank: i + 1, title: it.target?.title || it.target?.title_area?.text || "",
+            hot: it.detail_text || "", url: qid ? `https://www.zhihu.com/question/${qid}` : link };
+        }).filter((x) => x.title);
+        let list = [];
+        try {
+          // api.zhihu.com 免登录可用(含 GitHub runner); www 接口需要 Cookie。
+          list = parseZ(await fetchJSON("https://api.zhihu.com/topstory/hot-lists/total?limit=50", { headers: { Referer: "https://www.zhihu.com" } }));
+        } catch { /* 再试带 Cookie 的 www 接口 */ }
+        if (!list.length) {
+          const cookie = process.env.ZHIHU_COOKIE || "";
+          const headers = { Referer: "https://www.zhihu.com" };
+          if (cookie) headers.Cookie = cookie;
+          list = parseZ(await fetchJSON("https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total?limit=50", { headers }));
+        }
+        return mk(list);
       }
       case "bilibili": {
         const j = await fetchJSON("https://api.bilibili.com/x/web-interface/search/square?limit=15&platform=web", {
@@ -369,7 +378,8 @@ async function fetchHotPlatform(p) {
           url: `https://www.guokr.com/article/${it.id}`,
         })));
       }
-      case "kr36": {
+      case "kr36":
+      case "kr36-24h": {
         const j = await fetchJSON("https://gateway.36kr.com/api/mis/nav/home/nav/rank/hot", {
           method: "POST",
           headers: { "Content-Type": "application/json; charset=utf-8" },
@@ -452,6 +462,68 @@ async function fetchHotPlatform(p) {
       case "gtrends": {
         const xml = await fetchText("https://trends.google.com/trending/rss?geo=US");
         return mk(trendRows(xml),{url:'https://trends.google.com/trending?geo=US',description:'美国搜索趋势 · 点击词条可查看近一天的搜索热度。'});
+      }
+      case "douyin": {
+        const j = await fetchJSON("https://www.iesdouyin.com/web/api/v2/hotsearch/billboard/word/", {headers:{Referer:"https://www.douyin.com/"}});
+        const list = (j.word_list || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({
+          rank: i + 1, title: it.word,
+          hot: it.hot_value ? `${Math.round(it.hot_value / 10000)}万` : "",
+          url: `https://www.douyin.com/search/${encodeURIComponent(it.word)}`,
+        })));
+      }
+      case "kuaishou": {
+        const html = await fetchText("https://www.kuaishou.com/?isHome=1");
+        const list = [];
+        for (const chunk of html.split('<div class="rank-item"').slice(1)) {
+          const a = chunk.match(/<a href="([^"]+)"[^>]*class="rank-name"[^>]*>([\s\S]*?)<\/a>/);
+          if (!a) continue;
+          const title = stripHtml(decodeEntities(a[2])).trim();
+          if (!title) continue;
+          const hot = chunk.match(/<span class="hot-value"[^>]*>([\s\S]*?)<\/span>/);
+          list.push({ rank: list.length + 1, title, hot: hot ? stripHtml(decodeEntities(hot[1])).trim() : "", url: decodeEntities(a[1]) });
+          if (list.length >= OPTIONS.perHotMax) break;
+        }
+        return mk(list);
+      }
+      case "ithome": {
+        const xml = await fetchText("https://www.ithome.com/rss/");
+        const list = parseRSS(xml).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({ rank: i + 1, title: it.title, hot: "", url: it.url })), { url: "https://www.ithome.com/", description: "IT之家原站 RSS 最新文章（原站顺序）。" });
+      }
+      case "csdn": {
+        const j = await fetchJSON("https://blog.csdn.net/phoenix/web/blog/hot-rank?page=0&pageSize=25", {headers:{Referer:"https://blog.csdn.net/"}});
+        const list = (j.data || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({ rank: i + 1, title: it.articleTitle, hot: it.pcHotRankScore || "", url: it.articleDetailUrl })));
+      }
+      case "tieba": {
+        const j = await fetchJSON("https://tieba.baidu.com/hottopic/browse/topicList", {headers:{Referer:"https://tieba.baidu.com/"}});
+        const list = (j.data?.bang_topic?.topic_list || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({ rank: i + 1, title: it.topic_name, hot: it.discuss_num ? `${it.discuss_num} 讨论` : "", url: decodeEntities(it.topic_url) })));
+      }
+      case "douban-movie": {
+        const j = await fetchJSON("https://movie.douban.com/j/search_subjects?type=movie&tag=" + encodeURIComponent("热门") + "&sort=recommend&page_limit=20&page_start=0", {headers:{Referer:"https://movie.douban.com/"}});
+        const list = (j.subjects || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({ rank: i + 1, title: it.title, hot: it.rate ? `评分 ${it.rate}` : "", url: it.url })), { url: "https://movie.douban.com/", description: "豆瓣电影热门（原站接口，按推荐排序）。" });
+      }
+      case "acfun": {
+        const j = await fetchJSON("https://www.acfun.cn/rest/pc-direct/rank/channel?channelId=0&rankPeriod=DAY", {headers:{Referer:"https://www.acfun.cn/"}});
+        const list = (j.rankList || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({ rank: i + 1, title: it.contentTitle || it.title, hot: it.likeCount ? `👍 ${it.likeCount}` : "", url: it.shareUrl || `https://www.acfun.cn/v/ac${it.dougaId || it.contentId}` })));
+      }
+      case "dongqiudi": {
+        const j = await fetchJSON("https://www.dongqiudi.com/api/app/tabs/web/1.json", {headers:{Referer:"https://www.dongqiudi.com/"}});
+        const list = (j.articles || []).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({ rank: i + 1, title: it.title, hot: it.comments_total ? `💬 ${it.comments_total}` : "", url: it.share || `https://www.dongqiudi.com/article/${it.id}` })));
+      }
+      case "github": {
+        const repos = await fetchGitHubTrending();
+        return mk(repos.slice(0, OPTIONS.perHotMax).map((r, i) => ({ rank: i + 1, title: r.repo + (r.desc ? " — " + r.desc.slice(0, 60) : ""), hot: r.starsToday ? `+${r.starsToday}★` : `★ ${r.stars}`, url: r.url })), { url: "https://github.com/trending", description: "GitHub Trending 日榜（原站页面）。" });
+      }
+      case "producthunt": {
+        const xml = await fetchText("https://www.producthunt.com/feed");
+        const list = parseRSS(xml).slice(0, OPTIONS.perHotMax);
+        return mk(list.map((it, i) => ({ rank: i + 1, title: it.title, hot: "", url: it.url })), { url: "https://www.producthunt.com/", description: "Product Hunt 官方 Feed 最新产品。" });
       }
       default:
         throw new Error("unknown platform");
@@ -1503,6 +1575,30 @@ async function main() {
   } else {
     log(`当前北京时间 ${bjHour} 点, 不在夜间流程窗口(21:00-次日01:59; FORCE_NIGHTLY=true 可强制)`);
   }
+  // 定时任务漏掉夜间档时, 首页日榜也要跟上最新的历史日榜, 不能停在旧日期(且不能谎报 stale:false)。
+  try {
+    const histDirSync = join(__dirname, "site", "history");
+    let latestDaily = null;
+    for (const d of readdirSync(histDirSync).filter(n => /^\d{4}-\d{2}-\d{2}$/.test(n)).sort().reverse()) {
+      if (d > boardDate) continue;
+      const p = join(histDirSync, d, "daily.json");
+      if (!existsSync(p)) continue;
+      try {
+        const dl = JSON.parse(readFileSync(p, "utf8"));
+        if (dl && dl.date === d && Array.isArray(dl.items) && dl.items.length) { latestDaily = dl; break; }
+      } catch { /* 忽略损坏的历史日榜 */ }
+    }
+    if (latestDaily) {
+      const curDaily = readJson("daily.json");
+      if (!curDaily || String(curDaily.date || "") < latestDaily.date) {
+        writeFileSync(join(DATA_DIR, "daily.json"), JSON.stringify({ ...latestDaily, stale: false }, null, 2));
+        log(`首页日榜同步为 ${latestDaily.date}`);
+      }
+    }
+  } catch (e) {
+    warn("首页日榜同步失败: " + safeError(e));
+  }
+
 
   log("== 排行榜: GitHub 热门 / DSH 插件 / AI 模型 ==");
   const oldGh = readJson("github.json");
