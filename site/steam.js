@@ -1,5 +1,5 @@
 // Steam 商店、游戏简报和个人动态可以独立使用。
-import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=18';
+import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=20';
 
 const shelves = [
   ['specials', '今日特价', 'flame'],

@@ -1,8 +1,8 @@
-import {esc, icon, external, prefs} from './ui.js?v=18';
+import {esc, icon, external, prefs} from './ui.js?v=20';
 import {
   valid, buildLab, dimensions, media, tracks, presets, readSettings, suggest,
   selectedRows, profileCost, estimate, trackSources
-} from './model-metrics.js?v=18';
+} from './model-metrics.js?v=20';
 
 const storage='model-lab-v1';
 const number=(n,decimals=2)=>valid(n)?n.toLocaleString('zh-CN',{maximumFractionDigits:decimals}):'—';

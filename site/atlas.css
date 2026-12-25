@@ -387,3 +387,31 @@ html:not([data-cover=atlas]) .hero :is(.read-summary,.warn) {color:var(--signal)
   #nav {gap:15px}
   #qaFab,.searchbox {font-size:13px}
 }
+/* 数据新鲜度角标、选型速查卡与模型格局变动 */
+.afresh {display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:.72rem;font-weight:500;border:1px solid var(--line);white-space:nowrap}
+.afresh.ok {color:#15803d;border-color:color-mix(in srgb,#15803d 40%,var(--line));background:color-mix(in srgb,#15803d 10%,transparent)}
+.afresh.mid {color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,var(--line));background:var(--tint)}
+.afresh.warn {color:#b45309;border-color:color-mix(in srgb,#b45309 45%,var(--line));background:color-mix(in srgb,#f59e0b 14%,transparent)}
+.afresh.none {color:var(--soft);background:var(--inset)}
+.aquicks {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.aquick {padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.aquick-top {display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:.9rem}
+.aquick ol {margin:0;padding-left:18px;font-size:.86rem;line-height:1.6;color:var(--ink)}
+.aquick ol small {color:var(--soft);font-family:monospace}
+.aquick-foot {margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.76rem;color:var(--soft);border-top:1px dashed var(--line);padding-top:6px}
+.aquick-foot button {color:var(--blue);font-weight:500}
+.adiff {margin:10px 0 14px;padding:0 14px}
+.adiff > summary {display:flex;align-items:center;gap:10px;padding:11px 0;list-style:none;cursor:pointer;font-size:.92rem}
+.adiff > summary::-webkit-details-marker {display:none}
+.adiff > summary small {color:var(--soft);margin-right:auto;font-weight:400}
+.adiff-body {padding:10px 0 12px;border-top:1px dashed var(--line)}
+.adiff-list {list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.86rem}
+.adiff-list li {display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.adiff-list small {color:var(--soft)}
+.adiff-tag {padding:1px 6px;border-radius:6px;font-size:.72rem;font-weight:600}
+.adiff-tag.new {background:var(--tint);color:var(--blue)}
+.adiff-tag.up {background:color-mix(in srgb,#15803d 14%,transparent);color:#15803d}
+.adiff-tag.down {background:color-mix(in srgb,#dc2626 12%,transparent);color:#dc2626}
+.adiff-recent h3 {font-size:.85rem;margin:10px 0 6px}
+.adiff-recent h3 small {color:var(--soft);font-weight:400}
+.adiff-chips {display:flex;flex-wrap:wrap;gap:6px}

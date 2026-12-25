@@ -1,7 +1,7 @@
-import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=18';
-import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=18';
-import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=18';
-import {community} from './community.js?v=18';
+import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=20';
+import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=20';
+import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=20';
+import {community} from './community.js?v=20';
 
 export const research={pulse:'报道对照',changes:'上次以来',outside:'视野之外',timeline:'追踪',globe:'世界地图',annals:'历史今天'};
 export const personal={desk:'工作台',library:'稍后读',follow:'关注',subscriptions:'订阅',status:'运行状态',community:'共建'};
@@ -106,12 +106,17 @@ export function createReader({main,state,notify,render}){
   function axis(rows){
     return `<ol class="fx-axis">${rows.map(p=>`<li><time>${esc(p.date)}</time> <a href="#${p.kind==='threads'?'threads':(p.kind==='daily'?'daily/':'digest/')+esc(p.date)}">${esc(p.title)} ↗</a></li>`).join('')}</ol>`;
   }
-  function eventCard(g,open=false){
+const TOPHUB_IDS = new Set(['zhihu','douyin','kuaishou','ithome','csdn','tieba','douban-group','douban-movie','acfun','dongqiudi','kr36-24h','github','producthunt']);
+const HEDGE_RE = /拟对|拟于|拟推|据称|消息称|知情人士|传闻|据说|或将|可能引发|辟谣|否认|回应称|待核实|有报道称|reportedly|allegedly|rumor/i;
+const hasHedge = g => HEDGE_RE.test([g.title, g.info?.overview, ...(g.items||[]).map(i=>i.title)].join(' '));
+function eventCard(g,open=false){
     const all=g.items,history=track(g);
     const head=all[0],b=all.find(r=>r.source!==head.source&&r.channel!==head.channel)||all.find(r=>r.source!==head.source)||all[1];
     const rest=all.filter(r=>r!==head&&r!==b);
+    const hedged=hasHedge(g);
+    const badge=g.domains>=2?'多源交叉':g.primary?'有机构原站':'单源孤证';
     return `<details class="panel fx-event" ${open?'open':''}><summary><div class="fx-small">
-      ${tag(g.info.category||g.items[0]?.category||'热点')} <span>${g.channels} 个来源 · ${all.length} 条线索</span>${g.primary?tag('有机构原站'):''}${g.repeated?tag(g.repeated+' 条同题'):''}</div>
+      ${tag(g.info.category||g.items[0]?.category||'热点')} <span>${g.channels} 个来源 · ${all.length} 条线索</span>${tag(badge)}${hedged?'<span class="fx-tag fx-hedge">含推测/待核实</span>':''}${g.repeated?tag(g.repeated+' 条同题'):''}</div>
       <h2>${esc(g.title)} ${icon('down',18)}</h2></summary><div class="fx-content">
       ${g.info.overview?'<p>'+esc(g.info.overview)+'</p>':''}
       <div class="fx-pair">${[head,b].filter(Boolean).map(sourceLink).join('')}</div>
@@ -137,16 +142,20 @@ export function createReader({main,state,notify,render}){
   },true);
   function pulse(){
     const groups=base().groups;
-    const hits=groups.filter(g=>(range==='single'?g.channels===1:range==='all'?g.channels>1:range==='primary'?g.primary:g.channels>1&&g.items.some(i=>i.channel==='hot')&&g.items.some(i=>i.channel==='news'))&&
+    const hits=groups.filter(g=>(range==='single'?g.channels===1:range==='hedge'?hasHedge(g):range==='all'?g.channels>1:range==='primary'?g.primary:g.channels>1&&g.items.some(i=>i.channel==='hot')&&g.items.some(i=>i.channel==='news'))&&
       (!query()||matches(query(),g.title,g.info.overview,g.items.map(r=>r.title+' '+r.source))));
     const chosen=groups.find(g=>g.id===selectedEvent);
     const bars=groups.filter(g=>g.channels>1);
-    const intro=mast('信息差  /  来源对照','同一件事，不同视角','并排阅读原始标题，区分媒体报道、机构发布与平台讨论。',
-      stat(bars.length,'多来源话题')+stat(new Set(bars.flatMap(g=>g.items.map(i=>i.source))).size,'涉及来源'));
-    const guide=`<details class="fx-guide"><summary>如何配对与核实</summary><p>先用简报引用归组，再匹配重叠的标题词组。保留不同平台原题，按链接去重。机构原站按域名识别，转引和待核实按标题措辞提示。同题可能是转载。算法可能错配，来源数不代表独立证据数或事实已获证实。</p></details>`;
+    const hedgeCount=groups.filter(hasHedge).length;
+    const primaryCount=groups.filter(g=>g.primary).length;
+    const singleCount=groups.filter(g=>g.channels===1).length;
+    const intro=mast('信息差  /  来源对照与事实核查','口径对比与待核实','并排阅读原始标题，按证据等级区分多源交叉、机构原站、单源孤证与含推测/待核实表述。',
+      stat(bars.length,'多源话题')+stat(hedgeCount,'含推测/待核实'));
+    const strip=`<div class="panel fx-check-strip"><span>多源交叉 <b>${bars.length}</b></span><span>含机构原站 <b>${primaryCount}</b></span><span>含推测/待核实 <b>${hedgeCount}</b></span><span>单源孤证 <b>${singleCount}</b></span></div>`;
+    const guide=`<details class="fx-guide"><summary>如何配对与核实</summary><p>先用简报引用归组，再匹配重叠的标题词组。保留不同平台原题，按链接去重。机构原站按域名识别，含「拟、据称、传闻、回应、待核实」等措辞会标记待核实提醒。同题可能是转载。算法可能错配，来源数不代表独立证据数或事实已获证实。</p></details>`;
     if(chosen)return intro+'<a class="fx-link" href="#pulse">← 所有话题</a>'+eventCard(chosen,true)+guide;
     const result=hits.slice(0,more).map((g,i)=>eventCard(g,i===0)).join('');
-    return intro+tabs([['all','多源对照'],['mixed','媒体 × 热榜'],['primary','含机构原站'],['single','单一来源']],range,'range')+
+    return intro+strip+tabs([['all','多源对照'],['hedge','含推测/待核实 '+hedgeCount],['mixed','媒体 × 热榜'],['primary','含机构原站'],['single','单一来源']],range,'range')+
       '<details class="panel fx-box" id="comparePair"><summary>自己选两篇报道对读</summary></details>'+ (selectedEvent?hint('当前快照已不含该话题，显示本期内容。'):'')+
       (result||none('暂无匹配的话题，试试其他筛选或搜索词。'))+(hits.length>more?act('more','查看更多'):'')+guide;
   }
@@ -257,8 +266,22 @@ export function createReader({main,state,notify,render}){
     }
     const records=(j?.status||[]).map(r=>({...r,...details.get(r.key)}));
     const flagged=records.filter(r=>r.reason);
+    const tophubFlagged=flagged.filter(r=>r.key?.startsWith('hot/')&&TOPHUB_IDS.has(r.key.slice(4)));
+    const alertGroups=[];
+    if(tophubFlagged.length>=2){
+      alertGroups.push(`<details class="panel fx-box fx-alert-group"><summary><b>集中异常：TopHub 上游波动</b><span>影响 ${tophubFlagged.length} 个热榜平台（点击展开明细）</span>${icon('down',16)}</summary><div class="fx-alert-list">${tophubFlagged.map(r=>`<span>${r.href?'<a href="'+esc(r.href)+'">'+esc(r.name)+' ↗</a>':esc(r.name)}${r.info?' · '+esc(r.info):''}</span>`).join('')}</div></details>`);
+    }
+    const restFlagged=flagged.filter(r=>!tophubFlagged.includes(r));
+    const byReason=new Map();
+    for(const r of restFlagged){const k=r.reason;if(!byReason.has(k))byReason.set(k,[]);byReason.get(k).push(r);}
+    for(const [reason,items] of byReason){
+      if(items.length>=3){
+        alertGroups.push(`<details class="panel fx-box fx-alert-group"><summary><b>批量提示：${esc(reason)}</b><span>共 ${items.length} 项（点击展开）</span>${icon('down',16)}</summary><div class="fx-alert-list">${items.map(r=>`<span>${r.href?'<a href="'+esc(r.href)+'">'+esc(r.name)+' ↗</a>':esc(r.name)}</span>`).join('')}</div></details>`);
+      }
+    }
     return mast('我的  /  运行','站点运行状态','快照时间 '+(stamp(d.meta?.updatedAt)||'未知')+' · 北京时间。异常按本轮来源状态和过去 13 轮的数量中位数判断。',stat(records.length,'检查项'))+
       (age>12?none('数据超过 12 小时未更新，请检查网络或自动任务。'):'')+
+      alertGroups.join('')+
       `<div class="fx-pair"><section class="panel fx-box"><h2>数据新鲜度</h2>
       ${[['digest','简报'],['daily','日榜'],['news','新闻'],['hot','热搜'],['airank','AI 榜'],['journal','历史索引']].map(([k,n])=>`<p class="fx-between"><a href="#${k==='journal'?'annals':k}">${n} ↗</a> <span>${esc(d[k]?.date||stamp(d[k]?.updatedAt)||'未载入')}${d[k]?.stale?' · 沿用':''}</span></p>`).join('')}</section>
       <section class="panel fx-box"><h2>生成与用量</h2>
