@@ -16,6 +16,8 @@
 - [极客公园](https://www.geekpark.net/) 的[原站首页接口](https://mainssl.geekpark.net/api/v2)供新闻与热榜共用，筛选近 30 天公开文章。新闻按日期排序，热榜保留原站首页顺序，不按浏览量重排。
 - IGN 先读[游戏新闻专栏](https://www.ign.com/rss/articles/feed?tags=games%2Cnews)，再试[游戏专栏订阅](https://feeds.feedburner.com/ign/games-all)。后者经 FeedBurner 分发，可能含新发布的评测。两者均须直达 IGN 文章。聚合备用另标「Google 新闻」。另收录 [GamesIndustry.biz 行业报道](https://www.gamesindustry.biz/feed/news)。
 - [Reddit 授权规则](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy)要求批准。只应为已获批且允许此用途的应用配置 OAuth，采集不再使用个人 Cookie。无权访问或原榜不可用时，展示 [Hacker News 索引](https://hn.algolia.com/?query=reddit.com&sort=byDate&type=story&searchBy=url)中的讨论入口。HN 时间、标题及票数不能用作 Reddit 热度。
+- X（推特）：通过 Google 新闻的 `site:x.com` 索引收录三条检索（AI 官方与大佬 / 中文 AI 圈 / 财经与公司），来源标 X，链接经 Google 新闻跳转到原帖。只覆盖被该索引收录的帖子，不是 X 全量实时时间线。
+- 热榜：聚合源 tophub.today 对云端 IP 返回 403 时，各平台改用原站公开接口（知乎 api.zhihu.com、抖音、快手、CSDN、贴吧、豆瓣电影、AcFun、懂球帝、36 氪、GitHub Trending、Product Hunt、IT之家 RSS）；部分平台采用公开备用榜单并单独标注（如 Reddit 的 HN 收录）。
 - [Lemmy.World 科技](https://lemmy.world/c/technology?sort=Hot)按社区 Hot 排序，保留讨论链接和统计。访问原站请遵守[年龄要求和条款](https://legal.lemmy.world/tos/)。[Physics Stack Exchange](https://physics.stackexchange.com/?tab=hot) 与 Stack Overflow 热问展示作者、来源和每项许可，译题如有则保留原题。见[许可说明](https://physics.stackexchange.com/help/licensing)。
 - 简报和榜单用材料编号解析出处。旧版按近似标题附加的关联链接不再作为引用展示或复制。来源类型按链接识别，模型仍可能误选编号，请打开原文核对。
 

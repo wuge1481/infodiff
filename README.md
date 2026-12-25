@@ -2,7 +2,7 @@
 
 免费、免登录的公开信息看板。日常使用从 [今日简报](https://wuge1481.github.io/infodiff/) 打开。项目自身坚持免费运营，不设广告、付费墙和用户画像。各服务商的流量、托管和模型调用仍可能收费。
 
-## v17 使用指南
+## v22 使用指南
 
 | 想做什么 | 从哪里开始 |
 | --- | --- |
@@ -12,6 +12,7 @@
 | 建自己的阅读清单 | 在新闻或来源旁点「稍后读」。到 [稍后读](https://wuge1481.github.io/infodiff/#library) 写笔记、标记已读、分组。可保存 400 条，站内只保留标题和部分摘要 |
 | 自定关注、订阅与首页 | 在 [关注](https://wuge1481.github.io/infodiff/#follow) 加关键词或关注事件，去 [订阅](https://wuge1481.github.io/infodiff/#subscriptions) 读取公开 HTTPS RSS/Atom 或导入 XML。浏览器需来源允许跨域。手动更新，每个来源保留 16 条。到 [工作台](https://wuge1481.github.io/infodiff/#desk) 拖动或移动卡片，设为首页，导出布局或阅读备份 |
 | 在设备上选适合的模型 | 打开 [模型实验室](https://wuge1481.github.io/infodiff/#models)，尝试「16GB 中文写作」，调整权重和输入输出量，展开资料或勾选对比。[算法与局限](docs/MODELS.md) |
+| 学一点 AI | [AI 学习](https://wuge1481.github.io/infodiff/#learn)：每日一词、知识地图、学习路径、每周小测与资源库。进度只记在本机；每周由模型补充新概念/新题（`learn-update.mjs`） |
 | 换主题、插画、四季 | 调色盘或页脚「外观与背景」打开预览。共 17 套风格，含经典版，支持季节、节能和主题文件。[图文说明](docs/APPEARANCE.md) |
 | 了解运行情况并参与改进 | [状态](https://wuge1481.github.io/infodiff/#status) 报告数据时间和来源异常。[共建](https://wuge1481.github.io/infodiff/#community) 提供提案、纠错和方案分享入口，安全问题走 [私密报告](SECURITY.md) |
 

@@ -590,6 +590,38 @@ async function translateMany(texts) {
   return out;
 }
 
+// 用模型把本轮机器翻译的英文标题再润色一遍(最多 2 批 × 40 条 = 2 次调用), 失败则保留机翻。
+async function polishTitles(categories, platforms) {
+  if (!generator.enabled) return;
+  const items = [];
+  for (const c of categories) for (const s of c.subs) for (const it of s.items) items.push(it);
+  for (const p of platforms) if (p.kind === "intl") for (const it of p.items) items.push(it);
+  const targets = items.filter(it => it && it.lang === "en" && it.title && it.titleZh && it.machineTranslated && it.titleZhMethod !== "ai");
+  if (!targets.length) return;
+  let polished = 0;
+  for (let start = 0; start < targets.length && start < 80; start += 40) {
+    const batch = targets.slice(start, start + 40);
+    let out = null;
+    try {
+      out = await aiAnnotate(
+        "你是专业的英文到中文新闻译者。把每条英文标题译成准确、自然的中文: 不要漏词, 保留专有名词(机构/产品/模型名用常见写法), 语句通顺; 不要添加原文没有的信息。只输出严格 JSON。",
+        JSON.stringify({ items: batch.map((it, i) => ({ i, en: it.title })), format: { items: [{ i: 0, zh: "中文标题" }] } })
+      );
+    } catch { out = null; }
+    if (!out || !Array.isArray(out.items)) continue;
+    const map = new Map(out.items.map(x => [Number(x && x.i), typeof x?.zh === "string" ? x.zh.trim() : ""]));
+    batch.forEach((it, idx) => {
+      const zh = map.get(idx) || "";
+      if (zh.length >= 2 && zh.length <= 300 && zh !== it.title) {
+        it.titleZh = zh;
+        it.titleZhMethod = "ai";
+        polished++;
+      }
+    });
+  }
+  if (polished) log(`标题翻译润色: ${polished} 条用模型重译`);
+}
+
 // ---------------- 新闻抓取 ----------------
 function fetchNews() {
   return collectNews(CATEGORIES,{readText:readFeedText,limit:OPTIONS.perSubMax,delay:OPTIONS.requestDelayMs,log,warn});
@@ -1441,6 +1473,7 @@ async function main() {
   );
   log(`标题翻译成功 ${titles.done}/${titles.total} 条，其中复用 ${titles.reused} 条`);
   log(`摘要翻译成功 ${summaries.done}/${summaries.total} 条，其中复用 ${summaries.reused} 条`);
+  await polishTitles(categories, platforms);
   addIds(categories, platforms);
 
   log("== AI 解读 ==");
