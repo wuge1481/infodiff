@@ -1,6 +1,7 @@
-import { esc, prefs, matches, external } from './ui.js?v=24';
+import { esc, prefs, matches, external } from './ui.js?v=25';
 
-// 「AI 学习」板块：每日一词 / 知识地图 / 学习路径 / 每周小测 / 资源库 / 进度。
+// 「计算机通识」板块：每日一词 / 知识地图 / 学习路径 / 每周小测 / 资源库 / 进度。
+// 概念覆盖 AI 专题与计算机基础（网络、安全、硬件、编程、算法）。
 // 进度只存在本机浏览器（prefs → localStorage），不上传任何服务器。
 
 const LEVELS = { 1: '入门', 2: '进阶', 3: '实战' };
@@ -19,6 +20,22 @@ const PITFALLS = {
   prompt: '堆砌「你是世界顶级专家」不如直接给清目标、输入边界、反例与输出格式，效果更稳定。',
   memory: '模型的「长期记忆」大多靠外部数据库或文件注入上下文实现，模型权重本身不会因你聊天而实时改写。',
   'function-calling': '模型只负责生成「想调用的参数 JSON」，真正执行操作的是宿主程序——务必在宿主侧校验权限与参数合法性。',
+  ip: 'IP 地址不是网速，也不是病毒；家庭宽带的公网 IP 常是多人共享的，重启光猫可能就会变化。',
+  dns: '改 DNS 只是换一本「电话簿」，不能绕过网络管制；遇到解析失败先检查网络，或临时换成公共 DNS（如 1.1.1.1）排查。',
+  'http-https': '地址栏的小锁只说明「连接已加密」，不代表网站是正规机构——钓鱼网站也能申请 HTTPS 证书，输入密码前仍要核对域名拼写。',
+  vpn: 'VPN 不是隐身衣：它只加密「设备到 VPN 服务器」这一段，服务商和目的地仍可能看到你的访问；来路不明的免费 VPN 更危险。',
+  password: '短信两步验证比只用密码安全，但不如验证器 App 或硬件密钥；重要账号（邮箱、支付）优先用验证器 App 或通行密钥（Passkey）。',
+  phishing: '钓鱼站常用拼得很像的域名（如 paypa1.com）；不要回拨短信里的「客服电话」，自己从官方 App 或官网找入口。',
+  encryption: '加密保护的是传输和存储过程；如果你自己把密码或验证码交给了骗子，再强的加密也救不回来。',
+  gpu: '显存大不等于一定快，还受算力、内存带宽和量化精度影响；也别只看显卡名字里的数字。',
+  ram: '「一键清理内存」大多是心理安慰：系统会自己管理内存，真不够用就加内存或关掉占资源大的程序。',
+  disk: '机械硬盘放着不用也可能坏，SSD 长期断电也可能丢数据；任何单块硬盘都不是备份，重要数据至少再存一份。',
+  algorithm: '大 O 描述的是「数据量变大时耗时的增长趋势」，不是实际毫秒数；数据量很小时，简单算法可能反而更快。',
+  'big-o': 'O(log n) 不是固定时间，而是「数据量每翻一倍、最多多一步左右」，所以 100 万条也只需约 20 次比较。',
+  cache: '缓存过期时间（TTL）没设好，就会出现「改了内容用户还看到旧页面」；强制刷新通常能解决本地缓存问题。',
+  database: '索引能加速查询，但会拖慢写入并占用空间，不是建得越多越好。',
+  api: 'API Key 不能写进前端代码或公开仓库，否则任何人都能盗用你的额度；泄露后要立刻去后台作废重建。',
+  recursion: '递归一定要写终止条件，否则会无限调用把自己「撑爆」（栈溢出）；数据量很大时也可能不如循环省内存。',
 };
 const QUIZ_CONCEPT = {
   q1: 'token', q2: 'context-window', q3: 'embedding', q4: 'training-inference', q5: 'attention',
@@ -218,7 +235,7 @@ export function renderLearn(data, state, empty) {
   const doneCount = Object.values(stages).filter(Boolean).length;
   const totalStages = (data.paths || []).reduce((n, p) => n + (p.stages || []).length, 0);
 
-  const head = `<h1>${esc(data.title || 'AI 学习')}</h1>
+  const head = `<h1>${esc(data.title || '计算机通识')}</h1>
   <p class="note">${esc(data.intro || '')}</p>
   <div class="learn-progress panel">
     <span>已学会 <b>${learned.size}</b>/${concepts.length}</span>
@@ -258,11 +275,14 @@ export function renderLearn(data, state, empty) {
 
   const filter = ui.area === 'all';
   const shown = concepts.filter(c => filter || c.area === ui.area);
-  const mapChips = `<button class="chip" data-learn-act="area" data-v="all" aria-pressed="${filter}">全部 ${concepts.length}</button>` +
-    areas.map(a => `<button class="chip" data-learn-act="area" data-v="${esc(a.id)}" aria-pressed="${ui.area === a.id}">${esc(a.name)} ${concepts.filter(c => c.area === a.id).length}</button>`).join('');
+  const areaChip = a => `<button class="chip" data-learn-act="area" data-v="${esc(a.id)}" aria-pressed="${ui.area === a.id}">${esc(a.name)} ${concepts.filter(c => c.area === a.id).length}</button>`;
+  const areaGroups = [...new Set(areas.map(a => a.group).filter(Boolean))];
+  const mapChips = `<div class="chips learn-filter"><button class="chip" data-learn-act="area" data-v="all" aria-pressed="${filter}">全部 ${concepts.length}</button>` +
+    (areaGroups.length ? '' : areas.map(areaChip).join('')) + '</div>' +
+    areaGroups.map(g => `<div class="chips learn-filter learn-area-group"><span class="learn-group-label">${esc(g)}</span>${areas.filter(a => a.group === g).map(areaChip).join('')}</div>`).join('');
   const mapHTML = `<section class="panel block learn-block" id="learn-map">
-    <h2>知识地图 <small>${areas.length} 大板块 · ${concepts.length} 个概念</small></h2>
-    <div class="chips learn-filter">${mapChips}</div>
+    <h2>知识地图 <small>${areas.length} 个领域 · ${concepts.length} 个概念</small></h2>
+    ${mapChips}
     <div class="learn-list">${shown.map(c => conceptDetails(c, ctx)).join('')}</div>
   </section>`;
 
