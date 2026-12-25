@@ -108,3 +108,16 @@ test('同名系统保留各自的提交日期和成绩，避免详情与对比�
   assert.deepEqual(rows.map(r => r.name), ['A + M · 2025-01-01', 'A + M · 2026-02-01']);
   assert.deepEqual(rows.map(r => r.score), [80, 80]);
 });
+
+test('SWE-bench 失败时共用缓存的 Promise，避免双倍重试；永久 4xx 不重试', async () => {
+  let sweCalls = 0, arenaCalls = 0;
+  const boards = await labBoards(async url => {
+    if (url.includes('swebench')) { sweCalls++; throw Object.assign(new Error('HTTP 404'), { status: 404 }); }
+    if (url.includes('webdev')) { arenaCalls++; throw new Error('HTTP 403 Forbidden'); }
+    return fixture(url);
+  });
+  assert.equal(sweCalls, 1);
+  assert.equal(arenaCalls, 1);
+  assert.equal(boards.sweVerified, undefined);
+  assert.equal(boards.sweBash, undefined);
+});

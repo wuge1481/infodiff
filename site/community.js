@@ -1,4 +1,4 @@
-import {esc,external} from './ui.js?v=18';
+import {esc,external} from './ui.js?v=20';
 
 const repo='https://github.com/wuge1481/infodiff';
 const feedbackUrl=''; // 仅自有、已启用的 HTTPS 表单，参见 docs/FEEDBACK.md。

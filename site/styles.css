@@ -388,6 +388,10 @@ dialog input,dialog select,#qaInput,#qaProvider {width:100%;border-radius:9px;pa
 @media(prefers-reduced-motion:reduce) {
   * {animation:none!important;scroll-behavior:auto!important}
 }
+.orig-box {margin:6px 0 8px;padding:8px 12px;border-left:3px solid var(--blue);background:var(--inset);border-radius:0 8px 8px 0;font-size:.84rem;color:var(--soft);line-height:1.55}
+.orig-box small {display:block;font-size:.72rem;margin-bottom:2px}
+.orig-box b {color:var(--ink);font-weight:600}
+.orig-box p {margin:4px 0 0}
 
 /* 发现 · 游戏 */
 .game-banner {

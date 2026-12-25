@@ -1,15 +1,15 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=18';
-import { initModelLab, renderModelLab } from './model-lab.js?v=18';
-import { icon, esc, prefs } from './ui.js?v=18';
-import { createLoader, readJson } from './data.js?v=18';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=18';
-import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=18';
-import { renderDiscover } from './discover.js?v=18';
-import { renderSteam } from './steam.js?v=18';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=18';
-import { initStudio } from './appearance.js?v=18';
-import { initAssistant } from './assistant.js?v=18';
-import { renderLearn, initLearn } from './learn.js?v=18';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=20';
+import { initModelLab, renderModelLab } from './model-lab.js?v=20';
+import { icon, esc, prefs } from './ui.js?v=20';
+import { createLoader, readJson } from './data.js?v=20';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=20';
+import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=20';
+import { renderDiscover } from './discover.js?v=20';
+import { renderSteam } from './steam.js?v=20';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=20';
+import { initStudio } from './appearance.js?v=20';
+import { initAssistant } from './assistant.js?v=20';
+import { renderLearn, initLearn } from './learn.js?v=20';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
@@ -324,6 +324,15 @@ main.addEventListener('click', async e=>{
   } else if ('mode' in ds) {
     state.mode=ds.mode;
     prefs.set('mode',state.mode);
+  } else if ('orig' in ds) {
+    const box = row?.querySelector('.orig-box');
+    if (box) {
+      const open = !box.hidden;
+      box.hidden = open;
+      button.setAttribute('aria-pressed', String(!open));
+      button.textContent = open ? '原文' : '收起原文';
+    }
+    return;
   } else if ('later' in ds) {
     const article=state.data.news.categories.flatMap(c=>c.subs.flatMap(s=>s.items)).find(x=>x.url===row.dataset.url);
     if (article) reader.save({...article,title:article.titleZh||article.title,summary:article.summaryZh||article.summary});
