@@ -81,13 +81,13 @@
     {
       "name": "澳门",
       "current": {
-        "temp": 10,
+        "temp": 9,
         "apparent": 4,
         "humidity": 59,
-        "wind": 26,
-        "code": 1,
-        "text": "大部晴",
-        "icon": "🌤️"
+        "wind": 27,
+        "code": 0,
+        "text": "晴",
+        "icon": "☀️"
       },
       "daily": [
         {
@@ -157,5 +157,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-25T22:40:47.787Z"
+  "updatedAt": "2026-12-25T22:48:23.328Z"
 }
