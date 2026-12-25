@@ -1,12 +1,12 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v20';
+const CACHE = 'infodiff-reader-v21';
 const scope = self.registration.scope;
-const shell = ['./reader.css?v=20','./reader.js?v=20','./reader-store.js?v=20','./signals.js?v=20','./land.svg?v=20','./community.js?v=20',
-  './model-lab.css?v=20','./model-lab.js?v=20','./model-metrics.js?v=20','./model-cards.js?v=20','./scenes.js?v=20',
-  './', './index.html', './styles.css?v=20', './app.js?v=20', './learn.js?v=20', './learn.css?v=20',
-  './manifest.webmanifest?v=20', './icons/icon-192.png?v=20', './icons/icon-512.png?v=20',
-  './studio.css?v=20', './daylight.js?v=20', './appearance.js?v=20', './artwork.js?v=20', './cosmos.js?v=20',
-  './atlas.css?v=20', './atlas.js?v=20', './catalog.js?v=20', './ui.js?v=20', './brief.js?v=20', './data.js?v=20', './discover.js?v=20', './feeds.js?v=20', './assistant.js?v=20', './vault.js?v=20', './landscape.js?v=20', './steam.js?v=20'];
+const shell = ['./reader.css?v=21','./reader.js?v=21','./reader-store.js?v=21','./signals.js?v=21','./land.svg?v=21','./community.js?v=21',
+  './model-lab.css?v=21','./model-lab.js?v=21','./model-metrics.js?v=21','./model-cards.js?v=21','./scenes.js?v=21',
+  './', './index.html', './styles.css?v=21', './app.js?v=21', './learn.js?v=21', './learn.css?v=21',
+  './manifest.webmanifest?v=21', './icons/icon-192.png?v=21', './icons/icon-512.png?v=21',
+  './studio.css?v=21', './daylight.js?v=21', './appearance.js?v=21', './artwork.js?v=21', './cosmos.js?v=21',
+  './atlas.css?v=21', './atlas.js?v=21', './catalog.js?v=21', './ui.js?v=21', './brief.js?v=21', './data.js?v=21', './discover.js?v=21', './feeds.js?v=21', './assistant.js?v=21', './vault.js?v=21', './landscape.js?v=21', './steam.js?v=21'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。

@@ -1,15 +1,15 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=20';
-import { initModelLab, renderModelLab } from './model-lab.js?v=20';
-import { icon, esc, prefs } from './ui.js?v=20';
-import { createLoader, readJson } from './data.js?v=20';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=20';
-import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=20';
-import { renderDiscover } from './discover.js?v=20';
-import { renderSteam } from './steam.js?v=20';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=20';
-import { initStudio } from './appearance.js?v=20';
-import { initAssistant } from './assistant.js?v=20';
-import { renderLearn, initLearn } from './learn.js?v=20';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=21';
+import { initModelLab, renderModelLab } from './model-lab.js?v=21';
+import { icon, esc, prefs } from './ui.js?v=21';
+import { createLoader, readJson } from './data.js?v=21';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=21';
+import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=21';
+import { renderDiscover } from './discover.js?v=21';
+import { renderSteam } from './steam.js?v=21';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=21';
+import { initStudio } from './appearance.js?v=21';
+import { initAssistant } from './assistant.js?v=21';
+import { renderLearn, initLearn } from './learn.js?v=21';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');

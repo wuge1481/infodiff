@@ -1,4 +1,4 @@
-import { safeUrl, matches } from './ui.js?v=20';
+import { safeUrl, matches } from './ui.js?v=21';
 
 // 只用公开标题和明确引用的链接。哈希用于本机比较，不把阅读记录提交给服务器。
 export function keyOf(value) {

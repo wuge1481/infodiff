@@ -1,7 +1,7 @@
-import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=20';
-import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=20';
-import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=20';
-import {community} from './community.js?v=20';
+import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=21';
+import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=21';
+import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=21';
+import {community} from './community.js?v=21';
 
 export const research={pulse:'报道对照',changes:'上次以来',outside:'视野之外',timeline:'追踪',globe:'世界地图',annals:'历史今天'};
 export const personal={desk:'工作台',library:'稍后读',follow:'关注',subscriptions:'订阅',status:'运行状态',community:'共建'};
