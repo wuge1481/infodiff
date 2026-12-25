@@ -18,8 +18,19 @@ function validDate(value) {
     Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
 }
 
+function isRetryable(err) {
+  const msg = String(err?.message || '');
+  if (msg === '榜单数据不完整') return false;
+  if (Number.isInteger(err?.status) && err.status >= 400 && err.status < 500 && err.status !== 429) return false;
+  if (/\bHTTP\s+4(?:0[0-9]|1[0-9]|2[0-8])\b/i.test(msg)) return false;
+  if (/\bHTTP\s+(?:429|5\d\d)\b/i.test(msg)) return true;
+  if (Number.isInteger(err?.status) && (err.status === 429 || err.status >= 500)) return true;
+  return err?.name === 'AbortError' || err?.name === 'TimeoutError' ||
+    /timeout|timed out|abort|ECONNRESET|EAI_AGAIN|ETIMEDOUT|fetch failed|502|503|504/i.test(msg);
+}
+
 async function load(read, url, maxBytes, accept = 'text/html') {
-  // 数据源偶发 503(服务器繁忙)时短暂重试; 重试等待 1.5s / 3s, 仍失败再交给上层沿用旧榜。
+  // 数据源偶发 429/5xx/超时时短暂重试(1.5s / 3s)；校验失败或永久 4xx 直接上抛，交给上层沿用旧榜。
   let last;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
@@ -28,7 +39,11 @@ async function load(read, url, maxBytes, accept = 'text/html') {
       return text;
     } catch (e) {
       last = e;
-      if (attempt < 2) await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+      if (attempt < 2 && isRetryable(e)) {
+        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+      } else {
+        throw last;
+      }
     }
   }
   throw last;
@@ -177,9 +192,9 @@ function sweBoard(results, bashOnly) {
 export async function labBoards(read, previous = {}, warn = () => {}) {
   const jobs = Object.entries(arena).map(([key, spec]) => [key, () => arenaBoard(read, spec)]);
   for (const [key, spec] of Object.entries(vals)) jobs.push([key, () => valsBoard(read, spec)]);
-  let runs;
+  let runsPromise;
   for (const key of ['sweVerified', 'sweBash']) {
-    jobs.push([key, async () => sweBoard(await (runs ??= verifiedRuns(read)), key === 'sweBash')]);
+    jobs.push([key, async () => sweBoard(await (runsPromise ??= verifiedRuns(read)), key === 'sweBash')]);
   }
   return collectBoards(jobs, previous, warn);
 }
@@ -194,7 +209,7 @@ export async function collectBoards(jobs, previous = {}, warn = () => {}) {
       const key = batch[index][0];
       const old = previous?.[key];
       const fresh = result.value;
-      const outdated = old?.items?.length && validDate(old.date) && old.date > fresh?.date;
+      const outdated = old?.items?.length && validDate(old.date) && validDate(fresh?.date) && old.date > fresh.date;
       if (fresh?.items?.length && !outdated) {
         boards[key] = fresh;
       } else {

@@ -1,4 +1,4 @@
-import { esc, prefs, matches, external } from './ui.js?v=18';
+import { esc, prefs, matches, external } from './ui.js?v=19';
 
 // 「AI 学习」板块：每日一词 / 知识地图 / 学习路径 / 每周小测 / 资源库 / 进度。
 // 进度只存在本机浏览器（prefs → localStorage），不上传任何服务器。
@@ -13,9 +13,20 @@ const dayNo = day => Math.floor(Date.parse(day + 'T00:00:00Z') / 86400000);
 const weekNo = () => Math.floor((Date.now() + 8 * 3600000) / (7 * 86400000));
 
 function readList(key) {
-  try { const v = JSON.parse(prefs.get('learn-' + key, '[]')); return Array.isArray(v) ? v : []; } catch { return []; }
+  try {
+    const raw = prefs.get('learn-' + key, '');
+    if (raw) {
+      const v = JSON.parse(raw);
+      return Array.isArray(v) ? v : [];
+    }
+    if (key === 'saved') {
+      const legacy = JSON.parse(prefs.get('learn-learn-saved', '[]'));
+      if (Array.isArray(legacy)) return legacy;
+    }
+    return [];
+  } catch { return []; }
 }
-function writeList(key, arr) { prefs.set('learn-' + key, JSON.stringify(arr)); }
+function writeList(key, arr) { return prefs.set('learn-' + key, JSON.stringify(arr)); }
 function readStages() {
   try { const v = JSON.parse(prefs.get('learn-stage', '{}')); return v && typeof v === 'object' ? v : {}; } catch { return {}; }
 }
@@ -171,7 +182,7 @@ export function renderLearn(data, state, empty) {
   const areas = data.areas || [];
   const areaName = id => (areas.find(a => a.id === id) || {}).name || id;
   const learned = new Set(readList('learned'));
-  const saved = new Set(readList('learn-saved'));
+  const saved = new Set(readList('saved'));
   const ctx = { byId, terms, learned, saved, areaName };
   const stored = ui.quiz || storedQuiz();
   const stages = readStages();
@@ -250,13 +261,12 @@ export function initLearn({ main, render, notify }) {
     if (!btn) return;
     const act = btn.dataset.learnAct;
     if (act === 'learn' || act === 'save') {
-      const key = act === 'learn' ? 'learned' : 'learn-saved';
+      const key = act === 'learn' ? 'learned' : 'saved';
       const cur = readList(key);
       const id = btn.dataset.id;
       const i = cur.indexOf(id);
       if (i >= 0) cur.splice(i, 1); else cur.push(id);
-      writeList(key, cur);
-      const ok = prefs.set('learn-' + key, JSON.stringify(cur));
+      const ok = writeList(key, cur);
       if (!ok) notify && notify('浏览器存储不可用，进度仅本次有效');
       else if (notify) notify(act === 'learn' ? (i >= 0 ? '已取消「学会了」' : '已标记学会 ✓') : (i >= 0 ? '已取消收藏' : '已收藏 ☆'));
       render();
