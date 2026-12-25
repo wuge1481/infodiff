@@ -1,0 +1,33 @@
+# 数据来源与复用边界
+
+[AGPL-3.0-only](LICENSE) 适用于仓库中有权授权的项目自有程序代码。第三方标题、图像、摘要原文、新闻、测评数据、商标和模型权重保留各自的权利与条件。本站名称和标识不授权他人声称获得原站认可。公开可读不意味着可以任意再分发。部署者应核对所选来源的条款、署名、请求频率和地区要求。
+
+## 新闻和事件
+
+- [config.mjs](config.mjs)、[rss.mjs](rss.mjs) 与 [热榜模块](hot-sources.mjs) 定义来源。原文链接优先，聚合结果和机翻单独标注。时间缺失、备用接口、沿用旧条目和选入上限会影响覆盖范围。
+- 站内对照先使用简报明确列出的来源，再依据标题词组重叠归并其余条目。只用公开标题、已有归组和来源。去掉常见跟踪参数后按链接去重。机构原站由有限的域名表识别。可能转引、待核实由标题措辞提示。聚合、热榜和同题不作为额外独立域名计数。域名不同也可能同源，不判断真假、立场和公众共识。
+- 「视野之外」对现有快照中的已读网址和关注做排除，同一分类最多选择一条。用户自己的选择不进入公共文件。世界地图只依据标题中可识别的地点，区域可重叠。陆地轮廓来自 [Natural Earth 1:110m](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/)，[公共领域](https://www.naturalearthdata.com/about/terms-of-use/)，改为点阵并省略南极区域。
+- 历史上的今天按北京时间选取 Wikimedia 的同日事件，优先中文，失败再取英文。文字摘自对应语言的维基百科贡献者，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 标注，部分截短和重新排版。各日页面可查贡献历史。最近 14 期留在站点索引，旧资料保留原日期。另列本站同月同日归档。历史索引只展示最近 31 个归档日期的日榜或简报，原始存档另行保存。
+- 运行状态的数量下降提示需要至少 3 次对照，取过去最多 13 个快照的中位数，基数至少 5、当前低于 35% 才提示。沿用、备用或零条目另列。提示用于排查数据变化，不意味着来源存在恶意。
+
+## 新闻和讨论的获取方式
+
+- [机器之心](https://www.jiqizhixin.com/) 原 RSS 现转到[数据服务页](https://www.jiqizhixin.com/data-service)。保留手动阅读入口，历史稿件维持原署名。中文 AI 栏补入[新智元自己的订阅](https://aiera.com.cn/feed/)，单独署名。
+- [极客公园](https://www.geekpark.net/) 的[原站首页接口](https://mainssl.geekpark.net/api/v2)供新闻与热榜共用，筛选近 30 天公开文章。新闻按日期排序，热榜保留原站首页顺序，不按浏览量重排。
+- IGN 先读[游戏新闻专栏](https://www.ign.com/rss/articles/feed?tags=games%2Cnews)，再试[游戏专栏订阅](https://feeds.feedburner.com/ign/games-all)。后者经 FeedBurner 分发，可能含新发布的评测。两者均须直达 IGN 文章。聚合备用另标「Google 新闻」。另收录 [GamesIndustry.biz 行业报道](https://www.gamesindustry.biz/feed/news)。
+- [Reddit 授权规则](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy)要求批准。只应为已获批且允许此用途的应用配置 OAuth，采集不再使用个人 Cookie。无权访问或原榜不可用时，展示 [Hacker News 索引](https://hn.algolia.com/?query=reddit.com&sort=byDate&type=story&searchBy=url)中的讨论入口。HN 时间、标题及票数不能用作 Reddit 热度。
+- X（推特）：通过 Google 新闻的 `site:x.com` 索引收录 17 条检索，覆盖 AI 官方/研究者/产品、中文 AI 圈、科技公司、开源、生物医学、化学材料、医药临床、研究论文、航天、芯片硬件、冲突地缘、游戏电竞、财经宏观、中国观察等方向，来源标 X，链接经 Google 新闻跳转到原帖。只覆盖被该索引收录的帖子，不是 X 全量实时时间线。
+- 2026-12-26 新闻信源扩容：新闻订阅从 87 个增至 173 个（14 个子类），新增 Google DeepMind、Google Research、NVIDIA、Microsoft Research、ArXiv、GitHub、Node.js、Go、Rust、Kubernetes、MDN、Vercel、WHO、Science、Cell、SpaceNews、Universe Today、CNBC、WSJ、BBC、Al Jazeera、France 24、NPR、GameSpot、GamesRadar、人民网等原站 RSS 与更多主题检索；每子类选入上限 12→18。6 个 Nature 订阅在云 IP 返回 503 时改用 Google 新闻 `site:nature.com` 同域索引并单独标注。跨来源去重仍按链接与标题进行，独立域名计数规则不变。
+- 热榜：聚合源 tophub.today 对云端 IP 返回 403 时，各平台改用原站公开接口（知乎 api.zhihu.com、抖音、快手、CSDN、贴吧、豆瓣电影、AcFun、懂球帝、36 氪、GitHub Trending、Product Hunt、IT之家 RSS）；部分平台采用公开备用榜单并单独标注（如 Reddit 的 HN 收录）。
+- [Lemmy.World 科技](https://lemmy.world/c/technology?sort=Hot)按社区 Hot 排序，保留讨论链接和统计。访问原站请遵守[年龄要求和条款](https://legal.lemmy.world/tos/)。[Physics Stack Exchange](https://physics.stackexchange.com/?tab=hot) 与 Stack Overflow 热问展示作者、来源和每项许可，译题如有则保留原题。见[许可说明](https://physics.stackexchange.com/help/licensing)。
+- 简报和榜单用材料编号解析出处。旧版按近似标题附加的关联链接不再作为引用展示或复制。来源类型按链接识别，模型仍可能误选编号，请打开原文核对。
+
+## 模型和其他信息
+
+[模型实验室](docs/MODELS.md) 列出原榜、权重、发布版本匹配和使用限制。历史备用测评记录标有样本和日期，不与新榜拼接。免费文本报价不保证额度和可用性。本地显存按量化和上下文条件估算。
+
+天气以各预报来源和发布时间为准。游戏价格、折扣和官方动态以 Steam 原文为准。动态插画为项目生成的 SVG 和样式。个人上传图片仅由本浏览器使用，分享主题不会携带图片。
+
+## 更正
+
+可从 [共建入口](https://wuge1481.github.io/infodiff/#community) 提供原站地址、日期、站内位置和建议更正。涉及隐私或凭据时请按 [安全说明](SECURITY.md) 私下联系。
