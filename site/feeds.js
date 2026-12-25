@@ -1,4 +1,4 @@
-import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=23';
+import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=24';
 
 function weatherIcon(code) {
   const sun = code <= 2;

@@ -73,6 +73,18 @@ if (hot && Array.isArray(hot.platforms)) {
   errors.push("hot.platforms 缺失或非数组");
 }
 
+// anime：允许单个来源失败（空季度 / Bangumi 不可用），但结构必须在
+const anime = existsSync(join(DATA, "anime.json")) ? read("anime.json") : null;
+if (anime) {
+  check(Array.isArray(anime.quarters), "anime.quarters 缺失或非数组");
+  for (const q of anime.quarters || []) {
+    check(Array.isArray(q.items), `新番季度「${q.key || q.title || "?"}」items 缺失`);
+    for (const it of q.items || []) check(it.id && it.title && it.siteUrl, `新番条目缺少 id/title/siteUrl (${q.key || "?"})`);
+  }
+  check(anime.week && Array.isArray(anime.week.days), "anime.week.days 缺失或非数组");
+  check(anime.bangumi && Array.isArray(anime.bangumi.days), "anime.bangumi.days 缺失或非数组");
+}
+
 // HTTP 200 仍可能是空文件。检查 PNG 文件头、像素尺寸、图像数据和结束符。
 for (const side of [192, 512]) {
   const name = `icon-${side}.png`;

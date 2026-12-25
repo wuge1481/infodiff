@@ -1,24 +1,25 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=23';
-import { initModelLab, renderModelLab } from './model-lab.js?v=23';
-import { icon, esc, prefs } from './ui.js?v=23';
-import { createLoader, readJson } from './data.js?v=23';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=23';
-import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=23';
-import { renderDiscover } from './discover.js?v=23';
-import { renderSteam } from './steam.js?v=23';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=23';
-import { initStudio } from './appearance.js?v=23';
-import { initAssistant } from './assistant.js?v=23';
-import { renderLearn, initLearn } from './learn.js?v=23';
-import { renderPerks } from './perks.js?v=23';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=24';
+import { initModelLab, renderModelLab } from './model-lab.js?v=24';
+import { icon, esc, prefs } from './ui.js?v=24';
+import { createLoader, readJson } from './data.js?v=24';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=24';
+import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=24';
+import { renderDiscover } from './discover.js?v=24';
+import { renderSteam } from './steam.js?v=24';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=24';
+import { initStudio } from './appearance.js?v=24';
+import { initAssistant } from './assistant.js?v=24';
+import { renderLearn, initLearn } from './learn.js?v=24';
+import { renderPerks } from './perks.js?v=24';
+import { renderAnime } from './anime.js?v=24';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
-const sections = [['digest','今日解读'],['pulse','信息差'],['news','新闻'],['hot','热搜'],['daily','榜单'],['airank','AI 榜'],['perks','AI 福利'],['learn','学习'],['github','发现'],['desk','我的']];
+const sections = [['digest','今日解读'],['pulse','信息差'],['news','新闻'],['hot','热搜'],['daily','榜单'],['airank','AI 榜'],['perks','AI 福利'],['anime','新番'],['learn','学习'],['github','发现'],['desk','我的']];
 const boards = {daily:'日榜',weekly:'周榜',monthly:'月榜',threads:'事件脉络'};
 const tools = {github:'GitHub 项目',plugins:'DSH 插件',airank:'AI 模型',weather:'天气',steam:'游戏'};
 const renderers = {
-  learn:renderLearn, perks:renderPerks,
+  learn:renderLearn, perks:renderPerks, anime:renderAnime,
   models:renderModelLab,...Object.fromEntries(Object.keys(deskViews).map(k=>[k,()=>reader.page()])),
   digest:renderBrief, daily:renderBrief, weekly:renderBrief, monthly:renderBrief, threads:renderBrief,
   news:renderNews, weather:renderWeather, hot:renderHot, plugins:renderDiscover, github:renderDiscover, airank:renderDiscover, steam:renderSteam
@@ -120,7 +121,7 @@ function markMatches() {
   if (!state.query) return;
   const terms = state.query.split(/\s+/).filter(Boolean).slice(0,10);
   const pattern = new RegExp(terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gi');
-  const nodes=main.querySelectorAll('.atlas-line,.story, .quick-row, .news-item, .block, .project, .forecast, .overview, .deal, .game-brief');
+  const nodes=main.querySelectorAll('.atlas-line,.story, .quick-row, .news-item, .block, .project, .forecast, .overview, .deal, .game-brief, .anime-card, .anime-day li');
   for (const root of nodes) {
     const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
     const hits=[];
@@ -225,7 +226,7 @@ function route() {
   if(page==='news'&&param&&param.length<=600){
     try{state.newsSource=decodeURIComponent(param).trim().slice(0,100)}catch{/* 无效来源链接回到全部 */}
   }
-  search.placeholder=({learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',perks:'搜索平台、额度或活动'})[state.view] || '搜索当前板块';
+  search.placeholder=({learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',perks:'搜索平台、额度或活动',anime:'搜索番名、类型或制作公司'})[state.view] || '搜索当前板块';
   closeSearch();
   window.scrollTo(0,0);
   show();

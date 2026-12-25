@@ -65,6 +65,8 @@ jobs:
         run: node perks.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: 新番时间线（AniList / Bangumi）
+        run: node anime.mjs
       - name: 生成历史回看和来源健康索引
         run: node extras.mjs
       - name: 校验数据
