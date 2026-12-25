@@ -9,7 +9,7 @@
 //        WORKER_ACCESS_TOKEN     必填，独立生成至少 32 个可见 ASCII 字符的随机令牌
 //        DEEPSEEK_API_KEY        DeepSeek key
 //        KIMI_API_KEY            Moonshot Kimi key (可选)
-//        OPENAI_API_KEY          OpenAI 专用项目密钥（可选，默认 GPT-6 Luna，仅手动选择）
+//        OPENAI_API_KEY          OpenAI 专用项目密钥（可选，Luna / Sol / Astra Max，仅手动选择）
 //        CUSTOM_BASE_URL / CUSTOM_API_KEY / CUSTOM_MODEL  自定义 OpenAI 兼容接口 (可选)
 //        DATA_BASE               站点的 HTTPS 数据目录，例如 https://example.org/infodiff/data
 //        ALLOW_ORIGIN            默认取 DATA_BASE 的来源，多个来源用英文逗号分隔
@@ -19,7 +19,14 @@
 
 const DEFAULT_DATA_BASE = "https://wuge1481.github.io/infodiff/data";
 const MAX_BODY_BYTES = 16 * 1024;
-const PROVIDERS = ["deepseek", "kimi", "custom", "openai"];
+// 保留 v21 的 openai 标识（Luna）。各档位均固定型号、思考和输出上限；
+// 不接受客户端指定型号、推理档位、加速或 token 上限。
+const OPENAI_MODELS = Object.freeze({
+  openai: {model:"gpt-6-luna", name:"OpenAI · Luna", effort:"none", maxTokens:600, timeout:18000},
+  "openai-sol": {model:"gpt-6.2-sol", name:"OpenAI · Sol", effort:"low", maxTokens:2400, timeout:45000},
+  "openai-astra": {model:"gpt-6.3-astra", name:"OpenAI · Astra Max", effort:"max", maxTokens:8192, timeout:90000},
+});
+const PROVIDERS = ["deepseek", "kimi", "custom", ...Object.keys(OPENAI_MODELS)];
 
 function permittedOrigin(env, origin, base) {
   const allowed = (env.ALLOW_ORIGIN || new URL(base).origin).split(",").map(s => s.trim());
@@ -69,9 +76,9 @@ function customBase(raw) {
 }
 
 function providerOf(env, name) {
-  if (name === "openai") {
+  if (typeof name === "string" && Object.hasOwn(OPENAI_MODELS, name)) {
     return env.OPENAI_API_KEY
-      ? {base:"https://api.openai.com/v1", key:env.OPENAI_API_KEY, model:"gpt-6-luna", name:"OpenAI · Luna", api:"responses"}
+      ? {base:"https://api.openai.com/v1", key:env.OPENAI_API_KEY, api:"responses", ...OPENAI_MODELS[name]}
       : null;
   }
   if (name === "kimi") {
@@ -96,14 +103,15 @@ async function aiChat(provider, system, user, maxTokens) {
   const resp = await fetch(provider.base.replace(/\/$/, "") + (isOpenAI ? "/responses" : "/chat/completions"), {
     method: "POST",
     redirect: "manual",
-    signal: AbortSignal.timeout(18000),
+    signal: AbortSignal.timeout(isOpenAI ? provider.timeout : 18000),
     headers: { "Content-Type": "application/json", Authorization: "Bearer " + provider.key },
     body: JSON.stringify(isOpenAI ? {
       model: provider.model,
       instructions: instruction,
       input: user,
-      reasoning: {effort:"none"},
-      max_output_tokens: Math.min(maxTokens || 800, 600),
+      reasoning: {effort:provider.effort},
+      max_output_tokens: provider.maxTokens,
+      service_tier: "default",
       store: false,
     } : {
       model: provider.model,

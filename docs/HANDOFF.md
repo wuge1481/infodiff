@@ -2,6 +2,12 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-25 · v22 OpenAI 三档候选
+
+基于 main 774e888 的独立候选。仅变更问答前端、Worker 及测试文档；不改定时数据生成、不覆盖数据文件，不改变 DeepSeek / Kimi / 自定义 / 本机与既有直连服务。Worker 先升级、Pages 后升级；保留 v21 的 `openai` 标识（Luna），新增 `openai-sol` 和 `openai-astra`，均手动选择；客户端无法指定任意模型、速度、推理或输出上限。Astra 使用 API 的 `max` 固定推理，不发送 `ultra` 参数或使用持久推理。三个档位共用服务器已有的独立项目 Secret。旧 Worker 可继续向新版网页提供 Luna，不显示未识别档位。
+
+按 [README](../README.md) 检查标准费率、单次输出上限与项目整体额度。新连接不自动恢复 Sol/Astra，失败回本机检索，禁止自动重试与跨模型付费请求。运行 `node --test tests/openai-preview.test.mjs tests/worker.test.mjs`，`node validate.mjs` 和 `node check.mjs`。候选只做模拟请求，不以真实调用消耗额度，未覆盖真实 Astra Max 的生成耗时及账户模型权限。
+
 ## 2026-12-21 · v17 来源修复
 
 从 main 066ae33 在 `codex/feeds-recovery` 继续，保留 DeepSeek 0308be1 的模型字段。见 [#4](https://github.com/wuge1481/infodiff/issues/4)、[采集与授权说明](../SOURCES.md)。
