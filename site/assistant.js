@@ -1,5 +1,5 @@
-import { seal, unseal, presets, validBase, directService, legacyServices } from './vault.js?v=21';
-import { esc, prefs, matches, safeUrl, external } from './ui.js?v=21';
+import { seal, unseal, presets, validBase, directService, legacyServices } from './vault.js?v=22';
+import { esc, prefs, matches, safeUrl, external } from './ui.js?v=22';
 
 function localAnswer(q, data) {
   if (/天气|气温|下雨/.test(q)) {
@@ -34,14 +34,22 @@ function context(data) {
     ...(data.weather?.cities||[]).map(c=>`${c.name} ${c.current?.text} ${c.current?.temp}°`),
     ...news,...hot].join('\n').slice(0,10000);
 }
-async function request(url, body, headers={}) {
+async function request(url, body, headers={}, timeout=30000) {
   const response = await fetch(url,{
     method:'POST',redirect:'error',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json',...headers},
-    body:JSON.stringify(body),signal:AbortSignal.timeout(30000)
+    body:JSON.stringify(body),signal:AbortSignal.timeout(timeout)
   });
   if (!response.ok) throw new Error(String(response.status));
   return response.json();
 }
+// Worker 服务返回明确允许的档位，客户端只显示认识的项。
+const openAIChoices = {
+  openai: {label:'OpenAI · Luna · 省额度', price:'Luna：每百万 token 输入 $0.10 / 输出 $0.50，最多 600 输出 token（输出最多 $0.0003，另计输入）。', timeout:30000},
+  'openai-sol': {label:'OpenAI · Sol · 均衡', price:'Sol：每百万 token 输入 $2 / 输出 $10，最多 2400 输出 token（含思考，输出最多 $0.024，另计输入）。', timeout:60000},
+  'openai-astra': {label:'OpenAI · Astra Max · 高耗', price:'Astra Max：每百万 token 输入 $8 / 输出 $40，最多 8192 输出 token（含思考，输出最多约 $0.33，另计输入）。max 为 API 固定最高推理档。', timeout:110000},
+};
+const openAIChoice=id=>Object.hasOwn(openAIChoices,id)?openAIChoices[id]:null;
+const expensiveChoice=id=>id==='openai-sol'||id==='openai-astra';
 let connection={kind:'local'};
 
 async function answer(question,data,item,service=connection,choice=service.provider||"local") {
@@ -52,7 +60,7 @@ async function answer(question,data,item,service=connection,choice=service.provi
     if (provider==='local') return '';
     try {
       const r = await request(worker.replace(/\/$/,'')+(item?'/explain':'/chat'),
-        item?{provider,id:item.id||item.url}:{question,provider},{Authorization:'Bearer '+service.key});
+        item?{provider,id:item.id||item.url}:{question,provider},{Authorization:'Bearer '+service.key},openAIChoice(provider)?.timeout||30000);
       if (r.answer) return {text:r.answer,provider:r.provider||'代理'};
     } catch { /* 不跨供应商转发问题 */ }
     return '';
@@ -75,7 +83,12 @@ async function answer(question,data,item,service=connection,choice=service.provi
 function initAssistant({$,loadData,configureRefresh,notify}) {
   const panel = $('#qaPanel'), provider = $('#qaProvider'), settings = $('#settings');
   const button = $('#qaFab'), input = $('#qaInput'), messages = $('#qaMessages');
-  const dialog = $('#detailModal');
+  const dialog = $('#detailModal'), costHint = $('#qaCostHint');
+  function updateCostHint() {
+    const hint=connection.kind==='worker' ? openAIChoice(connection.provider)?.price : '';
+    costHint.hidden=!hint;
+    costHint.textContent=hint ? hint+' 标准速度；达到上限可能无完整答案，回本机检索，不自动重试或换模型。' : '';
+  }
   const localLabel = (service=connection,choice=service.provider||'local') => service.kind==='local' || (service.kind==='worker' && choice==='local') ? '本机检索 · 未调用 AI' : '服务未返回结果，已使用本机检索；可手动切换其他服务重试。';
   let generation=0, choiceRevision=0;
   async function updateProviders() {
@@ -83,20 +96,24 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
     const ticket = ++generation;
     provider.replaceChildren(new Option(connection.name||'本机检索','auto'));
     provider.disabled = true;
+    updateCostHint();
     if (!worker) return;
     const service=connection;
-    const desired=service.provider || prefs.get('provider','local');
+    const saved=prefs.get('provider','local');
+    // 新连接不恢复历史高价模型；必须在本页主动选 Sol / Astra。
+    const desired=service.provider || (expensiveChoice(saved) ? 'local' : saved);
     const revision=choiceRevision;
-    provider.replaceChildren(new Option('本机检索 · 无 AI 费用','local'), new Option('代理 · 自动（不自动选 Luna）','auto'));
+    provider.replaceChildren(new Option('本机检索 · 无 AI 费用','local'), new Option('代理 · 自动（不选 OpenAI）','auto'));
     service.provider='local';
     provider.value='local';
     provider.disabled = false;
+    updateCostHint();
     try {
       const r = await fetch(worker.replace(/\/$/,'')+'/providers',{signal:AbortSignal.timeout(6000),redirect:'error',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
         headers:{Authorization:'Bearer '+connection.key}});
       const {configured} = await r.json();
       if (generation!==ticket || !Array.isArray(configured)) return;
-      for (const [id,label] of [['deepseek','DeepSeek'],['kimi','Kimi'],['gemini','Gemini'],['custom','自定义接口'],['openai','OpenAI · Luna（省额度）']]) {
+      for (const [id,label] of [['deepseek','DeepSeek'],['kimi','Kimi'],['gemini','Gemini'],['custom','自定义接口'],...Object.entries(openAIChoices).map(([id,opt])=>[id,opt.label])]) {
         if (configured.includes(id)) provider.add(new Option(label,id));
       }
       const prev = revision===choiceRevision ? desired : service.provider;
@@ -104,12 +121,14 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
       service.provider=provider.value;
       prefs.set('provider',provider.value);
       provider.disabled = provider.length<2;
+      updateCostHint();
     } catch { /* 保持本机检索，可主动选择代理自动 */ }
   }
   provider.onchange = ()=>{
     choiceRevision++;
     if(connection.kind==='worker') connection.provider=provider.value;
     prefs.set('provider',provider.value);
+    updateCostHint();
   };
   const mode=$('#connection'), form=$('#preferences'), remember=$('#rememberKey');
   const embedded=window.top!==window.self;
@@ -160,7 +179,7 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
     $('#token').placeholder=service?'已载入，留空沿用':'仅本页使用，勿填模型密钥';
     $('#serviceHint').textContent=embedded ? '请直接打开本站后设置 AI 服务。' :
       kind==='local' ? '仅检索已发布的内容，不向 AI 服务提交问题。' :
-      worker ? '只使用你信任的代理。令牌和问题或新闻编号将发送到上方地址。请使用独立访问令牌；开启 OpenAI 后可在问答框手动选择 Luna，失败只回到本机检索，不自动换付费服务。' :
+      worker ? '只使用你信任的代理。令牌和问题或新闻编号将发送到上方地址。请使用独立访问令牌；开启 OpenAI 后可在问答框手动选择 Luna / Sol / Astra Max。后两档费用分别约为 Luna 的 20 倍 / 80 倍（相同 token 数），新连接不会恢复高价档位。失败只回到本机检索，不自动换付费服务。' :
       '问题、相关材料和密钥将直发至'+(preset.base||'上方地址')+'，可能产生费用。请核对服务地址。'+
       (secure?'默认刷新即断开。':'当前环境无法加密，刷新即断开。');
     protection();

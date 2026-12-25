@@ -243,9 +243,15 @@ test('独立部署按数据目录推断来源，来源白名单不改变读取�
   assert.deepEqual(trace,[[origin+'/reader/data/news.json',undefined],['https://data.invalid/site/data/news.json',undefined]]);
 });
 
-test('OpenAI Luna 仅显式选择，走低成本 Responses；默认仍用原服务', async t => {
+test('OpenAI 三档均仅显式选择、使用固定模型和标准速度；自动仍选原服务', async t => {
   const env={DEEPSEEK_API_KEY:'fake-deepseek',OPENAI_API_KEY:'fake-openai'};
   const trace=[];
+  const specs={
+    openai:['gpt-6-luna','none',600,'OpenAI · Luna'],
+    'openai-sol':['gpt-6.2-sol','low',2400,'OpenAI · Sol'],
+    'openai-astra':['gpt-6.3-astra','max',8192,'OpenAI · Astra Max'],
+  };
+  let selected='openai';
   t.mock.method(globalThis,'fetch',async(url,options)=>{
     const u=new URL(url);
     trace.push({u,options});
@@ -254,12 +260,14 @@ test('OpenAI Luna 仅显式选择，走低成本 Responses；默认仍用原服�
       assert.equal(options.headers.Authorization,'Bearer fake-openai');
       assert.equal(options.redirect,'manual');
       const b=JSON.parse(options.body);
-      assert.equal(b.model,'gpt-6-luna');
-      assert.deepEqual(b.reasoning,{effort:'none'});
-      assert.equal(b.max_output_tokens,600);
+      const [model,effort,cap,label]=specs[selected];
+      assert.equal(b.model,model);
+      assert.deepEqual(b.reasoning,{effort});
+      assert.equal(b.max_output_tokens,cap);
+      assert.equal(b.service_tier,'default');
       assert.equal(b.store,false);
       assert.match(b.input,/今日摘要|新闻标题/);
-      return Response.json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:'Luna 测试回答'}]}]});
+      return Response.json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:label+' 测试回答'}]}]});
     }
     if(u.hostname==='api.deepseek.com'){
       assert.equal(options.headers.Authorization,'Bearer fake-deepseek');
@@ -269,17 +277,21 @@ test('OpenAI Luna 仅显式选择，走低成本 Responses；默认仍用原服�
     return Response.json({news,hot,digest}[u.pathname.split('/').pop().replace('.json','')]);
   });
   const list=await invoke('providers',{method:'GET',env});
-  assert.deepEqual(await list.json(),{configured:['deepseek','openai']});
+  assert.deepEqual(await list.json(),{configured:['deepseek','openai','openai-sol','openai-astra']});
   assert.equal(trace.length,0);
-  for(const [path,body] of [['chat',{question:'今天要点',provider:'openai'}],['explain',{id:'n1',provider:'openai'}]]){
-    const res=await invoke(path,{body:JSON.stringify(body),env});
-    assert.equal(res.status,200);
-    assert.deepEqual(await res.json(),{answer:'Luna 测试回答',provider:'OpenAI · Luna'});
+  for(const [provider,[,,,label]] of Object.entries(specs)){
+    selected=provider;
+    for(const [path,input] of [['chat',{question:'今天要点'}],['explain',{id:'n1'}]]){
+      const body={...input,provider,model:'unauthorized-model',reasoning:{effort:'persistent'},max_output_tokens:999999,service_tier:'ultrafast'};
+      const res=await invoke(path,{body:JSON.stringify(body),env});
+      assert.equal(res.status,200);
+      assert.deepEqual(await res.json(),{answer:label+' 测试回答',provider:label});
+    }
   }
   const res=await invoke('chat',{body:JSON.stringify({question:'测试'}),env});
   assert.deepEqual(await res.json(),{answer:'DeepSeek 测试回答',provider:'DeepSeek'});
   const n=trace.length;
-  for(const provider of ['auto','local']){
+  for(const provider of ['auto','local','ultra','gpt-6.3-astra','constructor','__proto__', ['openai-astra']]){
     const r=await invoke('chat',{body:JSON.stringify({question:'测试',provider}),env:{OPENAI_API_KEY:'fake-openai'}});
     assert.equal(r.status,400);
   }
@@ -294,13 +306,30 @@ test('OpenAI 余额不足/超限、未配置或使用模型密钥作令牌时，
     if(url.endsWith('news.json')) return Response.json(news);
     return Response.json({error:{code:'credit_balance_exhausted'}},{status:429});
   });
-  const body=JSON.stringify({provider:'openai',id:'n1'});
-  const fail=await invoke('explain',{env,body});
-  assert.equal(fail.status,500);
+  for(const provider of ['openai','openai-sol','openai-astra']){
+    const body=JSON.stringify({provider,id:'n1'});
+    const before=calls.length;
+    const fail=await invoke('explain',{env,body});
+    assert.equal(fail.status,500);
+    assert.deepEqual(calls.slice(before).filter(u=>u.startsWith('https://api.')),['https://api.openai.com/v1/responses']);
+    assert.doesNotMatch(await fail.text(),/fake-openai|credit_balance_exhausted/);
+    const after=calls.length;
+    assert.equal((await invoke('explain',{env:{DEEPSEEK_API_KEY:'fake-deepseek'},body})).status,400);
+    assert.equal((await invoke('explain',{env:{...env,OPENAI_API_KEY:token},body})).status,503);
+    assert.equal(calls.length,after);
+  }
+});
+
+test('Astra 到达输出上限时不展示不完整答案，也不发起重试', async t => {
+  const calls=[];
+  t.mock.method(globalThis,'fetch',async(url)=>{
+    calls.push(url);
+    if(url.endsWith('news.json')) return Response.json(news);
+    return Response.json({status:'incomplete',incomplete_details:{reason:'max_output_tokens'},output:[{type:'reasoning'},{type:'message',content:[{type:'output_text',text:'不完整回答'}]}]});
+  });
+  const env={OPENAI_API_KEY:'offline-key',DEEPSEEK_API_KEY:'offline-other'};
+  const res=await invoke('explain',{env,body:JSON.stringify({provider:'openai-astra',id:'n1'})});
+  assert.equal(res.status,500);
+  assert.doesNotMatch(await res.text(),/不完整回答/);
   assert.deepEqual(calls.filter(u=>u.startsWith('https://api.')),['https://api.openai.com/v1/responses']);
-  assert.doesNotMatch(await fail.text(),/fake-openai|credit_balance_exhausted/);
-  const before=calls.length;
-  assert.equal((await invoke('explain',{env:{DEEPSEEK_API_KEY:'fake-deepseek'},body})).status,400);
-  assert.equal((await invoke('explain',{env:{...env,OPENAI_API_KEY:token},body})).status,503);
-  assert.equal(calls.length,before);
 });
