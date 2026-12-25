@@ -19,6 +19,13 @@ test('RSS 与 Atom 只取可打开的正文链接，解码摘要和补全相对�
   assert.deepEqual(parseRSS(item('假地址','javascript:alert(1)')+item('缺链接',''),example),[]);
   assert.equal(parseRSS('<item rdf:about="https://example.org/1"><title>A</title></item>')[0].url,example+'1');
 });
+
+test('parseRSS 清理 HN 元数据模板和 WordPress 尾部噪声',()=>{
+  const hn='<item><title>HN Post</title><link>https://example.org/hn</link><description>Article URL: https://example.org/hn Comments URL: https://news.ycombinator.com/item?id=1 Points: 21 # Comments: 2</description></item>';
+  assert.equal(parseRSS(hn,example)[0].summary,'');
+  const wp='<item><title>WP</title><link>https://example.org/wp</link><description>Real summary here. The post WP Title appeared first on Some Blog.</description></item>';
+  assert.equal(parseRSS(wp,example)[0].summary,'Real summary here.');
+});
 test('HTTP 403、无条目、返回旧闻时尝试同域索引，拒绝冒名来源',async()=>{
   const feed={name:'示例',url:example,fallback:'example.org'};
   for(const first of [new Error('HTTP 403'),'<html>登录</html>',item('旧闻',example+'t','<pubDate>2001-01-01</pubDate>')]) {

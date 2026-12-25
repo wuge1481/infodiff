@@ -240,22 +240,28 @@ function readFeedText(url,options) {
 }
 
 // ---------------- 热搜 ----------------
+let tophubFailures = 0;
 async function fetchHotPlatform(p) {
   const mk=(rows,extra)=>platformResult(p,rows,OPTIONS.perHotMax,extra);
-  // 聚合源优先 (tophub, 免登录)
-  if (p.tophub) {
+  // 聚合源优先 (tophub, 免登录)；连续失败 2 次后本轮熔断跳过，避免重复请求拖慢任务
+  if (p.tophub && tophubFailures < 2) {
     try {
       const html = await fetchText(`https://tophub.today/n/${p.tophub}`, {
         headers: { Referer: "https://tophub.today/" },
       });
       const list = parseTopHub(html).slice(0, OPTIONS.perHotMax);
       if (list.length) {
+        tophubFailures = 0;
         log(`热搜 ${p.name} ← tophub (+${list.length})`);
         return mk(list,{url:"https://tophub.today/n/"+p.tophub,description:"经今日热榜收录，条目链接指向原站。"});
       }
+      tophubFailures++;
     } catch (e) {
+      tophubFailures++;
       warn(`热搜 ${p.name} (tophub) 失败: ${safeError(e)}`);
     }
+  } else if (p.tophub) {
+    warn(`热搜 ${p.name} (tophub) 跳过: 本轮上游已连续失败`);
   }
   try {
     const readers={readJSON:fetchJSON,readText:fetchText,limit:OPTIONS.perHotMax};
@@ -694,7 +700,7 @@ async function generateDigest(newsCategories, hotPlatforms) {
   if (!generator.enabled) { warn("本轮未启用模型，跳过 AI 解读生成"); return null; }
   const { index, dataText } = buildDataIndex(newsCategories, hotPlatforms);
   const digest = await aiJson(
-    "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题(按重要性从高到低,前 4-6 条为当日最重要的核心话题),每个话题说明:发生了什么、为什么重要、意味着什么、接下来关注什么,并标注所属领域。硬性要求:①每个话题必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接，只选直接相关的条目，热搜词与讨论不能作为独立事实确认;②只依据给定数据,数据中没有的信息不要写,重要影响或预测若无材料支持,明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
+    "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题(按重要性从高到低,前 4-6 条为当日最重要的核心话题),每个话题说明:发生了什么、为什么重要、意味着什么、接下来关注什么,并标注所属领域。硬性要求:①每个话题必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接，只选直接相关的条目，热搜词与讨论不能作为独立事实确认;②只依据给定数据,数据中没有的信息不要写,重要影响或预测若无材料支持,明确写「现有材料不足,需核验原文」;③每个话题只归纳同一事件簇内直接相关的事实,严禁把不同事件或无关行业新闻强行拼接进同一句话;④客观中立不站队;⑤输出严格 JSON。",
     `今天的数据(每条都有编号,引用依据时用编号):\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"整体形势 2-3 句","items":[{"topic":"话题","category":"领域(只能从以下选:科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["H3","N12"],"tags":["细分标签1"]}]}。items 按全局重要性从高到低排序, 共 10-12 条(前 4-6 条是最重要核心话题); sources 为依据编号数组, 每项 1-6 个编号。`,
     5000
   );
@@ -869,6 +875,27 @@ async function selfHealDailies(boardDate) {
     } catch (e) {
       warn(`自愈补生成 ${ds} 总榜失败: ${safeError(e)}`);
     }
+  }
+}
+
+// 若 site/history/ 中已有更新且非 stale 的总榜，同步到 site/data/daily.json，避免非夜间补跑导致首页日榜滞后
+function syncLatestDaily(boardDate) {
+  const histDir = join(__dirname, "site", "history");
+  const cur = readJson("daily.json");
+  const curDate = cur && typeof cur.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(cur.date) ? cur.date : "";
+  for (let i = 0; i <= 7; i++) {
+    const ds = precedingDay(boardDate, i);
+    if (curDate && ds <= curDate) break;
+    const p = join(histDir, ds, "daily.json");
+    if (!existsSync(p)) continue;
+    try {
+      const rec = JSON.parse(readFileSync(p, "utf8"));
+      if (belongsTo(ds, "daily.json", rec) && !rec.stale && Array.isArray(rec.items) && rec.items.length) {
+        writeFileSync(join(DATA_DIR, "daily.json"), JSON.stringify(rec, null, 2));
+        log(`同步最新日榜 ${ds} 到 site/data/daily.json`);
+        return;
+      }
+    } catch {}
   }
 }
 
@@ -1391,6 +1418,7 @@ async function main() {
     (n, c) => n + c.subs.reduce((m, s) => m + s.items.length, 0), 0);
 
   log("== 热搜 ==");
+  tophubFailures = 0;
   let platforms = [];
   for (const p of HOT_PLATFORMS) {
     platforms.push(await fetchHotPlatform(p));
@@ -1468,8 +1496,9 @@ async function main() {
     }
   }
 
-  // 自愈: 补生成最近缺失日期的总榜(每次运行都检查)
+  // 自愈: 补生成最近缺失日期的总榜(每次运行都检查)，并把较新的历史日榜同步回 site/data/daily.json
   if (generator.enabled) await selfHealDailies(boardDate);
+  syncLatestDaily(boardDate);
 
   if (inNightly) {
     const late = today !== boardDate;
