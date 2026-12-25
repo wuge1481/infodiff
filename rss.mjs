@@ -17,6 +17,15 @@ export function publicLink(value,base) {
   } catch {return ''}
 }
 const clean=s=>s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+function cleanSummary(raw) {
+  let s = clean(raw);
+  if (!s) return '';
+  // 清理 Hacker News RSS 固定元数据模板（避免浪费翻译额度及污染阅读摘要）
+  if (/^Article URL:\s*\S+[\s\S]*Comments URL:/i.test(s)) return '';
+  // 清理 WordPress RSS 尾部模板（如 "... The post Title appeared first on ..." 或截断尾巴）
+  s = s.replace(/\s*The post\b[\s\S]*?(?:appeared first on\b[\s\S]*|[….]\s*)$/i, '').trim();
+  return s;
+}
 const body=(s,name)=>s.match(new RegExp('<'+name+'(?:\\s[^>]*)?>([\\s\\S]*?)<\\/'+name+'>','i'))?.[1]||'';
 const tag=(s,name)=>decodeEntities(body(s,name)).trim();
 const attr=(s,name)=>decodeEntities(s.match(new RegExp('\\s'+name+'\\s*=\\s*["\\x27]([^"\\x27]*)["\\x27]','i'))?.[1]||'');
@@ -39,7 +48,7 @@ export function parseRSS(xml,base) {
   for(const b of blocks) {
     const title=clean(tag(b,'title')),url=linkFor(b,base);
     if(!title||!url) continue;
-    const summary=clean(tag(b,'description')||tag(b,'summary')||tag(b,'content:encoded')||tag(b,'content'));
+    const summary=cleanSummary(tag(b,'description')||tag(b,'summary')||tag(b,'content:encoded')||tag(b,'content'));
     const date=Date.parse(tag(b,'pubDate')||tag(b,'published')||tag(b,'updated')||tag(b,'dc:date'));
     const publisher=publicLink(attr(b.match(/<source\b[^>]*>/i)?.[0]||'','url'));
     out.push({title,url,summary:summary.length>220?summary.slice(0,220)+'…':summary,

@@ -800,6 +800,27 @@ async function selfHealDailies(boardDate) {
   }
 }
 
+// 若 site/history/ 中已有更新且非 stale 的总榜，同步到 site/data/daily.json，避免非夜间补跑导致首页日榜滞后
+function syncLatestDaily(boardDate) {
+  const histDir = join(__dirname, "site", "history");
+  const cur = readJson("daily.json");
+  const curDate = cur && typeof cur.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(cur.date) ? cur.date : "";
+  for (let i = 0; i <= 7; i++) {
+    const ds = precedingDay(boardDate, i);
+    if (curDate && ds <= curDate) break;
+    const p = join(histDir, ds, "daily.json");
+    if (!existsSync(p)) continue;
+    try {
+      const rec = JSON.parse(readFileSync(p, "utf8"));
+      if (belongsTo(ds, "daily.json", rec) && !rec.stale && Array.isArray(rec.items) && rec.items.length) {
+        writeFileSync(join(DATA_DIR, "daily.json"), JSON.stringify(rec, null, 2));
+        log(`同步最新日榜 ${ds} 到 site/data/daily.json`);
+        return;
+      }
+    } catch {}
+  }
+}
+
 async function generateWeekly(boardDate) {
   if (!generator.enabled) { warn("本轮未启用模型，跳过周榜生成"); return null; }
   const histDir = join(__dirname, "site", "history");
@@ -1396,8 +1417,9 @@ async function main() {
     }
   }
 
-  // 自愈: 补生成最近缺失日期的总榜(每次运行都检查)
+  // 自愈: 补生成最近缺失日期的总榜(每次运行都检查)，并把较新的历史日榜同步回 site/data/daily.json
   if (generator.enabled) await selfHealDailies(boardDate);
+  syncLatestDaily(boardDate);
 
   if (inNightly) {
     const late = today !== boardDate;
