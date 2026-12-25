@@ -60,6 +60,9 @@ export const CATEGORIES = [
           { name: "量子位", url: "https://www.qbitai.com/feed" },
           { name: "MIT 科技评论", url: "https://www.technologyreview.com/feed/" },
           { name: "谷歌新闻·AI", gnews: "人工智能 OR AI", hl: "zh-CN", gl: "CN" },
+          // X(推特) 只能经 Google 新闻索引收录(链接经 Google 新闻跳转原帖), 来源标 X。
+          { name: "X · AI 官方与大佬", gnews: 'site:x.com ("OpenAI" OR "Anthropic" OR "Sam Altman" OR "Dario Amodei" OR "xAI" OR "Google DeepMind" OR "Gemini")', hl: "en-US", gl: "US" },
+          { name: "X · 中文 AI 圈", gnews: "site:x.com (人工智能 OR 大模型 OR 智能体 OR AI)", hl: "zh-CN", gl: "CN" },
         ],
       },
       {
@@ -188,6 +191,7 @@ export const CATEGORIES = [
           { name: "财新网", gnews: "site:caixin.com" },
           { name: "FT中文网", url: "https://www.ftchinese.com/rss/feed" },
           { name: "谷歌新闻·财经", gnews: "财经 OR 宏观经济 OR 市场", hl: "zh-CN", gl: "CN" },
+          { name: "X · 财经与公司", gnews: 'site:x.com ("NVIDIA" OR "Tesla" OR "Federal Reserve" OR "earnings" OR "IPO" OR "Microsoft")', hl: "en-US", gl: "US" },
         ],
       },
       {
