@@ -589,3 +589,63 @@ a.perk-name:hover {color:var(--blue)}
 .perk-sources {margin:6px 0 0;font-size:.8125rem;color:var(--soft);line-height:1.7}
 .perk-sources a {color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px) {.perk-grid {grid-template-columns:1fr}}
+
+/* 新番时间线 */
+.anime-lead {margin:-6px 0 12px;color:var(--soft);font-size:.9375rem;line-height:1.7}
+.anime-warn {color:#a35a05}
+[data-theme=dark] .anime-warn {color:#ffc37a}
+.anime-stats {margin:4px 0 14px;color:var(--soft);font-size:.8125rem;line-height:1.6}
+.anime-quarter {padding:0;overflow:hidden;margin:0 0 12px;border-radius:14px}
+.anime-quarter>summary {display:flex;align-items:center;gap:8px;padding:13px 16px;cursor:pointer;list-style:none;user-select:none}
+.anime-quarter>summary::-webkit-details-marker {display:none}
+.anime-quarter>summary:hover {background:var(--inset)}
+.anime-qtitle {font-size:1.02rem;font-weight:700;color:var(--ink)}
+.anime-quarter>summary small {margin-left:auto;color:var(--soft);font-size:.8125rem;font-weight:400;text-align:right}
+.anime-quarter>summary svg {flex:none;color:var(--soft);transition:transform .2s}
+.anime-quarter[open]>summary svg {transform:rotate(180deg)}
+.anime-quarter[open]>summary {border-bottom:1px solid var(--line)}
+.anime-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:14px}
+.anime-card {display:flex;gap:12px;align-items:flex-start;padding:12px;text-decoration:none;color:inherit;min-width:0;transition:transform .15s,border-color .15s}
+a.anime-card:hover {transform:translateY(-2px);border-color:var(--blue)}
+.anime-poster {position:relative;flex:none;display:block;width:82px;height:116px;border-radius:10px;overflow:hidden;background:var(--inset)}
+.anime-poster img {display:block;width:100%;height:100%;object-fit:cover}
+.anime-format {position:absolute;left:5px;top:5px;padding:1px 5px;border-radius:5px;background:rgba(10,16,26,.78);color:#fff;font-size:10px;line-height:1.5}
+.anime-score {position:absolute;right:5px;bottom:5px;padding:1px 5px;border-radius:5px;background:rgba(10,16,26,.82);color:#ffd166;font-size:11px;font-weight:700;line-height:1.5}
+.anime-info {display:flex;flex-direction:column;gap:4px;min-width:0}
+.anime-title {font-size:.9rem;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+.anime-native {color:var(--soft);font-size:.75rem;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.anime-air {display:flex;align-items:center;gap:4px;color:var(--blue);font-size:.75rem;line-height:1.4}
+.anime-air svg {flex:none}
+.anime-meta,.anime-studio {color:var(--soft);font-size:.75rem;line-height:1.45;overflow-wrap:anywhere}
+.anime-desc {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--body);font-size:.78rem;line-height:1.55}
+.anime-quarter-note {margin:0;padding:14px 16px}
+.anime-weekly {margin:22px 0 8px}
+.anime-weekly h2 {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;font-size:1.05rem;color:var(--ink)}
+.anime-weekly h2 small {color:var(--soft);font-size:.78rem;font-weight:400}
+.anime-days {display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;align-items:start}
+.anime-day {min-width:0;padding:10px 10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.anime-day.today {border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.anime-day h3 {display:flex;align-items:baseline;gap:6px;margin:0 0 9px;font-size:.86rem;color:var(--ink)}
+.anime-day.today h3 {color:var(--blue)}
+.anime-day h3 small {color:var(--soft);font-weight:400;font-size:.7rem}
+.anime-day.today h3 small.anime-today {color:var(--blue)}
+.anime-day ul {display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.anime-day li a {display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink);text-decoration:none}
+.anime-day li a:hover b {color:var(--blue)}
+.anime-day li img {flex:none;width:34px;height:48px;border-radius:6px;object-fit:cover;background:var(--inset)}
+.anime-day li span {display:block;min-width:0}
+.anime-day li b {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.78rem;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.anime-day li small {display:block;margin-top:2px;color:var(--soft);font-size:.7rem;line-height:1.4}
+.anime-more {margin-top:8px}
+.anime-more>summary {cursor:pointer;color:var(--blue);font-size:.75rem}
+.anime-more ul {margin-top:8px}
+.anime-bangumi {margin-top:26px}
+.anime-sources {margin:18px 0 0;color:var(--soft);font-size:.8125rem;line-height:1.7}
+.anime-sources a {color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px) {
+  .anime-grid {grid-template-columns:1fr;padding:10px}
+  .anime-poster {width:70px;height:100px}
+  .anime-days {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .anime-day {padding:8px 8px 10px;border-radius:12px}
+}
+@media (max-width:380px) {.anime-days {grid-template-columns:1fr}}

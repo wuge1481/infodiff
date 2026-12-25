@@ -10,6 +10,7 @@ const checks = {
   airank: d=>typeof d==='object',
   learn: d=>Array.isArray(d.concepts)&&Array.isArray(d.paths)&&Array.isArray(d.resources)&&Array.isArray(d.quiz),
   perks: d=>Array.isArray(d.domestic)&&Array.isArray(d.global),
+  anime: d=>Array.isArray(d.quarters)&&d.week&&Array.isArray(d.week.days),
   meta: d=>typeof d.updatedAt==='string'
 };
 const paths = {history:'./history/index.json', plugins:'./data/dshplugins.json'};

@@ -1,6 +1,6 @@
 // AI 福利：社区整理的平台赠送/免费额度（带时效），以及海外免费 API 的可用性探测。
 // 只做索引，活动规则与额度随时变化，以官方页面为准。
-import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=23';
+import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=24';
 
 const STATUS = { ending:'即将到期', active:'有效', expired:'已结束', unverified:'以官方为准' };
 const GLOBAL = { ok:'可用', partial:'部分可用', unverified:'待核实', down:'离线' };
