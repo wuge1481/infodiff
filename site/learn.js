@@ -1,9 +1,31 @@
-import { esc, prefs, matches, external } from './ui.js?v=19';
+import { esc, prefs, matches, external } from './ui.js?v=20';
 
 // 「AI 学习」板块：每日一词 / 知识地图 / 学习路径 / 每周小测 / 资源库 / 进度。
 // 进度只存在本机浏览器（prefs → localStorage），不上传任何服务器。
 
 const LEVELS = { 1: '入门', 2: '进阶', 3: '实战' };
+const PITFALLS = {
+  token: '不同模型分词器差异很大，中文「1 字 ≈ 多少 token」并非固定值（常见约 0.5–1.5 个），精确计费应看对应厂商的分词统计。',
+  'context-window': '窗口写着 1M tokens 不代表塞满就能完美回忆——长文本中间信息仍可能被忽略（Lost in the Middle），关键指令宜放开头或结尾。',
+  hallucination: '大模型语气越笃定，不代表事实越准确；遇到具体日期、数字、法律条文和论文引用务必回溯原链接核实。',
+  rag: 'RAG 只能降低编造概率，若检索阶段召回了过时或无关切片，模型依然会「一本正经地依据错材料作答」。',
+  agent: '并不是套个循环就叫好用——缺乏护栏与验证条件的 Agent 容易反复犯错或无限空转烧 Token。',
+  mcp: 'MCP 只是统一的连接协议，本身不保证工具安全；接入第三方 MCP 服务前需审阅它能读写哪些本地文件或凭据。',
+  quantization: '更低比特（如 Q4）虽省显存，但数学推理和严谨代码任务掉点往往比闲聊更明显，选型前应实测目标任务。',
+  evaluation: '榜单第一只代表在「那套测试集与设置」下第一，公开题集可能被污染，人类偏好榜也受回答长度与语气影响。',
+  rlhf: 'RLHF 让回答更讨喜、更礼貌，但也可能带来「迎合用户」（被反驳就放弃正确答案）的副作用。',
+  cot: '思维链能提升复杂推理准确率，但并非所有简单问答都需要长思考，过度思考既慢又费额度。',
+  'open-weights': '「开放权重」不等于「完全开源」（代码/训练数据不一定公开，商用许可也有条框），部署前务必核对 LICENSE。',
+  prompt: '堆砌「你是世界顶级专家」不如直接给清目标、输入边界、反例与输出格式，效果更稳定。',
+  memory: '模型的「长期记忆」大多靠外部数据库或文件注入上下文实现，模型权重本身不会因你聊天而实时改写。',
+  'function-calling': '模型只负责生成「想调用的参数 JSON」，真正执行操作的是宿主程序——务必在宿主侧校验权限与参数合法性。',
+};
+const QUIZ_CONCEPT = {
+  q1: 'token', q2: 'context-window', q3: 'embedding', q4: 'training-inference', q5: 'attention',
+  q6: 'moe', q7: 'quantization', q8: 'rlhf', q9: 'structured-output', q10: 'cot',
+  q11: 'rag', q12: 'system-prompt', q13: 'agent', q14: 'mcp', q15: 'function-calling',
+  q16: 'memory', q17: 'alignment', q18: 'guardrails', q19: 'privacy', q20: 'evaluation',
+};
 const ui = { area: 'all', resLevel: 'all', offset: 0, answers: {}, quiz: null };
 let currentData = null;
 let currentPicks = [];
@@ -67,6 +89,7 @@ function conceptBody(c, ctx) {
     <p class="learn-detail">${esc(c.detail || '')}</p>
     <div class="learn-note"><b>为什么重要</b>${esc(c.why || '')}</div>
     <div class="learn-note"><b>举个例子</b>${esc(c.example || '')}</div>
+    ${PITFALLS[c.id] ? `<div class="learn-note pitfall"><b>常见误区</b>${esc(PITFALLS[c.id])}</div>` : ''}
     <div class="learn-actions">
       <button class="learn-btn${learnedOn ? ' on' : ''}" data-learn-act="learn" data-id="${esc(c.id)}" aria-pressed="${learnedOn}">${learnedOn ? '✓ 学会了' : '标记学会'}</button>
       <button class="learn-btn${savedOn ? ' on' : ''}" data-learn-act="save" data-id="${esc(c.id)}" aria-pressed="${savedOn}">${savedOn ? '★ 已收藏' : '☆ 收藏'}</button>
@@ -89,10 +112,16 @@ function renderQuiz(data, ctx) {
   const stored = ui.quiz || storedQuiz();
   const areaName = ctx.areaName;
   if (stored) {
-    const rows = currentPicks.map((q, i) => `<div class="learn-q done">
+    const rows = currentPicks.map((q, i) => {
+      const cid = q.concept || QUIZ_CONCEPT[q.id];
+      const back = cid && ctx.byId.has(cid)
+        ? `<button class="chip learn-back" data-learn-act="goto" data-id="${esc(cid)}">回看概念：${esc(ctx.terms.get(cid) || cid)} ↗</button>`
+        : '';
+      return `<div class="learn-q done">
       <p><b>${i + 1}. ${esc(q.q)}</b></p>
       <div class="learn-opts">${q.options.map((o, j) => `<span class="${j === q.answer ? 'right' : ''}">${esc(o)}${j === q.answer ? ' ✓' : ''}</span>`).join('')}</div>
-      <p class="learn-explain">${esc(q.explain || '')}</p></div>`).join('');
+      <p class="learn-explain">${esc(q.explain || '')} ${back}</p></div>`;
+    }).join('');
     return `<section class="panel block learn-block" id="learn-quiz">
       <h2>每周小测 <small>5 题 · 每周轮换</small></h2>
       <p class="learn-score">本周成绩 <b>${stored.score} / ${stored.total}</b> ${stored.score === stored.total ? '🎉 全对！' : stored.score >= stored.total - 1 ? '不错！' : '没关系，回去看看知识地图再试一次。'}</p>
