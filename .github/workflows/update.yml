@@ -61,6 +61,10 @@ jobs:
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
           AI_MODEL: ${{ secrets.AI_MODEL }}
+      - name: AI 福利数据（免费额度与活动）
+        run: node perks.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: 生成历史回看和来源健康索引
         run: node extras.mjs
       - name: 校验数据
