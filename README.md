@@ -22,7 +22,7 @@
 
 使用 Node.js 22，运行 `node self-host.mjs start` 即可从本机快照启动并定时更新。无需 API Key，未启用模型时可从新材料生成有出处的规则简报和日榜。周月榜等高级生成内容可能沿用最近一次可用版本。安装为桌面或手机快捷应用、访问离线内容需要浏览器支持，首次应在线打开需要的板块。
 
-[独立运行、备份与还原、Windows、Linux、Docker 和 NAS](docs/SELF_HOST.md) · [可选无登录反馈](docs/FEEDBACK.md) · [数据来源](SOURCES.md) · [隐私](PRIVACY.md)
+[独立运行、备份与还原、Windows、Linux、Docker 和 NAS](docs/SELF_HOST.md) · [可选无登录反馈](docs/FEEDBACK.md) · [数据来源](SOURCES.md) · [隐私](PRIVACY.md) · [B站视频交接（给另一个 Agent 的记忆块）](docs/BILIBILI-VIDEO-HANDOFF.md)
 
 ## 许可与参与
 
