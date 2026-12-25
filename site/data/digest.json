@@ -1,95 +1,158 @@
 {
-  "summary": "今日信息焦点集中于中美芯片博弈升级与国内稳市场政策协同，同时AI智能体进入淘汰赛与平台接入竞争阶段。社会民生方面，上海出租车新规、社保挂靠代缴乱象及京东高额年终奖引发广泛讨论。",
+  "summary": "今日信息焦点集中在中央政治局民主生活会与明年财政、消费政策部署，以及央行就股市发声；国际方面俄乌停火首日互指违约、芬兰称俄导弹侵犯领空，地缘紧张未解。科技侧，AI巨头Anthropic被曝收购并销毁850吨纸质书用于训练、大厂集体关停Agent、谷歌Antigravity支持中文等成为讨论热点；民生侧寒潮持续、上海出租车新规、生育省份排名等受关注。",
   "items": [
     {
-      "topic": "中美芯片博弈升级：美芯片法案生效在即，中方表态必反制",
+      "topic": "中共中央政治局召开民主生活会",
       "category": "国际/时政",
-      "overview": "外交部回应若美芯片法案生效中方必反制，同时美方被曝将限制芯片出口；另有报道称中国343台光刻机维修需等特朗普签字。",
-      "why": "芯片出口管制直接冲击全球半导体供应链，并可能重塑中美科技产业格局。",
-      "implication": "中方反制表态意味着双边科技摩擦可能进一步升级；光刻机维修受阻将影响国内晶圆厂产能维护。",
-      "next": "关注美芯片法案具体生效时间、中方反制措施细节及光刻机维修审批进展。",
+      "overview": "中共中央政治局召开民主生活会，习近平主持会议并发表重要讲话。",
+      "why": "这是年末最高层级的党内政治生活安排，通常释放下一阶段政策与作风导向信号。",
+      "implication": "现有材料仅提供标题，具体讲话内容与政策指向不足，需核验原文。",
+      "next": "关注会议通稿全文及后续政策部署的公开表述。",
       "sources": [
         {
-          "title": "中方回应特朗普将限制芯片出口",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E6%96%B9%E5%9B%9E%E5%BA%94%E7%89%B9%E6%9C%97%E6%99%AE%E5%B0%86%E9%99%90%E5%88%B6%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3"
-        },
-        {
-          "title": "外交部：若美芯片法案生效 中方必反制",
+          "title": "中共中央政治局召开民主生活会",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A4%96%E4%BA%A4%E9%83%A8%EF%BC%9A%E8%8B%A5%E7%BE%8E%E8%8A%AF%E7%89%87%E6%B3%95%E6%A1%88%E7%94%9F%E6%95%88+%E4%B8%AD%E6%96%B9%E5%BF%85%E5%8F%8D%E5%88%B6&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%85%B1%E4%B8%AD%E5%A4%AE%E6%94%BF%E6%B2%BB%E5%B1%80%E5%8F%AC%E5%BC%80%E6%B0%91%E4%B8%BB%E7%94%9F%E6%B4%BB%E4%BC%9A&sa=fyb_news"
         },
         {
-          "title": "若美方芯片法案生效 中方必将反制",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723047199067717683/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723047199067717683%22%2C%22hot_board_impr_id%22%3A%22202612251942288636AC509E885C7C29FA%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%8B%A5%E7%BE%8E%E6%96%B9%E8%8A%AF%E7%89%87%E6%B3%95%E6%A1%88%E7%94%9F%E6%95%88+%E4%B8%AD%E6%96%B9%E5%BF%85%E5%B0%86%E5%8F%8D%E5%88%B6%22%7D&rank=&style_id=40132&topic_id=7723047199067717683"
-        },
-        {
-          "title": "让不让修中国的343台光刻机，在等特朗普签字",
-          "source": "果壳科学",
-          "url": "https://www.guokr.com/article/470977"
-        },
-        {
-          "title": "人民锐评：美国的出口管制，中国的突破阶梯",
+          "title": "中共中央政治局召开民主生活会 习近平主持会议并发表重要讲话",
           "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261225A0AT3B00"
-        },
-        {
-          "title": "人民锐评：美国的出口管制，中国的突破阶梯",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34783709"
+          "url": "https://view.inews.qq.com/a/20261225A0FU3D00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "芯片",
-        "出口管制",
-        "中美关系"
+        "政治局",
+        "高层会议"
       ]
     },
     {
-      "topic": "央行、证监会密集发声稳市场，多部门协同维护资本市场",
+      "topic": "明年财政支出与消费扩容政策部署",
       "category": "财经/市场",
-      "overview": "央行例会强调维护金融市场稳定运行、完善资本市场稳市机制并提供充足流动性；证监会主席带队与央行、国资委、金融监管总局交流资本市场改革发展稳定工作。",
-      "why": "多部门协同稳市场信号明确，有助于稳定投资者预期和金融市场运行。",
-      "implication": "政策层面正形成跨部门合力，后续可能出台更多稳市工具；但具体措施和力度现有材料不足，需核验原文。",
-      "next": "关注后续稳市政策落地情况、流动性投放节奏及资本市场改革细则。",
+      "overview": "热搜出现“明年国家的钱这样花”，商务部称2027年将推动消费扩容提质，两办印发2027年双节工作通知。",
+      "why": "财政支出方向与消费刺激政策直接关系明年宏观需求与市场预期。",
+      "implication": "现有材料仅为标题级信息，具体规模、工具与时间表不足，需核验原文。",
+      "next": "关注预算安排、消费补贴与双节保供稳价的具体文件。",
       "sources": [
         {
-          "title": "央行就股市发声",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%A4%AE%E8%A1%8C%E5%B0%B1%E8%82%A1%E5%B8%82%E5%8F%91%E5%A3%B0"
+          "title": "明年 国家的钱这样花",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%98%8E%E5%B9%B4+%E5%9B%BD%E5%AE%B6%E7%9A%84%E9%92%B1%E8%BF%99%E6%A0%B7%E8%8A%B1&sa=fyb_news"
         },
         {
-          "title": "央行最新例会：维护金融市场稳定运行，完善资本市场稳市机制，提供充足流动性保障 - ThePaper.cn",
-          "source": "谷歌新闻·财经",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4zY2EzVThhZW0wZENlV1JBSHR5MWlIaTZueEVVMmwxWHZxdEFwcDFhVm1HNmFfSEZ6ZHBlVURUUll2ZTFLc28xYjFmWXNjZGpVanZRNUdmXzdHal9kcjRNQw?oc=5"
+          "title": "商务部2027年将推动消费扩容提质",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%95%86%E5%8A%A1%E9%83%A82027%E5%B9%B4%E5%B0%86%E6%8E%A8%E5%8A%A8%E6%B6%88%E8%B4%B9%E6%89%A9%E5%AE%B9%E6%8F%90%E8%B4%A8&rankType=1"
         },
         {
-          "title": "中国证监会就资本市场改革发展稳定相关工作与中国人民银行、国务院国资委、金融监管总局等交流",
-          "source": "华尔街见闻",
-          "url": "https://wallstreetcn.com/articles/3788927"
+          "title": "两办印发2027年双节工作通知",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%A4%E5%8A%9E%E5%8D%B0%E5%8F%912027%E5%B9%B4%E5%8F%8C%E8%8A%82%E5%B7%A5%E4%BD%9C%E9%80%9A%E7%9F%A5&rankType=1"
         },
         {
-          "title": "中国证监会就资本市场改革发展稳定相关工作与中国人民银行、国务院国资委、金融监管总局等交流。 近日，中国证监会主席吴清带队分别赴中国人民银行、国务院国资委、金融监管总局，与潘功胜行长、程福波主任、丁向群局长，就深入贯彻落实中央经济工作会议精神",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307902.html"
+          "title": "财经老王丨明年，国家的钱要怎么花？",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261225A0CMBE00"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "财政",
+        "消费"
+      ]
+    },
+    {
+      "topic": "央行就股市最新发声",
+      "category": "财经/市场",
+      "overview": "百度热搜显示“事关股市 央行最新发声”。",
+      "why": "央行对资本市场的表态通常影响流动性与市场情绪预期。",
+      "implication": "现有材料仅有标题，未提供具体政策内容，需核验原文。",
+      "next": "关注央行官方通稿及后续货币政策工具表述。",
+      "sources": [
+        {
+          "title": "事关股市 央行最新发声",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%BA%8B%E5%85%B3%E8%82%A1%E5%B8%82+%E5%A4%AE%E8%A1%8C%E6%9C%80%E6%96%B0%E5%8F%91%E5%A3%B0&sa=fyb_news"
         }
       ],
       "insufficient": false,
       "tags": [
         "央行",
-        "证监会",
         "资本市场"
       ]
     },
     {
-      "topic": "AI智能体进入淘汰赛：大厂关停Agent，亚马逊洽谈接入Meta与OpenAI代理",
+      "topic": "俄乌停火首日互指违约，芬兰称领空遭侵犯",
+      "category": "国际/时政",
+      "overview": "俄国防部称记录3556起乌军违反停火行为，乌方称俄军继续袭击、双方爆发101次战斗；芬兰总统称被击落飞行物疑为俄导弹，欧盟称俄导弹侵犯芬兰领空。",
+      "why": "停火协议执行脆弱且冲突外溢至北约成员国领空，涉及地区安全升级风险。",
+      "implication": "停火能否维持存在高度不确定性；具体责任归属与后续反应需核验各方原文。",
+      "next": "关注停火监督机制、北约与芬兰的正式回应。",
+      "sources": [
+        {
+          "title": "俄乌停火首日：俄罗斯国防部称共记录3556起乌军违反停火规定的行为，乌方称俄军继续对乌方发动袭击，双方爆发101次战斗。 俄罗斯国防部25日称，俄军自莫斯科时间24日零时1分起按停火规定驻守战线和阵地，乌克兰武装部队继续对俄军阵地实施攻击，",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1307919.html"
+        },
+        {
+          "title": "欧盟外交与安全政策高级代表：俄罗斯导弹侵犯芬兰领空。 欧盟外交与安全政策高级代表卡拉斯表示，芬兰已确认一枚俄罗斯导弹于12月23日侵犯其领空，这是莫斯科一系列鲁莽挑衅行为中的最新一起。芬兰迅速而果断的反应表明，该国及北约已做好保卫盟国领土的",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1307924.html"
+        },
+        {
+          "title": "美国为何怕中国稀土反制",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7723221242047630867/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723221242047630867%22%2C%22hot_board_impr_id%22%3A%22202612252144444E297397907A1F6B34AA%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BE%8E%E5%9B%BD%E4%B8%BA%E4%BD%95%E6%80%95%E4%B8%AD%E5%9B%BD%E7%A8%80%E5%9C%9F%E5%8F%8D%E5%88%B6%22%7D&rank=&style_id=40132&topic_id=7723221242047630867"
+        },
+        {
+          "title": "「我們時刻保持戰鬥警戒」：停火協議下 烏克蘭前線的不安聖誕",
+          "source": "BBC 中文",
+          "url": "https://www.bbc.com/zhongwen/articles/cw1mml1m0yedo/trad?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "俄乌",
+        "北约"
+      ]
+    },
+    {
+      "topic": "AI巨头Anthropic被曝收购并销毁850吨纸质书用于训练",
       "category": "科技/AI",
-      "overview": "报道称大厂集体关停Agent，AI智能体开始淘汰赛；同时亚马逊正洽谈接入Meta与OpenAI的AI智能代理，一改长期抵制立场。",
-      "why": "AI智能体从概念验证进入商业化筛选阶段，平台接入决策将影响行业格局。",
-      "implication": "行业可能加速洗牌，具备生态和场景优势的平台将主导智能体分发；亚马逊的转向或引发其他平台跟进。",
-      "next": "关注哪些大厂关停及原因、亚马逊与Meta/OpenAI合作能否落地。",
+      "overview": "多平台讨论Anthropic在东亚收书超850吨、扫描后即焚式训练，36氪与极客公园亦有相关报道。",
+      "why": "涉及AI训练数据来源的版权、文化保存与伦理争议，可能影响行业数据获取方式。",
+      "implication": "若属实，将加剧对AI数据合规与文化资源损耗的讨论；具体细节需核验原始报道。",
+      "next": "关注Anthropic回应、版权方与监管机构态度。",
+      "sources": [
+        {
+          "title": "Anthropic 被曝「焚书」训练 AI，在东亚收书超 850 吨，扫后即焚式训练会对人类文明造成什么伤害？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2119802131851101542"
+        },
+        {
+          "title": "买下850吨纸质书再销毁，AI巨头到底在争夺什么？",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4127017269027590"
+        },
+        {
+          "title": "29.6 亿次，DeepSeek 霸榜中国 AI 工具市场；中国仙侠风，OpenAI 智能体「婚礼」现场照曝光；Anthropic 狂扫亚洲 850 吨书，扫描后全部销毁｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375912"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI训练数据",
+        "版权"
+      ]
+    },
+    {
+      "topic": "大厂集体关停Agent，AI智能体进入淘汰赛",
+      "category": "科技/AI",
+      "overview": "36氪报道大厂集体关停Agent，称AI智能体开始淘汰赛；同期有Agent平台与工作流退潮的讨论。",
+      "why": "反映AI应用层从概念扩张转向收敛，影响开发者生态与创业方向。",
+      "implication": "智能体赛道可能加速整合，具体关停范围与原因需核验原文。",
+      "next": "关注各厂商官方公告与留存产品的定位调整。",
       "sources": [
         {
           "title": "大厂集体关停Agent：AI智能体开始淘汰赛",
@@ -97,29 +160,59 @@
           "url": "https://www.36kr.com/p/4126520917091072"
         },
         {
-          "title": "亚马逊正洽谈接入Meta与OpenAI的AI智能代理 - 36Kr",
-          "source": "谷歌新闻·AI",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1Rbjc5TzVmQmlLNExFR1RWbWZhMzRuR0dCZEp3bVE5SjRBc2dRaHVvMU1jVkd3WUJmTHc3OWtqY2ZrS1FfQzlxQXY2N3hJSllEc3ctLVZ4ZEw?oc=5"
-        },
-        {
-          "title": "亚马逊正洽谈接入Meta与OpenAI的AI智能代理。 本月，亚马逊一改长期抵制智能代理（AI agents）的立场，首次允许自主机器人接入其平台，试探性拥抱这项可能冲击其高利润广告业务的技术。本周早些时候，这家电商巨头宣布与初创公司Ins",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307894.html"
+          "title": "别再连线了：Coze、n8n、Dify 退潮，AI 正式终结工作流时代",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7706394247621443599"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI智能体",
-        "平台生态"
+        "AI Agent",
+        "行业洗牌"
       ]
     },
     {
-      "topic": "上海出租车新规引热议，人民日报发表评论",
+      "topic": "寒潮持续，漠河气温降至-40℃左右",
       "category": "社会/民生",
-      "overview": "上海出租车新政引发讨论，人民日报发表评论；澎湃新闻探讨新政如何答好市民、司机的期待，另有司机晒出一天流水3600多元。",
-      "why": "出租车行业政策直接关系市民出行和司机收入，权威媒体评论表明议题受高层关注。",
-      "implication": "新规可能涉及运价、平台抽成或司机权益调整，需平衡多方利益；具体条款现有材料不足，需核验原文。",
-      "next": "关注新规具体内容、司机与市民反馈及后续执行调整。",
+      "overview": "多地热搜关注寒潮持续时长与极寒天气，黑龙江漠河气温降至-40℃左右。",
+      "why": "极端低温影响交通、能源保供与居民健康，是短期民生焦点。",
+      "implication": "需关注供暖、电力负荷与户外作业防护；具体影响范围需核验气象部门通报。",
+      "next": "关注气象部门最新研判与各地应急响应。",
+      "sources": [
+        {
+          "title": "今天到底有多冷",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%BB%8A%E5%A4%A9%E5%88%B0%E5%BA%95%E6%9C%89%E5%A4%9A%E5%86%B7&sa=fyb_news"
+        },
+        {
+          "title": "黑龙江漠河气温降至-40℃左右",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7718286808693441034/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718286808693441034%22%2C%22hot_board_impr_id%22%3A%22202612252144444E297397907A1F6B34AA%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%BB%91%E9%BE%99%E6%B1%9F%E6%BC%A0%E6%B2%B3%E6%B0%94%E6%B8%A9%E9%99%8D%E8%87%B3-40%E2%84%83%E5%B7%A6%E5%8F%B3%22%7D&rank=&style_id=40132&topic_id=7718286808693441034"
+        },
+        {
+          "title": "冻冻冻冻！本轮寒潮还将持续多久？最新研判",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261225A0FBD900"
+        },
+        {
+          "title": "给羽绒服添麻烦了！",
+          "source": "抖音热点",
+          "url": "https://www.douyin.com/video/7722043547959996090"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "寒潮",
+        "极端天气"
+      ]
+    },
+    {
+      "topic": "上海出租车新规引发人民日报评论",
+      "category": "社会/民生",
+      "overview": "上海出租车新政受到人民日报评论，澎湃亦讨论如何回应市民与司机期待。",
+      "why": "涉及城市出行服务定价与司机权益，关系民生体验与行业稳定。",
+      "implication": "政策细节与各方诉求平衡是关键；具体条款需核验原文。",
+      "next": "关注新规实施细则与司机、乘客反馈。",
       "sources": [
         {
           "title": "人民日报评上海打车新规",
@@ -127,101 +220,104 @@
           "url": "https://s.weibo.com/weibo?q=%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E4%B8%8A%E6%B5%B7%E6%89%93%E8%BD%A6%E6%96%B0%E8%A7%84"
         },
         {
+          "title": "人民日报评上海打车新规",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E4%B8%8A%E6%B5%B7%E6%89%93%E8%BD%A6%E6%96%B0%E8%A7%84&sa=fyb_news"
+        },
+        {
+          "title": "人民日报评上海打车新规",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7717133749548224034/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717133749548224034%22%2C%22hot_board_impr_id%22%3A%22202612252144444E297397907A1F6B34AA%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E4%B8%8A%E6%B5%B7%E6%89%93%E8%BD%A6%E6%96%B0%E8%A7%84%22%7D&rank=&style_id=40132&topic_id=7717133749548224034"
+        },
+        {
           "title": "大江东｜上海出租车新政：如何答好市民、司机的期待？",
           "source": "澎湃热榜",
           "url": "https://www.thepaper.cn/newsDetail_forward_34780316"
-        },
-        {
-          "title": "上海司机晒流水：一天跑了3600多元",
-          "source": "虎扑热帖",
-          "url": "https://bbs.hupu.com/644893557.html"
         }
       ],
       "insufficient": false,
       "tags": [
         "出租车",
-        "民生政策"
+        "城市治理"
       ]
     },
     {
-      "topic": "央视起底社保挂靠代缴乱象，退休人员违规行为被严查",
+      "topic": "全国最能生娃省份排名发布",
       "category": "社会/民生",
-      "overview": "央视起底“社保挂靠代缴”现象；另有报道称严查退休人员5类行为，触碰红线养老金不保还可能判刑。",
-      "why": "社保基金安全关系公众切身利益，挂靠代缴和违规领取是监管重点。",
-      "implication": "监管趋严可能清理灰色代缴市场，涉及人群需合规参保；具体查处范围和标准需核验原文。",
-      "next": "关注后续专项整治行动、典型案例通报及政策补漏。",
+      "overview": "多平台热搜出现全国最能生娃省份排名，同期讨论韩国生育率变化。",
+      "why": "生育数据是人口形势与地方生育支持政策效果的重要观察窗口。",
+      "implication": "排名依据与统计口径需核验；不宜据此直接推断政策成效。",
+      "next": "关注官方统计口径与后续生育支持政策调整。",
       "sources": [
         {
-          "title": "央视起底“社保挂靠代缴”",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A4%AE%E8%A7%86%E8%B5%B7%E5%BA%95%E2%80%9C%E7%A4%BE%E4%BF%9D%E6%8C%82%E9%9D%A0%E4%BB%A3%E7%BC%B4%E2%80%9D&sa=fyb_news"
+          "title": "全国最能生娃省份排名来了",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%85%A8%E5%9B%BD%E6%9C%80%E8%83%BD%E7%94%9F%E5%A8%83%E7%9C%81%E4%BB%BD%E6%8E%92%E5%90%8D%E6%9D%A5%E4%BA%86"
         },
         {
-          "title": "严查来了，退休人员这5类行为触碰红线，养老金不保，还可能判刑",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LF11OMF60556QUGI.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "社保",
-        "监管"
-      ]
-    },
-    {
-      "topic": "京东年终奖计划曝光：采销平均26薪，约90%员工拿全薪及以上",
-      "category": "财经/市场",
-      "overview": "京东2026年终奖计划曝光，采销全年平均26薪，约90%员工可拿到全薪及以上；另有热搜称京东年终奖20薪。",
-      "why": "头部互联网企业薪酬方案具有行业风向标意义，反映企业盈利与人才策略。",
-      "implication": "高额年终奖或加剧行业人才竞争，但也需关注可持续性；不同口径（20薪/26薪）需核验原文。",
-      "next": "关注京东官方确认、其他大厂跟进情况及员工实际到手。",
-      "sources": [
-        {
-          "title": "京东年终奖 20薪",
+          "title": "全国最能生娃省份排名来了",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%BA%AC%E4%B8%9C%E5%B9%B4%E7%BB%88%E5%A5%96+20%E8%96%AA&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%85%A8%E5%9B%BD%E6%9C%80%E8%83%BD%E7%94%9F%E5%A8%83%E7%9C%81%E4%BB%BD%E6%8E%92%E5%90%8D%E6%9D%A5%E4%BA%86&sa=fyb_news"
         },
         {
-          "title": "如何看待京东 2026 年终奖计划曝光，采销全年平均 26 薪、约 90% 员工可拿到全薪及以上？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2119751514507964566"
+          "title": "全国最能生娃省份排名来了",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261225A0G6Z500"
+        },
+        {
+          "title": "韩国人为何爱生娃了",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E9%9F%A9%E5%9B%BD%E4%BA%BA%E4%B8%BA%E4%BD%95%E7%88%B1%E7%94%9F%E5%A8%83%E4%BA%86"
         }
       ],
       "insufficient": false,
       "tags": [
-        "京东",
-        "薪酬",
-        "互联网"
+        "人口",
+        "生育"
       ]
     },
     {
-      "topic": "星舰一二级全部回收，人类航天告别“一次性时代”",
-      "category": "科技/AI",
-      "overview": "报道称星舰一二级全部回收，人类航天正式告别“一次性时代”。",
-      "why": "火箭完全回收是降低航天成本的关键里程碑，可能改变商业航天经济模型。",
-      "implication": "若技术成熟并常态化，将大幅降低发射成本，加剧全球商业航天竞争；具体回收状态和可复用次数需核验原文。",
-      "next": "关注后续复用飞行、成本数据及各国航天机构反应。",
+      "topic": "深圳警方通报22岁女子高坠死亡",
+      "category": "社会/民生",
+      "overview": "深圳警方通报22岁女子许某某高坠死亡，相关话题在微博、头条等平台传播。",
+      "why": "涉及公共安全事件与网络舆情，警方通报是权威信息源。",
+      "implication": "网络流传的关联说法（如职场霸凌）未获通报确认，需以警方信息为准。",
+      "next": "关注警方后续调查结论与官方回应。",
       "sources": [
         {
-          "title": "刚刚，星舰一二级全部回收，人类航天正式告别“一次性时代”！",
-          "source": "果壳科学",
-          "url": "https://www.guokr.com/article/470968"
+          "title": "警方通报22岁女子许某某高坠死亡",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E8%AD%A6%E6%96%B9%E9%80%9A%E6%8A%A522%E5%B2%81%E5%A5%B3%E5%AD%90%E8%AE%B8%E6%9F%90%E6%9F%90%E9%AB%98%E5%9D%A0%E6%AD%BB%E4%BA%A1"
+        },
+        {
+          "title": "深圳警方通报22岁女子许某某高坠身亡",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%B7%B1%E5%9C%B3%E8%AD%A6%E6%96%B9%E9%80%9A%E6%8A%A522%E5%B2%81%E5%A5%B3%E5%AD%90%E8%AE%B8%E6%9F%90%E6%9F%90%E9%AB%98%E5%9D%A0%E8%BA%AB%E4%BA%A1&sa=fyb_news"
+        },
+        {
+          "title": "深圳警方通报22岁女子许某某高坠死亡",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7723227700869185579/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723227700869185579%22%2C%22hot_board_impr_id%22%3A%22202612252144444E297397907A1F6B34AA%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B7%B1%E5%9C%B3%E8%AD%A6%E6%96%B9%E9%80%9A%E6%8A%A522%E5%B2%81%E5%A5%B3%E5%AD%90%E8%AE%B8%E6%9F%90%E6%9F%90%E9%AB%98%E5%9D%A0%E6%AD%BB%E4%BA%A1%22%7D&rank=&style_id=40132&topic_id=7723227700869185579"
+        },
+        {
+          "title": "华为财经22岁女员工疑遭霸凌跳楼",
+          "source": "虎扑热帖",
+          "url": "https://bbs.hupu.com/644906949.html"
         }
       ],
       "insufficient": false,
       "tags": [
-        "航天",
-        "星舰",
-        "可回收火箭"
+        "公共安全",
+        "警方通报"
       ]
     },
     {
-      "topic": "谷歌Antigravity正式支持原生中文，AI编程工具本地化加速",
+      "topic": "AI工具与模型动态：谷歌Antigravity支持中文、DeepSeek图片搜索",
       "category": "科技/AI",
-      "overview": "谷歌Antigravity正式支持原生中文，B站和36氪均有讨论。",
-      "why": "AI编程工具中文化降低中文开发者使用门槛，影响开发者工具生态竞争。",
-      "implication": "可能推动更多AI工具跟进中文优化，加剧国内开发者工具市场竞争。",
-      "next": "关注中文版实际体验、开发者采用率及竞品反应。",
+      "overview": "谷歌Antigravity正式支持中文，DeepSeek Search API新增图片搜索，多平台讨论AI模型与Agent工具进展。",
+      "why": "主流AI工具降低中文使用门槛并扩展多模态检索能力，影响开发者与普通用户采用。",
+      "implication": "工具竞争加剧，具体能力与计费以官方文档为准。",
+      "next": "关注官方更新日志与实测效果。",
       "sources": [
         {
           "title": "谷歌Antigravity正式支持中文",
@@ -230,129 +326,55 @@
         },
         {
           "title": "谷歌Antigravity，终于支持原生中文了",
-          "source": "36氪人气榜",
+          "source": "36氪24小时榜",
           "url": "https://www.36kr.com/p/4126136366961161"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "AI编程",
-        "谷歌",
-        "本地化"
-      ]
-    },
-    {
-      "topic": "雷军直播回应造火箭与造摩托车：10年内不造摩托车，无造火箭计划",
-      "category": "科技/AI",
-      "overview": "雷军直播被问何时造火箭，回应称10年之内不会造摩托车，目前也没有造火箭计划。",
-      "why": "小米跨界动向受市场高度关注，明确边界有助于聚焦主业预期。",
-      "implication": "小米短期内将聚焦现有业务，减少市场对盲目扩张的猜测；但直播语境和完整表述需核验原文。",
-      "next": "关注小米后续业务布局及雷军其他公开表态。",
-      "sources": [
-        {
-          "title": "雷军直播被问什么时候造火箭",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E9%9B%B7%E5%86%9B%E7%9B%B4%E6%92%AD%E8%A2%AB%E9%97%AE%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E9%80%A0%E7%81%AB%E7%AE%AD"
         },
         {
-          "title": "雷军：10年之内不会造摩托车，目前也没有造火箭计划",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LF12J1T105118A8G.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "小米",
-        "雷军"
-      ]
-    },
-    {
-      "topic": "日本黄瓜价格创有统计以来最高，韩国上调寒潮预警",
-      "category": "国际/时政",
-      "overview": "日本黄瓜价格涨至有统计以来最高值，部分超市单根逾400日元；韩国上调寒潮灾害预警级别。",
-      "why": "极端天气推高农产品价格，反映气候对民生和通胀的传导。",
-      "implication": "若天气持续不利，日本食品通胀压力可能延续；韩国寒潮或影响能源与农业。",
-      "next": "关注日本农林水产省后续价格预测及韩国寒潮影响评估。",
-      "sources": [
-        {
-          "title": "日本黄瓜价格涨至有统计以来最高值。 日本国内市场黄瓜价格近期持续走高，创下有统计以来最高值。在部分地区的超市里，单根黄瓜价格涨至逾400日元（约合16.5元人民币）。日本农林水产省25日表示，由于天气条件不利导致产量减少，预计黄瓜价格将继续",
+          "title": "DeepSeek Search API现已支持图片搜索，计费标准与文本搜索一致。 12月25日，DeepSeek API官方文档更新，Search API现已支持图片搜索，由DeepSeek自研搜索引擎提供支持：支持以文搜图与以图搜图，可附",
           "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307898.html"
+          "url": "https://www.huxiu.com/moment/1307923.html"
         },
         {
-          "title": "大圣遗音这个琴名藏着怎样的深意",
+          "title": "商务部2027年将推动消费扩容提质",
           "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%A4%A7%E5%9C%A3%E9%81%97%E9%9F%B3%E8%BF%99%E4%B8%AA%E7%90%B4%E5%90%8D%E8%97%8F%E7%9D%80%E6%80%8E%E6%A0%B7%E7%9A%84%E6%B7%B1%E6%84%8F&rankType=1"
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%95%86%E5%8A%A1%E9%83%A82027%E5%B9%B4%E5%B0%86%E6%8E%A8%E5%8A%A8%E6%B6%88%E8%B4%B9%E6%89%A9%E5%AE%B9%E6%8F%90%E8%B4%A8&rankType=1"
+        },
+        {
+          "title": "Gemini 杀疯了，反重力给我用爽了！分享 8 个 Antigravity 使用技巧",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7715326207738265610"
         }
       ],
       "insufficient": false,
       "tags": [
-        "日本",
-        "农产品价格",
-        "极端天气"
+        "AI工具",
+        "多模态"
       ]
     },
     {
-      "topic": "广东出生人口连续6年超百万，每8个新生儿1个在广东",
-      "category": "社会/民生",
-      "overview": "2025年广东出生人口100.3万，约占全国12.7%，连续6年成为全国唯一出生人口超百万省份。",
-      "why": "在出生人口整体下滑背景下，广东数据凸显区域人口结构差异。",
-      "implication": "人口向经济发达地区集聚趋势延续，但全国生育形势仍需结合其他省份数据判断。",
-      "next": "关注全国出生人口数据及其他省份对比。",
+      "topic": "国家推出30项举措促进民营经济高质量发展",
+      "category": "财经/市场",
+      "overview": "腾讯新闻热搜显示国家推出30项举措促进民营经济高质量发展。",
+      "why": "民营经济政策举措关系投资信心与就业，是明年经济工作的重要抓手。",
+      "implication": "具体举措内容与落地节奏需核验原文。",
+      "next": "关注政策全文、部门分工与地方配套。",
       "sources": [
         {
-          "title": "每8个新生儿1个在广东。 2025年，广东省出生人口为100.3万人，全省出生人口约占全国出生人口的12.7%。相当于全国每8个新生儿中，就有1个在广东出生。广东已连续6年成为全国唯一出生人口超百万的省份，连续8年成为生娃最多省份。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307901.html"
+          "title": "视频丨国家推出30项举措促进民营经济高质量发展",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261225A0G9JO00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "人口",
-        "广东",
-        "生育"
-      ]
-    },
-    {
-      "topic": "剧版《哈利波特》首播热议，改编还原度成焦点",
-      "category": "文娱/体育",
-      "overview": "剧版《哈利波特》首播引发热议，贴吧讨论“抠书式还原”，B站讨论改编能否成功。",
-      "why": "经典IP改编牵动全球粉丝，首播口碑影响后续剧集走向。",
-      "implication": "高还原度策略可能赢得原著粉，但也面临创新不足质疑；收视与口碑需持续观察。",
-      "next": "关注后续剧集评价、收视数据及制作方回应。",
-      "sources": [
-        {
-          "title": "剧版《哈利波特》首播热议",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%89%A7%E7%89%88%E3%80%8A%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9%E3%80%8B%E9%A6%96%E6%92%AD%E7%83%AD%E8%AE%AE&sa=fyb_news"
-        },
-        {
-          "title": "剧版哈利波特改编能成功吗",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E5%89%A7%E7%89%88%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9%E6%94%B9%E7%BC%96%E8%83%BD%E6%88%90%E5%8A%9F%E5%90%97"
-        },
-        {
-          "title": "剧版哈利波特抠书式还原",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28377324&topic_name=%E5%89%A7%E7%89%88%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9%E6%8A%A0%E4%B9%A6%E5%BC%8F%E8%BF%98%E5%8E%9F"
-        },
-        {
-          "title": "剧版哈利波特首播热议",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28377294&topic_name=%E5%89%A7%E7%89%88%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9%E9%A6%96%E6%92%AD%E7%83%AD%E8%AE%AE"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "哈利波特",
-        "剧集",
-        "IP改编"
+        "民营经济",
+        "政策"
       ]
     }
   ],
   "method": "remote",
   "date": "2026-12-25",
-  "updatedAt": "2026-12-25T11:43:30.023Z",
-  "fingerprint": "c89ab279bc98fdc1",
+  "updatedAt": "2026-12-25T13:45:41.721Z",
+  "fingerprint": "86512652f83a9871",
   "stale": false
 }
