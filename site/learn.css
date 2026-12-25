@@ -63,6 +63,9 @@ fieldset.learn-q { margin:8px 0; }
 .learn-q.done .learn-opts { display:flex; flex-wrap:wrap; }
 .learn-q.done .learn-opts span { padding:2px 8px; border-radius:8px; border:1px solid var(--line); background:var(--inset); }
 .learn-explain { margin:6px 0 0; color:var(--soft); font-size:.88rem; }
+.learn-note.pitfall { padding:7px 11px; border-left:3px solid #d97706; background:color-mix(in srgb,#f59e0b 10%,var(--inset)); border-radius:0 8px 8px 0; }
+.learn-note.pitfall b { color:#b45309; }
+.learn-back { margin-left:6px; vertical-align:middle; }
 .learn-submit { margin-top:6px; }
 .learn-res-list { display:flex; flex-direction:column; gap:10px; }
 .learn-res { border-bottom:1px dashed var(--line); padding-bottom:8px; }

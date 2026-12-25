@@ -1,4 +1,4 @@
-import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=19';
+import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=20';
 
 function weatherIcon(code) {
   const sun = code <= 2;
@@ -141,10 +141,16 @@ function article(it,state) {
   // 部分 RSS 摘要只是将标题与媒体名间的分隔符换成空格。
   const duplicate = summary===title || summary===title.replace(/\s+-\s+(?=[^-]+$)/,' ');
   const fav = state.favs.has(it.url);
-  const meta = it.titleZh && it.titleZh!==it.title ? `<small>机翻 · ${esc(it.title)}</small>` : '';
+  const translated = Boolean(it.titleZh && it.titleZh!==it.title);
+  const meta = translated ? `<small>机翻 · 点击右下「原文」核对原题</small>` : '';
+  const origBlock = translated
+    ? `<div class="orig-box" hidden><small>英文原文</small><b>${esc(it.title)}</b>${it.summary && it.summary!==it.title?`<p>${esc(it.summary)}</p>`:''}</div>`
+    : '';
   return `<article class="news-item${state.read.has(it.url)?' read':''}" data-url="${esc(it.url)}">
     ${external(it.url,`<h3>${esc(title)}</h3>${meta}${summary&&!duplicate?`<p>${esc(summary)}</p>`:''}`,'news-link')}
+    ${origBlock}
     <div class="actions"><small>${esc(it.source)}${it.via?` · 经${esc(it.via)}`:''}　${esc(timeAgo(it.publishedAt))}</small>
+      ${translated?'<button type="button" data-orig aria-pressed="false">原文</button>':''}
       <button data-later>${state.saved?.(it.url)?'已存':'稍后读'}</button>
       <button data-detail>${icon('sparkle',16)}详解</button>
       <button data-star aria-pressed="${fav}" aria-label="${fav?'取消收藏':'收藏'}">${icon('bookmark',17)}</button>

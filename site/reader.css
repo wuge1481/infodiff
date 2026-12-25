@@ -140,3 +140,11 @@ main .subnav a {flex-shrink:0;min-height:36px}
 .fx-health .fx-source-note{display:block;color:var(--soft);line-height:1.55;margin-top:3px}
 .fx-health>small{text-align:right;max-width:45%}
 .fx-health a:hover{text-decoration:underline;text-underline-offset:3px}
+.fx-alert-group{border-left:3px solid #d97706}
+.fx-alert-group>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;list-style:none;cursor:pointer;font-size:.9rem}
+.fx-alert-group>summary::-webkit-details-marker{display:none}
+.fx-alert-group>summary span{color:var(--soft);font-size:.82rem;margin-right:auto}
+.fx-alert-list{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--soft)}
+.fx-check-strip{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 14px;margin:10px 0;font-size:.86rem;color:var(--soft)}
+.fx-check-strip b{color:var(--ink)}
+.fx-hedge{color:#b45309;border-color:color-mix(in srgb,#b45309 45%,var(--line));background:color-mix(in srgb,#f59e0b 14%,transparent)}
