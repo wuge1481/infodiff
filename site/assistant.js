@@ -1,5 +1,5 @@
-import { seal, unseal, presets, validBase, directService, legacyServices } from './vault.js?v=20';
-import { esc, prefs, matches, safeUrl, external } from './ui.js?v=20';
+import { seal, unseal, presets, validBase, directService, legacyServices } from './vault.js?v=21';
+import { esc, prefs, matches, safeUrl, external } from './ui.js?v=21';
 
 function localAnswer(q, data) {
   if (/天气|气温|下雨/.test(q)) {
@@ -44,16 +44,16 @@ async function request(url, body, headers={}) {
 }
 let connection={kind:'local'};
 
-async function answer(question,data,item) {
-  const service=connection;
+async function answer(question,data,item,service=connection,choice=service.provider||"local") {
   if (service.kind==='local') return '';
   if (service.kind==='worker') {
     const worker=service.base;
-    const provider = prefs.get('provider','auto');
+    const provider = choice;
+    if (provider==='local') return '';
     try {
       const r = await request(worker.replace(/\/$/,'')+(item?'/explain':'/chat'),
         item?{provider,id:item.id||item.url}:{question,provider},{Authorization:'Bearer '+service.key});
-      if (r.answer) return r.answer;
+      if (r.answer) return {text:r.answer,provider:r.provider||'代理'};
     } catch { /* 不跨供应商转发问题 */ }
     return '';
   }
@@ -67,7 +67,8 @@ async function answer(question,data,item) {
         {role:'user',content:`问题：${question}\n\n材料：\n${material}`}
       ]
     },{Authorization:'Bearer '+key});
-    return reply.choices?.[0]?.message?.content || '';
+    const text=reply.choices?.[0]?.message?.content;
+    return text ? {text,provider:service.name} : '';
   } catch { return ''; }
 }
 
@@ -75,30 +76,41 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
   const panel = $('#qaPanel'), provider = $('#qaProvider'), settings = $('#settings');
   const button = $('#qaFab'), input = $('#qaInput'), messages = $('#qaMessages');
   const dialog = $('#detailModal');
-  const localLabel = () => connection.kind!=='local' ? '服务未返回结果，已切换为本机检索。' : '本机检索 · 未调用 AI';
-  let generation=0;
+  const localLabel = (service=connection,choice=service.provider||'local') => service.kind==='local' || (service.kind==='worker' && choice==='local') ? '本机检索 · 未调用 AI' : '服务未返回结果，已使用本机检索；可手动切换其他服务重试。';
+  let generation=0, choiceRevision=0;
   async function updateProviders() {
     const worker=connection.kind==='worker' && connection.base;
     const ticket = ++generation;
     provider.replaceChildren(new Option(connection.name||'本机检索','auto'));
     provider.disabled = true;
     if (!worker) return;
-    provider.replaceChildren(new Option('代理 · 自动','auto'));
+    const service=connection;
+    const desired=service.provider || prefs.get('provider','local');
+    const revision=choiceRevision;
+    provider.replaceChildren(new Option('本机检索 · 无 AI 费用','local'), new Option('代理 · 自动（不自动选 Luna）','auto'));
+    service.provider='local';
+    provider.value='local';
+    provider.disabled = false;
     try {
       const r = await fetch(worker.replace(/\/$/,'')+'/providers',{signal:AbortSignal.timeout(6000),redirect:'error',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
         headers:{Authorization:'Bearer '+connection.key}});
       const {configured} = await r.json();
       if (generation!==ticket || !Array.isArray(configured)) return;
-      for (const [id,label] of [['deepseek','DeepSeek'],['kimi','Kimi'],['gemini','Gemini'],['custom','自定义接口']]) {
+      for (const [id,label] of [['deepseek','DeepSeek'],['kimi','Kimi'],['gemini','Gemini'],['custom','自定义接口'],['openai','OpenAI · Luna（省额度）']]) {
         if (configured.includes(id)) provider.add(new Option(label,id));
       }
-      const prev = prefs.get('provider','auto');
-      provider.value = configured.includes(prev)? prev:'auto';
+      const prev = revision===choiceRevision ? desired : service.provider;
+      provider.value = prev==='local'||prev==='auto'||configured.includes(prev) ? prev : 'local';
+      service.provider=provider.value;
       prefs.set('provider',provider.value);
       provider.disabled = provider.length<2;
-    } catch { /* 仍然允许尝试默认代理 */ }
+    } catch { /* 保持本机检索，可主动选择代理自动 */ }
   }
-  provider.onchange = ()=>prefs.set('provider',provider.value);
+  provider.onchange = ()=>{
+    choiceRevision++;
+    if(connection.kind==='worker') connection.provider=provider.value;
+    prefs.set('provider',provider.value);
+  };
   const mode=$('#connection'), form=$('#preferences'), remember=$('#rememberKey');
   const embedded=window.top!==window.self;
   const secure=!!globalThis.crypto?.subtle;
@@ -148,7 +160,7 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
     $('#token').placeholder=service?'已载入，留空沿用':'仅本页使用，勿填模型密钥';
     $('#serviceHint').textContent=embedded ? '请直接打开本站后设置 AI 服务。' :
       kind==='local' ? '仅检索已发布的内容，不向 AI 服务提交问题。' :
-      worker ? '只使用你信任的代理。令牌和问题或新闻编号将发送到上方地址。请使用独立访问令牌。' :
+      worker ? '只使用你信任的代理。令牌和问题或新闻编号将发送到上方地址。请使用独立访问令牌；开启 OpenAI 后可在问答框手动选择 Luna，失败只回到本机检索，不自动换付费服务。' :
       '问题、相关材料和密钥将直发至'+(preset.base||'上方地址')+'，可能产生费用。请核对服务地址。'+
       (secure?'默认刷新即断开。':'当前环境无法加密，刷新即断开。');
     protection();
@@ -275,7 +287,7 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
       warn();
     }
     if (worker && base!==prefs.get('worker')) {
-      prefs.set('provider','auto');
+      prefs.set('provider','local');
       prefs.set('worker',base);
     }
     connection=next;
@@ -328,11 +340,29 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
   async function ask(question) {
     message('question',question);
     const node=message('reply','正在查阅最新数据…');
-    const selected=connection;
+    const selected=connection, choice=selected.provider||'local';
     const data=await loadData(['digest','news','hot','weather','daily']);
-    const result = selected===connection ? await answer(question,data) : '';
-    if (result) node.textContent=result;
-    else node.innerHTML=`<small>${localLabel()}</small>`+localAnswer(question,data);
+    const unchanged=selected===connection && choice===(selected.provider||'local');
+    const result=unchanged ? await answer(question,data,null,selected,choice) : '';
+    if (result) node.textContent=result.provider+' · '+result.text;
+    else {
+      node.innerHTML=`<small>${unchanged?localLabel(selected,choice):'服务已切换，未发送原问题；以下为本机检索。'}</small>`+localAnswer(question,data);
+      if (selected.kind!=='local' && (selected.kind!=='worker' || choice!=='local')) {
+        const retry=document.createElement('button');
+        retry.type='button';
+        retry.className='more';
+        retry.textContent='换服务后重试此问题';
+        retry.onclick=()=>{
+          if (connection===selected && (connection.provider||'local')===choice) {
+            if (notify) notify('请先选择另一项问答服务。');
+            return;
+          }
+          retry.disabled=true;
+          ask(question);
+        };
+        node.append(retry);
+      }
+    }
     node.scrollIntoView({block:'nearest'});
   }
   $('#qaQuicks').innerHTML=quicks.map(q=>`<button>${q}</button>`).join('');
@@ -352,10 +382,11 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
     const body=$('#detailBody');
     body.textContent='正在读取材料…';
     dialog.showModal();
-    const result=await answer('请说明事件、背景、影响和后续关注点。',null,item);
+    const selected=connection, choice=selected.provider||'local';
+    const result=await answer('请说明事件、背景、影响和后续关注点。',null,item,selected,choice);
     if (token!==detailId) return;
-    body.textContent=result || item.summaryZh || item.summary || '暂无摘要，请阅读原文。';
-    if (!result) body.insertAdjacentHTML('beforeend',`<p class="note">${localLabel()}</p>`);
+    body.textContent=result ? result.provider+' · '+result.text : item.summaryZh || item.summary || '暂无摘要，请阅读原文。';
+    if (!result) body.insertAdjacentHTML('beforeend',`<p class="note">${localLabel(selected,choice)}</p>`);
   };
 }
 

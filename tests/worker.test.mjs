@@ -242,3 +242,65 @@ test('独立部署按数据目录推断来源，来源白名单不改变读取�
   assert.equal((await invoke('explain',{body,env:{...services,DATA_BASE:'https://data.invalid/site/data'}})).status,200);
   assert.deepEqual(trace,[[origin+'/reader/data/news.json',undefined],['https://data.invalid/site/data/news.json',undefined]]);
 });
+
+test('OpenAI Luna 仅显式选择，走低成本 Responses；默认仍用原服务', async t => {
+  const env={DEEPSEEK_API_KEY:'fake-deepseek',OPENAI_API_KEY:'fake-openai'};
+  const trace=[];
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    const u=new URL(url);
+    trace.push({u,options});
+    if(u.hostname==='api.openai.com'){
+      assert.equal(u.pathname,'/v1/responses');
+      assert.equal(options.headers.Authorization,'Bearer fake-openai');
+      assert.equal(options.redirect,'manual');
+      const b=JSON.parse(options.body);
+      assert.equal(b.model,'gpt-6-luna');
+      assert.deepEqual(b.reasoning,{effort:'none'});
+      assert.equal(b.max_output_tokens,600);
+      assert.equal(b.store,false);
+      assert.match(b.input,/今日摘要|新闻标题/);
+      return Response.json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:'Luna 测试回答'}]}]});
+    }
+    if(u.hostname==='api.deepseek.com'){
+      assert.equal(options.headers.Authorization,'Bearer fake-deepseek');
+      return Response.json({choices:[{message:{content:'DeepSeek 测试回答'}}]});
+    }
+    assert.equal(options.headers,undefined);
+    return Response.json({news,hot,digest}[u.pathname.split('/').pop().replace('.json','')]);
+  });
+  const list=await invoke('providers',{method:'GET',env});
+  assert.deepEqual(await list.json(),{configured:['deepseek','openai']});
+  assert.equal(trace.length,0);
+  for(const [path,body] of [['chat',{question:'今天要点',provider:'openai'}],['explain',{id:'n1',provider:'openai'}]]){
+    const res=await invoke(path,{body:JSON.stringify(body),env});
+    assert.equal(res.status,200);
+    assert.deepEqual(await res.json(),{answer:'Luna 测试回答',provider:'OpenAI · Luna'});
+  }
+  const res=await invoke('chat',{body:JSON.stringify({question:'测试'}),env});
+  assert.deepEqual(await res.json(),{answer:'DeepSeek 测试回答',provider:'DeepSeek'});
+  const n=trace.length;
+  for(const provider of ['auto','local']){
+    const r=await invoke('chat',{body:JSON.stringify({question:'测试',provider}),env:{OPENAI_API_KEY:'fake-openai'}});
+    assert.equal(r.status,400);
+  }
+  assert.equal(trace.length,n);
+});
+
+test('OpenAI 余额不足/超限、未配置或使用模型密钥作令牌时，不自动调用其他模型', async t => {
+  const calls=[];
+  const env={DEEPSEEK_API_KEY:'fake-deepseek',OPENAI_API_KEY:'fake-openai'};
+  t.mock.method(globalThis,'fetch',async(url)=>{
+    calls.push(url);
+    if(url.endsWith('news.json')) return Response.json(news);
+    return Response.json({error:{code:'credit_balance_exhausted'}},{status:429});
+  });
+  const body=JSON.stringify({provider:'openai',id:'n1'});
+  const fail=await invoke('explain',{env,body});
+  assert.equal(fail.status,500);
+  assert.deepEqual(calls.filter(u=>u.startsWith('https://api.')),['https://api.openai.com/v1/responses']);
+  assert.doesNotMatch(await fail.text(),/fake-openai|credit_balance_exhausted/);
+  const before=calls.length;
+  assert.equal((await invoke('explain',{env:{DEEPSEEK_API_KEY:'fake-deepseek'},body})).status,400);
+  assert.equal((await invoke('explain',{env:{...env,OPENAI_API_KEY:token},body})).status,503);
+  assert.equal(calls.length,before);
+});
