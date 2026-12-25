@@ -18,25 +18,35 @@ function validDate(value) {
     Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
 }
 
+function isRetryable(err) {
+  const msg = String(err?.message || '');
+  if (msg === '榜单数据不完整') return false;
+  if (Number.isInteger(err?.status) && err.status >= 400 && err.status < 500 && err.status !== 429) return false;
+  if (/\bHTTP\s+4(?:0[0-9]|1[0-9]|2[0-8])\b/i.test(msg)) return false;
+  if (/\bHTTP\s+(?:429|5\d\d)\b/i.test(msg)) return true;
+  if (Number.isInteger(err?.status) && (err.status === 429 || err.status >= 500)) return true;
+  return err?.name === 'AbortError' || err?.name === 'TimeoutError' ||
+    /timeout|timed out|abort|ECONNRESET|EAI_AGAIN|ETIMEDOUT|fetch failed|502|503|504/i.test(msg);
+}
+
 async function load(read, url, maxBytes, accept = 'text/html') {
-  // 只对临时性错误重试: 429 / 5xx / 网络超时; 400/403/404 或数据不完整直接失败。
-  const transient = (e) => {
-    const msg = String(e?.message || e || '');
-    const m = /^HTTP (\d{3})/.exec(msg);
-    if (m) { const s = Number(m[1]); return s === 429 || s >= 500; }
-    const detail = msg + ' ' + String(e?.cause?.code || '') + ' ' + String(e?.cause?.message || '');
-    return /fetch failed|timeout|abort|network|socket|ECONN|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|terminated|Headers Timeout/i.test(detail);
-  };
-  for (let attempt = 0; ; attempt++) {
+  // 数据源偶发 429/5xx/超时时短暂重试(1.5s / 3s)；校验失败或永久 4xx 直接上抛，交给上层沿用旧榜。
+  let last;
+  for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const text = await read(url, { timeoutMs: 15000, maxBytes, headers: { Accept: accept } });
       requireData(typeof text === 'string' && text.length && Buffer.byteLength(text) <= maxBytes);
       return text;
     } catch (e) {
-      if (attempt >= 2 || !transient(e)) throw e;
-      await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+      last = e;
+      if (attempt < 2 && isRetryable(e)) {
+        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+      } else {
+        throw last;
+      }
     }
   }
+  throw last;
 }
 
 // Arena 官方将各分类一起发布。只取指定分类的 latest，避免将不同评测或日期拼成一个榜。

@@ -1,6 +1,111 @@
-import { esc, matches, icon, external, stamp } from './ui.js?v=19';
-import { localModels } from './catalog.js?v=19';
-import { architecture, renderLandscape } from './discover.js?v=19';
+import { esc, matches, icon, external, stamp, prefs } from './ui.js?v=21';
+import { localModels } from './catalog.js?v=21';
+import { architecture, renderLandscape } from './discover.js?v=21';
+
+const TOP_DIFF_BOARDS = ['intelligence', 'arenaText', 'arenaWebdev', 'benchlm'];
+const DIFF_KEY = 'airank-prev-v1';
+function daysOld(dateStr) {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+  const ms = Date.parse(dateStr + 'T00:00:00Z');
+  if (!Number.isFinite(ms)) return null;
+  const today = Date.parse(new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10) + 'T00:00:00Z');
+  return Math.max(0, Math.round((today - ms) / 86400000));
+}
+function freshnessBadge(b) {
+  const days = daysOld(b?.date);
+  if (days === null) return `<span class="afresh none">来源未标日期</span>`;
+  if (b?.stale || days > 14) {
+    const label = b?.stale ? `沿用旧版 · ${b.date}` : `${b.date} · 距今 ${days} 天`;
+    return `<span class="afresh warn">${esc(label)}</span>`;
+  }
+  const cls = days <= 7 ? 'ok' : 'mid';
+  const label = days === 0 ? `${b.date} · 今日` : `${b.date} · ${days} 天前`;
+  return `<span class="afresh ${cls}">${esc(label)}</span>`;
+}
+function boardOptionLabel(b) {
+  const days = daysOld(b?.date);
+  const flag = b?.stale ? ' · 旧' : days === null ? ' · 无日期' : days > 14 ? ` · ${days}天前` : '';
+  return b.title + flag;
+}
+function renderQuickPicks(all) {
+  const byKey = key => all.find(b => b.key === key && b.items?.length);
+  const pickOpen = () => {
+    const pool = [byKey('intelligence'), byKey('arenaText'), byKey('benchlm')].filter(Boolean);
+    const src = pool[0];
+    if (!src) return null;
+    const rows = src.items.filter(r => r.open === true).slice(0, 3);
+    return rows.length ? { board: src, rows } : null;
+  };
+  const cards = [];
+  const intel = byKey('intelligence') || byKey('arenaText');
+  if (intel) cards.push({ tag: '🧠 最强综合推理', board: intel, rows: intel.items.slice(0, 3), note: intel.title });
+  const code = byKey('arenaWebdev') || byKey('sweBash') || byKey('benchlm_coding');
+  if (code) cards.push({ tag: '💻 日常写代码 / 网页', board: code, rows: code.items.slice(0, 3), note: code.title });
+  const open = pickOpen();
+  if (open) cards.push({ tag: '💰 开源主力候选', board: open.board, rows: open.rows, note: `${open.board.title} · 开放权重` });
+  const img = byKey('imageGen');
+  const vid = byKey('textToVideo');
+  if (img || vid) {
+    const lead = [];
+    if (img?.items[0]) lead.push({ ...img.items[0], name: '生图：' + img.items[0].name });
+    if (vid?.items[0]) lead.push({ ...vid.items[0], name: '视频：' + vid.items[0].name });
+    cards.push({ tag: '🎨 最强生图与视频', board: img || vid, rows: lead, note: [img && '文生图', vid && '文生视频'].filter(Boolean).join(' + ') });
+  }
+  if (!cards.length) return '';
+  return `<section class="aquicks" aria-label="AI 榜一屏选型速查">${cards.map(c => `
+    <article class="panel aquick">
+      <div class="aquick-top"><b>${esc(c.tag)}</b>${freshnessBadge(c.board)}</div>
+      <ol>${c.rows.map(r => `<li>${esc(r.name)}${known(r.priceIn) && known(r.priceOut) ? ` <small>$${r.priceIn}/$${r.priceOut}</small>` : ''}</li>`).join('')}</ol>
+      <div class="aquick-foot"><small>${esc(c.note)}</small>${action('board', c.board.key, '查看原榜 →')}</div>
+    </article>`).join('')}</section>`;
+}
+function renderModelDiff(all, data) {
+  const curSnap = { date: data?.date || stamp(data?.updatedAt) || '', boards: {} };
+  for (const k of TOP_DIFF_BOARDS) {
+    const b = all.find(x => x.key === k && x.items?.length);
+    if (!b) continue;
+    curSnap.boards[k] = { title: b.title, ranks: Object.fromEntries(b.items.slice(0, 30).filter(r => known(r.rank)).map(r => [r.name, r.rank])) };
+  }
+  let prev = null;
+  try { prev = JSON.parse(prefs.get(DIFF_KEY, 'null')); } catch { prev = null; }
+  const moves = [];
+  if (prev?.boards && prev.date && prev.date !== curSnap.date) {
+    for (const [k, info] of Object.entries(curSnap.boards)) {
+      const oldRanks = prev.boards[k]?.ranks;
+      if (!oldRanks) continue;
+      for (const [name, rank] of Object.entries(info.ranks)) {
+        if (!(name in oldRanks)) moves.push({ type: 'new', board: info.title, name, rank, delta: 0 });
+        else if (oldRanks[name] !== rank) moves.push({ type: oldRanks[name] > rank ? 'up' : 'down', board: info.title, name, rank, from: oldRanks[name], delta: oldRanks[name] - rank });
+      }
+    }
+    moves.sort((a, b) => (a.type === 'new' ? -1 : b.type === 'new' ? 1 : Math.abs(b.delta) - Math.abs(a.delta)));
+  }
+  // 首次访问或日期变化时记录基线快照（仅存本机，不含敏感信息）
+  if (!prev || (curSnap.date && prev.date !== curSnap.date && Object.keys(curSnap.boards).length)) {
+    try { prefs.set(DIFF_KEY, JSON.stringify(curSnap)); } catch {}
+  }
+  // 从所有带真实 releaseDate 的记录提取最近 45 天内发布的新模型
+  const seenNew = new Map();
+  for (const b of all) {
+    for (const r of b.items || []) {
+      const d = daysOld(r.releaseDate);
+      if (d !== null && d <= 45 && !seenNew.has(r.name)) {
+        seenNew.set(r.name, { name: r.name, company: r.company || r.vendor || '', releaseDate: r.releaseDate, board: b.title, key: b.key });
+      }
+    }
+  }
+  const recentModels = [...seenNew.values()].sort((a, b) => b.releaseDate.localeCompare(a.releaseDate)).slice(0, 8);
+  const diffBody = moves.length
+    ? `<ul class="adiff-list">${moves.slice(0, 10).map(m => `<li><span class="adiff-tag ${m.type}">${m.type === 'new' ? '新进榜' : m.type === 'up' ? '↑' + m.delta : '↓' + Math.abs(m.delta)}</span><b>${esc(m.name)}</b><small>${esc(m.board)} · #${m.rank}${m.from ? `（原 #${m.from}）` : ''}</small></li>`).join('')}</ul>`
+    : `<p class="adesc">${prev?.date && prev.date === curSnap.date ? `已记录基线日期 ${esc(prev.date)}；下次快照更新后自动显示排名升降与新进榜模型。` : '已在本机记录当前榜单基线；下次访问遇到新日期快照时将自动计算名次变动。'}</p>`;
+  const recentBody = recentModels.length
+    ? `<div class="adiff-recent"><h3>近 45 天收录新模型 <small>（按原榜 releaseDate）</small></h3><div class="adiff-chips">${recentModels.map(m => `<button class="chip" data-atlas="board" data-value="${esc(m.key)}">${esc(m.name)} <small>${esc(m.releaseDate.slice(5))}</small></button>`).join('')}</div></div>`
+    : '';
+  return `<details class="panel adiff" ${moves.length || recentModels.length ? 'open' : ''}>
+    <summary><b>模型格局变动（Model Diff）</b><small>${moves.length ? `较 ${esc(prev.date)} 检测到 ${moves.length} 项变化` : recentModels.length ? `近 45 天收录 ${recentModels.length} 款新模型` : '基线已记录'}</small>${icon('down', 16)}</summary>
+    <div class="adiff-body">${diffBody}${recentBody}</div>
+  </details>`;
+}
 
 const labels = {all:'综合',text:'对话',code:'编程',image:'图像',video:'视频',voice:'语音',music:'音乐',research:'专业',local:'本地模型'};
 const names = {benchlm:'BenchLM 综合',intelligence:'智能指数',epoch:'Epoch ECI',livebench:'LiveBench',text:'网页生成',image:'图像生成'};
@@ -256,7 +361,7 @@ function guide(boards) {
     <h3>开放权重和费用</h3><p>可下载的权重仍受具体许可约束。免费 API 仅指该路由的输入与输出单价均为零。托管费、订阅和本机运行成本各自独立。价格按每百万 token 的输入 / 输出美元计。</p>
     <h3>数据来源</h3><p>每张榜的原始链接都在表头。下面也收录了未直接接入的外部评测入口。</p>
     ${links.map(([name,url,info])=>`<div class="alink">${external(url,esc(name)+icon('arrow',15))}<small>${esc(info)}</small></div>`).join('')}
-    <h3>本期收录</h3>${boards.map(b=>`<div class="alink">${external(b.url,esc(b.title)+icon('arrow',14))}<small>${esc(str([b.source,b.items.length+' 条',b.date,b.stale?'沿用旧版':'',b.attribution,b.license]))}</small></div>`).join('')}`;
+    <h3>本期收录</h3>${boards.map(b=>`<div class="alink">${external(b.url,esc(b.title)+icon('arrow',14))}<small>${esc(str([b.source,b.items.length+' 条',b.attribution,b.license]))} ${freshnessBadge(b)}</small></div>`).join('')}`;
 }
 const attrs=Object.keys(tests).concat('order');
 function atlasSelect(state,k,v) {
@@ -287,17 +392,19 @@ function renderAtlas(data,state,empty) {
       <div class="alede"><span>${n} 个榜单</span><span>${count.toLocaleString('zh-CN')} 条评测记录</span>${action('guide','',`来源与规则 ${icon('arrow',15)}`)}</div>
     </div>${action('edition','','外观设置','class="aedition" aria-label="外观设置，可切换经典版"')}</header>
     ${data.stale?'<p class="warn">本期更新失败，当前沿用上一份有效数据。</p>':''}
+    ${renderQuickPicks(all)}
+    ${renderModelDiff(all,data)}
     ${renderLandscape(data,state.query)}
     <div class="adomains" role="group" aria-label="模型领域">${menu}</div>
     <div class="atable panel">
       <div class="atools">
-        <div class="achoose"><select aria-label="选择评测榜单" data-dimension="board">${boards.map(t=>option(t.key,t.title,b.key)).join('')}</select>${icon('down',17)}</div>
+        <div class="achoose"><select aria-label="选择评测榜单" data-dimension="board">${boards.map(t=>option(t.key,boardOptionLabel(t),b.key)).join('')}</select>${icon('down',17)}</div>
         <small>${rows.length} / ${b.items.length} 条</small>
         ${action('filters','',icon('settings',16)+'筛选'+(active?' '+active:''),`aria-expanded="${!!detailsOpen}"`)}
         ${action('compare','',`对比${compare.length?' · '+compare.length:''}`,`class="aprimary"`)}
       </div>
       ${detailsOpen?filterPanel(b,a):''}
-      <div class="abyline"><span>${esc(str([b.attribution||b.source,b.stale?'沿用旧版':'',b.date||stamp(b.updatedAt)]))}</span>
+      <div class="abyline"><span>${esc(str([b.attribution||b.source]))}</span>${freshnessBadge(b)}
         ${refs.map(([url,label])=>external(url,label+icon('arrow',13))).join('')}
         ${b.licenseUrl?external(b.licenseUrl,esc(b.license)):esc(b.license||'')}
       </div>

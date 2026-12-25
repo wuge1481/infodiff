@@ -68,7 +68,7 @@ main .subnav a {flex-shrink:0;min-height:36px}
 .fx-axis li::after {content:"";width:7px;height:7px;border-radius:50%;position:absolute;top:1.2em;left:-3px;background:var(--blue);box-shadow:0 0 0 4px var(--tint)}
 .fx-axis time {font-size:.87rem;color:var(--soft);font-variant-numeric:tabular-nums;flex:none;min-width:6.5em}
 .fx-geo {background-color:var(--wash);padding:14px;position:relative}
-.fx-map {position:relative;background:url("./land.svg?v=19") center/contain no-repeat;aspect-ratio:1000/410;width:min(100%,970px);margin:auto}
+.fx-map {position:relative;background:url("./land.svg?v=18") center/contain no-repeat;aspect-ratio:1000/410;width:min(100%,970px);margin:auto}
 .fx-map .fx-link {position:absolute;transform:translate(-50%,-50%);justify-content:center;font:600 .77rem system-ui;background:var(--card);color:var(--blue);box-shadow:0 2px 8px #0a313433;border:1px solid var(--blue);border-radius:50%;min-height:0;width:clamp(22px,3vw,36px);height:clamp(22px,3vw,36px);padding:0}
 .fx-map .fx-link[aria-pressed=true],.fx-map .fx-link:hover {color:var(--card);background:var(--blue);outline:5px solid color-mix(in srgb,var(--blue) 22%,transparent);z-index:1;text-decoration:none}
 .fx-geo small {display:block;text-align:right;margin-top:6px}
@@ -140,3 +140,11 @@ main .subnav a {flex-shrink:0;min-height:36px}
 .fx-health .fx-source-note{display:block;color:var(--soft);line-height:1.55;margin-top:3px}
 .fx-health>small{text-align:right;max-width:45%}
 .fx-health a:hover{text-decoration:underline;text-underline-offset:3px}
+.fx-alert-group{border-left:3px solid #d97706}
+.fx-alert-group>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;list-style:none;cursor:pointer;font-size:.9rem}
+.fx-alert-group>summary::-webkit-details-marker{display:none}
+.fx-alert-group>summary span{color:var(--soft);font-size:.82rem;margin-right:auto}
+.fx-alert-list{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--soft)}
+.fx-check-strip{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 14px;margin:10px 0;font-size:.86rem;color:var(--soft)}
+.fx-check-strip b{color:var(--ink)}
+.fx-hedge{color:#b45309;border-color:color-mix(in srgb,#b45309 45%,var(--line));background:color-mix(in srgb,#f59e0b 14%,transparent)}
