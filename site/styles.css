@@ -243,7 +243,8 @@ dialog::backdrop {background:#10192d73;backdrop-filter:blur(4px)}
 .bar strong {margin-right:auto}
 dialog label {display:grid;gap:5px;font-size:.9rem;margin:15px 0}
 dialog input,dialog select,#qaInput,#qaProvider {width:100%;border-radius:9px;padding:9px 12px;background:var(--inset);border:1px solid var(--line)}
-#qaProvider {width:auto;max-width:44%;font-size:.85rem}
+#qaProvider {width:auto;max-width:48%;min-width:0;font-size:.85rem}
+#qaCostHint {font-size:.75rem;line-height:1.45;color:var(--soft);margin:0;padding:7px 10px;background:var(--inset);border-radius:9px}
 #qaQuicks {display:flex;gap:6px;flex-wrap:wrap}
 #qaQuicks button {background:var(--tint);color:var(--blue);border-radius:8px;font-size:.8rem;padding:6px 9px;min-height:30px}
 #qaMessages {flex:auto;overflow:auto;overscroll-behavior:contain}
