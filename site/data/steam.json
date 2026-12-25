@@ -1,23 +1,28 @@
 {
-  "updatedAt": "2026-12-25T20:45:54.595Z",
+  "updatedAt": "2026-12-25T21:52:24.886Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam 多款大作折扣",
+        "topic": "Steam 多款游戏特价促销",
         "category": "折扣",
-        "overview": "Steam 特价中，Red Dead Redemption 2 降价 75% 现价 ¥69.75（原价 ¥279），双人成行降价 80% 现价 ¥39.6（原价 ¥198），赛博朋克 2077 降价 70% 现价 ¥89.4（原价 ¥298）。",
+        "overview": "Steam 平台多款游戏正在特价促销，包括《博德之门3》降价35%现价¥174.2、《艾尔登法环》降价35%现价¥193.7、《Red Dead Redemption 2》降价75%现价¥69.75、《双人成行》降价80%现价¥39.6等。",
         "sources": [
+          {
+            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1086940/"
+          },
+          {
+            "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1245620/"
+          },
           {
             "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/1174180/"
-          },
-          {
-            "title": "赛博朋克 2077 降价 70% 现价 ¥89.4 原价 ¥298",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1091500/"
           },
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -27,64 +32,37 @@
         ]
       },
       {
-        "topic": "Steam 其他特价游戏",
-        "category": "折扣",
-        "overview": "博德之门3 降价 35% 现价 ¥174.2（原价 ¥268），艾尔登法环降价 35% 现价 ¥193.7（原价 ¥298），Grand Theft Auto V 增强版降价 50% 现价 ¥74.5（原价 ¥149）。",
-        "sources": [
-          {
-            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1086940/"
-          },
-          {
-            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
-          },
-          {
-            "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1245620/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam 新品折扣",
-        "category": "折扣",
-        "overview": "Steam 新品 BlueTunes 降价 40% 现价 ¥6（原价 ¥10），Lumi: 雾中的猫降价 20% 现价 ¥43.2（原价 ¥54），货架保存降价 25% 现价 ¥11.25（原价 ¥15）。",
-        "sources": [
-          {
-            "title": "BlueTunes 降价 40% 现价 ¥6 原价 ¥10",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5552760/"
-          },
-          {
-            "title": "Lumi: 雾中的猫 降价 20% 现价 ¥43.2 原价 ¥54",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5288740/"
-          },
-          {
-            "title": "货架保存 降价 25% 现价 ¥11.25 原价 ¥15",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/4770630/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam 新品与即将推出",
+        "topic": "Steam 新品上架",
         "category": "新品",
-        "overview": "Steam 新品包括球魂台球；即将推出 Captain Gazman Day Of The Rage Soundtrack - Western Lostwave Radio、Dome Sweet Dome、Cursor Premier 等。",
+        "overview": "Steam 平台有多款新品上架，包括《Operation Night Shift 2》现价¥15、《Saint Hallow》现价¥15、《A Lot of Snow》降价10%现价¥17.1、《The Last Vending Machine》降价20%现价¥17.6、《BlueTunes》降价40%现价¥6、《Lumi: 雾中的猫》降价20%现价¥43.2。",
         "sources": [
           {
-            "title": "球魂台球",
+            "title": "Operation Night Shift 2 现价 ¥15",
             "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5258530/"
+            "url": "https://store.steampowered.com/app/5129020/"
           },
           {
-            "title": "Captain Gazman Day Of The Rage Soundtrack - Western Lostwave Radio",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5073040/"
+            "title": "Saint Hallow 现价 ¥15",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5601650/"
           },
+          {
+            "title": "A Lot of Snow 降价 10% 现价 ¥17.1 原价 ¥19",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5785770/"
+          },
+          {
+            "title": "The Last Vending Machine 降价 20% 现价 ¥17.6 原价 ¥22",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5360810/"
+          }
+        ]
+      },
+      {
+        "topic": "Steam 即将推出游戏",
+        "category": "新品",
+        "overview": "Steam 平台即将推出多款游戏，包括《Dome Sweet Dome》、《Cursor Premier》、《The Rite of Quellath》、《Combo Smith》、《Boom and Bust: A Minister's Dilemma》和《Look Again》。",
+        "sources": [
           {
             "title": "Dome Sweet Dome",
             "source": "Steam 即将推出",
@@ -94,18 +72,40 @@
             "title": "Cursor Premier",
             "source": "Steam 即将推出",
             "url": "https://store.steampowered.com/app/5783210/"
+          },
+          {
+            "title": "The Rite of Quellath",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5789790/"
+          },
+          {
+            "title": "Combo Smith",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/4074240/"
           }
         ]
       },
       {
         "topic": "TarkovTV 活动预告",
         "category": "动态",
-        "overview": "TarkovTV 将于 12 月 26 日进行。",
+        "overview": "TarkovTV 将于12月26日举行。",
         "sources": [
           {
             "title": "TarkovTV on December 26!",
             "source": "社会学科/赛事 / 新游 / 行业",
             "url": "https://store.steampowered.com/news/app/3932890/view/759583093144161207"
+          }
+        ]
+      },
+      {
+        "topic": "《Fable》婚姻系统细节",
+        "category": "动态",
+        "overview": "《Fable》中离婚成本高昂，玩家可能无法与所有 NPC 结婚。",
+        "sources": [
+          {
+            "title": "Fable Makes Divorce So Expensive That You Probably Won't Be Able To Marry Every NPC You Come Across",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.ign.com/articles/fable-cant-marry-every-npc-divorce"
           }
         ]
       }
@@ -123,26 +123,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
     },
     {
-      "name": "Red Dead Redemption 2",
-      "appid": 1174180,
-      "url": "https://store.steampowered.com/app/1174180/",
-      "discount": 75,
-      "price": 69.75,
-      "original": 279,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
-    },
-    {
-      "name": "Grand Theft Auto V 增强版",
-      "appid": 3240220,
-      "url": "https://store.steampowered.com/app/3240220/",
-      "discount": 50,
-      "price": 74.5,
-      "original": 149,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
-    },
-    {
       "name": "艾尔登法环",
       "appid": 1245620,
       "url": "https://store.steampowered.com/app/1245620/",
@@ -153,14 +133,24 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
     },
     {
-      "name": "赛博朋克 2077",
-      "appid": 1091500,
-      "url": "https://store.steampowered.com/app/1091500/",
-      "discount": 70,
-      "price": 89.4,
-      "original": 298,
+      "name": "Red Dead Redemption 2",
+      "appid": 1174180,
+      "url": "https://store.steampowered.com/app/1174180/",
+      "discount": 75,
+      "price": 69.75,
+      "original": 279,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/35f6cb011ffac4df86e325596f0c2a4294dd1633/capsule_616x353_schinese.jpg?t=1794474878"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
+    },
+    {
+      "name": "双人成行",
+      "appid": 1426210,
+      "url": "https://store.steampowered.com/app/1426210/",
+      "discount": 80,
+      "price": 39.6,
+      "original": 198,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
     },
     {
       "name": "Sons Of The Forest",
@@ -173,14 +163,24 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
     },
     {
-      "name": "双人成行",
-      "appid": 1426210,
-      "url": "https://store.steampowered.com/app/1426210/",
-      "discount": 80,
-      "price": 39.6,
-      "original": 198,
+      "name": "赛博朋克 2077",
+      "appid": 1091500,
+      "url": "https://store.steampowered.com/app/1091500/",
+      "discount": 70,
+      "price": 89.4,
+      "original": 298,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/35f6cb011ffac4df86e325596f0c2a4294dd1633/capsule_616x353_schinese.jpg?t=1794474878"
+    },
+    {
+      "name": "Grand Theft Auto V 增强版",
+      "appid": 3240220,
+      "url": "https://store.steampowered.com/app/3240220/",
+      "discount": 50,
+      "price": 74.5,
+      "original": 149,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
     },
     {
       "name": "Stardew Valley",
@@ -204,6 +204,46 @@
     }
   ],
   "newReleases": [
+    {
+      "name": "Operation Night Shift 2",
+      "appid": 5129020,
+      "url": "https://store.steampowered.com/app/5129020/",
+      "discount": null,
+      "price": 15,
+      "original": 15,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5129020/cfb88f247bcfe8f03feb0a157ce7151398041e08/capsule_616x353.jpg?t=1798231484"
+    },
+    {
+      "name": "Saint Hallow",
+      "appid": 5601650,
+      "url": "https://store.steampowered.com/app/5601650/",
+      "discount": null,
+      "price": 15,
+      "original": 15,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5601650/1f7182e848522c76f8dd246bb5b9a23a1a3fece1/capsule_616x353.jpg?t=1798230896"
+    },
+    {
+      "name": "A Lot of Snow",
+      "appid": 5785770,
+      "url": "https://store.steampowered.com/app/5785770/",
+      "discount": 10,
+      "price": 17.1,
+      "original": 19,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5785770/79a34e21592bd66695d2216fc322d2ebc7944dc4/capsule_616x353.jpg?t=1798228391"
+    },
+    {
+      "name": "The Last Vending Machine",
+      "appid": 5360810,
+      "url": "https://store.steampowered.com/app/5360810/",
+      "discount": 20,
+      "price": 17.6,
+      "original": 22,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5360810/afe21fe0972d5c2d9312f3646c235067fdb9be69/capsule_616x353.jpg?t=1798225206"
+    },
     {
       "name": "BlueTunes",
       "appid": 5552760,
@@ -285,6 +325,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5068300/f7b7e7add8104af77b6ad8df51eb5c683bf27001/capsule_616x353.jpg?t=1798213946"
     },
     {
+      "name": "Shape",
+      "appid": 5638120,
+      "url": "https://store.steampowered.com/app/5638120/",
+      "discount": 10,
+      "price": 11.7,
+      "original": 13,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5638120/d5e6d7da41a6fc30efdea16eb5a8c7d811156d22/capsule_616x353.jpg?t=1798213906"
+    },
+    {
       "name": "塔防兵工厂",
       "appid": 5579120,
       "url": "https://store.steampowered.com/app/5579120/",
@@ -353,69 +403,9 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5774740/82071d4f27cd41d91d3e691f4abd2e4931cf3fd8/capsule_616x353.jpg?t=1798210959"
-    },
-    {
-      "name": "World without Time",
-      "appid": 4219000,
-      "url": "https://store.steampowered.com/app/4219000/",
-      "discount": 17,
-      "price": 53.95,
-      "original": 65,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4219000/2102300126784a1f28c297b16d5580c5fd73fb2d/capsule_616x353.jpg?t=1798206056"
-    },
-    {
-      "name": "ASHBOUND: The Ember Oath",
-      "appid": 5669820,
-      "url": "https://store.steampowered.com/app/5669820/",
-      "discount": 33,
-      "price": 8.71,
-      "original": 13,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5669820/7eec6599dd928d8ea35a7ef668577571a569d891/capsule_616x353.jpg?t=1798205380"
-    },
-    {
-      "name": "Chop to the Top",
-      "appid": 5531680,
-      "url": "https://store.steampowered.com/app/5531680/",
-      "discount": null,
-      "price": 19,
-      "original": 19,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5531680/2c846ada7a44e3704878b7a45007725c9232601f/capsule_616x353.jpg?t=1798225667"
-    },
-    {
-      "name": "Crown & Claw",
-      "appid": 5525960,
-      "url": "https://store.steampowered.com/app/5525960/",
-      "discount": 15,
-      "price": 73.95,
-      "original": 87,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5525960/c2524d29246875d850ab58de11cba5d90855c523/capsule_616x353.jpg?t=1798203703"
-    },
-    {
-      "name": "最后的暴风雪",
-      "appid": 5778650,
-      "url": "https://store.steampowered.com/app/5778650/",
-      "discount": 15,
-      "price": 8.5,
-      "original": 10,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5778650/4171983f6ccefd0e3e95866ef2060cc6c8777961/capsule_616x353_schinese.jpg?t=1798201232"
     }
   ],
   "comingSoon": [
-    {
-      "name": "Captain Gazman Day Of The Rage Soundtrack - Western Lostwave Radio",
-      "appid": 5073040,
-      "url": "https://store.steampowered.com/app/5073040/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5073040/78473c6b82892e7f267b105e7ccbc8f572ea7817/capsule_616x353.jpg?t=1797372722"
-    },
     {
       "name": "Dome Sweet Dome",
       "appid": 5804740,
@@ -487,6 +477,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5899660/c9002ff714b9b40a675cb4f6c552046ee380c79d/capsule_616x353.jpg?t=1797906811"
     },
     {
+      "name": "NoBody Found Demo",
+      "appid": 5867140,
+      "url": "https://store.steampowered.com/app/5867140/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867140/34a7effd5b4601756d13d011fc99ac3548f7145a/capsule_616x353.jpg?t=1797855739"
+    },
+    {
       "name": "Australian Rules Football Manager 2027",
       "appid": 5707380,
       "url": "https://store.steampowered.com/app/5707380/",
@@ -497,17 +497,240 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5707380/a6ad3f16906d0945dc40a426166e734e539716ee/capsule_616x353.jpg?t=1797264495"
     },
     {
-      "name": "NoBody Found Demo",
-      "appid": 5867140,
-      "url": "https://store.steampowered.com/app/5867140/",
+      "name": "Shhh! Babanne's Junkyard",
+      "appid": 5781860,
+      "url": "https://store.steampowered.com/app/5781860/",
       "discount": null,
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867140/34a7effd5b4601756d13d011fc99ac3548f7145a/capsule_616x353.jpg?t=1797855739"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5781860/b5e8b6a18b67f4a0d7469e25654a064268f5a6ef/capsule_616x353.jpg?t=1798234270"
     }
   ],
-  "myGames": null,
-  "fp": "e9f1b510c147f911",
+  "myGames": {
+    "games": [
+      {
+        "appid": 730,
+        "name": "Counter-Strike 2",
+        "playtime": 657.4,
+        "news": [
+          {
+            "title": "Counter-Strike 2 Update",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726828",
+            "date": "2026-12-17"
+          },
+          {
+            "title": "FURIA, Champions of Singapore",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726825",
+            "date": "2026-12-17"
+          },
+          {
+            "title": "The PGL Singapore Major Grand Finals",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137123967",
+            "date": "2026-12-13"
+          }
+        ]
+      },
+      {
+        "appid": 281990,
+        "name": "Stellaris",
+        "playtime": 561.6,
+        "news": [
+          {
+            "title": "Paradox reportedly tell staff genAI use is a \"company direction\" rather than a \"personal choice\" in what sounds like the",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/Rock, Paper, Shotgun/1852363463737053",
+            "date": "2026-12-18"
+          },
+          {
+            "title": "Stellaris Dev Diary #445 - 2026 in Review",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463729062",
+            "date": "2026-12-17"
+          },
+          {
+            "title": "Stellaris 4.6.2 Patch Released (9281)",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137109936",
+            "date": "2026-12-09"
+          }
+        ]
+      },
+      {
+        "appid": 1172470,
+        "name": "Apex Legends",
+        "playtime": 459.5,
+        "news": [
+          {
+            "title": "Apex Legends™ End of Year Sale",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463753330",
+            "date": "2026-12-23"
+          },
+          {
+            "title": "В Apex Legends за месяц заблокировали более 50 тысяч игроков - почти 12 тысяч получили вечный бан по железу",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1852363463729351",
+            "date": "2026-12-17"
+          },
+          {
+            "title": "Anti-Cheat Enforcement Update - 12/16/2026",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463725892",
+            "date": "2026-12-17"
+          }
+        ]
+      },
+      {
+        "appid": 359550,
+        "name": "Tom Clancy's Rainbow Six Siege",
+        "playtime": 358.9,
+        "news": [
+          {
+            "title": "Unleash the Doom Slayer with the Tachanka Elite Set",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463751715",
+            "date": "2026-12-22"
+          },
+          {
+            "title": "Ubisoft представила тизер коллаборации Rainbow Six Siege и DOOM",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1852363463750399",
+            "date": "2026-12-22"
+          },
+          {
+            "title": "Save up to 90% this holiday season!",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463731347",
+            "date": "2026-12-18"
+          }
+        ]
+      },
+      {
+        "appid": 578080,
+        "name": "PUBG: BATTLEGROUNDS",
+        "playtime": 306.8,
+        "news": [
+          {
+            "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (12/14~12/20)",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463754117",
+            "date": "2026-12-23"
+          },
+          {
+            "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (12/07~12/13)",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723369",
+            "date": "2026-12-16"
+          },
+          {
+            "title": "2027 PUBG Esports: New Competition, New Stories",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137125385",
+            "date": "2026-12-13"
+          }
+        ]
+      },
+      {
+        "appid": 294100,
+        "name": "RimWorld",
+        "playtime": 296.9,
+        "news": [
+          {
+            "title": "Rimworld ditches Unity, and it means a massive upgrade for all players",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/PCGamesN/1851095567578618",
+            "date": "2026-12-04"
+          },
+          {
+            "title": "RimWorld перешла на собственный движок Waylith Engine с выходом обновления 1.7",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1851095567575358",
+            "date": "2026-12-04"
+          },
+          {
+            "title": "Update 1.7 is out now",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567575126",
+            "date": "2026-12-04"
+          }
+        ]
+      },
+      {
+        "appid": 105600,
+        "name": "Terraria",
+        "playtime": 265.3,
+        "news": [
+          {
+            "title": "Vampire Survivors is getting its Final Update in February, 2027, a cheekily named Terraria collab DLC that I'm angry at ",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/Rock, Paper, Shotgun/1851729137134832",
+            "date": "2026-12-16"
+          },
+          {
+            "title": "With Terraria crossplay live at last, developer Re-Logic is planning what comes next",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/PCGamesN/1850460852990473",
+            "date": "2026-11-28"
+          },
+          {
+            "title": "Terraria State of the Game - November 2026",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852986815",
+            "date": "2026-11-27"
+          }
+        ]
+      },
+      {
+        "appid": 413150,
+        "name": "Stardew Valley",
+        "playtime": 205.3,
+        "news": [
+          {
+            "title": "Stardew Valley players are theorizing next year's 1.7 update will expand the soulless corporate JojaMart route",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/PC Gamer/1851095567583335",
+            "date": "2026-12-06"
+          },
+          {
+            "title": "ConcernedApe показал новый скриншот Stardew Valley 1.7 - фанаты подозревают, что обновление расширит сюжетную линию Joja",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1850460853002446",
+            "date": "2026-12-01"
+          },
+          {
+            "title": "Stardew Valley Merchandise Spotlight",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110433709",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      {
+        "appid": 1942280,
+        "name": "Brotato",
+        "playtime": 154.9,
+        "news": [
+          {
+            "title": "Valve приостановила работу мастерской Steam для Brotato из-за наплыва вредоносных модов, созданных с помощью ИИ",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1852363463758638",
+            "date": "2026-12-24"
+          },
+          {
+            "title": "Brotato suspends Steam Workshop support because of malicious mods being made with AI: 'We feared for the safety of Brota",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/PC Gamer/1852363463756817",
+            "date": "2026-12-24"
+          },
+          {
+            "title": "Merry Brotato and Happy New Wave!",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463755471",
+            "date": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "appid": 2638080,
+        "name": "Annihilated",
+        "playtime": 114.9,
+        "news": [
+          {
+            "title": "Merry Christmas!",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463758786",
+            "date": "2026-12-24"
+          },
+          {
+            "title": "Annihilated Is a Finalist for the Outstanding Story-Rich Game Award!",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463734925",
+            "date": "2026-12-18"
+          },
+          {
+            "title": "Steam Winter Sale: 10% Off, Plus 3 New Bundles!",
+            "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463734923",
+            "date": "2026-12-18"
+          }
+        ]
+      }
+    ]
+  },
+  "fp": "5f9677fe824f36c4",
   "note": ""
 }

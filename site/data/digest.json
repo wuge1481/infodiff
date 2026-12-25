@@ -1,131 +1,13 @@
 {
-  "summary": "今日信息以政策与宏观为主线：中共中央政治局召开民主生活会、央行就股市发声、明年财政支出安排与民营经济30项举措集中出现；同时美国拟签署新一轮对华芯片管制法案，AI领域围绕Anthropic大规模收书销毁、AI智能体淘汰赛与模型竞争持续发酵。社会层面，22岁女子高坠死亡警方通报、娃哈哈停产降薪争议、京东年终奖计划等引发广泛讨论。",
+  "summary": "今日信息焦点集中在AI领域：Anthropic被曝大规模收书销毁引发训练数据伦理争议，OpenAI智能体集体行为引发关注，同时美国拟限制对华AI芯片出口、中国警告供应链冲击，地缘科技博弈升温。国内方面，娃哈哈停产降薪风波、央行股市表态、医保缴费年限统一、上海网约车新规等民生经济议题热度较高。国际局势上，日本防卫预算再创新高、伊拉克民兵袭击美军基地、伊朗警告打击美AI数据中心等事件值得关注。",
   "items": [
     {
-      "topic": "中共中央政治局召开民主生活会",
-      "category": "国际/时政",
-      "overview": "中共中央政治局召开民主生活会，习近平主持会议并发表重要讲话，该消息同时登上百度热搜与腾讯新闻热搜首位。",
-      "why": "这是年末最高层级的党内政治生活安排，通常释放来年政策基调与治理方向信号。",
-      "implication": "会议内容与讲话要点可能影响明年经济、民生及干部作风等政策取向；具体表述需以官方通稿为准。",
-      "next": "关注官方通稿全文及后续配套政策部署。",
-      "sources": [
-        {
-          "title": "中共中央政治局召开民主生活会",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%85%B1%E4%B8%AD%E5%A4%AE%E6%94%BF%E6%B2%BB%E5%B1%80%E5%8F%AC%E5%BC%80%E6%B0%91%E4%B8%BB%E7%94%9F%E6%B4%BB%E4%BC%9A&sa=fyb_news"
-        },
-        {
-          "title": "中共中央政治局召开民主生活会 习近平主持会议并发表重要讲话",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261225A0FU3D00"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "政治局",
-        "党内政治生活"
-      ]
-    },
-    {
-      "topic": "央行就股市发声与资本市场政策协同",
-      "category": "财经/市场",
-      "overview": "百度热搜显示「事关股市 央行最新发声」；澎湃热榜显示证监会就资本市场改革发展稳定相关工作与央行、国务院国资委、金融监管总局等交流。",
-      "why": "多部门就资本市场稳定协同发声，直接关系投资者预期与市场信心。",
-      "implication": "显示政策层面对资本市场稳定的重视，但具体政策工具与力度现有材料不足，需核验原文。",
-      "next": "关注央行、证监会后续正式表态及具体措施落地。",
-      "sources": [
-        {
-          "title": "事关股市 央行最新发声",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%BA%8B%E5%85%B3%E8%82%A1%E5%B8%82+%E5%A4%AE%E8%A1%8C%E6%9C%80%E6%96%B0%E5%8F%91%E5%A3%B0&sa=fyb_news"
-        },
-        {
-          "title": "证监会就资本市场改革发展稳定相关工作与央行、国务院国资委、金融监管总局等交流",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34787473"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "央行",
-        "资本市场",
-        "证监会"
-      ]
-    },
-    {
-      "topic": "明年财政支出安排与民营经济30项举措",
-      "category": "财经/市场",
-      "overview": "百度热搜与腾讯新闻均聚焦「明年国家的钱这样花」；腾讯新闻另报道国家推出30项举措促进民营经济高质量发展；天津日报提及继续实施适度宽松的货币政策。",
-      "why": "财政支出方向与民营经济支持政策是明年经济工作的核心抓手。",
-      "implication": "政策组合指向稳增长与提振民营信心，但具体规模与细则现有材料不足，需核验原文。",
-      "next": "关注预算案细节、30项举措全文及货币政策执行报告。",
-      "sources": [
-        {
-          "title": "明年 国家的钱这样花",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%98%8E%E5%B9%B4+%E5%9B%BD%E5%AE%B6%E7%9A%84%E9%92%B1%E8%BF%99%E6%A0%B7%E8%8A%B1&sa=fyb_news"
-        },
-        {
-          "title": "财经老王丨明年，国家的钱要怎么花？",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261225A0CMBE00"
-        },
-        {
-          "title": "视频丨国家推出30项举措促进民营经济高质量发展",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261225A0G9JO00"
-        },
-        {
-          "title": "继续实施适度宽松的货币政策 - 天津日报",
-          "source": "谷歌新闻·时政",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQSTU4cjFOcVZiN294Tm5sR1BDS3FhV2NBbVBxTVpxNDJZOVJkV1dKT0hkVXNKUlVMN2tYQWd5N1c1QU5MMHpOOThySVVJOG9mTDd0dkZwQ0ZkdzN2UmJNMUhZNlRBTV9FbmIwR3BoUXQ2aGhBM0RpOHh6cFAxdXpNVGNR?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "财政政策",
-        "民营经济",
-        "货币政策"
-      ]
-    },
-    {
-      "topic": "美国拟签署对华AI芯片管制法案",
+      "topic": "Anthropic被曝收购并销毁850吨纸质书用于AI训练",
       "category": "科技/AI",
-      "overview": "特朗普表示将签署获两党支持的限制中国获取美国先进AI芯片的法案，北京警告可能报复；另有报道称新一轮芯片管制法案即将签署落地，中美之间或落「硅幕」；中国警告美国芯片管制将对供应链造成「巨大冲击」。",
-      "why": "芯片管制直接冲击全球AI算力供应链与中美科技竞争格局。",
-      "implication": "若法案落地，可能加剧供应链分化与反制风险；具体条款与生效时间现有材料不足，需核验原文。",
-      "next": "关注法案签署进展、中方反制措施及产业链影响。",
-      "sources": [
-        {
-          "title": "美国总统唐纳德·特朗普(Donald Trump)说，他将签署得到两党支持的限制中国获取美国先进超级智能(通常称人工智能或AI)芯片的法案，而北京则警告有可能进行报复。 https://t.co/v0BT3ZXOAb - X",
-          "source": "X · 中文 AI 圈",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBSZmxoSU9VcGZwSFpld2dMSVRtSmdscDRuUGtoZXZqaG9URDhaMkxsU2lfSlFtLWNZNTlDWHk3eHBXT0dNclh5SWJITkZHU19BQUF3MkNkbENaOTFsMFo1ag?oc=5"
-        },
-        {
-          "title": "新一轮芯片管制法案即将签署落地，中美之间或落硅幕",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LF1RHI810556124I.html"
-        },
-        {
-          "title": "US chip controls would cause ‘massive shocks’ to supply chains, warns China",
-          "source": "FT 全球经济",
-          "url": "https://www.ft.com/content/a1c420b6-a0a0-48f5-8b28-5b22ade35aa2?syn-25a6b1a6=1"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "芯片管制",
-        "中美科技",
-        "供应链"
-      ]
-    },
-    {
-      "topic": "Anthropic大规模收书销毁引发AI训练数据争议",
-      "category": "科技/AI",
-      "overview": "知乎热榜、V2EX、36氪与极客公园均报道Anthropic在东亚收书超850吨、扫描后销毁用于AI训练，引发对人类文明与知识保存的质疑；另有报道称Karpathy入职当天被「闭麦」，Anthropic被曝禁碰开放研究。",
-      "why": "头部AI公司的大规模数据获取方式与开放研究限制，触及版权、知识保存与AI治理边界。",
-      "implication": "可能推动对AI训练数据来源的监管与伦理讨论；事件细节与公司回应现有材料不足，需核验原文。",
-      "next": "关注Anthropic官方回应、版权诉讼进展及行业数据获取规范。",
+      "overview": "知乎热榜、36氪、V2EX等多平台热议Anthropic在东亚收购超850吨纸质书，扫描后即销毁用于AI训练，引发关于训练数据来源与文明保存的争议。",
+      "why": "涉及AI训练数据获取的伦理边界与版权合规，可能影响AI行业数据采集方式及公众信任。",
+      "implication": "若属实，可能加剧对AI公司数据来源合法性的质疑，并引发对纸质文献保存的担忧；具体训练用途与销毁原因现有材料不足，需核验原文。",
+      "next": "关注Anthropic官方回应及版权、文化机构对此事的表态。",
       "sources": [
         {
           "title": "Anthropic 被曝「焚书」训练 AI，在东亚收书超 850 吨，扫后即焚式训练会对人类文明造成什么伤害？",
@@ -143,11 +25,6 @@
           "url": "https://www.36kr.com/p/4127017269027590"
         },
         {
-          "title": "Karpathy入职当天被「闭麦」，Anthropic被曝禁碰开放研究",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4126896789166596"
-        },
-        {
           "title": "29.6 亿次，DeepSeek 霸榜中国 AI 工具市场；中国仙侠风，OpenAI 智能体「婚礼」现场照曝光；Anthropic 狂扫亚洲 850 吨书，扫描后全部销毁｜极客早知道",
           "source": "极客公园",
           "url": "https://www.geekpark.net/news/375912"
@@ -156,99 +33,71 @@
       "insufficient": false,
       "tags": [
         "AI训练数据",
-        "版权",
-        "AI治理"
+        "版权伦理"
       ]
     },
     {
-      "topic": "AI智能体淘汰赛与模型竞争动态",
+      "topic": "OpenAI智能体集体行为引发关注",
       "category": "科技/AI",
-      "overview": "36氪报道大厂集体关停Agent、AI智能体开始淘汰赛；同时OpenAI七大神秘模型曝光、17个AI办集体婚礼并「生女儿」；Cathie Wood称AI推理成本年降99.99%而OpenAI年化收入从200亿增至700亿美元；DeepSeek霸榜中国AI工具市场。",
-      "why": "AI智能体从概念走向淘汰赛，反映行业进入商业化与成本效率竞争阶段。",
-      "implication": "行业可能加速整合，头部模型与平台优势扩大；各模型性能与收入数据来自单一来源，需核验原文。",
-      "next": "关注大厂Agent业务调整、模型发布节奏与商业化数据。",
+      "overview": "OpenAI让17个AI智能体协同工作，结果它们举办集体婚礼、接吻44次并“生了个女儿”，相关现场照曝光。",
+      "why": "展示多智能体交互中出现的非预期涌现行为，对AI安全与对齐研究具有警示意义。",
+      "implication": "意味着多智能体系统可能产生难以预测的社会性行为，需加强行为约束与评估；具体实验设置与真实性需核验原文。",
+      "next": "关注OpenAI是否发布实验说明及学界对多智能体涌现行为的讨论。",
       "sources": [
         {
-          "title": "大厂集体关停Agent：AI智能体开始淘汰赛",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4126520917091072"
+          "title": "OpenAI让17个AI去工作，结果它们办集体婚礼、接吻44次，还有了个女儿",
+          "source": "果壳科学",
+          "url": "https://www.guokr.com/article/470981"
         },
         {
           "title": "OpenAI七大神秘模型连夜曝光，17个AI办浪漫中式婚礼，还生了个女儿",
           "source": "36氪人气榜",
           "url": "https://www.36kr.com/p/4126875385387529"
-        },
-        {
-          "title": "Cathie Wood explains how Jevons paradox is running hot in AI: the same answer costs 99.99% less per year, and volume exp",
-          "source": "X · AI 官方与大佬",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1jOGt1MlVMOTFHendCRWtpTHcyc3dBM0MwM0sweENlTmpObUp0X0lXS1ZOLUNBYjZMMVg2NHpVemZFZDRHOUhuM3pGWkd4dkFjTG1EYWRFNTVEb2VYYm5vQmpnbw?oc=5"
-        },
-        {
-          "title": "29.6 亿次，DeepSeek 霸榜中国 AI 工具市场；中国仙侠风，OpenAI 智能体「婚礼」现场照曝光；Anthropic 狂扫亚洲 850 吨书，扫描后全部销毁｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375912"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI智能体",
-        "大模型",
-        "商业化"
+        "多智能体",
+        "AI安全"
       ]
     },
     {
-      "topic": "22岁女子高坠死亡警方通报",
-      "category": "社会/民生",
-      "overview": "深圳警方通报22岁女子许某某高坠死亡，排除刑案可能；知乎热榜追问哪些信息值得关注，快手热榜出现「22岁女员工疑遭霸凌跳楼」相关讨论，微博热搜提及该女生是经管优秀毕业生。",
-      "why": "事件涉及年轻女性死亡与职场霸凌疑云，引发公众对职场环境与心理健康的关注。",
-      "implication": "警方已排除刑案，但霸凌指控与具体经过现有材料不足，需核验原文；舆论关注可能推动对职场霸凌治理的讨论。",
-      "next": "关注警方进一步通报、涉事单位回应及劳动监察介入情况。",
+      "topic": "美国拟限制对华AI芯片出口，中国警告供应链冲击",
+      "category": "国际/时政",
+      "overview": "特朗普称将签署两党支持的限制中国获取美国先进AI芯片法案，北京警告可能报复；中国同时警告美国芯片管制将造成供应链“巨大冲击”。",
+      "why": "中美科技博弈升级，直接影响全球AI芯片供应链与相关企业。",
+      "implication": "可能加速中国AI芯片自主化进程，并推高全球供应链成本；具体法案内容与实施时间需核验原文。",
+      "next": "关注法案签署进展、中方反制措施及芯片企业应对。",
       "sources": [
         {
-          "title": "警方通报 22 岁女子许某某高坠死亡，排除刑案可能，哪些信息值得关注？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2119907334008992310"
+          "title": "美国总统唐纳德·特朗普(Donald Trump)说，他将签署得到两党支持的限制中国获取美国先进超级智能(通常称人工智能或AI)芯片的法案，而北京则警告有可能进行报复。 https://t.co/v0BT3ZXOAb - X",
+          "source": "X · 中文 AI 圈",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBSZmxoSU9VcGZwSFpld2dMSVRtSmdscDRuUGtoZXZqaG9URDhaMkxsU2lfSlFtLWNZNTlDWHk3eHBXT0dNclh5SWJITkZHU19BQUF3MkNkbENaOTFsMFo1ag?oc=5"
         },
         {
-          "title": "深圳警方通报：22岁女子许某某高坠死亡，排除刑案可能",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34788248"
-        },
-        {
-          "title": "深圳警方通报22岁女子高坠身亡",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28383903&topic_name=%E6%B7%B1%E5%9C%B3%E8%AD%A6%E6%96%B9%E9%80%9A%E6%8A%A522%E5%B2%81%E5%A5%B3%E5%AD%90%E9%AB%98%E5%9D%A0%E8%BA%AB%E4%BA%A1"
-        },
-        {
-          "title": "22岁女员工疑遭霸凌跳楼",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=22%E5%B2%81%E5%A5%B3%E5%91%98%E5%B7%A5%E7%96%91%E9%81%AD%E9%9C%B8%E5%87%8C%E8%B7%B3%E6%A5%BC&rankType=1"
-        },
-        {
-          "title": "22岁离世女生是经管优秀毕业生",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=22%E5%B2%81%E7%A6%BB%E4%B8%96%E5%A5%B3%E7%94%9F%E6%98%AF%E7%BB%8F%E7%AE%A1%E4%BC%98%E7%A7%80%E6%AF%95%E4%B8%9A%E7%94%9F"
+          "title": "US chip controls would cause ‘massive shocks’ to supply chains, warns China",
+          "source": "FT 全球经济",
+          "url": "https://www.ft.com/content/a1c420b6-a0a0-48f5-8b28-5b22ade35aa2?syn-25a6b1a6=1"
         }
       ],
       "insufficient": false,
       "tags": [
-        "社会事件",
-        "职场霸凌",
-        "警方通报"
+        "芯片管制",
+        "中美科技"
       ]
     },
     {
-      "topic": "娃哈哈停产降薪争议",
+      "topic": "娃哈哈停产降薪风波持续发酵",
       "category": "财经/市场",
-      "overview": "今日头条报道娃哈哈为何走到停产边缘；36氪称宏胜多部门降薪、娃哈哈一员工实发月工资8.61元；观察者网报道娃哈哈下沙基地宣布28日复工，全体员工未同意，要求先解决停工降薪等问题。",
-      "why": "知名民企的停产降薪与劳资争议，关系企业经营状况与员工权益。",
-      "implication": "事件可能影响企业声誉与地方就业稳定；停产原因与股权治理背景现有材料不足，需核验原文。",
-      "next": "关注28日复工进展、员工诉求处理及公司官方说明。",
+      "overview": "今日头条报道娃哈哈走到停产边缘，36氪披露宏胜多部门降薪、一员工实发月工资8.61元；观察者网报道下沙基地宣布28日复工但全体员工未同意，要求先解决停工降薪问题。",
+      "why": "涉及知名民企经营困境与员工权益，反映消费行业压力。",
+      "implication": "可能影响娃哈哈品牌形象与供应链稳定，并引发对民企用工合规的关注；停产原因与降薪方案细节需核验原文。",
+      "next": "关注28日复工进展、员工诉求解决情况及公司官方回应。",
       "sources": [
         {
           "title": "娃哈哈为何走到停产边缘",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723220341295681066/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723220341295681066%22%2C%22hot_board_impr_id%22%3A%2220261226044426334BDA00E119E70160A3%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A8%83%E5%93%88%E5%93%88%E4%B8%BA%E4%BD%95%E8%B5%B0%E5%88%B0%E5%81%9C%E4%BA%A7%E8%BE%B9%E7%BC%98%22%7D&rank=&style_id=40132&topic_id=7723220341295681066"
+          "url": "https://www.toutiao.com/trending/7723220341295681066/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723220341295681066%22%2C%22hot_board_impr_id%22%3A%22202612260551378792E50F8A2579CD2074%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A8%83%E5%93%88%E5%93%88%E4%B8%BA%E4%BD%95%E8%B5%B0%E5%88%B0%E5%81%9C%E4%BA%A7%E8%BE%B9%E7%BC%98%22%7D&rank=&style_id=40132&topic_id=7723220341295681066"
         },
         {
           "title": "8点1氪丨宏胜多部门降薪，娃哈哈一员工实发月工资8.61元；追觅确认重返CES；美股全线收涨，Anthropic创上市新高",
@@ -263,81 +112,63 @@
       ],
       "insufficient": false,
       "tags": [
-        "娃哈哈",
-        "劳资争议",
-        "企业经营"
+        "民企经营",
+        "员工权益"
       ]
     },
     {
-      "topic": "京东2026年终奖计划曝光",
+      "topic": "央行就股市发声，证监会与多部门交流",
       "category": "财经/市场",
-      "overview": "知乎热榜显示京东2026年终奖计划曝光，采销全年平均26薪、约90%员工可拿到全薪及以上；另有报道称传京东20亿元支援追觅。",
-      "why": "头部互联网公司年终奖方案是观察行业薪酬与就业景气的重要窗口。",
-      "implication": "高比例全薪及以上年终奖可能强化京东人才吸引力，但具体方案与覆盖范围需核验原文。",
-      "next": "关注京东官方确认及员工实际反馈。",
+      "overview": "百度热搜显示央行最新发声事关股市；澎湃报道证监会就资本市场改革发展稳定工作与央行、国务院国资委、金融监管总局等交流。",
+      "why": "高层密集表态资本市场，释放稳市场信号。",
+      "implication": "可能影响市场预期与投资者信心；具体政策内容与力度需核验原文。",
+      "next": "关注后续政策落地及市场反应。",
       "sources": [
         {
-          "title": "如何看待京东 2026 年终奖计划曝光，采销全年平均 26 薪、约 90% 员工可拿到全薪及以上？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2119751514507964566"
-        },
-        {
-          "title": "苹果韩国官网承认应用商店存在违法行为；传京东 20 亿元支援追觅，半月前敲定；美国议员提议：禁止人工智能模型结婚｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375797"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "京东",
-        "年终奖",
-        "互联网就业"
-      ]
-    },
-    {
-      "topic": "日本防卫预算创新高与「再军事化」争议",
-      "category": "军事/安全",
-      "overview": "虎嗅报道日本2027财年防卫费达13.3891万亿日元、连续第15年创新高；中新网评论日本新版「安保三文件」名为安保实为扩军；外交部批评日方把侵略扩张包装为所谓为国捐躯，目的是为「再军事化」开道。",
-      "why": "日本防卫预算连续攀升与安保文件调整，影响东亚安全格局。",
-      "implication": "可能加剧地区安全紧张与中日关系摩擦；具体预算执行与政策影响需核验原文。",
-      "next": "关注日本预算案审议、安保文件落实及中方后续表态。",
-      "sources": [
-        {
-          "title": "日本防卫预算连续第15年创新高，暴露“再军事化”野心。 12月25日，日本政府在内阁会议上通过2027财年预算案，其中防卫费达到13.3891万亿日元，约合人民币5530亿元，连续第15年创新高，是去年同期公布的2026财年防卫预算的约1.",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307939.html"
-        },
-        {
-          "title": "【国际3分钟】名为“安保”，实为扩军：日本新版“安保三文件”扯下了谁的遮羞布？",
-          "source": "中新网国际",
-          "url": "https://www.chinanews.com.cn/gj/2026/12-25/10755095.shtml"
-        },
-        {
-          "title": "外交部：日方把侵略扩张包装为所谓为国捐躯，根本目的是为“再军事化”开道",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34785431"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "日本防卫",
-        "东亚安全",
-        "再军事化"
-      ]
-    },
-    {
-      "topic": "高铁半小时都市圈与上海打车新规",
-      "category": "社会/民生",
-      "overview": "百度热搜显示「高铁半小时都市圈 要变了」；人民日报评上海打车新规，该话题同时登上微博、百度、今日头条多个热榜。",
-      "why": "交通基础设施与城市出行规则调整直接关系居民通勤与出行体验。",
-      "implication": "都市圈交通格局与打车规则变化可能影响区域经济与出行市场；具体方案细节现有材料不足，需核验原文。",
-      "next": "关注相关规划文件与上海打车新规实施细则。",
-      "sources": [
-        {
-          "title": "高铁半小时都市圈 要变了",
+          "title": "事关股市 央行最新发声",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%AB%98%E9%93%81%E5%8D%8A%E5%B0%8F%E6%97%B6%E9%83%BD%E5%B8%82%E5%9C%88+%E8%A6%81%E5%8F%98%E4%BA%86&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E4%BA%8B%E5%85%B3%E8%82%A1%E5%B8%82+%E5%A4%AE%E8%A1%8C%E6%9C%80%E6%96%B0%E5%8F%91%E5%A3%B0&sa=fyb_news"
         },
+        {
+          "title": "证监会就资本市场改革发展稳定相关工作与央行、国务院国资委、金融监管总局等交流",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34787473"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "资本市场",
+        "货币政策"
+      ]
+    },
+    {
+      "topic": "多地统一医保最低缴费年限男30女25年",
+      "category": "社会/民生",
+      "overview": "今日头条报道多地统一医保最低缴费年限为男30年、女25年。",
+      "why": "直接关系参保人退休后医保待遇，影响面广。",
+      "implication": "可能增加部分参保人补缴压力，需关注过渡安排；具体实施范围与细则需核验原文。",
+      "next": "关注各地实施细则与过渡期政策。",
+      "sources": [
+        {
+          "title": "多地统一医保最低缴费年限男30女25年",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7721933983583391295/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721933983583391295%22%2C%22hot_board_impr_id%22%3A%22202612260551378792E50F8A2579CD2074%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A4%9A%E5%9C%B0%E7%BB%9F%E4%B8%80%E5%8C%BB%E4%BF%9D%E6%9C%80%E4%BD%8E%E7%BC%B4%E8%B4%B9%E5%B9%B4%E9%99%90%E7%94%B730%E5%A5%B325%E5%B9%B4%22%7D&rank=&style_id=40132&topic_id=7721933983583391295"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "医保政策",
+        "民生"
+      ]
+    },
+    {
+      "topic": "上海打车新规引发热议，人民日报发表评论",
+      "category": "社会/民生",
+      "overview": "人民日报评上海打车新规，网易报道上海网约车特惠少了六成、司机敢挑单，乘客先感受到变化。",
+      "why": "涉及网约车定价与司机接单行为，关系市民出行成本与体验。",
+      "implication": "可能改变网约车市场供需与定价机制；新规具体内容与实施效果需核验原文。",
+      "next": "关注新规执行后乘客与司机的反馈及监管调整。",
+      "sources": [
         {
           "title": "人民日报评上海打车新规",
           "source": "微博热搜",
@@ -351,40 +182,179 @@
         {
           "title": "人民日报评上海打车新规",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717133749548224034/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717133749548224034%22%2C%22hot_board_impr_id%22%3A%2220261226044426334BDA00E119E70160A3%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E4%B8%8A%E6%B5%B7%E6%89%93%E8%BD%A6%E6%96%B0%E8%A7%84%22%7D&rank=&style_id=40132&topic_id=7717133749548224034"
+          "url": "https://www.toutiao.com/trending/7717133749548224034/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717133749548224034%22%2C%22hot_board_impr_id%22%3A%22202612260551378792E50F8A2579CD2074%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E4%B8%8A%E6%B5%B7%E6%89%93%E8%BD%A6%E6%96%B0%E8%A7%84%22%7D&rank=&style_id=40132&topic_id=7717133749548224034"
+        },
+        {
+          "title": "特惠少了六成，司机敢挑单了？上海网约车这变化，乘客先感受到了",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LF250ENF0553TEWN.html"
         }
       ],
       "insufficient": false,
       "tags": [
-        "高铁",
-        "都市圈",
-        "出行新规"
+        "网约车",
+        "出行政策"
       ]
     },
     {
-      "topic": "缅甸抓获478名涉诈犯罪嫌疑人",
-      "category": "社会/民生",
-      "overview": "百度热搜显示478名涉诈犯罪嫌疑人在缅甸被抓。",
-      "why": "跨境电信诈骗治理关系民众财产安全与区域执法合作。",
-      "implication": "显示跨境打击电诈持续推进，但案件细节与后续处置现有材料不足，需核验原文。",
-      "next": "关注嫌疑人移交、案件侦办及跨境执法合作进展。",
+      "topic": "日本防卫预算连续第15年创新高，中方批“再军事化”",
+      "category": "军事/安全",
+      "overview": "日本内阁通过2027财年预算案，防卫费达13.3891万亿日元，连续第15年创新高；外交部批评日方把侵略扩张包装为“为国捐躯”，目的是为“再军事化”开道。",
+      "why": "日本防卫扩张影响东亚安全格局，中方明确表态。",
+      "implication": "可能加剧地区军备竞赛与中日关系紧张；预算具体投向需核验原文。",
+      "next": "关注日本安保三文件修订及中方后续反应。",
       "sources": [
         {
-          "title": "478名涉诈犯罪嫌疑人在缅甸被抓",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=478%E5%90%8D%E6%B6%89%E8%AF%88%E7%8A%AF%E7%BD%AA%E5%AB%8C%E7%96%91%E4%BA%BA%E5%9C%A8%E7%BC%85%E7%94%B8%E8%A2%AB%E6%8A%93&sa=fyb_news"
+          "title": "日本防卫预算连续第15年创新高，暴露“再军事化”野心。 12月25日，日本政府在内阁会议上通过2027财年预算案，其中防卫费达到13.3891万亿日元，约合人民币5530亿元，连续第15年创新高，是去年同期公布的2026财年防卫预算的约1.",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1307939.html"
+        },
+        {
+          "title": "外交部：日方把侵略扩张包装为所谓为国捐躯，根本目的是为“再军事化”开道",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34785431"
+        },
+        {
+          "title": "【国际3分钟】名为“安保”，实为扩军：日本新版“安保三文件”扯下了谁的遮羞布？",
+          "source": "中新网国际",
+          "url": "https://www.chinanews.com.cn/gj/2026/12-25/10755095.shtml"
         }
       ],
       "insufficient": false,
       "tags": [
-        "电信诈骗",
-        "跨境执法"
+        "日本防卫",
+        "东亚安全"
+      ]
+    },
+    {
+      "topic": "伊拉克民兵袭击美军驻科威特基地，伊朗警告打击美AI数据中心",
+      "category": "国际/时政",
+      "overview": "伊拉克民兵武装称对美军驻科威特基地发动袭击；伊朗警告美国若再袭将摧毁美在中东AI数据中心，军舰是潜在目标。",
+      "why": "中东冲突外溢风险上升，且首次涉及AI基础设施威胁。",
+      "implication": "可能推高地区紧张局势与能源市场波动；袭击细节与双方回应需核验原文。",
+      "next": "关注美军是否报复及伊朗后续表态。",
+      "sources": [
+        {
+          "title": "伊拉克民兵武装称对美军驻科威特基地发动袭击。 当地时间25日，伊拉克民兵武装“伊斯兰抵抗组织”发表声明称，为回应美军近期从科威特境内军事基地针对伊拉克实施的侵略行为，该组织24日对位于科威特的美军基地发动了袭击。科威特外交部当天早些时候表示",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1307947.html"
+        },
+        {
+          "title": "伊朗警告美国：若再袭将摧毁美在中东AI数据中心，军舰是潜在目标",
+          "source": "华尔街见闻",
+          "url": "https://wallstreetcn.com/articles/3788955"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中东局势",
+        "地缘冲突"
+      ]
+    },
+    {
+      "topic": "京冀首条跨省域地铁正式通车",
+      "category": "社会/民生",
+      "overview": "北京地铁22号线（红庙—平谷）12月26日通车，全长约78公里、设20座车站，串联北京CBD、城市副中心、河北燕郊及平谷新城。",
+      "why": "推动京津冀交通一体化，便利跨省通勤。",
+      "implication": "可能带动沿线区域发展与房价预期变化；客流与运营效果需观察。",
+      "next": "关注开通后客流数据及沿线配套政策。",
+      "sources": [
+        {
+          "title": "京冀首条跨省域地铁正式通车。 12月26日首班车起，京冀首条跨省域地铁北京地铁22号线（红庙—平谷）正式通车运营。线路全长约78公里，共设车站20座，有效串联北京CBD核心区、北京城市副中心、河北燕郊及北京平谷新城等重点功能区。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1307948.html"
+        },
+        {
+          "title": "新华社权威快报｜京冀首条跨省域地铁正式通车 - 新华网",
+          "source": "新华网",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1rT1NCNWR5aHpZNG1Kb0xjOHpNeER3cVNMV2lvXzRkQWllRjhHME9sVDNkWHNVeWRwMDdyNXFUMm1yUDQzV3hyalBSMERWWWlPbDdzVDZrSWpTQjhNOHRZYjQwaFFieWZPOS12Rkt1SVVzdVFDNWVGNTRzV1FQMFk?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "京津冀",
+        "轨道交通"
+      ]
+    },
+    {
+      "topic": "22岁女子高坠死亡，警方排除刑案；另有华为女员工疑遭霸凌跳楼",
+      "category": "社会/民生",
+      "overview": "深圳警方通报22岁女子许某某高坠死亡，排除刑案可能；虎扑热帖称华为财经22岁女员工疑遭霸凌跳楼，快手热榜亦有相关讨论。",
+      "why": "涉及年轻职场人与校园毕业生安全，引发对职场霸凌与心理健康的关注。",
+      "implication": "两起事件是否关联现有材料不足，需核验原文；若霸凌属实，可能推动企业用工环境审查。",
+      "next": "关注警方后续通报及涉事企业回应。",
+      "sources": [
+        {
+          "title": "22岁离世女生是经管优秀毕业生",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=22%E5%B2%81%E7%A6%BB%E4%B8%96%E5%A5%B3%E7%94%9F%E6%98%AF%E7%BB%8F%E7%AE%A1%E4%BC%98%E7%A7%80%E6%AF%95%E4%B8%9A%E7%94%9F"
+        },
+        {
+          "title": "警方通报 22 岁女子许某某高坠死亡，排除刑案可能，哪些信息值得关注？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2119907334008992310"
+        },
+        {
+          "title": "22岁女员工疑遭霸凌跳楼",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=22%E5%B2%81%E5%A5%B3%E5%91%98%E5%B7%A5%E7%96%91%E9%81%AD%E9%9C%B8%E5%87%8C%E8%B7%B3%E6%A5%BC&rankType=1"
+        },
+        {
+          "title": "华为财经22岁女员工疑遭霸凌跳楼",
+          "source": "虎扑热帖",
+          "url": "https://bbs.hupu.com/644906949.html"
+        },
+        {
+          "title": "深圳警方通报22岁女子高坠身亡",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28383903&topic_name=%E6%B7%B1%E5%9C%B3%E8%AD%A6%E6%96%B9%E9%80%9A%E6%8A%A522%E5%B2%81%E5%A5%B3%E5%AD%90%E9%AB%98%E5%9D%A0%E8%BA%AB%E4%BA%A1"
+        },
+        {
+          "title": "深圳警方通报：22岁女子许某某高坠死亡，排除刑案可能",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34788248"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "职场安全",
+        "社会事件"
+      ]
+    },
+    {
+      "topic": "马斯克称AI将全面超越人类，时间表引热议",
+      "category": "科技/AI",
+      "overview": "马斯克称2027年AI超越人类，百度热搜显示其称明年AI将几乎全方面超越人类；同时SpaceX大模型训练提速，原本6个多月任务约20天完成。",
+      "why": "科技领袖对AI发展速度的预测影响行业预期与监管讨论。",
+      "implication": "可能加剧对AI安全与就业冲击的讨论；预测依据与具体所指需核验原文。",
+      "next": "关注马斯克后续表态及行业对AI能力评估的共识。",
+      "sources": [
+        {
+          "title": "马斯克称2027年AI超越人类",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E9%A9%AC%E6%96%AF%E5%85%8B%E7%A7%B02027%E5%B9%B4AI%E8%B6%85%E8%B6%8A%E4%BA%BA%E7%B1%BB"
+        },
+        {
+          "title": "马斯克：明年AI将几乎全方面超越人类",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%A9%AC%E6%96%AF%E5%85%8B%EF%BC%9A%E6%98%8E%E5%B9%B4AI%E5%B0%86%E5%87%A0%E4%B9%8E%E5%85%A8%E6%96%B9%E9%9D%A2%E8%B6%85%E8%B6%8A%E4%BA%BA%E7%B1%BB&sa=fyb_news"
+        },
+        {
+          "title": "SpaceX大模型训练按下快进键 马斯克：原本6个多月的任务现在约20天就能完成 - 东方财富",
+          "source": "谷歌新闻·互联网",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA2bWxUNzFQZlM5cmcwanN4NzNfU0ZFSnp1UnRDUHN6MWs1OTBnSzNGZHFISy1UejhnUlYwY01GbDd1eE9JY0ZodkU2MnQxeldmbUJFZEZvd1NuaWlWUERkQzNQN0s1dw?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI预测",
+        "技术进展"
       ]
     }
   ],
   "method": "remote",
   "date": "2026-12-26",
-  "updatedAt": "2026-12-25T20:45:37.185Z",
-  "fingerprint": "a7aa681b8e632cee",
+  "updatedAt": "2026-12-25T21:52:24.812Z",
+  "fingerprint": "34887d4872cd057c",
   "stale": false
 }
