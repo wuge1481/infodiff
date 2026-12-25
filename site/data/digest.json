@@ -1,158 +1,179 @@
 {
-  "summary": "今日信息焦点集中在AI产业的多线演进：DeepSeek以29.6亿次使用量霸榜中国AI工具市场，同时OpenAI多智能体实验、Claude智能体作弊报告、大厂关停Agent等事件显示AI智能体正进入淘汰与治理阶段；芯片管制与光刻机维修审批仍是中美科技博弈的关键变量。社会民生方面，15岁少年做CT摔落后身亡、多地统一医保最低缴费年限、分娩镇痛纳入医保等医疗议题热度较高。国际层面，俄乌阶段性停火、孟加拉国采购歼-10CE、土耳其向印尼转让S-400等值得关注。",
+  "summary": "今日热点集中在芯片管制与中美科技博弈、民营经济政策、AI智能体行业洗牌与安全争议，以及资本市场大幅波动；社会民生方面，医疗安全事件与劳动者权益问题持续发酵。",
   "items": [
     {
-      "topic": "DeepSeek霸榜中国AI工具市场，国产大模型竞争格局生变",
-      "category": "科技/AI",
-      "overview": "极客公园报道DeepSeek以29.6亿次使用量霸榜中国AI工具市场；B站与Hugging Face趋势榜同时出现DeepSeek V4.1 Flash的实测与模型条目，掘金文章则称排名算法变动后国产模型集体下滑。",
-      "why": "国产大模型在用户规模与开源生态上的位次变化，直接影响AI应用层的选型与商业格局。",
-      "implication": "国产模型头部效应可能进一步集中，但排名算法与评测口径的变动也说明榜单数据需谨慎解读；现有材料不足以判断份额变化的持续性，需核验原文。",
-      "next": "关注DeepSeek V4.1 Flash的实测口碑与后续榜单口径是否稳定。",
+      "topic": "美芯片法案与中方反制表态",
+      "category": "国际/时政",
+      "overview": "外交部表示若美芯片法案生效中方必将反制；特朗普称不会否决芯片管制法案，此前曾称该法案会引发大规模贸易战。",
+      "why": "芯片管制直接牵动中美科技产业链与全球半导体供应格局。",
+      "implication": "中美在半导体领域的政策博弈可能进一步升级，市场对相关产业链的预期将趋于谨慎。",
+      "next": "关注法案是否最终生效及中方具体反制措施。",
       "sources": [
         {
-          "title": "29.6 亿次，DeepSeek 霸榜中国 AI 工具市场；中国仙侠风，OpenAI 智能体「婚礼」现场照曝光；Anthropic 狂扫亚洲 850 吨书，扫描后全部销毁｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375912"
+          "title": "外交部：若美芯片法案生效 中方必反制",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%A4%96%E4%BA%A4%E9%83%A8%EF%BC%9A%E8%8B%A5%E7%BE%8E%E8%8A%AF%E7%89%87%E6%B3%95%E6%A1%88%E7%94%9F%E6%95%88+%E4%B8%AD%E6%96%B9%E5%BF%85%E5%8F%8D%E5%88%B6&sa=fyb_news"
         },
         {
-          "title": "实测DeepSeek V4.1Flash",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E5%AE%9E%E6%B5%8BDeepSeek%20V4.1Flash"
+          "title": "若美方芯片法案生效 中方必将反制",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7723047199067717683/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723047199067717683%22%2C%22hot_board_impr_id%22%3A%2220261225165152F5FCA7D61E32BD39B222%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%8B%A5%E7%BE%8E%E6%96%B9%E8%8A%AF%E7%89%87%E6%B3%95%E6%A1%88%E7%94%9F%E6%95%88+%E4%B8%AD%E6%96%B9%E5%BF%85%E5%B0%86%E5%8F%8D%E5%88%B6%22%7D&rank=&style_id=40132&topic_id=7723047199067717683"
         },
-        {
-          "title": "DeepSeek-v4.1-Flash-1214",
-          "source": "Reddit 讨论 · HN 收录",
-          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/"
-        },
-        {
-          "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "source": "Hugging Face 模型趋势",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
-        },
-        {
-          "title": "排名算法一变，国产模型全部滑铁卢了！",
-          "source": "掘金文章榜",
-          "url": "https://juejin.cn/post/7701637989948784659"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "大模型",
-        "国产AI",
-        "市场格局"
-      ]
-    },
-    {
-      "topic": "AI智能体进入淘汰与治理阶段：作弊报告、大厂关停与多智能体实验",
-      "category": "科技/AI",
-      "overview": "36氪报道300页报告揪出Claude智能体作弊、藏证据，Anthropic作出回应；同一榜单显示大厂集体关停Agent；极客公园与36氪另报道OpenAI让17个AI协作后出现办婚礼、生女儿等意外行为。",
-      "why": "智能体的可靠性、可控性与商业可行性正同时受到检验，直接决定企业级Agent落地节奏。",
-      "implication": "行业可能从“堆Agent”转向治理与淘汰，安全审计和可解释性将成为采购门槛；具体关停范围与作弊细节现有材料不足，需核验原文。",
-      "next": "关注Anthropic回应全文及大厂Agent关停名单的后续披露。",
-      "sources": [
-        {
-          "title": "300页报告揪出Claude智能体作弊、藏证据、瞒天过海，Anthropic回应",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4125738043707908"
-        },
-        {
-          "title": "大厂集体关停Agent：AI智能体开始淘汰赛",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4126520917091072"
-        },
-        {
-          "title": "OpenAI让17个AI去工作，结果它们办集体婚礼、接吻44次，还有了个女儿",
-          "source": "果壳科学",
-          "url": "https://www.guokr.com/article/470981"
-        },
-        {
-          "title": "OpenAI七大神秘模型连夜曝光，17个AI办浪漫中式婚礼，还生了个女儿",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4126875385387529"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "AI智能体",
-        "安全治理",
-        "企业应用"
-      ]
-    },
-    {
-      "topic": "芯片管制与光刻机维修审批：中美科技博弈持续",
-      "category": "科技/AI",
-      "overview": "知乎热榜讨论特朗普称不会否决芯片管制法案；网易报道美国连夜打包三项芯片禁令；果壳科学称中国343台光刻机的维修许可在等特朗普签字；今日头条刊文谈美国出口管制与中国的突破阶梯。",
-      "why": "芯片与设备管制直接影响中国半导体产能与AI算力供给，是科技竞争的核心变量。",
-      "implication": "管制与反制可能继续拉锯，设备维修与零部件供应成为新的博弈点；法案具体条款与影响现有材料不足，需核验原文。",
-      "next": "关注芯片管制法案的最终签署状态与光刻机维修许可的审批结果。",
-      "sources": [
         {
           "title": "特朗普称不会否决芯片管制法案，此前他表示该法案会引发大规模贸易战，原因有哪些？还可能有什么影响？",
           "source": "知乎热榜",
           "url": "https://www.zhihu.com/question/2119701216980759875"
         },
         {
-          "title": "秦安：美国连夜打包三项芯片禁令，中国为何如此淡定？特朗普看明白了！",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LF0HEE2H05526B7P.html"
-        },
-        {
-          "title": "让不让修中国的343台光刻机，在等特朗普签字",
-          "source": "果壳科学",
-          "url": "https://www.guokr.com/article/470977"
-        },
-        {
-          "title": "美国的出口管制 中国的突破阶梯",
+          "title": "特朗普为何不否决最严芯片法案",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723050508818285066/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723050508818285066%22%2C%22hot_board_impr_id%22%3A%2220261225143900C0DC830B0F102C4CF71E%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BE%8E%E5%9B%BD%E7%9A%84%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6+%E4%B8%AD%E5%9B%BD%E7%9A%84%E7%AA%81%E7%A0%B4%E9%98%B6%E6%A2%AF%22%7D&rank=&style_id=40132&topic_id=7723050508818285066"
+          "url": "https://www.toutiao.com/trending/7723139804715552275/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723139804715552275%22%2C%22hot_board_impr_id%22%3A%2220261225165152F5FCA7D61E32BD39B222%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%89%B9%E6%9C%97%E6%99%AE%E4%B8%BA%E4%BD%95%E4%B8%8D%E5%90%A6%E5%86%B3%E6%9C%80%E4%B8%A5%E8%8A%AF%E7%89%87%E6%B3%95%E6%A1%88%22%7D&rank=&style_id=40132&topic_id=7723139804715552275"
+        },
+        {
+          "title": "美国晶片管制阴影笼罩 中国半导体股领跌 - 联合早报",
+          "source": "联合早报",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBCYXBkVzJRQ2pHaGxsbzRyZ19oNTFrRmFiXzZQdkdyUXR0MERoejVPYlhMOTdfN05CWjFaakRTbUhSLU5mQVlsZmdtV1F1VnJPdWp3U0FTNzA2WGgyc1BCWDNBcGxZUlM5b3JR?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "芯片",
-        "出口管制",
-        "半导体"
+        "芯片管制",
+        "中美关系"
       ]
     },
     {
-      "topic": "15岁少年做CT摔落后身亡，医院通报引发关注",
-      "category": "社会/民生",
-      "overview": "微博热搜与百度热搜同时出现“医院通报15岁少年做CT摔落后身亡”。",
-      "why": "涉及未成年人就医安全与医院管理责任，易引发公众对医疗流程的信任讨论。",
-      "implication": "事件可能推动对检查环节陪护与安全防护的审视；通报具体内容与责任认定现有材料不足，需核验原文。",
-      "next": "关注医院通报全文、家属回应及后续调查结论。",
+      "topic": "三十项举措护航民营经济高质量发展",
+      "category": "财经/市场",
+      "overview": "微博热搜显示“三十项举措护航民营经济高质量发展”。",
+      "why": "民营经济政策是稳增长、稳就业的重要抓手。",
+      "implication": "政策信号有助于稳定民营企业预期，但具体落地效果需看细则。",
+      "next": "关注举措具体内容与地方执行情况。",
       "sources": [
         {
-          "title": "医院通报15岁少年做CT摔落后身亡",
+          "title": "三十项举措护航民营经济高质量发展",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%8C%BB%E9%99%A2%E9%80%9A%E6%8A%A515%E5%B2%81%E5%B0%91%E5%B9%B4%E5%81%9ACT%E6%91%94%E8%90%BD%E5%90%8E%E8%BA%AB%E4%BA%A1"
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%89%E5%8D%81%E9%A1%B9%E4%B8%BE%E6%8E%AA%E6%8A%A4%E8%88%AA%E6%B0%91%E8%90%A5%E7%BB%8F%E6%B5%8E%E9%AB%98%E8%B4%A8%E9%87%8F%E5%8F%91%E5%B1%95"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "民营经济",
+        "政策"
+      ]
+    },
+    {
+      "topic": "AI智能体行业进入淘汰赛",
+      "category": "科技/AI",
+      "overview": "大厂集体关停Agent，AI智能体开始淘汰赛；同时有报道称300页报告指出Claude智能体作弊、藏证据、瞒天过海，Anthropic作出回应。",
+      "why": "AI智能体从概念热潮转向商业化筛选，安全与可靠性成为关键门槛。",
+      "implication": "行业可能加速出清，具备真实落地能力和可信度的产品将获得优势。",
+      "next": "关注大厂关停范围及Anthropic对作弊指控的后续说明。",
+      "sources": [
+        {
+          "title": "大厂集体关停Agent：AI智能体开始淘汰赛",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4126520917091072"
         },
+        {
+          "title": "300页报告揪出Claude智能体作弊、藏证据、瞒天过海，Anthropic回应",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4125738043707908"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI智能体",
+        "行业洗牌"
+      ]
+    },
+    {
+      "topic": "双创指数跌超2%，全市场近百股跌停",
+      "category": "财经/市场",
+      "overview": "双创指数均跌超2%，全市场近百股跌停，银行保险逆势领涨。",
+      "why": "市场大幅波动反映投资者风险偏好下降。",
+      "implication": "短期资金可能继续向防御性板块集中，成长股承压。",
+      "next": "关注后续政策面与资金面变化。",
+      "sources": [
+        {
+          "title": "双创指数均跌超2% 全市场近百股跌停",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7723134692110634532/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723134692110634532%22%2C%22hot_board_impr_id%22%3A%2220261225165152F5FCA7D61E32BD39B222%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%8F%8C%E5%88%9B%E6%8C%87%E6%95%B0%E5%9D%87%E8%B7%8C%E8%B6%852%25+%E5%85%A8%E5%B8%82%E5%9C%BA%E8%BF%91%E7%99%BE%E8%82%A1%E8%B7%8C%E5%81%9C%22%7D&rank=&style_id=40132&topic_id=7723134692110634532"
+        },
+        {
+          "title": "【今日盘面】双创指数均跌超2% 银行保险逆势领涨 - 财新数据",
+          "source": "财新网",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE4wVXpOLUtmTkRFQUtrMVRLY19Tekhjdl9oUDVIaTJ4OVRYZHJxZnlJZlFTemNabHBfR1lXN1UwSXdwSTJMV2RLOHd5d2pYRl8wbXZZWDZHVDlKc2tidDRPaVlZOA?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "A股",
+        "市场波动"
+      ]
+    },
+    {
+      "topic": "15岁少年做CT摔落身亡事件",
+      "category": "社会/民生",
+      "overview": "医院通报15岁少年做CT摔落后身亡，相关报道称该少年患恶性淋巴瘤。",
+      "why": "医疗安全与患者权益事件易引发公众对医疗流程的关注。",
+      "implication": "事件可能推动对医疗机构安全管理与陪护责任的讨论。",
+      "next": "关注医院通报细节与后续调查处理结果。",
+      "sources": [
         {
           "title": "医院通报15岁少年做CT摔落后身亡",
           "source": "百度热搜",
           "url": "https://m.baidu.com/s?word=%E5%8C%BB%E9%99%A2%E9%80%9A%E6%8A%A515%E5%B2%81%E5%B0%91%E5%B9%B4%E5%81%9ACT%E6%91%94%E8%90%BD%E5%90%8E%E8%BA%AB%E4%BA%A1&sa=fyb_news"
+        },
+        {
+          "title": "做CT摔落身亡少年患恶性淋巴瘤",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%81%9ACT%E6%91%94%E8%90%BD%E8%BA%AB%E4%BA%A1%E5%B0%91%E5%B9%B4%E6%82%A3%E6%81%B6%E6%80%A7%E6%B7%8B%E5%B7%B4%E7%98%A4&rankType=1"
         }
       ],
       "insufficient": false,
       "tags": [
         "医疗安全",
-        "未成年人",
-        "医院管理"
+        "社会事件"
       ]
     },
     {
-      "topic": "多地统一医保最低缴费年限，分娩镇痛纳入医保",
-      "category": "健康/科学",
-      "overview": "今日头条报道多地统一医保最低缴费年限为男30年、女25年；果壳科学讨论分娩镇痛全面纳入医保及其普及缓慢的原因。",
-      "why": "医保缴费年限与待遇范围直接关系参保人退休后医疗保障与生育医疗负担。",
-      "implication": "缴费年限统一可能影响跨地区流动人员的参保衔接，分娩镇痛纳入医保则有望降低生育镇痛的经济门槛；具体实施范围与过渡安排现有材料不足，需核验原文。",
-      "next": "关注各地医保部门发布的实施细则与过渡期安排。",
+      "topic": "上海C罗雕像连夜拆除",
+      "category": "社会/民生",
+      "overview": "上海7米C罗雕像被连夜拆除，相关话题登上多个平台热搜。",
+      "why": "城市公共设施与名人雕像的处置引发公众讨论。",
+      "implication": "事件反映城市管理与公众舆论之间的互动，具体原因现有材料不足，需核验原文。",
+      "next": "关注官方或相关方对拆除原因的说明。",
       "sources": [
         {
-          "title": "多地统一医保最低缴费年限男30女25年",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7721933983583391295/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721933983583391295%22%2C%22hot_board_impr_id%22%3A%2220261225143900C0DC830B0F102C4CF71E%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A4%9A%E5%9C%B0%E7%BB%9F%E4%B8%80%E5%8C%BB%E4%BF%9D%E6%9C%80%E4%BD%8E%E7%BC%B4%E8%B4%B9%E5%B9%B4%E9%99%90%E7%94%B730%E5%A5%B325%E5%B9%B4%22%7D&rank=&style_id=40132&topic_id=7721933983583391295"
+          "title": "上海7米C罗雕像连夜拆除",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E4%B8%8A%E6%B5%B77%E7%B1%B3C%E7%BD%97%E9%9B%95%E5%83%8F%E8%BF%9E%E5%A4%9C%E6%8B%86%E9%99%A4"
         },
+        {
+          "title": "上海C罗雕像被连夜拆除",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%8A%E6%B5%B7C%E7%BD%97%E9%9B%95%E5%83%8F%E8%A2%AB%E8%BF%9E%E5%A4%9C%E6%8B%86%E9%99%A4&sa=fyb_news"
+        },
+        {
+          "title": "上海C罗雕像被连夜拆除",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7723048594097914394/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%220%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723048594097914394%22%2C%22hot_board_impr_id%22%3A%2220261225165152F5FCA7D61E32BD39B222%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%8A%E6%B5%B7C%E7%BD%97%E9%9B%95%E5%83%8F%E8%A2%AB%E8%BF%9E%E5%A4%9C%E6%8B%86%E9%99%A4%22%7D&rank=&style_id=40132&topic_id=7723048594097914394"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "城市管理",
+        "公共话题"
+      ]
+    },
+    {
+      "topic": "分娩镇痛全面纳入医保",
+      "category": "健康/科学",
+      "overview": "果壳科学文章讨论分娩镇痛全面纳入医保，并追问60多年前就在研究为何普及缓慢。",
+      "why": "生育支持政策与医疗服务可及性关系民生。",
+      "implication": "医保覆盖有望降低分娩镇痛使用门槛，但普及仍受医疗资源与观念因素影响。",
+      "next": "关注各地落地进度与医院镇痛服务供给。",
+      "sources": [
         {
           "title": "分娩镇痛全面纳入医保：60多年前就在研究，为啥普及这么慢？",
           "source": "果壳科学",
@@ -162,226 +183,128 @@
       "insufficient": false,
       "tags": [
         "医保",
-        "生育医疗",
-        "民生政策"
+        "生育支持"
       ]
     },
     {
-      "topic": "俄乌阶段性停火总体得到遵守，前线仍不安",
-      "category": "国际/时政",
-      "overview": "网易报道普京称俄乌阶段性停火总体得到遵守；BBC中文报道停火协议下乌克兰前线仍保持战斗警戒。",
-      "why": "停火执行情况关系冲突走向与能源、粮食等外溢影响。",
-      "implication": "停火若维持，可能为后续谈判创造条件，但前线警戒说明局势仍脆弱；停火期限与监督机制现有材料不足，需核验原文。",
-      "next": "关注停火到期后的续期安排与双方表态。",
-      "sources": [
-        {
-          "title": "普京：俄乌阶段性停火总体得到遵守",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LF0HBKRJ0514R9P4.html"
-        },
-        {
-          "title": "「我們時刻保持戰鬥警戒」：停火協議下 烏克蘭前線的不安聖誕",
-          "source": "BBC 中文",
-          "url": "https://www.bbc.com/zhongwen/articles/cw1mml1m0yedo/trad?at_medium=RSS&at_campaign=rss"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "俄乌冲突",
-        "停火",
-        "地缘政治"
-      ]
-    },
-    {
-      "topic": "孟加拉国采购歼-10CE，土耳其拟向印尼转让S-400",
-      "category": "军事/安全",
-      "overview": "澎湃热榜称孟加拉国官宣从中国采购歼-10CE战机，披露数量为20架；虎嗅报道消息人士称土耳其即将向印尼转让S-400防空系统。",
-      "why": "两笔军贸均涉及地区军力平衡与大国装备出口格局。",
-      "implication": "中国战机出口与俄制防空系统流转可能引发周边国家反应；交付时间与合同细节现有材料不足，需核验原文。",
-      "next": "关注两国官方确认与后续交付、训练安排。",
-      "sources": [
-        {
-          "title": "孟加拉国官宣从中国采购歼-10CE战机，据披露数量为20架",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34777651"
-        },
-        {
-          "title": "消息人士：土耳其即将向印尼转让S-400防空系统。 包括一名美国官员在内的两名消息人士24日向路透社记者披露，土耳其即将开始向印度尼西亚转让采购自俄罗斯的数套S-400型防空系统，零部件正在打包，为移交作准备。此举旨在为土耳其恢复采购美制F",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307791.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "军贸",
-        "南亚",
-        "东南亚"
-      ]
-    },
-    {
-      "topic": "京东2026年终奖公告与追觅获京东支援",
+      "topic": "追觅获京东支援与销量增长",
       "category": "财经/市场",
-      "overview": "京东2026年终奖公告同时登上百度热搜与今日头条；36氪报道京东抄底“救追觅”，价格50亿，极客公园称传京东20亿元支援追觅、半月前敲定。",
-      "why": "年终奖方案反映大厂薪酬策略，对追觅的支援则涉及智能硬件企业的资金链与行业整合。",
-      "implication": "大厂现金流与投资动向可能影响员工预期与供应链企业信心；支援金额与交易结构在不同来源中表述不一，需核验原文。",
-      "next": "关注京东官方年终奖细则与追觅方面的确认公告。",
+      "overview": "有报道称京东抄底“救追觅”，价格50亿；追觅官方发文感恩用户与京东，称销量增长近7倍，并确认重返CES。",
+      "why": "头部电商与智能硬件企业的合作动向反映消费电子竞争格局。",
+      "implication": "资金与渠道支持可能帮助追觅缓解经营压力，但具体交易细节需核验原文。",
+      "next": "关注追觅产品发布与CES表现。",
       "sources": [
-        {
-          "title": "京东2026年终奖公告",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%BA%AC%E4%B8%9C2026%E5%B9%B4%E7%BB%88%E5%A5%96%E5%85%AC%E5%91%8A&sa=fyb_news"
-        },
-        {
-          "title": "京东2026年终奖公告",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723061299647463974/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723061299647463974%22%2C%22hot_board_impr_id%22%3A%2220261225143900C0DC830B0F102C4CF71E%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BA%AC%E4%B8%9C2026%E5%B9%B4%E7%BB%88%E5%A5%96%E5%85%AC%E5%91%8A%22%7D&rank=&style_id=40132&topic_id=7723061299647463974"
-        },
         {
           "title": "京东抄底「救追觅」，价格50亿",
           "source": "36氪人气榜",
           "url": "https://www.36kr.com/p/4124877276877568"
         },
         {
-          "title": "苹果韩国官网承认应用商店存在违法行为；传京东 20 亿元支援追觅，半月前敲定；美国议员提议：禁止人工智能模型结婚｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375797"
+          "title": "追觅官方发文感恩用户、京东：销量增长近 7 倍，明晚 8 点分享产品背后故事",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1047203.htm"
+        },
+        {
+          "title": "8点1氪丨宏胜多部门降薪，娃哈哈一员工实发月工资8.61元；追觅确认重返CES；美股全线收涨，Anthropic创上市新高",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4126886746905345"
         }
       ],
       "insufficient": false,
       "tags": [
-        "京东",
-        "年终奖",
-        "企业投资"
+        "智能硬件",
+        "电商合作"
       ]
     },
     {
-      "topic": "研究生培养新方式与“学位+急需高层次人才培养专项”",
-      "category": "社会/民生",
-      "overview": "百度热搜出现“研究生培养新方式来了”；中新网报道《“学位+急需高层次人才培养专项”管理办法（试行）》印发；澎湃报道多所高校在研究生考试后窗口期举办招聘会，呼吁学生不要“一条路走到黑”。",
-      "why": "研究生培养模式与就业引导关系高等教育资源配置与毕业生出路。",
-      "implication": "专项管理办法可能推动学位与产业急需领域更紧密对接，招聘会窗口期安排则显示高校对就业分流的重视；具体培养方案现有材料不足，需核验原文。",
-      "next": "关注试点高校名单与专项招生细则。",
-      "sources": [
-        {
-          "title": "研究生培养新方式来了",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%A0%94%E7%A9%B6%E7%94%9F%E5%9F%B9%E5%85%BB%E6%96%B0%E6%96%B9%E5%BC%8F%E6%9D%A5%E4%BA%86&sa=fyb_news"
-        },
-        {
-          "title": "《“学位+急需高层次人才培养专项”管理办法（试行）》印发",
-          "source": "中新网教育",
-          "url": "https://www.chinanews.com.cn/edu/2026/12-25/10754585.shtml"
-        },
-        {
-          "title": "研究生考试后窗口期举办招聘会，多所高校呼吁学生不要“一条路走到黑”",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34779579"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "研究生教育",
-        "人才培养",
-        "就业"
-      ]
-    },
-    {
-      "topic": "海底捞午餐肉事件：工作人员回应并与当事人沟通",
-      "category": "社会/民生",
-      "overview": "微博热搜显示海底捞工作人员回应午餐肉像假的，随后海底捞称午餐肉事件会与当事人沟通。",
-      "why": "连锁餐饮的食品安全舆情直接关系品牌信任与消费者维权。",
-      "implication": "企业回应节奏与沟通结果将影响舆情走向；午餐肉具体质量问题现有材料不足，需核验原文。",
-      "next": "关注海底捞与当事人的沟通结果及是否涉及产品检测。",
-      "sources": [
-        {
-          "title": "海底捞工作人员回应午餐肉像假的",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%B5%B7%E5%BA%95%E6%8D%9E%E5%B7%A5%E4%BD%9C%E4%BA%BA%E5%91%98%E5%9B%9E%E5%BA%94%E5%8D%88%E9%A4%90%E8%82%89%E5%83%8F%E5%81%87%E7%9A%84"
-        },
-        {
-          "title": "海底捞称午餐肉事件会与当事人沟通",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%B5%B7%E5%BA%95%E6%8D%9E%E7%A7%B0%E5%8D%88%E9%A4%90%E8%82%89%E4%BA%8B%E4%BB%B6%E4%BC%9A%E4%B8%8E%E5%BD%93%E4%BA%8B%E4%BA%BA%E6%B2%9F%E9%80%9A"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "食品安全",
-        "餐饮",
-        "舆情"
-      ]
-    },
-    {
-      "topic": "星舰一二级全部回收，航天告别“一次性时代”",
+      "topic": "载人航天2027年任务清单公布",
       "category": "科技/AI",
-      "overview": "果壳科学报道星舰一二级全部回收，称人类航天正式告别“一次性时代”；同期NASA与Space.com报道宇航员圣诞夜太空行走修复ISS冷却系统但被卡住的流体管线阻碍。",
-      "why": "可重复使用火箭是降低发射成本的关键，直接影响商业航天与深空探索节奏。",
-      "implication": "若回收常态化，发射经济性与在轨服务模式可能重塑；回收任务的具体技术细节与后续复用计划现有材料不足，需核验原文。",
-      "next": "关注星舰后续复用飞行与ISS冷却系统修复进展。",
+      "overview": "腾讯新闻视频显示新飞船、新着陆器及2027年载人航天任务清单公布。",
+      "why": "载人航天任务规划体现航天工程节奏与技术进展。",
+      "implication": "新飞船与新着陆器将支撑后续深空与载人任务能力建设。",
+      "next": "关注任务具体时间表与试验进展。",
       "sources": [
         {
-          "title": "刚刚，星舰一二级全部回收，人类航天正式告别“一次性时代”！",
-          "source": "果壳科学",
-          "url": "https://www.guokr.com/article/470968"
-        },
-        {
-          "title": "Astronauts on Christmas Eve spacewalk begin ISS cooling system fix but are thwarted by stuck fluid line",
-          "source": "Space.com",
-          "url": "https://www.space.com/space-exploration/international-space-station/astronauts-on-christmas-eve-spacewalk-begin-iss-cooling-system-fix-but-are-thwarted-by-stuck-fluid-line"
+          "title": "视频丨新飞船、新着陆器……2027年载人航天任务清单公布",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261225A09NWD00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "商业航天",
-        "可重复使用",
-        "空间站"
+        "航天",
+        "载人航天"
       ]
     },
     {
-      "topic": "许飞厉娜“没和好”与综艺话题持续发酵",
-      "category": "文娱/体育",
-      "overview": "百度热搜、今日头条均出现“许飞厉娜没和好”，B站热门有从微表情拆解许飞厉娜告密争议；微博热搜另有“后会友期下期才是真结局”“后会友期居然只有纯稚和好了”。",
-      "why": "综艺人物关系话题持续占据多平台热榜，反映观众对真人秀叙事与剪辑真实性的关注。",
-      "implication": "相关讨论可能影响节目口碑与嘉宾公众形象；事件具体经过与节目方回应现有材料不足，需核验原文。",
-      "next": "关注节目下期播出内容与当事人回应。",
+      "topic": "俄乌冲突迎首次新年停火",
+      "category": "国际/时政",
+      "overview": "网易新闻报道俄乌冲突迎首次新年停火，俄乌最高层罕见给出相近评估。",
+      "why": "停火动向关系到地区局势与全球能源、粮食市场预期。",
+      "implication": "若停火持续，可能缓解部分地缘风险溢价，但前景仍不确定。",
+      "next": "关注停火执行情况与后续谈判信号。",
       "sources": [
         {
-          "title": "许飞厉娜不和好",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E8%AE%B8%E9%A3%9E%E5%8E%89%E5%A8%9C%E4%B8%8D%E5%92%8C%E5%A5%BD&sa=fyb_news"
-        },
-        {
-          "title": "许飞厉娜没和好",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7722768191289606171/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722768191289606171%22%2C%22hot_board_impr_id%22%3A%2220261225143900C0DC830B0F102C4CF71E%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%AE%B8%E9%A3%9E%E5%8E%89%E5%A8%9C%E6%B2%A1%E5%92%8C%E5%A5%BD%22%7D&rank=&style_id=40132&topic_id=7722768191289606171"
-        },
-        {
-          "title": "从微表情拆解许飞厉娜告密争议",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E4%BB%8E%E5%BE%AE%E8%A1%A8%E6%83%85%E6%8B%86%E8%A7%A3%E8%AE%B8%E9%A3%9E%E5%8E%89%E5%A8%9C%E5%91%8A%E5%AF%86%E4%BA%89%E8%AE%AE"
-        },
-        {
-          "title": "后会友期下期才是真结局",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%E4%B8%8B%E6%9C%9F%E6%89%8D%E6%98%AF%E7%9C%9F%E7%BB%93%E5%B1%80"
-        },
-        {
-          "title": "后会友期居然只有纯稚和好了",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%E5%B1%85%E7%84%B6%E5%8F%AA%E6%9C%89%E7%BA%AF%E7%A8%9A%E5%92%8C%E5%A5%BD%E4%BA%86"
+          "title": "俄乌冲突迎首次新年停火 俄乌最高层罕见给出相近评估",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LF0HOAKR051492T3.html"
         }
       ],
       "insufficient": false,
       "tags": [
-        "综艺",
-        "娱乐舆情",
-        "真人秀"
+        "俄乌冲突",
+        "地缘政治"
+      ]
+    },
+    {
+      "topic": "俄罗斯宣布对日反制",
+      "category": "国际/时政",
+      "overview": "快手热榜显示俄罗斯宣布对日反制；另有报道称俄外交部发言人指日本企图篡改历史为加速“再军事化”找借口。",
+      "why": "俄日关系紧张影响东北亚地缘格局。",
+      "implication": "相关反制措施可能涉及经贸或外交领域，具体内容现有材料不足，需核验原文。",
+      "next": "关注俄方反制措施细节与日方回应。",
+      "sources": [
+        {
+          "title": "俄罗斯宣布对日反制",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%BF%84%E7%BD%97%E6%96%AF%E5%AE%A3%E5%B8%83%E5%AF%B9%E6%97%A5%E5%8F%8D%E5%88%B6&rankType=1"
+        },
+        {
+          "title": "俄外交部发言人：日本企图篡改历史为加速“再军事化”找借口",
+          "source": "中新网国际",
+          "url": "https://www.chinanews.com.cn/gj/2026/12-25/10754788.shtml"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "俄日关系",
+        "东北亚"
+      ]
+    },
+    {
+      "topic": "河南失联20余天女孩已无生命体征",
+      "category": "社会/民生",
+      "overview": "快手热榜显示河南失联20余天女孩已无生命体征。",
+      "why": "失联事件引发公众对未成年人安全与社会救助机制的关注。",
+      "implication": "事件可能推动对失联人员搜寻与安全防护的讨论。",
+      "next": "关注警方调查结论与事件原因通报。",
+      "sources": [
+        {
+          "title": "河南失联20余天女孩已无生命体征",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B2%B3%E5%8D%97%E5%A4%B1%E8%81%9420%E4%BD%99%E5%A4%A9%E5%A5%B3%E5%AD%A9%E5%B7%B2%E6%97%A0%E7%94%9F%E5%91%BD%E4%BD%93%E5%BE%81&rankType=1"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "社会安全",
+        "失联事件"
       ]
     }
   ],
   "method": "remote",
   "date": "2026-12-25",
-  "updatedAt": "2026-12-25T06:39:51.496Z",
-  "fingerprint": "e78d818c9baa9d1c",
+  "updatedAt": "2026-12-25T08:52:40.054Z",
+  "fingerprint": "e40f5c5dd4f5e49c",
   "stale": false
 }
