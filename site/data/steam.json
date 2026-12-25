@@ -1,13 +1,62 @@
 {
-  "updatedAt": "2026-12-25T06:18:39.556Z",
+  "updatedAt": "2026-12-25T06:28:17.118Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "《神鬼寓言》离婚费用高昂，或致玩家破产",
+        "topic": "Steam多款大作限时特价",
+        "category": "折扣",
+        "overview": "Steam特价列表中，《双人成行》降价80%现价¥39.6（原价¥198），《Red Dead Redemption 2》降价75%现价¥69.75（原价¥279），《赛博朋克2077》降价70%现价¥89.4（原价¥298）。此外《博德之门3》《艾尔登法环》均降价35%，现价分别为¥174.2和¥193.7。",
+        "sources": [
+          {
+            "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1426210/"
+          },
+          {
+            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1086940/"
+          },
+          {
+            "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1245620/"
+          },
+          {
+            "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1174180/"
+          }
+        ]
+      },
+      {
+        "topic": "Steam新品与独立游戏折扣",
         "category": "新品",
-        "overview": "《神鬼寓言》允许玩家与所有NPC结婚，但离婚费用可能导致破产。",
+        "overview": "Steam新品区多款游戏上线促销：《DRAMAtical Murder re:code NITRO ARCHIVE》降价30%现价¥75.6，《Shardfall》降价20%现价¥56，《炼金与魔法Re》降价20%现价¥28.8。",
+        "sources": [
+          {
+            "title": "Shardfall 降价 20% 现价 ¥56 原价 ¥70",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5617150/"
+          },
+          {
+            "title": "DRAMAtical Murder re:code NITRO ARCHIVE 降价 30% 现价 ¥75.6 原价 ¥108",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/4172060/"
+          },
+          {
+            "title": "炼金与魔法Re 降价 20% 现价 ¥28.8 原价 ¥36",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5608930/"
+          }
+        ]
+      },
+      {
+        "topic": "《神鬼寓言》婚姻系统引热议",
+        "category": "瓜",
+        "overview": "《神鬼寓言》允许玩家与所有NPC结婚，但离婚费用高昂，可能导致玩家破产，因而难以与所有遇到的NPC结婚。",
         "sources": [
           {
             "title": "《神鬼寓言》允许玩家与所有NPC结婚，但离婚费用可能导致破产",
@@ -22,62 +71,53 @@
         ]
       },
       {
-        "topic": "Steam特价：《双人成行》降价80%",
-        "category": "折扣",
-        "overview": "《双人成行》降价80%，现价¥39.6，原价¥198。",
+        "topic": "《流放之路2》Karui阵营新内容",
+        "category": "动态",
+        "overview": "《流放之路2》的Karui阵营将于周六向敌人释放“大规模腐化武器”。",
         "sources": [
           {
-            "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1426210/"
+            "title": "On Saturday, Path of Exile 2's Karui faction is set to unleash a 'weapon of mass corruption' on its foes",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.pcgamer.com/games/rpg/on-saturday-path-of-exile-2s-karui-faction-is-set-to-unleash-a-weapon-of-mass-corruption-on-its-foes/"
           }
         ]
       },
       {
-        "topic": "Steam特价：《博德之门3》降价35%",
-        "category": "折扣",
-        "overview": "《博德之门3》降价35%，现价¥174.2，原价¥268。",
+        "topic": "v0.4.9开放测试",
+        "category": "动态",
+        "overview": "材料显示v0.4.9 Open Beta已发布，未提供更多细节。",
         "sources": [
           {
-            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1086940/"
+            "title": "v0.4.9 Open Beta",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://store.steampowered.com/news/app/3164500/view/234913738898016232"
           }
         ]
       },
       {
-        "topic": "Steam特价：《Grand Theft Auto V 增强版》降价50%",
-        "category": "折扣",
-        "overview": "《Grand Theft Auto V 增强版》降价50%，现价¥74.5，原价¥149。",
+        "topic": "Steam多款游戏即将推出",
+        "category": "新品",
+        "overview": "Steam即将推出列表包含《Five Crazy Nights》《Dungeon Descent》《KANKERI - Kick the Can Online》《Tela Shuttle》《Potplump: Hopping》《Duck Duck Grenade》等游戏。",
         "sources": [
           {
-            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam特价：《艾尔登法环》降价35%",
-        "category": "折扣",
-        "overview": "《艾尔登法环》降价35%，现价¥193.7，原价¥298。",
-        "sources": [
+            "title": "Five Crazy Nights",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5508810/"
+          },
           {
-            "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1245620/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam特价：《Red Dead Redemption 2》降价75%",
-        "category": "折扣",
-        "overview": "《Red Dead Redemption 2》降价75%，现价¥69.75，原价¥279。",
-        "sources": [
+            "title": "Dungeon Descent",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5062790/"
+          },
           {
-            "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1174180/"
+            "title": "KANKERI - Kick the Can Online",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5589530/"
+          },
+          {
+            "title": "Tela Shuttle",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5656660/"
           }
         ]
       }
@@ -480,6 +520,6 @@
     }
   ],
   "myGames": null,
-  "fp": "374abb14a5f07697",
+  "fp": "5ca8961220dea1d3",
   "note": ""
 }
