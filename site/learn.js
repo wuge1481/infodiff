@@ -1,4 +1,4 @@
-import { esc, prefs, matches, external } from './ui.js?v=18';
+import { esc, prefs, matches, external } from './ui.js?v=19';
 
 // 「AI 学习」板块：每日一词 / 知识地图 / 学习路径 / 每周小测 / 资源库 / 进度。
 // 进度只存在本机浏览器（prefs → localStorage），不上传任何服务器。
