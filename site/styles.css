@@ -552,3 +552,40 @@ dialog .key-choice input {width:18px;height:18px;accent-color:var(--blue)}
 .source-list>small { color:var(--soft); line-height:1.6 }
 .post-author { overflow-wrap:anywhere }
 .post-author a:hover,.source-note a { text-decoration:underline; text-underline-offset:3px }
+
+/* AI 福利：平台赠送/免费额度与海外免费 API */
+.perk-lead {margin:-6px 0 14px;color:var(--soft);font-size:.9375rem;line-height:1.7}
+.perk-stats {margin:4px 0 18px;color:var(--soft);font-size:.8125rem;line-height:1.7}
+.perk-warn {color:#a35a05}
+[data-theme=dark] .perk-warn {color:#ffc37a}
+.perk-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:4px 0 22px}
+.perk-card {display:flex;flex-direction:column;gap:9px;padding:18px;border-radius:16px;min-width:0}
+.perk-card header {display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.perk-name {font-weight:700;font-size:1rem;line-height:1.45;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-width:0;overflow-wrap:anywhere}
+a.perk-name:hover {color:var(--blue)}
+.perk-name svg {flex:none;opacity:.55}
+.perk-badge {flex:none;font-size:.75rem;line-height:1.5;padding:2px 9px;border-radius:99px;background:var(--inset);color:var(--soft);white-space:nowrap}
+.perk-badge.active,.perk-badge.ok {background:rgba(26,155,92,.14);color:#177a49}
+.perk-badge.ending,.perk-badge.partial {background:rgba(217,130,26,.16);color:#a35a05}
+.perk-badge.expired,.perk-badge.down {background:var(--inset);color:var(--soft)}
+.perk-badge.unverified {background:var(--tint);color:var(--blue)}
+[data-theme=dark] .perk-badge.active,[data-theme=dark] .perk-badge.ok {background:rgba(26,155,92,.2);color:#7fe0ae}
+[data-theme=dark] .perk-badge.ending,[data-theme=dark] .perk-badge.partial {background:rgba(217,130,26,.2);color:#ffc37a}
+[data-theme=dark] .perk-badge.unverified {color:#9dc4ff}
+.perk-benefit {margin:0;color:var(--body);font-size:.9375rem;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.perk-line {margin:0;font-size:.8125rem;color:var(--body)}
+.perk-region {color:var(--soft);font-size:.8125rem}
+.perk-facts {margin:0;display:grid;gap:6px;font-size:.8125rem;line-height:1.6}
+.perk-facts div {display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:8px}
+.perk-facts dt {color:var(--soft)}
+.perk-facts dd {margin:0;color:var(--body);overflow-wrap:anywhere}
+.perk-note {font-size:.8125rem;color:var(--soft);line-height:1.65}
+.perk-note summary {cursor:pointer}
+.perk-note p {margin:6px 0 0}
+.perk-models {display:flex;flex-wrap:wrap;gap:5px;font-size:.75rem;color:var(--body)}
+.perk-models span {padding:1px 8px;border-radius:6px;background:var(--inset);color:var(--body);max-width:100%;overflow-wrap:anywhere}
+.perk-card footer {margin-top:auto;padding-top:9px;border-top:1px dashed var(--line);font-size:.75rem;color:var(--soft);line-height:1.6}
+.perk-card.expired {opacity:.78}
+.perk-sources {margin:6px 0 0;font-size:.8125rem;color:var(--soft);line-height:1.7}
+.perk-sources a {color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px) {.perk-grid {grid-template-columns:1fr}}

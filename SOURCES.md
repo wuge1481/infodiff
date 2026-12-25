@@ -26,6 +26,8 @@
 
 [模型实验室](docs/MODELS.md) 列出原榜、权重、发布版本匹配和使用限制。历史备用测评记录标有样本和日期，不与新榜拼接。免费文本报价不保证额度和可用性。本地显存按量化和上下文条件估算。
 
+- [AI 福利](https://wuge1481.github.io/infodiff/#perks)（`perks.mjs` → `site/data/perks.json`）：国内平台的注册赠送、代金券、邀请奖励、学生福利与活动有效期，整理自社区维护的 [FreeLLM-API-KeyHub](https://github.com/guihuashaoxiang/FreeLLM-API-KeyHub)；页面只保留平台官方入口，不保留邀请/推广链接，社区核实日期见各卡片备注。海外免费 API 的社区自动探测状态、免费模型数和探活计数来自 [freellm.net 免费 LLM API 状态目录](https://github.com/open-free-llm-api/awesome-freellm-apis)（`status.json`），模型说明、模型列表与国家/地区来自 [awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis)。任一来源抓取失败时沿用上一次成功的数据，并在页面标注。活动规则、额度与探测结果随时会变，本页只做索引，以官方页面为准；不收集任何个人账号或密钥。
+
 天气以各预报来源和发布时间为准。游戏价格、折扣和官方动态以 Steam 原文为准。动态插画为项目生成的 SVG 和样式。个人上传图片仅由本浏览器使用，分享主题不会携带图片。
 
 ## 更正

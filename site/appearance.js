@@ -1,9 +1,9 @@
-import { icon, prefs } from './ui.js?v=22';
-import { defaults, readSchedule, nightAt, validSchedule, nextMinute } from './daylight.js?v=22';
-import { scenes, sceneArt } from './artwork.js?v=22';
-import { vistas, vistaArt } from './cosmos.js?v=22';
-import { atlasArt } from './atlas.js?v=22';
-import { collections, illustration, seasons, seasonFor, seasonArt, activity } from './scenes.js?v=22';
+import { icon, prefs } from './ui.js?v=23';
+import { defaults, readSchedule, nightAt, validSchedule, nextMinute } from './daylight.js?v=23';
+import { scenes, sceneArt } from './artwork.js?v=23';
+import { vistas, vistaArt } from './cosmos.js?v=23';
+import { atlasArt } from './atlas.js?v=23';
+import { collections, illustration, seasons, seasonFor, seasonArt, activity } from './scenes.js?v=23';
 
 const presets = {
   atlas:['松石山岚','#086454','system','sans',18,'none'],

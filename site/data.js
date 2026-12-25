@@ -9,6 +9,7 @@ const checks = {
   history: d=>Array.isArray(d.dates),
   airank: d=>typeof d==='object',
   learn: d=>Array.isArray(d.concepts)&&Array.isArray(d.paths)&&Array.isArray(d.resources)&&Array.isArray(d.quiz),
+  perks: d=>Array.isArray(d.domestic)&&Array.isArray(d.global),
   meta: d=>typeof d.updatedAt==='string'
 };
 const paths = {history:'./history/index.json', plugins:'./data/dshplugins.json'};

@@ -2,7 +2,7 @@
 
 免费、免登录的公开信息看板。日常使用从 [今日简报](https://wuge1481.github.io/infodiff/) 打开。项目自身坚持免费运营，不设广告、付费墙和用户画像。各服务商的流量、托管和模型调用仍可能收费。
 
-## v22 使用指南
+## v23 使用指南
 
 | 想做什么 | 从哪里开始 |
 | --- | --- |
@@ -13,6 +13,7 @@
 | 自定关注、订阅与首页 | 在 [关注](https://wuge1481.github.io/infodiff/#follow) 加关键词或关注事件，去 [订阅](https://wuge1481.github.io/infodiff/#subscriptions) 读取公开 HTTPS RSS/Atom 或导入 XML。浏览器需来源允许跨域。手动更新，每个来源保留 16 条。到 [工作台](https://wuge1481.github.io/infodiff/#desk) 拖动或移动卡片，设为首页，导出布局或阅读备份 |
 | 在设备上选适合的模型 | 打开 [模型实验室](https://wuge1481.github.io/infodiff/#models)，尝试「16GB 中文写作」，调整权重和输入输出量，展开资料或勾选对比。[算法与局限](docs/MODELS.md) |
 | 学一点 AI | [AI 学习](https://wuge1481.github.io/infodiff/#learn)：每日一词、知识地图、学习路径、每周小测与资源库。进度只记在本机；每周由模型补充新概念/新题（`learn-update.mjs`） |
+| 找免费额度和福利 | [AI 福利](https://wuge1481.github.io/infodiff/#perks)：国内平台的注册赠送、代金券、学生福利和即将到期活动，海外免费 API 的社区探测可用性。数据为公开社区索引，参与前请以官方页面为准 |
 | 换主题、插画、四季 | 调色盘或页脚「外观与背景」打开预览。共 17 套风格，含经典版，支持季节、节能和主题文件。[图文说明](docs/APPEARANCE.md) |
 | 了解运行情况并参与改进 | [状态](https://wuge1481.github.io/infodiff/#status) 报告数据时间和来源异常。[共建](https://wuge1481.github.io/infodiff/#community) 提供提案、纠错和方案分享入口，安全问题走 [私密报告](SECURITY.md) |
 
@@ -68,6 +69,7 @@ infodiff/
 ├── fetch.mjs                # 抓取脚本:新闻 RSS + 天气 + 热搜 + 翻译
 ├── livebench.mjs            # LiveBench 榜单读取、校验及失败回退
 ├── steam.mjs                # Steam 分栏抓取、失败回退和游戏简报
+├── perks.mjs                # AI 福利：平台赠送与海外免费 API 数据
 ├── extras.mjs               # 历史回看与来源健康索引
 ├── self-host.mjs            # 独立运行、定时任务与备份
 ├── serve.mjs                # 本地预览服务器
@@ -84,6 +86,7 @@ infodiff/
 │   ├── reader.js            # 报道对照、个人阅读、工作台与状态
 │   ├── model-lab.js         # 模型实验室、估算与对比
 │   ├── steam.js             # Steam 游戏卡片、简报与个人动态
+│   ├── perks.js             # AI 福利卡片与筛选
 │   ├── assistant.js         # 本机问答、外部服务设置和新闻详解
 │   ├── sw.js                # 静态资源与离线缓存
 │   ├── history/             # 历史索引与各日归档
