@@ -1,21 +1,21 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=24';
-import { initModelLab, renderModelLab } from './model-lab.js?v=24';
-import { icon, esc, prefs } from './ui.js?v=24';
-import { createLoader, readJson } from './data.js?v=24';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=24';
-import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=24';
-import { renderDiscover } from './discover.js?v=24';
-import { renderSteam } from './steam.js?v=24';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=24';
-import { initStudio } from './appearance.js?v=24';
-import { initAssistant } from './assistant.js?v=24';
-import { renderLearn, initLearn } from './learn.js?v=24';
-import { renderPerks } from './perks.js?v=24';
-import { renderAnime } from './anime.js?v=24';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=25';
+import { initModelLab, renderModelLab } from './model-lab.js?v=25';
+import { icon, esc, prefs } from './ui.js?v=25';
+import { createLoader, readJson } from './data.js?v=25';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=25';
+import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=25';
+import { renderDiscover } from './discover.js?v=25';
+import { renderSteam } from './steam.js?v=25';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=25';
+import { initStudio } from './appearance.js?v=25';
+import { initAssistant } from './assistant.js?v=25';
+import { renderLearn, initLearn } from './learn.js?v=25';
+import { renderPerks } from './perks.js?v=25';
+import { renderAnime } from './anime.js?v=25';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
-const sections = [['digest','今日解读'],['pulse','信息差'],['news','新闻'],['hot','热搜'],['daily','榜单'],['airank','AI 榜'],['perks','AI 福利'],['anime','新番'],['learn','学习'],['github','发现'],['desk','我的']];
+const sections = [['digest','今日解读'],['pulse','信息差'],['news','新闻'],['hot','热搜'],['daily','榜单'],['airank','AI 榜'],['perks','AI 福利'],['anime','新番'],['learn','通识'],['github','发现'],['desk','我的']];
 const boards = {daily:'日榜',weekly:'周榜',monthly:'月榜',threads:'事件脉络'};
 const tools = {github:'GitHub 项目',plugins:'DSH 插件',airank:'AI 模型',weather:'天气',steam:'游戏'};
 const renderers = {

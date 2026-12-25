@@ -1,33 +1,68 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25",
-  "title": "AI 学习",
-  "intro": "把「刷新闻的焦虑」变成「学一点、用一点」。每天 5 分钟：一个概念、一句人话、一个今天就能用上的例子。",
+  "updatedAt": "2026-12-26",
+  "title": "计算机通识",
+  "intro": "从 AI 到计算机基础：每天认识一个概念，用大白话搞懂网络、硬件、安全、编程与算法。进度只存在这台设备的浏览器里。",
   "areas": [
     {
       "id": "basics",
       "name": "基础概念",
-      "desc": "先搞懂 AI 怎么读、怎么算、怎么用。"
+      "desc": "先搞懂 AI 怎么读、怎么算、怎么用。",
+      "group": "AI 专题"
     },
     {
       "id": "llm",
       "name": "大模型原理",
-      "desc": "Transformer、MoE、训练与对齐——看懂新闻里的术语。"
+      "desc": "Transformer、MoE、训练与对齐——看懂新闻里的术语。",
+      "group": "AI 专题"
     },
     {
       "id": "prompt",
       "name": "提示词与应用",
-      "desc": "会问、会查、会接工具。"
+      "desc": "会问、会查、会接工具。",
+      "group": "AI 专题"
     },
     {
       "id": "agent",
       "name": "智能体与工具",
-      "desc": "从「答得好」到「做得好」。"
+      "desc": "从「答得好」到「做得好」。",
+      "group": "AI 专题"
     },
     {
       "id": "safety",
       "name": "安全与伦理",
-      "desc": "能力越强，方向越重要。"
+      "desc": "能力越强，方向越重要。",
+      "group": "AI 专题"
+    },
+    {
+      "id": "network",
+      "name": "网络与互联网",
+      "desc": "数据怎么从一台电脑走到另一台：IP、DNS、HTTP、VPN。",
+      "group": "计算机基础"
+    },
+    {
+      "id": "security",
+      "name": "网络安全",
+      "desc": "加密、密码、钓鱼与防火墙——保护自己不吃亏。",
+      "group": "计算机基础"
+    },
+    {
+      "id": "hardware",
+      "name": "硬件与系统",
+      "desc": "CPU、显卡、内存、硬盘和操作系统是怎么配合的。",
+      "group": "计算机基础"
+    },
+    {
+      "id": "coding",
+      "name": "编程与开发",
+      "desc": "API、JSON、Git、开源许可证——看懂开发者的话。",
+      "group": "计算机基础"
+    },
+    {
+      "id": "algo",
+      "name": "算法与数据",
+      "desc": "算法、复杂度、数据结构、数据库——程序怎么解决问题。",
+      "group": "计算机基础"
     }
   ],
   "concepts": [
@@ -550,6 +585,422 @@
         "transformer",
         "token（词元）"
       ]
+    },
+    {
+      "id": "ip",
+      "term": "IP 地址",
+      "area": "network",
+      "level": 1,
+      "oneLiner": "设备在网络里的门牌号，数据靠它找到目的地",
+      "analogy": "快递送货要有地址；数据包也要知道送到哪台设备。",
+      "detail": "IPv4 形如 192.168.1.10，IPv6 更长以解决地址耗尽。家里电脑、手机通常共用一个公网出口，由路由器分配内网地址。",
+      "why": "看懂「IP 被封」「公网 / 内网」这些说法，排查网络问题也离不开它。",
+      "example": "同一 Wi-Fi 下手机和电脑的内网 IP 不同，但上网时对外显示的是同一个公网 IP。",
+      "related": [
+        "dns",
+        "vpn",
+        "tcp-udp"
+      ]
+    },
+    {
+      "id": "dns",
+      "term": "DNS（域名系统）",
+      "area": "network",
+      "level": 1,
+      "oneLiner": "把网站域名翻译成 IP 地址的「互联网电话簿」",
+      "analogy": "你只记得朋友的名字，电话簿帮你查出他的号码。",
+      "detail": "输入网址后，浏览器先向 DNS 服务器查询域名对应的 IP，拿到地址才能连接。DNS 由运营商或公共 DNS（如 1.1.1.1）提供，缓存过期与解析失败都会导致打不开网页。",
+      "why": "网页打不开时，不一定是网站挂了，可能只是 DNS 解析失败。",
+      "example": "公司内网常用内部 DNS 把 wiki.公司.com 解析到内网服务器。",
+      "related": [
+        "ip",
+        "http-https"
+      ]
+    },
+    {
+      "id": "http-https",
+      "term": "HTTP 与 HTTPS",
+      "area": "network",
+      "level": 1,
+      "oneLiner": "浏览器和网站之间传数据的规则；HTTPS 是加了密的版本",
+      "analogy": "HTTP 像寄明信片，路上谁都能看；HTTPS 像装进信封寄送。",
+      "detail": "HTTPS 通过 TLS 加密，防止中间人偷看或篡改。地址栏的小锁只表示「这段连接是加密的」，不代表网站本身可信——钓鱼网站也能申请 HTTPS 证书。",
+      "why": "公共 Wi-Fi 下，别在只有 HTTP 的页面输入密码；看到 HTTPS 也仍要核对域名。",
+      "example": "购物付款页应以 https:// 开头，并确认域名正确。",
+      "related": [
+        "encryption",
+        "dns",
+        "phishing"
+      ]
+    },
+    {
+      "id": "vpn",
+      "term": "VPN（虚拟专用网络）",
+      "area": "network",
+      "level": 2,
+      "oneLiner": "把设备到 VPN 服务器之间的流量加密转发，像拉了一条专线",
+      "analogy": "寄信时先送到中转站，再由中转站统一寄出，路上的人看不到信里写了什么。",
+      "detail": "VPN 把你的流量加密后送到 VPN 服务器，再由它访问互联网。它能减少本地 Wi-Fi 被偷窥的风险，但 VPN 服务商仍能看到你的访问记录；速度也受服务器远近和负载影响。公司 VPN 用于在家远程接入内网。",
+      "why": "看懂「私密上网」「远程办公」宣传背后的真实作用与边界。",
+      "example": "在家通过公司 VPN 访问内部系统；出差时用公共 Wi-Fi 可先连信任的 VPN。",
+      "related": [
+        "ip",
+        "encryption",
+        "dns"
+      ]
+    },
+    {
+      "id": "cdn",
+      "term": "CDN（内容分发网络）",
+      "area": "network",
+      "level": 2,
+      "oneLiner": "在全球各地放缓存节点，让你从最近的节点取网页、图片和视频",
+      "analogy": "连锁便利店在你家楼下开分店，不用每次都去总仓拿货。",
+      "detail": "网站把静态资源放到离用户近的边缘节点，降低延迟和带宽成本；节点缓存过期后会回源站重新拉取。",
+      "why": "为什么同一网站在不同地区打开速度不同，以及「更新了但用户还看到旧图」的原因。",
+      "example": "视频网站和大型网站在各地部署 CDN，让加载更快。",
+      "related": [
+        "cache",
+        "http-https"
+      ]
+    },
+    {
+      "id": "tcp-udp",
+      "term": "TCP 与 UDP",
+      "area": "network",
+      "level": 2,
+      "oneLiner": "两种传输方式：TCP 保证可靠有序，UDP 不保证但更快",
+      "analogy": "TCP 像挂号信，要签收、丢了重寄；UDP 像喊话，喊出去就不管了。",
+      "detail": "网页、文件下载、邮件用 TCP，丢包会自动重传；直播、语音通话、游戏常用 UDP，宁可偶尔丢一帧也要低延迟。",
+      "why": "为什么下载文件很少出错，而视频通话偶尔会卡一下或花屏。",
+      "example": "视频会议声音断续，多半是网络 UDP 丢包导致。",
+      "related": [
+        "ip",
+        "http-https"
+      ]
+    },
+    {
+      "id": "encryption",
+      "term": "加密与 TLS",
+      "area": "security",
+      "level": 2,
+      "oneLiner": "把数据变成只有持有密钥的一方才能读懂的形式",
+      "analogy": "把信装进只有对方有钥匙的保险箱，中途谁捡到都打不开。",
+      "detail": "对称加密用同一把密钥，速度快；非对称加密用公钥加密、私钥解密，用来安全地协商密钥。HTTPS 先通过 TLS 握手协商会话密钥，再加密传输内容。",
+      "why": "网上支付、聊天隐私和登录密码都依赖加密。",
+      "example": "浏览器地址栏的小锁表示当前连接用了 TLS 加密。",
+      "related": [
+        "http-https",
+        "password"
+      ]
+    },
+    {
+      "id": "password",
+      "term": "密码与两步验证（2FA）",
+      "area": "security",
+      "level": 1,
+      "oneLiner": "密码是钥匙，两步验证再加一道锁",
+      "analogy": "家门既有钥匙锁又加了指纹锁，只偷到钥匙也进不去。",
+      "detail": "不同网站要用不同密码，防止一个网站泄露后被「撞库」。两步验证（验证器 App、短信、硬件密钥）能挡住大多数账号盗用；短信验证码仍可能被劫持，重要账号优先用验证器 App 或通行密钥（Passkey）。",
+      "why": "账号被盗最常见的入口就是重复使用密码或把验证码给了别人。",
+      "example": "用密码管理器生成 16 位随机密码，并给邮箱开启验证器 App 两步验证。",
+      "related": [
+        "encryption",
+        "phishing"
+      ]
+    },
+    {
+      "id": "phishing",
+      "term": "钓鱼（Phishing）",
+      "area": "security",
+      "level": 1,
+      "oneLiner": "伪装成可信对象，骗你输入密码、验证码或转账",
+      "analogy": "有人穿着快递员制服敲门，说「有个包裹要你签字」，其实是想进屋。",
+      "detail": "常见手法：相似拼写的假域名、伪造成银行或平台的短信/邮件、假客服电话、限时催促或恐吓。防护要点：不点陌生链接、不从短信里的电话回拨、任何人索要验证码都拒绝、从官方 App 或官网自行核实。",
+      "why": "再好的技术防护，也挡不住你自己把密码交给骗子。",
+      "example": "收到「积分即将过期」短信，不要点链接，直接打开官方 App 查看。",
+      "related": [
+        "password",
+        "http-https"
+      ]
+    },
+    {
+      "id": "firewall",
+      "term": "防火墙与端口",
+      "area": "security",
+      "level": 2,
+      "oneLiner": "防火墙按规则放行或拦截网络流量；端口是服务在电脑上的门牌号",
+      "analogy": "大楼保安按名单放人进出，端口就是不同房间的门。",
+      "detail": "家用路由器自带 NAT 和防火墙，外部主动访问默认进不来。服务器需要明确开放端口（如网页 443、SSH 22），云服务器用安全组控制入站出站。端口开得越多，暴露面越大。",
+      "why": "自建服务为什么要做端口转发，为什么不应该随便开放端口。",
+      "example": "一台 Web 服务器通常只对外开放 80/443，SSH 仅允许自己的 IP 访问。",
+      "related": [
+        "ip",
+        "tcp-udp"
+      ]
+    },
+    {
+      "id": "malware",
+      "term": "恶意软件（病毒 / 木马 / 勒索）",
+      "area": "security",
+      "level": 1,
+      "oneLiner": "病毒会复制传播，木马伪装成正常软件偷数据，勒索软件加密你的文件要赎金",
+      "analogy": "病毒像流感会传染，木马像藏在礼物里的士兵，勒索像有人把你家锁换掉要你交钱开锁。",
+      "detail": "打补丁、只装来路不明的软件别装、不点陌生附件。最重要的一条是备份：重要数据定期离线或异地保存，勒索软件付赎金也不保证能解密。",
+      "why": "多数人第一次丢数据不是因为黑客太强，而是因为没有备份。",
+      "example": "把照片和工作文件定期备份到移动硬盘，并断开连接保存。",
+      "related": [
+        "phishing",
+        "password"
+      ]
+    },
+    {
+      "id": "cpu",
+      "term": "CPU（中央处理器）",
+      "area": "hardware",
+      "level": 1,
+      "oneLiner": "电脑里负责运算和调度指令的「大脑」",
+      "analogy": "工厂里什么工序都懂的总调度和老师傅。",
+      "detail": "CPU 有若干个核心和线程，频率以 GHz 计，擅长通用逻辑和串行计算。打开软件、处理文档、浏览器运行脚本都要它。",
+      "why": "看懂电脑和手机参数里的「8 核」「3.5GHz」是什么意思。",
+      "example": "同时打开很多程序会卡顿，任务管理器里 CPU 占用率可能接近 100%。",
+      "related": [
+        "gpu",
+        "ram",
+        "os"
+      ]
+    },
+    {
+      "id": "gpu",
+      "term": "GPU（显卡）",
+      "area": "hardware",
+      "level": 1,
+      "oneLiner": "本来为图形计算设计、擅长同时做海量简单运算的芯片",
+      "analogy": "一万个小学生同时算同一道简单算术题，比一个教授快得多。",
+      "detail": "GPU 有大量计算核心、显存和更高的内存带宽，特别适合 AI 训练/推理里的矩阵乘法。显存（VRAM）大小决定能装下多大的模型，但速度还受算力和带宽影响。",
+      "why": "为什么本地跑大模型要先看显卡显存有多大。",
+      "example": "一张 16GB 显存的消费级显卡，可以运行量化后的中小规模模型。",
+      "related": [
+        "cpu",
+        "ram",
+        "quantization"
+      ]
+    },
+    {
+      "id": "ram",
+      "term": "内存（RAM）",
+      "area": "hardware",
+      "level": 1,
+      "oneLiner": "程序和文件运行时的临时工作台，断电后内容清空",
+      "analogy": "书桌桌面：越大，能同时摊开的东西越多；桌面不够就得来回搬。",
+      "detail": "内存读写速度比硬盘快得多，但容量小、价格贵。不够用时系统会把硬盘当「虚拟内存」用，速度大幅下降。",
+      "why": "浏览器开几十个标签卡顿，往往是内存不够，而不是网速问题。",
+      "example": "日常办公 16GB 就够用；剪视频、跑本地模型通常建议 32GB 以上。",
+      "related": [
+        "disk",
+        "cpu",
+        "gpu"
+      ]
+    },
+    {
+      "id": "disk",
+      "term": "硬盘与 SSD",
+      "area": "hardware",
+      "level": 1,
+      "oneLiner": "长期保存数据的仓库：机械硬盘便宜量大，SSD 快、安静、抗震",
+      "analogy": "机械硬盘像大仓库，容量大但取货慢；SSD 像高速传送带，取货快。",
+      "detail": "SSD 使用闪存芯片，没有机械结构，随机读写速度比机械硬盘快几十倍。SSD 有写入寿命、过热会降速；无论哪种硬盘都可能坏，重要数据要有第二份备份。",
+      "why": "开机快慢、软件加载速度主要看硬盘；数据丢失的教训也多来自硬盘。",
+      "example": "系统装在 SSD 上，开机从一分钟缩短到十几秒。",
+      "related": [
+        "ram",
+        "malware"
+      ]
+    },
+    {
+      "id": "os",
+      "term": "操作系统（OS）",
+      "area": "hardware",
+      "level": 1,
+      "oneLiner": "管理硬件资源、为程序提供运行环境的「总管家」",
+      "analogy": "酒店经理：安排房间（内存）、分配前台时间（CPU）、协调各种服务。",
+      "detail": "常见的有 Windows、macOS、Linux、Android、iOS。操作系统负责进程调度、文件系统、设备驱动和权限管理；不同系统的程序格式和接口不同。",
+      "why": "为什么 .exe 不能直接在 Mac 上运行，为什么装硬件要装驱动。",
+      "example": "电脑上的 .exe 程序不能直接在 Mac 上运行，需要专门版本或虚拟机。",
+      "related": [
+        "cpu",
+        "ram",
+        "disk"
+      ]
+    },
+    {
+      "id": "api",
+      "term": "API（接口）",
+      "area": "coding",
+      "level": 1,
+      "oneLiner": "程序之间约定好的「点菜方式」，让一个程序调用另一个程序的能力",
+      "analogy": "餐厅菜单：你按菜单点菜，不需要知道后厨怎么做。",
+      "detail": "Web API 通常通过 HTTP 请求（GET/POST 等）收发 JSON；公共 API 往往需要密钥和频率限制。密钥不能写进前端代码或公开仓库，否则会被盗用。",
+      "why": "你用的几乎每个 App 背后都在调用别的服务的 API。",
+      "example": "天气 App 调用天气服务 API，拿到一个包含温度和天气的 JSON。",
+      "related": [
+        "json",
+        "frontend-backend",
+        "http-https"
+      ]
+    },
+    {
+      "id": "json",
+      "term": "JSON",
+      "area": "coding",
+      "level": 1,
+      "oneLiner": "一种人和机器都容易读的文本数据格式，用「字段名: 值」成对书写",
+      "analogy": "快递单：姓名、地址、电话按固定字段填写，谁拿到都能看懂。",
+      "detail": "JSON 由对象 {}、数组 []、字符串、数字、布尔值和 null 组成；接口返回、配置文件和 AI 结构化输出都用它。格式很严格：键和字符串必须双引号，最后一项后不能多逗号，也不能写注释。",
+      "why": "调接口、看配置、让 AI 输出固定格式都离不开 JSON。",
+      "example": "{\"name\": \"小明\", \"age\": 18, \"skills\": [\"Python\", \"SQL\"]}",
+      "related": [
+        "api",
+        "structured-output"
+      ]
+    },
+    {
+      "id": "git",
+      "term": "Git 与版本控制",
+      "area": "coding",
+      "level": 1,
+      "oneLiner": "记录代码每次改动的「时光机」，可以分支协作、回退到任意版本",
+      "analogy": "游戏存档：每做一步就存个档，改坏了就读取之前的存档。",
+      "detail": "每次提交（commit）是一个快照；分支（branch）让多个人并行开发互不干扰；远程仓库（GitHub、GitLab）用来托管和协作。合并分支时出现冲突，需要手动决定保留哪段改动。",
+      "why": "团队协作和开源的基础；改代码前先提交，出事能回退。",
+      "example": "想试新功能就新建一个分支，不行就切回 main，原代码毫发无损。",
+      "related": [
+        "open-source-license",
+        "api"
+      ]
+    },
+    {
+      "id": "open-source-license",
+      "term": "开源许可证",
+      "area": "coding",
+      "level": 2,
+      "oneLiner": "开源不等于随便用：许可证规定能不能商用、要不要署名、衍生作品是否要同样开源",
+      "analogy": "公园免费进，但不许摘花、不许摆摊——门口牌子写着规则。",
+      "detail": "MIT、Apache-2.0 等宽松许可证只要求保留版权声明，可商用；GPL 有「传染性」，基于它的衍生作品也要以 GPL 开源；AGPL 进一步覆盖网络服务。图片、字体、文章常用 CC 协议。",
+      "why": "用别人的代码、字体、图片前，先确认许可证是否允许你的用法。",
+      "example": "把 GPL 代码集成进闭源商业软件，可能被要求把整个软件也开源。",
+      "related": [
+        "git",
+        "open-weights"
+      ]
+    },
+    {
+      "id": "frontend-backend",
+      "term": "前端与后端",
+      "area": "coding",
+      "level": 1,
+      "oneLiner": "前端是你在浏览器里看到和操作的界面，后端是服务器上处理数据和逻辑的部分",
+      "analogy": "餐厅里，前端是招呼你点菜的服务员，后端是后厨。",
+      "detail": "前端用 HTML、CSS、JavaScript 写页面和交互；后端负责数据库、身份验证和业务规则；两者通过 API 通信。网页卡顿通常是前端问题，接口返回 500 则多半是后端出错。",
+      "why": "看懂「前端 / 后端」岗位和故障排查里该找谁。",
+      "example": "登录页面是前端，核对账号密码是否正确是后端。",
+      "related": [
+        "api",
+        "json",
+        "http-https"
+      ]
+    },
+    {
+      "id": "algorithm",
+      "term": "算法",
+      "area": "algo",
+      "level": 1,
+      "oneLiner": "解决问题的一系列明确步骤",
+      "analogy": "菜谱：照着一步步做，就能做出这道菜。",
+      "detail": "同一个问题可以有多种算法（比如排序有冒泡、快排、归并），效率差别很大。程序 = 数据结构 + 算法。",
+      "why": "为什么有的程序很快、有的很慢，瓶颈常常在算法而不是电脑配置。",
+      "example": "在一百万本书里找一本，从第一本翻起 vs 按编号去对应书架直接取。",
+      "related": [
+        "big-o",
+        "data-structure"
+      ]
+    },
+    {
+      "id": "big-o",
+      "term": "时间复杂度（大 O）",
+      "area": "algo",
+      "level": 2,
+      "oneLiner": "衡量算法耗时随数据量增长的趋势，比如 O(n)、O(log n)",
+      "analogy": "在电话簿里找人：一页页翻是 O(n)，每次从中间翻是 O(log n)。",
+      "detail": "大 O 忽略常数项，关注数据量变大时耗时的增长趋势。O(1) 是常数时间，O(log n) 极快，O(n²) 在数据大时会慢得可怕。",
+      "why": "为什么数据量翻倍后有时几乎没感觉，有时直接卡死。",
+      "example": "二分查找是 O(log n)，在 100 万条有序数据里最多比较约 20 次。",
+      "related": [
+        "algorithm",
+        "data-structure"
+      ]
+    },
+    {
+      "id": "data-structure",
+      "term": "数据结构",
+      "area": "algo",
+      "level": 1,
+      "oneLiner": "数据的组织方式：数组、链表、栈、队列、哈希表、树……",
+      "analogy": "收纳方式：书架按格放（数组）、抽屉贴标签（哈希表）、摞盘子（栈）。",
+      "detail": "数组按下标随机访问很快，但中间插入删除较慢；哈希表平均 O(1) 就能按 key 查到；树适合层级数据（文件目录、网页 DOM）。",
+      "why": "选对数据结构往往比换更快的电脑更管用。",
+      "example": "在一堆名字里查重名，用哈希集合（Set）比两层循环逐一比较快得多。",
+      "related": [
+        "algorithm",
+        "big-o",
+        "database"
+      ]
+    },
+    {
+      "id": "database",
+      "term": "数据库与 SQL",
+      "area": "algo",
+      "level": 1,
+      "oneLiner": "有组织地存储、查询和修改数据的软件；SQL 是和它对话的语言",
+      "analogy": "一个超大的表格柜，按条件能快速抽出你要的那几行。",
+      "detail": "关系型数据库（MySQL、PostgreSQL）把数据存成表，用 SQL 查询；Redis、MongoDB 等非关系型数据库适合缓存或文档数据。索引能加速查询，但会拖慢写入并占空间。",
+      "why": "每个网站的用户、帖子、订单都存在数据库里。",
+      "example": "SELECT name FROM users WHERE id = 3; 查出编号为 3 的用户名。",
+      "related": [
+        "data-structure",
+        "cache"
+      ]
+    },
+    {
+      "id": "cache",
+      "term": "缓存（Cache）",
+      "area": "algo",
+      "level": 2,
+      "oneLiner": "把常用结果先存到更快的地方，下次直接取，不必重新计算或查询",
+      "analogy": "把常用调料放在手边，不用每次都跑一趟超市。",
+      "detail": "浏览器缓存、CDN 缓存、Redis 缓存、CPU 缓存都是这个思路。缓存需要设置过期时间和失效策略，否则会出现「内容更新了但用户还看到旧版」。",
+      "why": "为什么网页第二次打开更快，为什么改了页面却要「强制刷新」才生效。",
+      "example": "清空浏览器缓存后，网站的新样式立刻生效了。",
+      "related": [
+        "cdn",
+        "database",
+        "big-o"
+      ]
+    },
+    {
+      "id": "recursion",
+      "term": "递归",
+      "area": "algo",
+      "level": 2,
+      "oneLiner": "函数自己调用自己，把大问题拆成同样的小问题",
+      "analogy": "俄罗斯套娃：打开一个，里面还是一个套娃，直到最小的那个。",
+      "detail": "递归必须有终止条件（基准情形），否则会无限调用导致栈溢出。常用于树和目录遍历、二分查找、快排与归并排序。",
+      "why": "很多问题用递归写出来更简洁，比如遍历文件夹。",
+      "example": "遍历文件夹：遇到文件夹就再进去用同样的方法遍历里面的内容。",
+      "related": [
+        "algorithm",
+        "data-structure"
+      ]
     }
   ],
   "paths": [
@@ -659,6 +1110,47 @@
             "alignment"
           ],
           "task": "列出你的应用可能出错的 3 个地方并加检查"
+        }
+      ]
+    },
+    {
+      "id": "computer",
+      "name": "计算机通识 · 2 周",
+      "weeks": 2,
+      "audience": "想搞懂电脑、网络与代码的普通人",
+      "goal": "能向别人解释数据怎么从电脑传到服务器、电脑是怎么运转的、以及日常上网安全该注意什么。",
+      "stages": [
+        {
+          "name": "第一周 · 网络与系统",
+          "goal": "说清一次网页访问从 DNS 到 TLS 的完整过程，以及电脑各部分的分工",
+          "concepts": [
+            "ip",
+            "dns",
+            "http-https",
+            "tcp-udp",
+            "cpu",
+            "ram",
+            "disk",
+            "os"
+          ],
+          "task": "下次打开网页时，在浏览器开发者工具（F12）的 Network 面板里找一条请求，观察它的状态码和耗时。"
+        },
+        {
+          "name": "第二周 · 安全与编程",
+          "goal": "养成基本安全习惯，能看懂 API、JSON、Git 这些开发常见词",
+          "concepts": [
+            "password",
+            "phishing",
+            "encryption",
+            "firewall",
+            "api",
+            "json",
+            "git",
+            "algorithm",
+            "big-o",
+            "database"
+          ],
+          "task": "选一个常用账号，检查它是否用了独立密码并打开两步验证；再试着读懂一段 JSON 里的字段。"
         }
       ]
     }
@@ -923,6 +1415,56 @@
       "lang": "英文",
       "duration": "1 小时",
       "note": "RLHF 对齐方法的奠基论文。"
+    },
+    {
+      "name": "CS50x：计算机科学导论",
+      "url": "https://cs50.harvard.edu/x/",
+      "type": "课程",
+      "level": "入门",
+      "free": true,
+      "lang": "英文（社区有中文字幕）",
+      "duration": "约 12 周",
+      "note": "哈佛大学经典计算机通识课：从 C 语言、算法到 Python 与 Web 开发。"
+    },
+    {
+      "name": "MIT Missing Semester（实用工具课）",
+      "url": "https://missing.csail.mit.edu/",
+      "type": "课程",
+      "level": "入门",
+      "free": true,
+      "lang": "英文（有中文字幕）",
+      "duration": "约 10 讲",
+      "note": "讲课堂上不教但每天都会用到的命令行、Git、调试与脚本。"
+    },
+    {
+      "name": "MDN Web 文档",
+      "url": "https://developer.mozilla.org/zh-CN/",
+      "type": "文档",
+      "level": "入门",
+      "free": true,
+      "lang": "中文",
+      "duration": "随时查阅",
+      "note": "HTML、CSS、JavaScript 与 Web 标准最权威的中文参考。"
+    },
+    {
+      "name": "小林 coding：图解网络",
+      "url": "https://xiaolincoding.com/network/",
+      "type": "文章",
+      "level": "进阶",
+      "free": true,
+      "lang": "中文",
+      "duration": "约 20 篇",
+      "note": "用图讲清 TCP/IP、HTTP、DNS 等网络知识，适合配合概念卡读。"
+    },
+    {
+      "name": "W3Schools 在线教程",
+      "url": "https://www.w3schools.com/",
+      "type": "文档",
+      "level": "入门",
+      "free": true,
+      "lang": "英文（部分中文）",
+      "duration": "随时查阅",
+      "note": "边学边练的交互式入门教程，涵盖 HTML、CSS、JS、Python、SQL。"
     }
   ],
   "quiz": [
@@ -1241,6 +1783,356 @@
       "explain": "扩散模型生成时从纯噪声出发，逐步去噪，最终得到清晰图像；训练时则学习加噪过程的反向操作。",
       "area": "basics",
       "concept": "diffusion-model"
+    },
+    {
+      "id": "q-net-1",
+      "q": "在浏览器里输入网址后，第一步通常要做什么？",
+      "options": [
+        "直接向网站服务器发送页面请求",
+        "把域名解析成 IP 地址",
+        "先把整站内容下载到本地",
+        "检查电脑有没有安装浏览器插件"
+      ],
+      "answer": 1,
+      "explain": "浏览器要先通过 DNS 把域名解析成 IP 地址，才能连上网站服务器。",
+      "area": "network",
+      "concept": "dns"
+    },
+    {
+      "id": "q-net-2",
+      "q": "关于 HTTPS，下列说法正确的是？",
+      "options": [
+        "地址栏有小锁就代表网站绝对可信",
+        "HTTPS 会加密传输内容，防止被中间人偷看或篡改",
+        "HTTP 比 HTTPS 更安全",
+        "HTTPS 只在登录页面生效"
+      ],
+      "answer": 1,
+      "explain": "HTTPS 通过 TLS 加密连接，但小锁只说明连接加密，不代表网站一定是正规机构。",
+      "area": "network",
+      "concept": "http-https"
+    },
+    {
+      "id": "q-net-3",
+      "q": "以下哪种场景最常使用 UDP？",
+      "options": [
+        "下载一个完整的安装包",
+        "视频会议实时通话",
+        "打开网页",
+        "发送电子邮件"
+      ],
+      "answer": 1,
+      "explain": "实时通话宁可偶尔丢一帧也要低延迟，所以常用 UDP；下载、网页、邮件用 TCP。",
+      "area": "network",
+      "concept": "tcp-udp"
+    },
+    {
+      "id": "q-net-4",
+      "q": "CDN（内容分发网络）的主要作用是？",
+      "options": [
+        "给网站免费申请域名",
+        "把内容缓存到离用户更近的节点，加快访问",
+        "加密用户密码",
+        "防止服务器断电"
+      ],
+      "answer": 1,
+      "explain": "CDN 把静态资源放到各地边缘节点，让用户就近获取，降低延迟。",
+      "area": "network",
+      "concept": "cdn"
+    },
+    {
+      "id": "q-net-5",
+      "q": "关于 VPN，下列说法正确的是？",
+      "options": [
+        "使用 VPN 之后网速一定更快",
+        "VPN 把流量加密后经 VPN 服务器转发，但服务商仍可能看到访问记录",
+        "VPN 可以让公网 IP 地址永久不变",
+        "VPN 只用于播放视频"
+      ],
+      "answer": 1,
+      "explain": "VPN 加密的是设备到 VPN 服务器的那一段，服务商和目的地仍可能知道你在访问什么。",
+      "area": "network",
+      "concept": "vpn"
+    },
+    {
+      "id": "q-sec-1",
+      "q": "什么是「撞库」？",
+      "options": [
+        "用同一组泄露的账号密码去尝试登录其他网站",
+        "在银行门口排队",
+        "用锤子砸开服务器",
+        "把数据库备份到另一个城市"
+      ],
+      "answer": 0,
+      "explain": "一个网站泄露了密码后，攻击者拿它去试其他网站，这就是撞库——所以每个网站要用不同密码。",
+      "area": "security",
+      "concept": "password"
+    },
+    {
+      "id": "q-sec-2",
+      "q": "收到「银行积分即将过期」短信并附带陌生链接，最合适的做法是？",
+      "options": [
+        "马上点开输入银行卡号和验证码",
+        "把链接转发给朋友",
+        "不点链接，从官方 App 或官方客服核实",
+        "按短信里给的电话号码打回去并报验证码"
+      ],
+      "answer": 2,
+      "explain": "这是典型钓鱼短信；陌生链接不点、短信里的电话不回拨，从官方渠道自行核实。",
+      "area": "security",
+      "concept": "phishing"
+    },
+    {
+      "id": "q-sec-3",
+      "q": "关于密码管理，哪项做法更安全？",
+      "options": [
+        "所有网站都用同一个好记的密码",
+        "不同网站用不同密码，并用密码管理器保存",
+        "把密码写在浏览器书签里",
+        "密码越短越安全"
+      ],
+      "answer": 1,
+      "explain": "不同网站用不同密码可以防止撞库；密码管理器能帮你记住这些随机密码。",
+      "area": "security",
+      "concept": "password"
+    },
+    {
+      "id": "q-sec-4",
+      "q": "面对勒索软件，最可靠的防线是？",
+      "options": [
+        "支付赎金",
+        "把重要数据定期离线或异地备份",
+        "重装系统",
+        "关闭防火墙"
+      ],
+      "answer": 1,
+      "explain": "备份是唯一可靠的恢复手段，付赎金也不保证能解密；重装系统救不回被加密的文件。",
+      "area": "security",
+      "concept": "malware"
+    },
+    {
+      "id": "q-sec-5",
+      "q": "防火墙的主要作用是？",
+      "options": [
+        "按规则允许或拦截网络流量",
+        "加速 CPU 运算",
+        "给文件加密",
+        "提高网速"
+      ],
+      "answer": 0,
+      "explain": "防火墙像按名单放行的关卡，按规则放行或拦截进出电脑/服务器的网络流量。",
+      "area": "security",
+      "concept": "firewall"
+    },
+    {
+      "id": "q-hw-1",
+      "q": "为什么 AI 训练通常用 GPU 而不是 CPU？",
+      "options": [
+        "GPU 能同时做大量并行计算，适合矩阵运算",
+        "GPU 的通用逻辑控制比 CPU 更强",
+        "GPU 不需要内存",
+        "GPU 不能联网所以更安全"
+      ],
+      "answer": 0,
+      "explain": "AI 训练的核心是海量矩阵乘法，GPU 的众多计算核心特别适合并行处理这类运算。",
+      "area": "hardware",
+      "concept": "gpu"
+    },
+    {
+      "id": "q-hw-2",
+      "q": "内存（RAM）的特点是？",
+      "options": [
+        "断电后数据会消失，读写速度比硬盘快得多",
+        "容量比硬盘大很多",
+        "断电后数据保留，速度比硬盘慢",
+        "专门用来永久保存照片"
+      ],
+      "answer": 0,
+      "explain": "RAM 是临时工作台，断电即清空；它比硬盘快得多，但容量小、价格贵。",
+      "area": "hardware",
+      "concept": "ram"
+    },
+    {
+      "id": "q-hw-3",
+      "q": "与机械硬盘相比，SSD 的优点不包括以下哪项？",
+      "options": [
+        "读写速度更快",
+        "没有机械部件，更抗震",
+        "运行时更安静",
+        "单位容量通常比机械硬盘便宜"
+      ],
+      "answer": 3,
+      "explain": "SSD 快、安静、抗震，但单位容量一般比机械硬盘贵。",
+      "area": "hardware",
+      "concept": "disk"
+    },
+    {
+      "id": "q-hw-4",
+      "q": "操作系统的主要职责是什么？",
+      "options": [
+        "只能用来打字",
+        "管理硬件资源并为程序提供运行环境",
+        "代替 CPU 做运算",
+        "把显示器变成打印机"
+      ],
+      "answer": 1,
+      "explain": "操作系统管理 CPU、内存、文件和设备，并给程序提供运行环境。",
+      "area": "hardware",
+      "concept": "os"
+    },
+    {
+      "id": "q-hw-5",
+      "q": "显卡的显存（VRAM）主要作用是什么？",
+      "options": [
+        "临时保存画面和模型数据，容量决定能装下多大",
+        "永久存储电脑里的所有文件",
+        "负责给 CPU 散热",
+        "负责把 USB 变成网口"
+      ],
+      "answer": 0,
+      "explain": "显存是显卡专用的高速内存，容量决定了能放多高分辨率的画面或多大的模型。",
+      "area": "hardware",
+      "concept": "gpu"
+    },
+    {
+      "id": "q-code-1",
+      "q": "用餐厅比喻，API 最像什么？",
+      "options": [
+        "后厨的所有秘方",
+        "顾客按菜单点菜，不需要知道菜怎么做",
+        "餐厅的招牌",
+        "地下的仓库"
+      ],
+      "answer": 1,
+      "explain": "API 就是程序之间约定好的「点菜方式」：按约定调用即可，不必了解内部实现。",
+      "area": "coding",
+      "concept": "api"
+    },
+    {
+      "id": "q-code-2",
+      "q": "以下哪段是合法的 JSON？",
+      "options": [
+        "{name: '小明', age: 18}",
+        "{\"name\": \"小明\", \"age\": 18}",
+        "{'name': '小明', age: 18,}",
+        "{name=小明; age=18}"
+      ],
+      "answer": 1,
+      "explain": "JSON 的键和字符串必须用双引号，最后一项后不能多逗号。",
+      "area": "coding",
+      "concept": "json"
+    },
+    {
+      "id": "q-code-3",
+      "q": "Git 最重要的作用是什么？",
+      "options": [
+        "给电脑杀毒",
+        "记录代码每次改动，支持回退、分支和多人协作",
+        "自动写代码",
+        "加快网络速度"
+      ],
+      "answer": 1,
+      "explain": "Git 是版本控制系统：每次提交保存快照，可以回退、建分支并行开发。",
+      "area": "coding",
+      "concept": "git"
+    },
+    {
+      "id": "q-code-4",
+      "q": "关于开源许可证，下列说法正确的是？",
+      "options": [
+        "开源代码可以不经许可随意商用",
+        "不同许可证规定不同：MIT 宽松，GPL 要求衍生作品同样开源",
+        "开源代码都没有版权",
+        "只有 MIT 一种开源许可证"
+      ],
+      "answer": 1,
+      "explain": "开源不等于随便用：MIT/Apache 宽松，GPL 有传染性，AGPL 还覆盖网络服务。",
+      "area": "coding",
+      "concept": "open-source-license"
+    },
+    {
+      "id": "q-code-5",
+      "q": "在登录页面点击「登录」后，浏览器把账号密码发给服务器、服务器验证并返回结果。验证这部分逻辑通常属于？",
+      "options": [
+        "前端",
+        "后端",
+        "显示器",
+        "路由器"
+      ],
+      "answer": 1,
+      "explain": "页面和交互是前端，账号验证、数据库查询等运行在服务器上的逻辑属于后端。",
+      "area": "coding",
+      "concept": "frontend-backend"
+    },
+    {
+      "id": "q-alg-1",
+      "q": "二分查找的时间复杂度是？",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 1,
+      "explain": "二分查找每次把范围缩小一半，所以是 O(log n)。",
+      "area": "algo",
+      "concept": "big-o"
+    },
+    {
+      "id": "q-alg-2",
+      "q": "想按「学号」快速查到某个学生的信息，最适合的数据结构是？",
+      "options": [
+        "栈",
+        "队列",
+        "哈希表",
+        "链表"
+      ],
+      "answer": 2,
+      "explain": "哈希表可以根据 key 平均 O(1) 直接查到对应的值。",
+      "area": "algo",
+      "concept": "data-structure"
+    },
+    {
+      "id": "q-alg-3",
+      "q": "SQL 中用来查询数据的关键字是？",
+      "options": [
+        "SELECT",
+        "DELETE",
+        "INSERT",
+        "UPDATE"
+      ],
+      "answer": 0,
+      "explain": "SELECT 用于查询，INSERT 新增，UPDATE 修改，DELETE 删除。",
+      "area": "algo",
+      "concept": "database"
+    },
+    {
+      "id": "q-alg-4",
+      "q": "缓存（Cache）的主要作用是？",
+      "options": [
+        "把常用结果放到更快的存储里，减少重复计算或查询",
+        "永久保存所有数据",
+        "给数据库加密",
+        "增加硬盘容量"
+      ],
+      "answer": 0,
+      "explain": "缓存把常用结果存到更快的地方，下次直接取用，不必重新计算或查询。",
+      "area": "algo",
+      "concept": "cache"
+    },
+    {
+      "id": "q-alg-5",
+      "q": "递归算法必须满足什么条件才不会无限循环？",
+      "options": [
+        "至少循环一万次",
+        "有明确的终止条件（基准情形）",
+        "不能用 if 语句",
+        "只能用于字符串"
+      ],
+      "answer": 1,
+      "explain": "递归函数必须有一个不再调用自己的终止条件，否则会无限递归导致栈溢出。",
+      "area": "algo",
+      "concept": "recursion"
     }
   ]
 }

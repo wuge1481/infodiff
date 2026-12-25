@@ -129,7 +129,8 @@ function mapMedia(m) {
 
 // —— Bangumi 番组计划：中文周表 ——
 async function fetchBangumi() {
-  const r = await fetch('https://api.bgm.tv/v0/calendar', {
+  // v0 没有 /v0/calendar（会 404）；每日放送周表仍为旧版 GET /calendar，返回 {weekday:{id,cn,...}, items:[...]} 数组。
+  const r = await fetch('https://api.bgm.tv/calendar', {
     headers: { 'User-Agent': UA, Accept: 'application/json' },
     signal: timeout(),
   });

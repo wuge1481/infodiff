@@ -119,7 +119,8 @@ async function update(mode,argument) {
       const parent=realpathSync.native(dirname(output));
       if ([home,bundled].some(base=>parent===base || parent.startsWith(base+sep))) throw new Error('请选择独立目录');
       mkdirSync(output);
-      cpSync(site,output,{recursive:true,force:false,errorOnExist:true});
+      // Node 24 的 cpSync 对已由 mkdirSync 创建的目标目录也会触发 errorOnExist，目录本身已由 mkdirSync 排他创建，这里只需保证不覆盖已有文件。
+      cpSync(site,output,{recursive:true,force:false,errorOnExist:false});
       console.log('静态站点已导出',output);
       return;
     }

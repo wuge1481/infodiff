@@ -1,12 +1,12 @@
-// 每周给「AI 学习」板块补充新概念与新题（需模型配置；失败不改动现有数据）。
+// 每周给「计算机通识」板块补充新概念与新题（覆盖 AI 专题与计算机基础；需模型配置；失败不改动现有数据）。
 // 由 GitHub Actions 在抓取后执行；7 天内已更新则跳过。
 import { readFileSync, writeFileSync } from "node:fs";
 import { createGenerator } from "./generation.mjs";
 
 const FILE = "site/data/learn.json";
 const WEEK = 7 * 86400000;
-const MAX_CONCEPTS = 60;
-const MAX_QUIZ = 44;
+const MAX_CONCEPTS = 120;
+const MAX_QUIZ = 80;
 
 async function send(url, { method = "POST", headers = {}, body, timeoutMs = 120000 } = {}) {
   const res = await fetch(url, { method, headers, body, signal: AbortSignal.timeout(timeoutMs), redirect: "error" });
@@ -24,6 +24,10 @@ const updatedAt = Date.parse((data.updatedAt || "") + "T00:00:00Z");
 if (Number.isFinite(updatedAt) && Date.now() - updatedAt < WEEK) { console.log("learn-update: 7 天内已更新，跳过"); process.exit(0); }
 
 const areas = (data.areas || []).map(a => a.id);
+const areaInfo = (data.areas || []).map(a => ({
+  id: a.id, name: a.name, desc: a.desc || "", group: a.group || "",
+  count: (data.concepts || []).filter(c => c.area === a.id).length,
+}));
 const existingTerms = new Set((data.concepts || []).map(c => String(c.term || "").toLowerCase().trim()));
 const conceptIds = new Set((data.concepts || []).map(c => c.id));
 const quizIds = new Set((data.quiz || []).map(q => q.id));
@@ -31,13 +35,13 @@ const roomC = Math.max(0, MAX_CONCEPTS - (data.concepts || []).length);
 const roomQ = Math.max(0, MAX_QUIZ - (data.quiz || []).length);
 if (!roomC && !roomQ) { console.log("learn-update: 题库/概念已达上限，跳过"); process.exit(0); }
 
-const system = "你是 AI 学习课程编辑。根据已有概念，补充 4 个全新的 AI 概念卡（term 不能与已有重复，尽量覆盖不同领域），并补充 4 道全新选择题（紧扣这些概念或常见 AI 知识）。面向想学 AI 的普通人，中文，通俗、准确、不编造。只输出严格 JSON。";
+const system = "你是计算机通识课程编辑（覆盖 AI 专题与计算机基础：网络、安全、硬件、操作系统、编程、算法等）。根据已有概念与各领域覆盖数量（areas[].count），优先从概念较少的领域补充 4 个全新的计算机通识概念卡（term 不能与已有重复，尽量覆盖至少 2 个不同领域），并补充 4 道全新选择题（紧扣这些概念或常见 AI / 计算机通识知识）。面向想学计算机通识的普通人，中文、通俗、准确、不编造。只输出严格 JSON。";
 const user = JSON.stringify({
-  areas,
+  areas: areaInfo,
   existingTerms: [...existingTerms].slice(0, 120),
   output: {
-    concepts: [{ id: "kebab-case 唯一英文 id", term: "中文名（English）", area: "areas 之一", level: 1, oneLiner: "一句话解释", analogy: "生活化类比", detail: "补充说明", why: "为什么重要", example: "例子", related: [] }],
-    quiz: [{ id: "q-唯一id", q: "题干", options: ["A", "B", "C", "D"], answer: 0, explain: "解析", area: "areas 之一", concept: "对应概念 id" }],
+    concepts: [{ id: "kebab-case 唯一英文 id", term: "中文名（English）", area: "areas 之一的 id", level: 1, oneLiner: "一句话解释", analogy: "生活化类比", detail: "补充说明", why: "为什么重要", example: "例子", related: [] }],
+    quiz: [{ id: "q-唯一id", q: "题干", options: ["A", "B", "C", "D"], answer: 0, explain: "解析", area: "areas 之一的 id", concept: "对应概念 id" }],
   },
 });
 let out;

@@ -649,3 +649,6 @@ a.anime-card:hover {transform:translateY(-2px);border-color:var(--blue)}
   .anime-day {padding:8px 8px 10px;border-radius:12px}
 }
 @media (max-width:380px) {.anime-days {grid-template-columns:1fr}}
+/* 计算机通识：领域分组（AI 专题 / 计算机基础） */
+.learn-area-group {margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.learn-group-label {flex:none;margin-right:2px;color:var(--soft);font-size:.75rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
