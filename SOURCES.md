@@ -20,7 +20,7 @@
 - IGN 先读[游戏新闻专栏](https://www.ign.com/rss/articles/feed?tags=games%2Cnews)，再试[游戏专栏订阅](https://feeds.feedburner.com/ign/games-all)。后者经 FeedBurner 分发，可能含新发布的评测。两者均须直达 IGN 文章。聚合备用另标「Google 新闻」。另收录 [GamesIndustry.biz 行业报道](https://www.gamesindustry.biz/feed/news)。
 - [Reddit 授权规则](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy)要求批准，新应用申请目前常返回「Max clients have been reached」。只应为已获批且允许此用途的应用配置 OAuth，采集不使用个人 Cookie。无权访问或原榜不可用时，改用 Google 新闻 `site:reddit.com/r/<社区> when:2d` 收录的 Reddit 帖子（16 个社区轮流出条，标题/时间/链接来自 Google 新闻，不含票数与评论数）；Google 新闻也无结果时才回退 [Hacker News 索引](https://hn.algolia.com/?query=reddit.com&sort=byDate&type=story&searchBy=url)。HN 时间、标题及票数不能用作 Reddit 热度。
 - X（推特）：通过 Google 新闻的 `site:x.com` 索引收录 17 条检索，覆盖 AI 官方/研究者/产品、中文 AI 圈、科技公司、开源、生物医学、化学材料、医药临床、研究论文、航天、芯片硬件、冲突地缘、游戏电竞、财经宏观、中国观察等方向，来源标 X，链接经 Google 新闻跳转到原帖。只覆盖被该索引收录的帖子，不是 X 全量实时时间线。
-- 2026-12-26 新闻信源扩容：新闻订阅从 87 个增至 173 个（14 个子类），新增 Google DeepMind、Google Research、NVIDIA、Microsoft Research、ArXiv、GitHub、Node.js、Go、Rust、Kubernetes、MDN、Vercel、WHO、Science、Cell、SpaceNews、Universe Today、CNBC、WSJ、BBC、Al Jazeera、France 24、NPR、GameSpot、GamesRadar、人民网等原站 RSS 与更多主题检索；每子类选入上限 12→18。6 个 Nature 订阅在云 IP 返回 503 时改用 Google 新闻 `site:nature.com` 同域索引并单独标注。跨来源去重仍按链接与标题进行，独立域名计数规则不变。
+- 2026-12-26 新闻信源扩容：新闻订阅从 87 个增至 173 个（14 个子类），新增 Google DeepMind、Google Research、NVIDIA、Microsoft Research、ArXiv、GitHub、Node.js、Go、Rust、Kubernetes、MDN、Vercel、WHO、Science、Cell、SpaceNews、Universe Today、CNBC、WSJ、BBC、Al Jazeera、France 24、NPR、GameSpot、GamesRadar、人民网等原站 RSS 与更多主题检索；每子类选入上限 12→18。6 个 Nature 订阅曾因 503 临时使用 Google 新闻同域索引。v28 起改用[期刊出版记录](#nature-期刊与选刊范围)。跨来源去重仍按链接与标题进行，独立域名计数规则不变。
 - 热榜：聚合源 tophub.today 对云端 IP 返回 403 时，各平台改用原站公开接口（知乎 api.zhihu.com、抖音、快手、CSDN、贴吧、豆瓣电影、AcFun、懂球帝、36 氪、GitHub Trending、Product Hunt、IT之家 RSS）；部分平台采用公开备用榜单并单独标注（如 Reddit 的 Google 新闻收录 / HN 收录）。
 - [Lemmy.World 科技](https://lemmy.world/c/technology?sort=Hot)按社区 Hot 排序，保留讨论链接和统计。访问原站请遵守[年龄要求和条款](https://legal.lemmy.world/tos/)。[Physics Stack Exchange](https://physics.stackexchange.com/?tab=hot) 与 Stack Overflow 热问展示作者、来源和每项许可，译题如有则保留原题。见[许可说明](https://physics.stackexchange.com/help/licensing)。
 - 简报和榜单用材料编号解析出处。旧版按近似标题附加的关联链接不再作为引用展示或复制。来源类型按链接识别，模型仍可能误选编号，请打开原文核对。
@@ -39,7 +39,7 @@
 | [Nature 化学研究](https://www.nature.com/subjects/chemistry) | Nature Synthesis、Nature Catalysis、Nature Chemical Biology | Crossref |
 
 - [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) 使用出版者登记的 `published-online`，[Europe PMC](https://europepmc.org/RestfulWebService) 使用 `electronicPublicationDate`。读取最近 36 条候选记录，只认完整在线发表日期。题录登记时间、纸刊月份和抓取日不用于推算发表日。按[期刊表](site/nature.js)交叉核对 ISSN 和 DOI 的期刊编号，两个索引分开限速。
-- 看板用 DOI 生成原站文章链接。点「复制 DOI」可在图书馆检索，点「Crossref 题录」可查看公开的 JSON 出版记录。部分原文可能需要订阅或暂时不可达。仅展示书目信息，不转载付费全文。
+- 看板用 DOI 生成原站文章链接。点「复制 DOI」可在图书馆检索，点「Crossref 题录」或「Europe PMC 题录」查看对应索引的公开 JSON 记录。两个索引的收录时间不同，同一篇新稿有可能暂时只出现在其中一个索引。部分原文可能需要订阅或暂时不可达。仅展示书目信息，不转载付费全文。
 - 来源状态的数量是该次响应经过校验、日期过滤和去重后的条数。各索引收录范围和延迟不同，这项数字不能用于比较期刊发文量。
 
 ### 七路新闻源复核
