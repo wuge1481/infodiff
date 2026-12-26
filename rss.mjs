@@ -133,7 +133,8 @@ function readList(text,attempt,now) {
     /^\s*(?:<!doctype html|<html[\s>])/i.test(text)?'返回网页，未取得订阅':'没有近期有效条目';
   return {list,error};
 }
-const reason=e=>/^HTTP \d{3}$/.test(e.message)?e.message:
+const reason=e=>e.deferred&&/^HTTP (429|503)$/.test(e.message)?'Google 新闻暂缓请求（'+e.message+'）':
+  /^HTTP \d{3}$/.test(e.message)?e.message:
   ['TimeoutError','AbortError'].includes(e.name)?'请求超时':e instanceof SyntaxError?'返回内容格式异常':'暂时无法连接';
 
 function channels(feed) {
@@ -215,23 +216,32 @@ export function chooseArticles(results,limit) {
   }
   return items;
 }
-// Google 新闻的所有栏目共享一个请求队列，避免并发突发。遵守 Retry-After，
-// 等待过长时本轮停止向该主机请求。其余原站订阅不受此队列影响。
-export function pacedReader(readText,gapMs,{clock=Date.now,sleep=ms=>new Promise(r=>setTimeout(r,ms))}={}) {
-  let pending=Promise.resolve(), next=0, retries=2;
+// 新闻与社区索引共用一条 Google 新闻队列，其他站点不受影响。
+export function pacedReader(readText,gapMs=3000,{clock=Date.now,sleep=ms=>new Promise(r=>setTimeout(r,ms))}={}) {
+  let pending=Promise.resolve(), next=0, retries=2, consecutive=0, slow=0, status=429;
   const limited=async(url,opts)=>{
     for(let attempt=0;;attempt++) {
       const wait=next-clock();
-      if(wait>30000) throw new Error('HTTP 429');
+      if(wait>30000) throw Object.assign(new Error('HTTP '+status),{deferred:true});
       if(wait>0) await sleep(wait);
-      next=clock()+gapMs;
-      try {return await readText(url,opts)}
-      catch(e) {
-        if(e.message!=='HTTP 429') throw e;
+      next=clock()+gapMs*(slow>0?2:1);
+      try {
+        const text=await readText(url,opts);
+        consecutive=0;
+        if(slow>0) slow--;
+        return text;
+      } catch(e) {
+        if(e.message!=='HTTP 429'&&e.message!=='HTTP 503') throw e;
+        status=Number(e.message.slice(-3));
+        consecutive++;
         const header=e.retryAfter;
         const after=header&&/^\d+$/.test(header)?Number(header)*1000:Date.parse(header)-clock();
-        next=clock()+Math.max(gapMs,Number.isFinite(after)?after:6000);
-        if(attempt||retries<=0) throw e;
+        // 无等待提示时主动降速。连续三次受限，暂停至少一分钟，不逐条空等。
+        if(!Number.isFinite(after)||consecutive>1) slow=5;
+        const cooldown=consecutive>=3?60000:0;
+        const backoff=Number.isFinite(after)?after:6000*consecutive;
+        next=clock()+Math.max(gapMs,backoff,cooldown);
+        if(attempt||status===503||consecutive>1||retries<=0||next-clock()>30000) throw e;
         retries--;
       }
     }
@@ -244,9 +254,28 @@ export function pacedReader(readText,gapMs,{clock=Date.now,sleep=ms=>new Promise
   };
 }
 
-export async function collectNews(categories,{readText,limit,delay=0,log=()=>{},warn=()=>{}}) {
-  const output=[];
-  const reader=delay?pacedReader(readText,2200):readText;
+// 只在同一索引后续已恢复时补取先前受限的查询。总共最多五路，每路补取一次。
+async function recoverSearch(groups,readText,now,log) {
+  const failed=[];
+  let eligible=0;
+  for(const {sub,results} of groups) {
+    for(const [i,feed] of sub.feeds.entries()) {
+      const r=results[i].report;
+      if(r.count&&r.via==='Google 新闻') eligible=failed.length;
+      if(feed.gnews&&!feed.url&&!r.count&&/^HTTP (429|503)$/.test(r.error)) failed.push({feed,results,i});
+    }
+  }
+  for(const {feed,results,i} of failed.slice(0,Math.min(5,eligible))) {
+    const fresh=await readFeed(feed,readText,now);
+    if(!fresh.report.count) break;
+    results[i]=fresh;
+    log('索引恢复后补取 '+feed.name+' '+fresh.report.count+' 条');
+  }
+}
+
+export async function collectNews(categories,{readText,limit,delay=0,log=()=>{},warn=()=>{},sharedReader}) {
+  const reader=sharedReader??(delay?pacedReader(readText):readText);
+  const output=[],groups=[];
   const now=Date.now();
   for(const {id,name,icon,subs} of categories) {
     const dest={id,name,icon,subs:[]};
@@ -259,16 +288,20 @@ export async function collectNews(categories,{readText,limit,delay=0,log=()=>{},
         results.push(...await Promise.all(chunk.map(f=>readFeed(f,reader,now))));
         if(delay) await new Promise(resolve=>setTimeout(resolve,delay));
       }
-      const items=chooseArticles(results,limit);
-      const sources=results.map(({report})=>{
-        const kept=items.filter(it=>it.source===report.name).length;
-        const status=report.count?report.via+' '+report.count+' 条，选入 '+kept+' 条':
-          report.error+(report.backupError?'，备用 '+report.backupError:'');
-        (report.count?log:warn)('新闻 '+report.name+' '+(report.backup?'备用 ':'')+status);
-        return {...report,kept};
-      });
-      dest.subs.push({id:sub.id,name:sub.name,items,sources,stale:!items.length});
+      groups.push({sub,results,dest});
     }
+  }
+  await recoverSearch(groups,reader,now,log);
+  for(const {sub,results,dest} of groups) {
+    const items=chooseArticles(results,limit);
+    const sources=results.map(({report})=>{
+      const kept=items.filter(it=>it.source===report.name).length;
+      const status=report.count?report.via+' '+report.count+' 条，选入 '+kept+' 条':
+        report.error+(report.backupError?'，备用 '+report.backupError:'');
+      (report.count?log:warn)('新闻 '+report.name+' '+(report.backup?'备用 ':'')+status);
+      return {...report,kept};
+    });
+    dest.subs.push({id:sub.id,name:sub.name,items,sources,stale:!items.length});
   }
   return output;
 }

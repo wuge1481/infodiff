@@ -124,18 +124,23 @@ export async function redditBoard({readJSON,readText,clientId,clientSecret,now=D
   if(typeof readText==='function'){
     try{
       const groups=[];
+      let limited=false;
       for(const [i,sub] of redditGnewsSubs.entries()){
         if(i&&gnewsDelayMs>0)await new Promise(r=>setTimeout(r,gnewsDelayMs));
         let xml;
         try{xml=await readText(gnewsUrl({gnews:'site:reddit.com/r/'+sub+' when:2d',hl:'en-US',gl:'US'}));}
-        catch{continue;}
+        catch(e){
+          // 收到限流或服务暂停，保留已取到的社区，不再发起其余社区请求。
+          if(/^HTTP (429|503)$/.test(e.message)||e.deferred){limited=true;break;}
+          continue;
+        }
         const rows=redditGnewsRows(parseRSS(xml),sub,now);
         if(rows.length)groups.push(rows);
       }
       const rows=interleaveReddit(groups);
       if(rows.length)return {rows,extra:{url:'https://news.google.com/search?q=site%3Areddit.com&hl=en-US&gl=US&ceid=US:en',
         description:note+'。以下是 Google 新闻近 3 天收录的 Reddit 帖子（'+groups.length+' 个社区轮流出条；标题、时间与链接来自 Google 新闻，不含票数与评论数），点击标题可查看收录页。'}};
-      note+='（Google 新闻暂无 Reddit 收录，改用 HN 备用视图）';
+      note+=limited?'（Google 新闻暂缓请求，改用 HN 备用视图）':'（Google 新闻暂无 Reddit 收录，改用 HN 备用视图）';
     }catch{note+='（Google 新闻 Reddit 收录本轮失败，改用 HN 备用视图）';}
   }
   const rows=redditMentions(await readJSON(redditIndex),now);

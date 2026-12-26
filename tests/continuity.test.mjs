@@ -44,6 +44,7 @@ function drill(t, mode, expose = false) {
   }
   assert.equal(result.status,0,result.stderr.slice(-1200));
   const read = path => JSON.parse(readFileSync(join(dir,path),'utf8'));
+  assert.equal(read('site/data/news.json').perSubMax,18,'分类上限需随实际抓取写入新闻快照');
   const library = read('site/data/steam.json').myGames;
   if (mode === 'success') assert.ok(library?.error, '同意公开时尝试请求游戏库，模拟离线后提供提示');
   else assert.equal(library, null, '默认不公开个人库，也不沿用上一轮游戏列表');
