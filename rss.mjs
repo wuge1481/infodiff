@@ -1,3 +1,5 @@
+import {channelItems} from './news-channels.mjs';
+
 // 只取订阅中明确返回的条目；不会把订阅导航或登录页面当成新闻。
 export function decodeEntities(s) {
   return String(s).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
@@ -99,49 +101,93 @@ export function geekParkPosts(text,now=Date.now()){
   }
   return posts;
 }
-function readList(xml,url,domain,now,format,publisher) {
+function readList(text,attempt,now) {
+  const {url,domain,format,publisher,dated}=attempt;
+  let rows;
+  if(format==='wallstreet') rows=wallstreet(text);
+  else if(format==='geekpark') rows=geekParkPosts(text,now);
+  else rows=channelItems(format,text,now,title=>clean(decodeEntities(title)))??parseRSS(text,url);
   const seen=new Set();
-  const rows=format==='wallstreet'?wallstreet(xml):format==='geekpark'?geekParkPosts(xml,now):parseRSS(xml,url);
-  return rows.filter(it=>{
+  let newestOld='';
+  const list=rows.filter(it=>{
     if(fromDomain(it.url,'fiercepharma.com')&&/^\/(resource|sponsored|premium)\//i.test(new URL(it.url).pathname)) return false;
     if(it.url===url||seen.has(it.url)) return false;
-    if(publisher&&(!fromDomain(it.url,publisher)||!it.publishedAt||!it.url.startsWith('https://')))return false;
+    if(publisher&&!fromDomain(it.url,publisher))return false;
+    if((publisher||dated)&&(!it.publishedAt||!it.url.startsWith('https://')))return false;
+    if(attempt.paths&&!attempt.paths.some(path=>new URL(it.url).pathname.startsWith(path)))return false;
     if(publisher==='ign.com'&&!new URL(it.url).pathname.startsWith('/articles/'))return false;
-    if(domain&&!fromDomain(it.publisher,domain)&&!fromDomain(it.url,domain)) return false;
+    // 索引的发布方字段仅能证明该索引自己的跳转链接，不能为任意外链背书。
+    if(domain&&!fromDomain(it.url,domain)&&!(fromDomain(it.url,'news.google.com')&&fromDomain(it.publisher,domain))) return false;
     if(it.publishedAt) {
       const age=now-Date.parse(it.publishedAt);
-      if(age>maxAge||age< -86400000) return false;
+      if(age>maxAge) {
+        if(it.publishedAt>newestOld) newestOld=it.publishedAt;
+        return false;
+      }
+      if(age< -86400000 || ((publisher||dated) && age<0)) return false;
     }
     seen.add(it.url);
     return true;
   }).sort((a,b)=>(b.publishedAt||'').localeCompare(a.publishedAt||''));
+  const error=newestOld?'最新有效日期 '+newestOld.slice(0,10)+'，已超过 30 天':
+    /^\s*(?:<!doctype html|<html[\s>])/i.test(text)?'返回网页，未取得订阅':'没有近期有效条目';
+  return {list,error};
 }
 const reason=e=>/^HTTP \d{3}$/.test(e.message)?e.message:
-  ['TimeoutError','AbortError'].includes(e.name)?'请求超时':'暂时无法连接';
+  ['TimeoutError','AbortError'].includes(e.name)?'请求超时':e instanceof SyntaxError?'返回内容格式异常':'暂时无法连接';
+
+function channels(feed) {
+  const api=feed.format==='wallstreet'||feed.format==='geekpark';
+  const first={...feed,url:feed.url||gnewsUrl(feed),via:feed.via||(api?'原站接口':feed.url?'RSS':'Google 新闻'),
+    domain:feed.gnews?.match(/^site:([\w.-]+)(?:\s|$)/)?.[1]};
+  const attempts=[first,...(feed.alternates||[])];
+  if(feed.syndicated&&feed.publisher) attempts.push({url:feed.syndicated,publisher:feed.publisher,via:'发行方 RSS · FeedBurner',syndicated:true});
+  if(feed.mirror) attempts.push({url:feed.mirror,format:feed.format,via:'原站网页'});
+  if(feed.fallback) attempts.push({
+    url:gnewsUrl({...feed,gnews:['site:'+feed.fallback,feed.keywords].filter(Boolean).join(' ')}),
+    domain:feed.fallback,via:'Google 新闻',dated:!!feed.publisher||feed.format==='people-politics'
+  });
+  return attempts;
+}
+
 export async function readFeed(feed,readText,now=Date.now()) {
-  const url=feed.url||gnewsUrl(feed);
-  const report={name:feed.name,url,via:feed.format==='wallstreet'||feed.format==='geekpark'?'原站接口':feed.url?'RSS':'Google 新闻',count:0};
-  const attempts=[{url,domain:feed.gnews?.match(/^site:([\w.-]+)(?:\s|$)/)?.[1]}];
-  if(feed.syndicated&&feed.publisher) attempts.push({url:feed.syndicated,syndicated:true});
-  if(feed.mirror) attempts.push({url:feed.mirror,mirror:true});
-  if(feed.fallback) attempts.push({url:gnewsUrl({...feed,gnews:['site:'+feed.fallback,feed.keywords].filter(Boolean).join(' ')}),domain:feed.fallback});
+  const attempts=channels(feed);
+  const report={name:feed.name,url:attempts[0].home||attempts[0].url,via:attempts[0].via,count:0};
+  const read=async attempt=>readList(await readText(attempt.url,{timeoutMs:10000,encoding:attempt.encoding}),attempt,now);
   for(const [index,attempt] of attempts.entries()) {
     let message;
     try {
-      const xml=await readText(attempt.url,{timeoutMs:10000,encoding:feed.encoding});
-      const list=readList(xml,attempt.url,attempt.domain,now,index&&!attempt.mirror?null:feed.format,attempt.domain?null:feed.publisher);
+      const {list,error}=await read(attempt);
       if(list.length) {
+        // 同一条 WHO 新闻如果已有官方中文稿，优先直链中文。翻译缺席时保留英文最新报道。
+        if(attempt.format==='who') {
+          const zh=attempts.find(a=>a.format==='who-zh');
+          if(zh) {
+            const other=await read(zh).catch(()=>null);
+            const translations=new Map(other?.list.map(row=>[row.url.replace('/zh/news/','/news/'),row]));
+            for(const [i,item] of list.entries()) {
+              const native=translations.get(item.url);
+              if(native) list[i]={...native,publishedAt:item.publishedAt};
+            }
+          }
+        }
         report.count=list.length;
-        if(attempt.syndicated){report.via='发行方 RSS · FeedBurner';report.url=attempt.url}
-        else if(index) {report.via=attempt.mirror?'原站网页':'Google 新闻';report.backup=true;report.url=attempt.url}
-        const items=list.slice(0,12).map(({title,url,summary,publishedAt})=>({
-          title,url,summary,publishedAt,source:feed.name,
-          lang:feed.lang||(/[\u3400-\u9fff]/.test(title)?'zh':'en'),machineTranslated:false,
+        report.via=attempt.via||'RSS';
+        report.url=attempt.home||attempt.url;
+        if(index&&!attempt.syndicated) report.backup=true;
+        if(attempt.name&&attempt.name!==feed.name) {
+          // 跨来源接替须使用实际发布方署名，沿用首选失败信息供状态页与历史链接查询。
+          report.name=attempt.name;
+          report.error=feed.name+' · '+report.error;
+        }
+        const items=list.slice(0,12).map(({title,url,summary,publishedAt,lang})=>({
+          title,url,summary,publishedAt,source:report.name,
+          lang:lang||attempt.lang||feed.lang||(/[\u3400-\u9fff]/.test(title)?'zh':'en'),machineTranslated:false,
           ...(report.via!=='RSS'?{via:report.via}:{})
         }));
         return {report,items};
       }
-      message=/^\s*(?:<!doctype html|<html[\s>])/i.test(xml)?'返回网页，未取得订阅':'没有近期有效条目';
+      message=error;
     } catch(e) {message=reason(e)}
     if(index) report.backupError=message;
     else report.error=message;

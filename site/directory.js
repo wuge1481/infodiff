@@ -1,4 +1,4 @@
-import {esc, icon, matches, prefs} from './ui.js?v=26';
+import {esc, icon, matches, prefs} from './ui.js?v=27';
 
 // 与路由共用栏目名，子栏目也能从这里直达。帮助词只参与本机检索。
 const aliases={

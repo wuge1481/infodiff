@@ -58,6 +58,8 @@ function stamp(iso) {
   });
 }
 function timeAgo(iso) {
+  // 对只给出日期的出版记录不推测具体时刻。
+  if (/^\d{4}-\d\d-\d\d$/.test(iso)) return iso.slice(5).replace('-','/');
   if (!iso || isNaN(Date.parse(iso))) return '';
   const mins = Math.floor((Date.now()-Date.parse(iso))/60000);
   if (mins < 1) return '刚刚';

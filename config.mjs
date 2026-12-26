@@ -46,6 +46,10 @@ export const WEATHER_CODES = {
 // 信源两种写法:
 //   { name, url }                  直接 RSS
 //   { name, gnews: "关键词", hl, gl }  Google 新闻 RSS(稳定、自动聚合)
+// WHO 新闻室的公开列表。只读取标题、文章路径和正式发布时间。
+const whoNews = locale => "https://www.who.int/api/news/newsitems?sf_culture=" + locale
+  + "&$top=25&$orderby=PublicationDateAndTime%20desc&$select=Title,ItemDefaultUrl,PublicationDateAndTime";
+
 export const CATEGORIES = [
   {
     id: "nature", name: "自然学科", icon: "🔬",
@@ -111,7 +115,13 @@ export const CATEGORIES = [
           { name: "Go 博客", url: "https://go.dev/blog/feed.atom" },
           { name: "Rust 博客", url: "https://blog.rust-lang.org/feed.xml" },
           { name: "Kubernetes 博客", url: "https://kubernetes.io/feed.xml" },
-          { name: "MDN 博客", url: "https://developer.mozilla.org/en-US/blog/rss.xml" },
+          { name: "MDN 博客", url: "https://developer.mozilla.org/en-US/blog/rss.xml", publisher: "developer.mozilla.org",
+            alternates: [
+              { name: "MDN 兼容性数据", format: "mdn-releases", via: "GitHub Releases",
+                url: "https://api.github.com/repos/mdn/browser-compat-data/releases?per_page=8", home: "https://github.com/mdn/browser-compat-data/releases" },
+              { name: "MDN 兼容性数据", format: "mdn-npm", via: "npm 正式版本",
+                url: "https://registry.npmjs.org/@mdn%2fbrowser-compat-data", home: "https://www.npmjs.com/package/@mdn/browser-compat-data" }
+            ] },
           { name: "Vercel 更新", url: "https://vercel.com/atom" },
           { name: "谷歌新闻·开源动态", gnews: "开源 OR 编程语言 OR 开发者工具 OR 框架", hl: "zh-CN", gl: "CN" },
         ],
@@ -148,10 +158,20 @@ export const CATEGORIES = [
         feeds: [
           { name: "中新网健康", url: "https://www.chinanews.com.cn/rss/health.xml" },
           { name: "BioPharma Dive", url: "https://www.biopharmadive.com/feeds/news/" },
-          { name: "Nature 药物发现", url: "https://www.nature.com/nrd.rss", fallback: "nature.com", keywords: "drug discovery" },
+          { name: "Nature 药物发现", url: "https://www.nature.com/nrd.rss", publisher: "nature.com",
+            // 仅补同一本期刊，不用整个 Nature 站内的关键词命中冒充这本期刊。
+            alternates: [
+              { format: "nrd-pmc", via: "Europe PMC 同刊索引",
+                url: "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ISSN%3A1474-1776%20SORT_DATE%3Ay&format=json&pageSize=50&resultType=core",
+                home: "https://europepmc.org/search?query=ISSN%3A1474-1776%20SORT_DATE%3Ay" },
+              { format: "nrd-crossref", via: "Crossref 同刊索引",
+                url: "https://api.crossref.org/journals/1474-1784/works?sort=published-online&order=desc&rows=30&select=title,DOI,ISSN,published-online,URL,container-title,type",
+                home: "https://www.nature.com/nrd/articles" }
+            ] },
           { name: "ScienceDaily 健康医学", url: "https://www.sciencedaily.com/rss/health_medicine.xml" },
           { name: "Medical Xpress", url: "https://medicalxpress.com/rss-feed/" },
-          { name: "WHO 新闻", url: "https://www.who.int/rss-feeds/news-english.xml" },
+          { name: "WHO 新闻", format: "who", via: "WHO 新闻室", url: whoNews("en"), home: "https://www.who.int/news",
+            alternates: [{ format: "who-zh", via: "WHO 中文新闻室", url: whoNews("zh"), home: "https://www.who.int/zh/news" }] },
           { name: "丁香园", gnews: "site:dxy.cn" },
           { name: "STAT 健康", url: "https://www.statnews.com/feed/" },
           { name: "STAT 健康科技", url: "https://www.statnews.com/category/health-tech/feed/" },
@@ -217,7 +237,8 @@ export const CATEGORIES = [
           { name: "Defense News", url: "https://www.defensenews.com/arc/outboundfeeds/rss/" },
           { name: "BBC 国际", url: "https://feeds.bbci.co.uk/news/world/rss.xml", fallback: "bbc.com" },
           { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml", fallback: "aljazeera.com" },
-          { name: "France 24", url: "https://www.france24.com/en/rss" },
+          { name: "France 24", url: "https://www.france24.com/en/rss", publisher: "france24.com",
+            fallback: "france24.com", keywords: "when:7d", hl: "en-US", gl: "US" },
           { name: "NPR 世界", url: "https://feeds.npr.org/1004/rss.xml" },
           { name: "The Moscow Times", url: "https://www.themoscowtimes.com/rss/news" },
           { name: "谷歌新闻·军事", gnews: "军事 OR 战争 OR 地缘 OR 国防", hl: "zh-CN", gl: "CN" },
@@ -239,7 +260,13 @@ export const CATEGORIES = [
           { name: "GameSpot", url: "https://www.gamespot.com/feeds/mashup/" },
           { name: "GamesRadar", url: "https://www.gamesradar.com/rss/" },
           { name: "Eurogamer", url: "https://www.eurogamer.net/feed", fallback: "eurogamer.net" },
-          { name: "VG247", url: "https://www.vg247.com/feed", fallback: "vg247.com" },
+          { name: "VG247", url: "https://www.vg247.com/feed", publisher: "vg247.com",
+            alternates: [
+              { name: "AUTOMATON 游戏新闻", url: "https://automaton-media.com/en/feed/", publisher: "automaton-media.com",
+                home: "https://automaton-media.com/en/", paths: ["/en/news/", "/en/interviews/", "/en/features/"] },
+              { name: "VGC 游戏报道", url: "https://www.videogameschronicle.com/feed/",
+                publisher: "videogameschronicle.com", home: "https://www.videogameschronicle.com/" }
+            ] },
           { name: "Rock Paper Shotgun", url: "https://www.rockpapershotgun.com/feed", fallback: "rockpapershotgun.com" },
           { name: "谷歌新闻·电竞", gnews: "电竞 OR 游戏 OR 新游", hl: "zh-CN", gl: "CN" },
           { name: "谷歌新闻·主机游戏", gnews: "任天堂 OR PlayStation OR Xbox OR 主机游戏", hl: "zh-CN", gl: "CN" },
@@ -254,7 +281,8 @@ export const CATEGORIES = [
           { name: "MarketWatch", url: "https://www.marketwatch.com/rss/topstories" },
           { name: "CNBC 头条", url: "https://www.cnbc.com/id/100003114/device/rss/rss.html" },
           { name: "CNBC 市场", url: "https://www.cnbc.com/id/10000664/device/rss/rss.html" },
-          { name: "WSJ 市场", url: "https://feeds.a.dj.com/rss/RSSMarketsMain.xml" },
+          { name: "WSJ 市场", url: "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain", publisher: "wsj.com",
+            fallback: "wsj.com", keywords: "(markets OR stocks OR bonds) when:7d", hl: "en-US", gl: "US" },
           { name: "FT 全球经济", url: "https://www.ft.com/global-economy?format=rss" },
           { name: "第一财经", gnews: "site:yicai.com" },
           { name: "华尔街见闻", format: "wallstreet", mirror: "https://wallstreetcn.com/news/global", url: "https://api-one-wscn.awtmt.com/apiv1/content/information-flow?channel=global&accept=article&limit=10" },
@@ -288,7 +316,8 @@ export const CATEGORIES = [
         feeds: [
           { name: "中新网时政", url: "https://www.chinanews.com.cn/rss/china.xml" },
           { name: "中新网要闻", url: "https://www.chinanews.com.cn/rss/importnews.xml" },
-          { name: "人民网时政", url: "https://www.people.com.cn/rss/politics.xml" },
+          { name: "人民网时政", format: "people-politics", via: "人民网首页", url: "https://www.people.com.cn/",
+            lang: "zh", fallback: "politics.people.com.cn", keywords: "when:7d" },
           { name: "新华网", gnews: "site:news.cn" },
           { name: "联合早报", gnews: "site:zaobao.com.sg" },
           { name: "BBC 中文", url: "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml", lang: "zh" },
