@@ -1,6 +1,7 @@
-import {esc,icon,external,matches} from './ui.js?v=30';
-import {saveFile} from './reader-store.js?v=30';
-import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=30';
+import {esc,icon,external,matches} from './ui.js?v=31';
+import {saveFile} from './reader-store.js?v=31';
+import {trendLink} from './trend-data.js?v=31';
+import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=31';
 
 const views={list:'总榜',watch:'观察名单',compare:'两两对比',method:'评分方法'};
 const shortcuts={fresh:'新上架',usage:'Token 用量',arcPrize:'抽象推理',simpleBench:'常识推理',mathArena:'数学竞赛',terminalBench:'终端任务',eqBench:'情境对话',arenaChinese:'中文对话'};
@@ -68,6 +69,7 @@ function row(r,index,watch) {
         `与 ${r.pairs.size} 个模型有至少两项共同评测。固定这批对手，逐个移除来源重算，名次范围为${spread(r)}。`}</p>
       ${sourceCells(r,index.sources)}
       <div class="ix-bottom"><small>每百万 Token 输入 / 输出估价　${quote(r)}${r.listed?'　·　上架 '+esc(r.listed):''}</small>
+      <a href="${esc(trendLink({a:r.id,mode:watch?'score':'rank',metric:watch?[...r.results.keys()][0]:''}))}">历史走势 ${icon('right',14)}</a>
       ${!watch&&other?`<a href="${esc(pairLink(r,other))}">与其他模型对比 ${icon('right',14)}</a>`:''}</div>
     </div></details>`;
 }
@@ -106,7 +108,7 @@ function compare(index,cfg) {
   const options=ranked.map(r=>[r.id,'#'+r.rank+' '+r.name]);
   return `<section class="ix-duel panel">
     <div class="ix-bottom"><h2>共同评测对比</h2><button type="button" data-copy-pair="${esc(pairLink(left,right))}">${icon('copy',16)} 复制对比链接</button></div>
-    <p class="ix-hint">选两个模型对照原始成绩。分享链接会使用打开时的最新数据。</p>
+    <p class="ix-hint"><a href="${esc(trendLink({a:left.id,b:right.id,mode:'compare'}))}">对照历史走势与价格 ↗</a>　选两个模型对照原始成绩。分享链接会使用打开时的最新数据。</p>
     ${(cfg.left&&cfg.left!==left.id)||(cfg.right&&cfg.right!==right.id)?'<p class="warn">原链接中有型号本期无法配对，已换为下方所示模型。</p>':''}
     <div class="ix-pair"><label>模型 A ${menu('left','模型 A',options,left.id)}</label>
       <label>模型 B ${menu('right','模型 B',options.filter(([k])=>k!==left.id),right.id)}</label></div>

@@ -38,6 +38,14 @@ if (existsSync(join(DATA, "papers.json"))) {
   check(validPapers(read("papers.json")), "论文索引的渠道、日期、题录或数量异常");
 }
 
+// 老备份可能只有当期榜，存在历史文件时逐月校验并核对索引。
+if (readdirSync(DATA).some(f=>/^ai-history(?:-\d{4}-\d\d)?\.json$/.test(f))) {
+  try {
+    const {verifyArchive} = await import("./model-history.mjs");
+    check(verifyArchive(DATA), "模型历史与月度索引不一致");
+  } catch (e) { errors.push("模型历史无效 " + safeError(e)); }
+}
+
 // news
 if (news && Array.isArray(news.categories)) {
   check(news.categories.length >= 2, `新闻大类数量异常: ${news.categories?.length ?? 0}`);

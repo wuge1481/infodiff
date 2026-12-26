@@ -1,5 +1,5 @@
-import {prefs,safeUrl,matches} from './ui.js?v=30';
-import {aligned,keyOf} from './signals.js?v=30';
+import {prefs,safeUrl,matches} from './ui.js?v=31';
+import {aligned,keyOf} from './signals.js?v=31';
 
 export const text=(v,n=160)=>typeof v==='string'?v.trim().slice(0,n):'';
 const items=x=>Array.isArray(x)?x:[];

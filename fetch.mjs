@@ -16,6 +16,7 @@ import { benchBoards } from "./bench-rank.mjs";
 import { fetchTopics, fillJournals, makePapers } from "./papers.mjs";
 import { referenceBoards, referenceKeys } from "./reference-rank.mjs";
 import { AIRANK_VERSION, fetchModelRank, hasRankings, vendorMeta, exactModel } from "./model-rank.mjs";
+import { refreshHistory } from "./model-history.mjs";
 import { fetchSteam } from "./steam.mjs";
 import { assertPublicSite, safeError } from "./public-safety.mjs";
 import { fileURLToPath } from "node:url";
@@ -1736,6 +1737,13 @@ async function main() {
         writeFileSync(join(DATA_DIR, "airank.json"), JSON.stringify(oldAi, null, 2));
       }
     }
+  }
+
+  try {
+    const history = refreshHistory({previous:oldAi, current:readJson("airank.json"), warn});
+    log("AI 模型历史", history.count, "份", history.days, "天，本次新增", history.imported, "份，跳过", history.ignored, "份");
+  } catch (e) {
+    warn("模型历史更新失败，保留已有分卷: " + safeError(e));
   }
 
   log("== Steam 游戏 ==");

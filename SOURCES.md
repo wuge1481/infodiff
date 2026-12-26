@@ -60,6 +60,8 @@
 
 ## 模型和其他信息
 
+[模型历史走势](https://wuge1481.github.io/infodiff/#trends) 由本站 [AI 榜历史提交](https://github.com/wuge1481/infodiff/commits/main/site/data/airank.json) 提取。原始成绩、名次和 OpenRouter 报价使用快照当时的数据。历史回算与固定对手是本站衍生统计。各指标的来源、署名、回算规则与缺测限制见[模型说明](docs/MODELS.md#模型历史走势)。[快照索引](https://wuge1481.github.io/infodiff/data/ai-history.json) 与各月分卷随既有抓取流程更新。
+
 [信息差 AI 总榜与模型实验室](docs/MODELS.md) 列出原榜、计分门槛、发布版本匹配和使用限制。v30 增加 [SimpleBench](https://simple-bench.com/)、[MathArena](https://matharena.ai/)、[Terminal-Bench](https://www.tbench.ai/) 与 [EQ-Bench](https://eqbench.com/) 四张公开成绩表。只读取原站的公开榜单字段，不收录考题和回答。总榜仅以其中的 SimpleBench 作为计分项。导出的分值及归属同样遵循各自数据源的条款。历史备用测评记录标有样本和日期，不与新榜拼接。免费文本报价不保证额度和可用性。本地显存按量化和上下文条件估算。
 
 - [AI 福利](https://wuge1481.github.io/infodiff/#perks)（`perks.mjs` → `site/data/perks.json`）：国内平台的注册赠送、代金券、邀请奖励、学生福利与活动有效期，整理自社区维护的 [FreeLLM-API-KeyHub](https://github.com/guihuashaoxiang/FreeLLM-API-KeyHub)；页面只保留平台官方入口，不保留邀请/推广链接，社区核实日期见各卡片备注。海外免费 API 的社区自动探测状态、免费模型数和探活计数来自 [freellm.net 免费 LLM API 状态目录](https://github.com/open-free-llm-api/awesome-freellm-apis)（`status.json`），模型说明、模型列表与国家/地区来自 [awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis)。任一来源抓取失败时沿用上一次成功的数据，并在页面标注。活动规则、额度与探测结果随时会变，本页只做索引，以官方页面为准；不收集任何个人账号或密钥。

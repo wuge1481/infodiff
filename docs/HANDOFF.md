@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-26 · v31 模型历史走势
+
+基线 main `d60ff0d`，分支 `codex/v31-model-history`。[开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8090406560) 和上线复核见 #4。沿用已有工作流与权限，未改变原榜 schema 6、计分方法、问答 Worker 或后台密钥。
+
+- [历史走势](https://wuge1481.github.io/infodiff/#trends) 可从总榜行、观察名单、两两对比、栏目搜索和运行状态进入。前端用 `site/model-trends.js`、`site/trend-chart.js`、`site/trend-data.js` 和同名样式。版本链接带完整型号、指标、日期、可选同日提交。切换单型号时在 B 菜单选「只看模型 A」。
+- 采集后调用 `model-history.mjs`，与旧备份预览共用 `site/track-record.js`。首次回补 34 份快照，12 月 11 日起有原始成绩，13 日起有可回算名次和价格。旧格式的识别、数据范围和临时目录复算见[模型说明](MODELS.md#模型历史走势)。查看 `site/data/ai-history.json` 与按月分卷。后续必须保留各月文件，不能手工改分。无 Git 时只能承接已有快照，不能再造缺失的原始观测。
+- 运行 `node --test tests/model-history31.test.mjs tests/trends31.test.mjs tests/consensus30.test.mjs`、`node check.mjs`。复核首页缓存版本、最新一期与总榜的一致性、同日多次切换、缺值断线和 CSV。已在本机 Edge、Firefox、WebKit 覆盖窄屏至桌面、版本和日期分享，Edge 演练 v30 升级和断网重开。未测试 iOS 真机。
+
 ## 2026-12-26 · v30 独立总榜、论文库与订阅替换
 
 基线 main `dac44ce`，分支 `codex/v30-index-sources`。[开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8088885171) 与正式抓取结果见 #4。保留现有工作流、问答 Worker、新闻数据格式与榜单 schema 6，未新增密钥要求。每次改前端时同步更新资源版本和 Service Worker 预缓存。以 main 和 #4 最新记录为准。
