@@ -1,4 +1,4 @@
-import {parseRSS, publicLink} from './rss.mjs';
+import {parseRSS, publicLink, gnewsUrl} from './rss.mjs';
 
 export function platformResult(p,rows,limit=15,extra={}) {
   const seen=new Set(),items=[];
@@ -46,6 +46,41 @@ export function redditMentions(data,now=Date.now()) {
   return [...posts.values()].sort((a,b)=>b.points-a.points||b.collected-a.collected)
     .map(({points,collected,...it},i)=>({...it,rank:i+1,publishedAt:new Date(collected).toISOString()}));
 }
+// Reddit 原生 API 未获授权时，用 Google 新闻收录的 Reddit 帖子作真实可点击的替代视图：
+// 按社区逐条查询、轮流出条；标题/链接来自 Google 新闻，不冒称 Reddit 原榜票数。
+export const redditGnewsSubs=[
+  'technology','worldnews','science','artificial','LocalLLaMA','singularity','gaming','pcgaming',
+  'Steam','todayilearned','Futurology','movies','anime','programming','selfhosted','personalfinance'
+];
+const redditGnewsAge=3*86400000;
+export function redditGnewsRows(entries,sub,now=Date.now()){
+  const rows=[];
+  for(const e of entries||[]){
+    const url=publicLink(e?.url);
+    if(!url||!/^https:\/\/news\.google\.com\/rss\/articles\//.test(url)) continue;
+    const title=String(e?.title||'').replace(/\s*[-–—]\s*Reddit\s*$/i,'').replace(/\s+/g,' ').trim();
+    if(!title||/nsfw|porn|gonewild/i.test(title)) continue;
+    const t=Date.parse(e?.publishedAt);
+    if(!Number.isFinite(t)||now-t>redditGnewsAge||t-now>3600000) continue;
+    rows.push({title,url,community:'r/'+sub,publishedAt:new Date(t).toISOString(),hot:''});
+  }
+  return rows;
+}
+export function interleaveReddit(groups){
+  const rows=[],seen=new Set();
+  const width=Math.max(0,...groups.map(g=>g.length));
+  for(let round=0;round<width;round++){
+    for(const g of groups){
+      const r=g[round];
+      if(!r) continue;
+      const key=r.title.toLowerCase();
+      if(seen.has(key)) continue;
+      seen.add(key);rows.push(r);
+      if(rows.length>=60) return rows;
+    }
+  }
+  return rows;
+}
 export function mergeHot(fresh,old) {
   const previous=new Map((old?.platforms||[]).map(p=>[p.id,p]));
   return fresh.map(p=>{
@@ -59,7 +94,7 @@ export function mergeHot(fresh,old) {
 }
 
 // 仅已获授权的应用使用 OAuth。原榜的链接指向讨论，避免把外链或 HN 分数当成 Reddit 口径。
-export async function redditBoard({readJSON,clientId,clientSecret,now=Date.now()}) {
+export async function redditBoard({readJSON,readText,clientId,clientSecret,now=Date.now(),gnewsDelayMs=1500}) {
   const page='https://www.reddit.com/r/technology+worldnews+science/';
   let note='未配置获批的 Reddit API 访问';
   if(clientId && clientSecret){
@@ -85,6 +120,23 @@ export async function redditBoard({readJSON,clientId,clientSecret,now=Date.now()
       if(rows.length)return {rows,extra:{url:page,description:'Reddit 科技、世界新闻与科学社区的 Hot 原榜，保留原始顺序。'}};
       note='原榜没有可显示的讨论';
     }catch{note='本轮未能取得已授权的原榜'}
+  }
+  if(typeof readText==='function'){
+    try{
+      const groups=[];
+      for(const [i,sub] of redditGnewsSubs.entries()){
+        if(i&&gnewsDelayMs>0)await new Promise(r=>setTimeout(r,gnewsDelayMs));
+        let xml;
+        try{xml=await readText(gnewsUrl({gnews:'site:reddit.com/r/'+sub+' when:2d',hl:'en-US',gl:'US'}));}
+        catch{continue;}
+        const rows=redditGnewsRows(parseRSS(xml),sub,now);
+        if(rows.length)groups.push(rows);
+      }
+      const rows=interleaveReddit(groups);
+      if(rows.length)return {rows,extra:{url:'https://news.google.com/search?q=site%3Areddit.com&hl=en-US&gl=US&ceid=US:en',
+        description:note+'。以下是 Google 新闻近 3 天收录的 Reddit 帖子（'+groups.length+' 个社区轮流出条；标题、时间与链接来自 Google 新闻，不含票数与评论数），点击标题可查看收录页。'}};
+      note+='（Google 新闻暂无 Reddit 收录，改用 HN 备用视图）';
+    }catch{note+='（Google 新闻 Reddit 收录本轮失败，改用 HN 备用视图）';}
   }
   const rows=redditMentions(await readJSON(redditIndex),now);
   return {rows,extra:{name:'Reddit 讨论 · HN 收录',alternate:true,

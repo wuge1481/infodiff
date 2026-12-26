@@ -15,26 +15,12 @@
 - [机器之心](https://www.jiqizhixin.com/) 原 RSS 现转到[数据服务页](https://www.jiqizhixin.com/data-service)。保留手动阅读入口，历史稿件维持原署名。中文 AI 栏补入[新智元自己的订阅](https://aiera.com.cn/feed/)，单独署名。
 - [极客公园](https://www.geekpark.net/) 的[原站首页接口](https://mainssl.geekpark.net/api/v2)供新闻与热榜共用，筛选近 30 天公开文章。新闻按日期排序，热榜保留原站首页顺序，不按浏览量重排。
 - IGN 先读[游戏新闻专栏](https://www.ign.com/rss/articles/feed?tags=games%2Cnews)，再试[游戏专栏订阅](https://feeds.feedburner.com/ign/games-all)。后者经 FeedBurner 分发，可能含新发布的评测。两者均须直达 IGN 文章。聚合备用另标「Google 新闻」。另收录 [GamesIndustry.biz 行业报道](https://www.gamesindustry.biz/feed/news)。
-- [Reddit 授权规则](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy)要求批准。只应为已获批且允许此用途的应用配置 OAuth，采集不再使用个人 Cookie。无权访问或原榜不可用时，展示 [Hacker News 索引](https://hn.algolia.com/?query=reddit.com&sort=byDate&type=story&searchBy=url)中的讨论入口。HN 时间、标题及票数不能用作 Reddit 热度。
+- [Reddit 授权规则](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy)要求批准，新应用申请目前常返回「Max clients have been reached」。只应为已获批且允许此用途的应用配置 OAuth，采集不使用个人 Cookie。无权访问或原榜不可用时，改用 Google 新闻 `site:reddit.com/r/<社区> when:2d` 收录的 Reddit 帖子（16 个社区轮流出条，标题/时间/链接来自 Google 新闻，不含票数与评论数）；Google 新闻也无结果时才回退 [Hacker News 索引](https://hn.algolia.com/?query=reddit.com&sort=byDate&type=story&searchBy=url)。HN 时间、标题及票数不能用作 Reddit 热度。
 - X（推特）：通过 Google 新闻的 `site:x.com` 索引收录 17 条检索，覆盖 AI 官方/研究者/产品、中文 AI 圈、科技公司、开源、生物医学、化学材料、医药临床、研究论文、航天、芯片硬件、冲突地缘、游戏电竞、财经宏观、中国观察等方向，来源标 X，链接经 Google 新闻跳转到原帖。只覆盖被该索引收录的帖子，不是 X 全量实时时间线。
 - 2026-12-26 新闻信源扩容：新闻订阅从 87 个增至 173 个（14 个子类），新增 Google DeepMind、Google Research、NVIDIA、Microsoft Research、ArXiv、GitHub、Node.js、Go、Rust、Kubernetes、MDN、Vercel、WHO、Science、Cell、SpaceNews、Universe Today、CNBC、WSJ、BBC、Al Jazeera、France 24、NPR、GameSpot、GamesRadar、人民网等原站 RSS 与更多主题检索；每子类选入上限 12→18。6 个 Nature 订阅在云 IP 返回 503 时改用 Google 新闻 `site:nature.com` 同域索引并单独标注。跨来源去重仍按链接与标题进行，独立域名计数规则不变。
-- 热榜：聚合源 tophub.today 对云端 IP 返回 403 时，各平台改用原站公开接口（知乎 api.zhihu.com、抖音、快手、CSDN、贴吧、豆瓣电影、AcFun、懂球帝、36 氪、GitHub Trending、Product Hunt、IT之家 RSS）；部分平台采用公开备用榜单并单独标注（如 Reddit 的 HN 收录）。
+- 热榜：聚合源 tophub.today 对云端 IP 返回 403 时，各平台改用原站公开接口（知乎 api.zhihu.com、抖音、快手、CSDN、贴吧、豆瓣电影、AcFun、懂球帝、36 氪、GitHub Trending、Product Hunt、IT之家 RSS）；部分平台采用公开备用榜单并单独标注（如 Reddit 的 Google 新闻收录 / HN 收录）。
 - [Lemmy.World 科技](https://lemmy.world/c/technology?sort=Hot)按社区 Hot 排序，保留讨论链接和统计。访问原站请遵守[年龄要求和条款](https://legal.lemmy.world/tos/)。[Physics Stack Exchange](https://physics.stackexchange.com/?tab=hot) 与 Stack Overflow 热问展示作者、来源和每项许可，译题如有则保留原题。见[许可说明](https://physics.stackexchange.com/help/licensing)。
 - 简报和榜单用材料编号解析出处。旧版按近似标题附加的关联链接不再作为引用展示或复制。来源类型按链接识别，模型仍可能误选编号，请打开原文核对。
-
-### 七路新闻源复核
-
-2026-12-26 复核时保留 30 天筛选、同文去重和原始发布日期。浏览器打开[分类新闻](https://wuge1481.github.io/infodiff/#news)后展开「查看状态」，可以搜索原名、现名、域名或错误原因。一个入口改用另一家媒体时，只计入一次，选入的文章由实际发布者署名。旧筛选链接提供跳转提示。以下日期是当次核对结果，服务可能继续调整。
-
-| 入口 | 复核与现在的取法 |
-| --- | --- |
-| Nature 药物发现 | [原订阅](https://www.nature.com/nrd.rss)多次返回 503，保留首选。失败后依次读取 [Europe PMC](https://europepmc.org/search?query=ISSN%3A1474-1776%20SORT_DATE%3Ay) 和 [Crossref](https://api.crossref.org/journals/1474-1784/works?sort=published-online&order=desc&rows=30)。按[期刊资料](https://www.nature.com/nrd/journal-information)核对 ISSN 1474-1776 / 1474-1784，限定本刊 DOI。使用明确的在线日期，原文旁提供题录链接。索引只取标题和出版信息，原文可能要求订阅。 |
-| France 24 | [英文 RSS](https://www.france24.com/en/rss)在不同轮次有 200 和 403。优先直连，失败后用 Google 新闻英文索引，要求有日期且发布方属于 france24.com。 |
-| WHO 新闻 | 旧 RSS 中有 2020 年原稿带 2026 年时间。现读 [WHO 新闻室](https://www.who.int/news)的公开列表，按文章路径匹配[官方中文稿](https://www.who.int/zh/news)，标题、链接使用同一语言。英文列表不可用时可独立使用中文列表。 |
-| WSJ 市场 | 旧订阅最新条目为 2025-01-27。改用[道琼斯现行市场订阅](https://feeds.content.dowjones.io/public/rss/RSSMarketsMain)，仅收录 WSJ 原文。部分原文需订阅。 |
-| 人民网时政 | 旧 RSS 停在 2025-06-05。取[人民网首页](https://www.people.com.cn/)内时政频道带日期的文章链接。只精确到日，部分原文为 HTTP 链接。 |
-| MDN 博客 | [原站](https://developer.mozilla.org/en-US/blog/)和[订阅](https://developer.mozilla.org/en-US/blog/rss.xml)最新为 2026-06-15。无近期文章时改为「MDN 兼容性数据」，依次核对 [GitHub 正式版](https://github.com/mdn/browser-compat-data/releases)和 [npm 包](https://www.npmjs.com/package/@mdn/browser-compat-data)登记的发布时间，排除草稿、预发布与 nightly。 |
-| VG247 | [综合订阅](https://www.vg247.com/feed)和[新闻订阅](https://www.vg247.com/feed/news)最新为 2026-06-02，旧攻略修改时间不算新闻。无近期稿时先用 [AUTOMATON](https://automaton-media.com/en/feed/) 的游戏报道，再试 [VGC](https://www.videogameschronicle.com/feed/)。 |
 
 ## 模型和其他信息
 
