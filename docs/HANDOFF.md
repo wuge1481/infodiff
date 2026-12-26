@@ -10,6 +10,12 @@
 - 继续使用原有来源字段。替代媒体的 `name` 与条目 `source` 一致，首选名称和原因显示在 `error`，切换入口沿用 `backup`。前端展示原渠道状态和「看 N 条」，未选入时不显示虚假跳转。
 - `node --test tests/recovery27.test.mjs` 模拟 HTTP 错误、订阅断更、时间误标、跨域混入和恢复。只显示纸刊月份的记录不能改用抓取日。复测 `node check.mjs`、手机宽度与经典版、旧链接、来源状态搜索和离线重开。原站登录、订阅和访问限制仍由各站决定。
 
+### v27 合并后复核
+
+[协作记录](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8087834720)。`ad17ac9` 的七路修复已随 `478f98b` 后续任务部署。`da48835` 七路均有文章。`b0357bc` 已恢复被覆盖的通识补题、新闻上限和文档，后续调整基于 `b30b66a`。合并时请保留 Reddit 的 16 个社区检索、`fetch.mjs` 的 `updateLearn` 和 `news.json` 的 `perSubMax`，避免整份替换旧文件。
+
+`fetch.mjs` 的 `readChannel` 供分类新闻与 Reddit 共用，遇到限流会降速。后续成功才会补取，恢复的稿件依旧参与同一次去重、选稿和计数。Solidot 使用同站首页填补 RSS 超时。测试见 `tests/recovery27.test.mjs` 与 `tests/continuity.test.mjs`。
+
 ## 2026-12-26 · v26 新栏目复核
 
 基于 `main` 的 `2bad109`，工作分支 `codex/v26-review`。接续 v23 AI 福利、v24 新番与 v25 计算机通识。发布提交、自动抓取和部署复核见 [#4](https://github.com/wuge1481/infodiff/issues/4)。不改独立问答 Worker，不向付费问答发送测试问题。

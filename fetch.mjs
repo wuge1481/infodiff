@@ -5,7 +5,7 @@
 // 零依赖, 仅用 Node 原生 fetch (Node >= 18)
 // ============================================================
 import { beijingDate, boardDateAt, precedingDay, belongsTo, selectSnapshot } from "./archive.mjs";
-import {collectNews, decodeEntities, geekParkApi, geekParkPosts, parseRSS} from "./rss.mjs";
+import {collectNews, pacedReader, decodeEntities, geekParkApi, geekParkPosts, parseRSS} from "./rss.mjs";
 import {platformResult, redditBoard, trendRows, mergeHot} from "./hot-sources.mjs";
 import {communityItems, communityPlatforms} from "./community-rank.mjs";
 import {cnItems, cnPlatforms} from "./cn-rank.mjs";
@@ -240,6 +240,9 @@ function readFeedText(url,options) {
   return geekParkResponse??=fetchText(url,options).catch(err=>{geekParkResponse=null;throw err});
 }
 
+// 同一轮的新闻、备用索引和社区检索共享 Google 新闻的请求间隔与退避时间。
+const readChannel = pacedReader(readFeedText);
+
 // ---------------- 热搜 ----------------
 let tophubFailures = 0;
 async function fetchHotPlatform(p) {
@@ -455,7 +458,7 @@ async function fetchHotPlatform(p) {
           {url:'https://www.geekpark.net/',description:'极客公园首页 · 原站顺序，附文章浏览量。'});
       }
       case "reddit": {
-        const {rows,extra}=await redditBoard({readJSON:fetchJSON,readText:fetchText,clientId:process.env.REDDIT_CLIENT_ID,clientSecret:process.env.REDDIT_CLIENT_SECRET});
+        const {rows,extra}=await redditBoard({readJSON:fetchJSON,readText:readChannel,gnewsDelayMs:0,clientId:process.env.REDDIT_CLIENT_ID,clientSecret:process.env.REDDIT_CLIENT_SECRET});
         return mk(rows,extra);
       }
       case "hn": {
@@ -625,7 +628,7 @@ async function polishTitles(categories, platforms) {
 
 // ---------------- 新闻抓取 ----------------
 function fetchNews() {
-  return collectNews(CATEGORIES,{readText:readFeedText,limit:OPTIONS.perSubMax,delay:OPTIONS.requestDelayMs,log,warn});
+  return collectNews(CATEGORIES,{sharedReader:readChannel,limit:OPTIONS.perSubMax,delay:OPTIONS.requestDelayMs,log,warn});
 }
 
 // ---------------- 合并旧数据(容错回退) ----------------

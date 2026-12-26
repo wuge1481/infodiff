@@ -12,6 +12,9 @@
 
 ## 新闻和讨论的获取方式
 
+- [Solidot 订阅](https://www.solidot.org/index.rss)不可用时核对[同站首页](https://www.solidot.org/)中的文章编号与北京时间，忽略超期的置顶稿，保留原站署名。
+- 分类新闻和 Reddit 社区的 Google 新闻检索共用请求队列。正常间隔至少 3 秒，遇 429 或 503 时遵守 `Retry-After`，连续受限会暂停请求。只有后续检索重新取得内容，才会从先前受限的查询中补取至多 5 路。持续受限时如实显示原因，其他站点仍可更新。
+
 - [机器之心](https://www.jiqizhixin.com/) 原 RSS 现转到[数据服务页](https://www.jiqizhixin.com/data-service)。保留手动阅读入口，历史稿件维持原署名。中文 AI 栏补入[新智元自己的订阅](https://aiera.com.cn/feed/)，单独署名。
 - [极客公园](https://www.geekpark.net/) 的[原站首页接口](https://mainssl.geekpark.net/api/v2)供新闻与热榜共用，筛选近 30 天公开文章。新闻按日期排序，热榜保留原站首页顺序，不按浏览量重排。
 - IGN 先读[游戏新闻专栏](https://www.ign.com/rss/articles/feed?tags=games%2Cnews)，再试[游戏专栏订阅](https://feeds.feedburner.com/ign/games-all)。后者经 FeedBurner 分发，可能含新发布的评测。两者均须直达 IGN 文章。聚合备用另标「Google 新闻」。另收录 [GamesIndustry.biz 行业报道](https://www.gamesindustry.biz/feed/news)。

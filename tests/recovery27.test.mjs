@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CATEGORIES} from '../config.mjs';
-import {readFeed,collectNews} from '../rss.mjs';
+import {redditBoard} from '../hot-sources.mjs';
+import {readFeed,collectNews,pacedReader} from '../rss.mjs';
 import {renderNews} from '../site/feeds.js';
 import {timeAgo} from '../site/ui.js';
 
@@ -198,4 +199,104 @@ test('完整分类统计与状态搜索入口展示真实署名，保留旧分�
   assert.doesNotMatch(legacy,/class="news-item/);
   sub.sources[0].error='<img src=x onerror=bad()>';
   assert.doesNotMatch(renderNews(data,state,()=>'-'),/<img src=x/);
+});
+
+test('Solidot 超时后从同站首页核对报道链接与北京时间，过滤栏目、置顶旧文及伪日期',async()=>{
+  const f=feed('Solidot');
+  const block=(id,time='2026年12月26日 00时09分',host='')=>
+    '<div class="block_m"><h2><span><a href="//science.solidot.org">科学</a>:</span> <a href="'+host+'/story?sid='+id+'">数据 &amp; 资料</a></h2>'+
+    '<div class="talk_time">发表于'+time+'</div><div class="p_content">正文</div></div>';
+  const html=block(1,'2026年06月08日 17时18分')+block(2)+block(2)+block(3,'2026年12月26日 24时09分')+
+    block(4,'2026年12月27日 00时09分')+block(5,undefined,'https://wrong.example')+
+    '<template>'+block(6)+'</template>'+block(7,'2026年12月31日 09时60分')+
+    block(8,'2026年12月26日 14时02分')+block(9,'时间未知')+block('41&target=other');
+  const r=await readFeed(f,async url=>{
+    if(url===f.url)throw Object.assign(new Error(),{name:'TimeoutError'});
+    assert.equal(url,'https://www.solidot.org/');return html;
+  },now);
+  assert.equal(r.report.count,1);
+  assert.equal(r.report.via,'Solidot 首页');
+  assert.equal(r.report.error,'请求超时');
+  assert.equal(r.items[0].title,'数据 & 资料');
+  assert.equal(r.items[0].url,'https://www.solidot.org/story?sid=2');
+  assert.equal(r.items[0].publishedAt,'2026-12-25T16:09:00.000Z');
+});
+
+test('共享队列在 429 后放慢，503 的等待时限也覆盖后续社区查询，其他域名不阻塞',async()=>{
+  let tick=0;
+  const calls=[];
+  const search='https://news.google.com/rss/search?q=';
+  const read=pacedReader(async u=>{
+    if(!u.startsWith(search))return '原站';
+    calls.push(tick);
+    if(calls.length===1) throw Error('HTTP 429');
+    if(calls.length===3) throw Object.assign(Error('HTTP 503'),{retryAfter:'180'});
+    return 'RSS';
+  },3000,{clock:()=>tick,sleep:async ms=>{tick+=ms}});
+  assert.equal(await read(search+'first'),'RSS');
+  await assert.rejects(read(search+'second'),/HTTP 503/);
+  const board=await redditBoard({now,gnewsDelayMs:0,readText:read,readJSON:async()=>({hits:[]})});
+  assert.equal(board.extra.alternate,true);
+  assert.match(board.extra.description,/暂缓请求/);
+  assert.equal(await read('https://www.solidot.org/index.rss'),'原站');
+  assert.deepEqual(calls,[0,6000,12000]);
+  tick+=180000;
+  assert.equal(await read(search+'third'),'RSS');
+});
+
+test('持续 503 时跳过后续索引，明确标注实际错误和等待状态',async()=>{
+  let tick=0,calls=0;
+  const read=pacedReader(async()=>{calls++;throw Error('HTTP 503')},3000,
+    {clock:()=>tick,sleep:async ms=>{tick+=ms}});
+  const feeds=['a','b','c','d','e'].map(name=>({name,gnews:name}));
+  const out=await collectNews([{subs:[{feeds}]}],{readText:read,limit:10});
+  assert.equal(calls,3);
+  assert.equal(out[0].subs[0].sources[2].error,'HTTP 503');
+  assert.match(out[0].subs[0].sources[3].error,/暂缓请求.*503/);
+  assert.equal(out[0].subs[0].stale,true);
+});
+
+test('索引恢复后仅补取先前受限的检索，先恢复再去重选稿，其他订阅只读取一次',async()=>{
+  const calls=[];
+  const feeds=[{name:'一',gnews:'a'},{name:'二',url:'https://example.org/b'},{name:'三',gnews:'c'}];
+  const out=await collectNews([{subs:[{feeds:feeds.slice(0,2)},{feeds:feeds.slice(2)}]}],{
+    limit:4,sharedReader:async url=>{
+      const key=new URL(url).searchParams.get('q')||'b';
+      calls.push(key);
+      if(calls.length===1)throw Error('HTTP 429');
+      return article(key,'https://example.org/story/'+key,new Date().toISOString());
+    }
+  });
+  assert.deepEqual(calls,['a','b','c','a']);
+  const [a,b]=out[0].subs;
+  assert.equal(a.items.length,2);
+  assert.equal(a.sources[0].kept,1);
+  assert.equal(a.sources[0].error,undefined);
+  assert.equal(b.items.length,1);
+});
+
+test('没有成功的后续索引不再访问，补取也有总量限制，连续受限及时止步',async()=>{
+  const feeds=Array.from({length:8},(_,i)=>({name:'来源'+i,gnews:String(i)}));
+  for(const mode of ['none','recovered','limited']){
+    let requests=0;
+    const out=await collectNews([{subs:[{feeds}]}],{limit:20,readText:async url=>{
+      const id=new URL(url).searchParams.get('q');
+      requests++;
+      if(requests<8||mode==='none'||(mode==='limited'&&requests>8)) throw Error('HTTP 429');
+      return article(id,'https://example.org/item/'+id,new Date().toISOString());
+    }});
+    assert.equal(requests,mode==='none'?8:mode==='limited'?9:13);
+    assert.equal(out[0].subs[0].items.length,mode==='none'?0:mode==='limited'?1:6);
+  }
+});
+
+test('Reddit 社区检索遇到限流保留先前结果，不继续轮询其余社区',async()=>{
+  let calls=0;
+  const board=await redditBoard({now,gnewsDelayMs:0,readJSON:unavailable,readText:async()=>{
+    if(++calls>1)throw Error('HTTP 429');
+    return article('示例 - Reddit','https://news.google.com/rss/articles/id',date);
+  }});
+  assert.equal(calls,2);
+  assert.equal(board.rows.length,1);
+  assert.equal(board.rows[0].community,'r/technology');
 });

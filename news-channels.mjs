@@ -47,8 +47,28 @@ function who(payload,zh,now) {
   return items;
 }
 
+const visibleMarkup=text=>text.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+
+function solidot(text,now) {
+  const items=[];
+  for (const card of visibleMarkup(text).split(/<div\s+class=["']block_m["']\s*>/i).slice(1)) {
+    const head=card.split(/<div\s+class=["']p_content["']/i,1)[0];
+    const heading=head.match(/<h2>([\s\S]*?)<\/h2>/i)?.[1];
+    const link=heading?.match(/<a\s+href=["']\/story\?sid=([1-9]\d{0,10})["']\s*>([^<]+)<\/a>\s*$/i);
+    const time=head.match(/发表于\s*(\d{4})年(\d\d)月(\d\d)日\s+(\d\d)时(\d\d)分/);
+    if (!link || !time) continue;
+    const [,year,month,day,hour,minute]=time;
+    const date=year+'-'+month+'-'+day;
+    if (!calendarDay(date) || Number(hour)>23 || Number(minute)>59) continue;
+    const at=Date.parse(date+'T'+hour+':'+minute+':00+08:00');
+    if (at>now) continue;
+    items.push({title:link[2],url:'https://www.solidot.org/story?sid='+link[1],publishedAt:new Date(at).toISOString()});
+  }
+  return items;
+}
+
 function people(text) {
-  const html=text.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+  const html=visibleMarkup(text);
   const items=[];
   // 保留 HTTPS 首页实际给出的时政原文地址，仅接受该频道的日期型文章路径。
   for (const [,attrs,body] of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)) {
@@ -85,6 +105,7 @@ export function channelItems(format,text,now,cleanTitle) {
   let records;
   switch (format) {
     case 'mdn-releases': case 'mdn-npm': records=mdnReleases(JSON.parse(text),format==='mdn-npm',now);break;
+    case 'solidot': records=solidot(text,now);break;
     case 'people-politics': records=people(text);break;
     case 'who': case 'who-zh': records=who(JSON.parse(text),format==='who-zh',now);break;
     case 'nrd-pmc': case 'nrd-crossref': records=journal(JSON.parse(text),format==='nrd-crossref');break;
