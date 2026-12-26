@@ -1,5 +1,5 @@
-import {esc} from './ui.js?v=31';
-import {format,byDays} from './trend-data.js?v=31';
+import {esc} from './ui.js?v=32';
+import {format,byDays} from './trend-data.js?v=32';
 
 const finite=Number.isFinite;
 const short=date=>date.slice(5).replace('-','/');
@@ -10,7 +10,7 @@ function axis(values,mode) {
   let min=Math.min(...values),max=Math.max(...values);
   if(min===max) {
     const gap=rank?2:Math.abs(min)*.08||1;
-    min=Math.max(rank?1:0,min-gap);
+    min=rank?Math.max(1,min-gap):min<0?min-gap:Math.max(0,min-gap);
     max+=gap;
   }
   const raw=(max-min)/4,scale=10**Math.floor(Math.log10(raw));
@@ -26,11 +26,11 @@ function xAt(dates,day) {
   const start=Date.parse(dates[0]),span=Date.parse(dates.at(-1))-start;
   return span?(Date.parse(day)-start)/span:.5;
 }
-function segments(series) {
+function segments(series,periodic=false) {
   const parts=[];
   let path=[],previous;
   for(const point of series) {
-    if(!finite(point.value)||previous&&byDays(previous,1)!==point.date) {
+    if(!finite(point.value)||previous&&(periodic?byDays(previous,45)<point.date:byDays(previous,1)!==point.date)) {
       if(path.length)parts.push(path);
       path=[];
     }
@@ -48,14 +48,14 @@ function pointTitle(view,i) {
 function cursor(view,i) {
   const {dates,cfg,lines,choice,days,values}=view;
   const vs=values(days[i]),x=xAt(dates,dates[i]);
-  return `<div class="tr-cursor" style="left:${pct(x)}%"><span style="transform:translateX(${-pct(x)}%)">${short(dates[i])}</span></div>
+  return `<div class="tr-cursor" style="left:${pct(x)}%"><span style="transform:translateX(${-pct(x)}%)">${view.periodic?dates[i].slice(2).replaceAll('-','/'):short(dates[i])}</span></div>
     <div class="tr-tip" style="left:${pct(x)}%;transform:translateX(${-pct(x)}%)">${lines.map((l,j)=>
       `<b class="tr-${j}">${j?'B':'A'}　${format(cfg.mode,cfg.metric,vs[j],choice.unit)}</b>`).join('')}</div>`;
 }
 function plot(view) {
   const {cfg,lines,choice,dates,point,shifts}=view;
   const values=lines.flatMap(l=>l.hits.map(d=>d.value));
-  if(!values.length)return `<div class="tr-zero" role="status">${view.cohort?
+  if(!values.length)return `<div class="tr-zero" role="status">${view.periodic?'本时段没有这两项记录。可切换到全部年份，或选择当期收录的型号。':view.cohort?
     '这段时间没有足够的共同成绩来固定对手。可缩短范围或查看信息差总榜。':
     '选定模型在这个时段没有这项日终记录。可换指标或查阅当天的其他快照。'}</div>`;
   const {y,ticks}=axis(values,cfg.mode),x=day=>xAt(dates,day);
@@ -76,7 +76,7 @@ function plot(view) {
       marks.push(`<span class="tr-mark" style="left:${pct(loc)}%" title="${esc(shifts[i])}"></span>`);
   }
   const dots=[];
-  const linesSVG=lines.map(({series,i})=>segments(series).map(part=>{
+  const linesSVG=lines.map(({series,i})=>segments(series,view.periodic).map(part=>{
     const points=part.map(p=>{
       const px=x(p.date),py=y(p.value);
       if(series.length<=60||part.length===1||p===part[0]||p===part.at(-1))
@@ -87,7 +87,7 @@ function plot(view) {
     const fill=!i?`<polygon points="${pct(x(part[0].date))*10},300 ${points} ${pct(x(part.at(-1).date))*10},300" fill="url(#tr-wash)" />`:'';
     return `${fill}<polyline points="${points}" vector-effect="non-scaling-stroke" fill="none" class="tr-${i}"/>`;
   }).join('')).join('');
-  return `<div class="tr-graph" style="--y-space:${axisWidth}ch" role="slider" tabindex="0" aria-label="${esc(choice.name)}，${vertical}，左右方向键按日查看"
+  return `<div class="tr-graph" style="--y-space:${axisWidth}ch" role="slider" tabindex="0" aria-label="${esc(choice.name)}，${vertical}，左右方向键按${view.periodic?'期':'日'}查看"
       aria-valuemin="1" aria-valuemax="${dates.length}" aria-valuenow="${point+1}" aria-valuetext="${esc(pointTitle(view,point))}" data-tr-graph>
     <div class="tr-field" aria-hidden="true">${guides}${labels.join('')}${marks.join('')}
       <svg viewBox="0 0 1000 300" preserveAspectRatio="none">

@@ -1,15 +1,18 @@
-import {esc,external,icon,matches} from './ui.js?v=31';
-import {saveFile} from './reader-store.js?v=31';
-import {ballots} from './consensus.js?v=31';
-import {modes,periods,trendLink,buildTrend,format,variation,compareRows,changeEvents,trendCSV,labelTime,sourceURL} from './trend-data.js?v=31';
-import {plot,cursor,pointTitle,xAt} from './trend-chart.js?v=31';
+import {esc,external,icon,matches} from './ui.js?v=32';
+import {saveFile} from './reader-store.js?v=32';
+import {ballots} from './consensus.js?v=32';
+import {modes,periods,trendLink,buildTrend,format,variation,compareRows,changeEvents,trendCSV,labelTime,sourceURL} from './trend-data.js?v=32';
+import {plot,cursor,pointTitle,xAt} from './trend-chart.js?v=32';
+
+import {archiveLink,archiveCSV,periods as archivePeriods,buildArchive} from './history-archive.js?v=32';
+import {historyTabs,archiveHead,yearMenu,chartCaption,archiveTip,archivePoint,archiveFacts,archiveTable,archiveNotes} from './history-panel.js?v=32';
 
 const finite=Number.isFinite;
 const short=d=>d.slice(5).replace('-','/');
 const select=(field,label,options,value,cls='')=>`<select class="${cls}" aria-label="${esc(label)}" data-tr-field="${field}">${options.map(([k,name])=>
   `<option value="${esc(k)}"${k===value?' selected':''}>${esc(name)}</option>`).join('')}</select>`;
 const val=(view,v)=>format(view.cfg.mode,view.cfg.metric,v,view.choice?.unit);
-const actions=(attr,options,current)=>`<div class="tr-${attr}">${Object.entries(options).map(([key,title])=>
+const actions=(attr,options,current)=>`<div class="tr-${attr==='metric'?'mode':attr}">${Object.entries(options).map(([key,title])=>
   `<button type="button" data-tr-${attr}="${key}" aria-pressed="${key===current}">${esc(title)}</button>`).join('')}</div>`;
 const signature=i=>`<span class="tr-token tr-${i}">${i?'B':'A'}</span>`;
 function overview(v) {
@@ -48,17 +51,18 @@ function selectModels(v,query) {
   });
   return `<div class="tr-models">${menus[0]}${menus[1]?`<button type="button" data-tr-action="swap" ${cfg.b==='solo'?'disabled':''} aria-label="交换模型" title="交换 A 和 B">
       <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg></button>${menus[1]}`:''}
-    ${pairs.length?select('pair','新旧版本组合',[['','自选型号'],...pairs.map(([name],i)=>[String(i),'版本组合 · '+name])],paired<0?'':String(paired),'tr-pair'):''}
+    ${pairs.length?select('pair','新旧版本组合',[['','自选型号'],...pairs.map(([name],i)=>[String(i),v.periodic?name:'版本组合 · '+name])],paired<0?'':String(paired),'tr-pair'):''}
     </div>${query?`<div class="tr-notice">模型菜单已按「${esc(query)}」筛选，匹配 ${found.length} 个。保留已选型号。<button type="button" data-clear>清除筛选</button></div>`:''}`;
 }
 function summaries(v) {
   const {cfg,choice,lines}=v;
   return `<div class="tr-sums${lines.length===1?' tr-solo':''}">${lines.map(({i,name,hits,start,end})=>{
     const change=variation(cfg.mode,cfg.metric,start,end,choice.unit);
+    const label=v.periodic?d=>d.slice(2).replaceAll('-','/'):short;
     return `<div class="tr-sum tr-${i}"><div>${signature(i)}<b>${esc(name)}</b></div>
       <div class="tr-change">${start?`<strong>${hits.length>1?`<small>${val(v,start.value)} → </small>`:''}${val(v,end.value)}</strong>`:''}
-      <span ${change.good==null?'':`class="${change.good?'tr-better':'tr-worse'}"`}>${esc(change.text)}</span></div>
-      <small>${start?(hits.length>1?`${short(start.date)} — ${short(end.date)} · `:short(start.date)+' · ')+hits.length+' 天有记录':'可换一个指标查看'}</small>
+      <span ${change.good==null?'':`class="${change.good?'tr-better':'tr-worse'}"`}>${esc(v.periodic&&hits.length===1?'仅 1 期':change.text)}</span></div>
+      <small>${start?(hits.length>1?`${label(start.date)} — ${label(end.date)} · `:label(start.date)+' · ')+hits.length+(v.periodic?' 期':' 天有记录'):'可换一个指标查看'}</small>
     </div>`;
   }).join('')}</div>`;
 }
@@ -184,15 +188,40 @@ function methodology() {
     <p>Data from BenchLM.ai · CC BY-NC 4.0　/　Vals AI · CC BY 4.0　${external('https://github.com/wuge1481/infodiff/blob/main/docs/MODELS.md','完整方法与限制 ↗')}</p></details>`;
 }
 const rendered=new WeakMap();
+function renderYears(data,state) {
+  const v=buildArchive(data,state.long);
+  const cfg=v?.cfg||state.long;
+  const head=`<div class="tr ha">${historyTabs(true)}${archiveHead(data,v&&!v.empty)}`;
+  rendered.set(state,v||{cfg,periodic:true,empty:true});
+  if(!v)return `${head}<div class="panel empty"><p>${esc(data.error)}</p>
+    <button type="button" class="more" data-retry>重新加载</button>　<a href="#trends">查看本站快照</a></div></div>`;
+  const tabs=`<div class="tr-tabs">${actions(cfg.mode==='price'?'metric':'mode',v.modes,cfg.mode==='price'?cfg.metric:cfg.mode)}
+    <div class="ha-dates">${yearMenu(v)}${actions('range',archivePeriods,cfg.range)}</div></div>${dateRange(v)}`;
+  if(v.empty)return `${head}${tabs}<div class="panel empty">这段时间没有发布记录。
+    <button type="button" class="more" data-tr-range="all">查看全部年份</button></div></div>`;
+  v.query=state.query;
+  const notice=[data.requested!==v.meta.id?'指定分榜不存在，已打开文本原榜。':'',
+    v.changed?'原选型号在此范围没有记录，已切换为下方所示组合。':'',
+    cfg.on&&!v.dates.includes(cfg.on)?'该日没有发布记录，已定位到有记录的日期。':'',
+    cfg.mode==='price'&&v.lines.some(l=>!l.hits.length&&v.events.has(l.id))?'有路由仅在变价表中出现，请展开下方调价记录。':''].filter(Boolean);
+  return `${head}${tabs}${notice.length?`<div class="tr-notice" role="status">${notice.join(' ')}</div>`:''}
+    <div class="tr-stage panel">${selectModels(v,state.query)}
+    <div class="tr-body"><div class="tr-visual"><section class="tr-plot">
+      ${chartCaption(v)}${summaries(v)}${plot(v)}${archiveTip(v)}
+      </section></div><aside><div data-tr-daily>${archivePoint(v)}</div></aside></div>
+    </div>${archiveNotes(v)}</div>`;
+}
+
 function renderTrends(data,state) {
+  if(state.long)return renderYears(data,state);
   const v=buildTrend(data,state.trends);
-  if(!v)return '<div class="panel empty">这个时段暂无可用快照。<a href="#trends">查看近期</a>　<a href="#airank">返回总榜</a></div>';
+  if(!v)return historyTabs()+'<div class="panel empty">这个时段暂无可用快照。<a href="#trends">查看近期</a>　<a href="#airank">返回总榜</a></div>';
   rendered.set(state,v);
   const {cfg,window}=v;
   const notice=[data.partial?'未读取到历史文件，仅展示当前一期。':data.missing.length?'部分月份未载入或尚未同步，当前结果不完整。':'',
     v.changed?'原选型号在该时段没有记录，已换为下方所示型号。':'',v.unavailable?'该指标在当前组合中不可用，已切换指标。':'',
     window.end<window.last?`视图截至 ${window.end}。<button type="button" data-tr-action="latest">回到最新</button>`:''].filter(Boolean);
-  return `<div class="tr tr-view-${cfg.mode}">${overview(v)}
+  return `<div class="tr tr-view-${cfg.mode}">${historyTabs(cfg.mode==='price'?archiveLink({track:'prices',a:cfg.a,b:cfg.b,metric:cfg.metric}):false)}${overview(v)}
     ${notice.length?`<div class="tr-notice" role="status">${notice.join(' ')}</div>`:''}
     <div class="tr-tabs">${actions('mode',modes,cfg.mode)}${actions('range',periods,cfg.range)}</div>
     ${dateRange(v)}<div class="tr-stage panel">
@@ -208,22 +237,30 @@ function renderTrends(data,state) {
 function initTrends({main,state,render,show,notify}) {
   const current=()=>state.view==='trends'&&main.querySelector('.tr')&&rendered.get(state);
   const focus=selector=>selector&&main.querySelector(selector)?.focus({preventScroll:true});
-  const setURL=cfg=>history.replaceState(null,'',trendLink(cfg));
+  const setURL=cfg=>history.replaceState(null,'',cfg.track?archiveLink(cfg):trendLink(cfg));
   async function set(patch,selector,reload=false) {
     const v=current();
-    state.trends={...v.cfg,...patch};
-    setURL(state.trends);
-    if(reload)await show();else render();
+    const cfg={...v.cfg,...patch};
+    if(v.periodic)state.long=cfg;else state.trends=cfg;
+    setURL(cfg);
+    const needsData=v.periodic?patch.track&&patch.track!==v.cfg.track:reload;
+    if(needsData)await show();else render();
     if(current())focus(selector);
+  }
+  function switchTrack(v,track) {
+    if(v.cfg.track===track&&!v.empty)return;
+    const range=['6m','1y','all'].includes(v.cfg.range)?v.cfg.range:'1y';
+    const arena=v.meta?.source==='arena'&&v.data.catalog.tracks.find(m=>m.id===track)?.source==='arena';
+    set({track,range,mode:arena?v.cfg.mode:'rank',metric:'input',a:arena?v.cfg.a:'',b:arena?v.cfg.b:'',on:'',to:'',from:''},'[data-tr-field="track"]');
   }
   function inspect(index,persist,rev='') {
     const v=current();
     if(!v||index<0||index>=v.days.length)return;
-    const date=v.dates[index],s=v.groups.get(date).find(x=>rev&&(x.sha===rev||x.digest===rev))||v.days[index];
+    const date=v.dates[index],s=v.periodic?v.days[index]:v.groups.get(date).find(x=>rev&&(x.sha===rev||x.digest===rev))||v.days[index];
     if(persist) {
       v.cfg.on=date;
       v.cfg.rev=rev;
-      state.trends={...v.cfg};
+      if(v.periodic)state.long={...v.cfg};else state.trends={...v.cfg};
       setURL(v.cfg);
     }
     if(s===v.focus)return;
@@ -241,10 +278,22 @@ function initTrends({main,state,render,show,notify}) {
       graph.setAttribute('aria-valuenow',String(index+1));
       graph.setAttribute('aria-valuetext',pointTitle(v,index));
     }
-    main.querySelector('[data-tr-daily]').innerHTML=datePanel(v);
+    const panel=main.querySelector('[data-tr-daily]');
+    if(!v.periodic)panel.innerHTML=datePanel(v);
+    else {
+      // 拖动曲线时复用日期与按钮，避免每次都重建数百个选项。
+      panel.querySelector('[data-tr-field=on]').value=date;
+      panel.querySelector('[data-tr-action=prev]').disabled=index===0;
+      panel.querySelector('[data-tr-action=next]').disabled=index===v.days.length-1;
+      panel.querySelector('.ha-facts').innerHTML=archiveFacts(v);
+      main.querySelector('[data-ha-table]').innerHTML=archiveTable(v,state.query);
+      for(const el of main.querySelectorAll('[data-until]'))el.setAttribute('aria-current',String(el.dataset.trDate<=date&&date<=el.dataset.until));
+    }
     if(v.cfg.mode==='compare')main.querySelector('.tr-visual').innerHTML=comparison(v);
   }
+  let frame;
   function pointer(e,persist) {
+    if(frame)cancelAnimationFrame(frame);
     const graph=e.target.closest('[data-tr-graph]'),v=current();
     if(!graph||!v)return;
     const {left,width}=graph.querySelector('.tr-field').getBoundingClientRect();
@@ -258,10 +307,17 @@ function initTrends({main,state,render,show,notify}) {
     inspect(nearest,persist);
   }
   main.addEventListener('pointermove',e=>{
-    if(e.pointerType==='mouse'&&e.target.closest('[data-tr-graph]'))pointer(e,false);
+    if(e.pointerType!=='mouse'||!e.target.closest('[data-tr-graph]'))return;
+    if(!state.long){pointer(e,false);return;}
+    if(frame)cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(()=>{
+      frame=null;
+      if(main.contains(e.target))pointer(e,false);
+    });
   });
   main.addEventListener('keydown',e=>{
     if(!e.target.matches('[data-tr-graph]'))return;
+    if(frame)cancelAnimationFrame(frame);
     const {point,days}=current();
     const n={ArrowRight:point+1,ArrowUp:point+1,ArrowDown:point-1,ArrowLeft:point-1,Home:0,End:days.length-1}[e.key];
     if(Number.isInteger(n)) {e.preventDefault();inspect(n,true);}
@@ -277,6 +333,12 @@ function initTrends({main,state,render,show,notify}) {
     const key=e.target.dataset.trField;
     if(!key||!current())return;
     const v=current(),value=e.target.value,selector=`[data-tr-field="${key}"]`;
+    if(v.periodic&&key==='track') {switchTrack(v,value);return;}
+    if(v.periodic&&key==='year') {
+      if(value)set({range:value,from:'',to:'',on:''},selector);
+      else set({range:'1y',from:'',to:'',on:''},selector);
+      return;
+    }
     if(key==='on'||key==='rev') {
       if(key==='on')inspect(v.dates.indexOf(value),true);
       else {
@@ -290,6 +352,7 @@ function initTrends({main,state,render,show,notify}) {
       else focus('[data-tr-field="a"]');
     } else if(key==='a'||key==='b') {
       const other=key==='a'?'b':'a';
+      if(value===v.cfg[other]&&v.cfg[key]==='solo'){e.target.value='solo';notify('已经选为模型 A');return;}
       set({[key]:value,[other]:value===v.cfg[other]?v.cfg[key]:v.cfg[other]},selector);
     } else if(key==='metric')set({metric:value,rev:''},selector);
   });
@@ -301,6 +364,23 @@ function initTrends({main,state,render,show,notify}) {
     const el=e.target.closest('button');
     if(!el)return;
     const {trMode:mode,trRange:range,trAction:action,trDate:date,trRev:rev,trJump:jump}=el.dataset;
+    if(v.periodic) {
+      const {haTrack:track,haPick:pick,item,trMetric:metric}=el.dataset;
+      if(track){switchTrack(v,track);return;}
+      if(metric){set({metric},'[data-tr-metric="'+metric+'"]');return;}
+      if(el.hasAttribute('data-ha-more')) {
+        const expanded=el.getAttribute('aria-expanded')!=='true';
+        main.querySelector('[data-ha-table]').innerHTML=archiveTable(v,state.query,expanded);
+        if(!expanded)main.querySelector('[data-ha-table]').scrollIntoView({block:'start'});
+        focus('[data-ha-more]');return;
+      }
+      if(pick) {
+        const value=v.allModels[Number(item)].id,other=pick==='a'?'b':'a';
+        if(value===v.cfg[other]&&v.cfg[pick]==='solo'){notify('已经选为模型 A');return;}
+        set({[pick]:value,[other]:v.cfg[other]===value?v.cfg[pick]:v.cfg[other],on:v.focus.date},'[data-tr-field="'+pick+'"]');
+        main.querySelector('.tr-stage').scrollIntoView({block:'start'});return;
+      }
+    }
     if(mode&&mode!==v.cfg.mode)set({mode,metric:'',b:mode==='compare'&&v.cfg.b==='solo'?'':v.cfg.b},`[data-tr-mode="${mode}"]`);
     if(range&&range!==v.cfg.range) {
       if(range==='custom')set({range,from:v.window.start,to:v.window.end},'.tr-custom input');
@@ -308,7 +388,7 @@ function initTrends({main,state,render,show,notify}) {
     }
     if(date) {
       inspect(v.dates.indexOf(date),true,rev);
-      if(el.closest('.tr-records'))main.querySelector('.tr-body').scrollIntoView({block:'start'});
+      if(el.closest('.tr-records,.ha-eras'))main.querySelector('.tr-body').scrollIntoView({block:'start'});
     }
     if(jump) {
       const [mode,metric]=jump.split('/');
@@ -323,12 +403,12 @@ function initTrends({main,state,render,show,notify}) {
     if(action==='latest')set({range:v.cfg.range==='custom'?'30':v.cfg.range,from:'',to:'',on:'',rev:''},null,true);
     if(action==='swap')set({a:v.cfg.b,b:v.cfg.a},'[data-tr-action="swap"]');
     if(action==='share') {
-      const hash=trendLink({...v.cfg,to:v.window.end,on:v.focus.date,rev:v.focus.sha||v.focus.digest||''});
+      const hash=v.periodic?archiveLink({...v.cfg,on:v.focus.date}):trendLink({...v.cfg,to:v.window.end,on:v.focus.date,rev:v.focus.sha||v.focus.digest||''});
       try {await navigator.clipboard.writeText(new URL(hash,location.href).href);notify('已复制模型、指标和日期链接');}
       catch {history.replaceState(null,'',hash);notify('已更新地址栏，可复制当前网址');}
     }
     if(action==='csv') {
-      try {saveFile(`infodiff-${v.cfg.mode}-${v.window.end}.csv`,trendCSV(v),'text/csv;charset=utf-8');}
+      try {saveFile(`infodiff-${v.cfg.track||v.cfg.mode}-${v.window.end}.csv`,v.periodic?archiveCSV(v):trendCSV(v),'text/csv;charset=utf-8');}
       catch {notify('当前浏览器无法下载，请用系统浏览器打开');}
     }
   });

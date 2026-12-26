@@ -1,4 +1,4 @@
-import { chip, esc, external, icon, matches, stamp } from './ui.js?v=31';
+import { chip, esc, external, icon, matches, stamp } from './ui.js?v=32';
 
 const title = {github:'GitHub 热门项目',plugins:'DSH 插件榜',airank:'AI 模型榜'};
 const domains = {

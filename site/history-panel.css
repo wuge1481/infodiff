@@ -1,0 +1,160 @@
+/* 历年分榜沿用站内曲线的图例和键盘交互。 */
+.ix-title a.ix-years {margin-left:18px}
+.ha-scope,.ha-scope a,.ha-picker,.ha-dates,.ha-jumps,.ha-stripe,.ha-tablehead,.ha-skip,.ha-picks {display:flex;align-items:center}
+.ha-scope {gap:18px;margin:4px 0 14px;font-size:.87rem}
+.ha-scope a {min-height:36px;color:var(--soft);gap:7px;font-weight:580}
+.ha-scope small {color:var(--ta);background:var(--tm);border:1px solid var(--tag);padding:1px 7px;border-radius:7px;font-size:.68rem}
+.ha-scope a[aria-current=page] {font-weight:730;color:var(--ink)}
+.ha-scope a[aria-current=page]::before {content:"";display:block;background:var(--ta);height:7px;width:7px;border-radius:50%}
+.ha-scope a+a {border-left:1px solid var(--line);padding-left:18px}
+.ha-scope+.tr-header {margin-top:0}
+.ha {--tint:color-mix(in srgb,var(--ta) 6%,var(--card))}
+.ha .tr-header {margin-bottom:18px}
+.ha-picker {margin:0 0 14px;gap:16px;padding:12px 16px;border-radius:15px;border:1px solid var(--tag);background:linear-gradient(110deg,var(--tm),var(--card) 82%);justify-content:space-between;flex-wrap:wrap}
+.ha-picker label {display:flex;flex-direction:column;min-width:0;flex:1 1 255px;max-width:100%}
+.ha-picker label>small {color:var(--soft);font-size:.72rem;letter-spacing:.05em;line-height:1.4}
+.ha-picker label select {width:100%;font-size:1.06rem;line-height:1.45;color:var(--ta);font-weight:720;background:transparent;padding:2px 0;border:0;min-height:30px;border-radius:6px}
+.ha-picker optgroup {background:var(--card);color:var(--ink)}
+.ha-jumps {flex-wrap:wrap;gap:4px}
+.ha-jumps button {border-radius:10px;color:var(--body);font-size:.85rem;padding:4px clamp(6px,.8vw,12px);min-height:36px}
+.ha-jumps button:is(:hover,[aria-pressed=true]) {background:var(--tm);color:var(--ta)}
+.ha-jumps button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--tag);font-weight:680}
+.ha-dates {gap:8px;min-width:0}
+.ha-dates select {width:97px;font-size:.82rem;color:var(--body);padding:5px 8px}
+.ha .tr-body aside {display:block}
+.ha .tr-stage,.ha-rank {scroll-margin-top:120px}
+.ha-stripe,.ha-tablehead,.ha-skip {justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ha-stripe {color:var(--body);font-size:.91rem}
+.ha-stripe span {color:var(--ta);margin:0 4px}
+.ha-stripe small,.ha-tablehead small,.ha-strip small {font-size:.78rem;color:var(--soft)}
+.ha-facts {display:contents}
+.ha-skip button {color:var(--blue);font-size:.82rem}
+.ha-skip {margin-top:8px}
+.ha .tr-read code,.ha-rank th small {display:block;font-size:.73rem;color:var(--soft);font-weight:440;overflow-wrap:anywhere;margin-top:3px}
+.ha .tr-read code {font-size:.7rem}
+.ha :is(.tr-sum,.tr-read) :is(strong,b),.ha .tr-name {overflow-wrap:anywhere}
+.ha .tr-read strong {min-width:0}
+.ha .tr-read b {flex-shrink:0}
+.ha .tr-source {overflow-wrap:anywhere}
+.ha-eras,.ha-rank {margin-top:16px;padding:18px 22px;min-width:0}
+.ha-tablehead {gap:6px 12px}
+.ha-strip {display:flex;gap:9px;align-items:stretch;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 2px 10px;margin:6px -2px -4px;scrollbar-width:thin;scrollbar-color:var(--tag) transparent}
+.ha-strip button {display:block;scroll-snap-align:start;flex:0 0 200px;border-left:2px solid var(--tag);text-align:left;padding:9px 13px;background:var(--inset);border-radius:0 10px 10px 0}
+.ha-strip small {white-space:nowrap;display:block}
+.ha-strip strong {display:block;font-size:.85rem;overflow-wrap:anywhere;margin-top:6px;line-height:1.45}
+.ha-strip button:is(:hover,[aria-current=true]) {border-color:var(--ta);background:var(--tm);color:var(--ta)}
+.ha-strip span {color:var(--ta)}
+.ha-rank :is(td,th) {padding:10px 14px;text-align:right}
+.ha-rank :is(th,td):first-child,.ha-rank tbody th,.ha-rank .ha-label {text-align:left}
+.ha-rank thead th {position:sticky;top:0;background:var(--card)}
+.ha-rank tbody th {width:56%;overflow-wrap:anywhere;font-weight:620}
+.ha-rank td {white-space:nowrap}
+.ha-rank td b {color:var(--ta);font-size:.9rem;font-weight:650}
+.ha-scroll {overflow:auto;max-height:620px;scrollbar-width:thin}
+.ha-scroll table {margin:10px 0 0}
+.ha-picks {justify-content:flex-end;gap:5px}
+.ha-picks button {color:var(--series);border:1px solid color-mix(in srgb,var(--series) 23%,var(--line));font-weight:650;border-radius:9px;width:36px;min-height:34px}
+.ha-picks button:is(:hover,[aria-pressed=true]) {color:var(--card);background:var(--series)}
+.ha-rank .ha-more {margin-top:10px;text-align:center;width:100%;color:var(--blue);background:var(--inset);border-radius:9px;font-size:.84rem}
+.ha-log :is(td,th) {min-width:130px}
+.ha-log .tr-sub {margin-bottom:12px}
+.ha-log td {overflow-wrap:anywhere}
+@media (max-width:1100px) {
+  .ha-picker {gap:8px}
+  .ha-jumps {gap:2px}
+  .ha-jumps button {padding:4px 7px}
+}
+@media (max-width:940px) and (min-width:641px) {
+  .ha .tr-snapshot {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;align-items:start}
+  .ha .tr-day {margin:0}
+  .ha .tr-spothead {align-self:center}
+  .ha .tr-time,.ha-skip {grid-column:1/-1}
+  .ha .tr-time {margin-top:8px}
+  .ha .tr-read,.ha .tr-source {margin-top:10px}
+}
+@media (max-width:740px) {
+  .ha-scope {gap:14px;font-size:.81rem;margin-bottom:9px}
+  .ha-scope a+a {padding-left:14px}
+  .ha-picker {padding:10px 12px 7px;display:block;margin-bottom:10px}
+  .ha-jumps {margin:4px 0 0;flex-wrap:nowrap;white-space:nowrap;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--tag) transparent}
+  .ha-jumps button {font-size:.8rem;min-height:33px}
+  .ha-picker label {flex-direction:row-reverse;align-items:center;gap:5px}
+  .ha-picker label select {font-size:.9rem;flex:1}
+  .ha-picker label>small {max-width:72px;text-align:right;font-size:.65rem;line-height:1.3}
+  .ha-dates {width:100%;gap:5px}
+  .ha-dates select {min-height:38px;font-size:.77rem;width:86px;flex:none;max-width:32%}
+  .ha .tr-tabs .tr-mode {justify-content:flex-start;gap:22px}
+  .ha .tr-tabs .tr-mode button {min-height:35px;padding:6px 0 9px}
+  .ha .tr-header {margin-bottom:12px}
+  .ha-eras,.ha-rank {padding:14px 12px}
+  .ha-strip button {flex-basis:165px;padding:8px}
+  .ha-strip small,.ha-tablehead small,.ha-stripe small {font-size:.71rem}
+  .ha-strip strong,.ha-stripe {font-size:.81rem}
+  .ha .ha-rank :is(td,th) {font-size:.78rem;padding:8px 5px}
+  .ha .ha-n {display:none}
+  .ha .ha-rank td b,.ha .ha-rank th small {font-size:.72rem}
+  .ha-rank th small {line-height:1.35}
+  .ha-picks button {width:32px;min-height:34px;border-radius:8px}
+  .ha-picks {gap:3px}
+  .ha .tr-read b {font-size:1rem}
+}
+@media (max-width:570px) {
+  .ha .tr-sum>small {font-size:.69rem;line-height:1.4}
+  .ha .tr-sum .tr-change {gap:4px 7px}
+  .ha .tr-sum .tr-change>strong {font-size:1.13rem;overflow-wrap:anywhere}
+  .ha .tr-name {overflow-wrap:anywhere}
+  .ha .tr-date {font-size:.6rem}
+  .ha .tr-tip {font-size:.65rem;gap:6px}
+  .ha .tr-tip b {overflow-wrap:anywhere}
+  .ha .tr-read>div {gap:6px}
+  .ha .tr-header h1 {font-size:1.3rem}
+  .ha-rank tbody th {width: auto;min-width:74px}
+  .ha-scroll {max-height:480px}
+}
+@media (max-width:365px) {
+  .ha .tr-tabs .tr-mode {gap:15px}
+  .ha .tr-tabs .tr-mode button {font-size:.77rem}
+  .ha .tr-header h1 {font-size:1.13rem}
+  .ha .tr-range button,.ha .ha-dates select {font-size:.72rem}
+}
+
+@media (min-width:941px) {
+  .subnav:has([href="#trends"]):has(+.tr) {margin-bottom:14px}
+  .tr:has(.ha-scope) .ha-scope {justify-content:flex-end;margin:-56px 0 18px auto;width:max-content}
+}
+@media (min-width:941px) and (max-height:900px) {
+  .ha .tr-header {margin:10px 0 12px}
+  .ha-picker {padding:8px 14px;margin-bottom:8px}
+  .ha .tr-stage .tr-models {padding:9px 20px}
+  .ha .tr-sums {margin:9px 0 0}
+  .ha .tr-plot {padding:14px 22px}
+  .ha .tr-field {height:clamp(156px,24vh,215px)}
+  .ha .tr-graph {padding-top:40px}
+  .ha .tr-snapshot {padding:14px 17px}
+  .ha .tr-read {margin-top:9px;padding-top:9px}
+}
+@media (max-width:570px) {
+  .ha .tr-range {flex:1}
+  .ha .tr-tabs .tr-mode {justify-content:space-between}
+  .ha .tr-header .tr-meta {gap:1px 8px}
+  .ha .tr-header .tr-meta,.ha .tr-header .tr-meta strong {font-size:.71rem}
+  .ha .tr-name {min-height:36px}
+  .ha .tr-plot {padding-top:11px}
+  .ha .ha-stripe {font-size:.78rem}
+  .ha .tr-sum>small {text-wrap:pretty}
+  .ha .tr-sum .tr-change {margin:4px 0 0}
+  .ha-scope {margin:0 0 5px}
+  .ha .tr-header {gap:6px;margin-bottom:9px}
+  .ha .tr-graph {padding-top:37px}
+}
+
+@media (max-width:640px) {
+  .ha-jumps {justify-content:space-between}
+  .ha-jumps button:nth-child(n+7):not([aria-pressed=true]) {display:none}
+  .ha-jumps:has(button:nth-child(n+7)[aria-pressed=true]) button:nth-child(6) {display:none}
+  .ha-jumps button {padding:4px clamp(5px,1.6vw,9px)}
+}
+@media (max-width:365px) {
+  .ha-jumps button:nth-child(n+6):not([aria-pressed=true]) {display:none}
+  .ha-jumps:has(button:nth-child(n+6)[aria-pressed=true]) button:nth-child(5) {display:none}
+}

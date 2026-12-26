@@ -1,6 +1,7 @@
 // 公开目录会进入 Git 历史和 Pages。拦截时不向日志写入路径、正文或凭据片段。
 import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
 
 class PublicationError extends Error {}
 
@@ -41,6 +42,7 @@ function privateValues(env) {
 
 export function assertPublicSite(directory, env = {}) {
   const secrets = privateValues(env);
+  const checkText = content => secrets.some(value => content.includes(value)) || credentialPatterns.some(re => re.test(content));
   function visit(path) {
     const stat = lstatSync(path);
     if (stat.isDirectory()) {
@@ -51,8 +53,14 @@ export function assertPublicSite(directory, env = {}) {
       return;
     }
     if (!stat.isFile()) throw new PublicationError("公开目录含链接或特殊文件，已阻止发布");
-    const content = readFileSync(path, "utf8");
-    if (secrets.some(value => content.includes(value)) || credentialPatterns.some(re => re.test(content))) {
+    const data = readFileSync(path);
+    if (path.endsWith(".json.gz")) {
+      let plain;
+      try { plain = gunzipSync(data, {maxOutputLength: 8 * 1024 * 1024}).toString("utf8"); }
+      catch { throw new PublicationError("公开目录含无效或过大的压缩分卷，已阻止发布"); }
+      if (checkText(plain)) throw new PublicationError("公开目录含疑似凭据，已阻止发布，请在本地排查");
+    }
+    if (checkText(data.toString("utf8"))) {
       throw new PublicationError("公开目录含疑似凭据，已阻止发布，请在本地排查");
     }
   }

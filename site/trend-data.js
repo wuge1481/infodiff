@@ -1,5 +1,5 @@
-import {ballots,rankPool} from './consensus.js?v=31';
-import {newBook,takeSnapshot,validCatalog,validBook,summarize,dateOK,shaOK} from './track-record.js?v=31';
+import {ballots,rankPool} from './consensus.js?v=32';
+import {newBook,takeSnapshot,validCatalog,validBook,summarize,dateOK,shaOK} from './track-record.js?v=32';
 
 const modes={rank:'排名变化',score:'能力变化',price:'价格走势',compare:'版本对比'};
 const periods={7:'7 天',30:'30 天',90:'90 天',all:'全部',custom:'自选'};
@@ -266,4 +266,4 @@ function trendCSV(view) {
   return '\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n';
 }
 
-export {modes,periods,trendState,trendLink,loadTrends,buildTrend,format,variation,compareRows,changeEvents,trendCSV,labelTime,sourceURL,byDays};
+export {modes,periods,trendState,trendLink,loadTrends,buildTrend,format,variation,compareRows,changeEvents,trendCSV,labelTime,sourceURL,byDays,csvCell};
