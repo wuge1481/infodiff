@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T09:28:41.647Z",
+  "updatedAt": "2026-12-26T10:43:33.422Z",
   "domestic": [
     {
       "id": "cn-02",
@@ -654,9 +654,9 @@
       "name": "Cloudflare Workers AI",
       "status": "ok",
       "statusRaw": "Operational",
-      "freeModels": 21,
+      "freeModels": 25,
       "probe": {
-        "ok": 21,
+        "ok": 25,
         "failing": 0,
         "untested": 0
       },
@@ -716,10 +716,10 @@
       "name": "NVIDIA NIM",
       "status": "partial",
       "statusRaw": "Degraded",
-      "freeModels": 40,
+      "freeModels": 39,
       "probe": {
         "ok": 16,
-        "failing": 24,
+        "failing": 23,
         "untested": 0
       },
       "maxContext": 1048576,
@@ -744,9 +744,9 @@
       "name": "OpenRouter",
       "status": "partial",
       "statusRaw": "Degraded",
-      "freeModels": 26,
+      "freeModels": 25,
       "probe": {
-        "ok": 18,
+        "ok": 17,
         "failing": 7,
         "untested": 1
       },
@@ -1394,7 +1394,7 @@
       "home": "https://github.com/open-free-llm-api/awesome-freellm-apis",
       "count": 21,
       "status": "ok",
-      "updatedAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
       "dashboard": "https://freellm.net/free-llm-api-status"
     },
     {

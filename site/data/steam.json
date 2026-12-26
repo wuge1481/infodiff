@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-26T09:28:36.759Z",
+  "updatedAt": "2026-12-26T10:43:29.404Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam 多款游戏特价促销",
+        "topic": "Steam 多款大作限时特价",
         "category": "折扣",
-        "overview": "Steam 特价列表中多款游戏正在促销，包括《双人成行》现价 ¥39.6（原价 ¥198）、《Red Dead Redemption 2》现价 ¥69.75（原价 ¥279）、《赛博朋克 2077》现价 ¥89.4（原价 ¥298）等。",
+        "overview": "Steam 特价列表中，双人成行降价 80% 现价 ¥39.6（原价 ¥198），Red Dead Redemption 2 降价 75% 现价 ¥69.75（原价 ¥279），赛博朋克 2077 降价 70% 现价 ¥89.4（原价 ¥298）。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -15,27 +15,32 @@
             "url": "https://store.steampowered.com/app/1426210/"
           },
           {
-            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
+            "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
             "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
+            "url": "https://store.steampowered.com/app/1174180/"
           },
           {
-            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
+            "title": "赛博朋克 2077 降价 70% 现价 ¥89.4 原价 ¥298",
             "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1086940/"
-          },
-          {
-            "title": "Sons Of The Forest 降价 73% 现价 ¥29.16 原价 ¥108",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1326470/"
+            "url": "https://store.steampowered.com/app/1091500/"
           }
         ]
       },
       {
-        "topic": "Steam 新品上架促销",
+        "topic": "Steam 新品上架并附带折扣",
         "category": "新品",
-        "overview": "多款 Steam 新品上架并降价，如《Trust Me, I'm a Builder》现价 ¥17.5（原价 ¥25）、《Cozy Trails》现价 ¥28（原价 ¥35）、《MOI》现价 ¥7.99（原价 ¥9.99）。另有《Cursor Premier》现价 ¥35。",
+        "overview": "Steam 新品包括 TACTICTOE，以及 Bloom Match 花开连连（降价 10% 现价 ¥17.1，原价 ¥19）、Trust Me, I'm a Builder（降价 30% 现价 ¥17.5，原价 ¥25）、Cozy Trails（降价 20% 现价 ¥28，原价 ¥35）。",
         "sources": [
+          {
+            "title": "TACTICTOE",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5554130/"
+          },
+          {
+            "title": "Bloom Match 花开连连 降价 10% 现价 ¥17.1 原价 ¥19",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5673770/"
+          },
           {
             "title": "Trust Me, I'm a Builder 降价 30% 现价 ¥17.5 原价 ¥25",
             "source": "Steam 新品",
@@ -45,23 +50,37 @@
             "title": "Cozy Trails 降价 20% 现价 ¥28 原价 ¥35",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/3686020/"
-          },
-          {
-            "title": "MOI 降价 20% 现价 ¥7.99 原价 ¥9.99",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5428300/"
-          },
-          {
-            "title": "Splitbeat 降价 20% 现价 ¥15.2 原价 ¥19",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5043970/"
           }
         ]
       },
       {
-        "topic": "Steam 即将推出游戏",
+        "topic": "PS3 4K/1440p 补丁发布",
+        "category": "动态",
+        "overview": "开发者 TheErsysEnding 发布 PS3 Real 4K / 1440p Patcher v1.20，可在真实 PS3 硬件上解锁实验性显示能力，无需外部升频器。",
+        "sources": [
+          {
+            "title": "🚨 PS3 IN 2026: Native 4K, 1440p & 120Hz Output on a 20-Year-Old PlayStation 3! 🔥 Developer TheErsysEnding has released PS3 Real 4K / 1440p Patcher v1.20, unlocking experimental display capabilities on real PS3 hardware without an external upscaler. - X",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4tU21rbm5Sa3cxRnJndnFVUDhSdHdEclZCUDJzTWFtUUU3bmF5c2xJS1NtR3E1eVF5Qkt3eU9VU1lmOFpNY1VQdUlpaVR1T1VKT3VpOTlvakFUMzdDWml6b3lDVzY0Q0U?oc=5"
+          }
+        ]
+      },
+      {
+        "topic": "游戏销量突破 200 万份",
+        "category": "动态",
+        "overview": "一条消息宣布某游戏销量达到 200 万份。",
+        "sources": [
+          {
+            "title": "2 Million Copies Sold!",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://store.steampowered.com/news/app/5335510/view/448834719639931698"
+          }
+        ]
+      },
+      {
+        "topic": "Steam 多款游戏即将推出",
         "category": "新品",
-        "overview": "Steam 即将推出列表包含《Boom and Bust: A Minister's Dilemma》《Look Again》《小夜怪奇物语追加肉鸽模式：百夜异闻》《Australian Rules Football Manager 2027》《NoBody Found Demo》《Shhh! Babanne's Junkyard》。",
+        "overview": "Steam 即将推出列表包含 Boom and Bust: A Minister's Dilemma、Look Again、小夜怪奇物语追加肉鸽模式：百夜异闻、Australian Rules Football Manager 2027、NoBody Found Demo 和 Shhh! Babanne's Junkyard。",
         "sources": [
           {
             "title": "Boom and Bust: A Minister's Dilemma",
@@ -82,30 +101,6 @@
             "title": "Australian Rules Football Manager 2027",
             "source": "Steam 即将推出",
             "url": "https://store.steampowered.com/app/5707380/"
-          }
-        ]
-      },
-      {
-        "topic": "PlayStation Portal 跑通 Steam 串流",
-        "category": "动态",
-        "overview": "有开发者称已在 PlayStation Portal 上跑通 Steam 串流，并获得最新固件 root 权限。",
-        "sources": [
-          {
-            "title": "开发者称已在PlayStation Portal上跑通Steam串流 并获得最新固件root权限 - cnBeta.COM",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5hSWRNT2dZczdUV2VidndzLUd4LVp3UTZsclZCUEVCZkUzeDJOTGhRMnNZSWJSY3BabVVTMDBSWWczSkFYaGpvZ1NSc2dISEMzNTRFZi1wdTQyMzRPcVBkcA?oc=5"
-          }
-        ]
-      },
-      {
-        "topic": "虞书欣想做游戏被拒",
-        "category": "瓜",
-        "overview": "虞书欣想做游戏被拒趴桌长叹，陈靖可称又打压她。",
-        "sources": [
-          {
-            "title": "虞书欣想做游戏被拒趴桌长叹，陈靖可称又打压她 - 新浪网",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBmaUk1eUlKcXB3TUNYdFRGOXNKb3BXdVJsM2JfVzBHdmI3b2h4SHRlR1ZUTU12ODFHbFFxcG1BMjZ0ZHpmZm9SMDVfZklYZy1EX3k1ZlE3T3BBSzZfbldXRDE0NDZ2dTRETUhZT3NocUR5QQ?oc=5"
           }
         ]
       }
@@ -133,16 +128,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
     },
     {
-      "name": "博德之门3",
-      "appid": 1086940,
-      "url": "https://store.steampowered.com/app/1086940/",
-      "discount": 35,
-      "price": 174.2,
-      "original": 268,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
-    },
-    {
       "name": "Sons Of The Forest",
       "appid": 1326470,
       "url": "https://store.steampowered.com/app/1326470/",
@@ -151,6 +136,16 @@
       "original": 108,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
+    },
+    {
+      "name": "博德之门3",
+      "appid": 1086940,
+      "url": "https://store.steampowered.com/app/1086940/",
+      "discount": 35,
+      "price": 174.2,
+      "original": 268,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
     },
     {
       "name": "Stardew Valley",
@@ -163,16 +158,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
     },
     {
-      "name": "艾尔登法环",
-      "appid": 1245620,
-      "url": "https://store.steampowered.com/app/1245620/",
-      "discount": 35,
-      "price": 193.7,
-      "original": 298,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
-    },
-    {
       "name": "Red Dead Redemption 2",
       "appid": 1174180,
       "url": "https://store.steampowered.com/app/1174180/",
@@ -181,6 +166,16 @@
       "original": 279,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
+    },
+    {
+      "name": "艾尔登法环",
+      "appid": 1245620,
+      "url": "https://store.steampowered.com/app/1245620/",
+      "discount": 35,
+      "price": 193.7,
+      "original": 298,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
     },
     {
       "name": "赛博朋克 2077",
@@ -204,6 +199,26 @@
     }
   ],
   "newReleases": [
+    {
+      "name": "TACTICTOE",
+      "appid": 5554130,
+      "url": "https://store.steampowered.com/app/5554130/",
+      "discount": null,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5554130/d983c4dbf16b5f2eaf81a72fbd43347741fbb7cc/capsule_616x353.jpg?t=1798278765"
+    },
+    {
+      "name": "Bloom Match 花开连连",
+      "appid": 5673770,
+      "url": "https://store.steampowered.com/app/5673770/",
+      "discount": 10,
+      "price": 17.1,
+      "original": 19,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5673770/1a92a2dfffdd7bb8b9ff2a4034035d4228c32a59/capsule_616x353.jpg?t=1798278621"
+    },
     {
       "name": "Trust Me, I'm a Builder",
       "appid": 5793640,
@@ -383,26 +398,6 @@
       "original": 15,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4810470/247eecafc6111a3048bc0f87b167ca78133ff3e2/capsule_616x353.jpg?t=1798242845"
-    },
-    {
-      "name": "Lunar Legend",
-      "appid": 5525850,
-      "url": "https://store.steampowered.com/app/5525850/",
-      "discount": null,
-      "price": 19,
-      "original": 19,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5525850/10f6a140673e9350cfe6d3cb8c4da0f4fa7ff7ae/capsule_616x353.jpg?t=1798241966"
-    },
-    {
-      "name": "The Rise Of The Slime King",
-      "appid": 4849600,
-      "url": "https://store.steampowered.com/app/4849600/",
-      "discount": 25,
-      "price": 8.25,
-      "original": 11,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4849600/ea8ce43970b8ab488a9492e01dac6bb6311a56c7/capsule_616x353.jpg?t=1798239351"
     }
   ],
   "comingSoon": [
@@ -477,16 +472,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5830580/0ed286f7c587c07150f45d9b503e64e7064e609b/capsule_616x353.jpg?t=1798135710"
     },
     {
-      "name": "深緑の雫の中で",
-      "appid": 5335700,
-      "url": "https://store.steampowered.com/app/5335700/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335700/6c6084d897d880b1178f9dfbe9c70f00abfb952f/capsule_616x353.jpg?t=1796488801"
-    },
-    {
       "name": "『   』하지 않으면 나가지 못하는 방",
       "appid": 5795550,
       "url": "https://store.steampowered.com/app/5795550/",
@@ -495,6 +480,16 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5795550/74891d72a63291be404ded8621fa1bd85208d9e8/capsule_616x353.jpg?t=1797298507"
+    },
+    {
+      "name": "深緑の雫の中で",
+      "appid": 5335700,
+      "url": "https://store.steampowered.com/app/5335700/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335700/6c6084d897d880b1178f9dfbe9c70f00abfb952f/capsule_616x353.jpg?t=1796488801"
     },
     {
       "name": "Elsher",
@@ -731,6 +726,6 @@
       }
     ]
   },
-  "fp": "e1a9cfcdaae567b8",
+  "fp": "ab5be367bf440eb8",
   "note": ""
 }
