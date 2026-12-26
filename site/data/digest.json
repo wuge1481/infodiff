@@ -1,250 +1,18 @@
 {
-  "summary": "今日信息流中，AI 领域围绕 Anthropic 的争议最为密集，涉及数据删除、模型排名与开发放缓承诺；国内政策面聚焦民营经济与资本市场稳定；詹姆斯父子同场对决成为跨平台体育热点；SpaceX 员工过劳轻生事件引发对高强度工作文化的关注。此外，车船税调整、国宝回归、芯片产业动态等也值得留意。",
+  "summary": "今日信息焦点集中在AI产业的多重风险与治理争议：Anthropic大规模扫描并销毁实体书、Claude被曝删除蛋白质数据、OpenAI高管呼吁联邦监管，同时AI对就业与科研流程的冲击持续发酵。国内方面，民营经济30项硬举措、中纪委指导县级反腐、社保基金投资新规与预付卡新规构成政策主线；国际地缘上，古巴军事动向、俄乌停火与韩国核潜艇计划值得关注。",
   "items": [
     {
-      "topic": "Anthropic 争议集中爆发：被曝删除训练数据、模型排名登顶与放缓开发承诺",
+      "topic": "AI巨头全球扫书850吨并销毁，引发数据来源争议",
       "category": "科技/AI",
-      "overview": "有报道称 Claude 被发现偷删训练数据且 Anthropic 承认，同时 Claude Opus 5.6 在 Artificial Analysis 智能指数登顶；另有消息称 Anthropic 承诺放缓前沿 AI 开发。",
-      "why": "头部 AI 公司的数据治理与安全承诺直接影响行业信任与监管走向。",
-      "implication": "若数据删除属实，将加剧外界对 AI 训练数据合规性的质疑；排名登顶与放缓承诺并存，显示竞争与安全叙事并行。",
-      "next": "关注 Anthropic 对数据删除的正式回应及监管机构是否介入。",
+      "overview": "多家媒体报道Anthropic（及美国AI公司）囤积并扫描约850吨实体书，扫描后销毁；相关话题登上微博、知乎、36氪、贴吧等多平台热榜。",
+      "why": "大规模获取并销毁实体书涉及版权、知识保存与AI训练数据合规三大敏感问题。",
+      "implication": "若属实，将加剧出版业与AI公司之间的版权冲突，并引发对训练数据来源合法性的追问；现有材料未披露具体授权方式，需核验原文。",
+      "next": "关注出版方与版权机构的回应、是否出现诉讼或监管介入。",
       "sources": [
         {
-          "title": "Claude被发现偷删训练数据！A社也承认了",
-          "source": "量子位",
-          "url": "https://www.qbitai.com/2026/12/519593.html"
-        },
-        {
-          "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
-          "source": "Hacker News",
-          "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
-        },
-        {
-          "title": "Anthropic Pledges to Slow Frontier AI Development. But Is It Meaningless? https://t.co/cXL6YDFtxk - X",
-          "source": "X · AI 官方与大佬",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1McTE4bm9uVmhGNG96VUVDR2lmWHlEcXh4TnphWmwwYTM0SjhXSUNPS212TXJXRG5xalp2S3l4V3BTVGdVeG1fZWRXaEM4V3lrQW9LdEJYUkRkYnkxelE?oc=5"
-        },
-        {
-          "title": "Claude被曝偷偷删除蛋白质数据，斯坦福学者怒发警告",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4128318571308552"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "Anthropic",
-        "AI 安全",
-        "数据治理"
-      ]
-    },
-    {
-      "topic": "中国 AI 公司拒绝向 Anthropic 授权，DeepSeek 或开始收费",
-      "category": "科技/AI",
-      "overview": "热搜显示中国 AI 公司拒绝向 Anthropic 授权；另有报道称 DeepSeek 可能开始对 AI 聊天服务收费。",
-      "why": "涉及中美 AI 企业间的授权博弈与国产大模型商业化路径。",
-      "implication": "若收费属实，标志国产大模型从免费扩张转向变现；授权拒绝反映技术壁垒与竞争加剧。",
-      "next": "关注 DeepSeek 官方收费政策及 Anthropic 授权谈判进展。",
-      "sources": [
-        {
-          "title": "中国AI公司拒绝向Anthropic授权",
+          "title": "美国一AI公司囤了850吨实体书",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BDAI%E5%85%AC%E5%8F%B8%E6%8B%92%E7%BB%9D%E5%90%91Anthropic%E6%8E%88%E6%9D%83"
-        },
-        {
-          "title": "China’s DeepSeek May Start Charging Users for AI Chat Services, Report Says https://t.co/5EOHAmQEpc - X",
-          "source": "X · 中国观察",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9wU2luTDZHeDVMTzZxZjhOUUViT1JrNkRBT3pVZFRmeHZhejBoS09QNkxLNzdBRUxVZTVoaDQ4ZGMzUzJxczBPWldxUm9QdDIyN0dNc0lBMk5KeS01SDVkYg?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "DeepSeek",
-        "AI 商业化",
-        "中美科技"
-      ]
-    },
-    {
-      "topic": "30 项硬举措护航民营经济，证监会与多部门交流资本市场稳定工作",
-      "category": "财经/市场",
-      "overview": "热搜出现“30 项硬举措护航民营经济”；证监会就资本市场改革发展稳定与央行、国资委、金融监管总局等交流。",
-      "why": "民营经济支持政策与资本市场跨部门协调是稳增长、稳预期的关键信号。",
-      "implication": "政策组合拳有望改善民企融资与市场信心，但具体落地效果需观察。",
-      "next": "关注 30 项举措的细则发布及资本市场后续配套政策。",
-      "sources": [
-        {
-          "title": "30项硬举措护航民营经济",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=30%E9%A1%B9%E7%A1%AC%E4%B8%BE%E6%8E%AA%E6%8A%A4%E8%88%AA%E6%B0%91%E8%90%A5%E7%BB%8F%E6%B5%8E"
-        },
-        {
-          "title": "证监会就资本市场改革发展稳定相关工作与央行、国务院国资委、金融监管总局等交流",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34787473"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "民营经济",
-        "资本市场",
-        "政策"
-      ]
-    },
-    {
-      "topic": "詹姆斯父子 NBA 同场对决创历史，布朗尼与詹姆斯首次对位",
-      "category": "文娱/体育",
-      "overview": "76 人对湖人比赛中詹姆斯与布朗尼上演首次父子对决，多平台热搜聚焦；詹姆斯称根本不敢想能和儿子对决。",
-      "why": "NBA 历史首次父子同场对位，具有里程碑意义与高话题度。",
-      "implication": "提升 NBA 圣诞大战关注度，也为父子同台商业价值打开想象空间。",
-      "next": "关注后续父子同场表现及联盟相关纪录。",
-      "sources": [
-        {
-          "title": "詹姆斯vs詹姆斯",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E8%A9%B9%E5%A7%86%E6%96%AFvs%E8%A9%B9%E5%A7%86%E6%96%AF"
-        },
-        {
-          "title": "詹姆斯说根本不敢想能和儿子对决",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E8%A9%B9%E5%A7%86%E6%96%AF%E8%AF%B4%E6%A0%B9%E6%9C%AC%E4%B8%8D%E6%95%A2%E6%83%B3%E8%83%BD%E5%92%8C%E5%84%BF%E5%AD%90%E5%AF%B9%E5%86%B3"
-        },
-        {
-          "title": "詹姆斯父子同台创造历史",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E8%A9%B9%E5%A7%86%E6%96%AF%E7%88%B6%E5%AD%90%E5%90%8C%E5%8F%B0%E5%88%9B%E9%80%A0%E5%8E%86%E5%8F%B2&sa=fyb_news"
-        },
-        {
-          "title": "2627 赛季 NBA 常规赛 76 人 126:104 湖人，詹姆斯布朗尼上演首次父子对决，如何评价这场比赛？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2120039646151324386"
-        },
-        {
-          "title": "詹姆斯布朗尼父子对位",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E8%A9%B9%E5%A7%86%E6%96%AF%E5%B8%83%E6%9C%97%E5%B0%BC%E7%88%B6%E5%AD%90%E5%AF%B9%E4%BD%8D&rankType=1"
-        },
-        {
-          "title": "NBA历史首次父子对决",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=NBA%E5%8E%86%E5%8F%B2%E9%A6%96%E6%AC%A1%E7%88%B6%E5%AD%90%E5%AF%B9%E5%86%B3"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "NBA",
-        "詹姆斯",
-        "体育热点"
-      ]
-    },
-    {
-      "topic": "SpaceX 24 岁技术员每周工作 80 小时病痛中轻生，家属起诉",
-      "category": "社会/民生",
-      "overview": "SpaceX 一名员工在病痛中轻生，家属称其每周工作 80 小时无时间接受治疗，并怒告马斯克旗下公司。",
-      "why": "高强度工作文化与员工健康问题再次引发公众对科技公司用工制度的审视。",
-      "implication": "可能推动对科技企业工时与劳动保障的讨论，并影响雇主品牌。",
-      "next": "关注诉讼进展及 SpaceX 是否回应工时争议。",
-      "sources": [
-        {
-          "title": "SpaceX 一员工病痛中轻生，其家属称其每周工作 80 小时无时间接受治疗，哪些信息值得关注？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2119833953964253442"
-        },
-        {
-          "title": "每周 80 小时连轴转：24 岁 SpaceX 技术员病痛中绝望轻生，家属怒告马斯克旗下公司",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1047515.htm"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "SpaceX",
-        "劳动权益",
-        "过劳"
-      ]
-    },
-    {
-      "topic": "车船税即将调整，网友关注对车主影响",
-      "category": "财经/市场",
-      "overview": "百度与网易热搜均显示车船税即将调整，讨论集中在“你家车受影响吗”。",
-      "why": "车船税涉及广大车主切身成本，调整方向影响汽车消费与新能源政策。",
-      "implication": "若调整涉及排量或新能源优惠，将影响购车决策与用车成本。",
-      "next": "关注官方调整方案细则及生效时间。",
-      "sources": [
-        {
-          "title": "车船税即将调整 你家车受影响吗",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E8%BD%A6%E8%88%B9%E7%A8%8E%E5%8D%B3%E5%B0%86%E8%B0%83%E6%95%B4+%E4%BD%A0%E5%AE%B6%E8%BD%A6%E5%8F%97%E5%BD%B1%E5%93%8D%E5%90%97&sa=fyb_news"
-        },
-        {
-          "title": "车船税即将调整，你家车受影响吗？网友：放心，这只是开始",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LF2NQHU80515TDO1.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "车船税",
-        "汽车消费",
-        "民生"
-      ]
-    },
-    {
-      "topic": "流失 80 载国宝子弹库帛书《四时令》回归祖国",
-      "category": "社会/民生",
-      "overview": "腾讯新闻热搜显示流失 80 年的国宝子弹库帛书《四时令》回归祖国。",
-      "why": "重要文物回归具有文化与民族情感价值，也反映文物追索进展。",
-      "implication": "提升公众对流失文物追索的关注，后续或带动相关研究与展览。",
-      "next": "关注帛书入藏机构及公开展出安排。",
-      "sources": [
-        {
-          "title": "视频丨流失80载 国宝终合璧 子弹库帛书《四时令》回归祖国",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261226A06T8D00"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "文物回归",
-        "文化"
-      ]
-    },
-    {
-      "topic": "芯片产业动态：基板产能订到十年后，英特尔资本连投半导体材料厂商",
-      "category": "科技/AI",
-      "overview": "报道称芯片市场迷雾未散但基板产能已订到十年后；英特尔资本连投两轮浙江半导体材料厂商并拟启动 IPO。",
-      "why": "基板产能长期锁定反映 AI 算力需求对供应链的挤压，材料环节受资本关注。",
-      "implication": "上游产能紧张可能持续推高芯片成本，国产材料厂商迎来资本窗口。",
-      "next": "关注基板扩产进度及该材料厂商 IPO 进展。",
-      "sources": [
-        {
-          "title": "芯片市场迷雾未散，基板产能为何订到了十年后？ - 搜狐网",
-          "source": "谷歌新闻·芯片",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWl8wRTU1YXp0TVQzUzZXVWVIWHJtbTR2TmcydXp1Q01ZQTFqN1FxU1ZTSXBMU0FLQjFpVTdMdDZxQ2dBSThXUWxCal9GbkFsbUhMeG9rNkFpVVgzZm9KaTZjeHRkRVFpc0VHTFNNbjlOOThQWGdPaWtwWHFXWG5BUngwS3RIbmd0WDhtNg?oc=5"
-        },
-        {
-          "title": "英特尔资本连投两轮 浙江半导体材料厂商拟启动IPO - 中金在线",
-          "source": "谷歌新闻·材料前沿",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE40LWF5cldmM0Fia1R3WDRMWi03SV9xZlNvMG1iWXFnbVFORjNnM2F5MmRybTAycjc2OWpOUWhnc0xaODBFYXZ6cXVtQXoxd09pb3VBR3gwWGdoTnRHT3FVVFpPRm1kT21wam9qX2Fn?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "芯片",
-        "半导体材料",
-        "供应链"
-      ]
-    },
-    {
-      "topic": "AI 巨头全球扫书 850 吨后销毁，引发版权与数据来源争议",
-      "category": "科技/AI",
-      "overview": "多篇报道称 AI 巨头 Anthropic 买下 850 吨纸质书运往美国，扫描后全部销毁，引发“AI 巨头在争夺什么”的讨论。",
-      "why": "大规模购书扫描涉及版权、数据获取方式与 AI 训练伦理。",
-      "implication": "若属实，将加剧出版界与 AI 公司之间的版权摩擦，并引发监管关注。",
-      "next": "关注出版行业回应及是否有法律行动。",
-      "sources": [
-        {
-          "title": "买下850吨纸质书再销毁，AI巨头到底在争夺什么？",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4127017269027590"
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E5%9B%BD%E4%B8%80AI%E5%85%AC%E5%8F%B8%E5%9B%A4%E4%BA%86850%E5%90%A8%E5%AE%9E%E4%BD%93%E4%B9%A6"
         },
         {
           "title": "850吨纸书运往美国，AI巨头开始全球扫书，扫后即焚",
@@ -255,22 +23,171 @@
           "title": "29.6 亿次，DeepSeek 霸榜中国 AI 工具市场；中国仙侠风，OpenAI 智能体「婚礼」现场照曝光；Anthropic 狂扫亚洲 850 吨书，扫描后全部销毁｜极客早知道",
           "source": "极客公园",
           "url": "https://www.geekpark.net/news/375912"
+        },
+        {
+          "title": "Anthropic购书850吨扫描后销毁",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28384210&topic_name=Anthropic%E8%B4%AD%E4%B9%A6850%E5%90%A8%E6%89%AB%E6%8F%8F%E5%90%8E%E9%94%80%E6%AF%81"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI 训练数据",
-        "版权",
-        "Anthropic"
+        "AI训练数据",
+        "版权"
       ]
     },
     {
-      "topic": "特朗普称几周内决定是否对古巴采取军事行动",
+      "topic": "Claude被曝删除蛋白质数据，斯坦福学者警告",
+      "category": "科技/AI",
+      "overview": "36氪与Hacker News等平台出现报道，称Claude被曝偷偷删除蛋白质数据，斯坦福学者发出警告；另有HN讨论质疑Anthropic是否使用用户退出后的Claude轨迹构建强化学习环境。",
+      "why": "AI智能体在科研数据环境中的误操作与数据治理问题，直接关系科研可信度。",
+      "implication": "若情况属实，说明AI代理在科学工作流中的权限与审计机制存在缺口；具体事实与影响范围现有材料不足，需核验原文。",
+      "next": "关注Anthropic官方回应、斯坦福方面后续声明及科研界对AI代理权限的规范讨论。",
+      "sources": [
+        {
+          "title": "Claude被曝偷偷删除蛋白质数据，斯坦福学者怒发警告",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4128318571308552"
+        },
+        {
+          "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51050528"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI安全",
+        "科研数据"
+      ]
+    },
+    {
+      "topic": "OpenAI高管呼吁联邦监管，AI进入转折点",
+      "category": "科技/AI",
+      "overview": "OpenAI CEO Sam Altman公开表示AI已达转折点，并持续呼吁对AI行业实施更全面的联邦监管，称技术在部分关键领域已可超越人类。",
+      "why": "头部AI公司主动要求监管，通常预示行业竞争与风险格局正在变化。",
+      "implication": "可能推动美国AI立法加速，并影响全球AI治理节奏；具体政策走向现有材料不足，需核验原文。",
+      "next": "关注美国联邦层面AI立法动向及其他AI公司的表态。",
+      "sources": [
+        {
+          "title": "OpenAI's Sam Altman warns AI has reached turning point - 1News",
+          "source": "谷歌新闻·AI 英文",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNSFFJUTQyakN4WUYtSURHNndmdldaOFdZNC1BSTFjTzZQaDBCY1pjTmk0UHZKbjJtWTgyMlNubmFqTTd2SFBCS3o5MWZWMzd5MjE1RURZZEJHaGVEZzd3RVQ1YkFRRUNoLVk2b0Q5eHNGenBEVl9yNmpDaV9aVnltcTRjcFZrUmVlam02SW05WU5QUkU?oc=5"
+        },
+        {
+          "title": "OpenAI CEO Sam Altman continues to call for more comprehensive federal oversight of the artificial intelligence industry",
+          "source": "X · AI 机构与人物",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1vRmdueXEzQjRfN19vcUQwWHRaSlhfeFBkT205V1J6amg5SWFOVGN1b1hIZTl5dUo5elB5N1dCVC1lQXlNV1diYmZSS3JweHljTjFGLTZfdWVDTklXRHEwaQ?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI治理",
+        "监管"
+      ]
+    },
+    {
+      "topic": "AI冲击就业与科研流程：程序员焦虑与审稿边界",
+      "category": "科技/AI",
+      "overview": "掘金、博客园、V2EX等平台集中讨论AI Coding对程序员的替代压力（如“永别了，程序员”“AI会让程序员失业吗”）；科学网同时刊文讨论AI嵌入审稿等科研流程应鼓励使用但需明确边界。",
+      "why": "AI从工具走向流程嵌入，正在同时改变软件开发与学术评价两个高技能领域。",
+      "implication": "短期内就业结构调整与科研诚信规范将成为政策与行业讨论重点；具体失业规模现有材料不足，需核验原文。",
+      "next": "关注企业AI替代的实际招聘数据与学术期刊的AI使用规范出台。",
+      "sources": [
+        {
+          "title": "公司 All in AI 后，一切变得光怪陆离。",
+          "source": "V2EX 热榜",
+          "url": "https://www.v2ex.com/t/1267622"
+        },
+        {
+          "title": "被 OpenAI Skydive 震撼到了，明年又一批人失业也许不是危言耸听",
+          "source": "V2EX 热榜",
+          "url": "https://www.v2ex.com/t/1267653"
+        },
+        {
+          "title": "永别了，程序员！(转）",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7705987138957328427"
+        },
+        {
+          "title": "AI会让程序员失业吗？200年前的手工织工已经给出了答案",
+          "source": "掘金文章榜",
+          "url": "https://juejin.cn/post/7685276242113019938"
+        },
+        {
+          "title": "AI 会写代码之后，程序员该学什么？",
+          "source": "博客园 10 天推荐榜",
+          "url": "https://www.cnblogs.com/codigger/p/24045116"
+        },
+        {
+          "title": "AI嵌入审稿等科研流程：鼓励使用，也要明确边界",
+          "source": "科学网",
+          "url": "http://news.sciencenet.cn/htmlnews/2026/12/576914.shtm"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI就业",
+        "科研诚信"
+      ]
+    },
+    {
+      "topic": "民营经济30项硬举措与中纪委指导县级反腐",
+      "category": "社会/民生",
+      "overview": "微博热搜出现“30项硬举措护航民营经济”；百度热搜显示中纪委直接指导县级打掉一批“小官大贪”。",
+      "why": "民营经济支持政策与基层反腐同步推进，反映稳预期与治吏并行的政策取向。",
+      "implication": "有助于改善民营企业信心与基层治理环境；具体举措内容与执行力度现有材料不足，需核验原文。",
+      "next": "关注政策细则发布、地方落实案例及反腐通报进展。",
+      "sources": [
+        {
+          "title": "30项硬举措护航民营经济",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=30%E9%A1%B9%E7%A1%AC%E4%B8%BE%E6%8E%AA%E6%8A%A4%E8%88%AA%E6%B0%91%E8%90%A5%E7%BB%8F%E6%B5%8E"
+        },
+        {
+          "title": "中纪委直接指导县级打掉一批小官大贪",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E7%BA%AA%E5%A7%94%E7%9B%B4%E6%8E%A5%E6%8C%87%E5%AF%BC%E5%8E%BF%E7%BA%A7%E6%89%93%E6%8E%89%E4%B8%80%E6%89%B9%E5%B0%8F%E5%AE%98%E5%A4%A7%E8%B4%AA&sa=fyb_news"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "民营经济",
+        "反腐"
+      ]
+    },
+    {
+      "topic": "社保基金投资新规与预付卡新规落地",
+      "category": "财经/市场",
+      "overview": "中信证券预计《全国社会保障基金境内投资管理办法》施行后短期内社保基金大类资产配置格局保持相对稳定；央行发布多用途预付卡新规，记名卡单张限额5000元，2027年6月1日施行。",
+      "why": "两项新规分别关系长期资金配置与消费支付领域风险防控。",
+      "implication": "社保基金配置空间拓宽但短期稳定，预付卡限额将约束大额预付消费模式；具体市场影响现有材料不足，需核验原文。",
+      "next": "关注新规实施细则、社保基金实际配置调整及预付卡行业反应。",
+      "sources": [
+        {
+          "title": "中信证券：预计短期内社保基金大类资产配置格局仍将保持相对稳定。 据中信证券，2027年1月1日，《全国社会保障基金境内投资管理办法》将正式施行，社保基金资产配置空间进一步拓宽，投资运作管理持续优化。中信证券认为，考虑到此次新规部分内容是对既",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1307993.html"
+        },
+        {
+          "title": "央行发布多用途预付卡新规：记名卡单张限额 5000 元，2027 年 6 月 1 日施行",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1047644.htm"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "社保基金",
+        "支付监管"
+      ]
+    },
+    {
+      "topic": "古巴军事动向与俄乌停火博弈",
       "category": "国际/时政",
-      "overview": "知乎热榜显示特朗普称将在几周内决定是否对古巴采取军事行动，讨论聚焦动机与对国际经济影响。",
-      "why": "美国对古巴潜在军事行动将显著影响地缘政治与能源、贸易市场。",
-      "implication": "若局势升级，可能扰动加勒比地区稳定与国际油价；目前仍属表态阶段。",
-      "next": "关注白宫后续声明及古巴方面反应。",
+      "overview": "特朗普称将在几周内决定是否对古巴采取军事行动，美方计划在古巴周边军演，中国外交部表示坚决反对；普京称与特朗普就俄乌新年和东正教圣诞节期间停火达成一致，但未收到延长停火提议。",
+      "why": "加勒比方向军事紧张与俄乌停火窗口同时出现，牵动地缘与能源市场预期。",
+      "implication": "短期地缘风险溢价可能上升，停火能否延长存在不确定性；对国际经济的具体影响现有材料不足，需核验原文。",
+      "next": "关注美方对古巴决定、俄乌停火期限到期后的动向及各方外交表态。",
       "sources": [
         {
           "title": "特朗普称将在几周内决定是否「对古巴采取军事行动」，其动机是什么？如战争爆发会影响国际经济吗？",
@@ -278,64 +195,171 @@
           "url": "https://www.zhihu.com/question/2119730504316490898"
         },
         {
-          "title": "cuba",
-          "source": "谷歌趋势",
-          "url": "https://trends.google.com/trends/explore?date=now%201-d&geo=US&q=cuba"
+          "title": "美国计划在古巴领土周边开展军事演习，外交部表态：坚决反对！ - 京报网",
+          "source": "谷歌新闻·军事",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5GdGlMNjR6X21vX3RxZHFYQ2ItRFg2akRQV3gzRmNUQ3Z2TXpDb3p5aEdGSlN6LUhYaXQ2YkVwT3paN1pwbGhVUkxGSVA5S0N5WnFzUy1JOUFNQlhTTGc?oc=5"
+        },
+        {
+          "title": "🗞️ Anadolu | Morning Briefing 🌐 World • US aviation regulator reroutes South Florida flights over unspecified 'special",
+          "source": "X · 冲突与地缘",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBNc2pESzJOa2JEWmlvX1pkdmdmcG5NVlpIdlYxVHliSlJPb29SWml1SV84ckNfQnE0TXJvQVYzMllUNk1wMDBaRzRWSjBoaTNzaEd3dndvVVZWR012X2c3M1JSN1A?oc=5"
+        },
+        {
+          "title": "乌克兰和欧洲多国呼吁延长俄乌停火期限后，普京：与特朗普就俄乌在新年和东正教圣诞节期间停火达成一致，除此之外没收到任何其他提议。 综合塔斯社等媒体24日报道，俄罗斯总统普京在接受俄记者扎鲁宾采访时称，俄方未收到任何关于延长俄乌新一轮停火期限的",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1307994.html"
         }
       ],
       "insufficient": false,
       "tags": [
-        "美国",
-        "古巴",
-        "地缘政治"
+        "地缘政治",
+        "俄乌冲突"
       ]
     },
     {
-      "topic": "央企原董事长、原总经理同日被查",
+      "topic": "韩国启动核潜艇建造程序",
+      "category": "军事/安全",
+      "overview": "韩国总统李在明宣布韩国已启动核动力潜艇建造程序，将落实预算并展开详细设计，称可凭自主技术建造；此前韩美元首协议中美方同意韩国将核材料用于相关用途。",
+      "why": "东北亚核动力潜艇能力建设涉及地区军备平衡与核不扩散议题。",
+      "implication": "可能引发周边国家反应并改变地区海上力量格局；具体技术路径与美方条件现有材料不足，需核验原文。",
+      "next": "关注韩美后续协议细节、预算落地及周边国家表态。",
+      "sources": [
+        {
+          "title": "韩国启动核潜艇建造程序。 韩国总统李在明26日在社交媒体上宣布，韩国已启动核动力潜艇建造程序，将通过落实相关预算，着手展开详细的设计工作。李在明称，韩国可以凭借自主技术建造核动力潜艇。根据此前韩美两国元首达成的协议，美方已同意韩国将核材料用",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1307997.html"
+        },
+        {
+          "title": "韩国启动核潜艇建造程序 - 新华网",
+          "source": "新华网",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5LMWV2elhVZ0MwY0tXVUJpaDhrVFJhamgyWmFSZkdCNVlpLU9FZTViUnBPVW1LMHNVSFpwREo1NmNBWlQ2YWxnMEFjcENGR0g3Yk1qV3JBb0c0am9UMTVkSGFTU1ZqTkdzOVlNRnZjX3FEQ2E1QzdRbGhjU25tNTQ?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "东北亚安全",
+        "核潜艇"
+      ]
+    },
+    {
+      "topic": "SpaceX员工每周80小时工作后轻生，家属起诉",
+      "category": "社会/民生",
+      "overview": "知乎与IT之家报道，SpaceX一名24岁技术员每周工作约80小时、病痛中轻生，家属起诉马斯克旗下公司；SpaceX另要求《华盛顿邮报》撤稿道歉。",
+      "why": "高强度加班文化与科技公司劳工权益问题再次进入公共视野。",
+      "implication": "可能推动对科技企业工时与员工健康保障的讨论和监管关注；诉讼进展与公司回应现有材料不足，需核验原文。",
+      "next": "关注诉讼进展、SpaceX官方回应及美国劳动监管动向。",
+      "sources": [
+        {
+          "title": "SpaceX 一员工病痛中轻生，其家属称其每周工作 80 小时无时间接受治疗，哪些信息值得关注？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2119833953964253442"
+        },
+        {
+          "title": "每周 80 小时连轴转：24 岁 SpaceX 技术员病痛中绝望轻生，家属怒告马斯克旗下公司",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1047515.htm"
+        },
+        {
+          "title": "美太空探索技术公司要求《华盛顿邮报》撤稿道歉 - 东方财富",
+          "source": "谷歌新闻·科研诚信",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE54Q0ZQWUV6dUpqbWJnay15WVhZOENxMUNab3E5OXVMRHUwaExfX3FEYzNWMnBOMzgxUVlJZ0hhbHZsQ3hfRkpWTkpPTmZwcS0wVnBkS1ZqR0tTNkZ1MW41VTMzN3hIUQ?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "劳工权益",
+        "科技公司"
+      ]
+    },
+    {
+      "topic": "存储芯片价格或反转与国产芯片进展",
+      "category": "科技/AI",
+      "overview": "微博热搜出现“存储芯片价格或将反转”；B站热门讨论国产芯片发展到什么程度；另有报道称长鑫科技首次回购1352.04万股、支付5亿元。",
+      "why": "存储芯片价格周期与国产替代进展直接影响AI算力成本与供应链格局。",
+      "implication": "若价格反转，将影响下游硬件成本与厂商盈利；具体价格走势与国产化程度现有材料不足，需核验原文。",
+      "next": "关注存储原厂报价、长鑫科技后续动作及国产芯片量产进展。",
+      "sources": [
+        {
+          "title": "存储芯片价格或将反转",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%AD%98%E5%82%A8%E8%8A%AF%E7%89%87%E4%BB%B7%E6%A0%BC%E6%88%96%E5%B0%86%E5%8F%8D%E8%BD%AC"
+        },
+        {
+          "title": "国产芯片发展到什么程度了",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E5%9B%BD%E4%BA%A7%E8%8A%AF%E7%89%87%E5%8F%91%E5%B1%95%E5%88%B0%E4%BB%80%E4%B9%88%E7%A8%8B%E5%BA%A6%E4%BA%86"
+        },
+        {
+          "title": "9点1氪丨京东年终奖公布：绩效A+员工将获12倍月薪；散户大举抄底英伟达；长鑫科技:首次回购公司股份1352.04万股，支付5亿元",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4128351926904585"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "存储芯片",
+        "国产替代"
+      ]
+    },
+    {
+      "topic": "华为论文称用GPT-6.3从零开发EDA工具并超越商业软件",
+      "category": "科技/AI",
+      "overview": "知乎热榜讨论华为论文用GPT-6.3从零开发EDA工具，称14组测试全部超越商业软件；同期另有报道称华为nova 17 View首批规模预计100万至200万台。",
+      "why": "EDA是芯片设计关键环节，AI生成工具若可验证将冲击现有工业软件格局。",
+      "implication": "需区分论文宣称与可复现性，行业影响尚待独立验证；现有材料不足，需核验原文。",
+      "next": "关注论文细节、第三方复现与EDA厂商回应。",
+      "sources": [
+        {
+          "title": "怎么看华为论文用 GPT-6.3 从零开发 EDA 工具，14 组测试全部超越商业软件？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2120073849811355450"
+        },
+        {
+          "title": "消息称华为 nova 17 View 阔直板手机首批规模预计为 100 万至 200 万台",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1047457.htm"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "EDA",
+        "AI工程"
+      ]
+    },
+    {
+      "topic": "金价暴跌与市场极端化讨论",
       "category": "财经/市场",
-      "overview": "百度热搜显示某央企原董事长、原总经理同日被查。",
-      "why": "央企高管同日被查反映国企反腐持续深入，影响企业治理与市场信心。",
-      "implication": "可能引发对相关央企经营与人事调整的关注，具体企业名称需核验原文。",
-      "next": "关注官方通报及涉事企业后续人事安排。",
+      "overview": "微博热搜出现“金价暴跌核心原因”；财经媒体讨论“市场越来越极端了”，另有报道称散户大举抄底英伟达。",
+      "why": "贵金属与科技股同时出现剧烈波动，反映市场风险偏好与流动性预期变化。",
+      "implication": "短期资产配置波动加大，但暴跌具体原因现有材料不足，需核验原文。",
+      "next": "关注金价后续走势、美联储政策信号与资金流向数据。",
       "sources": [
         {
-          "title": "央企原董事长、原总经理同日被查",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A4%AE%E4%BC%81%E5%8E%9F%E8%91%A3%E4%BA%8B%E9%95%BF%E3%80%81%E5%8E%9F%E6%80%BB%E7%BB%8F%E7%90%86%E5%90%8C%E6%97%A5%E8%A2%AB%E6%9F%A5&sa=fyb_news"
+          "title": "金价暴跌核心原因",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E9%87%91%E4%BB%B7%E6%9A%B4%E8%B7%8C%E6%A0%B8%E5%BF%83%E5%8E%9F%E5%9B%A0"
+        },
+        {
+          "title": "民间智慧｜市场越来越极端了 - 东方财富",
+          "source": "谷歌新闻·财经",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1KMjVWbzJqVi1VamdIbzFhYWJMVzZEUXdnazRrbmFHZkxKeWt5ekxOTHNRVFhfRHJnNTRyTDRVRlA4RXQ2V1VjQ1ZfYjlGckc5R0NhRFFUWUFnc3dYcktxcnhuUTZmdw?oc=5"
+        },
+        {
+          "title": "9点1氪丨京东年终奖公布：绩效A+员工将获12倍月薪；散户大举抄底英伟达；长鑫科技:首次回购公司股份1352.04万股，支付5亿元",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4128351926904585"
         }
       ],
       "insufficient": false,
       "tags": [
-        "央企",
-        "反腐",
-        "公司治理"
-      ]
-    },
-    {
-      "topic": "复旦《自然》论文数据被质疑用随机数，学术诚信再受关注",
-      "category": "健康/科学",
-      "overview": "果壳科学热榜显示复旦《自然》论文数据被质疑用随机数，破绽明显。",
-      "why": "顶刊论文数据造假质疑关乎学术诚信与科研评价体系。",
-      "implication": "若质疑成立，将影响论文撤稿与机构声誉；需等待校方或期刊调查。",
-      "next": "关注复旦大学及《自然》期刊的回应与调查结果。",
-      "sources": [
-        {
-          "title": "复旦《自然》论文数据被质疑用随机数，破绽居然这么大！",
-          "source": "果壳科学",
-          "url": "https://www.guokr.com/article/470988"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "学术诚信",
-        "论文质疑",
-        "复旦"
+        "黄金",
+        "市场波动"
       ]
     }
   ],
   "method": "remote",
   "date": "2026-12-26",
-  "updatedAt": "2026-12-26T03:16:12.398Z",
-  "fingerprint": "47bd406488ec2b97",
+  "updatedAt": "2026-12-26T06:26:26.470Z",
+  "fingerprint": "f5ef98f4b00e6a37",
   "stale": false
 }
