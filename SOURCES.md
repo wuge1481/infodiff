@@ -22,6 +22,20 @@
 - [Lemmy.World 科技](https://lemmy.world/c/technology?sort=Hot)按社区 Hot 排序，保留讨论链接和统计。访问原站请遵守[年龄要求和条款](https://legal.lemmy.world/tos/)。[Physics Stack Exchange](https://physics.stackexchange.com/?tab=hot) 与 Stack Overflow 热问展示作者、来源和每项许可，译题如有则保留原题。见[许可说明](https://physics.stackexchange.com/help/licensing)。
 - 简报和榜单用材料编号解析出处。旧版按近似标题附加的关联链接不再作为引用展示或复制。来源类型按链接识别，模型仍可能误选编号，请打开原文核对。
 
+### 七路新闻源复核
+
+2026-12-26 复核时保留 30 天筛选、同文去重和原始发布日期。浏览器打开[分类新闻](https://wuge1481.github.io/infodiff/#news)后展开「查看状态」，可以搜索原名、现名、域名或错误原因。一个入口改用另一家媒体时，只计入一次，选入的文章由实际发布者署名。旧筛选链接提供跳转提示。以下日期是当次核对结果，服务可能继续调整。
+
+| 入口 | 复核与现在的取法 |
+| --- | --- |
+| Nature 药物发现 | [原订阅](https://www.nature.com/nrd.rss)多次返回 503，保留首选。失败后依次读取 [Europe PMC](https://europepmc.org/search?query=ISSN%3A1474-1776%20SORT_DATE%3Ay) 和 [Crossref](https://api.crossref.org/journals/1474-1784/works?sort=published-online&order=desc&rows=30)。按[期刊资料](https://www.nature.com/nrd/journal-information)核对 ISSN 1474-1776 / 1474-1784，限定本刊 DOI。使用明确的在线日期，原文旁提供题录链接。索引只取标题和出版信息，原文可能要求订阅。 |
+| France 24 | [英文 RSS](https://www.france24.com/en/rss)在不同轮次有 200 和 403。优先直连，失败后用 Google 新闻英文索引，要求有日期且发布方属于 france24.com。 |
+| WHO 新闻 | 旧 RSS 中有 2020 年原稿带 2026 年时间。现读 [WHO 新闻室](https://www.who.int/news)的公开列表，按文章路径匹配[官方中文稿](https://www.who.int/zh/news)，标题、链接使用同一语言。英文列表不可用时可独立使用中文列表。 |
+| WSJ 市场 | 旧订阅最新条目为 2025-01-27。改用[道琼斯现行市场订阅](https://feeds.content.dowjones.io/public/rss/RSSMarketsMain)，仅收录 WSJ 原文。部分原文需订阅。 |
+| 人民网时政 | 旧 RSS 停在 2025-06-05。取[人民网首页](https://www.people.com.cn/)内时政频道带日期的文章链接。只精确到日，部分原文为 HTTP 链接。 |
+| MDN 博客 | [原站](https://developer.mozilla.org/en-US/blog/)和[订阅](https://developer.mozilla.org/en-US/blog/rss.xml)最新为 2026-06-15。无近期文章时改为「MDN 兼容性数据」，依次核对 [GitHub 正式版](https://github.com/mdn/browser-compat-data/releases)和 [npm 包](https://www.npmjs.com/package/@mdn/browser-compat-data)登记的发布时间，排除草稿、预发布与 nightly。 |
+| VG247 | [综合订阅](https://www.vg247.com/feed)和[新闻订阅](https://www.vg247.com/feed/news)最新为 2026-06-02，旧攻略修改时间不算新闻。无近期稿时先用 [AUTOMATON](https://automaton-media.com/en/feed/) 的游戏报道，再试 [VGC](https://www.videogameschronicle.com/feed/)。 |
+
 ## 模型和其他信息
 
 [模型实验室](docs/MODELS.md) 列出原榜、权重、发布版本匹配和使用限制。历史备用测评记录标有样本和日期，不与新榜拼接。免费文本报价不保证额度和可用性。本地显存按量化和上下文条件估算。
