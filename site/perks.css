@@ -1,0 +1,57 @@
+/* 福利页沿用现有主题，区分目录切换、条件筛选和探测读数。 */
+.perk-catalogs {
+  display:flex;
+  gap:clamp(14px, 4vw, 30px);
+  border-bottom:1px solid var(--line);
+  margin:0 0 13px;
+}
+.perk-catalogs button {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  margin-bottom:-1px;
+  padding:6px 3px 9px;
+  color:var(--soft);
+  font-weight:650;
+  border-bottom:2px solid transparent;
+}
+.perk-catalogs button[aria-pressed=true] { color:var(--blue); border-bottom-color:currentColor }
+.perk-catalogs button:hover { color:var(--blue) }
+.perk-catalogs b {
+  font-size:.78rem;
+  padding:2px 7px;
+  line-height:1.35;
+  border-radius:8px;
+  background:var(--inset);
+}
+.perk-catalogs [aria-pressed=true] b { background:var(--tint) }
+.perk-filters { margin-bottom:12px }
+.perk-filters .chip { min-height:36px }
+.perk-stats strong { color:var(--ink); font-weight:600 }
+.perk-grid { grid-template-columns:repeat(auto-fill,minmax(min(318px,100%),1fr)) }
+.perk-card { overflow-wrap:anywhere }
+.perk-card .perk-region { margin-top:-5px; font-size:.77rem }
+.perk-card.ending { border-color:color-mix(in srgb,#d9821a 42%,var(--line)) }
+.perk-card .perk-badge.down { background:rgba(212,73,57,.12); color:#b03d32 }
+[data-theme=dark] .perk-card .perk-badge.down { color:#ffaba2 }
+.perk-metrics {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:center;
+  font-size:.79rem;
+  text-align:center;
+  background:var(--inset);
+  color:var(--soft);
+  padding:9px 0;
+  border-radius:9px;
+}
+.perk-metrics span+span { border-left:1px solid var(--line) }
+.perk-metrics b { color:var(--ink); font-variant-numeric:tabular-nums }
+.perk-models span:first-child { padding-inline:0; background:none; color:var(--soft) }
+.perk-sources { overflow-wrap:anywhere }
+@media (max-width:640px) {
+  .perk-card { padding:15px }
+  .perk-catalogs { flex-wrap:wrap }
+  .perk-filters .chip { flex:1 0 auto; padding-inline:8px }
+}

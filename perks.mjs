@@ -1,9 +1,9 @@
 // AI 福利数据：社区整理的平台赠送/免费额度（含时效），与海外免费 API 的可用性探测。
 // 全部来自公开仓库；每个来源独立容错，失败时沿用上一次成功的 perks.json 并标注 stale。
 // 不抓取、不保存任何个人账号信息；活动与额度随时会变，页面只做索引，以官方页面为准。
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "site", "data");
@@ -102,42 +102,35 @@ function officialUrl(raw) {
     if (/^(i|invite|inv|r|refer|referral|aff)$/i.test(first) || /invite|referral/i.test(u.pathname) || referralParam) {
       return u.origin + "/";
     }
-    const cleanPath = u.pathname.replace(/\/+$/, "");
-    return u.origin + cleanPath + "/";
+    return u.origin + u.pathname;
   } catch { return ""; }
 }
 
-function pad(n) { return String(n).padStart(2, "0"); }
-
-function findDates(text, now) {
+function findDates(text) {
   const out = new Set();
   const add = (y, m, d) => {
     y = Number(y); m = Number(m); d = Number(d);
     if (!(y >= 2020 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return;
-    const t = Date.UTC(y, m - 1, d, 15, 59, 59); // 北京时间当日 23:59:59
-    if (!Number.isFinite(t)) return;
+    const t = Date.UTC(y, m - 1, d, 15, 59, 59, 999); // 北京时间当日 23:59:59
+    if (new Date(t).getUTCDate() !== d) return;
     out.add(t);
   };
   for (const re of [/(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/g, /(\d{4})年(\d{1,2})月(\d{1,2})日?/g]) {
     for (const m of text.matchAll(re)) add(m[1], m[2], m[3]);
   }
-  const bjYear = new Date(now.getTime() + 8 * 3600000).getUTCFullYear();
-  for (const m of text.matchAll(/(\d{1,2})月(\d{1,2})日/g)) {
-    let t = Date.UTC(bjYear, Number(m[1]) - 1, Number(m[2]), 15, 59, 59);
-    if (t < now.getTime() - 60 * 86400000) t = Date.UTC(bjYear + 1, Number(m[1]) - 1, Number(m[2]), 15, 59, 59);
-    out.add(new Date(t).getUTCFullYear(), new Date(t).getUTCMonth() + 1, new Date(t).getUTCDate());
-  }
+  // 仅有月日的活动不能靠抓取年份推断，更不能把去年已结束的活动顺延到明年。
   return [...out].sort((a, b) => a - b);
 }
 
 function statusOf(validity, expiresAt, now) {
   if (expiresAt) {
     if (expiresAt < now.getTime()) return "expired";
-    if (expiresAt - now.getTime() <= 7 * 86400000) return "ending";
+    const bjDay = ms => Math.floor((ms + 8 * 3600000) / 86400000);
+    if (bjDay(expiresAt) - bjDay(now.getTime()) <= 7) return "ending";
     return "active";
   }
   const v = validity || "";
-  if (/以官方|以官网|以控制台|为准|待核实|未公布|未查到/.test(v)) return "unverified";
+  if (/\d{1,2}月\d{1,2}日|以官方|以官网|以控制台|为准|待核实|未公布|未查到/.test(v)) return "unverified";
   if (/永久|长期|持续/.test(v)) return "active";
   if (/领取|开通|注册|激活|每次|每[日周月]|重置|有效期/.test(v)) return "active";
   return "unverified";
@@ -147,17 +140,17 @@ function hasMeaningfulStudent(text) {
   if (!text) return false;
   if (/未查到|未找到|无学生|没有学生|无校园|暂无|不适用|N\/A|none/i.test(text)) return false;
   if (/已(?:经)?(?:终止|停止|下线|结束|取消)|停止(?:接受|兑换|申请)|已下线|已过期/.test(text)) return false;
-  return true;
+  return !/开源项目/.test(text) || /学生|高校|校园|教育|学术|研究生|Educate/i.test(text);
 }
 
 function verifiedDateOf(note) {
-  const m = note.match(/核实于\s*(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/)
-    || note.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
-  return m ? `${m[1]}-${pad(m[2])}-${pad(m[3])}` : "";
+  const m = note.match(/核实于\s*(\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}日?)/);
+  const [time] = m ? findDates(m[1]) : [];
+  return time ? new Date(time).toISOString().slice(0, 10) : "";
 }
 
 // ---------- 解析社区维护的中文福利表（Part 1） ----------
-function parseDomestic(markdown, now) {
+export function parseDomestic(markdown, now = new Date()) {
   const start = markdown.search(/^##\s*Part\s*1/m);
   const body = start >= 0 ? markdown.slice(start) : markdown;
   const end = body.search(/^##\s*Part\s*2/m);
@@ -175,9 +168,10 @@ function parseDomestic(markdown, now) {
       const cells = trimmed.replace(/^\|/, "").replace(/\|\s*$/, "").split("|");
       if (cells.length < 2) continue;
       const key = plain(cells[0]).replace(/[:\s]+$/, "");
-      if (!key || /^[-:]+$/.test(key)) continue;
+      if (!key || /^[-:]+$/.test(key) || key === "字段" || /邀请注册入口/.test(key)) continue;
       rows[key] = cells.slice(1).join("|").trim();
     }
+    if (!rows["平台名称"] && !rows["注册福利"]) continue;
     const nameCell = rows["平台名称"] || heading[1];
     const name = plain(nameCell) || plain(heading[1]);
     if (!name) continue;
@@ -185,7 +179,10 @@ function parseDomestic(markdown, now) {
     const url = rawLink ? officialUrl(rawLink) : "";
     const benefit = plain(rows["注册福利"] || "");
     const validity = plain(rows["有效期"] || "");
-    const referral = plain(rows["邀请/拉新奖励"] || rows["邀请奖励"] || rows["拉新奖励"] || rows["邀请福利"] || "");
+    const referral = plain(rows["邀请/拉新奖励"] || rows["邀请奖励"] || rows["拉新奖励"] || rows["邀请福利"] || "")
+      .replace(/[。；]?\s*保留\s*issue\s*#\d+.*$/i, "")
+      .replace(/；领取时可填写投稿人邀请码.*$/, "")
+      .replace(/邀请码[：:\s]+[a-z0-9_-]{4,}/gi, "邀请码");
     const student = plain(rows["学生福利"] || "");
     const requirement = plain(rows["前置条件"] || "");
     const note = plain(rows["备注"] || "");
@@ -195,7 +192,7 @@ function parseDomestic(markdown, now) {
     // “实访核实于 2026-12-12”这类是核实日期而不是截止日期，不能当作有效期。
     const validityForDates = validity
       .replace(/(?:实访|核实于|核实|更新于|检查于|查看于|收录于)\s*\d{4}\s*[-/.年]\s*\d{1,2}\s*[-/.月]\s*\d{1,2}\s*日?/g, "");
-    const dates = findDates(validityForDates, now);
+    const dates = findDates(validityForDates.replace(/\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}日?\s*(?:起|开始|开放|上线|生效)/g, ""));
     const expiresAt = dates.length ? dates[dates.length - 1] : null;
     const status = statusOf(validity, expiresAt, now);
     out.push({
@@ -214,7 +211,14 @@ function parseDomestic(markdown, now) {
 }
 
 // ---------- 合并海外免费 API：freellm 探测状态 + mnfst 收录信息 ----------
-const GLOBAL_STATUS = { operational: "ok", degraded: "partial", offline: "down", unverified: "unverified" };
+// statusRaw 保留上游标记，status 与展示的模型探测结果一致。
+function probeStatus(p) {
+  if (!Number.isSafeInteger(p.probe_ok) || p.probe_ok < 0) return "unverified";
+  if (p.probe_ok === 0) return p.probe_failing > 0 ? "down" : "unverified";
+  const total = p.free_models_count;
+  const untested = p.probe_untested ?? (Number.isSafeInteger(total) ? total - p.probe_ok - p.probe_failing : null);
+  return p.probe_failing === 0 && untested === 0 && (total == null || p.probe_ok === total) ? "ok" : "partial";
+}
 function normName(name = "") {
   return String(name).toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9]/g, "");
 }
@@ -229,7 +233,7 @@ function parseGlobal(freellmRaw, mnfstRaw) {
     if (!key) continue;
     map.set(key, {
       name,
-      status: GLOBAL_STATUS[String(p.status || "").toLowerCase()] || "unverified",
+      status: probeStatus(p),
       statusRaw: p.status || "",
       freeModels: Number.isFinite(p.free_models_count) ? p.free_models_count : null,
       probe: { ok: p.probe_ok ?? null, failing: p.probe_failing ?? null, untested: p.probe_untested ?? null },
@@ -238,7 +242,7 @@ function parseGlobal(freellmRaw, mnfstRaw) {
       detail: "",
       models: [],
       country: "", flag: "",
-      url: safeHttp(p.api_key_url) || safeHttp(p.url) || "",
+      url: officialUrl(p.api_key_url) || officialUrl(p.url) || "",
       baseUrl: safeHttp(p.base_url) || "",
       sources: ["freellm"],
     });
@@ -249,8 +253,9 @@ function parseGlobal(freellmRaw, mnfstRaw) {
     if (!key) continue;
     const models = (Array.isArray(p.models) ? p.models : []).map(m => m && (m.name || m.id)).filter(Boolean).slice(0, 8);
     const existing = map.get(key);
-    const url = safeHttp(p.url) || "";
+    const url = officialUrl(p.url) || "";
     if (existing) {
+      existing.directoryUrl = url;
       existing.detail = plain(p.description || "");
       existing.country = p.country || existing.country;
       existing.flag = p.flag || existing.flag;
@@ -283,6 +288,50 @@ function parseGlobal(freellmRaw, mnfstRaw) {
   }));
 }
 
+// 旧快照已经合并了两家目录。只还原本轮缺失的那一侧，避免覆盖另一侧的新增或删除。
+function restoreProvider(id, row) {
+  if (id === "freellm") return {
+    provider: row.name, status: row.statusRaw, free_models_count: row.freeModels,
+    probe_ok: row.probe?.ok, probe_failing: row.probe?.failing, probe_untested: row.probe?.untested,
+    max_context: row.maxContext, tagline: row.sum, api_key_url: row.url, base_url: row.baseUrl,
+  };
+  const merged = row.sources.includes("freellm");
+  return {
+    name: row.name, description: row.detail, flag: row.flag, country: row.country,
+    models: (row.models || []).map(name => ({ name })),
+    url: merged ? row.directoryUrl : row.url, baseUrl: merged ? "" : row.baseUrl,
+  };
+}
+
+export function combineGlobal(freellm, mnfst, previous) {
+  const sources = [];
+  function providers(id, raw) {
+    const fresh = Array.isArray(raw?.providers)
+      ? raw.providers.filter(p => p && normName(id === "freellm" ? p.provider || p.name : p.name))
+      : [];
+    const old = previous?.sources?.find(s => s.id === id);
+    const rows = fresh.length ? fresh : (previous?.global || [])
+      .filter(row => row.sources?.includes(id)).map(row => restoreProvider(id, row));
+    const updatedAt = fresh.length ? raw.catalog_updated_at || raw.lastUpdated : old?.updatedAt;
+    sources.push({
+      id, name: SOURCES[id].name, home: SOURCES[id].home, count: rows.length,
+      status: fresh.length ? "ok" : rows.length ? "stale" : "error",
+      updatedAt: updatedAt || "",
+      ...(id === "freellm" ? { dashboard: safeHttp(fresh.length ? raw.dashboard_url : old?.dashboard) } : {}),
+    });
+    return { providers: rows };
+  }
+  const global = parseGlobal(providers("freellm", freellm), providers("mnfst", mnfst));
+  for (const row of global) {
+    const stale = sources.filter(s => s.status === "stale" && row.sources.includes(s.id));
+    if (stale.length) {
+      row.stale = true;
+      row.staleSources = stale.map(s => s.id);
+    }
+  }
+  return { global, sources };
+}
+
 async function main() {
   if (!existsSync(DATA_DIR)) mkdirSync(DATA_DIR, { recursive: true });
   const now = new Date();
@@ -304,7 +353,11 @@ async function main() {
     log(`社区福利表 ${items.length} 个平台（即将到期 ${items.filter(i => i.status === "ending").length}，已结束 ${items.filter(i => i.status === "expired").length}）`);
   } catch (e) {
     if (Array.isArray(previous?.domestic) && previous.domestic.length) {
-      domestic = previous.domestic.map(it => ({ ...it, stale: true }));
+      domestic = previous.domestic.map(it => {
+        const [deadline] = findDates(String(it.expiresAt || ""));
+        const status = deadline ? statusOf(it.validity, deadline, now) : it.status;
+        return { ...it, status, stale: true };
+      });
       sourceInfo("cn", "stale", domestic.length);
       warn("社区福利表抓取失败，沿用旧版:", e.message);
     } else {
@@ -314,45 +367,19 @@ async function main() {
   }
 
   // 2) 海外免费 API（两个来源独立容错）
-  let freellmData = null, mnfstData = null;
-  let freellmOk = false, mnfstOk = false;
-  try {
-    freellmData = JSON.parse(await fetchSourceText(SOURCES.freellm));
-    freellmOk = Array.isArray(freellmData.providers);
-    if (!freellmOk) throw new Error("providers 字段缺失");
-  } catch (e) { warn("freellm 状态目录抓取失败:", e.message); }
-  try {
-    mnfstData = JSON.parse(await fetchSourceText(SOURCES.mnfst));
-    mnfstOk = Array.isArray(mnfstData.providers);
-    if (!mnfstOk) throw new Error("providers 字段缺失");
-  } catch (e) { warn("mnfst 目录抓取失败:", e.message); }
-
-  let global = [];
-  if (freellmOk || mnfstOk) {
-    global = parseGlobal(freellmOk ? freellmData : null, mnfstOk ? mnfstData : null);
-    sourceInfo("freellm", freellmOk ? "ok" : "error", freellmData?.summary?.total_providers ?? 0,
-      freellmOk ? { updatedAt: freellmData.catalog_updated_at || "", dashboard: safeHttp(freellmData.dashboard_url) } : {});
-    sourceInfo("mnfst", mnfstOk ? "ok" : "error", mnfstData?.lastUpdated ? undefined : undefined);
-    // 记录 mnfst 的更新时间与入库数量
-    const mn = sourcesOut[sourcesOut.length - 1];
-    mn.count = Array.isArray(mnfstData?.providers) ? mnfstData.providers.length : 0;
-    if (mnfstOk) mn.updatedAt = mnfstData.lastUpdated || "";
-    if (!freellmOk && Array.isArray(previous?.global) && previous.global.length) {
-      // 只有 freellm 失败：用旧版中的 freellm 字段补齐较难，直接沿用旧版并标注 stale 更诚实。
-      global = previous.global.map(it => ({ ...it, stale: true }));
-      const idx = sourcesOut.findIndex(s => s.id === "freellm");
-      if (idx >= 0) sourcesOut[idx] = { ...sourcesOut[idx], status: "stale", count: previous.global.length };
+  async function loadDirectory(id) {
+    try {
+      const data = JSON.parse(await fetchSourceText(SOURCES[id]));
+      if (!Array.isArray(data?.providers) || !data.providers.length) throw new Error("目录为空");
+      return data;
+    } catch (e) {
+      warn(SOURCES[id].name + " 抓取失败:", e.message);
+      return null;
     }
-    log(`海外免费 API 合并 ${global.length} 家（freellm ${freellmOk ? "ok" : "失败"}，mnfst ${mnfstOk ? "ok" : "失败"}）`);
-  } else if (Array.isArray(previous?.global) && previous.global.length) {
-    global = previous.global.map(it => ({ ...it, stale: true }));
-    sourceInfo("freellm", "stale", previous.global.length);
-    sourceInfo("mnfst", "stale", previous.global.length);
-    warn("海外免费 API 两个来源都失败，沿用旧版");
-  } else {
-    sourceInfo("freellm", "error", 0);
-    sourceInfo("mnfst", "error", 0);
   }
+  const [free, directory] = await Promise.all(["freellm", "mnfst"].map(loadDirectory));
+  const { global, sources } = combineGlobal(free, directory, previous);
+  sourcesOut.push(...sources);
 
   const out = {
     schemaVersion: 1,
@@ -367,4 +394,6 @@ async function main() {
     sourcesOut.map(s => `${s.id}=${s.status}`).join(" "));
 }
 
-main().catch(e => { warn("生成失败:", e.message); process.exit(1); });
+if (process.argv[1] && existsSync(process.argv[1]) && pathToFileURL(realpathSync.native(process.argv[1])).href === import.meta.url) {
+  main().catch(e => { warn("生成失败:", e.message); process.exit(1); });
+}

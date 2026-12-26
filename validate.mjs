@@ -73,6 +73,25 @@ if (hot && Array.isArray(hot.platforms)) {
   errors.push("hot.platforms 缺失或非数组");
 }
 
+// 自托管可从没有新栏目的旧备份升级。检查存在的文件是否能被阅读器加载。
+if (existsSync(join(DATA,"learn.json"))) {
+  const course=read("learn.json");
+  for (const key of ["areas","concepts","paths","resources","quiz"]) {
+    check(Array.isArray(course?.[key]),"learn."+key+" 缺失或非数组");
+  }
+  if (Array.isArray(course?.quiz)) for (const q of course.quiz) {
+    check(q?.id && q.q && Array.isArray(q.options) && q.options.length>=2 &&
+      q.options.every(option=>typeof option==="string" && option.trim()) &&
+      Number.isInteger(q.answer) && q.answer>=0 && q.answer<q.options.length, "通识题缺少有效题干、选项或答案");
+  }
+}
+if (existsSync(join(DATA,"perks.json"))) {
+  const perks=read("perks.json");
+  for (const key of ["domestic","global"]) {
+    check(Array.isArray(perks?.[key]) && perks[key].every(item=>item?.name), "perks."+key+" 目录结构异常");
+  }
+}
+
 // anime：允许单个来源失败（空季度 / Bangumi 不可用），但结构必须在
 const anime = existsSync(join(DATA, "anime.json")) ? read("anime.json") : null;
 if (anime) {

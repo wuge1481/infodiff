@@ -1,4 +1,4 @@
-import { esc, prefs, matches, external } from './ui.js?v=25';
+import { esc, prefs, matches, external } from './ui.js?v=26';
 
 // 「计算机通识」板块：每日一词 / 知识地图 / 学习路径 / 每周小测 / 资源库 / 进度。
 // 概念覆盖 AI 专题与计算机基础（网络、安全、硬件、编程、算法）。
@@ -43,9 +43,8 @@ const QUIZ_CONCEPT = {
   q11: 'rag', q12: 'system-prompt', q13: 'agent', q14: 'mcp', q15: 'function-calling',
   q16: 'memory', q17: 'alignment', q18: 'guardrails', q19: 'privacy', q20: 'evaluation',
 };
-const ui = { area: 'all', resLevel: 'all', offset: 0, answers: {}, quiz: null };
+const ui = { area: 'all', resLevel: 'all', offset: 0, quiz: null };
 let currentData = null;
-let currentPicks = [];
 
 const todayBJ = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
 const dayNo = day => Math.floor(Date.parse(day + 'T00:00:00Z') / 86400000);
@@ -67,18 +66,42 @@ function readList(key) {
 }
 function writeList(key, arr) { return prefs.set('learn-' + key, JSON.stringify(arr)); }
 function readStages() {
-  try { const v = JSON.parse(prefs.get('learn-stage', '{}')); return v && typeof v === 'object' ? v : {}; } catch { return {}; }
+  try {
+    const v = JSON.parse(prefs.get('learn-stage', '{}'));
+    return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  } catch { return {}; }
 }
-function storedQuiz() {
-  try { const v = JSON.parse(prefs.get('learn-quiz', 'null')); return v && v.week === weekNo() ? v : null; } catch { return null; }
+// 保留原有周次及旧版成绩。答过题后按题目 id 恢复，追加题目时答案不会错位。
+function weeklyQuiz(questions) {
+  const week = weekNo();
+  if (!Array.isArray(questions)) return null;
+  const bank = new Map(questions.filter(q => q?.id && q.q && Array.isArray(q.options)
+    && q.options.length === 4 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4).map(q => [q.id, q]));
+  if (!bank.size) return null;
+  let saved;
+  try { saved = JSON.parse(prefs.get('learn-quiz', 'null')); } catch { /* 损坏的本机记录 */ }
+  if (saved?.week !== week) saved = null;
+  const all = [...bank.values()], count = Math.min(5, all.length);
+  const pinned = Array.isArray(saved?.ids) && saved.ids.length > 0 && saved.ids.length <= 5
+    && new Set(saved.ids).size === saved.ids.length && saved.ids.every(id => bank.has(id));
+  const picks = pinned ? saved.ids.map(id => bank.get(id))
+    : Array.from({ length: count }, (_, i) => all[(week * 5 + i) % all.length]);
+  const answers = picks.map((q, i) => {
+    const a = pinned && saved.answers?.[i];
+    return Number.isInteger(a) && a >= 0 && a < q.options.length ? a : null;
+  });
+  const legacy = saved && !saved.ids && saved.total === count
+    && Number.isInteger(saved.score) && saved.score >= 0 && saved.score <= count;
+  const done = legacy || (saved?.submitted === true && answers.every(a => a !== null));
+  const score = legacy ? saved.score : picks.filter((q, i) => q.answer === answers[i]).length;
+  return { week, picks, answers, done, legacy, score };
 }
+function saveQuiz({ week, picks, answers }, submitted = false) {
+  return prefs.set('learn-quiz', JSON.stringify({ week, ids: picks.map(q => q.id), answers, submitted }));
+}
+const answerCount = quiz => quiz.answers.filter(a => a !== null).length;
+const conceptOf = question => question.concept || QUIZ_CONCEPT[question.id];
 
-function picksOf(quiz) {
-  if (!Array.isArray(quiz) || !quiz.length) return [];
-  const n = quiz.length, w = weekNo(), out = [];
-  for (let i = 0; i < Math.min(5, n); i++) out.push(quiz[(((w * 5) + i) % n + n) % n]);
-  return out;
-}
 function dailyOf(data) {
   const list = data.concepts || [];
   if (!list.length) return null;
@@ -87,7 +110,7 @@ function dailyOf(data) {
 }
 
 function tag(areaName, level) {
-  return `<span class="learn-tags"><span class="learn-tag area">${esc(areaName)}</span><span class="learn-tag level-${level}">${esc(LEVELS[level] || '入门')}</span></span>`;
+  return `<span class="learn-tags"><span class="learn-tag area">${esc(areaName)}</span><span class="learn-tag level-${esc(level)}">${esc(LEVELS[level] || '入门')}</span></span>`;
 }
 
 function relatedChips(concept, byId, terms) {
@@ -97,10 +120,11 @@ function relatedChips(concept, byId, terms) {
     `<button class="chip" data-learn-act="goto" data-id="${esc(id)}">${esc(terms.get(id) || id)}</button>`).join('')}</div>`;
 }
 
-function conceptBody(c, ctx) {
+function conceptBody(c, ctx, daily = false) {
   const { byId, terms, learned, saved, areaName } = ctx;
   const learnedOn = learned.has(c.id), savedOn = saved.has(c.id);
   return `${tag(areaName(c.area), c.level)}
+    ${daily ? `<h3>${esc(c.term)}</h3>` : ''}
     <p class="learn-oneliner">${esc(c.oneLiner || '')}</p>
     <div class="learn-quote"><b>打个比方</b><p>${esc(c.analogy || '')}</p></div>
     <p class="learn-detail">${esc(c.detail || '')}</p>
@@ -110,67 +134,68 @@ function conceptBody(c, ctx) {
     <div class="learn-actions">
       <button class="learn-btn${learnedOn ? ' on' : ''}" data-learn-act="learn" data-id="${esc(c.id)}" aria-pressed="${learnedOn}">${learnedOn ? '✓ 学会了' : '标记学会'}</button>
       <button class="learn-btn${savedOn ? ' on' : ''}" data-learn-act="save" data-id="${esc(c.id)}" aria-pressed="${savedOn}">${savedOn ? '★ 已收藏' : '☆ 收藏'}</button>
-      <button class="learn-btn" data-learn-act="ask" data-id="${esc(c.id)}">问 AI 解释</button>
+      <button class="learn-btn" data-learn-act="ask" data-id="${esc(c.id)}">向 AI 提问</button>
+      ${!daily && ui.quiz?.done && !ui.quiz.legacy && ui.quiz.picks.some(q => conceptOf(q) === c.id)
+        ? '<button class="learn-btn" data-learn-act="jump" data-v="quiz">返回小测</button>' : ''}
     </div>
     ${relatedChips(c, byId, terms)}`;
 }
 
 function conceptDetails(c, ctx) {
   return `<details class="learn-item" data-cid="${esc(c.id)}">
-    <summary><span class="learn-item-term">${esc(c.term)}</span><span class="learn-item-line">${esc(c.oneLiner || '')}</span><span class="learn-tag level-${c.level}">${esc(LEVELS[c.level] || '入门')}</span></summary>
+    <summary><span class="learn-item-term">${esc(c.term)}</span><span class="learn-item-line">${esc(c.oneLiner || '')}</span><span class="learn-tag level-${esc(c.level)}">${esc(LEVELS[c.level] || '入门')}</span></summary>
     <div class="learn-item-body">${conceptBody(c, ctx)}</div>
   </details>`;
 }
 
-function renderQuiz(data, ctx) {
-  const quiz = data.quiz || [];
-  currentPicks = picksOf(quiz);
-  if (!currentPicks.length) return '';
-  const stored = ui.quiz || storedQuiz();
-  const areaName = ctx.areaName;
-  if (stored) {
-    const rows = currentPicks.map((q, i) => {
-      const cid = q.concept || QUIZ_CONCEPT[q.id];
+function renderQuiz(ctx) {
+  if (!ui.quiz) return '';
+  const { picks, answers, done, score, legacy } = ui.quiz;
+  const heading = `<h2 tabindex="-1">每周小测 <small>${picks.length} 题 · 每周四轮换</small></h2>`;
+  if (done) {
+    const rows = legacy ? '<p class="note">旧版仅保留了成绩，可重做本周题目查看逐题解析。</p>' : picks.map((q, i) => {
+      const cid = conceptOf(q);
       const back = cid && ctx.byId.has(cid)
         ? `<button class="chip learn-back" data-learn-act="goto" data-id="${esc(cid)}">回看概念：${esc(ctx.terms.get(cid) || cid)} ↗</button>`
         : '';
       return `<div class="learn-q done">
       <p><b>${i + 1}. ${esc(q.q)}</b></p>
-      <div class="learn-opts">${q.options.map((o, j) => `<span class="${j === q.answer ? 'right' : ''}">${esc(o)}${j === q.answer ? ' ✓' : ''}</span>`).join('')}</div>
+      <div class="learn-opts">${q.options.map((o, j) => {
+        const selected = j === answers[i], right = j === q.answer;
+        return `<span class="${right ? 'right' : selected ? 'wrong' : ''}">${esc(o)}${right ? ' ✓ 正解' : ''}${selected ? ' · 你的选择' : ''}</span>`;
+      }).join('')}</div>
       <p class="learn-explain">${esc(q.explain || '')} ${back}</p></div>`;
     }).join('');
     return `<section class="panel block learn-block" id="learn-quiz">
-      <h2>每周小测 <small>5 题 · 每周轮换</small></h2>
-      <p class="learn-score">本周成绩 <b>${stored.score} / ${stored.total}</b> ${stored.score === stored.total ? '🎉 全对！' : stored.score >= stored.total - 1 ? '不错！' : '没关系，回去看看知识地图再试一次。'}</p>
+      ${heading}
+      <p class="learn-score">本周成绩 <b>${score} / ${picks.length}</b> ${score === picks.length ? '🎉 全对！' : score && score >= picks.length - 1 ? '不错！' : '没关系，回去看看知识地图再试一次。'}</p>
       ${rows}
       <button class="more" data-learn-act="quiz-retry">再做一次</button>
     </section>`;
   }
-  const rows = currentPicks.map((q, i) => `<fieldset class="learn-q">
+  const rows = picks.map((q, i) => `<fieldset class="learn-q">
     <legend>${i + 1}. ${esc(q.q)}</legend>
     <div class="learn-opts">
-      ${q.options.map((o, j) => `<label><input type="radio" name="lq${i}" value="${j}" data-learn-quiz="${i}" ${ui.answers[i] === j ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}
+      ${q.options.map((o, j) => `<label><input type="radio" name="lq${i}" value="${j}" data-learn-quiz="${i}" ${answers[i] === j ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}
     </div></fieldset>`).join('');
   return `<section class="panel block learn-block" id="learn-quiz">
-    <h2>每周小测 <small>5 题 · 每周轮换</small></h2>
-    <p class="note">做错的题不用慌，提交后会告诉你为什么。</p>
+    ${heading}
+    <p class="note"><span data-learn-count aria-live="polite">已答 ${answerCount(ui.quiz)}/${picks.length}</span> · 答完查看解析，可随时回来继续。</p>
     ${rows}
     <button class="solid learn-submit" data-learn-act="quiz-submit">提交答案</button>
   </section>`;
 }
 
-function renderResources(data, ctx, q) {
+function renderResources(data, q) {
   const res = data.resources || [];
-  const q2 = q || '';
-  const list = res.filter(r => {
-    if (ui.resLevel !== 'all' && r.level !== ui.resLevel) return false;
-    return matches(q2, r.name, r.note, r.type, r.level, r.lang);
-  });
-  if (!list.length) return '';
+  const matched = res.filter(r => matches(q, r.name, r.note, r.type, r.level, r.lang));
+  if (!matched.length) return '';
+  const list = matched.filter(r => ui.resLevel === 'all' || r.level === ui.resLevel);
   const chips = ['all', '入门', '进阶'].map(l => `<button class="chip" data-learn-act="res" data-v="${l}" aria-pressed="${ui.resLevel === l}">${l === 'all' ? '全部' : l}</button>`).join('');
   return `<section class="panel block learn-block" id="learn-res">
-    <h2>资源库 <small>${res.length} 个精选 · 挑一个开始</small></h2>
+    <h2>资源库 <small>显示 ${list.length}/${matched.length} 个</small></h2>
     <div class="chips learn-filter">${chips}</div>
+    ${list.length ? '' : '<p class="note">这个难度没有匹配的资源，请切换到「全部」。</p>'}
     <div class="learn-res-list">
       ${list.map(r => `<div class="learn-res">
         <div class="learn-res-head">${external(r.url, esc(r.name))}
@@ -193,7 +218,7 @@ function renderPaths(data, ctx) {
   const cards = paths.map(p => {
     const rows = (p.stages || []).map((s, i) => {
       const key = p.id + ':' + i;
-      const checked = !!stages[key];
+      const checked = stages[key] === true;
       if (checked) done++;
       total++;
       const cs = (s.concepts || []).map(id => ctx.byId.has(id)
@@ -227,27 +252,30 @@ export function renderLearn(data, state, empty) {
   const terms = new Map(concepts.map(c => [c.id, c.term]));
   const areas = data.areas || [];
   const areaName = id => (areas.find(a => a.id === id) || {}).name || id;
-  const learned = new Set(readList('learned'));
-  const saved = new Set(readList('saved'));
+  const learned = new Set(readList('learned').filter(id => byId.has(id)));
+  const saved = new Set(readList('saved').filter(id => byId.has(id)));
   const ctx = { byId, terms, learned, saved, areaName };
-  const stored = ui.quiz || storedQuiz();
+  const quiz = ui.quiz = weeklyQuiz(data.quiz);
   const stages = readStages();
-  const doneCount = Object.values(stages).filter(Boolean).length;
-  const totalStages = (data.paths || []).reduce((n, p) => n + (p.stages || []).length, 0);
+  const stageKeys = (data.paths || []).flatMap(p => (p.stages || []).map((_, i) => p.id + ':' + i));
+  const doneCount = stageKeys.filter(k => stages[k] === true).length;
+  const jump = (id, label) => `<button class="learn-link" data-learn-act="jump" data-v="${id}">${label}</button>`;
 
   const head = `<h1>${esc(data.title || '计算机通识')}</h1>
   <p class="note">${esc(data.intro || '')}</p>
   <div class="learn-progress panel">
-    <span>已学会 <b>${learned.size}</b>/${concepts.length}</span>
-    <span>收藏 <b>${saved.size}</b></span>
-    <span>本周小测 <b>${stored ? stored.score + '/' + stored.total : '未做'}</b></span>
-    <span>路径完成 <b>${doneCount}</b>/${totalStages || 4} 段</span>
+    ${jump('learned', `已学会 <b>${learned.size}/${concepts.length}</b>`)}
+    ${jump('saved', `收藏 <b>${saved.size}</b>`)}
+    ${quiz ? jump('quiz', `本周小测 <b>${quiz.done ? quiz.score + '/' + quiz.picks.length : answerCount(quiz) ? '继续答题' : '未做'}</b>`) : ''}
+    ${stageKeys.length ? jump('paths', `路径完成 <b>${doneCount}/${stageKeys.length}</b> 段`) : ''}
+    ${jump('map', '知识地图')}
+    ${data.resources?.length ? jump('res', '资源库') : ''}
     <span class="learn-progress-links"><a href="#news">今日新闻</a> · <a href="#airank">AI 模型榜</a> · <a href="#digest">今日解读</a></span>
   </div>`;
 
   if (q) {
     const hits = concepts.filter(c => matches(q, c.term, c.oneLiner, c.analogy, c.detail, c.why, c.example));
-    const resHTML = renderResources(data, ctx, q);
+    const resHTML = renderResources(data, q);
     return head + (hits.length
       ? `<section class="panel block learn-block" id="learn-map"><h2>概念搜索 <small>${hits.length} 条</small></h2><div class="learn-list">${hits.map(c => conceptDetails(c, ctx)).join('')}</div></section>`
       : (resHTML ? '' : (empty ? empty('没有找到相关概念或资源') : ''))) + resHTML;
@@ -257,53 +285,73 @@ export function renderLearn(data, state, empty) {
   const dailyHTML = daily ? `<section class="panel block learn-block learn-daily" id="learn-daily">
     <div class="learn-head"><h2>每日一词 <small>${todayBJ()}</small></h2><button class="more" data-learn-act="next">换一个</button></div>
     <div class="learn-card">
-      ${tag(areaName(daily.area), daily.level)}
-      <h3>${esc(daily.term)}</h3>
-      <p class="learn-oneliner">${esc(daily.oneLiner || '')}</p>
-      <div class="learn-quote"><b>打个比方</b><p>${esc(daily.analogy || '')}</p></div>
-      <p class="learn-detail">${esc(daily.detail || '')}</p>
-      <div class="learn-note"><b>为什么重要</b>${esc(daily.why || '')}</div>
-      <div class="learn-note"><b>举个例子</b>${esc(daily.example || '')}</div>
-      <div class="learn-actions">
-        <button class="learn-btn${learned.has(daily.id) ? ' on' : ''}" data-learn-act="learn" data-id="${esc(daily.id)}" aria-pressed="${learned.has(daily.id)}">${learned.has(daily.id) ? '✓ 学会了' : '标记学会'}</button>
-        <button class="learn-btn${saved.has(daily.id) ? ' on' : ''}" data-learn-act="save" data-id="${esc(daily.id)}" aria-pressed="${saved.has(daily.id)}">${saved.has(daily.id) ? '★ 已收藏' : '☆ 收藏'}</button>
-        <button class="learn-btn" data-learn-act="ask" data-id="${esc(daily.id)}">问 AI 解释</button>
-      </div>
-      ${relatedChips(daily, byId, terms)}
+      ${conceptBody(daily, ctx, true)}
     </div>
   </section>` : '';
 
   const filter = ui.area === 'all';
-  const shown = concepts.filter(c => filter || c.area === ui.area);
+  const progress = ui.area === 'saved' ? saved : ui.area === 'learned' ? learned : null;
+  const shown = concepts.filter(c => progress ? progress.has(c.id) : filter || c.area === ui.area);
   const areaChip = a => `<button class="chip" data-learn-act="area" data-v="${esc(a.id)}" aria-pressed="${ui.area === a.id}">${esc(a.name)} ${concepts.filter(c => c.area === a.id).length}</button>`;
   const areaGroups = [...new Set(areas.map(a => a.group).filter(Boolean))];
-  const mapChips = `<div class="chips learn-filter"><button class="chip" data-learn-act="area" data-v="all" aria-pressed="${filter}">全部 ${concepts.length}</button>` +
+  const mapChips = `<div class="chips learn-filter"><button class="chip" data-learn-act="area" data-v="all" aria-pressed="${filter}">全部 ${concepts.length}</button>
+    <button class="chip" data-learn-act="area" data-v="saved" aria-pressed="${ui.area === 'saved'}">已收藏 ${saved.size}</button>
+    <button class="chip" data-learn-act="area" data-v="learned" aria-pressed="${ui.area === 'learned'}">已学会 ${learned.size}</button>` +
     (areaGroups.length ? '' : areas.map(areaChip).join('')) + '</div>' +
     areaGroups.map(g => `<div class="chips learn-filter learn-area-group"><span class="learn-group-label">${esc(g)}</span>${areas.filter(a => a.group === g).map(areaChip).join('')}</div>`).join('');
   const mapHTML = `<section class="panel block learn-block" id="learn-map">
     <h2>知识地图 <small>${areas.length} 个领域 · ${concepts.length} 个概念</small></h2>
     ${mapChips}
+    ${shown.length ? '' : '<p class="note">这里还没有概念。切换到「全部」，展开词条即可收藏或标记学会。</p>'}
     <div class="learn-list">${shown.map(c => conceptDetails(c, ctx)).join('')}</div>
   </section>`;
 
-  return head + dailyHTML + mapHTML + renderPaths(data, ctx) + renderQuiz(data, ctx) + renderResources(data, ctx, '');
+  return head + dailyHTML + mapHTML + renderPaths(data, ctx) + renderQuiz(ctx) + renderResources(data, '');
 }
 
-function askAI(text) {
-  const fab = document.querySelector('#qaFab');
+function askAI(text, notify) {
   const panel = document.querySelector('#qaPanel');
   const input = document.querySelector('#qaInput');
-  const form = document.querySelector('#qaForm');
-  if (!input || !form) return;
-  if (panel && panel.hidden && fab) fab.click();
-  input.value = text;
-  if (typeof form.requestSubmit === 'function') form.requestSubmit();
-  else form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+  if (!input) return;
+  if (panel?.hidden) document.querySelector('#qaFab')?.click();
+  // 先让读者核对服务和费用，不覆盖已有草稿或自动发送。
+  if (!input.value.trim()) input.value = text;
+  else notify('已保留原问题，清空后可重新填入');
+  input.focus();
 }
 
-export function initLearn({ main, render, notify }) {
+export function initLearn({ main, state, render, notify = () => {} }) {
   if (initLearn.bound) return;
   initLearn.bound = true;
+  const storageWarning = '浏览器存储不可用，进度仅本次有效';
+  const cardFor = id => main.querySelector(`details[data-cid="${CSS.escape(id)}"]`);
+  function refresh(selector) {
+    const open = Array.from(main.querySelectorAll('details[data-cid][open]'), card => card.dataset.cid);
+    render();
+    for (const id of open) {
+      const card = cardFor(id);
+      if (card) card.open = true;
+    }
+    if (selector) main.querySelector(selector)?.focus({ preventScroll: true });
+  }
+  function show(target) {
+    if (!target) return;
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
+  }
+  function resetSearch() {
+    if (!state?.query) return;
+    state.query = '';
+    document.querySelector('#search').value = '';
+  }
+  function checkWeek() {
+    if (ui.quiz?.week === weekNo()) return true;
+    refresh();
+    show(main.querySelector('#learn-quiz h2'));
+    notify('小测已换新，请开始本周的题目');
+    return false;
+  }
 
   main.addEventListener('click', e => {
     const btn = e.target.closest('[data-learn-act]');
@@ -311,46 +359,64 @@ export function initLearn({ main, render, notify }) {
     const act = btn.dataset.learnAct;
     if (act === 'learn' || act === 'save') {
       const key = act === 'learn' ? 'learned' : 'saved';
-      const cur = readList(key);
+      const cur = [...new Set(readList(key))];
       const id = btn.dataset.id;
       const i = cur.indexOf(id);
       if (i >= 0) cur.splice(i, 1); else cur.push(id);
       const ok = writeList(key, cur);
-      if (!ok) notify && notify('浏览器存储不可用，进度仅本次有效');
-      else if (notify) notify(act === 'learn' ? (i >= 0 ? '已取消「学会了」' : '已标记学会 ✓') : (i >= 0 ? '已取消收藏' : '已收藏 ☆'));
-      render();
+      if (!ok) notify(storageWarning);
+      else notify(act === 'learn' ? (i >= 0 ? '已取消「学会了」' : '已标记学会 ✓') : (i >= 0 ? '已取消收藏' : '已收藏 ☆'));
+      const section = btn.closest('.learn-daily') ? '#learn-daily' : '#learn-map';
+      refresh(`${section} [data-learn-act="${act}"][data-id="${CSS.escape(id)}"]`);
+      if (section === '#learn-map' && !cardFor(id)) show(main.querySelector('#learn-map h2'));
     } else if (act === 'next') {
       ui.offset = (ui.offset + 1) % Math.max(1, (currentData?.concepts || []).length);
-      render();
-    } else if (act === 'area') {
-      ui.area = btn.dataset.v || 'all';
-      render();
-    } else if (act === 'res') {
-      ui.resLevel = btn.dataset.v || 'all';
-      render();
+      refresh('[data-learn-act="next"]');
+    } else if (act === 'area' || act === 'res') {
+      if (act === 'area') ui.area = btn.dataset.v;
+      else ui.resLevel = btn.dataset.v;
+      refresh(`[data-learn-act="${act}"][aria-pressed="true"]`);
+    } else if (act === 'jump') {
+      const v = btn.dataset.v;
+      const progress = v === 'saved' || v === 'learned';
+      if (progress || v === 'map') ui.area = progress ? v : 'all';
+      resetSearch();
+      refresh();
+      show(main.querySelector(`#learn-${progress ? 'map' : v} h2`));
     } else if (act === 'goto') {
       const id = btn.dataset.id;
-      const c = currentData && currentData.concepts.find(x => x.id === id);
-      if (c && ui.area !== 'all' && c.area !== ui.area) { ui.area = 'all'; render(); }
-      const card = main.querySelector(`details[data-cid="${CSS.escape(id)}"]`);
-      if (card) { card.open = true; card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      if (!cardFor(id)) {
+        resetSearch();
+        ui.area = 'all';
+        refresh();
+      }
+      const card = cardFor(id);
+      if (card) {
+        card.open = true;
+        card.querySelector('summary').focus({ preventScroll: true });
+        card.scrollIntoView({ block: 'start' });
+      }
     } else if (act === 'ask') {
       const c = currentData?.concepts.find(x => x.id === btn.dataset.id);
-      if (c) askAI(`用大白话解释「${c.term}」，给我一个生活中的类比，并举一个实际例子。`);
-    } else if (act === 'quiz-submit') {
-      const picks = currentPicks;
-      let score = 0;
-      for (let i = 0; i < picks.length; i++) if (ui.answers[i] === picks[i].answer) score++;
-      const result = { week: weekNo(), score, total: picks.length };
-      prefs.set('learn-quiz', JSON.stringify(result));
-      ui.quiz = result;
-      render();
-      if (notify) notify(`本周小测 ${score} / ${picks.length}`);
-    } else if (act === 'quiz-retry') {
-      ui.quiz = null;
-      ui.answers = {};
-      prefs.set('learn-quiz', '');
-      render();
+      if (c) askAI(`用大白话解释「${c.term}」，给我一个生活中的类比，并举一个实际例子。`, notify);
+    } else if (act === 'quiz-submit' || act === 'quiz-retry') {
+      if (!checkWeek()) return;
+      const { picks, answers } = ui.quiz;
+      const submit = act === 'quiz-submit';
+      const missing = answers.indexOf(null);
+      if (submit && missing !== -1) {
+        notify(`第 ${missing + 1} 题还没答，请答完后再提交`);
+        const input = main.querySelector(`[data-learn-quiz="${missing}"]`);
+        input?.focus({ preventScroll: true });
+        input?.closest('fieldset').scrollIntoView({ block: 'center' });
+        return;
+      }
+      if (!submit) answers.fill(null);
+      const ok = saveQuiz(ui.quiz, submit);
+      refresh();
+      show(main.querySelector('#learn-quiz h2'));
+      if (!ok) notify(storageWarning);
+      else if (submit) notify(`本周小测 ${ui.quiz.score} / ${picks.length}`);
     }
   });
 
@@ -360,12 +426,16 @@ export function initLearn({ main, render, notify }) {
       const stages = readStages();
       if (e.target.checked) stages[key] = true; else delete stages[key];
       const ok = prefs.set('learn-stage', JSON.stringify(stages));
-      if (!ok && notify) notify('浏览器存储不可用，进度仅本次有效');
-      render();
+      if (!ok) notify(storageWarning);
+      refresh(`[data-learn-stage="${CSS.escape(key)}"]`);
       return;
     }
-    if (e.target.matches('[data-learn-quiz]')) {
-      ui.answers[Number(e.target.dataset.learnQuiz)] = Number(e.target.value);
+    if (e.target.matches('[data-learn-quiz]') && checkWeek()) {
+      const quiz = ui.quiz;
+      quiz.answers[Number(e.target.dataset.learnQuiz)] = Number(e.target.value);
+      if (!saveQuiz(quiz)) notify(storageWarning);
+      main.querySelector('[data-learn-count]').textContent = `已答 ${answerCount(quiz)}/${quiz.picks.length}`;
+      main.querySelector('[data-learn-act="jump"][data-v="quiz"] b').textContent = '继续答题';
     }
   });
 }

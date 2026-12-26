@@ -2,15 +2,15 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7WouqdVZYvSrs+jVzGyWNnPqBWgGHQNXSz0RS6aJ/jM=' 'sha256-TsIyvdd+8JLSN6Bc/jDcq1V1v6J5fO5AZWZa3LSY3n8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.steamstatic.com; connect-src 'self' https:; worker-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7WouqdVZYvSrs+jVzGyWNnPqBWgGHQNXSz0RS6aJ/jM=' 'sha256-TsIyvdd+8JLSN6Bc/jDcq1V1v6J5fO5AZWZa3LSY3n8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.steamstatic.com https://s4.anilist.co; connect-src 'self' https:; worker-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f7fb">
   <meta name="description" content="每日信息差看板，汇集分类新闻、跨平台热搜、事件脉络、AI 简报和本地天气。">
   <title>每日信息差看板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%234359ee%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M8%2012%2024%207v6L8%2018zm0%209%2024-8v6L8%2027zm0%209%2017-6v6L11%2035z%22%2F%3E%3C%2Fsvg%3E">
-  <link rel="manifest" href="./manifest.webmanifest?v=25">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=25">
+  <link rel="manifest" href="./manifest.webmanifest?v=26">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=26">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="信息差">
   <script>
@@ -28,20 +28,27 @@
       document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="./styles.css?v=25">
-  <link rel="stylesheet" id="editionCss" href="./atlas.css?v=25">
+  <link rel="stylesheet" href="./styles.css?v=26">
+  <link rel="stylesheet" id="editionCss" href="./atlas.css?v=26">
   <script>if (document.documentElement.dataset.edition==="classic") document.getElementById("editionCss").media="not all";</script>
-  <link rel="stylesheet" href="./studio.css?v=25">
-  <link rel="stylesheet" href="./reader.css?v=25">
-  <link rel="stylesheet" href="./model-lab.css?v=25">
-  <link rel="stylesheet" href="./learn.css?v=25">
+  <link rel="stylesheet" href="./studio.css?v=26">
+  <link rel="stylesheet" href="./reader.css?v=26">
+  <link rel="stylesheet" href="./model-lab.css?v=26">
+  <link rel="stylesheet" href="./learn.css?v=26">
+  <link rel="stylesheet" href="./perks.css?v=26">
+  <link rel="stylesheet" href="./anime.css?v=26">
+  <link rel="stylesheet" href="./directory.css?v=26">
 </head>
 <body>
   <a class="skip" href="#main" id="skipLink">跳到正文</a>
   <header class="topbar">
     <div class="wrap top">
       <a class="brand" href="#digest" aria-label="每日信息差看板首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#4359ee"/><path fill="#fff" d="M8 12 24 7v6L8 18zm0 9 24-8v6L8 27zm0 9 17-6v6L11 35z"/></svg>每日信息差</a>
-      <nav id="nav" aria-label="板块导航"></nav>
+      <nav id="nav" aria-label="板块导航">
+        <button id="allSections" aria-haspopup="dialog" aria-controls="directory" aria-label="全部栏目" aria-expanded="false" title="全部栏目 (Ctrl / ⌘ + K)">
+          <span data-icon="grid"></span>全部
+        </button>
+      </nav>
       <div class="tools">
         <label class="searchbox" id="searchbox">
           <span data-icon="search"></span>
@@ -57,6 +64,24 @@
       </div>
     </div>
   </header>
+  <dialog id="directory" aria-labelledby="directoryTitle">
+    <div class="dir-heading">
+      <h2 id="directoryTitle">全部栏目</h2>
+      <button id="editSections" aria-pressed="false" aria-controls="dirPins">自定导航</button>
+      <button data-icon="close" class="icon-btn" aria-label="关闭栏目"></button>
+    </div>
+    <div class="dir-search">
+      <span data-icon="search"></span>
+      <input id="findSection" maxlength="60" type="search" placeholder="找栏目，如 新番、模型、天气" aria-label="搜索栏目" autocomplete="off">
+      <kbd>↵</kbd>
+    </div>
+    <div id="dirList"></div>
+    <div id="dirPins" hidden>
+      <p>选最多两个常用栏目，排在「今日解读」后面。再次点击可取消。</p>
+      <div></div>
+      <p role="status"></p>
+    </div>
+  </dialog>
   <dialog id="studio" aria-labelledby="studioTitle"></dialog>
   <div class="wrap" id="keyWarning" role="status" hidden><button class="key-notice" id="reviewKeys">此浏览器有旧版明文密钥，已停用。点此加密或删除</button></div>
   <main id="main" class="wrap" tabindex="-1"><div class="loading">正在读取简报…</div></main>
@@ -140,6 +165,6 @@
     <a id="detailLink" class="solid" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
   </dialog>
   <div id="toast" role="status" hidden></div>
-  <script type="module" src="./app.js?v=25"></script>
+  <script type="module" src="./app.js?v=26"></script>
 </body>
 </html>

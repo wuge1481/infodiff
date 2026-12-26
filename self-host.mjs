@@ -77,6 +77,11 @@ function stage(work, entries) {
     recursive:true,filter:path=>!['data','history'].includes(relative(bundled,path)),
   });
   writeData(entries,site);
+  // 旧版工作区和备份可能早于新栏目。只补缺失的公开种子，保留已有进度和快照。
+  for (const name of ['learn.json','perks.json','anime.json']) {
+    const seed=join(bundled,'data',name), target=join(site,'data',name);
+    if (!existsSync(target) && existsSync(seed)) copyFileSync(seed,target);
+  }
   assertPublicSite(site,process.env);
   return site;
 }
@@ -106,9 +111,11 @@ async function update(mode,argument) {
     const site=stage(work,entries);
     if (mode==='refresh') {
       await run(work,'fetch.mjs');
-      if (existsSync(join(work,'extras.mjs'))) {
-        try { await run(work,'extras.mjs'); }
-        catch { console.warn('附加索引未更新，请检查相关信源'); }
+      // 通识补充已在 fetch 内共享本轮模型预算，其余脚本无需抓取凭据。
+      for (const [script,label] of [['perks.mjs','AI 福利'],['anime.mjs','新番'],['extras.mjs','附加索引']]) {
+        if (!existsSync(join(work,script))) continue;
+        try { await run(work,script); }
+        catch { console.warn(label+'未更新，请检查相关信源'); }
       }
     }
     assertPublicSite(site,process.env);

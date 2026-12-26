@@ -1,0 +1,53 @@
+/* 导航按实测文字宽度折叠，按钮和当前栏目始终留在第一层。 */
+.top #nav {flex:1 1 0;min-width:0;gap:clamp(12px,1.1vw,18px);justify-content:flex-start}
+.top #nav a {flex:none;min-width:32px;justify-content:center}
+#allSections {flex:none;padding:0 9px;min-height:34px;align-self:center;gap:5px;color:var(--blue);background:var(--tint);font-weight:650;border-radius:10px;white-space:nowrap}
+#allSections svg {width:16px;height:16px}
+#allSections:hover,#allSections[aria-expanded=true] {box-shadow:inset 0 0 0 1px var(--blue)}
+#directory {width:min(654px,94vw);max-width:none;max-height:88vh;max-height:88dvh;padding:0;overflow:hidden}
+#directory[open] {display:flex;flex-direction:column}
+body:has(#directory[open]) {overflow:hidden}
+.dir-heading,.dir-search,#dirList h3 {display:flex;align-items:center;gap:9px}
+.dir-heading {padding:16px 20px 10px 24px;justify-content:space-between}
+.dir-heading h2 {font-size:1.18rem}
+.dir-search {flex:none;margin:0 24px 8px;padding:0 12px;border-radius:12px;background:var(--inset);color:var(--soft);border:1px solid var(--line)}
+.dir-search:focus-within {border-color:var(--blue)}
+#directory .dir-search input {flex:1;background:none;outline:none;border:none;padding:10px 0;font-size:16px;color:var(--ink)}
+.dir-search kbd {font:inherit;font-size:13px}
+#dirList {overflow:auto;overscroll-behavior:contain;min-height:0;padding:4px 24px 22px}
+#dirList section {display:grid;grid-template-columns:124px minmax(0,1fr);align-items:start;gap:10px;padding:11px 0}
+#dirList section+section {border-top:1px solid var(--line)}
+#dirList h3 {font-size:.87rem;min-height:40px;color:var(--soft);font-weight:550}
+#dirList h3 svg {color:var(--blue)}
+#dirList section>div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#dirList a {display:flex;align-items:center;justify-content:center;text-align:center;font-size:.92rem;font-weight:550;line-height:1.35;min-height:40px;padding:5px 2px;border-radius:10px}
+#dirList a:hover {background:var(--inset)}
+#dirList a[aria-current] {color:var(--blue);background:var(--tint);font-weight:700}
+@media (max-width:980px) {
+  .top #nav {flex:0 0 100%;gap:16px;justify-content:space-between}
+  .top #nav a {font-size:14px}
+  #allSections {font-size:14px}
+}
+@media (max-width:630px) {
+  .top #nav {gap:12px}
+  #allSections {padding:0 7px;gap:4px}
+  .dir-heading {padding:12px 12px 9px 16px}
+  .dir-search {margin:0 16px 6px}
+  .dir-search kbd {display:none}
+  #dirList {padding:0 16px 16px}
+  #dirList section {display:block;padding:6px 0 12px}
+  #dirList h3 {min-height:36px}
+  #dirList section>div {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #dirList a {background:var(--inset);font-size:14px;min-height:42px}
+}
+@media (max-width:355px) {
+  .top #nav {gap:10px}
+  #dirList section>div {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+#editSections {margin-left:auto;padding:0 10px;background:var(--tint);color:var(--blue);border-radius:10px;font-weight:600}
+#dirPins {overflow:auto;padding:6px 24px 20px;font-size:14px;color:var(--soft)}
+#dirPins>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:16px 0}
+#dirPins button {min-height:42px;background:var(--inset);color:var(--ink);border-radius:10px}
+#dirPins button[aria-pressed=true] {color:var(--blue);background:var(--tint);box-shadow:inset 0 0 0 1px var(--blue)}
+#dirPins button[aria-pressed=true]::before {content:"✓"}
