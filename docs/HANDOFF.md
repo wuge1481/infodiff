@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-26 · v27 新闻来源恢复
+
+以 main `9791cfb` 为基线，工作分支 `codex/v27-sources`。[#4 开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8086621840)，发布和正式数据复核见同帖。未修改自动任务、问答 Worker、AI 限额或历史数据。
+
+- `config.mjs` 配置七个入口和各自优先顺序。`news-channels.mjs` 只解析已配置的公开内容。`rss.mjs` 负责日期、域名、去重和渠道切换。原订阅与替代渠道按实际发布方分开署名。详见[来源说明](../SOURCES.md#七路新闻源复核)。
+- 继续使用原有来源字段。替代媒体的 `name` 与条目 `source` 一致，首选名称和原因显示在 `error`，切换入口沿用 `backup`。前端展示原渠道状态和「看 N 条」，未选入时不显示虚假跳转。
+- `node --test tests/recovery27.test.mjs` 模拟 HTTP 错误、订阅断更、时间误标、跨域混入和恢复。只显示纸刊月份的记录不能改用抓取日。复测 `node check.mjs`、手机宽度与经典版、旧链接、来源状态搜索和离线重开。原站登录、订阅和访问限制仍由各站决定。
+
 ## 2026-12-26 · v26 新栏目复核
 
 基于 `main` 的 `2bad109`，工作分支 `codex/v26-review`。接续 v23 AI 福利、v24 新番与 v25 计算机通识。发布提交、自动抓取和部署复核见 [#4](https://github.com/wuge1481/infodiff/issues/4)。不改独立问答 Worker，不向付费问答发送测试问题。

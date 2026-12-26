@@ -1,13 +1,13 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v26';
+const CACHE = 'infodiff-reader-v27';
 const scope = self.registration.scope;
-const shell = ['./reader.css?v=26','./reader.js?v=26','./reader-store.js?v=26','./signals.js?v=26','./land.svg?v=26','./community.js?v=26',
-  './model-lab.css?v=26','./model-lab.js?v=26','./model-metrics.js?v=26','./model-cards.js?v=26','./scenes.js?v=26',
-  './', './index.html', './styles.css?v=26', './app.js?v=26', './learn.js?v=26', './learn.css?v=26',
-  './anime.css?v=26', './perks.css?v=26', './directory.css?v=26', './directory.js?v=26',
-  './manifest.webmanifest?v=26', './icons/icon-192.png?v=26', './icons/icon-512.png?v=26',
-  './studio.css?v=26', './daylight.js?v=26', './appearance.js?v=26', './artwork.js?v=26', './cosmos.js?v=26',
-  './atlas.css?v=26', './atlas.js?v=26', './catalog.js?v=26', './ui.js?v=26', './brief.js?v=26', './data.js?v=26', './discover.js?v=26', './feeds.js?v=26', './assistant.js?v=26', './vault.js?v=26', './landscape.js?v=26', './steam.js?v=26', './perks.js?v=26', './anime.js?v=26'];
+const shell = ['./reader.css?v=27','./reader.js?v=27','./reader-store.js?v=27','./signals.js?v=27','./land.svg?v=27','./community.js?v=27',
+  './model-lab.css?v=27','./model-lab.js?v=27','./model-metrics.js?v=27','./model-cards.js?v=27','./scenes.js?v=27',
+  './', './index.html', './styles.css?v=27', './app.js?v=27', './learn.js?v=27', './learn.css?v=27',
+  './anime.css?v=27', './perks.css?v=27', './directory.css?v=27', './directory.js?v=27',
+  './manifest.webmanifest?v=27', './icons/icon-192.png?v=27', './icons/icon-512.png?v=27',
+  './studio.css?v=27', './daylight.js?v=27', './appearance.js?v=27', './artwork.js?v=27', './cosmos.js?v=27',
+  './atlas.css?v=27', './atlas.js?v=27', './catalog.js?v=27', './ui.js?v=27', './brief.js?v=27', './data.js?v=27', './discover.js?v=27', './feeds.js?v=27', './assistant.js?v=27', './vault.js?v=27', './landscape.js?v=27', './steam.js?v=27', './perks.js?v=27', './anime.js?v=27'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。

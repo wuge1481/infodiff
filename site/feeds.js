@@ -1,4 +1,4 @@
-import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=26';
+import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=27';
 
 function weatherIcon(code) {
   const sun = code <= 2;
@@ -116,24 +116,88 @@ function renderHot(data,state,empty) {
     </details>`;
 }
 
+// 只过滤状态卡片，不更改正文的学科、已读或来源筛选。
+export function initNewsReport(main) {
+  function apply(report) {
+    const query=report.querySelector('[data-find-feed]').value.trim();
+    const scope=report.querySelector('[data-feed-scope][aria-pressed=true]').dataset.feedScope;
+    const box=report.querySelector('.feed-status');
+    let visible=0;
+    for (const row of box.children) {
+      const url=row.querySelector('.feed-home')?.getAttribute('href')||'';
+      row.hidden=(scope!=='all'&&scope!==row.dataset.feedState)||!matches(query,row.textContent,url);
+      if(!row.hidden) visible++;
+    }
+    box.scrollTop=0;
+    report.querySelector('[data-feed-result]').textContent=visible?'显示 '+visible+' 项':'没有匹配的来源，请更换关键词或筛选项';
+  }
+  main.addEventListener('input',e=>{
+    if(e.target.matches('[data-find-feed]')) apply(e.target.closest('.feed-report'));
+  });
+  main.addEventListener('click',e=>{
+    const target=e.target.closest('[data-feed-scope]');
+    if (!target) return;
+    const report=target.closest('.feed-report');
+    for (const btn of report.querySelectorAll('[data-feed-scope]')) btn.setAttribute('aria-pressed',String(btn===target));
+    apply(report);
+  });
+}
+
+const feedState=f=>!f.count?'empty':f.backup?'alternate':'direct';
+const newsLink=f=>'#news/'+encodeURIComponent(f.name);
+function sourceCard(f) {
+  const status=feedState(f);
+  const label=status==='empty'?'无数据':status==='alternate'?'备用渠道':'正常';
+  const link=f.kept?`<a class="feed-open" href="${esc(newsLink(f))}">看 ${esc(f.kept)} 条 ${icon('right',14)}</a>`:'';
+  const stats=f.count?`近 30 天 ${esc(f.count)} 条 · 选入 ${esc(f.kept||0)} 条`:'本轮未取得内容';
+  const reasons=[f.error&&'首选入口 · '+f.error,f.backupError&&'备用入口 · '+f.backupError].filter(Boolean);
+  return `<div class="feed-entry" data-feed-state="${status}">
+    <div>${external(f.url,esc(f.name)+' ↗','feed-home')}<b>${label}</b></div>
+    <p>${esc(f.via)} · ${stats}</p>
+    ${reasons.length?`<p class="feed-notice">${esc(reasons.join(' / '))}</p>`:''}
+    ${link}</div>`;
+}
+
 function newsSources(subs,selected,limit) {
   const sources=subs.flatMap(s=>s.sources||[]);
   if(!sources.length) return '';
   const active=sources.filter(f=>f.count).length;
+  const switched=sources.filter(f=>feedState(f)==='alternate').length;
   const counts=new Map();
   for(const item of subs.flatMap(s=>s.items)) counts.set(item.source,(counts.get(item.source)||0)+1);
   const options=Array.from(counts,([name,n])=>`<option value="${esc(name)}"${selected===name?' selected':''}>${esc(name)} · ${n}</option>`);
-  if(selected&&!counts.has(selected))options.unshift('<option selected value="'+esc(selected)+'">'+esc(selected)+' · 本轮未选入</option>');
-  const reports=sources.slice().sort((a,b)=>Number(!!a.count)-Number(!!b.count));
+  if(selected&&!counts.has(selected)) options.unshift('<option selected value="'+esc(selected)+'">'+esc(selected)+' · 本轮未选入</option>');
+  const order={empty:0,alternate:1,direct:2};
+  const reports=sources.slice().sort((a,b)=>order[feedState(a)]-order[feedState(b)]);
+  const scopes=[['all','全部',sources.length],['alternate','备用',switched],['empty','无数据',sources.length-active]];
+  const selectedFeed=sources.find(f=>f.name===selected);
+  // 旧分享地址只提示替代入口，不把另一家媒体的文章挂在旧署名下。
+  const suggestion=selected&&!counts.has(selected)&&reports.find(f=>f.kept&&f.backup&&f.error?.startsWith(selected+' · '));
   return `<div class="source-tools"><label>新闻来源<select data-news-source aria-label="筛选新闻来源"><option value="">全部来源</option>${options.join('')}</select></label>
-    <details class="feed-report"><summary>${active}/${sources.length}  个来源有内容 · 查看状态</summary>
+    <details class="feed-report"><summary>${active}/${sources.length} 个来源有内容${switched?' · '+switched+' 路备用':''} · 查看状态 ${icon('down',15)}</summary>
     <p class="source-note">统计本轮近 30 天内的可用条目。${Number.isInteger(limit)&&limit>0?'每个子类最多选入 '+limit+' 条，':''}同一来源在每个子类最多入选 4 条。未注明日期的原站条目也可入选。</p>
     ${sources.some(f=>f.name?.startsWith('X · '))?'<p class="source-note">X 条目由 Google 新闻按关键词收录，可能只是提及相关机构或个人。请打开原文核对作者。</p>':''}
     ${sources.some(f=>f.name==='新智元')?'<p class="source-note">中文 AI 报道现由新智元等来源提供。机器之心的旧订阅已停止公开返回文章，可前往 '+external('https://www.jiqizhixin.com/','机器之心原站 ↗')+' 阅读。</p>':''}
-    <div class="feed-status">${reports.map(f=>{
-      const note=f.count?(f.backup?'备用 · ':'')+f.via+' · 选入 '+f.kept+' 条':f.error||'暂无数据';
-      return `<span>${external(f.url,esc(f.name)+' ↗')}<small class="${f.count?'':'warn'}">${esc(note)}</small></span>`;
-    }).join('')}</div></details></div>`;
+    <div class="feed-search"><input type="search" data-find-feed maxlength="80" placeholder="查来源、域名或错误原因" aria-label="搜索来源状态" autocomplete="off">
+      <div role="group" aria-label="按抓取状态筛选">${scopes.map(([id,label,n])=>`<button data-feed-scope="${id}" aria-pressed="${id==='all'}">${label} ${n}</button>`).join('')}</div>
+      <small role="status" data-feed-result>显示 ${reports.length} 项</small>
+    </div>
+    <div class="feed-status">${reports.map(sourceCard).join('')}</div></details></div>
+    ${selectedFeed?.backup?`<p class="feed-channel">本轮来源为「${esc(selectedFeed.name)}」 · ${esc(selectedFeed.via)}${selectedFeed.error?`。首选入口 · ${esc(selectedFeed.error)}`:''}</p>`:''}
+    ${suggestion?`<p class="feed-channel">${esc(suggestion.error)}。<a href="${esc(newsLink(suggestion))}">改看「${esc(suggestion.name)}」 ↗</a></p>`:''}`;
+}
+
+function sourceReference(it) {
+  // 官方文章可能限制访客访问。保留原文入口，并给读者可核对的出版记录。
+  const suffix=it.url?.match(/^https:\/\/www\.nature\.com\/articles\/([sd]41573-\d{3}-\d{5}-[0-9a-z])$/i)?.[1];
+  if (suffix) {
+    const doi='10.1038/'+suffix;
+    return `<p class="source-note">Nature Reviews Drug Discovery · ${external('https://api.crossref.org/works/'+doi,'Crossref 题录 · DOI '+esc(doi)+' ↗','more')}</p>`;
+  }
+  if (it.url?.startsWith('http://politics.people.com.cn/')) {
+    return `<p class="source-note">原站提供 HTTP 链接。浏览器若拦截，可从${external('https://www.people.com.cn/','人民网首页 ↗','more')}查找。</p>`;
+  }
+  return '';
 }
 
 function article(it,state) {
@@ -150,6 +214,7 @@ function article(it,state) {
   return `<article class="news-item${state.read.has(it.url)?' read':''}" data-url="${esc(it.url)}">
     ${external(it.url,`<h3>${esc(title)}</h3>${meta}${summary&&!duplicate?`<p>${esc(summary)}</p>`:''}`,'news-link')}
     ${origBlock}
+    ${sourceReference(it)}
     <div class="actions"><small>${esc(it.source)}${it.source?.startsWith('X · ')?' · 关键词匹配，作者未核验':''}${it.via?` · 经${esc(it.via)}`:''}　${esc(timeAgo(it.publishedAt))}</small>
       ${translated?'<button type="button" data-orig aria-pressed="false">原文</button>':''}
       <button data-later>${state.saved?.(it.url)?'已存':'稍后读'}</button>
