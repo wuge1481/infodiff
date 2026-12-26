@@ -1,4 +1,5 @@
-import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=27';
+import {natureRecord,natureSources,natureJournals} from './nature.js?v=28';
+import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=28';
 
 function weatherIcon(code) {
   const sun = code <= 2;
@@ -145,15 +146,35 @@ export function initNewsReport(main) {
 
 const feedState=f=>!f.count?'empty':f.backup?'alternate':'direct';
 const newsLink=f=>'#news/'+encodeURIComponent(f.name);
+const natureCoverage=f=>{
+  const group=natureSources[f.name];
+  if(!group?.codes || !f.count || !/^(Crossref|Europe PMC) /.test(f.via)) return '';
+  const titles=group.codes.map(code=>natureJournals[code].title);
+  return '<p class="feed-publications">'+(titles.length===1?'期刊':'选刊范围')+' · '+esc(titles.join('、'))+'</p>';
+};
+
+// 收藏的地址仍可沿用。切换了发布者或内容类型时，先说明再由读者选择。
+const mdnChannels=['MDN 博客','MDN 开发者说明','MDN 兼容性数据'];
+const gameChannels=['VG247','AUTOMATON 游戏新闻','RPG Site 游戏新闻','VGC 游戏报道'];
+function relatedChannel(reports,selected) {
+  if (!selected) return;
+  const original=reports.find(f=>f.kept&&f.backup&&f.error?.startsWith(selected+' · '));
+  if (original) return {channel:original,reason:original.error};
+  const group=[mdnChannels,gameChannels].find(names=>names.includes(selected));
+  const channel=group&&reports.find(f=>f.kept&&group.includes(f.name));
+  if (channel) return {channel,reason:'本轮未选入「'+selected+'」'};
+}
+
 function sourceCard(f) {
   const status=feedState(f);
   const label=status==='empty'?'无数据':status==='alternate'?'备用渠道':'正常';
   const link=f.kept?`<a class="feed-open" href="${esc(newsLink(f))}">看 ${esc(f.kept)} 条 ${icon('right',14)}</a>`:'';
   const stats=f.count?`近 30 天 ${esc(f.count)} 条 · 选入 ${esc(f.kept||0)} 条`:'本轮未取得内容';
-  const reasons=[f.error&&'首选入口 · '+f.error,f.backupError&&'备用入口 · '+f.backupError].filter(Boolean);
+  const reasons=[f.error&&'首选入口 · '+f.error,f.backupError&&(f.count?'此前的备用入口 · ':'备用入口 · ')+f.backupError].filter(Boolean);
   return `<div class="feed-entry" data-feed-state="${status}">
     <div>${external(f.url,esc(f.name)+' ↗','feed-home')}<b>${label}</b></div>
     <p>${esc(f.via)} · ${stats}</p>
+    ${natureCoverage(f)}
     ${reasons.length?`<p class="feed-notice">${esc(reasons.join(' / '))}</p>`:''}
     ${link}</div>`;
 }
@@ -172,27 +193,37 @@ function newsSources(subs,selected,limit) {
   const scopes=[['all','全部',sources.length],['alternate','备用',switched],['empty','无数据',sources.length-active]];
   const selectedFeed=sources.find(f=>f.name===selected);
   // 旧分享地址只提示替代入口，不把另一家媒体的文章挂在旧署名下。
-  const suggestion=selected&&!counts.has(selected)&&reports.find(f=>f.kept&&f.backup&&f.error?.startsWith(selected+' · '));
+  const suggestion=selected&&!counts.has(selected)&&relatedChannel(reports,selected);
   return `<div class="source-tools"><label>新闻来源<select data-news-source aria-label="筛选新闻来源"><option value="">全部来源</option>${options.join('')}</select></label>
     <details class="feed-report"><summary>${active}/${sources.length} 个来源有内容${switched?' · '+switched+' 路备用':''} · 查看状态 ${icon('down',15)}</summary>
     <p class="source-note">统计本轮近 30 天内的可用条目。${Number.isInteger(limit)&&limit>0?'每个子类最多选入 '+limit+' 条，':''}同一来源在每个子类最多入选 4 条。未注明日期的原站条目也可入选。</p>
     ${sources.some(f=>f.name?.startsWith('X · '))?'<p class="source-note">X 条目由 Google 新闻按关键词收录，可能只是提及相关机构或个人。请打开原文核对作者。</p>':''}
     ${sources.some(f=>f.name==='新智元')?'<p class="source-note">中文 AI 报道现由新智元等来源提供。机器之心的旧订阅已停止公开返回文章，可前往 '+external('https://www.jiqizhixin.com/','机器之心原站 ↗')+' 阅读。</p>':''}
-    <div class="feed-search"><input type="search" data-find-feed maxlength="80" placeholder="查来源、域名或错误原因" aria-label="搜索来源状态" autocomplete="off">
+    <div class="feed-search"><input type="search" data-find-feed maxlength="80" placeholder="查来源、期刊、域名或错误原因" aria-label="搜索来源状态" autocomplete="off">
       <div role="group" aria-label="按抓取状态筛选">${scopes.map(([id,label,n])=>`<button data-feed-scope="${id}" aria-pressed="${id==='all'}">${label} ${n}</button>`).join('')}</div>
       <small role="status" data-feed-result>显示 ${reports.length} 项</small>
     </div>
     <div class="feed-status">${reports.map(sourceCard).join('')}</div></details></div>
+    ${selectedFeed&&natureSources[selectedFeed.name]?.codes?.length>1?natureCoverage(selectedFeed):''}
     ${selectedFeed?.backup?`<p class="feed-channel">本轮来源为「${esc(selectedFeed.name)}」 · ${esc(selectedFeed.via)}${selectedFeed.error?`。首选入口 · ${esc(selectedFeed.error)}`:''}</p>`:''}
-    ${suggestion?`<p class="feed-channel">${esc(suggestion.error)}。<a href="${esc(newsLink(suggestion))}">改看「${esc(suggestion.name)}」 ↗</a></p>`:''}`;
+    ${suggestion?`<p class="feed-channel">${esc(suggestion.reason)}。<a href="${esc(newsLink(suggestion.channel))}">改看「${esc(suggestion.channel.name)}」 ↗</a></p>`:''}`;
 }
 
 function sourceReference(it) {
   // 官方文章可能限制访客访问。保留原文入口，并给读者可核对的出版记录。
-  const suffix=it.url?.match(/^https:\/\/www\.nature\.com\/articles\/([sd]41573-\d{3}-\d{5}-[0-9a-z])$/i)?.[1];
-  if (suffix) {
-    const doi='10.1038/'+suffix;
-    return `<p class="source-note">Nature Reviews Drug Discovery · ${external('https://api.crossref.org/works/'+doi,'Crossref 题录 · DOI '+esc(doi)+' ↗','more')}</p>`;
+  const paper=natureRecord(it.url);
+  if (paper && it.url===paper.url) {
+    const date=it.publishedAt?.slice(0,10);
+    const published=/^\d{4}-\d\d-\d\d$/.test(date)?'<time datetime="'+date+'">'+date+'</time>':'';
+    return `<div class="paper-record">
+      <div><strong>${esc(paper.journal.title)}</strong>${published}</div>
+      <div><span class="paper-doi">${esc(paper.doi)}</span>
+        <button type="button" data-copy-doi="${esc(paper.doi)}">${icon('copy',14)}<span aria-live="polite">复制 DOI</span></button>
+        ${external('https://api.crossref.org/works/'+paper.doi,'Crossref 题录 ↗','paper-link')}</div>
+    </div>`;
+  }
+  if (it.source==='MDN 开发者说明') {
+    return '<p class="source-note">日期采用 Firefox 正式版发布日期。另见'+external('https://github.com/mdn/browser-compat-data/releases','MDN 兼容性数据 ↗','more')+'。</p>';
   }
   if (it.url?.startsWith('http://politics.people.com.cn/')) {
     return `<p class="source-note">原站提供 HTTP 链接。浏览器若拦截，可从${external('https://www.people.com.cn/','人民网首页 ↗','more')}查找。</p>`;

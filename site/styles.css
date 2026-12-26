@@ -675,3 +675,22 @@ a.anime-card:hover {transform:translateY(-2px);border-color:var(--blue)}
 /* 计算机通识：领域分组（AI 专题 / 计算机基础） */
 .learn-area-group {margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
 .learn-group-label {flex:none;margin-right:2px;color:var(--soft);font-size:.75rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+
+/* 期刊题录使用实际刊名和在线日期。长 DOI 不影响手机导航或卡片宽度。 */
+.feed-publications {margin:8px 0 0;font-size:.82rem;color:var(--soft);line-height:1.65;overflow-wrap:anywhere}
+.source-tools+.feed-publications {margin:-3px 0 15px}
+.paper-record {margin:10px 0 4px;padding:10px 13px 8px;border-inline-start:3px solid var(--blue);background:var(--inset);border-radius:2px 10px 10px 2px;line-height:1.45}
+.paper-record>div {display:flex;align-items:center;flex-wrap:wrap;gap:2px 14px;min-width:0}
+.paper-record strong {font-size:.89rem;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.paper-record time,.paper-doi {font-size:.78rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.paper-record time {white-space:nowrap}
+.paper-doi {font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.83rem;overflow-wrap:anywhere;user-select:all}
+.paper-record button,.paper-record a {display:inline-flex;align-items:center;gap:5px;font-size:.81rem;font-weight:550;color:var(--blue);min-height:34px;padding:0;background:transparent;border:0}
+.paper-record button:hover,.paper-record a:hover {text-decoration:underline;text-underline-offset:3px}
+.paper-record button {min-width:5.4em}
+.paper-record svg {flex:none}
+@media (max-width:490px) {
+  .paper-record {padding:11px 12px 5px}
+  .paper-record .paper-doi {flex-basis:100%;margin-top:6px}
+  .paper-record button,.paper-record a {min-height:40px}
+}

@@ -38,18 +38,18 @@ test('Nature 遇 503 时按同刊 ISSN、DOI 和在线出版日核对，忽略�
   assert.equal(timeAgo('2026-12-16'),'12/16');
 });
 
-test('Nature 第二索引只用完整在线出版日，不使用跨刊结果、期号或检索时刻',async()=>{
+test('Nature Crossref 索引只用完整在线出版日，不使用跨刊结果、期号或检索时刻',async()=>{
   const f=feed('Nature 药物发现');
   const row={ISSN:['1474-1784'],type:'journal-article',title:['题名'],DOI:'10.1038/s41573-026-00125-x','published-online':{'date-parts':[[2026,12,12]]}};
   const payload=JSON.stringify({message:{items:[null,row,
     {...row,ISSN:['1234-7777'],DOI:'10.1038/s41573-026-00123-x'},
     {...row,DOI:'10.1038/s41573-026-00124-x','published-online':{'date-parts':[[2026,12]]}},
     {...row,DOI:'10.1038/s41573-026-00126-x','published-online':null}]}});
-  const out=await readFeed(f,async url=>url===f.alternates[1].url?payload:'<html>Unavailable</html>',now);
+  const out=await readFeed(f,async url=>url===f.url?payload:'<html>Unavailable</html>',now);
   assert.equal(out.items.length,1);
   assert.equal(out.items[0].publishedAt,'2026-12-12');
   assert.match(out.report.via,/Crossref/);
-  assert.ok(out.report.backup);
+  assert.equal(out.report.backup,undefined);
   assert.deepEqual((await readFeed(f,unavailable,now)).items,[]);
 });
 
@@ -132,7 +132,7 @@ test('MDN 仓库发布不可用时，仅接受 npm 原包仍存在的稳定版�
   const f=feed('MDN 博客'),name='@mdn/browser-compat-data';
   const registry={name,versions:{'8.1.14':{name},'8.1.15-beta':{name},'8.1.13':{name:'other'}},
     time:{created:date,modified:date,'8.1.14':date,'8.1.15-beta':date,'8.1.13':date,'8.1.12':date}};
-  const load=async data=>readFeed(f,async u=>u===f.alternates[1].url?JSON.stringify(data):unavailable(),now);
+  const load=async data=>readFeed(f,async u=>u===f.alternates.find(a=>a.format==='mdn-npm').url?JSON.stringify(data):unavailable(),now);
   const r=await load(registry);
   assert.equal(r.items.length,1);
   assert.equal(r.items[0].url,'https://www.npmjs.com/package/@mdn/browser-compat-data/v/8.1.14');

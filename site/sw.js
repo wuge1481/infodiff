@@ -1,13 +1,13 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v27';
+const CACHE = 'infodiff-reader-v28';
 const scope = self.registration.scope;
-const shell = ['./reader.css?v=27','./reader.js?v=27','./reader-store.js?v=27','./signals.js?v=27','./land.svg?v=27','./community.js?v=27',
-  './model-lab.css?v=27','./model-lab.js?v=27','./model-metrics.js?v=27','./model-cards.js?v=27','./scenes.js?v=27',
-  './', './index.html', './styles.css?v=27', './app.js?v=27', './learn.js?v=27', './learn.css?v=27',
-  './anime.css?v=27', './perks.css?v=27', './directory.css?v=27', './directory.js?v=27',
-  './manifest.webmanifest?v=27', './icons/icon-192.png?v=27', './icons/icon-512.png?v=27',
-  './studio.css?v=27', './daylight.js?v=27', './appearance.js?v=27', './artwork.js?v=27', './cosmos.js?v=27',
-  './atlas.css?v=27', './atlas.js?v=27', './catalog.js?v=27', './ui.js?v=27', './brief.js?v=27', './data.js?v=27', './discover.js?v=27', './feeds.js?v=27', './assistant.js?v=27', './vault.js?v=27', './landscape.js?v=27', './steam.js?v=27', './perks.js?v=27', './anime.js?v=27'];
+const shell = ['./reader.css?v=28','./reader.js?v=28','./reader-store.js?v=28','./signals.js?v=28','./land.svg?v=28','./community.js?v=28',
+  './model-lab.css?v=28','./model-lab.js?v=28','./model-metrics.js?v=28','./model-cards.js?v=28','./scenes.js?v=28',
+  './', './index.html', './styles.css?v=28', './app.js?v=28', './learn.js?v=28', './learn.css?v=28',
+  './anime.css?v=28', './perks.css?v=28', './directory.css?v=28', './directory.js?v=28',
+  './manifest.webmanifest?v=28', './icons/icon-192.png?v=28', './icons/icon-512.png?v=28',
+  './studio.css?v=28', './daylight.js?v=28', './appearance.js?v=28', './artwork.js?v=28', './cosmos.js?v=28',
+  './atlas.css?v=28', './atlas.js?v=28', './catalog.js?v=28', './ui.js?v=28', './brief.js?v=28', './data.js?v=28', './discover.js?v=28', './feeds.js?v=28', './nature.js?v=28', './assistant.js?v=28', './vault.js?v=28', './landscape.js?v=28', './steam.js?v=28', './perks.js?v=28', './anime.js?v=28'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。

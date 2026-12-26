@@ -1,3 +1,4 @@
+import {natureRecord} from './site/nature.js';
 import {channelItems} from './news-channels.mjs';
 
 // 只取订阅中明确返回的条目；不会把订阅导航或登录页面当成新闻。
@@ -101,12 +102,12 @@ export function geekParkPosts(text,now=Date.now()){
   }
   return posts;
 }
-function readList(text,attempt,now) {
+function readList(text,attempt,now,index) {
   const {url,domain,format,publisher,dated}=attempt;
   let rows;
   if(format==='wallstreet') rows=wallstreet(text);
   else if(format==='geekpark') rows=geekParkPosts(text,now);
-  else rows=channelItems(format,text,now,title=>clean(decodeEntities(title)))??parseRSS(text,url);
+  else rows=channelItems(attempt,text,now,title=>clean(decodeEntities(title)),index)??parseRSS(text,url);
   const seen=new Set();
   let newestOld='';
   const list=rows.filter(it=>{
@@ -114,6 +115,7 @@ function readList(text,attempt,now) {
     if(it.url===url||seen.has(it.url)) return false;
     if(publisher&&!fromDomain(it.url,publisher))return false;
     if((publisher||dated)&&(!it.publishedAt||!it.url.startsWith('https://')))return false;
+    if(attempt.journalCode&&natureRecord(it.url)?.code!==attempt.journalCode)return false;
     if(attempt.paths&&!attempt.paths.some(path=>new URL(it.url).pathname.startsWith(path)))return false;
     if(publisher==='ign.com'&&!new URL(it.url).pathname.startsWith('/articles/'))return false;
     // 索引的发布方字段仅能证明该索引自己的跳转链接，不能为任意外链背书。
@@ -133,7 +135,7 @@ function readList(text,attempt,now) {
     /^\s*(?:<!doctype html|<html[\s>])/i.test(text)?'返回网页，未取得订阅':'没有近期有效条目';
   return {list,error};
 }
-const reason=e=>e.deferred&&/^HTTP (429|503)$/.test(e.message)?'Google 新闻暂缓请求（'+e.message+'）':
+const reason=e=>e.journalPause?'索引暂缓请求，等待恢复':e.deferred&&/^HTTP (429|503)$/.test(e.message)?'Google 新闻暂缓请求（'+e.message+'）':
   /^HTTP \d{3}$/.test(e.message)?e.message:
   ['TimeoutError','AbortError'].includes(e.name)?'请求超时':e instanceof SyntaxError?'返回内容格式异常':'暂时无法连接';
 
@@ -154,7 +156,11 @@ function channels(feed) {
 export async function readFeed(feed,readText,now=Date.now()) {
   const attempts=channels(feed);
   const report={name:feed.name,url:attempts[0].home||attempts[0].url,via:attempts[0].via,count:0};
-  const read=async attempt=>readList(await readText(attempt.url,{timeoutMs:10000,encoding:attempt.encoding}),attempt,now);
+  const read=async attempt=>{
+    const text=await readText(attempt.url,{timeoutMs:10000,encoding:attempt.encoding});
+    const index=attempt.format==='mdn-firefox'?await readText(attempt.home,{timeoutMs:10000}):null;
+    return readList(text,attempt,now,index);
+  };
   for(const [index,attempt] of attempts.entries()) {
     let message;
     try {
@@ -254,6 +260,35 @@ export function pacedReader(readText,gapMs=3000,{clock=Date.now,sleep=ms=>new Pr
   };
 }
 
+// 期刊元数据与 Google 新闻互不排队。每个服务只允许一个在途请求，
+// 限流期间直接切换到另一个索引，不阻塞其余新闻来源。
+export function journalReader(readText,{clock=Date.now,sleep=ms=>new Promise(r=>setTimeout(r,ms))}={}) {
+  const queues=new Map();
+  return (url,opts)=>{
+    const host=['https://api.crossref.org/','https://www.ebi.ac.uk/europepmc/'].find(prefix=>url.startsWith(prefix));
+    if (!host) return readText(url,opts);
+    if (!queues.has(host)) queues.set(host,{pending:Promise.resolve(),next:0,blocked:0});
+    const lane=queues.get(host);
+    const task=lane.pending.then(async()=>{
+      if (clock()<lane.blocked) throw Object.assign(new Error('HTTP 429'),{journalPause:true});
+      const wait=lane.next-clock();
+      if (wait>0) await sleep(wait);
+      lane.next=clock()+1100;
+      try {
+        return await readText(url,{...opts,timeoutMs:16000,headers:{Accept:'application/json','User-Agent':'infodiff/28 (https://github.com/wuge1481/infodiff)'}});
+      } catch(e) {
+        if (e.message==='HTTP 429'||e.retryAfter) {
+          const until=/^\d+$/.test(e.retryAfter)?clock()+Number(e.retryAfter)*1000:Date.parse(e.retryAfter);
+          lane.blocked=Math.max(lane.next,Number.isFinite(until)?until:clock()+60000);
+        }
+        throw e;
+      }
+    });
+    lane.pending=task.catch(()=>{});
+    return task;
+  };
+}
+
 // 只在同一索引后续已恢复时补取先前受限的查询。总共最多五路，每路补取一次。
 async function recoverSearch(groups,readText,now,log) {
   const failed=[];
@@ -274,7 +309,7 @@ async function recoverSearch(groups,readText,now,log) {
 }
 
 export async function collectNews(categories,{readText,limit,delay=0,log=()=>{},warn=()=>{},sharedReader}) {
-  const reader=sharedReader??(delay?pacedReader(readText):readText);
+  const reader=journalReader(sharedReader??(delay?pacedReader(readText):readText));
   const output=[],groups=[];
   const now=Date.now();
   for(const {id,name,icon,subs} of categories) {

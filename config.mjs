@@ -1,3 +1,5 @@
+import {natureFeed} from './news-channels.mjs';
+
 // ============================================================
 // 每日信息差看板 · 配置
 // 所有信源 / 分类 / 城市都集中在这里, 方便随时增删改
@@ -118,6 +120,9 @@ export const CATEGORIES = [
           { name: "Kubernetes 博客", url: "https://kubernetes.io/feed.xml" },
           { name: "MDN 博客", url: "https://developer.mozilla.org/en-US/blog/rss.xml", publisher: "developer.mozilla.org",
             alternates: [
+              { name: "MDN 开发者说明", format: "mdn-firefox", via: "Mozilla 正式版日期与 MDN 目录",
+                url: "https://product-details.mozilla.org/1.0/firefox_history_major_releases.json",
+                home: "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases" },
               { name: "MDN 兼容性数据", format: "mdn-releases", via: "GitHub Releases",
                 url: "https://api.github.com/repos/mdn/browser-compat-data/releases?per_page=8", home: "https://github.com/mdn/browser-compat-data/releases" },
               { name: "MDN 兼容性数据", format: "mdn-npm", via: "npm 正式版本",
@@ -131,7 +136,7 @@ export const CATEGORIES = [
         id: "bio", name: "生物 / 生命科学",
         feeds: [
           { name: "Phys.org 生命科学", url: "https://phys.org/rss-feed/biology-news/" },
-          { name: "Nature 生命科学", url: "https://www.nature.com/subjects/biological-sciences.rss", fallback: "nature.com", keywords: "biology OR genetics OR cell" },
+          natureFeed("Nature 生命科学"),
           { name: "ScienceDaily·生物", url: "https://www.sciencedaily.com/rss/plants_animals/biology.xml" },
           { name: "Cell 细胞期刊", url: "https://www.cell.com/cell/current.rss" },
           { name: "谷歌新闻·生物", gnews: "生物 OR 生命科学 OR 基因", hl: "zh-CN", gl: "CN" },
@@ -143,9 +148,9 @@ export const CATEGORIES = [
         id: "chem", name: "化学 / 材料",
         feeds: [
           { name: "Phys.org 化学", url: "https://phys.org/rss-feed/chemistry-news/" },
-          { name: "Nature 材料科学", url: "https://www.nature.com/subjects/materials-science.rss", fallback: "nature.com", keywords: "materials science" },
-          { name: "Nature 化学研究", url: "https://www.nature.com/subjects/chemistry.rss", fallback: "nature.com", keywords: "chemistry" },
-          { name: "Nature Chemistry", url: "https://www.nature.com/nchem.rss", fallback: "nature.com", keywords: "chemistry research" },
+          natureFeed("Nature 材料科学"),
+          natureFeed("Nature 化学研究"),
+          natureFeed("Nature Chemistry"),
           { name: "ScienceDaily 化学", url: "https://www.sciencedaily.com/rss/matter_energy/chemistry.xml" },
           { name: "ScienceDaily 材料", url: "https://www.sciencedaily.com/rss/matter_energy/materials_science.xml" },
           { name: "Chemistry World", gnews: "site:chemistryworld.com when:7d", hl: "en-US", gl: "US" },
@@ -159,16 +164,7 @@ export const CATEGORIES = [
         feeds: [
           { name: "中新网健康", url: "https://www.chinanews.com.cn/rss/health.xml" },
           { name: "BioPharma Dive", url: "https://www.biopharmadive.com/feeds/news/" },
-          { name: "Nature 药物发现", url: "https://www.nature.com/nrd.rss", publisher: "nature.com",
-            // 仅补同一本期刊，不用整个 Nature 站内的关键词命中冒充这本期刊。
-            alternates: [
-              { format: "nrd-pmc", via: "Europe PMC 同刊索引",
-                url: "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ISSN%3A1474-1776%20SORT_DATE%3Ay&format=json&pageSize=50&resultType=core",
-                home: "https://europepmc.org/search?query=ISSN%3A1474-1776%20SORT_DATE%3Ay" },
-              { format: "nrd-crossref", via: "Crossref 同刊索引",
-                url: "https://api.crossref.org/journals/1474-1784/works?sort=published-online&order=desc&rows=30&select=title,DOI,ISSN,published-online,URL,container-title,type",
-                home: "https://www.nature.com/nrd/articles" }
-            ] },
+          natureFeed("Nature 药物发现"),
           { name: "ScienceDaily 健康医学", url: "https://www.sciencedaily.com/rss/health_medicine.xml" },
           { name: "Medical Xpress", url: "https://medicalxpress.com/rss-feed/" },
           { name: "WHO 新闻", format: "who", via: "WHO 新闻室", url: whoNews("en"), home: "https://www.who.int/news",
@@ -186,7 +182,7 @@ export const CATEGORIES = [
         id: "research", name: "研究 / 数据 / 核查",
         feeds: [
           { name: "ScienceDaily 头条", url: "https://www.sciencedaily.com/rss/top/science.xml" },
-          { name: "Nature", url: "https://www.nature.com/nature.rss", fallback: "nature.com", keywords: "research" },
+          natureFeed("Nature"),
           { name: "Science News", url: "https://www.sciencenews.org/feed" },
           { name: "Science 最新", url: "https://www.science.org/rss/news_current.xml" },
           { name: "Phys.org 综合", url: "https://phys.org/rss-feed/" },
@@ -261,10 +257,12 @@ export const CATEGORIES = [
           { name: "GameSpot", url: "https://www.gamespot.com/feeds/mashup/" },
           { name: "GamesRadar", url: "https://www.gamesradar.com/rss/" },
           { name: "Eurogamer", url: "https://www.eurogamer.net/feed", fallback: "eurogamer.net" },
-          { name: "VG247", url: "https://www.vg247.com/feed", publisher: "vg247.com",
+          { name: "VG247", url: "https://www.vg247.com/feed/news", publisher: "vg247.com",
             alternates: [
               { name: "AUTOMATON 游戏新闻", url: "https://automaton-media.com/en/feed/", publisher: "automaton-media.com",
                 home: "https://automaton-media.com/en/", paths: ["/en/news/", "/en/interviews/", "/en/features/"] },
+              { name: "RPG Site 游戏新闻", url: "https://www.rpgsite.net/feed", publisher: "rpgsite.net",
+                home: "https://www.rpgsite.net/news", paths: ["/news/"] },
               { name: "VGC 游戏报道", url: "https://www.videogameschronicle.com/feed/",
                 publisher: "videogameschronicle.com", home: "https://www.videogameschronicle.com/" }
             ] },
