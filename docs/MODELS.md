@@ -41,6 +41,8 @@ node --input-type=module -e "import {readFileSync} from 'node:fs'; import {build
 
 ## 模型历史走势
 
+另有[历年原榜](MODEL-ARCHIVE.md)，独立呈现自 2023 年起的外部档案。两类日期、标识和名次分开，以下说明仅适用于本站快照。
+
 [历史走势](https://wuge1481.github.io/infodiff/#trends) 使用本站已保存的 `site/data/airank.json`，不需要访问第三方接口或使用 AI 密钥。可从总榜展开型号进入，也可以在两两对比中带上双方。搜索框筛选型号和机构。版本组合只是一组快捷选择，A 和 B 可独立更换、交换，也可在 B 菜单中只看 A。旧型号只要在所选时段有观测就可以查看。
 
 - **排名变化**可以看各次总榜、固定对手名次和有名次的原榜。名次越小，图上位置越高。

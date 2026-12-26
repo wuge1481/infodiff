@@ -1,22 +1,23 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=31';
-import { renderTrends, initTrends } from './model-trends.js?v=31';
-import { trendState, loadTrends } from './trend-data.js?v=31';
-import { renderIndex, initIndex, indexState } from './index-board.js?v=31';
-import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=31';
-import { initModelLab, renderModelLab } from './model-lab.js?v=31';
-import { icon, esc, prefs } from './ui.js?v=31';
-import { createLoader, readJson } from './data.js?v=31';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=31';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=31';
-import { renderDiscover } from './discover.js?v=31';
-import { renderSteam } from './steam.js?v=31';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=31';
-import { initStudio } from './appearance.js?v=31';
-import { initAssistant } from './assistant.js?v=31';
-import { renderLearn, initLearn } from './learn.js?v=31';
-import { renderPerks } from './perks.js?v=31';
-import { initDirectory } from './directory.js?v=31';
-import { renderAnime } from './anime.js?v=31';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=32';
+import { renderTrends, initTrends } from './model-trends.js?v=32';
+import {archiveState,loadArchive} from './history-archive.js?v=32';
+import { trendState, loadTrends } from './trend-data.js?v=32';
+import { renderIndex, initIndex, indexState } from './index-board.js?v=32';
+import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=32';
+import { initModelLab, renderModelLab } from './model-lab.js?v=32';
+import { icon, esc, prefs } from './ui.js?v=32';
+import { createLoader, readJson } from './data.js?v=32';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=32';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=32';
+import { renderDiscover } from './discover.js?v=32';
+import { renderSteam } from './steam.js?v=32';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=32';
+import { initStudio } from './appearance.js?v=32';
+import { initAssistant } from './assistant.js?v=32';
+import { renderLearn, initLearn } from './learn.js?v=32';
+import { renderPerks } from './perks.js?v=32';
+import { initDirectory } from './directory.js?v=32';
+import { renderAnime } from './anime.js?v=32';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
@@ -39,8 +40,11 @@ const state = {
 const loader=createLoader(readJson);
 const wide=matchMedia('(min-width: 981px)');
 let ticket=0, cycle=0, toastTimer, refreshTimer;
-const currentKey = ()=>state.date?state.view+'/'+state.date:state.view;
-const current = ()=>state.data[currentKey()];
+const currentKey = ()=>state.long?'trends-archive':state.date?state.view+'/'+state.date:state.view;
+const current = ()=>{
+  const data=state.data[currentKey()];
+  return state.long&&data?.requested!==state.long.track?null:data;
+};
 
 function notify(text) {
   clearTimeout(toastTimer);
@@ -182,7 +186,7 @@ async function show(refresh=false) {
   try {
     const readerView=Object.hasOwn(deskViews,state.view);
     if(readerView)await loadData(dependencies(state.view));
-    const data=readerView?{}:key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
+    const data=readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
       if (state.data.papers && !state.data.papers.partial) throw error;
       return loader.load('news').then(newsPapers);
     }):await loader.load(Object.hasOwn(modelViews,key)?'airank':key);
@@ -231,6 +235,7 @@ function reset() {
   state.newsSource='';
   state.expansions.clear();
   state.atlas=atlasState();
+  state.long=state.view==='trends'&&location.hash.split('/')[1]==='archive'?archiveState(location.hash.slice('#trends/archive/'.length)):null;
   state.trends=trendState(state.view==='trends'?location.hash.slice('#trends/'.length):'');
   state.index=indexState(state.view==='airank'?location.hash.slice(1).split('/').slice(1):[]);
   state.papers=paperState();

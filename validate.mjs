@@ -3,6 +3,8 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
 import { assertPublicSite, safeError } from "./public-safety.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -44,6 +46,25 @@ if (readdirSync(DATA).some(f=>/^ai-history(?:-\d{4}-\d\d)?\.json$/.test(f))) {
     const {verifyArchive} = await import("./model-history.mjs");
     check(verifyArchive(DATA), "模型历史与月度索引不一致");
   } catch (e) { errors.push("模型历史无效 " + safeError(e)); }
+}
+
+// 可选的静态历年分卷。旧版备份没有 series 目录，现有目录须与索引一致。
+const series=join(__dirname,'site','series');
+if (existsSync(series)) {
+  try {
+    const {validIndex,filePath}=await import('./site/history-archive.js');
+    const catalog=JSON.parse(readFileSync(join(series,'catalog.json'),'utf8'));
+    if(!validIndex(catalog))throw new Error('index');
+    const files=new Set(readdirSync(series).filter(f=>f.endsWith('.json.gz')));
+    for(const t of catalog.tracks) {
+      const file=filePath(t).split('/').pop();
+      if(!files.delete(file))throw new Error('missing');
+      const raw=readFileSync(join(series,file));
+      const hash=createHash('sha256').update(gunzipSync(raw,{maxOutputLength:8*1024*1024})).digest('hex');
+      check(raw.length===t.bytes&&hash===t.sha256,'模型历年分卷校验失败');
+    }
+    check(!files.size&&existsSync(join(series,'NOTICE.txt')),'模型历年分卷或署名不完整');
+  } catch(e) { errors.push('模型历年档案无效 '+safeError(e)); }
 }
 
 // news

@@ -1,0 +1,47 @@
+每日信息差 · 历年原榜 / Model history archive
+2026-12-26
+
+本批档案保留来源各自的许可与署名。本站自有代码见仓库 AGPL-3.0-only。
+https://github.com/wuge1481/infodiff/blob/main/docs/MODEL-ARCHIVE.md
+压缩分卷、日期选择、标识归一、精度处理和衍生统计由每日信息差制作，未经来源背书。
+
+Arena / lmarena-ai · leaderboard-dataset · CC BY 4.0
+https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7
+https://creativecommons.org/licenses/by/4.0/
+Selected published periods and categories, normalized identifiers, rounded values,
+source rankings and confidence bounds. Ambiguous entries omitted. Percentages derived.
+
+SWE-bench · Website leaderboard data · CC BY-NC 4.0
+https://github.com/SWE-bench/swe-bench.github.io/blob/193160a463a435d05cf44a1fa9dc5eac832113c3/LICENSE
+https://creativecommons.org/licenses/by-nc/4.0/
+Selected archived submissions by split and UTC commit day, original solve rates.
+Rankings calculated by Infodiff, excluding missing scores. Noncommercial use only.
+
+OpenRouterList · jvrck
+https://github.com/jvrck/openrouterlist/tree/d3b48cd5a5f76e00850249c2748f55eb02a8d2e0
+https://openrouter.ai/    https://artificialanalysis.ai/    https://www.designarena.ai/
+Weekly Git snapshots, per-million token prices, price change records and selected
+benchmark numbers attached to routes. The project license below is reproduced
+as published. Third-party data and names remain subject to their own terms.
+
+MIT License
+
+Copyright (c) [year] [your name]
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

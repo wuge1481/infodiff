@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-26 · v32 模型历年档案
+
+从 main `61cf1e4` 建立 `codex/v32-long-history`，接入自动数据更新 `ca422d7`。[开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8091325501) 与发布核对见 #4。
+
+- [历年原榜](https://wuge1481.github.io/infodiff/#trends/archive) 按需加载 `site/series/`。分榜是独立的固定归档，资料来源和手动复算见[使用说明](MODEL-ARCHIVE.md)。正常抓取仍用原有的本站快照和总榜算法。勿将外部成绩回写至总榜或当日采集。未调整 Worker、工作流、仓库权限和密钥。
+- 前端入口在 `site/model-trends.js`，分卷和视图在 `site/history-archive.js`、`site/history-panel.js`，共用图表、搜索、日期和版本选择。较旧浏览器缺少 gzip 解压支持时可继续看本站走势。PWA 缓存已读分卷。
+- `node check.mjs` 可离线自检。新增测试覆盖 63 个分卷、缺测、变价、多种时间范围和压缩包检查。发布前已在本地验证旧缓存升级与离线访问。物理 iPhone 与 Android、每个地区访问第三方原件的情况未验证。提交号和生产复核以 #4 为准。
+
 ## 2026-12-26 · v31 模型历史走势
 
 基线 main `d60ff0d`，分支 `codex/v31-model-history`。[开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8090406560) 和上线复核见 #4。沿用已有工作流与权限，未改变原榜 schema 6、计分方法、问答 Worker 或后台密钥。

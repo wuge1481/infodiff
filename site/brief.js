@@ -1,5 +1,5 @@
-import { icon, esc, external, safeUrl, chip, matches, dayLabel, stamp } from './ui.js?v=31';
-import { panorama } from './landscape.js?v=31';
+import { icon, esc, external, safeUrl, chip, matches, dayLabel, stamp } from './ui.js?v=32';
+import { panorama } from './landscape.js?v=32';
 
 // 清除模型生成的内部编号，保留可核对的来源与全文链接。
 const clean = text => String(text ?? '').replace(/[（(]\s*[HN]\d+(?:[\s、,，]+[HN]\d+)*\s*[）)]/g,'');

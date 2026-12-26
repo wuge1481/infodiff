@@ -1,7 +1,7 @@
-import {esc,icon,external,matches} from './ui.js?v=31';
-import {saveFile} from './reader-store.js?v=31';
-import {trendLink} from './trend-data.js?v=31';
-import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=31';
+import {esc,icon,external,matches} from './ui.js?v=32';
+import {saveFile} from './reader-store.js?v=32';
+import {trendLink} from './trend-data.js?v=32';
+import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=32';
 
 const views={list:'总榜',watch:'观察名单',compare:'两两对比',method:'评分方法'};
 const shortcuts={fresh:'新上架',usage:'Token 用量',arcPrize:'抽象推理',simpleBench:'常识推理',mathArena:'数学竞赛',terminalBench:'终端任务',eqBench:'情境对话',arenaChinese:'中文对话'};
@@ -32,7 +32,8 @@ function cover({asOf,ranked,sources}) {
     <div class="ix-title"><div class="ix-eyebrow">INFODIFF　/　AI INDEX　${esc(asOf)}</div>
     <h1>信息差 AI 总榜</h1>
     <p>${ranked.length} 个入榜模型 · ${sources.filter(s=>!s.reason).length} 个计分来源</p>
-    <a href="#airank/method">同场成绩如何计算 ${icon('right',15)}</a></div>
+    <a href="#airank/method">同场成绩如何计算 ${icon('right',15)}</a>
+    <a href="#trends/archive" class="ix-years">历年原榜 · 2023 起 ${icon('right',15)}</a></div>
     <svg aria-hidden="true" viewBox="0 0 580 260" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="0.95">${art}</g></svg>
     <div class="ix-leaders">${ranked.length?ranked.slice(0,3).map(r=>
       `<a href="${esc(pairLink(r,ranked.find(s=>s!==r)))}" aria-label="${esc(r.name)}，第 ${r.rank} 名，${r.score.toFixed(1)} 分，查看对比">

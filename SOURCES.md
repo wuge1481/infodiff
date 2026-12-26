@@ -72,3 +72,9 @@
 ## 更正
 
 可从 [共建入口](https://wuge1481.github.io/infodiff/#community) 提供原站地址、日期、站内位置和建议更正。涉及隐私或凭据时请按 [安全说明](SECURITY.md) 私下联系。
+
+### 历年模型档案
+
+[历年档案](docs/MODEL-ARCHIVE.md) 为静态资料。使用 [Arena 官方数据集](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) 的选定分卷，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[SWE-bench 官网仓库](https://github.com/SWE-bench/swe-bench.github.io) 标注 [CC BY-NC 4.0](https://github.com/SWE-bench/swe-bench.github.io/blob/193160a463a435d05cf44a1fa9dc5eac832113c3/LICENSE)，相关数据限非商业用途。保留发布记录，做标识归一、精度处理、日期选择和缺测筛选，另算 Arena 领先占比与 SWE-bench 各期解决率排名。
+
+[jvrck/OpenRouterList](https://github.com/jvrck/openrouterlist) 的原始 MIT 声明附在[资料署名](site/series/NOTICE.txt)。周快照和变价记录来自该第三方存档，附带的 Artificial Analysis 与 DesignArena 评测按原字段区分。保留各权利人对数据及标识的权利。分发本批资料时请保留相应的署名、许可、链接和处理说明。

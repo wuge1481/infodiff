@@ -1,15 +1,16 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v31';
+const CACHE = 'infodiff-reader-v32';
 const scope = self.registration.scope;
-const shell = ['./track-record.js?v=31','./trend-data.js?v=31','./trend-chart.js?v=31','./model-trends.js?v=31','./model-trends.css?v=31',
-  './index-board.css?v=31','./index-board.js?v=31','./consensus.js?v=31','./paper-library.js?v=31',
-  './reader.css?v=31','./reader.js?v=31','./reader-store.js?v=31','./signals.js?v=31','./land.svg?v=31','./community.js?v=31',
-  './model-lab.css?v=31','./model-lab.js?v=31','./model-metrics.js?v=31','./model-cards.js?v=31','./scenes.js?v=31',
-  './', './index.html', './styles.css?v=31', './app.js?v=31', './learn.js?v=31', './learn.css?v=31',
-  './anime.css?v=31', './perks.css?v=31', './directory.css?v=31', './directory.js?v=31',
-  './manifest.webmanifest?v=31', './icons/icon-192.png?v=31', './icons/icon-512.png?v=31',
-  './studio.css?v=31', './daylight.js?v=31', './appearance.js?v=31', './artwork.js?v=31', './cosmos.js?v=31',
-  './atlas.css?v=31', './atlas.js?v=31', './catalog.js?v=31', './ui.js?v=31', './brief.js?v=31', './data.js?v=31', './discover.js?v=31', './feeds.js?v=31', './nature.js?v=31', './assistant.js?v=31', './vault.js?v=31', './landscape.js?v=31', './steam.js?v=31', './perks.js?v=31', './anime.js?v=31'];
+const shell = ['./history-panel.css?v=32','./history-panel.js?v=32','./history-archive.js?v=32',
+  './track-record.js?v=32','./trend-data.js?v=32','./trend-chart.js?v=32','./model-trends.js?v=32','./model-trends.css?v=32',
+  './index-board.css?v=32','./index-board.js?v=32','./consensus.js?v=32','./paper-library.js?v=32',
+  './reader.css?v=32','./reader.js?v=32','./reader-store.js?v=32','./signals.js?v=32','./land.svg?v=32','./community.js?v=32',
+  './model-lab.css?v=32','./model-lab.js?v=32','./model-metrics.js?v=32','./model-cards.js?v=32','./scenes.js?v=32',
+  './', './index.html', './styles.css?v=32', './app.js?v=32', './learn.js?v=32', './learn.css?v=32',
+  './anime.css?v=32', './perks.css?v=32', './directory.css?v=32', './directory.js?v=32',
+  './manifest.webmanifest?v=32', './icons/icon-192.png?v=32', './icons/icon-512.png?v=32',
+  './studio.css?v=32', './daylight.js?v=32', './appearance.js?v=32', './artwork.js?v=32', './cosmos.js?v=32',
+  './atlas.css?v=32', './atlas.js?v=32', './catalog.js?v=32', './ui.js?v=32', './brief.js?v=32', './data.js?v=32', './discover.js?v=32', './feeds.js?v=32', './nature.js?v=32', './assistant.js?v=32', './vault.js?v=32', './landscape.js?v=32', './steam.js?v=32', './perks.js?v=32', './anime.js?v=32'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。
@@ -44,17 +45,18 @@ self.addEventListener('fetch', event=>{
   const {request}=event;
   if (request.method!=='GET'||!request.url.startsWith(scope)) return;
   const relative=request.url.slice(scope.length);
-  const isData=/^(?:data|history)\/.*\.json$/.test(relative);
+  const isSeries=/^series\/(?:catalog\.json|[a-z0-9-]+-[a-f0-9]{12}\.json\.gz)$/.test(relative);
+  const isData=isSeries||/^(?:data|history)\/.*\.json$/.test(relative);
   if (!isData && !shell.includes('./'+relative) && request.mode!=='navigate') return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
-    if (!isData) {
+    if (!isData || (isSeries&&relative.endsWith('.gz')&&request.cache!=='reload')) {
       const hit=await cache.match(request);
       if (hit) return hit;
     }
     try {
       const response=await fetch(request);
-      if (isData && response.ok && response.headers.get('content-type')?.includes('json')) {
+      if (isData && response.ok && (response.headers.get('content-type')?.includes('json') || isSeries&&relative.endsWith('.gz')&&!response.headers.get('content-type')?.includes('html'))) {
         const copy=response.clone();
         await cache.put(request,copy).catch(()=>{});
       }
