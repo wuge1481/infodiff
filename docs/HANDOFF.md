@@ -2,6 +2,15 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-26 · v28 期刊来源与窄屏导航
+
+以 main `86d80a6` 为基线，分支 `codex/v28-nature-nav`。[开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8088207038)与上线记录见 #4。无需新增密钥，未改自动任务、问答 Worker、公开数据结构或 Reddit 请求队列。
+
+- 6 路 Nature 的日常入口为 Crossref 或 Europe PMC，第三顺位保留原 RSS。3 路单刊、3 路专题的覆盖范围见[来源说明](../SOURCES.md#nature-期刊与选刊范围)。`site/nature.js` 是采集端和浏览器共用的期刊表，维护刊名与编号时同时复测 `news-channels.mjs`、`rss.mjs` 和 `site/feeds.js`。用期刊名搜索，再核对文章的 DOI、实际刊名和在线日期。
+- MDN 博客停更时，按 Mozilla 发布记录与 MDN 目录交集选用 Firefox 正式版开发者说明，之后仍能回退到兼容性数据。VG247 检查新闻订阅，备用顺序为 AUTOMATON、RPG Site、VGC。原订阅恢复时仍可优先入选。旧链接只提示实际来源。
+- 运行 `node --test tests/recovery27.test.mjs tests/recovery28.test.mjs tests/shell26.test.mjs` 和 `node check.mjs`。订阅故障用模拟响应，保留快照不动。离线演练会将 `site/nature.js` 复制到临时站点。
+- WebKit 打开分类新闻并展开来源状态，连续在 1330、320、1280、375 像素间切换，检查导航、当前栏目、「全部」与页面横向滚动。缩窄前用键盘聚焦最右侧普通栏目，折叠后应能在「全部」上按回车打开目录。另测置顶和经典版，v27 升级后检查离线打开和阅读进度。
+
 ## 2026-12-26 · v27 新闻来源恢复
 
 以 main `9791cfb` 为基线，工作分支 `codex/v27-sources`。[#4 开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8086621840)，发布和正式数据复核见同帖。未修改自动任务、问答 Worker、AI 限额或历史数据。

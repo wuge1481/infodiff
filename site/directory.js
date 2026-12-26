@@ -1,4 +1,4 @@
-import {esc, icon, matches, prefs} from './ui.js?v=27';
+import {esc, icon, matches, prefs} from './ui.js?v=28';
 
 // 与路由共用栏目名，子栏目也能从这里直达。帮助词只参与本机检索。
 const aliases={
@@ -57,7 +57,9 @@ export function initDirectory({sections,boards,research,personal,tools,modelView
   const byId=new Map(sections.map(([id,label])=>{
     const link=document.createElement('a');
     link.href='#'+id;
-    link.textContent=label;
+    const text=document.createElement('span');
+    text.textContent=label;
+    link.append(text);
     return [id,link];
   }));
   let links, active;
@@ -67,23 +69,37 @@ export function initDirectory({sections,boards,research,personal,tools,modelView
     active=Math.max(0,links.findIndex(link=>link.hasAttribute('aria-current')));
   }
   reorder();
+  let lastLayout='';
   function resize() {
-    for (const link of links) link.hidden=false;
-    const room=nav.clientWidth-button.getBoundingClientRect().width;
+    const room=nav.getBoundingClientRect().width-button.getBoundingClientRect().width;
     const gap=parseFloat(getComputedStyle(nav).columnGap)||12;
-    const keep=visibleSections(room,links.map(link=>link.getBoundingClientRect().width),active,gap);
-    links.forEach((link,i)=>{link.hidden=!keep.has(i);});
+    const layout=[room,gap,getComputedStyle(links[active]).fontSize].join('/');
+    if (layout===lastLayout) return;
+    lastLayout=layout;
+    const focused=links.indexOf(document.activeElement);
+    for (const link of links) if (link.hidden) link.hidden=false;
+    const widths=links.map(link=>link.firstElementChild.getBoundingClientRect().width);
+    const keep=visibleSections(room,widths,active,gap);
+    links.forEach((link,i)=>{if (!keep.has(i)) link.hidden=true;});
+    if (focused>=0 && !keep.has(focused)) button.focus({preventScroll:true});
   }
+  function refresh() {
+    lastLayout='';
+    resize();
+  }
+  // 视口改变时直接排版。字体加载、侧栏和其他局部尺寸变化仍由观察器处理。
+  window.addEventListener('resize',resize);
   const observer=new ResizeObserver(resize);
   observer.observe(nav);
-  document.fonts?.ready.then(resize);
+  observer.observe(button);
+  document.fonts?.ready.then(refresh);
   function setActive(section) {
     active=Math.max(0,links.indexOf(byId.get(section)));
     links.forEach((link,i)=>{
       if (i===active) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     });
-    resize();
+    refresh();
     if (dialog.open) draw();
   }
 
@@ -113,7 +129,7 @@ export function initDirectory({sections,boards,research,personal,tools,modelView
     saved=prefs.set('nav-pins',JSON.stringify(pins));
     updatePins();
     reorder();
-    resize();
+    refresh();
   };
   function editing(on) {
     toggle.textContent=on?'完成':'自定导航';

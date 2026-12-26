@@ -2,6 +2,12 @@
 
 这里记录各版代码提供的功能。线上部署进度可查 [GitHub Actions](https://github.com/wuge1481/infodiff/actions)，数据更新情况请看[运行状态](https://wuge1481.github.io/infodiff/#status)与各栏目时间。维护和复测细节见[交接记录](docs/HANDOFF.md)。
 
+## v28 · 期刊来源与窄屏导航
+
+- Nature 六路改用两套期刊索引，按刊号与 DOI 核对出版记录，原站 RSS 保留为后备。按真实刊名搜索，查看在线发表日期、复制 DOI 或打开题录。
+- MDN 缺稿时可读 Firefox 正式版开发者说明，VG247 新闻增加 RPG Site 后备。历史分享链接保留替代入口。
+- 改进 WebKit 窗口缩窄时的栏目折叠，优先保留当前栏目和「全部」，键盘焦点随被折叠的栏目移到菜单。
+
 ## v27 · 新闻来源恢复与核验
 
 - 复核七路来源。为 Nature 药物发现添加同刊索引与 DOI，France 24 保留原站并配置同域备用。更新 WHO、WSJ 和人民网入口。

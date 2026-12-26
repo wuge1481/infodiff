@@ -25,19 +25,36 @@
 - [Lemmy.World 科技](https://lemmy.world/c/technology?sort=Hot)按社区 Hot 排序，保留讨论链接和统计。访问原站请遵守[年龄要求和条款](https://legal.lemmy.world/tos/)。[Physics Stack Exchange](https://physics.stackexchange.com/?tab=hot) 与 Stack Overflow 热问展示作者、来源和每项许可，译题如有则保留原题。见[许可说明](https://physics.stackexchange.com/help/licensing)。
 - 简报和榜单用材料编号解析出处。旧版按近似标题附加的关联链接不再作为引用展示或复制。来源类型按链接识别，模型仍可能误选编号，请打开原文核对。
 
+### Nature 期刊与选刊范围
+
+2026-12-26 复核，6 条原站 RSS 均返回 HTTP 503。v28 将期刊出版记录作为日常入口，两个索引依次读取，均无合格结果才回到 Nature 原 RSS。学科专题使用下表所列期刊，覆盖范围比 Nature 原站的跨刊专题窄。单刊只取本刊。删除了容易混入其他期刊的 Google 新闻关键词替代。
+
+| 栏目 | 期刊范围 | 优先渠道 |
+| --- | --- | --- |
+| [Nature](https://www.nature.com/nature/journal-information) | Nature | Crossref |
+| [Nature Chemistry](https://www.nature.com/nchem/journal-information) | Nature Chemistry | Crossref |
+| [Nature 药物发现](https://www.nature.com/nrd/journal-information) | Nature Reviews Drug Discovery | Crossref |
+| [Nature 生命科学](https://www.nature.com/subjects/biological-sciences) | Nature Genetics、Nature Cell Biology、Nature Biotechnology、Nature Microbiology | Europe PMC |
+| [Nature 材料科学](https://www.nature.com/subjects/materials-science) | Nature Materials、Nature Nanotechnology、Nature Reviews Materials | Crossref |
+| [Nature 化学研究](https://www.nature.com/subjects/chemistry) | Nature Synthesis、Nature Catalysis、Nature Chemical Biology | Crossref |
+
+- [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) 使用出版者登记的 `published-online`，[Europe PMC](https://europepmc.org/RestfulWebService) 使用 `electronicPublicationDate`。读取最近 36 条候选记录，只认完整在线发表日期。题录登记时间、纸刊月份和抓取日不用于推算发表日。按[期刊表](site/nature.js)交叉核对 ISSN 和 DOI 的期刊编号，两个索引分开限速。
+- 看板用 DOI 生成原站文章链接。点「复制 DOI」可在图书馆检索，点「Crossref 题录」可查看公开的 JSON 出版记录。部分原文可能需要订阅或暂时不可达。仅展示书目信息，不转载付费全文。
+- 来源状态的数量是该次响应经过校验、日期过滤和去重后的条数。各索引收录范围和延迟不同，这项数字不能用于比较期刊发文量。
+
 ### 七路新闻源复核
 
 2026-12-26 复核时保留 30 天筛选、同文去重和原始发布日期。浏览器打开[分类新闻](https://wuge1481.github.io/infodiff/#news)后展开「查看状态」，可以搜索原名、现名、域名或错误原因。一个入口改用另一家媒体时，只计入一次，选入的文章由实际发布者署名。旧筛选链接提供跳转提示。以下日期是当次核对结果，服务可能继续调整。
 
 | 入口 | 复核与现在的取法 |
 | --- | --- |
-| Nature 药物发现 | [原订阅](https://www.nature.com/nrd.rss)多次返回 503，保留首选。失败后依次读取 [Europe PMC](https://europepmc.org/search?query=ISSN%3A1474-1776%20SORT_DATE%3Ay) 和 [Crossref](https://api.crossref.org/journals/1474-1784/works?sort=published-online&order=desc&rows=30)。按[期刊资料](https://www.nature.com/nrd/journal-information)核对 ISSN 1474-1776 / 1474-1784，限定本刊 DOI。使用明确的在线日期，原文旁提供题录链接。索引只取标题和出版信息，原文可能要求订阅。 |
+| Nature 药物发现 | [原订阅](https://www.nature.com/nrd.rss) 多次返回 503。现用 Crossref 和 Europe PMC 核对同刊题录，详见上表。 |
 | France 24 | [英文 RSS](https://www.france24.com/en/rss)在不同轮次有 200 和 403。优先直连，失败后用 Google 新闻英文索引，要求有日期且发布方属于 france24.com。 |
 | WHO 新闻 | 旧 RSS 中有 2020 年原稿带 2026 年时间。现读 [WHO 新闻室](https://www.who.int/news)的公开列表，按文章路径匹配[官方中文稿](https://www.who.int/zh/news)，标题、链接使用同一语言。英文列表不可用时可独立使用中文列表。 |
 | WSJ 市场 | 旧订阅最新条目为 2025-01-27。改用[道琼斯现行市场订阅](https://feeds.content.dowjones.io/public/rss/RSSMarketsMain)，仅收录 WSJ 原文。部分原文需订阅。 |
 | 人民网时政 | 旧 RSS 停在 2025-06-05。取[人民网首页](https://www.people.com.cn/)内时政频道带日期的文章链接。只精确到日，部分原文为 HTTP 链接。 |
-| MDN 博客 | [原站](https://developer.mozilla.org/en-US/blog/)和[订阅](https://developer.mozilla.org/en-US/blog/rss.xml)最新为 2026-06-15。无近期文章时改为「MDN 兼容性数据」，依次核对 [GitHub 正式版](https://github.com/mdn/browser-compat-data/releases)和 [npm 包](https://www.npmjs.com/package/@mdn/browser-compat-data)登记的发布时间，排除草稿、预发布与 nightly。 |
-| VG247 | [综合订阅](https://www.vg247.com/feed)和[新闻订阅](https://www.vg247.com/feed/news)最新为 2026-06-02，旧攻略修改时间不算新闻。无近期稿时先用 [AUTOMATON](https://automaton-media.com/en/feed/) 的游戏报道，再试 [VGC](https://www.videogameschronicle.com/feed/)。 |
+| MDN 博客 | [原站](https://developer.mozilla.org/en-US/blog/)和[订阅](https://developer.mozilla.org/en-US/blog/rss.xml)最新为 2026-06-15。无近期文章时，核对 [Mozilla 正式版本日期](https://product-details.mozilla.org/1.0/firefox_history_major_releases.json) 和 [MDN 开发者说明目录](https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases)。排除预览版，按正式版发布日期展示。缺稿时继续依次核对 [GitHub 正式版](https://github.com/mdn/browser-compat-data/releases)和 [npm 包](https://www.npmjs.com/package/@mdn/browser-compat-data)登记的发布时间，排除草稿、预发布与 nightly。 |
+| VG247 | [综合订阅](https://www.vg247.com/feed)和[新闻订阅](https://www.vg247.com/feed/news)最新为 2026-06-02，旧攻略修改时间不算新闻。无近期稿时先用 [AUTOMATON](https://automaton-media.com/en/feed/) 的游戏报道，再试 [RPG Site 新闻](https://www.rpgsite.net/news) 与 [VGC](https://www.videogameschronicle.com/feed/)。 |
 
 ## 模型和其他信息
 

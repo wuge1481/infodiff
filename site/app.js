@@ -1,18 +1,18 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=27';
-import { initModelLab, renderModelLab } from './model-lab.js?v=27';
-import { icon, esc, prefs } from './ui.js?v=27';
-import { createLoader, readJson } from './data.js?v=27';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=27';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=27';
-import { renderDiscover } from './discover.js?v=27';
-import { renderSteam } from './steam.js?v=27';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=27';
-import { initStudio } from './appearance.js?v=27';
-import { initAssistant } from './assistant.js?v=27';
-import { renderLearn, initLearn } from './learn.js?v=27';
-import { renderPerks } from './perks.js?v=27';
-import { initDirectory } from './directory.js?v=27';
-import { renderAnime } from './anime.js?v=27';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=28';
+import { initModelLab, renderModelLab } from './model-lab.js?v=28';
+import { icon, esc, prefs } from './ui.js?v=28';
+import { createLoader, readJson } from './data.js?v=28';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=28';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=28';
+import { renderDiscover } from './discover.js?v=28';
+import { renderSteam } from './steam.js?v=28';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=28';
+import { initStudio } from './appearance.js?v=28';
+import { initAssistant } from './assistant.js?v=28';
+import { renderLearn, initLearn } from './learn.js?v=28';
+import { renderPerks } from './perks.js?v=28';
+import { initDirectory } from './directory.js?v=28';
+import { renderAnime } from './anime.js?v=28';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
@@ -299,6 +299,16 @@ main.addEventListener('click', async e=>{
   const button=e.target.closest('button');
   if (!button) return;
   const ds=button.dataset;
+  if ('copyDoi' in ds) {
+    try {
+      await navigator.clipboard.writeText(ds.copyDoi);
+      const label=button.querySelector('span');
+      label.textContent='已复制';
+      setTimeout(()=>{label.textContent='复制 DOI';},1800);
+    }
+    catch { prompt('请复制这篇文章的 DOI',ds.copyDoi); }
+    return;
+  }
   if ('switchEdition' in ds) return $('#editionBtn').click();
   if ('atlas' in ds) {
     atlasAction(current(),state,button,render,notify);

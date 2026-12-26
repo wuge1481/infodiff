@@ -16,7 +16,7 @@ function drill(t, mode, expose = false) {
   mkdirSync(join(dir,'site/data'), {recursive:true});
   for (const file of ['fetch.mjs','citations.mjs','generation.mjs','learn-update.mjs','rule-brief.mjs','config.mjs','archive.mjs','translation.mjs','steam.mjs','livebench.mjs','public-safety.mjs',
     'model-rank.mjs','lab-rank.mjs','media-rank.mjs','bench-rank.mjs',
-    'rss.mjs','news-channels.mjs','cn-rank.mjs','community-rank.mjs','hot-sources.mjs',
+    'rss.mjs','news-channels.mjs','site/nature.js','cn-rank.mjs','community-rank.mjs','hot-sources.mjs',
     'site/data/news.json','site/data/hot.json','site/data/weather.json']) {
     copyFileSync(join(root,file), join(dir,file));
   }

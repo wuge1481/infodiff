@@ -1,6 +1,6 @@
-import {matches} from './ui.js?v=27';
-import {localModels} from './catalog.js?v=27';
-import {hardware, reference} from './model-cards.js?v=27';
+import {matches} from './ui.js?v=28';
+import {localModels} from './catalog.js?v=28';
+import {hardware, reference} from './model-cards.js?v=28';
 
 export const dimensions={
   benchlm:'BenchLM 综合',epoch:'Epoch ECI',intelligence:'AA 智能指数',

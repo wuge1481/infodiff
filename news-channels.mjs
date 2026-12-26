@@ -1,3 +1,5 @@
+import {natureJournals,natureSources,natureRecord} from './site/nature.js';
+
 // 特定发布渠道的字段映射。仅接收已配置的公开列表，不跟随返回值去请求其他接口。
 const rows = value => Array.isArray(value) ? value : [];
 const dayMs = 86400000;
@@ -7,24 +9,42 @@ function calendarDay(day) {
     Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0,10)===day;
 }
 
-// 两个索引都只接受 Nature Reviews Drug Discovery 本刊的 DOI 和正式出版日。
-// Europe PMC 的 firstPublicationDate 可能来自纸刊月份。只用明确的电子出版日。
-function journal(payload,crossref) {
+// 两套独立的出版记录按刊号查询。专题取指定期刊合集，单刊不得回退到全站关键词。
+export function natureFeed(name) {
+  const {path,codes}=natureSources[name];
+  const single=codes.length===1;
+  const journals=codes.map(code=>natureJournals[code]);
+  const filter=journals.map(j=>'issn:'+j.issns[0]).join(',');
+  const query='('+journals.flatMap(j=>j.issns).map(id=>'ISSN:'+id).join(' OR ')+') SORT_DATE:y';
+  const scope=single?'同刊索引':'专题选刊';
+  const crossref={format:'nature-crossref',codes,via:'Crossref '+scope,
+    url:'https://api.crossref.org/works?filter='+filter+',type:journal-article&sort=published-online&order=desc&rows=36&select=DOI,title,ISSN,container-title,type,published-online'};
+  const pmc={format:'nature-pmc',codes,via:'Europe PMC '+scope,
+    url:'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query='+encodeURIComponent(query)+'&format=json&pageSize=36&resultType=core'};
+  const rss={url:'https://www.nature.com/'+path+'.rss',publisher:'nature.com',paths:['/articles/'],via:'Nature 原站 RSS',
+    ...(single?{journalCode:codes[0]}:{})};
+  // 生命科学的四刊都能从 Europe PMC 获得电子出版日。其余组优先采用出版者登记的日期。
+  const [first,second]=name==='Nature 生命科学'?[pmc,crossref]:[crossref,pmc];
+  return {name,...first,alternates:[second,rss]};
+}
+
+function journal(payload,crossref,codes) {
   const articles=[];
   for (const row of rows(crossref ? payload?.message?.items : payload?.resultList?.result)) {
-    if (!row) continue;
+    if (!row || (crossref && row.type!=='journal-article')) continue;
+    const doi=crossref?row.DOI:row.doi;
+    if (typeof doi!=='string' || !doi.startsWith('10.1038/')) continue;
+    const paper=natureRecord(doi);
+    if (!paper || !codes.includes(paper.code)) continue;
     const journal=row.journalInfo?.journal;
     const ids=crossref ? rows(row.ISSN) : [journal?.issn,journal?.essn];
-    if (!ids.some(id=>id==='1474-1776'||id==='1474-1784')) continue;
-    if (crossref && row.type!=='journal-article') continue;
-    const id=String(crossref?row.DOI:row.doi).match(/^10\.1038\/([sd]41573-\d{3}-\d{5}-[0-9a-z])$/i)?.[1];
+    if (!paper.journal.issns.some(id=>ids.includes(id))) continue;
+    // 不能把首次收录日、印刷月份或更新日期当成在线发表日期。
     const parts=row['published-online']?.['date-parts']?.[0];
-    const day=crossref ? rows(parts).map(n=>String(n).padStart(2,'0')).join('-') : row.electronicPublicationDate;
-    if (!id || !calendarDay(day)) continue;
-    articles.push({
-      title:crossref?rows(row.title)[0]:row.title,
-      url:'https://www.nature.com/articles/'+id.toLowerCase(),publishedAt:day
-    });
+    if (crossref && (rows(parts).length!==3 || !parts.every(Number.isInteger))) continue;
+    const day=crossref ? parts.map(n=>String(n).padStart(2,'0')).join('-') : row.electronicPublicationDate;
+    if (!calendarDay(day)) continue;
+    articles.push({title:crossref?rows(row.title)[0]:row.title,url:paper.url,publishedAt:day});
   }
   return articles;
 }
@@ -81,7 +101,22 @@ function people(text) {
   return items;
 }
 
-// 采用正式发布时刻，排除每天更新的 next、草稿、测试版及重新编辑的旧说明。
+// 版本发布日期来自 Mozilla，说明页必须实际出现在 MDN 目录中。预览版与维护版本不算正式发布。
+function mdnNotes(text,index) {
+  const releases=JSON.parse(text);
+  if (!releases || typeof releases!=='object' || Array.isArray(releases)) return [];
+  const items=[];
+  const html=visibleMarkup(index);
+  for (const [,version] of html.matchAll(/<a\b[^>]*?\shref=["']\/en-US\/docs\/Mozilla\/Firefox\/Releases\/(\d{2,4})["'][^>]*>\s*Firefox\s+\1(?:\s+\(Stable\))?\s*<\/a>/gi)) {
+    const day=releases[version+'.0'];
+    if (!calendarDay(day)) continue;
+    items.push({title:'Firefox '+version+' 正式版开发者更新说明',lang:'zh',publishedAt:day,
+      url:'https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/'+version});
+  }
+  return items;
+}
+
+// 排除每天更新的 next、草稿、测试版及重新编辑的旧说明。
 function mdnReleases(payload,npm,now) {
   const prefix='https://github.com/mdn/browser-compat-data/releases/tag/';
   const pkg='@mdn/browser-compat-data';
@@ -101,14 +136,15 @@ function mdnReleases(payload,npm,now) {
   });
 }
 
-export function channelItems(format,text,now,cleanTitle) {
+export function channelItems({format,codes},text,now,cleanTitle,index) {
   let records;
   switch (format) {
+    case 'mdn-firefox': records=mdnNotes(text,index);break;
     case 'mdn-releases': case 'mdn-npm': records=mdnReleases(JSON.parse(text),format==='mdn-npm',now);break;
     case 'solidot': records=solidot(text,now);break;
     case 'people-politics': records=people(text);break;
     case 'who': case 'who-zh': records=who(JSON.parse(text),format==='who-zh',now);break;
-    case 'nrd-pmc': case 'nrd-crossref': records=journal(JSON.parse(text),format==='nrd-crossref');break;
+    case 'nature-pmc': case 'nature-crossref': records=journal(JSON.parse(text),format==='nature-crossref',codes);break;
     default: return null;
   }
   const today=new Date(now+8*3600000).toISOString().slice(0,10);

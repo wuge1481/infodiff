@@ -1,6 +1,11 @@
 /* 导航按实测文字宽度折叠，按钮和当前栏目始终留在第一层。 */
-.top #nav {flex:1 1 0;min-width:0;gap:clamp(12px,1.1vw,18px);justify-content:flex-start}
-.top #nav a {flex:none;min-width:32px;justify-content:center}
+.top #nav {flex:1 1 0;min-width:0;overflow:hidden;overflow:clip;gap:clamp(12px,1.1vw,18px);justify-content:flex-start}
+/* 宽度突变时，WebKit 可能下一帧才触发 ResizeObserver。只让次要栏目暂时收缩。
+   测量内层文字的固有宽度，不把收缩后的宽度用于选栏。 */
+.top #nav a {flex:0 1 auto;min-width:0;overflow:hidden;justify-content:center}
+.top #nav a[aria-current] {flex:none}
+.top #nav a span {flex:none;min-width:32px;text-align:center}
+.top #nav :focus-visible {outline-offset:-3px}
 #allSections {flex:none;padding:0 9px;min-height:34px;align-self:center;gap:5px;color:var(--blue);background:var(--tint);font-weight:650;border-radius:10px;white-space:nowrap}
 #allSections svg {width:16px;height:16px}
 #allSections:hover,#allSections[aria-expanded=true] {box-shadow:inset 0 0 0 1px var(--blue)}
