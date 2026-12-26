@@ -4,9 +4,9 @@
       "name": "珠海",
       "current": {
         "temp": 14,
-        "apparent": 9,
-        "humidity": 46,
-        "wind": 17,
+        "apparent": 10,
+        "humidity": 45,
+        "wind": 16,
         "code": 3,
         "text": "阴",
         "icon": "☁️"
@@ -81,7 +81,7 @@
     {
       "name": "澳门",
       "current": {
-        "temp": 13,
+        "temp": 14,
         "apparent": 9,
         "humidity": 46,
         "wind": 17,
@@ -157,5 +157,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-26T08:33:49.142Z"
+  "updatedAt": "2026-12-26T09:27:55.901Z"
 }
