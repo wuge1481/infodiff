@@ -2,6 +2,10 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-26 · v33 WebKit 离线修复
+
+v32 `a28cc14` 复核中发现 Windows WebKit 在断网时无法从 Blob 读取已缓存的分卷。v33 直接从内存创建 Response 数据流，若浏览器在离线时提前拦截请求，则按完整地址读取已访问的缓存。保留 v32 的全部分卷、摘要、方法和分享链接，沿用同一任务分支。复测方法为先联网访问两份不同的历史档案，确认分卷已缓存，断网切换，再刷新并反向切换。独立 HTML 与 Web App 分别复核，详情见 #4。
+
 ## 2026-12-26 · v32 模型历年档案
 
 从 main `61cf1e4` 建立 `codex/v32-long-history`，接入自动数据更新 `ca422d7`。[开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8091325501) 与发布核对见 #4。

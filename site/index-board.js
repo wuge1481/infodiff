@@ -1,7 +1,7 @@
-import {esc,icon,external,matches} from './ui.js?v=32';
-import {saveFile} from './reader-store.js?v=32';
-import {trendLink} from './trend-data.js?v=32';
-import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=32';
+import {esc,icon,external,matches} from './ui.js?v=33';
+import {saveFile} from './reader-store.js?v=33';
+import {trendLink} from './trend-data.js?v=33';
+import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=33';
 
 const views={list:'总榜',watch:'观察名单',compare:'两两对比',method:'评分方法'};
 const shortcuts={fresh:'新上架',usage:'Token 用量',arcPrize:'抽象推理',simpleBench:'常识推理',mathArena:'数学竞赛',terminalBench:'终端任务',eqBench:'情境对话',arenaChinese:'中文对话'};
