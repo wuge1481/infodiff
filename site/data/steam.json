@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T10:43:29.404Z",
+  "updatedAt": "2026-12-26T11:16:47.008Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
@@ -7,7 +7,7 @@
       {
         "topic": "Steam 多款大作限时特价",
         "category": "折扣",
-        "overview": "Steam 特价列表中，双人成行降价 80% 现价 ¥39.6（原价 ¥198），Red Dead Redemption 2 降价 75% 现价 ¥69.75（原价 ¥279），赛博朋克 2077 降价 70% 现价 ¥89.4（原价 ¥298）。",
+        "overview": "Steam 特价列表中，《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《赛博朋克 2077》降价 70% 现价 ¥89.4（原价 ¥298）。此外《Grand Theft Auto V 增强版》《Sons Of The Forest》《Stardew Valley》《博德之门3》《艾尔登法环》《双影奇境》也在打折。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -15,22 +15,37 @@
             "url": "https://store.steampowered.com/app/1426210/"
           },
           {
-            "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
+            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
             "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1174180/"
+            "url": "https://store.steampowered.com/app/3240220/"
           },
           {
-            "title": "赛博朋克 2077 降价 70% 现价 ¥89.4 原价 ¥298",
+            "title": "Sons Of The Forest 降价 73% 现价 ¥29.16 原价 ¥108",
             "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1091500/"
+            "url": "https://store.steampowered.com/app/1326470/"
+          },
+          {
+            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/413150/"
           }
         ]
       },
       {
-        "topic": "Steam 新品上架并附带折扣",
+        "topic": "Steam 新品上架与首发折扣",
         "category": "新品",
-        "overview": "Steam 新品包括 TACTICTOE，以及 Bloom Match 花开连连（降价 10% 现价 ¥17.1，原价 ¥19）、Trust Me, I'm a Builder（降价 30% 现价 ¥17.5，原价 ¥25）、Cozy Trails（降价 20% 现价 ¥28，原价 ¥35）。",
+        "overview": "Steam 新品区上架了《Shovel That Snow: Nordic Cleaner》（降价 40% 现价 ¥15.6，原价 ¥26）、《Bloom Match 花开连连》（降价 10% 现价 ¥17.1，原价 ¥19）、《母舰防卫》（降价 10% 现价 ¥19.8，原价 ¥22）和《Trust Me, I'm a Builder》（降价 30% 现价 ¥17.5，原价 ¥25）。同期还有《ARUFA - The Blade of",
         "sources": [
+          {
+            "title": "Shovel That Snow: Nordic Cleaner 降价 40% 现价 ¥15.6 原价 ¥26",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5342180/"
+          },
+          {
+            "title": "ARUFA - The Blade of Fate",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5278520/"
+          },
           {
             "title": "TACTICTOE",
             "source": "Steam 新品",
@@ -40,47 +55,13 @@
             "title": "Bloom Match 花开连连 降价 10% 现价 ¥17.1 原价 ¥19",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/5673770/"
-          },
-          {
-            "title": "Trust Me, I'm a Builder 降价 30% 现价 ¥17.5 原价 ¥25",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5793640/"
-          },
-          {
-            "title": "Cozy Trails 降价 20% 现价 ¥28 原价 ¥35",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/3686020/"
           }
         ]
       },
       {
-        "topic": "PS3 4K/1440p 补丁发布",
-        "category": "动态",
-        "overview": "开发者 TheErsysEnding 发布 PS3 Real 4K / 1440p Patcher v1.20，可在真实 PS3 硬件上解锁实验性显示能力，无需外部升频器。",
-        "sources": [
-          {
-            "title": "🚨 PS3 IN 2026: Native 4K, 1440p & 120Hz Output on a 20-Year-Old PlayStation 3! 🔥 Developer TheErsysEnding has released PS3 Real 4K / 1440p Patcher v1.20, unlocking experimental display capabilities on real PS3 hardware without an external upscaler. - X",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4tU21rbm5Sa3cxRnJndnFVUDhSdHdEclZCUDJzTWFtUUU3bmF5c2xJS1NtR3E1eVF5Qkt3eU9VU1lmOFpNY1VQdUlpaVR1T1VKT3VpOTlvakFUMzdDWml6b3lDVzY0Q0U?oc=5"
-          }
-        ]
-      },
-      {
-        "topic": "游戏销量突破 200 万份",
-        "category": "动态",
-        "overview": "一条消息宣布某游戏销量达到 200 万份。",
-        "sources": [
-          {
-            "title": "2 Million Copies Sold!",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://store.steampowered.com/news/app/5335510/view/448834719639931698"
-          }
-        ]
-      },
-      {
-        "topic": "Steam 多款游戏即将推出",
+        "topic": "Steam 即将推出游戏预告",
         "category": "新品",
-        "overview": "Steam 即将推出列表包含 Boom and Bust: A Minister's Dilemma、Look Again、小夜怪奇物语追加肉鸽模式：百夜异闻、Australian Rules Football Manager 2027、NoBody Found Demo 和 Shhh! Babanne's Junkyard。",
+        "overview": "Steam 即将推出列表包含《Boom and Bust: A Minister's Dilemma》《Look Again》《小夜怪奇物语追加肉鸽模式：百夜异闻》《Australian Rules Football Manager 2027》《NoBody Found Demo》和《Shhh! Babanne's Junkyard》。",
         "sources": [
           {
             "title": "Boom and Bust: A Minister's Dilemma",
@@ -101,6 +82,42 @@
             "title": "Australian Rules Football Manager 2027",
             "source": "Steam 即将推出",
             "url": "https://store.steampowered.com/app/5707380/"
+          }
+        ]
+      },
+      {
+        "topic": "PS3 实机 4K/1440p 补丁发布",
+        "category": "动态",
+        "overview": "开发者 TheErsysEnding 发布 PS3 Real 4K / 1440p Patcher v1.20，可在真实 PS3 硬件上解锁实验性显示能力，无需外接倍线器。",
+        "sources": [
+          {
+            "title": "🚨 PS3 IN 2026: Native 4K, 1440p & 120Hz Output on a 20-Year-Old PlayStation 3! 🔥 Developer TheErsysEnding has released PS3 Real 4K / 1440p Patcher v1.20, unlocking experimental display capabilities on real PS3 hardware without an external upscaler. - X",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4tU21rbm5Sa3cxRnJndnFVUDhSdHdEclZCUDJzTWFtUUU3bmF5c2xJS1NtR3E1eVF5Qkt3eU9VU1lmOFpNY1VQdUlpaVR1T1VKT3VpOTlvakFUMzdDWml6b3lDVzY0Q0U?oc=5"
+          }
+        ]
+      },
+      {
+        "topic": "水冷套件魔改 RTX 5090 游戏本",
+        "category": "动态",
+        "overview": "有玩家用中国水冷套件魔改 RTX 5090 游戏本，GPU 温度直降 30℃。",
+        "sources": [
+          {
+            "title": "中国水冷套件火到国外！玩家魔改RTX 5090游戏本：GPU温度直降30℃ - 驱动之家",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9rVnZPVDh4SlpWNXBQb0FPa1YyRFdPOWhWbDl6TDFVNnlyeXdoMWY0OExLaGEtYVdtU2tNYk9xLXh6OWFuOTNRbkVGWC1yNkRVYWxXN0tzQ0o?oc=5"
+          }
+        ]
+      },
+      {
+        "topic": "某游戏销量突破 200 万份",
+        "category": "动态",
+        "overview": "一则消息宣布销量达到 200 万份（2 Million Copies Sold!）。",
+        "sources": [
+          {
+            "title": "2 Million Copies Sold!",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://store.steampowered.com/news/app/5335510/view/448834719639931698"
           }
         ]
       }
@@ -138,16 +155,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
     },
     {
-      "name": "博德之门3",
-      "appid": 1086940,
-      "url": "https://store.steampowered.com/app/1086940/",
-      "discount": 35,
-      "price": 174.2,
-      "original": 268,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
-    },
-    {
       "name": "Stardew Valley",
       "appid": 413150,
       "url": "https://store.steampowered.com/app/413150/",
@@ -158,14 +165,14 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
     },
     {
-      "name": "Red Dead Redemption 2",
-      "appid": 1174180,
-      "url": "https://store.steampowered.com/app/1174180/",
-      "discount": 75,
-      "price": 69.75,
-      "original": 279,
+      "name": "博德之门3",
+      "appid": 1086940,
+      "url": "https://store.steampowered.com/app/1086940/",
+      "discount": 35,
+      "price": 174.2,
+      "original": 268,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
     },
     {
       "name": "艾尔登法环",
@@ -178,14 +185,14 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
     },
     {
-      "name": "赛博朋克 2077",
-      "appid": 1091500,
-      "url": "https://store.steampowered.com/app/1091500/",
-      "discount": 70,
-      "price": 89.4,
-      "original": 298,
+      "name": "Red Dead Redemption 2",
+      "appid": 1174180,
+      "url": "https://store.steampowered.com/app/1174180/",
+      "discount": 75,
+      "price": 69.75,
+      "original": 279,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/35f6cb011ffac4df86e325596f0c2a4294dd1633/capsule_616x353_schinese.jpg?t=1794474878"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
     },
     {
       "name": "双影奇境",
@@ -196,9 +203,39 @@
       "original": 198,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
+    },
+    {
+      "name": "赛博朋克 2077",
+      "appid": 1091500,
+      "url": "https://store.steampowered.com/app/1091500/",
+      "discount": 70,
+      "price": 89.4,
+      "original": 298,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/35f6cb011ffac4df86e325596f0c2a4294dd1633/capsule_616x353_schinese.jpg?t=1794474878"
     }
   ],
   "newReleases": [
+    {
+      "name": "Shovel That Snow: Nordic Cleaner",
+      "appid": 5342180,
+      "url": "https://store.steampowered.com/app/5342180/",
+      "discount": 40,
+      "price": 15.6,
+      "original": 26,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5342180/ebb4abdacc53b1f900a07fc4dec22fa3d7a21b01/capsule_616x353.jpg?t=1798282645"
+    },
+    {
+      "name": "ARUFA - The Blade of Fate",
+      "appid": 5278520,
+      "url": "https://store.steampowered.com/app/5278520/",
+      "discount": null,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5278520/6e950026c2b5970f64cc68995f873accae143b4e/capsule_616x353.jpg?t=1798281914"
+    },
     {
       "name": "TACTICTOE",
       "appid": 5554130,
@@ -218,6 +255,16 @@
       "original": 19,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5673770/1a92a2dfffdd7bb8b9ff2a4034035d4228c32a59/capsule_616x353.jpg?t=1798278621"
+    },
+    {
+      "name": "母舰防卫",
+      "appid": 5737190,
+      "url": "https://store.steampowered.com/app/5737190/",
+      "discount": 10,
+      "price": 19.8,
+      "original": 22,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5737190/f747b014d1a84df10acd3ab996b9517fd3573afc/capsule_616x353.jpg?t=1798274373"
     },
     {
       "name": "Trust Me, I'm a Builder",
@@ -368,36 +415,6 @@
       "original": 28,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3625250/283e0a0c2ee2eeec6f7b2bd9e18aab4840e08c4c/capsule_616x353.jpg?t=1798270639"
-    },
-    {
-      "name": "Salty Pop!",
-      "appid": 5772990,
-      "url": "https://store.steampowered.com/app/5772990/",
-      "discount": null,
-      "price": 5,
-      "original": 5,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5772990/f6106d1865d0339c984fb4f7049a3da47f48ca56/capsule_616x353.jpg?t=1798244355"
-    },
-    {
-      "name": "Mokkoji",
-      "appid": 5188910,
-      "url": "https://store.steampowered.com/app/5188910/",
-      "discount": 10,
-      "price": 17.1,
-      "original": 19,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5188910/3a39c486c71373ae58620f11a703f4a2cb3eb150/capsule_616x353.jpg?t=1798243206"
-    },
-    {
-      "name": "Once Apond a Time",
-      "appid": 4810470,
-      "url": "https://store.steampowered.com/app/4810470/",
-      "discount": 15,
-      "price": 12.75,
-      "original": 15,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4810470/247eecafc6111a3048bc0f87b167ca78133ff3e2/capsule_616x353.jpg?t=1798242845"
     }
   ],
   "comingSoon": [
@@ -472,16 +489,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5830580/0ed286f7c587c07150f45d9b503e64e7064e609b/capsule_616x353.jpg?t=1798135710"
     },
     {
-      "name": "『   』하지 않으면 나가지 못하는 방",
-      "appid": 5795550,
-      "url": "https://store.steampowered.com/app/5795550/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5795550/74891d72a63291be404ded8621fa1bd85208d9e8/capsule_616x353.jpg?t=1797298507"
-    },
-    {
       "name": "深緑の雫の中で",
       "appid": 5335700,
       "url": "https://store.steampowered.com/app/5335700/",
@@ -490,6 +497,16 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335700/6c6084d897d880b1178f9dfbe9c70f00abfb952f/capsule_616x353.jpg?t=1796488801"
+    },
+    {
+      "name": "『   』하지 않으면 나가지 못하는 방",
+      "appid": 5795550,
+      "url": "https://store.steampowered.com/app/5795550/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5795550/74891d72a63291be404ded8621fa1bd85208d9e8/capsule_616x353.jpg?t=1797298507"
     },
     {
       "name": "Elsher",
@@ -726,6 +743,6 @@
       }
     ]
   },
-  "fp": "ab5be367bf440eb8",
+  "fp": "f727cf22b55fe832",
   "note": ""
 }
