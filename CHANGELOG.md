@@ -2,6 +2,10 @@
 
 这里记录各版代码提供的功能。线上部署进度可查 [GitHub Actions](https://github.com/wuge1481/infodiff/actions)，数据更新情况请看[运行状态](https://wuge1481.github.io/infodiff/#status)与各栏目时间。维护和复测细节见[交接记录](docs/HANDOFF.md)。
 
+## v33 · WebKit 离线修复
+
+- WebKit 直接从内存读取已缓存的历史分卷。修复断网后切换分榜时明明有缓存却加载失败的问题。历史记录、分享网址和算法保持不变。
+
 ## v32 · 模型历年档案
 
 - 从 Arena 和 SWE-bench 官方档案、OpenRouterList 历史提交提取 63 个分榜与价格档案，最早到 2023 年 5 月。价格按周抽样，另存首次与历次调价，同日多条保留。

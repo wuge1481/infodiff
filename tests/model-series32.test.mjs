@@ -162,6 +162,7 @@ test('分享链接保留两款机型、指标和日期，非法分榜与内容�
 test('分卷按需加载，支持已解压响应，校验失败可重试，刷新失败保留上次成功结果',async t=>{
   const cfg=archiveState(),m=text.meta;
   const zip=file(filePath(m));
+  t.mock.method(Blob.prototype,'stream',()=>{throw Error('WebKit offline Blob unavailable');});
   t.mock.method(globalThis,'fetch',async()=>new Response(zip));
   const a=await loadArchive(cfg,async()=>catalog);
   assert.equal(a.board.id,'text');
@@ -191,4 +192,29 @@ test('压缩包与展开的内容都在发布前检查，损坏文件也会阻�
     writeFileSync(path,'no zip');
     assert.throws(()=>assertPublicSite(folder),/压缩分卷/);
   }finally {rmSync(folder,{recursive:true,force:true});}
+});
+
+test('WebKit 离线拦截 fetch 时仍可读取同路径的已缓存分榜，未访问的分卷不冒充当前分榜',async t=>{
+  const props={navigator:{onLine:false,serviceWorker:{controller:{}}},location:{href:'https://example.org/infodiff/#trends/archive'},
+    caches:{match:async url=>{
+      assert.equal(url.origin,'https://example.org');
+      if(url.pathname==='/infodiff/series/catalog.json')return Response.json(catalog);
+      if(url.pathname==='/infodiff/'+filePath(text.meta).slice(2))return new Response(file(filePath(text.meta)));
+      return undefined;
+    }}};
+  for(const [key,value] of Object.entries(props)) {
+    const old=Object.getOwnPropertyDescriptor(globalThis,key);
+    Object.defineProperty(globalThis,key,{configurable:true,value});
+    t.after(()=>{if(old)Object.defineProperty(globalThis,key,old);else delete globalThis[key];});
+  }
+  const fail=async()=>{throw Error('offline')};
+  const network=t.mock.method(globalThis,'fetch',fail);
+  const cfg=archiveState();
+  const cached=await loadArchive(cfg,fail);
+  assert.equal(cached.board.id,'text');
+  assert.equal(network.mock.callCount(),0);
+  props.navigator.onLine=true;
+  assert.equal((await loadArchive(cfg,fail)).board.id,'text');
+  assert.equal(network.mock.callCount(),1);
+  assert.match((await loadArchive(archiveState('track=prices'),fail,cached)).error,/未能载入/);
 });

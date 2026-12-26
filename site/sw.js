@@ -1,16 +1,16 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v32';
+const CACHE = 'infodiff-reader-v33';
 const scope = self.registration.scope;
-const shell = ['./history-panel.css?v=32','./history-panel.js?v=32','./history-archive.js?v=32',
-  './track-record.js?v=32','./trend-data.js?v=32','./trend-chart.js?v=32','./model-trends.js?v=32','./model-trends.css?v=32',
-  './index-board.css?v=32','./index-board.js?v=32','./consensus.js?v=32','./paper-library.js?v=32',
-  './reader.css?v=32','./reader.js?v=32','./reader-store.js?v=32','./signals.js?v=32','./land.svg?v=32','./community.js?v=32',
-  './model-lab.css?v=32','./model-lab.js?v=32','./model-metrics.js?v=32','./model-cards.js?v=32','./scenes.js?v=32',
-  './', './index.html', './styles.css?v=32', './app.js?v=32', './learn.js?v=32', './learn.css?v=32',
-  './anime.css?v=32', './perks.css?v=32', './directory.css?v=32', './directory.js?v=32',
-  './manifest.webmanifest?v=32', './icons/icon-192.png?v=32', './icons/icon-512.png?v=32',
-  './studio.css?v=32', './daylight.js?v=32', './appearance.js?v=32', './artwork.js?v=32', './cosmos.js?v=32',
-  './atlas.css?v=32', './atlas.js?v=32', './catalog.js?v=32', './ui.js?v=32', './brief.js?v=32', './data.js?v=32', './discover.js?v=32', './feeds.js?v=32', './nature.js?v=32', './assistant.js?v=32', './vault.js?v=32', './landscape.js?v=32', './steam.js?v=32', './perks.js?v=32', './anime.js?v=32'];
+const shell = ['./history-panel.css?v=33','./history-panel.js?v=33','./history-archive.js?v=33',
+  './track-record.js?v=33','./trend-data.js?v=33','./trend-chart.js?v=33','./model-trends.js?v=33','./model-trends.css?v=33',
+  './index-board.css?v=33','./index-board.js?v=33','./consensus.js?v=33','./paper-library.js?v=33',
+  './reader.css?v=33','./reader.js?v=33','./reader-store.js?v=33','./signals.js?v=33','./land.svg?v=33','./community.js?v=33',
+  './model-lab.css?v=33','./model-lab.js?v=33','./model-metrics.js?v=33','./model-cards.js?v=33','./scenes.js?v=33',
+  './', './index.html', './styles.css?v=33', './app.js?v=33', './learn.js?v=33', './learn.css?v=33',
+  './anime.css?v=33', './perks.css?v=33', './directory.css?v=33', './directory.js?v=33',
+  './manifest.webmanifest?v=33', './icons/icon-192.png?v=33', './icons/icon-512.png?v=33',
+  './studio.css?v=33', './daylight.js?v=33', './appearance.js?v=33', './artwork.js?v=33', './cosmos.js?v=33',
+  './atlas.css?v=33', './atlas.js?v=33', './catalog.js?v=33', './ui.js?v=33', './brief.js?v=33', './data.js?v=33', './discover.js?v=33', './feeds.js?v=33', './nature.js?v=33', './assistant.js?v=33', './vault.js?v=33', './landscape.js?v=33', './steam.js?v=33', './perks.js?v=33', './anime.js?v=33'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。

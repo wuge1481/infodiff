@@ -1,5 +1,5 @@
-import {byDays,csvCell} from './trend-data.js?v=32';
-import {dateOK} from './track-record.js?v=32';
+import {byDays,csvCell} from './trend-data.js?v=33';
+import {dateOK} from './track-record.js?v=33';
 
 const periods={ '6m':'半年','1y':'一年',all:'全部',custom:'自选' };
 const sources={arena:'Arena',router:'OpenRouterList',design:'DesignArena',aa:'Artificial Analysis',swe:'SWE-bench'};
@@ -40,14 +40,36 @@ function validIndex(c) {
       dateOK(t.start)&&dateOK(t.end)&&t.start<=t.end&&typeof t.name==='string'&&typeof t.group==='string'&&
       typeof t.unit==='string'&&(t.source!=='arena'||/^[a-z0-9_]+$/.test(t.subset)&&/^[a-z0-9_-]+$/.test(t.category)));
 }
+// 某些 WebKit 断网时会在请求到达 Service Worker 前拦截。仅回读本站同一分卷的完整地址。
+async function offlineArchive(path,load,decode=reply=>reply) {
+  async function cached() {
+    try {
+      if(!globalThis.navigator?.serviceWorker?.controller)return null;
+      const hit=await caches.match(new URL(path,location.href));
+      if(hit?.ok)return await decode(hit);
+    } catch { /* 无缓存权限，保持正常加载与错误处理 */ }
+    return null;
+  }
+  if(globalThis.navigator?.onLine===false) {
+    const hit=await cached();
+    if(hit)return hit;
+  }
+  try {return await load(path);}
+  catch(error) {
+    const hit=await cached();
+    if(hit)return hit;
+    throw error;
+  }
+}
 async function readTrack(meta,refresh=false) {
-  const res=await fetch(filePath(meta),{cache:refresh?'reload':'default',signal:AbortSignal.timeout(30000)});
+  const res=await offlineArchive(filePath(meta),path=>fetch(path,{cache:refresh?'reload':'default',signal:AbortSignal.timeout(30000)}));
   if(!res.ok)throw Error('找不到分卷');
   let raw=new Uint8Array(await res.arrayBuffer());
   // Some static servers already expand gzip. Inspect the actual bytes.
   if(raw[0]===31&&raw[1]===139) {
     if(typeof DecompressionStream!=='function')throw Error('gzip');
-    const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
+    // WebKit 离线时可能经由临时 URL 读取 Blob，直接将内存中的字节交给解压流。
+    const stream=new Response(raw).body.pipeThrough(new DecompressionStream('gzip'));
     raw=new Uint8Array(await new Response(stream).arrayBuffer());
   }
   if(globalThis.crypto?.subtle) {
@@ -60,7 +82,7 @@ async function readTrack(meta,refresh=false) {
 async function loadArchive(cfg,readJson,previous,refresh=false,read=readTrack) {
   let catalog;
   try {
-    catalog=!refresh&&previous?.catalog||await readJson('./series/catalog.json');
+    catalog=!refresh&&previous?.catalog||await offlineArchive('./series/catalog.json',readJson,r=>r.json());
     if(!validIndex(catalog))throw Error('历史目录有误');
   } catch(error) {
     if(refresh&&previous?.board)throw error;
