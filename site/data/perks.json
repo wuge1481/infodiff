@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T03:16:17.509Z",
+  "updatedAt": "2026-12-26T06:26:31.456Z",
   "domestic": [
     {
       "id": "cn-01",
@@ -13,14 +13,14 @@
       "referral": "“推荐官”计划（活动持续至 2026年12月31日）：成功邀请1位好友完成实名注册，双方均可获赠 16元 通用代金券，有效期内奖励可无限叠加，上不封顶。",
       "student": "",
       "requirement": "手机号注册并完成实名认证",
-      "note": "部分小模型（如 Qwen/GLM 小参数版）0元永久免费；已集成多款最新旗舰：DeepSeek-V4.1-Flash、智谱 GLM-5.3 / GLM-5.3-Flash、MiniMax-M3.1-Flash / H3、Kimi-K3.1-Pro 等（核实于 2026-12-12）。；字段：详情",
+      "note": "部分小模型（如 Qwen/GLM 小参数版）0元永久免费；已集成多款最新旗舰：DeepSeek-V4.1-Flash、智谱 GLM-5.3 / GLM-5.3-Flash、MiniMax-M3.1-Flash / H3、Kimi-K3.1-Pro 等（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
     {
       "id": "cn-07",
       "name": "腾讯云混元（TokenHub）",
-      "url": "https://console.cloud.tencent.com/tokenhub/",
+      "url": "https://console.cloud.tencent.com/tokenhub",
       "benefit": "新用户首次开通赠送一次性免费体验包：语言与多模态理解模型每款 100万 Tokens，部分视频/Hy3D 模型赠 50–500 积分",
       "validity": "1年（当前新人体验包活动期至 2026年12月31日）",
       "expiresAt": "2026-12-31",
@@ -28,14 +28,14 @@
       "referral": "",
       "student": "",
       "requirement": "必须完成实名认证",
-      "note": "主推混元 Hy4 等旗舰模型及精选第三方模型（DeepSeek-V4.1-Flash、GLM-5.3/5.4、Kimi K3 等）；服务已全面迁移至 TokenHub，免费额度用尽后默认不自动转后付费，需主动开启（核实于 2026-12-12）。；字段：详情",
+      "note": "主推混元 Hy4 等旗舰模型及精选第三方模型（DeepSeek-V4.1-Flash、GLM-5.3/5.4、Kimi K3 等）；服务已全面迁移至 TokenHub，免费额度用尽后默认不自动转后付费，需主动开启（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
     {
       "id": "cn-17",
       "name": "中国移动 MoMA",
-      "url": "https://ecloud.10086.cn/portal/product/MaaS/",
+      "url": "https://ecloud.10086.cn/portal/product/MaaS",
       "benefit": "2500万 Tokens 免费体验额度（适用于精选自营模型，不含合作/机密模型及 Qwen3.5-35B-A3B）",
       "validity": "活动期 2026-02-15 至 2026-12-31，领取后 30 天 有效",
       "expiresAt": "2026-12-31",
@@ -43,7 +43,7 @@
       "referral": "",
       "student": "",
       "requirement": "移动云账号注册与实名认证",
-      "note": "聚合 300+ 模型；官方规则明确同时支持政企用户与个人互联网用户领取体验（核实于 2026-12-12）。；字段：详情",
+      "note": "聚合 300+ 模型；官方规则明确同时支持政企用户与个人互联网用户领取体验（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -58,7 +58,7 @@
       "referral": "",
       "student": "",
       "requirement": "注册账号，无需绑定信用卡",
-      "note": "提供 Mercury 2 / 2.5 / 3 / Voice / Decide 等 Diffusion LLM 推理接口，兼容 OpenAI API； 请于 2026-12-28 前完成迁移（核实于 2026-12-12）。；字段：详情",
+      "note": "提供 Mercury 2 / 2.5 / 3 / Voice / Decide 等 Diffusion LLM 推理接口，兼容 OpenAI API； 请于 2026-12-28 前完成迁移（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -73,7 +73,7 @@
       "referral": "参与特定活动或共学营可获赠额外资源包",
       "student": "原「高校X计划」（校园计划）已于 2026年5月19日 正式下线（停止接受新申请）",
       "requirement": "注册账号即可调用 API（非强制实时实名认证，官方建议认证以解锁更多平台权益）",
-      "note": "GLM-5.2 / GLM-5.3 / GLM-5.4 等旗舰模型均为按量计费或积分制套餐（非免费调用），建议开发者关注最新控制台公告（核实于 2026-12-12）。；字段：详情",
+      "note": "GLM-5.2 / GLM-5.3 / GLM-5.4 等旗舰模型均为按量计费或积分制套餐（非免费调用），建议开发者关注最新控制台公告（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -88,7 +88,7 @@
       "referral": "原 Token Plan 订阅邀请口径已随订阅升级调整，具体以控制台最新活动为准",
       "student": "",
       "requirement": "账号注册，需绑定手机并完成个人或企业实名认证",
-      "note": "原 Token Plan（Plus/Max/Ultra）已停止新购并升级为 M Plan（海外 Go $22 / Explore $55 / Build $132 / Scale $200；国内 Go ¥49 / Explore ¥119 / Build ¥469 / Scale ¥1,299）；旗舰模型已迭代至 MiniMax-M4、M3.1 Flash 及 H3 多模态系列（核实于 2026-12-12）。；字段：详情",
+      "note": "原 Token Plan（Plus/Max/Ultra）已停止新购并升级为 M Plan（海外 Go $22 / Explore $55 / Build $132 / Scale $200；国内 Go ¥49 / Explore ¥119 / Build ¥469 / Scale ¥1,299）；旗舰模型已迭代至 MiniMax-M4、M3.1 Flash 及 H3 多模态系列（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -103,7 +103,7 @@
       "referral": "",
       "student": "",
       "requirement": "手机号注册并完成实名认证（10 亿额度需在控制台手动点击「确认领取」绑定 API Key）",
-      "note": "旗舰已升级至 Spark-X2.6，兼容 OpenAI Chat/Responses 与 Anthropic 接口；开放平台与星辰 MaaS 礼品卡余额互通（代金券仅限模型精调抵扣）；另提供超低价按量包（如 Spark-X2.6 尝鲜包 ¥2.90/1亿 token，核实于 2026-12-12）。；字段：详情",
+      "note": "旗舰已升级至 Spark-X2.6，兼容 OpenAI Chat/Responses 与 Anthropic 接口；开放平台与星辰 MaaS 礼品卡余额互通（代金券仅限模型精调抵扣）；另提供超低价按量包（如 Spark-X2.6 尝鲜包 ¥2.90/1亿 token，核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -118,14 +118,14 @@
       "referral": "",
       "student": "",
       "requirement": "实名认证，开通天翼云账号与息壤推理服务",
-      "note": "支持自研 TeleChat3 及 DeepSeek-V4 等主流第三方模型；提供标准化 Token 订阅套餐（Token Plan 轻享版 ¥9.90/月 含 1000 万 Tokens，畅享版 ¥29.90/4000 万，尊享版 ¥49.90/8000 万，核实于 2026-12-12）。；字段：详情",
+      "note": "支持自研 TeleChat3 及 DeepSeek-V4 等主流第三方模型；提供标准化 Token 订阅套餐（Token Plan 轻享版 ¥9.90/月 含 1000 万 Tokens，畅享版 ¥29.90/4000 万，尊享版 ¥49.90/8000 万，核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
     {
       "id": "cn-19",
       "name": "360智脑",
-      "url": "https://ai.360.com/open/",
+      "url": "https://ai.360.com/open",
       "benefit": "个人实名认证首次认证送 20 元体验金（支付宝刷脸）；企业实名认证首次认证送 20 元体验金（营业执照）",
       "validity": "依据认证发放代金券实际有效期（认证后到账）",
       "expiresAt": "",
@@ -133,7 +133,7 @@
       "referral": "",
       "student": "",
       "requirement": "注册账号并完成个人或企业实名认证",
-      "note": "API 端点 https://api.360.cn/v1；控制台已聚合接入 194 款模型（含 minimax/MiniMax-M4、z-ai/glm-5.4、stepfun/step-5、360zhinao-turbo-* 等，支持代金券兑换，实测控制台核实于 2026-12-12）。；字段：详情",
+      "note": "API 端点 https://api.360.cn/v1；控制台已聚合接入 194 款模型（含 minimax/MiniMax-M4、z-ai/glm-5.4、stepfun/step-5、360zhinao-turbo-* 等，支持代金券兑换，实测控制台核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -148,7 +148,7 @@
       "referral": "",
       "student": "",
       "requirement": "注册账号（maas.unisound.com 与 ai.unisound.com 为独立登录体系；购买付费服务或领认证礼包需完成实名认证）",
-      "note": "兼容 OpenAI（Chat/Responses）与 Anthropic 接口（Base URL https://maas-api.unisound.com/v1/chat/completions）；除自研山海 U2 系列外还托管 DeepSeek-V4、Doubao-Seed-2.1、GLM-5、Kimi K3、Qwen3.8 等多款模型（实测核实于 2026-12-12）。；字段：详情",
+      "note": "兼容 OpenAI（Chat/Responses）与 Anthropic 接口（Base URL https://maas-api.unisound.com/v1/chat/completions）；除自研山海 U2 系列外还托管 DeepSeek-V4、Doubao-Seed-2.1、GLM-5、Kimi K3、Qwen3.8 等多款模型（实测核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -163,7 +163,7 @@
       "referral": "",
       "student": "",
       "requirement": "需 Google 账号（按项目划分，不可关联 Google Cloud Billing，否则自动转为付费）",
-      "note": "免费层受 RPM / TPM / RPD 动态速率限制（可在 aistudio.google.com/rate-limit 查看），且输入输出数据可能会被用于改进 Google 产品（EEA/UK 存在地区例外，核实于 2026-12-12）。；字段：详情",
+      "note": "免费层受 RPM / TPM / RPD 动态速率限制（可在 aistudio.google.com/rate-limit 查看），且输入输出数据可能会被用于改进 Google 产品（EEA/UK 存在地区例外，核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -178,7 +178,7 @@
       "referral": "",
       "student": "",
       "requirement": "注册 NVIDIA 开发者计划账号",
-      "note": "仅用于原型设计与测试，不可用于生产环境（实访官网 FAQ 核实于 2026-12-12）。；字段：详情",
+      "note": "仅用于原型设计与测试，不可用于生产环境（实访官网 FAQ 核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -193,7 +193,7 @@
       "referral": "",
       "student": "",
       "requirement": "账号注册（无需信用卡）",
-      "note": "无永久免费层；额度耗尽或过期后需添加账单信息；当前旗舰已升级至 Jamba 1.7（jamba-large / jamba-mini）及 Jamba Reasoning 3B / AI21 Maestro（实访官网定价页核实于 2026-12-12）。；字段：详情",
+      "note": "无永久免费层；额度耗尽或过期后需添加账单信息；当前旗舰已升级至 Jamba 1.7（jamba-large / jamba-mini）及 Jamba Reasoning 3B / AI21 Maestro（实访官网定价页核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -208,7 +208,7 @@
       "referral": "",
       "student": "学术研究额度：研究生、研究人员及实验室最高可申请 $10,000 学术计算额度",
       "requirement": "注册账号（官方文档说明需留存有效支付方式以防止服务中断）",
-      "note": "Serverless 算力平台，按秒计费、零请求自动缩容至 0；每月 $30 免费额度仅适用于 Functions/Sandboxes 计算资源，不覆盖按 Token 计费的 Model APIs（核实于 2026-12-12）。；字段：详情",
+      "note": "Serverless 算力平台，按秒计费、零请求自动缩容至 0；每月 $30 免费额度仅适用于 Functions/Sandboxes 计算资源，不覆盖按 Token 计费的 Model APIs（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": true
     },
@@ -223,7 +223,7 @@
       "referral": "",
       "student": "",
       "requirement": "注册账号，无需绑定信用卡",
-      "note": "免费额度仅限非商业测试评估与学习使用，支持企业级 Command A/A+ 系列、North Mini Code 1.0 编程模型及 Embed 与 Rerank 服务（核实于 2026-12-12）。；字段：详情",
+      "note": "免费额度仅限非商业测试评估与学习使用，支持企业级 Command A/A+ 系列、North Mini Code 1.0 编程模型及 Embed 与 Rerank 服务（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -238,7 +238,7 @@
       "referral": "",
       "student": "",
       "requirement": "生成 API Key 即可（无需注册与绑卡）",
-      "note": "额度可统一用于 Embeddings、Reranker、Reader、DeepSearch、Classifier 等搜索基础 API；免费层限速为 100 RPM / 100,000 TPM（Reader 持 Key 可达 500 RPM，核实于 2026-12-12）。；字段：详情",
+      "note": "额度可统一用于 Embeddings、Reranker、Reader、DeepSearch、Classifier 等搜索基础 API；免费层限速为 100 RPM / 100,000 TPM（Reader 持 Key 可达 500 RPM，核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -253,7 +253,7 @@
       "referral": "",
       "student": "",
       "requirement": "注册账号（无需信用卡绑定）",
-      "note": "极速 LPU 推理；当前 Free Plan 包含 openai/gpt-oss-120b、openai/gpt-oss-20b、qwen/qwen3.8-27b（均 30 RPM / 1K RPD / 8K TPM / 200K TPD）、whisper-large-v3、llama-prompt-guard-2 等（Llama 3.1/3.3 已划归企业版，实访控制台核实于 2026-12-12）。；字段：详情",
+      "note": "极速 LPU 推理；当前 Free Plan 包含 openai/gpt-oss-120b、openai/gpt-oss-20b、qwen/qwen3.8-27b（均 30 RPM / 1K RPD / 8K TPM / 200K TPD）、whisper-large-v3、llama-prompt-guard-2 等（Llama 3.1/3.3 已划归企业版，实访控制台核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -268,14 +268,14 @@
       "referral": "",
       "student": "",
       "requirement": "注册账号（无需绑定信用卡）",
-      "note": "免费层限制：20 RPM、50 RPD（累计充值至少 $10 后 RPD 永久提至 1000，核实于 2026-12-12）。；字段：详情",
+      "note": "免费层限制：20 RPM、50 RPD（累计充值至少 $10 后 RPD 永久提至 1000，核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
     {
       "id": "cn-36",
       "name": "IBM (watsonx)",
-      "url": "https://ibm.com/watsonx/",
+      "url": "https://ibm.com/watsonx",
       "benefit": "Lite 计划：每月 300,000 Tokens 免费基础模型额度（已由旧版 25,000 提升）+ 20 CUH 算力 + 100 页/月 文本提取",
       "validity": "永久每月重置",
       "expiresAt": "",
@@ -283,7 +283,7 @@
       "referral": "",
       "student": "",
       "requirement": "注册 IBM Cloud 账号",
-      "note": "免费额度供学习与开发评估使用，限速 2 RPS，单账号限 1 个实例 / 1 位用户，支持 PAYG 升级（核实于 2026-12-12）。；字段：详情",
+      "note": "免费额度供学习与开发评估使用，限速 2 RPS，单账号限 1 个实例 / 1 位用户，支持 PAYG 升级（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -298,7 +298,7 @@
       "referral": "创企资助：最高 $1,000 API 额度（原标注 $5,000 已核正）",
       "student": "未查到（官网无学生免费计划，/students 已 404）",
       "requirement": "注册账号",
-      "note": "专注 Coding Agent 工作流（实访官网核实于 2026-12-12）。；字段：详情",
+      "note": "专注 Coding Agent 工作流（实访官网核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -313,14 +313,14 @@
       "referral": "",
       "student": "",
       "requirement": "注册账号（免费模型受限速与单账号并发保护）",
-      "note": "当前 12 款模型在线，付费模型需预购点数（实访官网核实于 2026-12-12）。；字段：详情",
+      "note": "当前 12 款模型在线，付费模型需预购点数（实访官网核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
     {
       "id": "cn-40",
       "name": "AMD Radeon Cloud Token Factory",
-      "url": "https://developer.amd.com.cn/radeon/tokenfactory/",
+      "url": "https://developer.amd.com.cn/radeon/tokenfactory",
       "benefit": "基础档每日免费额度，当前含 15 款模型（14 款 Free + 1 款 Fast）；开启「积分兑换」开关后每日首调耗 1 积分可享 2× 基础档 + 30 RPM",
       "validity": "长期免费试用；每日额度于北京时间 00:00（UTC+8） 重置",
       "expiresAt": "",
@@ -328,7 +328,7 @@
       "referral": "",
       "student": "",
       "requirement": "AMD AI 开发者计划账号（中国站专享）； 防滥用规则：新用户首次创建 API Key 前，须先在「积分与用量」页成功兑换一次积分（数量不限，已有密钥老用户不受影响）",
-      "note": "OpenAI 与 Anthropic 兼容，Base URL https://developer.amd.com.cn/radeon/api/v1；当前免费模型含 Qwen4-35B-A3B、Hy4-flash、MiMo-V2.6-Flash、DeepSeek-V4.1-Flash、GLM-5.3-Flash、Qwen3.8-27B、Gemma-4-31B-IT 等（Inkling-2-Mini 已于 2026-12-12 下线）。注册入口保留 issue #14 提报者渠道参数（实测控制台核实于 2026-12-12）。；字段：详情；注册入口：AMD AI 开发者计划注册（提报者提供）",
+      "note": "OpenAI 与 Anthropic 兼容，Base URL https://developer.amd.com.cn/radeon/api/v1；当前免费模型含 Qwen4-35B-A3B、Hy4-flash、MiMo-V2.6-Flash、DeepSeek-V4.1-Flash、GLM-5.3-Flash、Qwen3.8-27B、Gemma-4-31B-IT 等（Inkling-2-Mini 已于 2026-12-12 下线）。注册入口保留 issue #14 提报者渠道参数（实测控制台核实于 2026-12-12）。；注册入口：AMD AI 开发者计划注册（提报者提供）",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -340,10 +340,10 @@
       "validity": "套餐 Credits 按周期发放，到期未用完不结转、不退款（具体期限以控制台为准）",
       "expiresAt": "",
       "status": "unverified",
-      "referral": "控制台横幅已核实：「邀请新人，各得积分，注册成功各得 2,000 Credits」；提报反馈新用户注册后 24 小时内补录邀请码生效（因核验时登录会话过期，补录时限弹窗规则以控制台内实际显示为准）。保留 issue #28 提报者邀请链接与邀请码 W6KQSNHN",
+      "referral": "控制台横幅已核实：「邀请新人，各得积分，注册成功各得 2,000 Credits」；提报反馈新用户注册后 24 小时内补录邀请码生效（因核验时登录会话过期，补录时限弹窗规则以控制台内实际显示为准）",
       "student": "",
       "requirement": "需通过蚂蚁数字科技统一登录（cloudauth.cloud.alipay.com）注册并进入控制台创建 API Key（含 Token Plan API Key 与按量付费 API Key 两种）",
-      "note": "蚂蚁集团旗下企业级 MaaS 平台，聚合 141 款模型（16 家厂商）。统一 Base URL https://maas-api.antdigital.com/v1，兼容 OpenAI 与 Anthropic 协议（支持 Claude Code、OpenCode、Qwen Code、OpenClaw 等）；Token Plan 另提供探索版 ¥29/月（3,750 Credits）至规模版 ¥1,289/月（200,000 Credits），按模型倍率计费（以 qwen3.7-plus 为 1x 基准）。核实于 2026-12-19。；字段：详情；邀请注册入口：提报者邀请链接（含邀请码 W6KQSNHN）",
+      "note": "蚂蚁集团旗下企业级 MaaS 平台，聚合 141 款模型（16 家厂商）。统一 Base URL https://maas-api.antdigital.com/v1，兼容 OpenAI 与 Anthropic 协议（支持 Claude Code、OpenCode、Qwen Code、OpenClaw 等）；Token Plan 另提供探索版 ¥29/月（3,750 Credits）至规模版 ¥1,289/月（200,000 Credits），按模型倍率计费（以 qwen3.7-plus 为 1x 基准）。核实于 2026-12-19。",
       "verifiedAt": "2026-12-19",
       "hasStudent": false
     },
@@ -355,10 +355,10 @@
       "validity": "官方说明「坚持每天签到，额度可持续累积」（具体有效期及规则以客户端为准）",
       "expiresAt": "",
       "status": "unverified",
-      "referral": "官方公告称邀请好友参与可获额外加成；领取时可填写投稿人邀请码 OKY-INV-U4AF（保留 issue #22 提报者邀请码）",
+      "referral": "官方公告称邀请好友参与可获额外加成",
       "student": "",
       "requirement": "装机与审批门槛：必须安装 openKylin 3.0 操作系统（支持 x86 / ARM / RISC-V / LoongArch），通过系统桌面 GUI「Token 中心」登录、绑定设备并通过审批后方可领取（完整 API Key 仅显示一次；非网页邮箱直领）",
-      "note": "OpenAI 兼容，Base URL https://llm-gateway.openkylin.top/v1；公开 /v1/models 返回 9 个模型，含 qwen3.8-max、qwen3.7-max、qwen3.7-plus、deepseek-v4-pro、deepseek-v4.1-flash（原 deepseek-v4-flash 已自动映射至 4.1）等（核实于 2026-12-15）。；字段：详情；官方说明：Token 中心上新说明 · 3.0 发布公告 · 模型更新公告",
+      "note": "OpenAI 兼容，Base URL https://llm-gateway.openkylin.top/v1；公开 /v1/models 返回 9 个模型，含 qwen3.8-max、qwen3.7-max、qwen3.7-plus、deepseek-v4-pro、deepseek-v4.1-flash（原 deepseek-v4-flash 已自动映射至 4.1）等（核实于 2026-12-15）。；官方说明：Token 中心上新说明 · 3.0 发布公告 · 模型更新公告",
       "verifiedAt": "2026-12-15",
       "hasStudent": false
     },
@@ -373,7 +373,7 @@
       "referral": "邀请有礼（仅个人实名用户，上限 50 人）：受邀好友完成实名认证，双方各得 +1000万 Tokens（30天有效，可与实名赠额叠加）；拼团首单受邀享 5% 返现，团长最高享 10%~50% 返现（返现仅用于按量 API 调用）。",
       "student": "",
       "requirement": "注册账号并完成实名认证（购买资源包前必须完成）",
-      "note": "旗舰已升级为 LongCat-2.5（1M 上下文、256K 最大输出，兼容 OpenAI 与 Anthropic 接口，旧版 2.0 及 Flash 系列已下线/替代）；资源包支持 Cache 命中免费（不计入资源包消耗）；资源包每日 10:00 / 16:00 / 21:00 / 23:00 定时开抢，限量先到先得（核实于 2026-12-12）。；字段：详情",
+      "note": "旗舰已升级为 LongCat-2.5（1M 上下文、256K 最大输出，兼容 OpenAI 与 Anthropic 接口，旧版 2.0 及 Flash 系列已下线/替代）；资源包支持 Cache 命中免费（不计入资源包消耗）；资源包每日 10:00 / 16:00 / 21:00 / 23:00 定时开抢，限量先到先得（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -388,14 +388,14 @@
       "referral": "云大使推广计划：注册成为阿里云“云大使”获取专属链接，推荐新用户购买资源包可获现金返利，受邀新用户可获专属折扣。",
       "student": "",
       "requirement": "注册阿里云账号并完成实名认证",
-      "note": "免费额度仅限华北2（北京）地域实时推理调用。建议在控制台开启“免费额度用完即停”功能以防止产生意外扣费（核实于 2026-12-12）。；字段：详情",
+      "note": "免费额度仅限华北2（北京）地域实时推理调用。建议在控制台开启“免费额度用完即停”功能以防止产生意外扣费（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
     {
       "id": "cn-06",
       "name": "百度智能云千帆",
-      "url": "https://cloud.baidu.com/product/qianfan.html/",
+      "url": "https://cloud.baidu.com/product/qianfan.html",
       "benefit": "新用户注册并实名认证赠送 20元全平台无门槛代金券（原每模型 100 万 Tokens 政策已调整）",
       "validity": "1个月",
       "expiresAt": "",
@@ -403,7 +403,7 @@
       "referral": "邀请活动：受邀人实付满 ¥20 得 ¥10 代金券，邀请人得 ¥20 代金券/人（有效期 90 天）",
       "student": "",
       "requirement": "注册并完成实名认证",
-      "note": "原 wenxinworkshop 链接已重定向至 qianfan.html；已上线 Token Plan 个人版（Mini ¥9.9/月、首购 5 折 ¥4.9/月含 1000 万 Tokens 或 1,400 积分，至 Max ¥600/月），支持文心、DeepSeek-V4、GLM-5 等模型（核实于 2026-12-12）。；字段：详情",
+      "note": "原 wenxinworkshop 链接已重定向至 qianfan.html；已上线 Token Plan 个人版（Mini ¥9.9/月、首购 5 折 ¥4.9/月含 1000 万 Tokens 或 1,400 积分，至 Max ¥600/月），支持文心、DeepSeek-V4、GLM-5 等模型（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -418,14 +418,14 @@
       "referral": "",
       "student": "",
       "requirement": "中国大陆手机号注册并完成实名认证",
-      "note": "体验金不可用于 Kimi K3 / K3.1 Pro 等高阶模型，需充值解锁。 Kimi K3（2.8万亿参数，100 万 token 上下文）已完成开源权重发布，并已推出升级版 Kimi K3.1 Pro（原至 2026-08-12 的充值赠券活动已结束，核实于 2026-12-12）。；字段：详情",
+      "note": "体验金不可用于 Kimi K3 / K3.1 Pro 等高阶模型，需充值解锁。 Kimi K3（2.8万亿参数，100 万 token 上下文）已完成开源权重发布，并已推出升级版 Kimi K3.1 Pro（原至 2026-08-12 的充值赠券活动已结束，核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
     {
       "id": "cn-10",
       "name": "火山引擎（火山方舟）",
-      "url": "https://www.volcengine.com/product/ark/",
+      "url": "https://www.volcengine.com/product/ark",
       "benefit": "每个大模型（如豆包系列）均提供 50万 Tokens 免费推理额度",
       "validity": "永久（具体以控制台实时规则为准）",
       "expiresAt": "",
@@ -433,7 +433,7 @@
       "referral": "「Coding Plan 邀请有礼」活动（限时迭代活动，具体折扣与返利规则以官方实时活动页为准）",
       "student": "高校师生专属计划（支持学生身份认证与高校普惠，具体额度以官网实时条款为准）",
       "requirement": "需注册火山引擎账号，完成实名认证",
-      "note": "支持豆包 Seed 2.1 系列、DeepSeek-V4 Pro / V4.1-Flash、GLM-5.4 及 Kimi K3.1 Pro 等前沿模型；提供「安心体验模式」，免费额度用尽后服务自动停止防扣费；免费额度仅可用于模型推理，不支持抵扣插件及知识库功能（核实于 2026-12-12）。；字段：详情",
+      "note": "支持豆包 Seed 2.1 系列、DeepSeek-V4 Pro / V4.1-Flash、GLM-5.4 及 Kimi K3.1 Pro 等前沿模型；提供「安心体验模式」，免费额度用尽后服务自动停止防扣费；免费额度仅可用于模型推理，不支持抵扣插件及知识库功能（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": true
     },
@@ -448,7 +448,7 @@
       "referral": "注册时填写邀请码可多领 ¥5 代金券",
       "student": "",
       "requirement": "注册账号",
-      "note": "提供初创加速计划（Pioneers）扶持最高 10 万元；原域名 pp.io 已迁移至 ppio.com（核实于 2026-12-12）。；字段：详情",
+      "note": "提供初创加速计划（Pioneers）扶持最高 10 万元；原域名 pp.io 已迁移至 ppio.com（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -463,7 +463,7 @@
       "referral": "",
       "student": "",
       "requirement": "账号注册即可获赠体验余额；如需充值与完整服务需完成个人或企业实名认证",
-      "note": "当前主力模型已更新至 DeepSeek-V4.1-Flash（deepseek-flash / V4.1-Flash-1017）与 DeepSeek-V4-Pro（deepseek-v4-pro），网页版/App 聊天仍免费（实测控制台核实于 2026-12-12）。；字段：详情",
+      "note": "当前主力模型已更新至 DeepSeek-V4.1-Flash（deepseek-flash / V4.1-Flash-1017）与 DeepSeek-V4-Pro（deepseek-v4-pro），网页版/App 聊天仍免费（实测控制台核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -478,7 +478,7 @@
       "referral": "",
       "student": "",
       "requirement": "注册账号",
-      "note": "快手自研代码大模型平台，当前 KAT-Coder-Air-V2.5 已转为按量付费（约输入 1 元 / 输出 4 元每百万 Tokens，海外 $0.15/$0.60），Pro 系列已迭代至 V2/V2.5（核实于 2026-12-12）。；字段：详情",
+      "note": "快手自研代码大模型平台，当前 KAT-Coder-Air-V2.5 已转为按量付费（约输入 1 元 / 输出 4 元每百万 Tokens，海外 $0.15/$0.60），Pro 系列已迭代至 V2/V2.5（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -493,7 +493,7 @@
       "referral": "",
       "student": "",
       "requirement": "在 sensenova.cn 完成实名注册与登录",
-      "note": "API Base URL 为 token.sensenova.cn/v1；原生多模态模型已上线并迭代至 SenseNova U1.5 / U1.6 及 6.8 Flash-Lite 等（核实于 2026-12-12）。；字段：详情",
+      "note": "API Base URL 为 token.sensenova.cn/v1；原生多模态模型已上线并迭代至 SenseNova U1.5 / U1.6 及 6.8 Flash-Lite 等（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -508,7 +508,7 @@
       "referral": "邀请好友注册可再获 50万 Tokens 额度奖励",
       "student": "",
       "requirement": "注册账号并绑定手机号",
-      "note": "国内大模型聚合平台，兼容 OpenAI 接口，聚合 DeepSeek、Kimi、MiniMax、Seedance、Qwen 等模型，并提供联网搜索与网页解析服务（核实于 2026-12-12）。；字段：详情",
+      "note": "国内大模型聚合平台，兼容 OpenAI 接口，聚合 DeepSeek、Kimi、MiniMax、Seedance、Qwen 等模型，并提供联网搜索与网页解析服务（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -523,7 +523,7 @@
       "referral": "AWS Activate 创业计划（Founders 档 $1,000–$5,000，Portfolio 档最高 $200,000 额度）",
       "student": "AWS Educate 计划（提供免费实操沙盒实验与培训，不直接向个人账号发放美元额度）",
       "requirement": "注册新 AWS 账号并绑定信用卡，在控制台手动申请模型调用权限",
-      "note": "无永久免费层；Free Plan 内置防超额扣费保护，通用额度可用于 Bedrock 模型推理；建议配置账单预算防意外扣费（核实于 2026-12-12）。；字段：详情",
+      "note": "无永久免费层；Free Plan 内置防超额扣费保护，通用额度可用于 Bedrock 模型推理；建议配置账单预算防意外扣费（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": true
     },
@@ -538,7 +538,7 @@
       "referral": "Hatch 创业扶持计划：符合条件的初创企业最高可获 $100,000 额度",
       "student": "原 GitHub Student Developer Pack $200（1年）学生福利已被官方终止并停止兑换",
       "requirement": "注册新用户，需要绑定信用卡或 PayPal 激活",
-      "note": "额度适用于 GPU Droplets 等云服务；AI 推理服务已更名为 Gradient AI Platform / Serverless Inference（核实于 2026-12-12）。；字段：详情",
+      "note": "额度适用于 GPU Droplets 等云服务；AI 推理服务已更名为 Gradient AI Platform / Serverless Inference（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -553,7 +553,7 @@
       "referral": "创业资助计划：符合条件的初创企业可申请 $25,000+ 额度",
       "student": "",
       "requirement": "需完成手机号验证",
-      "note": "无永久免费层；当前模型阵容已更新至 Claude Fable 5.2、Opus 5.5、Sonnet 5.5 与 Haiku 5.5（核实于 2026-12-12）。；字段：详情",
+      "note": "无永久免费层；当前模型阵容已更新至 Claude Fable 5.2、Opus 5.5、Sonnet 5.5 与 Haiku 5.5（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -568,7 +568,7 @@
       "referral": "",
       "student": "",
       "requirement": "注册账号并添加已验证的付款方式方可激活 $5 试用额度",
-      "note": "提供极速推理，支持 Llama、Qwen、gpt-oss-120b、Gemma 等开源模型；试用耗尽或过期后需购买按量付费额度（约 $10 起，核实于 2026-12-12）。；字段：详情",
+      "note": "提供极速推理，支持 Llama、Qwen、gpt-oss-120b、Gemma 等开源模型；试用耗尽或过期后需购买按量付费额度（约 $10 起，核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -583,9 +583,9 @@
       "referral": "",
       "student": "开源项目可申请最高 $10,000 AI Compute Grants 算力资助",
       "requirement": "注册账号并完成手机号验证（每新团队/手机号限 1 次）",
-      "note": "现主推按量付费（$10 起）及月付 Inference Pass（$20/$100/$200），实访官网计费文档核实于 2026-12-12。；字段：详情",
+      "note": "现主推按量付费（$10 起）及月付 Inference Pass（$20/$100/$200），实访官网计费文档核实于 2026-12-12。",
       "verifiedAt": "2026-12-12",
-      "hasStudent": true
+      "hasStudent": false
     },
     {
       "id": "cn-35",
@@ -598,7 +598,7 @@
       "referral": "",
       "student": "",
       "requirement": "通过 pool login 免费创建 API Key（也可免注册体验 chat.poolside.ai）",
-      "note": "OpenAI 兼容端点 https://inference.poolside.ai/v1，专为代码生成优化，同时已在 Hugging Face 开源权重（核实于 2026-12-12）。；字段：详情",
+      "note": "OpenAI 兼容端点 https://inference.poolside.ai/v1，专为代码生成优化，同时已在 Hugging Face 开源权重（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -613,7 +613,7 @@
       "referral": "",
       "student": "",
       "requirement": "注册 app.relace.ai（无需信用卡）",
-      "note": "专为 Coding Agent 优化的基础设施（Relace Apply 3 / Search / Compact），亦托管 DeepSeek V4、GLM 5.3、Kimi K3.1 Pro 等开源模型（核实于 2026-12-12）。；字段：详情",
+      "note": "专为 Coding Agent 优化的基础设施（Relace Apply 3 / Search / Compact），亦托管 DeepSeek V4、GLM 5.3、Kimi K3.1 Pro 等开源模型（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -628,7 +628,7 @@
       "referral": "实访官网确认：每成功邀请 1 位好友可获 +20 元 Token 券（可叠加）",
       "student": "校园行现场签到即得 30 元 Token 券（具体以活动通知为准）",
       "requirement": "注册 OpenCSG 账号并完成实名/账号验证，无需绑卡",
-      "note": "OpenAI 兼容，Base URL https://opencsg.com/aigateway/v1；公开 /models 包含 deepseek-v4-pro、deepseek-v4.1-flash-1017、kimi-k3、qwen3.8-max、glm-5.3、MiniMax-M2.5、OpenCSG/Agentic-27B 等模型。活动入口保留 issue #18 提报者邀请参数（实访活动页核实于 2026-12-12）。；字段：详情；活动/领取入口：开放引力 OPC 先锋挑战赛（提报者提供）",
+      "note": "OpenAI 兼容，Base URL https://opencsg.com/aigateway/v1；公开 /models 包含 deepseek-v4-pro、deepseek-v4.1-flash-1017、kimi-k3、qwen3.8-max、glm-5.3、MiniMax-M2.5、OpenCSG/Agentic-27B 等模型。活动入口保留 issue #18 提报者邀请参数（实访活动页核实于 2026-12-12）。；活动/领取入口：开放引力 OPC 先锋挑战赛（提报者提供）",
       "verifiedAt": "2026-12-12",
       "hasStudent": true
     }
@@ -664,7 +664,8 @@
       "sources": [
         "freellm",
         "mnfst"
-      ]
+      ],
+      "directoryUrl": "https://dash.cloudflare.com/profile/api-tokens"
     },
     {
       "id": "gl-02",
@@ -692,66 +693,11 @@
       "sources": [
         "freellm",
         "mnfst"
-      ]
+      ],
+      "directoryUrl": "https://console.groq.com/keys"
     },
     {
       "id": "gl-03",
-      "name": "OVHcloud AI Endpoints",
-      "status": "ok",
-      "statusRaw": "Operational",
-      "freeModels": 8,
-      "probe": {
-        "ok": 1,
-        "failing": 0,
-        "untested": 7
-      },
-      "maxContext": 262000,
-      "sum": "EU-hosted free LLM APIs — GDPR compliant, no registration for anonymous tier.",
-      "detail": "Free anonymous tier (no API key, no signup): 2 RPM per IP per model. 20+ open-weight models hosted in EU. OpenAI SDK-compatible.",
-      "models": [
-        "Qwen3.5-397B-A17B",
-        "gpt-oss-120b",
-        "gpt-oss-20b",
-        "Meta-Llama-3_3-70B-Instruct",
-        "Qwen3.8-27B",
-        "Qwen3.6-27B",
-        "Qwen3.5-9B",
-        "Qwen2.5-VL-72B-Instruct"
-      ],
-      "country": "FR",
-      "flag": "🇫🇷",
-      "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
-      "baseUrl": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
-      "sources": [
-        "freellm",
-        "mnfst"
-      ]
-    },
-    {
-      "id": "gl-04",
-      "name": "Glhf.chat",
-      "status": "ok",
-      "statusRaw": "Operational",
-      "freeModels": 2,
-      "probe": {
-        "ok": 1,
-        "failing": 0,
-        "untested": 1
-      },
-      "maxContext": 131072,
-      "sum": "Unlimited free inference — Llama 3.1 70B and Mixtral 8x7B.",
-      "detail": "",
-      "models": [],
-      "country": "",
-      "flag": "",
-      "url": "https://glhf.chat/",
-      "baseUrl": "https://glhf.chat/api/openai/v1",
-      "sources": [
-        "freellm"
-      ]
-    },
-    {
-      "id": "gl-05",
       "name": "NVIDIA NIM",
       "status": "partial",
       "statusRaw": "Degraded",
@@ -775,38 +721,11 @@
       "sources": [
         "freellm",
         "mnfst"
-      ]
-    },
-    {
-      "id": "gl-06",
-      "name": "ModelScope",
-      "status": "partial",
-      "statusRaw": "Degraded",
-      "freeModels": 35,
-      "probe": {
-        "ok": 0,
-        "failing": 35,
-        "untested": 0
-      },
-      "maxContext": 1000000,
-      "sum": "Alibaba ModelScope (CN .cn / Global .ai) — Qwen3.5, DeepSeek at 2,000 RPD free.",
-      "detail": "Free API-Inference for registered users. Requires Alibaba Cloud account binding + real-name verification.",
-      "models": [
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-27B",
-        "+ API-Inference-enabled models"
       ],
-      "country": "CN",
-      "flag": "🇨🇳",
-      "url": "https://modelscope.cn/my/myaccesstoken",
-      "baseUrl": "https://api-inference.modelscope.cn/v1",
-      "sources": [
-        "freellm",
-        "mnfst"
-      ]
+      "directoryUrl": "https://build.nvidia.com/explore/discover"
     },
     {
-      "id": "gl-07",
+      "id": "gl-04",
       "name": "OpenRouter",
       "status": "partial",
       "statusRaw": "Degraded",
@@ -834,33 +753,11 @@
       "sources": [
         "freellm",
         "mnfst"
-      ]
+      ],
+      "directoryUrl": "https://openrouter.ai/keys"
     },
     {
-      "id": "gl-08",
-      "name": "OpenCode Zen",
-      "status": "partial",
-      "statusRaw": "Degraded",
-      "freeModels": 20,
-      "probe": {
-        "ok": 0,
-        "failing": 9,
-        "untested": 11
-      },
-      "maxContext": 4194304,
-      "sum": "OpenCode Zen provides no-card API access to coding and reasoning models for terminal-first AI workflows.",
-      "detail": "",
-      "models": [],
-      "country": "",
-      "flag": "",
-      "url": "https://opencode.ai/auth",
-      "baseUrl": "https://opencode.ai/zen/v1",
-      "sources": [
-        "freellm"
-      ]
-    },
-    {
-      "id": "gl-09",
+      "id": "gl-05",
       "name": "Google Gemini",
       "status": "partial",
       "statusRaw": "Degraded",
@@ -889,33 +786,45 @@
       "sources": [
         "freellm",
         "mnfst"
-      ]
+      ],
+      "directoryUrl": "https://aistudio.google.com/app/apikey"
     },
     {
-      "id": "gl-10",
-      "name": "Mistral AI",
+      "id": "gl-06",
+      "name": "OVHcloud AI Endpoints",
       "status": "partial",
-      "statusRaw": "Degraded",
-      "freeModels": 10,
+      "statusRaw": "Operational",
+      "freeModels": 8,
       "probe": {
-        "ok": 0,
-        "failing": 1,
-        "untested": 9
+        "ok": 1,
+        "failing": 0,
+        "untested": 7
       },
-      "maxContext": 256000,
-      "sum": "Monthly API credits — $10 observed on a Free account; metered pricing applies.",
-      "detail": "",
-      "models": [],
-      "country": "",
-      "flag": "",
-      "url": "https://console.mistral.ai/api-keys",
-      "baseUrl": "https://api.mistral.ai/v1",
+      "maxContext": 262000,
+      "sum": "EU-hosted free LLM APIs — GDPR compliant, no registration for anonymous tier.",
+      "detail": "Free anonymous tier (no API key, no signup): 2 RPM per IP per model. 20+ open-weight models hosted in EU. OpenAI SDK-compatible.",
+      "models": [
+        "Qwen3.5-397B-A17B",
+        "gpt-oss-120b",
+        "gpt-oss-20b",
+        "Meta-Llama-3_3-70B-Instruct",
+        "Qwen3.8-27B",
+        "Qwen3.6-27B",
+        "Qwen3.5-9B",
+        "Qwen2.5-VL-72B-Instruct"
+      ],
+      "country": "FR",
+      "flag": "🇫🇷",
+      "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
+      "baseUrl": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
       "sources": [
-        "freellm"
-      ]
+        "freellm",
+        "mnfst"
+      ],
+      "directoryUrl": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/"
     },
     {
-      "id": "gl-11",
+      "id": "gl-07",
       "name": "Agnes AI",
       "status": "partial",
       "statusRaw": "Degraded",
@@ -938,35 +847,7 @@
       ]
     },
     {
-      "id": "gl-12",
-      "name": "Z AI (Zhipu AI)",
-      "status": "partial",
-      "statusRaw": "Degraded",
-      "freeModels": 4,
-      "probe": {
-        "ok": 0,
-        "failing": 4,
-        "untested": 0
-      },
-      "maxContext": 200000,
-      "sum": "Zhipu GLM-4.7-Flash — 200K context, no credit card, 1 concurrent request.",
-      "detail": "Permanent free models, no credit card required.",
-      "models": [
-        "GLM-4.7-Flash",
-        "GLM-4.5-Flash (retirement announced)",
-        "GLM-4.6V-Flash"
-      ],
-      "country": "CN",
-      "flag": "🇨🇳",
-      "url": "https://open.bigmodel.cn/usercenter/apikeys",
-      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
-      "sources": [
-        "freellm",
-        "mnfst"
-      ]
-    },
-    {
-      "id": "gl-13",
+      "id": "gl-08",
       "name": "LLM7.io",
       "status": "partial",
       "statusRaw": "Degraded",
@@ -989,33 +870,34 @@
       "sources": [
         "freellm",
         "mnfst"
-      ]
+      ],
+      "directoryUrl": "https://token.llm7.io/"
     },
     {
-      "id": "gl-14",
-      "name": "Ollama Cloud",
+      "id": "gl-09",
+      "name": "Glhf.chat",
       "status": "partial",
-      "statusRaw": "Degraded",
+      "statusRaw": "Operational",
       "freeModels": 2,
       "probe": {
-        "ok": 0,
-        "failing": 2,
-        "untested": 0
+        "ok": 1,
+        "failing": 0,
+        "untested": 1
       },
-      "maxContext": 1000000,
-      "sum": "Ollama Cloud — run Llama, Qwen, Gemma via Ollama API in the cloud.",
+      "maxContext": 131072,
+      "sum": "Unlimited free inference — Llama 3.1 70B and Mixtral 8x7B.",
       "detail": "",
       "models": [],
       "country": "",
       "flag": "",
-      "url": "https://ollama.com/settings/keys",
-      "baseUrl": "https://ollama.com/v1",
+      "url": "https://glhf.chat/",
+      "baseUrl": "https://glhf.chat/api/openai/v1",
       "sources": [
         "freellm"
       ]
     },
     {
-      "id": "gl-15",
+      "id": "gl-10",
       "name": "Kilo Code",
       "status": "unverified",
       "statusRaw": "Unverified",
@@ -1044,10 +926,11 @@
       "sources": [
         "freellm",
         "mnfst"
-      ]
+      ],
+      "directoryUrl": "https://app.kilo.ai/profile"
     },
     {
-      "id": "gl-16",
+      "id": "gl-11",
       "name": "AMD Radeon Cloud",
       "status": "unverified",
       "statusRaw": "Unverified",
@@ -1070,7 +953,7 @@
       ]
     },
     {
-      "id": "gl-17",
+      "id": "gl-12",
       "name": "Cohere",
       "status": "unverified",
       "statusRaw": "Unverified",
@@ -1100,10 +983,11 @@
       "sources": [
         "freellm",
         "mnfst"
-      ]
+      ],
+      "directoryUrl": "https://dashboard.cohere.com/api-keys"
     },
     {
-      "id": "gl-18",
+      "id": "gl-13",
       "name": "Aion Labs",
       "status": "unverified",
       "statusRaw": "Unverified",
@@ -1129,10 +1013,11 @@
       "sources": [
         "freellm",
         "mnfst"
-      ]
+      ],
+      "directoryUrl": "https://www.aionlabs.ai/app/api-keys/"
     },
     {
-      "id": "gl-19",
+      "id": "gl-14",
       "name": "Gonka Broker",
       "status": "unverified",
       "statusRaw": "Unverified",
@@ -1158,10 +1043,11 @@
       "sources": [
         "freellm",
         "mnfst"
-      ]
+      ],
+      "directoryUrl": "https://app.gonkabroker.com/signup"
     },
     {
-      "id": "gl-20",
+      "id": "gl-15",
       "name": "Chutes.ai",
       "status": "unverified",
       "statusRaw": "Unverified",
@@ -1184,7 +1070,7 @@
       ]
     },
     {
-      "id": "gl-21",
+      "id": "gl-16",
       "name": "SiliconFlow",
       "status": "unverified",
       "statusRaw": "Unverified",
@@ -1207,10 +1093,11 @@
       "sources": [
         "freellm",
         "mnfst"
-      ]
+      ],
+      "directoryUrl": "https://cloud.siliconflow.cn/account/ak"
     },
     {
-      "id": "gl-22",
+      "id": "gl-17",
       "name": "AxForge",
       "status": "unverified",
       "statusRaw": "",
@@ -1238,7 +1125,7 @@
       ]
     },
     {
-      "id": "gl-23",
+      "id": "gl-18",
       "name": "CLōD",
       "status": "unverified",
       "statusRaw": "",
@@ -1265,7 +1152,7 @@
       ]
     },
     {
-      "id": "gl-24",
+      "id": "gl-19",
       "name": "Inpherio",
       "status": "unverified",
       "statusRaw": "",
@@ -1293,7 +1180,7 @@
       ]
     },
     {
-      "id": "gl-25",
+      "id": "gl-20",
       "name": "Runcrate",
       "status": "unverified",
       "statusRaw": "",
@@ -1322,7 +1209,7 @@
       ]
     },
     {
-      "id": "gl-26",
+      "id": "gl-21",
       "name": "Vaaya",
       "status": "unverified",
       "statusRaw": "",
@@ -1349,6 +1236,133 @@
       "sources": [
         "mnfst"
       ]
+    },
+    {
+      "id": "gl-22",
+      "name": "ModelScope",
+      "status": "down",
+      "statusRaw": "Degraded",
+      "freeModels": 35,
+      "probe": {
+        "ok": 0,
+        "failing": 35,
+        "untested": 0
+      },
+      "maxContext": 1000000,
+      "sum": "Alibaba ModelScope (CN .cn / Global .ai) — Qwen3.5, DeepSeek at 2,000 RPD free.",
+      "detail": "Free API-Inference for registered users. Requires Alibaba Cloud account binding + real-name verification.",
+      "models": [
+        "Qwen/Qwen3.5-35B-A3B",
+        "Qwen/Qwen3.5-27B",
+        "+ API-Inference-enabled models"
+      ],
+      "country": "CN",
+      "flag": "🇨🇳",
+      "url": "https://modelscope.cn/my/myaccesstoken",
+      "baseUrl": "https://api-inference.modelscope.cn/v1",
+      "sources": [
+        "freellm",
+        "mnfst"
+      ],
+      "directoryUrl": "https://modelscope.cn/my/myaccesstoken"
+    },
+    {
+      "id": "gl-23",
+      "name": "OpenCode Zen",
+      "status": "down",
+      "statusRaw": "Degraded",
+      "freeModels": 20,
+      "probe": {
+        "ok": 0,
+        "failing": 9,
+        "untested": 11
+      },
+      "maxContext": 4194304,
+      "sum": "OpenCode Zen provides no-card API access to coding and reasoning models for terminal-first AI workflows.",
+      "detail": "",
+      "models": [],
+      "country": "",
+      "flag": "",
+      "url": "https://opencode.ai/auth",
+      "baseUrl": "https://opencode.ai/zen/v1",
+      "sources": [
+        "freellm"
+      ]
+    },
+    {
+      "id": "gl-24",
+      "name": "Mistral AI",
+      "status": "down",
+      "statusRaw": "Degraded",
+      "freeModels": 10,
+      "probe": {
+        "ok": 0,
+        "failing": 1,
+        "untested": 9
+      },
+      "maxContext": 256000,
+      "sum": "Monthly API credits — $10 observed on a Free account; metered pricing applies.",
+      "detail": "",
+      "models": [],
+      "country": "",
+      "flag": "",
+      "url": "https://console.mistral.ai/api-keys",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "sources": [
+        "freellm"
+      ]
+    },
+    {
+      "id": "gl-25",
+      "name": "Z AI (Zhipu AI)",
+      "status": "down",
+      "statusRaw": "Degraded",
+      "freeModels": 4,
+      "probe": {
+        "ok": 0,
+        "failing": 4,
+        "untested": 0
+      },
+      "maxContext": 200000,
+      "sum": "Zhipu GLM-4.7-Flash — 200K context, no credit card, 1 concurrent request.",
+      "detail": "Permanent free models, no credit card required.",
+      "models": [
+        "GLM-4.7-Flash",
+        "GLM-4.5-Flash (retirement announced)",
+        "GLM-4.6V-Flash"
+      ],
+      "country": "CN",
+      "flag": "🇨🇳",
+      "url": "https://open.bigmodel.cn/usercenter/apikeys",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "sources": [
+        "freellm",
+        "mnfst"
+      ],
+      "directoryUrl": "https://open.bigmodel.cn/usercenter/apikeys"
+    },
+    {
+      "id": "gl-26",
+      "name": "Ollama Cloud",
+      "status": "down",
+      "statusRaw": "Degraded",
+      "freeModels": 2,
+      "probe": {
+        "ok": 0,
+        "failing": 2,
+        "untested": 0
+      },
+      "maxContext": 1000000,
+      "sum": "Ollama Cloud — run Llama, Qwen, Gemma via Ollama API in the cloud.",
+      "detail": "",
+      "models": [],
+      "country": "",
+      "flag": "",
+      "url": "https://ollama.com/settings/keys",
+      "baseUrl": "https://ollama.com/v1",
+      "sources": [
+        "freellm"
+      ]
     }
   ],
   "sources": [
@@ -1363,8 +1377,8 @@
       "id": "freellm",
       "name": "freellm.net 免费 LLM API 状态目录",
       "home": "https://github.com/open-free-llm-api/awesome-freellm-apis",
-      "status": "ok",
       "count": 21,
+      "status": "ok",
       "updatedAt": "2026-12-25",
       "dashboard": "https://freellm.net/free-llm-api-status"
     },
@@ -1372,8 +1386,8 @@
       "id": "mnfst",
       "name": "awesome-free-llm-apis",
       "home": "https://github.com/mnfst/awesome-free-llm-apis",
-      "status": "ok",
       "count": 19,
+      "status": "ok",
       "updatedAt": "2026-11-15"
     }
   ],
