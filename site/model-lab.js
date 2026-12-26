@@ -1,8 +1,8 @@
-import {esc, icon, external, prefs} from './ui.js?v=29';
+import {esc, icon, external, prefs} from './ui.js?v=30';
 import {
   valid, buildLab, dimensions, media, tracks, presets, readSettings, suggest,
   selectedRows, profileCost, estimate, trackSources
-} from './model-metrics.js?v=29';
+} from './model-metrics.js?v=30';
 
 const storage='model-lab-v1';
 const number=(n,decimals=2)=>valid(n)?n.toLocaleString('zh-CN',{maximumFractionDigits:decimals}):'—';
@@ -63,7 +63,7 @@ function hero(db,lab,data) {
     </form>
     <div class="ml-examples"><span>本机匹配</span>
       ${['16GB 中文写作','编程性价比','低幻觉摘要','文生视频'].map(q=>button('prompt',q,q)).join('')}
-      <a href="#airank">原始榜单 ↗</a></div>
+      <a href="#benchmarks">原始榜单 ↗</a></div>
     ${lab.hint?`<p class="ml-hint" role="status">${esc(lab.hint)}</p>`:''}
   </header>`;
 }

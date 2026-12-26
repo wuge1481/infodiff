@@ -1,5 +1,5 @@
-import {natureRecord,natureSources,natureJournals} from './nature.js?v=29';
-import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=29';
+import {natureRecord,natureSources,natureJournals} from './nature.js?v=30';
+import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=30';
 
 function weatherIcon(code) {
   const sun = code <= 2;
@@ -150,11 +150,15 @@ const natureCoverage=f=>{
   const group=natureSources[f.name];
   if(!group?.codes || !f.count || !/^(Crossref|Europe PMC) /.test(f.via)) return '';
   const titles=group.codes.map(code=>natureJournals[code].title);
-  return '<p class="feed-publications">'+(titles.length===1?'期刊':'选刊范围')+' · '+esc(titles.join('、'))+'</p>';
+  const label=(titles.length===1?'期刊':'选刊范围')+' · '+esc(titles.join('、'));
+  const key=group.key||'journals/'+group.codes[0];
+  const link='<a class="paper-shelf" href="#papers/'+key+'">浏览论文 ↗</a>';
+  return titles.length===1?'<p class="feed-publications">'+label+' '+link+'</p>':
+    '<div class="paper-scope"><details><summary>'+titles.length+' 本选刊 '+icon('down',14)+'</summary><p class="feed-publications">'+label+'</p></details>'+link+'</div>';
 };
 
 // 收藏的地址仍可沿用。切换了发布者或内容类型时，先说明再由读者选择。
-const mdnChannels=['MDN 博客','MDN 开发者说明','MDN 兼容性数据'];
+const mdnChannels=['WebKit 官方博客','Smashing Magazine','MDN 博客','MDN 开发者说明','MDN 兼容性数据'];
 const gameChannels=['VG247','AUTOMATON 游戏新闻','RPG Site 游戏新闻','VGC 游戏报道'];
 function relatedChannel(reports,selected) {
   if (!selected) return;
@@ -162,7 +166,10 @@ function relatedChannel(reports,selected) {
   if (original) return {channel:original,reason:original.error};
   const group=[mdnChannels,gameChannels].find(names=>names.includes(selected));
   const channel=group&&reports.find(f=>f.kept&&group.includes(f.name));
-  if (channel) return {channel,reason:'本轮未选入「'+selected+'」'};
+  if (channel) {
+    const replaced=selected==='MDN 博客'||selected==='VG247';
+    return {channel,reason:'「'+selected+'」'+(replaced?'已停止收录，以下是替代来源':'本轮未选入')};
+  }
 }
 
 function sourceCard(f) {
@@ -170,11 +177,13 @@ function sourceCard(f) {
   const label=status==='empty'?'无数据':status==='alternate'?'备用渠道':'正常';
   const link=f.kept?`<a class="feed-open" href="${esc(newsLink(f))}">看 ${esc(f.kept)} 条 ${icon('right',14)}</a>`:'';
   const stats=f.count?`近 30 天 ${esc(f.count)} 条 · 选入 ${esc(f.kept||0)} 条`:'本轮未取得内容';
+  const former=f.name!=='VG247' && gameChannels.includes(f.name)?'VG247':mdnChannels.includes(f.name)&&f.name!=='MDN 博客'?'MDN 博客':'';
   const reasons=[f.error&&'首选入口 · '+f.error,f.backupError&&(f.count?'此前的备用入口 · ':'备用入口 · ')+f.backupError].filter(Boolean);
   return `<div class="feed-entry" data-feed-state="${status}">
     <div>${external(f.url,esc(f.name)+' ↗','feed-home')}<b>${label}</b></div>
     <p>${esc(f.via)} · ${stats}</p>
     ${natureCoverage(f)}
+    ${former?'<p class="source-note">接替原「'+former+'」栏目</p>':''}
     ${reasons.length?`<p class="feed-notice">${esc(reasons.join(' / '))}</p>`:''}
     ${link}</div>`;
 }
@@ -215,16 +224,18 @@ function sourceReference(it) {
   if (paper && it.url===paper.url) {
     // 两个索引的登记时间可能相差数天，不能把已收录的论文一律交给另一家查询。
     const pmc=it.via?.startsWith('Europe PMC ');
-    const record=pmc
+    const oa=it.via==='OpenAlex 跨刊'&&/^https:\/\/openalex\.org\/W\d+$/.test(it.record);
+    const record=oa?it.record:pmc
       ? 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query='+encodeURIComponent('DOI:"'+paper.doi+'"')+'&format=json&pageSize=1&resultType=core'
       : 'https://api.crossref.org/works/'+paper.doi;
     const date=it.publishedAt?.slice(0,10);
     const published=/^\d{4}-\d\d-\d\d$/.test(date)?'<time datetime="'+date+'">'+date+'</time>':'';
     return `<div class="paper-record">
-      <div><strong>${esc(paper.journal.title)}</strong>${published}</div>
+      <div><strong>${esc(paper.journal.title)}</strong>${published}${it.stale?'<small>沿用上次记录</small>':''}</div>
+      ${oa&&it.topic?'<small>主主题 · '+esc(it.topic)+'</small>':''}
       <div><span class="paper-doi">${esc(paper.doi)}</span>
         <button type="button" data-copy-doi="${esc(paper.doi)}">${icon('copy',14)}<span aria-live="polite">复制 DOI</span></button>
-        ${external(record,pmc?'Europe PMC 题录 ↗':'Crossref 题录 ↗','paper-link')}</div>
+        ${external(record,oa?'OpenAlex 题录 ↗':pmc?'Europe PMC 题录 ↗':'Crossref 题录 ↗','paper-link')}</div>
     </div>`;
   }
   if (it.source==='MDN 开发者说明') {
@@ -273,7 +284,8 @@ function renderNews(data,state,empty) {
       if(state.newsSource && it.source!==state.newsSource) return false;
       if (state.filter==='unread' && state.read.has(it.url)) return false;
       if (state.filter==='favs' && (!state.favs.has(it.url) || shownFavs.has(it.url))) return false;
-      if (!matches(state.query,it.title,it.titleZh,it.summary,it.summaryZh,it.source,c.name,s.name)) return false;
+      const paper=state.query&&natureRecord(it.url);
+      if (!matches(state.query,it.title,it.titleZh,it.summary,it.summaryZh,it.source,c.name,s.name,paper?.doi,paper?.journal?.title)) return false;
       // 同一报道可以属于多个学科。仅合并已通过当前筛选的收藏，仍可按任一学科找到。
       if (state.filter==='favs') shownFavs.add(it.url);
       return true;
@@ -295,4 +307,4 @@ function renderNews(data,state,empty) {
     ${content || empty(state.filter==='favs'&&!state.query?'当前新闻中没有符合条件的收藏。':'')}`;
 }
 
-export { renderNews, renderHot, renderWeather, sideRail };
+export { article, renderNews, renderHot, renderWeather, sideRail };

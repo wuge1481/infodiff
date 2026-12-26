@@ -27,18 +27,20 @@
 
 ### Nature 期刊与选刊范围
 
-2026-12-26 复核，6 条原站 RSS 均返回 HTTP 503。v28 将期刊出版记录作为日常入口，两个索引依次读取，均无合格结果才回到 Nature 原 RSS。学科专题使用下表所列期刊，覆盖范围比 Nature 原站的跨刊专题窄。单刊只取本刊。删除了容易混入其他期刊的 Google 新闻关键词替代。
+2026-12-26 复核，6 条原站 RSS 均返回 HTTP 503。v28 将期刊出版记录作为日常入口，两个索引依次读取，均无合格结果才回到 Nature 原 RSS。v30 将 3 个专题的选刊从 4 / 3 / 3 扩至 24 / 16 / 7 本，并按主学科补入两本综合刊的相关文章。单刊只取本刊。选刊与主学科分类只能近似恢复专题，具体收录会受索引时间、覆盖范围和条数上限影响。
 
 | 栏目 | 期刊范围 | 优先渠道 |
 | --- | --- | --- |
 | [Nature](https://www.nature.com/nature/journal-information) | Nature | Crossref |
 | [Nature Chemistry](https://www.nature.com/nchem/journal-information) | Nature Chemistry | Crossref |
 | [Nature 药物发现](https://www.nature.com/nrd/journal-information) | Nature Reviews Drug Discovery | Crossref |
-| [Nature 生命科学](https://www.nature.com/subjects/biological-sciences) | Nature Genetics、Nature Cell Biology、Nature Biotechnology、Nature Microbiology | Europe PMC |
-| [Nature 材料科学](https://www.nature.com/subjects/materials-science) | Nature Materials、Nature Nanotechnology、Nature Reviews Materials | Crossref |
-| [Nature 化学研究](https://www.nature.com/subjects/chemistry) | Nature Synthesis、Nature Catalysis、Nature Chemical Biology | Crossref |
+| [Nature 生命科学](https://www.nature.com/subjects/biological-sciences) | 24 本，含 Nature Genetics、Nature Cell Biology、Nature Biotechnology、Nature Microbiology、Nature Medicine、Nature Methods、Communications Biology 等 | Europe PMC |
+| [Nature 材料科学](https://www.nature.com/subjects/materials-science) | 16 本，含 Nature Materials、Nature Nanotechnology、Nature Reviews Materials、Communications Materials、npj Computational Materials、NPG Asia Materials 等 | Crossref |
+| [Nature 化学研究](https://www.nature.com/subjects/chemistry) | 7 本，含 Nature Synthesis、Nature Catalysis、Nature Chemical Biology、Nature Reviews Chemistry、Nature Chemical Engineering、Communications Chemistry、Polymer Journal | Crossref |
 
-- [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) 使用出版者登记的 `published-online`，[Europe PMC](https://europepmc.org/RestfulWebService) 使用 `electronicPublicationDate`。读取最近 36 条候选记录，只认完整在线发表日期。题录登记时间、纸刊月份和抓取日不用于推算发表日。按[期刊表](site/nature.js)交叉核对 ISSN 和 DOI 的期刊编号，两个索引分开限速。
+- [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) 使用出版者登记的 `published-online`，[Europe PMC](https://europepmc.org/RestfulWebService) 使用 `electronicPublicationDate`。单刊读取最近 36 条候选，专题按每本 16 条估算初始页容量，单次最多 240 条。专题内有期刊未出现在本页时，最多再向另一索引补查一次缺失刊号。只认完整在线发表日期。题录登记时间、纸刊月份和抓取日不用于推算发表日。按[期刊表](site/nature.js)交叉核对 ISSN 和 DOI 的期刊编号，两个索引分开限速。
+- [OpenAlex](https://openalex.org/) 只从 Nature Communications 和 Scientific Reports 的公开题录补充跨刊文章。按主学科编号筛选生命科学（11、13、24、28）、材料科学（25）和化学研究（16、15），每个专题最多 80 条。排除已标记撤稿或非正文的记录，核对 ISSN、期刊编号、主学科与 DOI。依据其 publication_date 展示，可能与其他索引的线上日期不一致。主学科只保留一项，跨学科论文可能遗漏。
+- [论文库](https://wuge1481.github.io/infodiff/#papers) 汇总近 30 天的有效题录，按 DOI 去重。单刊与选刊复用新闻候选，另有缺刊补查与跨刊补充。新闻精选不超过每来源每子类 4 篇，优先留出不同期刊的位置。论文库的 9 路状态独立计算，某路失败时只沿用该路仍在 30 天内的题录，并注明原采集时间。跨刊标签和专题指向同一批记录，不能直接相加。
 - 看板用 DOI 生成原站文章链接。点「复制 DOI」可在图书馆检索，点「Crossref 题录」或「Europe PMC 题录」查看对应索引的公开 JSON 记录。两个索引的收录时间不同，同一篇新稿有可能暂时只出现在其中一个索引。部分原文可能需要订阅或暂时不可达。仅展示书目信息，不转载付费全文。
 - 来源状态的数量是该次响应经过校验、日期过滤和去重后的条数。各索引收录范围和延迟不同，这项数字不能用于比较期刊发文量。
 
@@ -53,12 +55,12 @@
 | WHO 新闻 | 旧 RSS 中有 2020 年原稿带 2026 年时间。现读 [WHO 新闻室](https://www.who.int/news)的公开列表，按文章路径匹配[官方中文稿](https://www.who.int/zh/news)，标题、链接使用同一语言。英文列表不可用时可独立使用中文列表。 |
 | WSJ 市场 | 旧订阅最新条目为 2025-01-27。改用[道琼斯现行市场订阅](https://feeds.content.dowjones.io/public/rss/RSSMarketsMain)，仅收录 WSJ 原文。部分原文需订阅。 |
 | 人民网时政 | 旧 RSS 停在 2025-06-05。取[人民网首页](https://www.people.com.cn/)内时政频道带日期的文章链接。只精确到日，部分原文为 HTTP 链接。 |
-| MDN 博客 | [原站](https://developer.mozilla.org/en-US/blog/)和[订阅](https://developer.mozilla.org/en-US/blog/rss.xml)最新为 2026-06-15。无近期文章时，核对 [Mozilla 正式版本日期](https://product-details.mozilla.org/1.0/firefox_history_major_releases.json) 和 [MDN 开发者说明目录](https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases)。排除预览版，按正式版发布日期展示。缺稿时继续依次核对 [GitHub 正式版](https://github.com/mdn/browser-compat-data/releases)和 [npm 包](https://www.npmjs.com/package/@mdn/browser-compat-data)登记的发布时间，排除草稿、预发布与 nightly。 |
-| VG247 | [综合订阅](https://www.vg247.com/feed)和[新闻订阅](https://www.vg247.com/feed/news)最新为 2026-06-02，旧攻略修改时间不算新闻。无近期稿时先用 [AUTOMATON](https://automaton-media.com/en/feed/) 的游戏报道，再试 [RPG Site 新闻](https://www.rpgsite.net/news) 与 [VGC](https://www.videogameschronicle.com/feed/)。 |
+| MDN 博客 | [原站](https://developer.mozilla.org/en-US/blog/)和[订阅](https://developer.mozilla.org/en-US/blog/rss.xml)最新为 2026-06-15。v30 停止请求这条订阅，开发栏目首选 [WebKit 官方博客](https://webkit.org/feed/)，再试 [Smashing Magazine](https://www.smashingmagazine.com/feed/)。两路都缺稿时核对 [Mozilla 正式版本日期](https://product-details.mozilla.org/1.0/firefox_history_major_releases.json) 和 [MDN 开发者说明目录](https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases)。排除预览版，按正式版发布日期展示。缺稿时继续依次核对 [GitHub 正式版](https://github.com/mdn/browser-compat-data/releases)和 [npm 包](https://www.npmjs.com/package/@mdn/browser-compat-data)登记的发布时间，排除草稿、预发布与 nightly。 |
+| VG247 | [综合订阅](https://www.vg247.com/feed)和[新闻订阅](https://www.vg247.com/feed/news)最新为 2026-06-02，旧攻略修改时间不算新闻。v30 停止请求两条旧订阅，直接用 [AUTOMATON](https://automaton-media.com/en/feed/) 的新闻、采访和专题，排除攻略。缺稿时再试 [RPG Site 新闻](https://www.rpgsite.net/news) 与 [VGC](https://www.videogameschronicle.com/feed/)。 |
 
 ## 模型和其他信息
 
-[模型实验室](docs/MODELS.md) 列出原榜、权重、发布版本匹配和使用限制。历史备用测评记录标有样本和日期，不与新榜拼接。免费文本报价不保证额度和可用性。本地显存按量化和上下文条件估算。
+[信息差 AI 总榜与模型实验室](docs/MODELS.md) 列出原榜、计分门槛、发布版本匹配和使用限制。v30 增加 [SimpleBench](https://simple-bench.com/)、[MathArena](https://matharena.ai/)、[Terminal-Bench](https://www.tbench.ai/) 与 [EQ-Bench](https://eqbench.com/) 四张公开成绩表。只读取原站的公开榜单字段，不收录考题和回答。总榜仅以其中的 SimpleBench 作为计分项。导出的分值及归属同样遵循各自数据源的条款。历史备用测评记录标有样本和日期，不与新榜拼接。免费文本报价不保证额度和可用性。本地显存按量化和上下文条件估算。
 
 - [AI 福利](https://wuge1481.github.io/infodiff/#perks)（`perks.mjs` → `site/data/perks.json`）：国内平台的注册赠送、代金券、邀请奖励、学生福利与活动有效期，整理自社区维护的 [FreeLLM-API-KeyHub](https://github.com/guihuashaoxiang/FreeLLM-API-KeyHub)；页面只保留平台官方入口，不保留邀请/推广链接，社区核实日期见各卡片备注。海外免费 API 的社区自动探测状态、免费模型数和探活计数来自 [freellm.net 免费 LLM API 状态目录](https://github.com/open-free-llm-api/awesome-freellm-apis)（`status.json`），模型说明、模型列表与国家/地区来自 [awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis)。任一来源抓取失败时沿用上一次成功的数据，并在页面标注。活动规则、额度与探测结果随时会变，本页只做索引，以官方页面为准；不收集任何个人账号或密钥。
 - [新番时间线](https://wuge1481.github.io/infodiff/#anime)（`anime.mjs` → `site/data/anime.json`）：上一季 / 本季 / 下一季的季度番表（标题、原名、封面、类型、话数、放送状态、制作公司、简介与评分）与“下一话放送时刻”来自 [AniList](https://anilist.co/) 公开 GraphQL 接口；每周放送日按北京时间换算，放送时间以官方与电视台公告为准。中文周表来自 [Bangumi 番组计划](https://bgm.tv/calendar) 公开日历接口（条目名称、评分、在看人数）。任一来源抓取失败时沿用上一次成功的数据，并在页面标注；从未取到数据的板块会明确提示本轮不可用。

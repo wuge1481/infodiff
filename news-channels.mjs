@@ -10,20 +10,22 @@ function calendarDay(day) {
 }
 
 // 两套独立的出版记录按刊号查询。专题取指定期刊合集，单刊不得回退到全站关键词。
-export function natureFeed(name) {
-  const {path,codes}=natureSources[name];
-  const single=codes.length===1;
+export function natureFeed(name,codes=natureSources[name].codes) {
+  const {path}=natureSources[name];
+  const single=natureSources[name].codes.length===1;
   const journals=codes.map(code=>natureJournals[code]);
+  // 为专题中低频期刊多取候选。单刊沿用原来的请求规模。
+  const limit=single?36:Math.min(240,Math.max(36,codes.length*16));
   const filter=journals.map(j=>'issn:'+j.issns[0]).join(',');
   const query='('+journals.flatMap(j=>j.issns).map(id=>'ISSN:'+id).join(' OR ')+') SORT_DATE:y';
   const scope=single?'同刊索引':'专题选刊';
   const crossref={format:'nature-crossref',codes,via:'Crossref '+scope,
-    url:'https://api.crossref.org/works?filter='+filter+',type:journal-article&sort=published-online&order=desc&rows=36&select=DOI,title,ISSN,container-title,type,published-online'};
+    url:'https://api.crossref.org/works?filter='+filter+',type:journal-article&sort=published-online&order=desc&rows='+limit+'&select=DOI,title,ISSN,container-title,type,published-online'};
   const pmc={format:'nature-pmc',codes,via:'Europe PMC '+scope,
-    url:'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query='+encodeURIComponent(query)+'&format=json&pageSize=36&resultType=core'};
+    url:'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query='+encodeURIComponent(query)+'&format=json&pageSize='+limit+'&resultType=core'};
   const rss={url:'https://www.nature.com/'+path+'.rss',publisher:'nature.com',paths:['/articles/'],via:'Nature 原站 RSS',
     ...(single?{journalCode:codes[0]}:{})};
-  // 生命科学的四刊都能从 Europe PMC 获得电子出版日。其余组优先采用出版者登记的日期。
+  // 生命科学优先按 Europe PMC 的电子出版日检索。其余组优先采用出版者登记的日期。
   const [first,second]=name==='Nature 生命科学'?[pmc,crossref]:[crossref,pmc];
   return {name,...first,alternates:[second,rss]};
 }

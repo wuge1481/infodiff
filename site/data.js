@@ -2,6 +2,8 @@
 const checks = {
   steam: d=>[d.specials,d.newReleases,d.comingSoon,d.brief?.items,d.myGames?.games].some(Array.isArray),
   journal: d=>Array.isArray(d.status)&&Array.isArray(d.past)&&Array.isArray(d.calendar),
+  papers: d=>Array.isArray(d.items)&&typeof d.updatedAt==='string'&&Array.isArray(d.status)&&
+    d.status.every(s=>typeof s?.name==='string'&&Number.isInteger(s.count)&&typeof s.stale==='boolean'),
   news: d=>Array.isArray(d.categories)&&d.categories.every(c=>Array.isArray(c.subs)&&c.subs.every(s=>Array.isArray(s.items))),
   hot: d=>Array.isArray(d.platforms)&&d.platforms.every(p=>Array.isArray(p.items)),
   weather: d=>Array.isArray(d.cities),

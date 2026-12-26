@@ -2,7 +2,7 @@
 
 免费、免登录的公开信息看板。日常使用从 [今日简报](https://wuge1481.github.io/infodiff/) 打开。项目自身坚持免费运营，不设广告、付费墙和用户画像。各服务商的流量、托管和模型调用仍可能收费。
 
-## v29 使用指南
+## v30 使用指南
 
 点顶部「全部」或按 `Ctrl / ⌘ + K` 打开 28 个栏目，输入「番剧」「小测」「学生 API」等词可直接跳转。「自定导航」可在今日解读后面置顶两个常用栏目，选择仅保存在当前浏览器。`/` 仍用于搜索当前页面。
 
@@ -13,6 +13,8 @@
 | 寻找平时少看的内容 | [视野之外](https://wuge1481.github.io/infodiff/#outside) 参考本机已读和关注。另有 [地区热点](https://wuge1481.github.io/infodiff/#globe)、[时间线](https://wuge1481.github.io/infodiff/#timeline) 和 [往年今日](https://wuge1481.github.io/infodiff/#annals) |
 | 建自己的阅读清单 | 在新闻或来源旁点「稍后读」。到 [稍后读](https://wuge1481.github.io/infodiff/#library) 写笔记、标记已读、分组。可保存 400 条，站内只保留标题和部分摘要 |
 | 自定关注、订阅与首页 | 在 [关注](https://wuge1481.github.io/infodiff/#follow) 加关键词或关注事件，去 [订阅](https://wuge1481.github.io/infodiff/#subscriptions) 读取公开 HTTPS RSS/Atom 或导入 XML。浏览器需来源允许跨域。手动更新，每个来源保留 16 条。到 [工作台](https://wuge1481.github.io/infodiff/#desk) 拖动或移动卡片，设为首页，导出布局或阅读备份 |
+| 看信息差自己的 AI 排名 | [AI 总榜](https://wuge1481.github.io/infodiff/#airank) 展开模型可查原始成绩和移除各来源后的名次。可[两两对比](https://wuge1481.github.io/infodiff/#airank/compare)、复制链接或下载本期总榜。新型号先看[观察名单](https://wuge1481.github.io/infodiff/#airank/watch) |
+| 找公开论文题录 | [Nature 论文库](https://wuge1481.github.io/infodiff/#papers) 按生命科学、材料科学、化学研究或期刊筛选。可搜标题、主题或 DOI，保存到稍后读 |
 | 在设备上选适合的模型 | 打开 [模型实验室](https://wuge1481.github.io/infodiff/#models)，尝试「16GB 中文写作」，调整权重和输入输出量，展开资料或勾选对比。[算法与局限](docs/MODELS.md) |
 | 计算机通识 | [通识](https://wuge1481.github.io/infodiff/#learn)：从 AI 到计算机基础（网络、安全、硬件、系统、编程、算法），10 个领域、每日一词、知识地图、学习路径、每周小测与资源库。小测可续答、逐题复盘。进度只记在本机。`fetch.mjs` 在本轮剩余额度内每周尝试补充概念和小测 |
 | 找免费额度和福利 | [AI 福利](https://wuge1481.github.io/infodiff/#perks)：国内平台的注册赠送、代金券、学生福利和即将到期活动，免费 API 的社区探测结果（全部通过、部分通过、未通过、暂无探测）。数据为公开社区索引，参与前请以官方页面为准 |
@@ -39,6 +41,7 @@
 - [全平台热搜](https://wuge1481.github.io/infodiff/#hot) 可展开平台目录，通过搜索跨平台查找。选定榜单后，地址栏可复制该平台的直达链接。热门、最新、周榜和总体排名按原站口径分别标识。原榜不可用时明确标出备用或沿用，空榜不会记为更新成功。
 - [来源状态](https://wuge1481.github.io/infodiff/#status) 可直接进入各来源，显示抓取方式、选入条数与备用原因。分享某个来源时可在新闻页选中它再复制地址，如 [新智元](https://wuge1481.github.io/infodiff/#news/新智元)、[极客公园](https://wuge1481.github.io/infodiff/#news/极客公园)、[IGN](https://wuge1481.github.io/infodiff/#news/IGN)。可见内容随每轮更新变化。
 - [分类新闻](https://wuge1481.github.io/infodiff/#news) 可按来源筛选，展开「查看状态」可按媒体、期刊名、域名或错误原因查找，切换「备用」「无数据」并直接看入选报道。首选订阅没有近期新稿时，其他媒体按自己的名称署名。按来源轮流选入，每子类最多 18 条。X 内容来自 Google 新闻关键词索引，请核对原作者。Nature 文章可查看实际刊名、在线日期和题录，并复制 DOI。详见[期刊与选刊范围](SOURCES.md#nature-期刊与选刊范围)和[新闻来源](SOURCES.md#七路新闻源复核)。
+- 开发与游戏的两条长期停更订阅已由 WebKit 和 AUTOMATON 接替。Nature 学科扩展到 47 本选刊，加上 3 本单刊、2 本按学科筛选的综合刊。新闻页保留精选，论文库单独展示近期题录，原文权限由出版社决定。
 - [Reddit](https://wuge1481.github.io/infodiff/#hot/reddit) 原榜不可用时，列出 Google 新闻近 3 天收录的 16 个 Reddit 社区帖子（轮流出条，标题/链接来自 Google 新闻，不含票数）；Google 新闻也无结果时回退到近 14 天内被 Hacker News 收录的 Reddit 帖子（标题与分数来自 HN）。另有 [Lemmy 科技热议](https://wuge1481.github.io/infodiff/#hot/lemmy-tech) 和 [物理热问](https://wuge1481.github.io/infodiff/#hot/physics)。谷歌趋势的词条各自链接到对应的热度曲线。
 
 ## 动态插画与昼夜切换
@@ -51,7 +54,8 @@
 ## 个性化与 AI 模型榜
 
 - 点顶栏调色盘即可试用 17 套外观。可以单独改封面、主色、背景纹理、字号、字体、圆角、明暗和信息密度。选择「经典 v10」回到旧版布局。点「保存外观」后在本机生效，自选图片只保存在当前浏览器中。
-- [AI 模型榜](https://wuge1481.github.io/infodiff/#airank) 按综合、对话、编程、图像、视频、语音、音乐和专业任务区分来源。选择具体分榜后可展开单项、筛选或勾选最多三项对比。「来源与规则」解释梯队、测评口径和原始数据链接。
+- [信息差 AI 总榜](https://wuge1481.github.io/infodiff/#airank) 只在同一来源内比较同版本的成绩，再按对手等权汇总。至少三项成绩才可能入榜。点击分数核对原始记录，[公开规则](docs/MODELS.md) 说明收录门槛和限制。
+- [原始榜单](https://wuge1481.github.io/infodiff/#benchmarks) 按综合、对话、编程、图像、视频、语音、音乐和专业任务区分来源。选择具体分榜后可展开单项、筛选或勾选最多三项对比。「来源与规则」解释梯队、测评口径和原始数据链接。
 - 展开「全球格局」可查看 AI 解读、分组与原始参考指标。架构推断有单独标记。
 - 梯队按分榜原始名次标注，筛选不会改写名次。不同任务的分数不能直接横比。报价按每百万输入和输出 token 分列，免费接口、开放权重和本地运行分别标识。「本地模型」提供带许可与出处的模型卡片。
 
@@ -70,6 +74,8 @@
 infodiff/
 ├── config.mjs               # 配置:分类、信源、城市、热搜平台(在这里改)
 ├── fetch.mjs                # 抓取脚本:新闻 RSS + 天气 + 热搜 + 翻译
+├── papers.mjs               # 三个 Nature 学科的补查、跨刊筛选和题录校验
+├── reference-rank.mjs       # SimpleBench、MathArena、Terminal-Bench、EQ-Bench
 ├── livebench.mjs            # LiveBench 榜单读取、校验及失败回退
 ├── steam.mjs                # Steam 分栏抓取、失败回退和游戏简报
 ├── perks.mjs                # AI 福利：平台赠送与海外免费 API 数据
@@ -86,6 +92,9 @@ infodiff/
 │   ├── brief.js             # 简报、日周月榜、事件脉络与复制
 │   ├── landscape.js         # 日夜封面，内嵌 SVG
 │   ├── feeds.js             # 新闻、天气、热搜和侧栏
+│   ├── consensus.js         # 信息差 AI 总榜计算与导出
+│   ├── index-board.js       # 总榜、观察、对比与计分说明
+│   ├── paper-library.js     # Nature 论文检索与稍后读
 │   ├── discover.js          # GitHub、插件和 AI 模型榜
 │   ├── reader.js            # 报道对照、个人阅读、工作台与状态
 │   ├── model-lab.js         # 模型实验室、估算与对比
@@ -107,7 +116,7 @@ infodiff/
 - 简报和日榜可以按日期跳转，也可以用左右箭头逐期阅读。遇到缺失的归档，仍可切换日期。简报复制跟随分类和关键词，保留来源、沿用旧版提示以及归档日期和正文日期不一致时的说明。
 - 热搜默认列出前六个平台和当前平台。展开可查看全部，搜索始终覆盖所有平台。展开“来源与翻译状态”时再读取新闻和统计数据。问答入口在顶栏。
 - 搜索按板块过滤，热搜跨平台检索。新闻收藏、已读、主题、自动刷新和服务配置沿用原有的 `infodiff-*` 键。
-- 修改静态资源时请同步更新 `sw.js` 的缓存版本、预缓存清单、`index.html`、`manifest.webmanifest` 及模块导入中的资源版本。当前为 v29。按需载入的 JSON 仍优先取网络数据。
+- 修改静态资源时请同步更新 `sw.js` 的缓存版本、预缓存清单、`index.html`、`manifest.webmanifest` 及模块导入中的资源版本。当前为 v30。按需载入的 JSON 仍优先取网络数据。
 - 发布前检查手机窄屏、日夜模式、归档切换与复制、来源打开、搜索及清空、收藏、天气和本机问答。保留主分支中定时任务新生成的数据。
 
 ## 本地预览

@@ -30,7 +30,7 @@ async function arcPrizeBoard(read) {
     const date = cells[1];
     const arc1 = pct(cells[2]), arc2 = pct(cells[3]), arc3 = pct(cells[4]), adapter = pct(cells[5]);
     const total = cells[6], cost = cells[7] || '';
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || arc2 == null) continue;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || arc2 == null || arc2>100) continue;
     rows.push({ name, date, arc1, arc2, arc3, adapter, total, cost });
   }
   if (rows.length < 5) throw new Error('ARC Prize 榜数据不完整');
@@ -49,7 +49,7 @@ async function arcPrizeBoard(read) {
   });
   const latest = rows.reduce((m, r) => (r.date > m ? r.date : m), '');
   return {
-    title: 'ARC-AGI-2 · ARC Prize', source: 'ARC Prize', metric: 'score', metricLabel: 'ARC-AGI-2',
+    title: 'ARC-AGI-2 · ARC Prize', source: 'ARC Prize', metric: 'score', domain:'research', unit:'%', metricLabel: 'ARC-AGI-2',
     url, dataUrl: url, date: latest, updatedAt: new Date().toISOString(),
     description: 'ARC Prize 官方榜中各模型的「best result per benchmark」成绩, 按 ARC-AGI-2 得分排序; ARC-AGI-1/3 与成本见备注。',
     items,
@@ -92,7 +92,7 @@ export async function usageBoard(read) {
     note: '用量 ' + fmt(r.tokens) + ' tokens · 请求 ' + fmt(r.requests),
   }));
   return {
-    title: 'OpenRouter 用量 · Token 排行', source: 'OpenRouter', metric: 'tokens', metricLabel: 'tokens',
+    title: 'OpenRouter 用量 · Token 排行', source: 'OpenRouter', domain:'all', metric: 'tokens', metricLabel: 'Token 用量',
     url: 'https://openrouter.ai/rankings', dataUrl: url, date: latest.slice(0, 10), updatedAt: new Date().toISOString(),
     description: 'OpenRouter 公开统计接口的模型 Token 用量(输入+输出合计, 同一路由不同版本分别列出), 按最新日期快照排序; 仅代表该平台流量。',
     items,

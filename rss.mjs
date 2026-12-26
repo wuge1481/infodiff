@@ -187,7 +187,7 @@ export async function readFeed(feed,readText,now=Date.now()) {
           report.name=attempt.name;
           report.error=feed.name+' · '+report.error;
         }
-        const items=list.slice(0,12).map(({title,url,summary,publishedAt,lang})=>({
+        const items=list.slice(0,attempt.codes?240:12).map(({title,url,summary,publishedAt,lang})=>({
           title,url,summary,publishedAt,source:report.name,
           lang:lang||attempt.lang||feed.lang||(/[\u3400-\u9fff]/.test(title)?'zh':'en'),machineTranslated:false,
           ...(report.via!=='RSS'?{via:report.via}:{})
@@ -204,7 +204,17 @@ export async function readFeed(feed,readText,now=Date.now()) {
 
 // 先给每个可用来源一个位置，再按轮次补足，避免高频聚合源挤掉低频原站。
 export function chooseArticles(results,limit) {
-  const queues=results.filter(r=>r.items.length).map(r=>r.items.slice());
+  const queues=results.filter(r=>r.items.length).map(({items})=>{
+    // 专题先展示各刊的最近一篇，完整候选保留在论文页。其余来源的顺序不变。
+    if(!items[0]?.via?.endsWith('专题选刊'))return items.slice();
+    const seen=new Set(),first=[],rest=[];
+    for(const item of items){
+      const code=natureRecord(item.url)?.code;
+      (seen.has(code)?rest:first).push(item);
+      seen.add(code);
+    }
+    return first.concat(rest);
+  });
   const urls=new Set(),titles=new Set(),items=[];
   for(let i=0;i<4 && items.length<limit;i++) {
     queues.sort((a,b)=>(b[0]?.publishedAt||'').localeCompare(a[0]?.publishedAt||''));
@@ -265,7 +275,7 @@ export function pacedReader(readText,gapMs=3000,{clock=Date.now,sleep=ms=>new Pr
 export function journalReader(readText,{clock=Date.now,sleep=ms=>new Promise(r=>setTimeout(r,ms))}={}) {
   const queues=new Map();
   return (url,opts)=>{
-    const host=['https://api.crossref.org/','https://www.ebi.ac.uk/europepmc/'].find(prefix=>url.startsWith(prefix));
+    const host=['https://api.crossref.org/','https://www.ebi.ac.uk/europepmc/','https://api.openalex.org/'].find(prefix=>url.startsWith(prefix));
     if (!host) return readText(url,opts);
     if (!queues.has(host)) queues.set(host,{pending:Promise.resolve(),next:0,blocked:0});
     const lane=queues.get(host);
@@ -275,7 +285,7 @@ export function journalReader(readText,{clock=Date.now,sleep=ms=>new Promise(r=>
       if (wait>0) await sleep(wait);
       lane.next=clock()+1100;
       try {
-        return await readText(url,{...opts,timeoutMs:16000,headers:{Accept:'application/json','User-Agent':'infodiff/28 (https://github.com/wuge1481/infodiff)'}});
+        return await readText(url,{...opts,timeoutMs:23000,headers:{Accept:'application/json','User-Agent':'infodiff/30 (https://github.com/wuge1481/infodiff)'}});
       } catch(e) {
         if (e.message==='HTTP 429'||e.retryAfter) {
           const until=/^\d+$/.test(e.retryAfter)?clock()+Number(e.retryAfter)*1000:Date.parse(e.retryAfter);
@@ -308,8 +318,8 @@ async function recoverSearch(groups,readText,now,log) {
   }
 }
 
-export async function collectNews(categories,{readText,limit,delay=0,log=()=>{},warn=()=>{},sharedReader}) {
-  const reader=journalReader(sharedReader??(delay?pacedReader(readText):readText));
+export async function collectNews(categories,{readText,limit,delay=0,log=()=>{},warn=()=>{},sharedReader,onPapers,journalRead}) {
+  const reader=journalRead??journalReader(sharedReader??(delay?pacedReader(readText):readText));
   const output=[],groups=[];
   const now=Date.now();
   for(const {id,name,icon,subs} of categories) {
@@ -328,6 +338,9 @@ export async function collectNews(categories,{readText,limit,delay=0,log=()=>{},
   }
   await recoverSearch(groups,reader,now,log);
   for(const {sub,results,dest} of groups) {
+    if(onPapers) for(const {report,items} of results) {
+      if(items.some(item=>natureRecord(item.url)))onPapers(report,items);
+    }
     const items=chooseArticles(results,limit);
     const sources=results.map(({report})=>{
       const kept=items.filter(it=>it.source===report.name).length;

@@ -1,18 +1,20 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=29';
-import { initModelLab, renderModelLab } from './model-lab.js?v=29';
-import { icon, esc, prefs } from './ui.js?v=29';
-import { createLoader, readJson } from './data.js?v=29';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=29';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=29';
-import { renderDiscover } from './discover.js?v=29';
-import { renderSteam } from './steam.js?v=29';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=29';
-import { initStudio } from './appearance.js?v=29';
-import { initAssistant } from './assistant.js?v=29';
-import { renderLearn, initLearn } from './learn.js?v=29';
-import { renderPerks } from './perks.js?v=29';
-import { initDirectory } from './directory.js?v=29';
-import { renderAnime } from './anime.js?v=29';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=30';
+import { renderIndex, initIndex, indexState } from './index-board.js?v=30';
+import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=30';
+import { initModelLab, renderModelLab } from './model-lab.js?v=30';
+import { icon, esc, prefs } from './ui.js?v=30';
+import { createLoader, readJson } from './data.js?v=30';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=30';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=30';
+import { renderDiscover } from './discover.js?v=30';
+import { renderSteam } from './steam.js?v=30';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=30';
+import { initStudio } from './appearance.js?v=30';
+import { initAssistant } from './assistant.js?v=30';
+import { renderLearn, initLearn } from './learn.js?v=30';
+import { renderPerks } from './perks.js?v=30';
+import { initDirectory } from './directory.js?v=30';
+import { renderAnime } from './anime.js?v=30';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
@@ -23,7 +25,9 @@ const renderers = {
   learn:renderLearn, perks:renderPerks, anime:renderAnime,
   models:renderModelLab,...Object.fromEntries(Object.keys(deskViews).map(k=>[k,()=>reader.page()])),
   digest:renderBrief, daily:renderBrief, weekly:renderBrief, monthly:renderBrief, threads:renderBrief,
-  news:renderNews, weather:renderWeather, hot:renderHot, plugins:renderDiscover, github:renderDiscover, airank:renderDiscover, steam:renderSteam
+  news:renderNews, weather:renderWeather, hot:renderHot, plugins:renderDiscover, github:renderDiscover, airank:renderIndex, steam:renderSteam,
+  papers:renderPapers, benchmarks:(data,state,empty)=>state.classic
+    ?renderDiscover(data,{...state,view:'airank'},empty):renderAtlas(data,state,empty)
 };
 const state = {
   classic: prefs.get('edition')==='classic', atlas: atlasState(),
@@ -46,15 +50,17 @@ function empty(message='') {
   return `<div class="panel empty">${esc(message|| (state.query?`没有找到与「${state.query}」相关的内容`:'没有符合条件的内容'))}
     <button class="more" data-reset>清除筛选</button></div>`;
 }
-const modelViews={airank:'原始榜单',models:'模型实验室'};
+const modelViews={airank:'信息差总榜',benchmarks:'原始榜单',models:'模型实验室'};
+const newsViews={news:'分类新闻',papers:'Nature 论文'};
+const articles=()=>state.view==='papers'?current().items:state.data.news.categories.flatMap(c=>c.subs.flatMap(s=>s.items));
 const directory=initDirectory({sections,boards,research,personal,tools,modelViews,state});
 
 function navigation() {
   const v=state.view;
   const section=Object.hasOwn(research,v)?'pulse':Object.hasOwn(personal,v)?'desk':
-    ['models','airank'].includes(v)?'airank':Object.hasOwn(boards,v)?'daily':Object.hasOwn(tools,v)?'github':v;
+    Object.hasOwn(modelViews,v)?'airank':Object.hasOwn(newsViews,v)?'news':Object.hasOwn(boards,v)?'daily':Object.hasOwn(tools,v)?'github':v;
   directory.setActive(section);
-  const group=({daily:boards,github:tools,airank:modelViews,pulse:research,desk:personal})[section];
+  const group=({daily:boards,github:tools,airank:modelViews,news:newsViews,pulse:research,desk:personal})[section];
   return group?`<nav class="subnav" aria-label="子板块">${Object.entries(group).map(([key,label])=>
     `<a href="#${key}" ${key===state.view?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`:'';
 }
@@ -102,8 +108,10 @@ function render() {
   }
   const tabs=navigation();
   if (state.category!=='all' && ![...(data.items||data.threads||[])].some(i=>(i.category||'其他')===state.category)) state.category='all';
-  const body=state.view==='airank' && !state.classic ? renderAtlas(data,state,empty) : renderers[state.view](data,state,empty);
-  main.innerHTML=tabs+body;
+  const body=renderers[state.view](data,state,empty);
+  const match=state.view==='benchmarks'&&state.query?
+    `<div class="ix-target">筛选「${esc(state.query)}」<button data-clear>显示全部</button></div>`:'';
+  main.innerHTML=tabs+match+body;
   if (!state.classic) {
     const heading=main.querySelector(':scope > h1');
     if (heading) {
@@ -124,7 +132,7 @@ function markMatches() {
   if (!state.query) return;
   const terms = state.query.split(/\s+/).filter(Boolean).slice(0,10);
   const pattern = new RegExp(terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gi');
-  const nodes=main.querySelectorAll('.atlas-line,.story, .quick-row, .news-item, .block, .project, .forecast, .overview, .deal, .game-brief, .anime-card, .anime-day li');
+  const nodes=main.querySelectorAll('.atlas-line,.ix-who,.story, .quick-row, .news-item, .block, .project, .forecast, .overview, .deal, .game-brief, .anime-card, .anime-day li');
   for (const root of nodes) {
     const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
     const hits=[];
@@ -172,7 +180,10 @@ async function show(refresh=false) {
   try {
     const readerView=Object.hasOwn(deskViews,state.view);
     if(readerView)await loadData(dependencies(state.view));
-    const data=readerView?{}:await loader.load(key==='models'?'airank':key);
+    const data=readerView?{}:key==='papers'?await loader.load(key).catch(error=>{
+      if (state.data.papers && !state.data.papers.partial) throw error;
+      return loader.load('news').then(newsPapers);
+    }):await loader.load(Object.hasOwn(modelViews,key)?'airank':key);
     if (n!==ticket) return;
     state.data[key]=data;
     if(readerView)reader.capture(state.data,dependencies(state.view).filter(k=>['digest','hot','news'].includes(k)));
@@ -218,18 +229,33 @@ function reset() {
   state.newsSource='';
   state.expansions.clear();
   state.atlas=atlasState();
+  state.index=indexState(state.view==='airank'?location.hash.slice(1).split('/').slice(1):[]);
+  state.papers=paperState();
+}
+function setBenchmark(key) {
+  state.group=key||'all';
+  if (key!==state.atlas.board) atlasSelect(state,'board',key);
+  history.replaceState(null,'','#benchmarks'+(key?'/'+encodeURIComponent(key):''));
 }
 function route() {
-  const [page,param='']=location.hash.slice(1).split('/');
+  const [page,param='',model='']=location.hash.slice(1).split('/');
   state.view=Object.hasOwn(renderers,page)?page:!page&&prefs.get('home')==='desk'?'desk':'digest';
   reader.reset(param);
   state.date=['digest','daily'].includes(page) && /^\d{4}-\d\d-\d\d$/.test(param)?param:'';
   state.platform=page==='hot'?param:'';
   reset();
+  if(page==='benchmarks'&&/^[\w-]{1,130}$/.test(param)) {
+    state.atlas.board=param;
+    state.group=param;
+    if(model&&model.length<=1600) {
+      try {state.query=search.value=decodeURIComponent(model).trim().slice(0,160)} catch { /* 无效片段仍可浏览原榜 */ }
+    }
+  }
+  if(page==='papers') state.papers=paperState(location.hash.slice(1).split('/').slice(1));
   if(page==='news'&&param&&param.length<=600){
     try{state.newsSource=decodeURIComponent(param).trim().slice(0,100).replace(/^X · AI 官方与大佬$/,'X · AI 机构与人物')}catch{/* 无效来源链接回到全部 */}
   }
-  search.placeholder=({learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',perks:'搜索平台、额度或活动',anime:'搜索番名、类型或制作公司'})[state.view] || '搜索当前板块';
+  search.placeholder=({learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',benchmarks:'搜索评测',papers:'搜索论文',perks:'搜索平台、额度或活动',anime:'搜索番名、类型或制作公司'})[state.view] || '搜索当前板块';
   closeSearch();
   window.scrollTo(0,0);
   show();
@@ -262,13 +288,14 @@ main.addEventListener('change',e=>{
     return;
   }
   if (e.target.matches('[data-extra-board]')) {
-    state.group=e.target.value;
+    setBenchmark(e.target.value==='all'?'':e.target.value);
     render();
     main.querySelector('[data-extra-board]')?.focus({preventScroll:true});
     return;
   }
   if (e.target.matches('[data-dimension]')) {
-    atlasSelect(state,e.target.dataset.dimension,e.target.value);
+    if(e.target.dataset.dimension==='board')setBenchmark(e.target.value);
+    else atlasSelect(state,e.target.dataset.dimension,e.target.value);
     render();
     main.querySelector('[data-dimension="'+e.target.dataset.dimension+'"]')?.focus({preventScroll:true});
     return;
@@ -312,10 +339,14 @@ main.addEventListener('click', async e=>{
   if ('switchEdition' in ds) return $('#editionBtn').click();
   if ('atlas' in ds) {
     atlasAction(current(),state,button,render,notify);
+    if (ds.atlas==='board') setBenchmark(state.atlas.board);
     return;
   }
   if ('retry' in ds) return refresh();
-  if ('reset' in ds) reset();
+  if ('reset' in ds) {
+    reset();
+    if(state.view==='papers'||state.view==='benchmarks') history.replaceState(null,'','#'+state.view);
+  }
   else if ('copy' in ds) {
     const text=copyText(current(),state);
     try { await navigator.clipboard.writeText(text); notify('已复制简报'); }
@@ -333,6 +364,7 @@ main.addEventListener('click', async e=>{
     return;
   } else if ('clear' in ds) {
     search.value=state.query='';
+    if(state.view==='benchmarks')setBenchmark(state.atlas.board);
     render();
     search.focus();
     return;
@@ -349,13 +381,13 @@ main.addEventListener('click', async e=>{
     }
     return;
   } else if ('later' in ds) {
-    const article=state.data.news.categories.flatMap(c=>c.subs.flatMap(s=>s.items)).find(x=>x.url===row.dataset.url);
+    const article=articles().find(x=>x.url===row.dataset.url);
     if (article) reader.save({...article,title:article.titleZh||article.title,summary:article.summaryZh||article.summary});
     return;
   } else if ('star' in ds) {
     toggleSet(state.favs,row.dataset.url); storeList('favs');
   } else if ('detail' in ds) {
-    const list=state.data.news.categories.flatMap(c=>c.subs.flatMap(s=>s.items));
+    const list=articles();
     return openDetail(list.find(it=>it.url===row.dataset.url));
   } else if ('more' in ds) toggleSet(state.expansions,ds.more);
   else if ('peek' in ds) {state.peek=ds.peek;drawRail();return;}
@@ -364,6 +396,7 @@ main.addEventListener('click', async e=>{
     if (!prop) return;
     state[prop]=ds[prop];
     if (prop==='group') state.sub='all';
+    if (prop==='group'&&state.view==='benchmarks')setBenchmark(state.group==='all'?'':state.group);
     if (prop==='group'||prop==='sub') {
       if(state.view==='news'&&state.newsSource)history.replaceState(null,'','#news');
       state.newsSource='';
@@ -395,6 +428,12 @@ search.addEventListener('input',e=>{
   clearTimeout(typingTimer);
   typingTimer=setTimeout(()=>{
     state.query=search.value.trim().slice(0,160);
+    if(state.view==='benchmarks'&&location.hash.split('/').length>2)setBenchmark(state.atlas.board);
+    if (state.query&&state.view==='airank'&&['compare','method'].includes(state.index.view)) {
+      state.index=indexState();
+      history.replaceState(null,'','#airank');
+    }
+    if(state.view==='papers') state.papers.limit=15;
     window.scrollTo(0,0);
     render();
   },40);
@@ -421,6 +460,8 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.datase
 if ('serviceWorker' in navigator && location.protocol!=='file:') navigator.serviceWorker.register('./sw.js').catch(()=>{});
 const reader=createReader({main,state,notify,render});
 state.saved=reader.has;
+initIndex({main,state,render,notify});
+initPapers({main,state,render,search});
 initModelLab({main,state,render,notify});
 initLearn({main,state,render,notify});
 initNewsReport(main);

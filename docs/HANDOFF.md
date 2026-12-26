@@ -2,6 +2,16 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-26 · v30 独立总榜、论文库与订阅替换
+
+基线 main `dac44ce`，分支 `codex/v30-index-sources`。[开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8088885171) 与正式抓取结果见 #4。保留现有工作流、问答 Worker、新闻数据格式与榜单 schema 6，未新增密钥要求。每次改前端时同步更新资源版本和 Service Worker 预缓存。以 main 和 #4 最新记录为准。
+
+- [信息差总榜](https://wuge1481.github.io/infodiff/#airank) 由浏览器按 `site/consensus.js` 从当期 `airank.json` 计算。规则、复算命令与数据归属见[模型说明](MODELS.md)。另有 `#airank/watch`、`#airank/compare` 与 `#airank/method`。点开任一模型，核对原始分数、来源状态和移除一项后的名次。对比链接以完整编码的两项 ID 定位。下载采用全部入榜模型，不含个人数据。
+- [原始榜单](https://wuge1481.github.io/infodiff/#benchmarks) 保留已完成的 AI 格局、选型速查、新上架、用量、ARC 与各任务榜。上架日是字符串，不参与数值过滤。原榜直达地址 `#benchmarks/榜键/可选型号`。经典版、[实验室](https://wuge1481.github.io/infodiff/#models) 仍可使用。四个新键在 `reference-rank.mjs`，通过原有分榜补抓逻辑独立回退。改站点解析时先用脱敏小样本核对，不能执行第三方脚本或将不同代际任务拼榜。
+- WebKit 和 AUTOMATON 直接读取原站 RSS，替换 MDN 博客与 VG247。旧地址显示新入口。仍有独立备用来源和原始署名。Nature 三个专题扩至 24 / 16 / 7 本选刊，单刊 3 本，综合刊 2 本。期刊元数据集中在 `site/nature.js`，具体复核方式见[来源说明](../SOURCES.md#nature-期刊与选刊范围)。
+- [论文库](https://wuge1481.github.io/infodiff/#papers) 读独立、按需加载的 `site/data/papers.json`。仅由 `fetch.mjs` 配合 `papers.mjs` 生成。正文原始候选由 `collectNews` 的 `onPapers` 回调在新闻精选前传入。低频刊号补查和 OpenAlex 主学科筛选与新闻共用限速器。9 路有效性分开判断，错误不能重置旧题录采集时间。老快照缺文件时回退新闻精选。有文件时 `node validate.mjs` 验证 DOI、日期、分组和计数。发布后打开 `#status` 搜索“论文库”“总榜”及专项来源，核对每路实际记录和日期。
+- 离线检查用 `node --test tests/consensus30.test.mjs tests/reference30.test.mjs tests/papers30.test.mjs tests/recovery27.test.mjs tests/recovery28.test.mjs` 和 `node check.mjs`。本地 Edge、Firefox、WebKit 引擎已测窄屏、检索、对比链接、下载文件复算、原榜和稍后读。Edge 演练 v29 升级、断网再打开。没有测试真机 iOS，不能据此承诺所有真机的下载、存储或原站访问表现。
+
 ## 2026-12-26 · v28–v29 期刊来源与窄屏导航
 
 以 main `86d80a6` 为基线，分支 `codex/v28-nature-nav`。[开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8088207038)与上线记录见 #4。无需新增密钥，未改自动任务、问答 Worker、公开数据结构或 Reddit 请求队列。
