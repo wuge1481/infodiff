@@ -2,6 +2,15 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-26 · v26 新栏目复核
+
+基于 `main` 的 `2bad109`，工作分支 `codex/v26-review`。接续 v23 AI 福利、v24 新番与 v25 计算机通识。发布提交、自动抓取和部署复核见 [#4](https://github.com/wuge1481/infodiff/issues/4)。不改独立问答 Worker，不向付费问答发送测试问题。
+
+- 导航查找、置顶两项和实测宽度折叠在 `site/directory.js`。栏目目录和三个新栏目资源已纳入 v26 离线清单。新番封面仅放行 `https://s4.anilist.co`，图片不会随站点离线打包。
+- 新番按北京时间排下一话，中文周表保留来源星期。空季度和空周表优先回退。福利区分四种探测结果，显示来源日期及回退。社区探测不保证读者所在地区、账户或实时额度可用。
+- 通识可续答并逐题复盘。补课逻辑由 `fetch.mjs` 调用 `updateLearn`，共用同一个生成计数器。请勿重复安排独立补题步骤。自托管同步执行福利、新番和索引，旧版只补缺失文件。
+- 分类上限由生成快照传递到界面，X 关键词索引提示核对原作者。复测使用 `node check.mjs`。浏览器检查包括手机宽度、经典版、导航、三个栏目和断网重开，正式数据只由更新流程生成。
+
 ## 2026-12-25 · v22 OpenAI 三档候选
 
 基于 main 774e888 的独立候选。仅变更问答前端、Worker 及测试文档；不改定时数据生成、不覆盖数据文件，不改变 DeepSeek / Kimi / 自定义 / 本机与既有直连服务。Worker 先升级、Pages 后升级；保留 v21 的 `openai` 标识（Luna），新增 `openai-sol` 和 `openai-astra`，均手动选择；客户端无法指定任意模型、速度、推理或输出上限。Astra 使用 API 的 `max` 固定推理，不发送 `ultra` 参数或使用持久推理。三个档位共用服务器已有的独立项目 Secret。旧 Worker 可继续向新版网页提供 Luna，不显示未识别档位。

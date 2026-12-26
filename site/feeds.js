@@ -1,4 +1,4 @@
-import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=25';
+import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=26';
 
 function weatherIcon(code) {
   const sun = code <= 2;
@@ -116,7 +116,7 @@ function renderHot(data,state,empty) {
     </details>`;
 }
 
-function newsSources(subs,selected) {
+function newsSources(subs,selected,limit) {
   const sources=subs.flatMap(s=>s.sources||[]);
   if(!sources.length) return '';
   const active=sources.filter(f=>f.count).length;
@@ -127,7 +127,8 @@ function newsSources(subs,selected) {
   const reports=sources.slice().sort((a,b)=>Number(!!a.count)-Number(!!b.count));
   return `<div class="source-tools"><label>新闻来源<select data-news-source aria-label="筛选新闻来源"><option value="">全部来源</option>${options.join('')}</select></label>
     <details class="feed-report"><summary>${active}/${sources.length}  个来源有内容 · 查看状态</summary>
-    <p class="source-note">统计本轮近 30 天内的可用条目。每个分类最多选入 12 条，同一来源最多 4 条。未注明日期的原站条目也可入选。</p>
+    <p class="source-note">统计本轮近 30 天内的可用条目。${Number.isInteger(limit)&&limit>0?'每个子类最多选入 '+limit+' 条，':''}同一来源在每个子类最多入选 4 条。未注明日期的原站条目也可入选。</p>
+    ${sources.some(f=>f.name?.startsWith('X · '))?'<p class="source-note">X 条目由 Google 新闻按关键词收录，可能只是提及相关机构或个人。请打开原文核对作者。</p>':''}
     ${sources.some(f=>f.name==='新智元')?'<p class="source-note">中文 AI 报道现由新智元等来源提供。机器之心的旧订阅已停止公开返回文章，可前往 '+external('https://www.jiqizhixin.com/','机器之心原站 ↗')+' 阅读。</p>':''}
     <div class="feed-status">${reports.map(f=>{
       const note=f.count?(f.backup?'备用 · ':'')+f.via+' · 选入 '+f.kept+' 条':f.error||'暂无数据';
@@ -149,7 +150,7 @@ function article(it,state) {
   return `<article class="news-item${state.read.has(it.url)?' read':''}" data-url="${esc(it.url)}">
     ${external(it.url,`<h3>${esc(title)}</h3>${meta}${summary&&!duplicate?`<p>${esc(summary)}</p>`:''}`,'news-link')}
     ${origBlock}
-    <div class="actions"><small>${esc(it.source)}${it.via?` · 经${esc(it.via)}`:''}　${esc(timeAgo(it.publishedAt))}</small>
+    <div class="actions"><small>${esc(it.source)}${it.source?.startsWith('X · ')?' · 关键词匹配，作者未核验':''}${it.via?` · 经${esc(it.via)}`:''}　${esc(timeAgo(it.publishedAt))}</small>
       ${translated?'<button type="button" data-orig aria-pressed="false">原文</button>':''}
       <button data-later>${state.saved?.(it.url)?'已存':'稍后读'}</button>
       <button data-detail>${icon('sparkle',16)}详解</button>
@@ -189,7 +190,7 @@ function renderNews(data,state,empty) {
       <div class="segments">${filter.map(([v,t])=>chip('filter',v,t,v===state.filter)).join('')}</div>
     </div>
     ${cat?`<div class="chips">${chip('sub','all','全部分类',state.sub==='all')}${subs.map(s=>chip('sub',s.id,s.name,state.sub===s.id)).join('')}</div>`:''}
-    ${newsSources((cat?[cat]:cats).flatMap(c=>c.subs).filter(s=>state.sub==='all'||state.sub===s.id),state.newsSource)}
+    ${newsSources((cat?[cat]:cats).flatMap(c=>c.subs).filter(s=>state.sub==='all'||state.sub===s.id),state.newsSource,data.perSubMax)}
     ${content || empty(state.filter==='favs'&&!state.query?'当前新闻中没有符合条件的收藏。':'')}`;
 }
 

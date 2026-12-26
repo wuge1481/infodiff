@@ -72,7 +72,7 @@ export const CATEGORIES = [
           { name: "谷歌新闻·AI 英文", gnews: 'artificial intelligence OR LLM OR "large language model"', hl: "en-US", gl: "US" },
           { name: "谷歌新闻·AI 治理", gnews: "AI 监管 OR 人工智能法 OR AI 安全 OR 版权", hl: "zh-CN", gl: "CN" },
           // X(推特) 只能经 Google 新闻索引收录(链接经 Google 新闻跳转原帖), 来源标 X。
-          { name: "X · AI 官方与大佬", gnews: 'site:x.com ("OpenAI" OR "Anthropic" OR "Sam Altman" OR "Dario Amodei" OR "xAI" OR "Google DeepMind" OR "Gemini")', hl: "en-US", gl: "US" },
+          { name: "X · AI 机构与人物", gnews: 'site:x.com ("OpenAI" OR "Anthropic" OR "Sam Altman" OR "Dario Amodei" OR "xAI" OR "Google DeepMind" OR "Gemini")', hl: "en-US", gl: "US" },
           { name: "X · 中文 AI 圈", gnews: "site:x.com (人工智能 OR 大模型 OR 智能体 OR AI)", hl: "zh-CN", gl: "CN" },
           { name: "X · AI 研究者", gnews: 'site:x.com ("Andrej Karpathy" OR "Yann LeCun" OR "Demis Hassabis" OR "Andrew Ng" OR "Ilya Sutskever" OR "Fei-Fei Li")', hl: "en-US", gl: "US" },
           { name: "X · AI 产品与工具", gnews: 'site:x.com ("ChatGPT" OR "Claude" OR "Grok" OR "Cursor" OR "Copilot")', hl: "en-US", gl: "US" },

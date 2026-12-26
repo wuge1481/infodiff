@@ -1,42 +1,62 @@
 // 新番时间线：季度番表（AniList）与每周放送日（AniList 下一话时间 + Bangumi 中文周表）。
-// 所有放送时间均已按北京时间换算；数据来自公开接口，页面只做索引，跳转来源站查看详情。
-import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=25';
+// 下一话换算为北京时间，中文周表保留来源星期。页面只做索引，跳转来源站查看详情。
+import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=26';
 
 const DAYS = ['', '周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+const GENRES = {
+  Action:'动作', Adventure:'冒险', Comedy:'喜剧', Drama:'剧情', Ecchi:'情色', Fantasy:'奇幻', Horror:'恐怖',
+  'Mahou Shoujo':'魔法少女', Mecha:'机甲', Music:'音乐', Mystery:'悬疑', Psychological:'心理', Romance:'恋爱',
+  'Sci-Fi':'科幻', 'Slice of Life':'日常', Sports:'运动', Supernatural:'超自然', Thriller:'惊悚',
+};
+const rows = v => Array.isArray(v) ? v : [];
+const bjDate = ms => new Date(ms + 8 * 3600 * 1000);
 
-function rows(v) {
-  return Array.isArray(v) ? v : [];
+// 只认仍在未来的放送时间戳。抓取日、首播星期和浏览器本地时区都不能决定“今天”。
+function upcoming(next, now, today) {
+  const ms = next?.airingAt * 1000;
+  if (!Number.isInteger(next?.airingAt) || !(ms > now)) return null;
+  const date = bjDate(ms);
+  if (!Number.isFinite(date.getTime())) return null;
+  const iso = date.toISOString();
+  const day = iso.slice(0, 10);
+  const weekday = date.getUTCDay() || 7;
+  const time = iso.slice(11, 16);
+  const text = next.episode ? `${time} · 第 ${next.episode} 话` : time;
+  const dateLabel = day.slice(0,4) === today.slice(0,4) ? day.slice(5) : day;
+  const label = day === today ? '今天' : `${dateLabel} ${DAYS[weekday]}`;
+  return { day, weekday, ms, text, airing: `${label} ${text}` };
 }
 
-// 封面只允许 https 链接，避免混合内容与异常协议。
-function coverOf(url) {
+function poster(url, badges = '') {
   const href = safeUrl(url);
-  return href.startsWith('https://') ? href : '';
+  const image = href.startsWith('https://s4.anilist.co/')
+    ? `<img loading="lazy" decoding="async" src="${esc(href)}" alt="" referrerpolicy="no-referrer">` : '';
+  return `<span class="anime-poster"><span class="anime-placeholder" aria-hidden="true">${icon('calendar', 20)}</span>${image}${badges}</span>`;
 }
 
-// 北京时间日历日的星期（1 周一 … 7 周日）。
-function weekdayOf(ymd) {
-  if (!/^\d{4}-\d\d-\d\d$/.test(ymd || '')) return 0;
-  const js = new Date(`${ymd}T00:00:00Z`).getUTCDay();
-  return js === 0 ? 7 : js;
-}
-
-function imageTag(url) {
-  const cover = coverOf(url);
-  return cover
-    ? `<img loading="lazy" decoding="async" src="${esc(cover)}" alt="" referrerpolicy="no-referrer">`
-    : '';
+// 同名作品不跨季猜测译名，要求原名、完整首播日一致且中文周表中只出现一次。
+function chineseTitles(days) {
+  const names = new Map();
+  for (const it of days.flatMap(d => rows(d.items))) {
+    if (!it.name || !it.nameCn || !/^\d{4}-\d\d-\d\d$/.test(it.airDate)) continue;
+    const key = `${it.airDate}/${it.name}`;
+    names.set(key, names.has(key) ? '' : it.nameCn);
+  }
+  return names;
 }
 
 function quarterCard(it) {
   const href = safeUrl(it.siteUrl);
   const score = Number.isFinite(it.score) && it.score > 0 ? (it.score / 10).toFixed(1) : '';
-  const meta = [it.formatLabel, it.episodes ? `${it.episodes} 话` : '', it.statusLabel].filter(Boolean).join(' · ');
-  const tags = [it.studio, ...rows(it.genres).slice(0, 3)].filter(Boolean).join(' · ');
-  const body = `<span class="anime-poster">${imageTag(it.cover)}${it.formatLabel ? `<span class="anime-format">${esc(it.formatLabel)}</span>` : ''}${score ? `<span class="anime-score">★ ${esc(score)}</span>` : ''}</span>
+  const meta = [it.episodes ? `${it.episodes} 话` : '', it.statusLabel].filter(Boolean).join(' · ');
+  const tags = [it.studio, ...it.genreLabels].filter(Boolean).join(' · ');
+  const badges = `${it.formatLabel ? `<span class="anime-format">${esc(it.formatLabel)}</span>` : ''}${score ? `<span class="anime-score">★ ${esc(score)}</span>` : ''}`;
+  const title = it.nameCn || it.title;
+  const sub = it.nameCn ? it.title : it.titleNative;
+  const body = `${poster(it.cover, badges)}
     <span class="anime-info">
-      <b class="anime-title">${esc(it.title)}</b>
-      ${it.titleNative && it.titleNative !== it.title ? `<small class="anime-native">${esc(it.titleNative)}</small>` : ''}
+      <b class="anime-title">${esc(title)}</b>
+      ${sub && sub !== title ? `<small class="anime-native">${esc(sub)}</small>` : ''}
       ${it.airing ? `<span class="anime-air">${icon('clock', 12)}${esc(it.airing)}</span>` : ''}
       ${meta ? `<small class="anime-meta">${esc(meta)}</small>` : ''}
       ${tags ? `<small class="anime-studio">${esc(tags)}</small>` : ''}
@@ -46,13 +66,11 @@ function quarterCard(it) {
 }
 
 function weekItem(it) {
-  const href = safeUrl(it.siteUrl);
-  const inner = `${imageTag(it.cover)}<span><b>${esc(it.title)}</b><small>${esc(it.text || '')}</small></span>`;
-  return `<li>${href ? external(href, inner) : inner}</li>`;
+  const inner = `${poster(it.cover)}<span><b>${esc(it.nameCn || it.title)}</b><small>${esc(it.slot.text)}</small></span>`;
+  return `<li>${external(it.siteUrl, inner)}</li>`;
 }
 
 function bangumiItem(it) {
-  const href = safeUrl(it.url);
   const name = it.nameCn || it.name || '';
   const sub = [
     it.nameCn && it.name && it.name !== it.nameCn ? it.name : '',
@@ -60,132 +78,117 @@ function bangumiItem(it) {
     Number.isFinite(it.doing) ? `${it.doing} 人在看` : '',
   ].filter(Boolean).join(' · ');
   const inner = `<span><b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>`;
-  return `<li>${href ? external(href, inner) : inner}</li>`;
+  return `<li>${external(it.url, inner)}</li>`;
 }
 
-function dayHead(day, todayIdx, count) {
-  const n = Number(day.weekday);
-  const today = n === todayIdx;
-  return `<h3>${esc(DAYS[n] || day.label || '')}${today ? '<small class="anime-today">今天</small>' : ''}<small>${count} 部</small></h3>`;
-}
-
-function weekColumn(day, todayIdx, query) {
-  const items = rows(day.items).filter(it => matches(query, it.title, it.titleNative, it.text));
-  if (!items.length) return '';
-  const today = Number(day.weekday) === todayIdx;
-  return `<div class="anime-day${today ? ' today' : ''}">
-    ${dayHead(day, todayIdx, items.length)}
-    <ul>${items.map(weekItem).join('')}</ul>
-  </div>`;
-}
-
-function bangumiColumn(day, todayIdx, query) {
-  const items = rows(day.items).filter(it => matches(query, it.name, it.nameCn, it.airDate));
-  if (!items.length) return '';
-  const LIMIT = 12;
-  const searching = query.trim().length > 0;
-  const head = searching ? items : items.slice(0, LIMIT);
-  const rest = searching ? [] : items.slice(LIMIT);
-  const today = Number(day.weekday) === todayIdx;
+function dayColumn(label, items, renderItem, today = false, limit = items.length) {
+  const rest = items.slice(limit);
   const more = rest.length
-    ? `<details class="anime-more"><summary>展开其余 ${rest.length} 部</summary><ul>${rest.map(bangumiItem).join('')}</ul></details>`
-    : '';
+    ? `<details class="anime-more"><summary>展开其余 ${rest.length} 部</summary><ul>${rest.map(renderItem).join('')}</ul></details>` : '';
   return `<div class="anime-day${today ? ' today' : ''}">
-    ${dayHead(day, todayIdx, items.length)}
-    <ul>${head.map(bangumiItem).join('')}</ul>${more}
+    <h3>${esc(label)}${today ? '<small class="anime-today">今天</small>' : ''}<small>${items.length} 部</small></h3>
+    <ul>${items.slice(0, limit).map(renderItem).join('')}</ul>${more}
   </div>`;
 }
 
-function dayColumns(days, item, todayIdx, query, activeDay) {
-  const html = days
-    .filter(d => activeDay === 'all' || String(d.weekday) === activeDay)
-    .map(d => item(d, todayIdx, query))
-    .filter(Boolean)
-    .join('');
-  return html || `<p class="note">当前筛选下没有匹配的放送。</p>`;
+function nextDays(items, today) {
+  const dates = new Map();
+  for (const it of items.sort((a,b) => a.slot.ms - b.slot.ms)) {
+    const key = it.slot.day;
+    if (!dates.has(key)) dates.set(key, []);
+    dates.get(key).push(it);
+  }
+  return [...dates].map(([day, list]) =>
+    dayColumn(`${day} ${DAYS[list[0].slot.weekday]}`, list, weekItem, day === today)).join('');
 }
 
-function quarterSection(q, focusKey, query, activeDay, empty) {
-  const all = rows(q.items);
-  const searching = query.trim().length > 0;
-  const items = all.filter(it => {
-    if (activeDay !== 'all' && String(it.weekday) !== activeDay) return false;
-    return matches(query, it.title, it.titleNative, it.titleEn, it.airing, it.studio, it.genres, it.statusLabel, it.formatLabel);
-  });
-  const open = q.key === focusKey || activeDay !== 'all' || searching;
-  const meta = [
-    q.stale ? '本轮沿用旧版' : '',
-    q.error && !all.length ? '本轮抓取失败' : '',
-    (activeDay !== 'all' || searching) && all.length ? `匹配 ${items.length} / ${all.length}` : '',
-  ].filter(Boolean).join(' · ');
-  let content;
-  if (!all.length) content = '<p class="note anime-quarter-note">该季度本轮没有取到数据，下一次更新会重试。</p>';
-  else if (!items.length) content = empty();
-  else content = `<div class="anime-grid">${items.map(quarterCard).join('')}</div>`;
+function quarterSection(q, open, filtered) {
+  const meta = [q.stale ? '沿用旧版' : '', filtered ? `匹配 ${q.items.length} / ${q.total}` : `${q.total} 部`].filter(Boolean).join(' · ');
   return `<details class="anime-quarter panel"${open ? ' open' : ''}>
-    <summary><span class="anime-qtitle">${esc(q.title || q.label || q.key || '')}</span><small>${all.length} 部${meta ? ` · ${esc(meta)}` : ''}</small>${icon('down', 16)}</summary>
-    ${content}
+    <summary><span class="anime-qtitle">${esc(q.title || q.label || q.key || '')}</span><small>${esc(meta)}</small>${icon('down', 16)}</summary>
+    ${q.total ? `<div class="anime-grid">${q.items.map(quarterCard).join('')}</div>` : '<p class="note anime-quarter-note">该季度暂时没有数据，下次更新会重试。</p>'}
   </details>`;
 }
 
-export function renderAnime(data, state, empty) {
+export function renderAnime(data, state, empty, now = Date.now()) {
   data ??= {};
-  const quarters = rows(data.quarters);
-  const weekDays = rows(data.week?.days);
-  const bangumi = data.bangumi && typeof data.bangumi === 'object' ? data.bangumi : { status: 'error', days: [] };
-  const bDays = rows(bangumi.days);
-  const { query = '', filter = 'all' } = state;
-  const activeDay = /^[1-7]$/.test(filter) ? filter : 'all';
-  const todayIdx = weekdayOf(data.today);
-  const searching = query.trim().length > 0;
-  const totalQ = quarters.reduce((n, q) => n + rows(q.items).length, 0);
-  const weekCount = weekDays.reduce((n, d) => n + rows(d.items).length, 0);
-  const bCount = bDays.reduce((n, d) => n + rows(d.items).length, 0);
+  const today = bjDate(now).toISOString().slice(0,10);
+  const bangumi = data.bangumi || {};
+  const days = rows(bangumi.days);
+  const names = chineseTitles(days);
+  const { query = '', filter = 'all', group } = state;
+  const activeDay = /^[1-7]$/.test(filter) ? Number(filter) : 0;
+  const filtered = activeDay || query.trim();
   const updated = stamp(data.updatedAt);
-
-  const degraded = [];
-  if (rows(data.sources).some(s => s.id === 'anilist' && s.status !== 'ok')) degraded.push('AniList 本轮部分季度抓取失败，失败季度沿用上一版或暂缺');
-  if (bangumi.status === 'stale') degraded.push('Bangumi 本轮抓取失败，沿用上一版中文周表');
-
-  const filters = [['all', '全部']].concat(DAYS.slice(1).map((label, i) => [String(i + 1), label]));
   const header = `<h1>新番时间线</h1>
-    <p class="anime-lead">日本新番季度表与每周放送日${updated ? ` · ${esc(updated)} 更新` : ''} · 时间为北京时间。</p>`;
+    <p class="anime-lead">日本新番与放送安排${updated ? ` · ${esc(updated)} 更新` : ''} · 北京时间</p>`;
 
-  if (!totalQ && !weekCount && !bCount) {
+  const catalog = new Map();
+  const quarters = rows(data.quarters).map(q => {
+    const source = rows(q.items);
+    for (const it of source) if (!q.stale || !catalog.has(it.id)) catalog.set(it.id, it);
+    return { ...q, total: source.length, items: source.map(it => prepare(it, it.next)).filter(match) };
+  });
+  function prepare(it, next) {
+    const slot = upcoming(next, now, today);
+    const airing = slot?.airing || (it.start ? `${it.start} 开播` : '');
+    const genreLabels = rows(it.genres).map(g => Object.hasOwn(GENRES,g) ? GENRES[g] : g);
+    return { ...it, nameCn: names.get(`${it.start}/${it.titleNative}`), genreLabels, slot, airing };
+  }
+  function match(it) {
+    return (!activeDay || it.slot?.weekday === activeDay) &&
+      matches(query, it.nameCn, it.title, it.titleNative, it.titleEn, it.airing, it.slot?.day, it.studio,
+        it.genres, it.genreLabels, it.statusLabel, it.formatLabel);
+  }
+  // 兼容旧快照里沿用季度未进入周表的情况，同一作品只展示一次。
+  const schedule = new Map(rows(data.week?.days).flatMap(d => rows(d.items)).map(it => [it.id, prepare(it, it)]));
+  for (const it of catalog.values()) if (it.next) schedule.set(it.id, prepare(it, it.next));
+  const next = [...schedule.values()].filter(it => it.slot && match(it));
+  const bgm = days.filter(d => !activeDay || Number(d.weekday) === activeDay)
+    .map(d => ({ ...d, items: rows(d.items).filter(it => matches(query, it.name, it.nameCn, it.airDate)) }))
+    .filter(d => d.items.length);
+  const total = list => list.reduce((n, d) => n + d.items.length, 0);
+  const qCount = total(quarters);
+  const bCount = total(bgm);
+  const hasQuarters = catalog.size > 0;
+  const hasBgm = days.some(d => rows(d.items).length);
+  if (!hasQuarters && !schedule.size && !hasBgm) {
     return `${header}<div class="panel empty">新番数据暂时不可用<button class="more" data-retry>重新加载</button></div>`;
   }
+  const views = [['quarter','季度番表',qCount], ['next','下一话',next.length], ['bangumi','中文周表',bCount]];
+  const current = views.some(([key]) => group === key) ? group : views.find(([, , count]) => count)?.[0] || 'quarter';
+  const filters = ['全部', ...DAYS.slice(1)].map((label,i) => chip('filter', i || 'all', label, activeDay === i));
+  const degraded = [];
+  if (rows(data.sources).some(s => s.id === 'anilist' && s.status !== 'ok')) degraded.push('AniList 部分季度沿用旧版或暂缺');
+  if (bangumi.status === 'stale') degraded.push('Bangumi 沿用上次中文周表');
+  if (!hasBgm) degraded.push('Bangumi 中文周表暂不可用');
 
-  const quarterHtml = quarters.length
-    ? quarters.map(q => quarterSection(q, data.focusKey, query, activeDay, empty)).join('')
-    : '<div class="panel empty">季度番表暂时不可用<button class="more" data-retry>重新加载</button></div>';
-
-  const weekHtml = weekCount
-    ? `<section class="anime-weekly">
-        <h2>${icon('calendar', 20)}每周放送日<small>AniList · 下一话时间（北京时间）</small></h2>
-        <div class="anime-days">${dayColumns(weekDays, weekColumn, todayIdx, query, activeDay)}</div>
-      </section>`
-    : '';
-
-  const bangumiHtml = `<section class="anime-weekly anime-bangumi">
-      <h2>${icon('calendar', 20)}Bangumi 中文周表<small>番组计划 · ${bangumi.status === 'ok' ? '每日更新' : bangumi.status === 'stale' ? '沿用上一版' : '本轮不可用'}</small></h2>
-      ${bDays.length
-        ? `<div class="anime-days">${dayColumns(bDays, bangumiColumn, todayIdx, query, activeDay)}</div>`
-        : '<p class="note">Bangumi 番组表本轮不可用，下次更新会重试；上面的季度番表与下一话放送时间不受影响。</p>'}
+  let content;
+  if (current === 'quarter') {
+    const focus = quarters.find(q => q.key === data.focusKey && q.total) || quarters.find(q => q.total);
+    content = filtered && !qCount ? empty() : quarters.filter(q => !filtered || q.items.length)
+      .map(q => quarterSection(q, filtered || q === focus, filtered)).join('');
+    if (!hasQuarters) content = '<p class="note">季度番表暂不可用。</p>';
+  } else {
+    const isNext = current === 'next';
+    const columns = isNext ? nextDays(next, today) : bgm.map(d =>
+      dayColumn(DAYS[d.weekday], d.items, bangumiItem, false, query.trim() ? d.items.length : 12)).join('');
+    const heading = isNext ? '下一话放送' : 'Bangumi 中文周表';
+    const info = isNext ? 'AniList · 按北京时间排序，仅显示尚未播出的下一话' : '按番组计划原站星期展示，实际播出日可能不同';
+    const missing = isNext ? '暂无已公布的后续放送时刻。' : '中文周表暂不可用。';
+    content = `<section class="anime-weekly${isNext ? '' : ' anime-bangumi'}">
+      <h2>${icon('calendar', 20)}${heading}<small>${info}</small></h2>
+      ${columns ? `<div class="anime-days">${columns}</div>` : filtered && (isNext || hasBgm) ? empty() : `<p class="note">${missing}</p>`}
     </section>`;
-
-  const sources = rows(data.sources).map(s => {
-    const label = esc(s.name || s.id || '来源');
-    return safeUrl(s.home) ? external(s.home, label, 'anime-src') : label;
-  }).join(' · ');
-
+  }
+  const sources = rows(data.sources).map(s => external(s.home, esc(s.name || s.id || '来源'), 'anime-src')).join(' · ');
   return `${header}
     ${degraded.length ? `<p class="note anime-warn">${esc(degraded.join(' · '))}</p>` : ''}
-    <nav class="chips game-filters" aria-label="按放送日筛选" role="group">
-      ${filters.map(([key, label]) => chip('filter', key, label, activeDay === key)).join('')}
+    <nav class="chips anime-views" aria-label="选择番表" role="group">
+      ${views.map(([key,label,count]) => chip('group', key, `${label} ${count}`, current === key)).join('')}
     </nav>
-    <p class="anime-stats">季度番表 ${totalQ} 部（上一季 / 本季 / 下一季）· 下一话放送 ${weekCount} 部 · Bangumi 中文周表 ${bCount} 部${searching && activeDay === 'all' ? '' : ''}</p>
-    ${quarterHtml}
-    ${weekHtml}
-    ${bangumiHtml}
-    <p class="anime-sources">数据来源：${sources || 'AniList · Bangumi 番组计划'}${data.note ? `<br>${esc(data.note)}` : ''}</p>`;
+    <nav class="chips anime-filters" aria-label="按放送日筛选" role="group">${filters.join('')}</nav>
+    ${current === 'quarter' ? '<p class="anime-stats">AniList 每季热度前 50 部 · 选择星期仅显示已公布下一话时刻的作品</p>' : ''}
+    ${content}
+    <p class="anime-sources">数据来源：${sources || 'AniList · Bangumi 番组计划'}<br>部分中文译名来自 Bangumi，具体放送安排以官方公告为准。</p>`;
 }

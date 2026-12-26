@@ -1,104 +1,156 @@
-// AI 福利：社区整理的平台赠送/免费额度（带时效），以及海外免费 API 的可用性探测。
-// 只做索引，活动规则与额度随时变化，以官方页面为准。
-import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=25';
+// 社区福利表与免费 API 探测。站点同步日期、社区核实日期和活动截止日期各自独立。
+import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=26';
 
-const STATUS = { ending:'即将到期', active:'有效', expired:'已结束', unverified:'以官方为准' };
-const GLOBAL = { ok:'可用', partial:'部分可用', unverified:'待核实', down:'离线' };
-const FILTERS = [
-  ['all','平台福利'],
-  ['ending','即将到期'],
-  ['active','有效/长期'],
-  ['unverified','以官方为准'],
-  ['expired','已结束'],
-  ['student','学生福利'],
-  ['global','海外免费 API'],
-];
+const STATUS = { ending:'即将到期', active:'常规福利', unverified:'待核实', expired:'已结束' };
+const PROBES = { ok:'全部通过', partial:'部分通过', down:'未通过', unknown:'暂无探测' };
+const DAY = 86400000;
+const rowsOf = items => Array.isArray(items) ? items.filter(it => it?.name) : [];
+const dateOnly = value => /^\d{4}-\d\d-\d\d$/.test(value) && Number.isFinite(Date.parse(value))
+  && new Date(value).toISOString().slice(0, 10) === value && value >= '2020-01-01';
 
-function linkName(name, url, cls='perk-name') {
-  const href = safeUrl(url);
-  const label = `${esc(name)}${href ? icon('arrow',13) : ''}`;
-  return href ? external(href, label, cls) : `<span class="${cls}">${label}</span>`;
+function offer(item, today) {
+  // 从离线缓存或上次成功的抓取恢复时，重新计算北京日期，截止当天仍计入。
+  let status = Object.hasOwn(STATUS, item.status) ? item.status : 'unverified';
+  let days = null;
+  if (dateOnly(item.expiresAt)) {
+    days = (Date.parse(item.expiresAt) - today) / DAY;
+    status = days < 0 ? 'expired' : days <= 7 ? 'ending' : 'active';
+  } else if (item.expiresAt || status === 'ending') status = 'unverified';
+  const grant = /开源项目/.test(item.student) && !/学生|高校|校园|教育|学术|研究生|Educate/i.test(item.student);
+  const education = item.hasStudent === true && !grant && status !== 'expired';
+  // 兼容 v25 数据中的 Markdown 表头和推广备注。
+  const note = String(item.note || '').replace(/(?:^|；)字段：详情/g, '').replace(/(?:^|；)邀请注册入口：[^；]*/g, '');
+  const referral = String(item.referral || "")
+    .replace(/[。；]?\s*保留\s*issue\s*#\d+.*$/i, "")
+    .replace(/；领取时可填写投稿人邀请码.*$/, "")
+    .replace(/邀请码[：:\s]+[a-z0-9_-]{4,}/gi, "邀请码");
+  return { ...item, status, days, grant, education, note, referral };
+}
+
+const count = n => Number.isSafeInteger(n) && n >= 0 ? n : null;
+function directory(item) {
+  const ok = count(item.probe?.ok), failing = count(item.probe?.failing);
+  const models = count(item.freeModels);
+  const untested = count(item.probe?.untested) ?? (models !== null && ok !== null && failing !== null
+    ? Math.max(0, models - ok - failing) : null);
+  // 上游的 degraded 也可能表示所有已测模型都失败，不能直接译作“部分可用”。
+  let status = 'unknown';
+  if (ok > 0) status = failing === 0 && untested === 0 && (models === null || ok === models) ? 'ok' : 'partial';
+  else if (ok === 0 && failing > 0) status = 'down';
+  const samples = Array.isArray(item.models) ? item.models.filter(m => m && !/^\s*\+/.test(m)) : [];
+  return { ...item, status, ok, failing, untested, freeModels:models, models:samples };
+}
+
+function heading(item, badge) {
+  const raw = safeUrl(item.url);
+  let href = '', host = '';
+  if (raw) {
+    const url = new URL(raw);
+    if (url.protocol === 'https:') {
+      host = url.hostname;
+      // v25 曾为所有入口补斜杠，部分 .html 路径无法打开。
+      url.pathname = url.pathname.replace(/(\.html?)\/$/i, '$1');
+      href = url.href;
+    }
+  }
+  const name = href ? external(href, esc(item.name) + icon('arrow',13), 'perk-name')
+    : `<span class="perk-name">${esc(item.name)}</span>`;
+  const region = [item.flag, item.country].filter(Boolean).join(' ');
+  return `<header>${name}<span class="perk-badge ${item.status}">${esc(badge)}</span></header>
+    <small class="perk-region">${esc([host || '暂无安全入口', region].filter(Boolean).join(' · '))}</small>`;
 }
 
 function domesticCard(item) {
-  const status = STATUS[item.status] ? item.status : 'unverified';
+  const { status, days } = item;
+  const badge = status === 'ending' ? (days === 0 ? '今天截止' : `${days} 天后截止`) : STATUS[status];
   const facts = [
-    ['有效期', item.validity],
+    ['有效期', item.validity || item.expiresAt],
     ['前置条件', item.requirement],
     ['邀请奖励', item.referral],
-    ['学生福利', item.student],
+    [item.grant ? '项目资助' : '学生福利', item.student],
   ].filter(([, value]) => value);
   return `<article class="panel perk-card ${status}">
-    <header>${linkName(item.name, item.url)}<span class="perk-badge ${status}">${esc(STATUS[status])}</span></header>
+    ${heading(item, badge)}
     ${item.benefit ? `<p class="perk-benefit">${esc(item.benefit)}</p>` : ''}
     ${facts.length ? `<dl class="perk-facts">${facts.map(([term, value]) =>
-      `<div><dt>${esc(term)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}
-    ${item.note ? `<details class="perk-note"><summary>备注</summary><p>${esc(item.note)}</p></details>` : ''}
-    <footer>${item.verifiedAt ? `社区核实于 ${esc(item.verifiedAt)} · ` : ''}以官方页面为准${item.stale ? ' · 本轮沿用旧版' : ''}</footer>
+      `<div><dt>${term}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}
+    ${item.note ? `<details class="perk-note"><summary>社区备注</summary><p>${esc(item.note)}</p></details>` : ''}
+    <footer>${dateOnly(item.verifiedAt) ? `社区核实于 ${esc(item.verifiedAt)}` : '社区收录 · 未注明核实日期'}${item.stale ? ' · 沿用旧版' : ''}</footer>
   </article>`;
 }
 
 function globalCard(item) {
-  const status = GLOBAL[item.status] ? item.status : 'unverified';
-  const region = [item.flag, item.country].filter(Boolean).join(' ').trim();
-  const probe = item.probe && Number.isFinite(item.probe.ok)
-    ? ` · 探测 正常 ${item.probe.ok} / 失败 ${item.probe.failing ?? 0}`
-    : '';
-  const models = Array.isArray(item.models) ? item.models.filter(Boolean) : [];
+  const { ok, failing, untested, freeModels, status } = item;
+  const metrics = [['通过', ok], ['失败', failing], ['未测', untested]];
+  const sources = Array.isArray(item.sources) ? item.sources : [];
+  const stale = Array.isArray(item.staleSources) ? item.staleSources : [];
+  const sourceNames = ['freellm','mnfst'].filter(key => sources.includes(key))
+    .map(key => (key === 'freellm' ? 'freellm.net 探测' : 'mnfst 目录') + (stale.includes(key) ? '（旧版）' : ''));
   return `<article class="panel perk-card global ${status}">
-    <header>${linkName(item.name, item.url)}<span class="perk-badge ${status}">${esc(GLOBAL[status])}</span></header>
-    ${region ? `<small class="perk-region">${esc(region)}</small>` : ''}
+    ${heading(item, PROBES[status])}
     ${item.sum ? `<p class="perk-benefit">${esc(item.sum)}</p>` : ''}
-    <p class="perk-line">${Number.isFinite(item.freeModels) ? `免费模型 <b>${esc(item.freeModels)}</b> 个` : '免费模型数未注明'}${esc(probe)}</p>
-    ${models.length ? `<div class="perk-models">${models.map(name => `<span>${esc(name)}</span>`).join('')}</div>` : ''}
-    <footer>${item.sources?.includes('freellm') ? 'freellm.net 自动探测' : '社区目录收录'}${item.stale ? ' · 本轮沿用旧版' : ''} · 状态随时变化</footer>
+    <p class="perk-line">${freeModels !== null ? `收录免费模型 <b>${freeModels}</b> 个` : '免费模型数未注明'}
+      ${count(item.maxContext) ? ` · 上下文上限 ${item.maxContext.toLocaleString('zh-CN')} tokens` : ''}</p>
+    ${metrics.some(([, n]) => n !== null) ? `<div class="perk-metrics">${metrics.map(([label,n]) =>
+      `<span>${label} <b>${n ?? '—'}</b></span>`).join('')}</div>` : ''}
+    ${item.models.length ? `<div class="perk-models"><span>目录示例</span>${item.models.map(name => `<span>${esc(name)}</span>`).join('')}</div>` : ''}
+    ${item.detail && item.detail !== item.sum ? `<details class="perk-note"><summary>目录补充</summary><p>${esc(item.detail)}</p></details>` : ''}
+    <footer>${sourceNames.join(' · ') || '社区收录'}${item.stale && !stale.length ? ' · 沿用旧版' : ''}</footer>
   </article>`;
 }
 
-export function renderPerks(data, state, empty) {
-  data ??= {};
-  const domestic = Array.isArray(data.domestic) ? data.domestic : [];
-  const global = Array.isArray(data.global) ? data.global : [];
+export function renderPerks(data, state, empty, now = Date.now()) {
   const { query = '', filter = 'all' } = state;
-  const active = FILTERS.some(([key]) => key === filter) ? filter : 'all';
-  const count = status => domestic.filter(it => it.status === status).length;
-
-  let list;
-  if (active === 'global') {
-    const rows = global.filter(g => matches(query, g.name, g.sum, g.detail, g.country, g.models, g.statusRaw,
-      g.status === 'ok' ? '可用' : g.status === 'partial' ? '部分可用' : g.status === 'down' ? '离线' : '待核实'));
-    list = rows.length ? `<div class="perk-grid">${rows.map(globalCard).join('')}</div>` : '';
-  } else {
-    const rows = domestic.filter(it => {
-      if (!matches(query, it.name, it.benefit, it.validity, it.requirement, it.referral, it.student, it.note)) return false;
-      if (active === 'all') return true;
-      if (active === 'student') return it.hasStudent === true;
-      return it.status === active;
-    });
-    list = rows.length ? `<div class="perk-grid">${rows.map(domesticCard).join('')}</div>` : '';
+  const today = Math.floor((Number(now) + 8 * 3600000) / DAY) * DAY;
+  const offers = rowsOf(data?.domestic), providers = rowsOf(data?.global);
+  const domestic = offers.map(it => offer(it, today)).filter(it => matches(query, it.name,
+    it.benefit, it.validity, it.requirement, it.referral, it.student, it.note, it.expiresAt,
+    STATUS[it.status], it.education ? '学生福利' : ''));
+  const global = providers.map(directory).filter(it => matches(query, it.name, it.sum, it.detail,
+    it.country, it.models, it.statusRaw, PROBES[it.status], it.maxContext));
+  const isGlobal = filter === 'global' || Object.hasOwn(PROBES, filter);
+  const labels = isGlobal ? PROBES : { ...STATUS, student:'学生福利' };
+  const base = isGlobal ? 'global' : 'all';
+  const active = Object.hasOwn(labels, filter) ? filter : base;
+  const catalog = isGlobal ? global : domestic;
+  const select = key => key === base ? catalog : catalog.filter(it => key === 'student' ? it.education : it.status === key);
+  const list = select(active);
+  if (!isGlobal) {
+    const order = Object.keys(STATUS);
+    list.sort((a,b) => order.indexOf(a.status) - order.indexOf(b.status)
+      || (a.status === 'ending' ? a.days - b.days : 0));
   }
-
-  const degraded = (Array.isArray(data.sources) ? data.sources : [])
-    .filter(source => source.status !== 'ok')
-    .map(source => `${source.name}：${source.status === 'stale' ? '本轮抓取失败，沿用旧版' : '本轮抓取失败'}`);
-  const updated = stamp(data.updatedAt);
-  const sources = (Array.isArray(data.sources) ? data.sources : []).map(source => {
-    const label = esc(source.name);
-    return safeUrl(source.home) ? external(source.home, label, 'perk-src') : label;
+  const sources = rowsOf(data?.sources);
+  const degraded = sources.filter(s => s.status !== 'ok')
+    .map(s => `${s.name}${s.status === 'stale' ? ' 本轮未更新，沿用旧版' : ' 本轮抓取失败'}`);
+  const credits = sources.map(s => {
+    const label = esc(s.name) + (s.updatedAt ? ' · ' + esc(s.updatedAt) : '');
+    return safeUrl(s.home) ? external(s.home, label, 'perk-src') : label;
   });
-  const total = domestic.length + global.length;
-  const shown = active === 'global' ? global.length : domestic.length;
-  const emptyState = total
-    ? empty()
-    : '<div class="panel empty">福利数据暂时不可用<button class="more" data-retry>重新加载</button></div>';
+  const updated = stamp(data?.updatedAt);
+  const probeDate = sources.find(s => s.id === 'freellm')?.updatedAt;
+  const other = isGlobal ? domestic : global;
+  let result;
+  if (list.length) result = `<div class="perk-grid">${list.map(isGlobal ? globalCard : domesticCard).join('')}</div>`;
+  else if (!offers.length && !providers.length) result = '<div class="panel empty">福利数据暂时不可用<button class="more" data-retry>重新加载</button></div>';
+  else if (query && !catalog.length && other.length) result = `<div class="panel empty">当前目录没有匹配项
+    <button class="more" data-filter="${isGlobal ? 'all' : 'global'}">查看${isGlobal ? '平台福利' : '免费 API'}中的 ${other.length} 条结果</button></div>`;
+  else result = empty();
 
   return `<h1>AI 福利</h1>
-    <p class="perk-lead">免费额度、模型赠送与限时活动${updated ? ` · ${esc(updated)} 更新` : ''}。活动与额度随时会变，本页只做索引，参与前请打开官方页面核对。</p>
+    <p class="perk-lead">社区收录的免费额度与限时活动${updated ? ` · 本站 ${esc(updated)} 同步` : ''}。使用前请核对官方条款，超出额度可能收费。</p>
     ${degraded.length ? `<p class="note perk-warn">${esc(degraded.join(' · '))}</p>` : ''}
-    <nav class="chips game-filters" aria-label="福利筛选" role="group">
-      ${FILTERS.map(([key, label]) => chip('filter', key, label, active === key)).join('')}
+    <nav class="perk-catalogs" aria-label="福利目录">
+      ${[['all','平台福利',domestic.length],['global','免费 API',global.length]].map(([key,label,n]) =>
+        `<button data-filter="${key}" aria-pressed="${base === key}">${label}<b>${n}</b></button>`).join('')}
     </nav>
-    <p class="perk-stats">共 ${total} 条（当前分类 ${shown}）· 平台福利 ${domestic.length} 个：即将到期 ${count('ending')}、有效/长期 ${count('active')}、以官方为准 ${count('unverified')}、已结束 ${count('expired')}、学生福利 ${domestic.filter(it => it.hasStudent).length} · 海外免费 API ${global.length} 家</p>
-    ${list || emptyState}
-    <p class="perk-sources">数据来源：${sources.join(' · ') || '社区公开目录'}。海外 API 的“可用/部分可用”是社区自动探测结果，不代表你的账号一定可用。</p>`;
+    <nav class="chips perk-filters" aria-label="福利筛选" role="group">
+      ${chip('filter',base,'全部',active === base)}
+      ${Object.entries(labels).map(([key,label]) => chip('filter',key,`${label} ${select(key).length}`,active === key)).join('')}
+    </nav>
+    <p class="perk-stats"><strong role="status">显示 ${list.length} / ${isGlobal ? providers.length : offers.length} 条</strong> · ${isGlobal
+      ? `${probeDate ? esc(probeDate) + ' ' : ''}社区探测仅供参考，模型示例来自独立目录。请勿向第三方提供密钥。`
+      : '截止日期按北京时间计算，实际领取条件以平台为准。'}</p>
+    ${result}
+    <p class="perk-sources">来源 · ${credits.join(' ｜ ') || '社区公开目录'}</p>`;
 }

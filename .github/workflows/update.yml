@@ -54,13 +54,6 @@ jobs:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
           FORCE_NIGHTLY: ${{ github.event.inputs.nightly }}
           RETRO_DAILY: ${{ github.event.inputs.retro }}
-      - name: 学习板块每周补充
-        run: node learn-update.mjs
-        env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
-          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
-          AI_MODEL: ${{ secrets.AI_MODEL }}
       - name: AI 福利数据（免费额度与活动）
         run: node perks.mjs
         env:

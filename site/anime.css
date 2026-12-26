@@ -1,0 +1,31 @@
+/* 新番页的视图切换与放送日筛选沿用主站按钮和配色。 */
+.anime-views, .anime-filters {display:grid;gap:6px;margin:0 0 12px}
+.anime-views {grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;background:var(--inset);border-radius:14px}
+.anime-filters {grid-template-columns:repeat(8,minmax(0,1fr))}
+.anime-views .chip,.anime-filters .chip {min-width:0;min-height:40px;white-space:normal;padding:6px 3px}
+.anime-views .chip:not([aria-pressed=true]) {background:transparent;border-color:transparent}
+.anime-views .chip:hover {border-color:var(--blue)}
+.anime-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.anime-card,.anime-day li small,.anime-desc,.anime-air {overflow-wrap:anywhere}
+.anime-poster .anime-placeholder {display:grid;place-items:center;position:absolute;inset:0;color:var(--soft)}
+.anime-poster img {position:relative;opacity:0}
+.anime-poster img.ready {opacity:1}
+.anime-days {grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.anime-day h3 {flex-wrap:wrap}
+.anime-day h3 small:last-child {margin-left:auto}
+.anime-day li a,.anime-day li>span {display:flex;align-items:center;gap:8px;min-height:44px}
+.anime-day li .anime-poster {width:34px;height:48px;border-radius:6px}
+.anime-day li .anime-poster img {background:transparent}
+.anime-day li b {font-size:.86rem}
+.anime-day li small,.anime-more>summary {font-size:.78rem}
+.anime-more>summary {padding:8px 0}
+.anime-weekly:not(.anime-bangumi) .anime-day li small {color:var(--blue);font-variant-numeric:tabular-nums}
+@media (max-width:640px) {
+  .anime-filters {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .anime-views {gap:2px}
+  .anime-views .chip {font-size:.81rem;height:100%}
+  .anime-grid,.anime-days {grid-template-columns:minmax(0,1fr)}
+  .anime-card {padding:10px;gap:10px}
+  .anime-day {padding:12px}
+  .anime-day li b {-webkit-line-clamp:3}
+}

@@ -21,6 +21,7 @@ import { dirname, join } from "node:path";
 import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { updateLearn } from "./learn-update.mjs";
 import { createGenerator } from "./generation.mjs";
 import { buildDataIndex, archiveLine, resolveCitations } from "./citations.mjs";
 import { ruleBrief, canUseRules } from "./rule-brief.mjs";
@@ -1492,7 +1493,7 @@ async function main() {
   };
 
   const snapshots = {
-    "news.json": {updatedAt, categories}, "hot.json": {updatedAt, platforms},
+    "news.json": {updatedAt, categories, perSubMax:OPTIONS.perSubMax}, "hot.json": {updatedAt, platforms},
     "weather.json": weather, "meta.json": meta,
   };
   await updateBrief("digest.json",today,categories,platforms);
@@ -1741,6 +1742,11 @@ async function main() {
   }
   writeFileSync(join(DATA_DIR, "steam.json"), JSON.stringify(steam, null, 2));
 
+  // 课程增量放在主内容之后。只用剩余额度，失败也计入 meta.ai。
+  if (generator.enabled && generator.stats.calls < generator.stats.limit) {
+    try { await updateLearn({file:join(DATA_DIR,"learn.json"), generator}); }
+    catch (e) { warn("本轮通识补充未完成: " + safeError(e)); }
+  }
   if (generator.stats.blocked || generator.stats.failed) {
     warn("本轮模型请求 " + generator.stats.calls + " 次，失败 " + generator.stats.failed + " 次，因限额拦截 " + generator.stats.blocked + " 次");
   }

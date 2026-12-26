@@ -1,17 +1,18 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=25';
-import { initModelLab, renderModelLab } from './model-lab.js?v=25';
-import { icon, esc, prefs } from './ui.js?v=25';
-import { createLoader, readJson } from './data.js?v=25';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=25';
-import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=25';
-import { renderDiscover } from './discover.js?v=25';
-import { renderSteam } from './steam.js?v=25';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=25';
-import { initStudio } from './appearance.js?v=25';
-import { initAssistant } from './assistant.js?v=25';
-import { renderLearn, initLearn } from './learn.js?v=25';
-import { renderPerks } from './perks.js?v=25';
-import { renderAnime } from './anime.js?v=25';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=26';
+import { initModelLab, renderModelLab } from './model-lab.js?v=26';
+import { icon, esc, prefs } from './ui.js?v=26';
+import { createLoader, readJson } from './data.js?v=26';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=26';
+import { renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=26';
+import { renderDiscover } from './discover.js?v=26';
+import { renderSteam } from './steam.js?v=26';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=26';
+import { initStudio } from './appearance.js?v=26';
+import { initAssistant } from './assistant.js?v=26';
+import { renderLearn, initLearn } from './learn.js?v=26';
+import { renderPerks } from './perks.js?v=26';
+import { initDirectory } from './directory.js?v=26';
+import { renderAnime } from './anime.js?v=26';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
@@ -45,13 +46,15 @@ function empty(message='') {
   return `<div class="panel empty">${esc(message|| (state.query?`没有找到与「${state.query}」相关的内容`:'没有符合条件的内容'))}
     <button class="more" data-reset>清除筛选</button></div>`;
 }
+const modelViews={airank:'原始榜单',models:'模型实验室'};
+const directory=initDirectory({sections,boards,research,personal,tools,modelViews,state});
+
 function navigation() {
   const v=state.view;
   const section=Object.hasOwn(research,v)?'pulse':Object.hasOwn(personal,v)?'desk':
     ['models','airank'].includes(v)?'airank':Object.hasOwn(boards,v)?'daily':Object.hasOwn(tools,v)?'github':v;
-  $('#nav').innerHTML=sections.map(([id,label])=>
-    `<a href="#${id}" ${id===section?'aria-current="page"':''}>${label}</a>`).join('');
-  const group=({daily:boards,github:tools,airank:{airank:'原始榜单',models:'模型实验室'},pulse:research,desk:personal})[section];
+  directory.setActive(section);
+  const group=({daily:boards,github:tools,airank:modelViews,pulse:research,desk:personal})[section];
   return group?`<nav class="subnav" aria-label="子板块">${Object.entries(group).map(([key,label])=>
     `<a href="#${key}" ${key===state.view?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`:'';
 }
@@ -224,7 +227,7 @@ function route() {
   state.platform=page==='hot'?param:'';
   reset();
   if(page==='news'&&param&&param.length<=600){
-    try{state.newsSource=decodeURIComponent(param).trim().slice(0,100)}catch{/* 无效来源链接回到全部 */}
+    try{state.newsSource=decodeURIComponent(param).trim().slice(0,100).replace(/^X · AI 官方与大佬$/,'X · AI 机构与人物')}catch{/* 无效来源链接回到全部 */}
   }
   search.placeholder=({learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',perks:'搜索平台、额度或活动',anime:'搜索番名、类型或制作公司'})[state.view] || '搜索当前板块';
   closeSearch();
@@ -248,7 +251,7 @@ function storeList(key) {
 }
 // 封面成功载入后再盖住占位图，断网或加载失败时保留卡片尺寸。
 main.addEventListener('load',e=>{
-  if (e.target.matches('.deal-cover img')) e.target.classList.add('ready');
+  if (e.target.matches('.deal-cover img, .anime-poster img')) e.target.classList.add('ready');
 },true);
 main.addEventListener('change',e=>{
   if (e.target.matches('[data-news-source]')) {

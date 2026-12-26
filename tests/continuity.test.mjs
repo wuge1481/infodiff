@@ -14,7 +14,7 @@ function drill(t, mode, expose = false) {
   const dir = mkdtempSync(join(tmpdir(), 'infodiff-drill-'));
   t.after(() => rmSync(dir, {recursive:true, force:true}));
   mkdirSync(join(dir,'site/data'), {recursive:true});
-  for (const file of ['fetch.mjs','citations.mjs','generation.mjs','rule-brief.mjs','config.mjs','archive.mjs','translation.mjs','steam.mjs','livebench.mjs','public-safety.mjs',
+  for (const file of ['fetch.mjs','citations.mjs','generation.mjs','learn-update.mjs','rule-brief.mjs','config.mjs','archive.mjs','translation.mjs','steam.mjs','livebench.mjs','public-safety.mjs',
     'model-rank.mjs','lab-rank.mjs','media-rank.mjs','bench-rank.mjs',
     'rss.mjs','cn-rank.mjs','community-rank.mjs','hot-sources.mjs',
     'site/data/news.json','site/data/hot.json','site/data/weather.json']) {
@@ -25,6 +25,8 @@ function drill(t, mode, expose = false) {
   const rankings = {date:'2020-01-01',epoch:{items:[{name:'旧模型'}]}};
   writeFileSync(join(dir,'site/data/airank.json'), JSON.stringify(rankings));
   writeFileSync(join(dir,'site/data/steam.json'), JSON.stringify({myGames:{games:[{name:'昨日游戏'}]}}));
+  const course={updatedAt:'2000-01-01',areas:[{id:'web'}],concepts:[],quiz:[]};
+  writeFileSync(join(dir,'site/data/learn.json'),JSON.stringify(course));
   const env = {DRILL:mode, STEAM_ID:'mock-account', STEAM_API_KEY:'simulated-credential'};
   if (mode === 'success') env.PUBLISH_STEAM_LIBRARY = 'true';
   if (expose) writeFileSync(join(dir,'site/mock.js'), JSON.stringify(env.STEAM_API_KEY));
@@ -48,6 +50,11 @@ function drill(t, mode, expose = false) {
   const calls = read('model-calls.json');
   if (mode === 'no-key' || mode === 'rules') assert.deepEqual(calls,[]);
   else assert.deepEqual([...new Set(calls)],['https://api.deepseek.com/chat/completions']);
+  const {calls:used,limit}=read('site/data/meta.json').ai;
+  assert.equal(calls.length,used,'每周通识补充也计入本轮模型开销');
+  assert.ok(used<=limit);
+  if (mode==='success') assert.match(result.stdout,/learn-update: 本轮没有通过校验/);
+  assert.deepEqual(read('site/data/learn.json'),course);
   assert.ok(read('site/data/meta.json').newsCount > 0, '信源中断后应保留已有新闻');
   assert.ok(read('site/data/hot.json').platforms.some(p=>p.stale && p.items.length));
   const digest = read('site/data/digest.json');

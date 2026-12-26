@@ -42,8 +42,17 @@ function shiftSeason(season, year, n) {
   return [SEASON_ORDER[idx - y * 4], y];
 }
 function dateText(o) {
-  if (!o || !o.year) return '';
-  return `${o.year}-${pad(o.month || 1)}-${pad(o.day || 1)}`;
+  // AniList 的 FuzzyDate 可能只精确到年或月，不能擅自补到元旦或月初。
+  if (!Number.isInteger(o?.year) || o.year < 1000 || o.year > 9999) return '';
+  if (!Number.isInteger(o.month) || o.month < 1 || o.month > 12) return String(o.year);
+  const month = `${o.year}-${pad(o.month)}`;
+  const lastDay = new Date(Date.UTC(o.year, o.month, 0)).getUTCDate();
+  return Number.isInteger(o.day) && o.day > 0 && o.day <= lastDay ? `${month}-${pad(o.day)}` : month;
+}
+function isUpcoming(ep) {
+  return Number.isInteger(ep?.airingAt) && ep.airingAt * 1000 > Date.now()
+    && (ep.airingAt + 8 * 3600) * 1000 < Date.UTC(10000, 0, 1)
+    && Number.isInteger(ep.episode) && ep.episode > 0;
 }
 const bjTime = sec => {
   const s = new Date((sec + 8 * 3600) * 1000).toISOString();
@@ -80,7 +89,9 @@ async function fetchSeason(season, year) {
       if (j.errors?.length) throw new Error(j.errors[0]?.message || 'GraphQL error');
       const media = j.data?.Page?.media;
       if (!Array.isArray(media)) throw new Error('响应缺少 media');
-      return media;
+      const items = media.filter(m => Number.isInteger(m?.id) && m.id > 0).map(mapMedia).filter(it => it.title.trim());
+      if (!items.length) throw new Error('季度没有有效条目');
+      return items;
     } catch (e) {
       lastError = e;
       if (attempt < 2) await sleep(2000 * (attempt + 1));
@@ -90,14 +101,14 @@ async function fetchSeason(season, year) {
 }
 
 function mapMedia(m) {
-  const next = m.nextAiringEpisode && Number.isFinite(m.nextAiringEpisode.airingAt) ? m.nextAiringEpisode : null;
+  const next = isUpcoming(m.nextAiringEpisode) ? m.nextAiringEpisode : null;
   const start = dateText(m.startDate);
   const end = dateText(m.endDate);
-  const weekday = next ? bjWeekdayOfEpoch(next.airingAt) : (start ? weekdayOf(start) : null);
+  const weekday = next ? bjWeekdayOfEpoch(next.airingAt) : null;
   const title = m.title?.userPreferred || m.title?.native || m.title?.romaji || m.title?.english || '';
   let airing = '';
   if (next) airing = `${DAYS[weekday]} · ${bjTime(next.airingAt)} · 第 ${next.episode} 话`;
-  else if (start) airing = `${DAYS[weekday]} · ${start} 开播`;
+  else if (start) airing = `${start} 开播`;
   const item = {
     id: m.id,
     idMal: m.idMal ?? null,
@@ -140,7 +151,7 @@ async function fetchBangumi() {
   const days = arr.map(day => ({
     weekday: Number(day.weekday?.id) || 0,
     items: (day.items || [])
-      .filter(it => it.type == null || it.type === 2)
+      .filter(it => Number.isInteger(it?.id) && it.id > 0 && (it.name_cn || it.name) && (it.type == null || it.type === 2))
       .map(it => ({
         id: it.id,
         name: it.name || '',
@@ -154,7 +165,7 @@ async function fetchBangumi() {
       }))
       .sort((a, b) => (b.doing ?? 0) - (a.doing ?? 0)),
   })).filter(d => d.weekday >= 1 && d.weekday <= 7).sort((a, b) => a.weekday - b.weekday);
-  if (!days.length) throw new Error('返回空日历');
+  if (!days.some(d => d.items.length)) throw new Error('返回空日历');
   return days;
 }
 
@@ -168,13 +179,11 @@ const focusKey = focusIsNext ? `${nextYear}-${nextSeason}` : `${curYear}-${curSe
 const plan = [[prevSeason, prevYear], [curSeason, curYear], [nextSeason, nextYear]];
 
 const quarters = [];
-const weekMap = new Map();
 let anilistOk = 0;
 for (const [season, year] of plan) {
   const key = `${year}-${season}`;
   try {
-    const media = await fetchSeason(season, year);
-    const items = media.map(mapMedia);
+    const items = await fetchSeason(season, year);
     quarters.push({
       key, season, year,
       label: `${year}年${SEASON_MONTH[season]}月 · ${SEASON_CN[season]}`,
@@ -182,16 +191,18 @@ for (const [season, year] of plan) {
       items,
     });
     anilistOk++;
-    for (const it of items) if (it.next && !weekMap.has(it.id)) weekMap.set(it.id, it);
     log(`${year} ${SEASON_CN[season]}（${season}）: ${items.length} 部`);
     await sleep(900);
   } catch (e) {
     const old = prev?.quarters?.find(q => q.key === key);
-    if (old) {
-      quarters.push({ ...old, stale: true });
+    if (Array.isArray(old?.items) && old.items.length) {
+      const items = old.items.map(({ next, ...it }) => isUpcoming(next)
+        ? { ...it, next }
+        : { ...it, weekday: null, airing: it.start ? `${it.start} 开播` : '' });
+      quarters.push({ ...old, items, stale: true });
       log(`${year} ${SEASON_CN[season]} 失败，沿用旧版：${String(e.message || e)}`);
     } else {
-      quarters.push({ key, season, year, label: `${year}年${SEASON_MONTH[season]}月 · ${SEASON_CN[season]}`, title: `${year}年${SEASON_MONTH[season]}月新番`, items: [], error: String(e.message || e) });
+      quarters.push({ key, season, year, label: `${year}年${SEASON_MONTH[season]}月 · ${SEASON_CN[season]}`, title: `${year}年${SEASON_MONTH[season]}月新番`, items: [], error: '季度暂不可用' });
       log(`${year} ${SEASON_CN[season]} 失败：${String(e.message || e)}`);
     }
   }
@@ -199,12 +210,17 @@ for (const [season, year] of plan) {
 
 // —— 下一话放送时刻（北京时间，按周几分组） ——
 const weekDays = Array.from({ length: 7 }, (_, i) => ({ weekday: i + 1, label: DAYS[i + 1], items: [] }));
+// 回退季度中仍有效的下一话也应出现在时间线。跨季度重复时优先使用本轮数据。
+const weekMap = new Map();
+for (const q of quarters) {
+  for (const it of q.items) if (!q.stale || !weekMap.has(it.id)) weekMap.set(it.id, it);
+}
 for (const it of weekMap.values()) {
-  if (!it.next) continue;
-  weekDays[it.next.weekday - 1].items.push({
+  if (!isUpcoming(it.next)) continue;
+  weekDays[bjWeekdayOfEpoch(it.next.airingAt) - 1].items.push({
     id: it.id, title: it.title, titleNative: it.titleNative, cover: it.cover, score: it.score,
     episode: it.next.episode, airingAt: it.next.airingAt,
-    text: `${it.next.text} · 第 ${it.next.episode} 话`, siteUrl: it.siteUrl, formatLabel: it.formatLabel,
+    text: `${bjTime(it.next.airingAt)} · 第 ${it.next.episode} 话`, siteUrl: it.siteUrl, formatLabel: it.formatLabel,
   });
 }
 for (const d of weekDays) d.items.sort((a, b) => a.airingAt - b.airingAt);
@@ -217,11 +233,12 @@ try {
   bangumi = { status: 'ok', days, count };
   log(`Bangumi 番组表：${days.length} 天 / ${count} 部`);
 } catch (e) {
-  if (prev?.bangumi?.days?.length) {
-    bangumi = { status: 'stale', days: prev.bangumi.days, count: prev.bangumi.count ?? 0 };
+  const oldDays = prev?.bangumi?.days;
+  if (Array.isArray(oldDays) && oldDays.some(d => d.items?.length)) {
+    bangumi = { status: 'stale', days: oldDays, count: oldDays.reduce((n,d) => n + (d.items?.length || 0), 0) };
     log(`Bangumi 失败，沿用旧版：${String(e.message || e)}`);
   } else {
-    bangumi = { status: 'error', days: [], count: 0, error: String(e.message || e) };
+    bangumi = { status: 'error', days: [], count: 0, error: '中文周表暂不可用' };
     log(`Bangumi 失败：${String(e.message || e)}`);
   }
 }
@@ -246,7 +263,7 @@ const data = {
     { id: 'anilist', name: 'AniList', home: 'https://anilist.co/', status: anilistOk === plan.length ? 'ok' : anilistOk ? 'partial' : 'stale', count: quarterCount, weekCount },
     { id: 'bangumi', name: 'Bangumi 番组计划', home: 'https://bgm.tv/calendar', status: bangumi.status === 'ok' ? 'ok' : bangumi.status === 'stale' ? 'stale' : 'error', count: bangumi.count },
   ],
-  note: '放送时间以官方与电视台公告为准，已按北京时间换算；季度番表与“下一话”来自 AniList，中文周表来自 Bangumi 番组计划，封面来自来源站。',
+  note: '每季收录 AniList 热度前 50 部。下一话时刻已换算为北京时间，中文周表按 Bangumi 原站星期展示。具体安排以官方公告为准。',
 };
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify(data));
