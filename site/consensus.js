@@ -132,6 +132,15 @@ export function buildIndex(data) {
     return age>=0&&age<30;
   })}:null;
   const pool=registry(sources,fresh);
+  const {ranked,minimum,candidates}=rankPool(pool,sources);
+  const watch=pool.filter(r=>!r.rank&&(r.count||r.listed)).sort((a,b)=>Number(!!b.listed)-Number(!!a.listed)||
+    b.count-a.count||(b.listed||'').localeCompare(a.listed||'')||a.name.localeCompare(b.name,'en'));
+  for(const s of sources)s.used=ranked.filter(r=>r.results.has(s.key)).length;
+  return {asOf,sources,ranked,watch,candidates,minimum,fresh};
+}
+
+// 走势图只传入选定时间内始终在榜的模型和始终可比的成绩。只修改调用方传入的新记录。
+export function rankPool(pool,sources=[]) {
   const eligible=pool.filter(r=>r.primary>=2&&r.count>=3);
   const threshold=n=>Math.max(2,Math.ceil((n-1)*2/3));
   for(const r of eligible) {
@@ -162,10 +171,7 @@ export function buildIndex(data) {
     r.worst=Math.max(r.rank,...positions);
   }
   ranked.sort((a,b)=>a.rank-b.rank||a.name.localeCompare(b.name,'en'));
-  const watch=pool.filter(r=>!r.rank&&(r.count||r.listed)).sort((a,b)=>Number(!!b.listed)-Number(!!a.listed)||
-    b.count-a.count||(b.listed||'').localeCompare(a.listed||'')||a.name.localeCompare(b.name,'en'));
-  for(const s of sources)s.used=ranked.filter(r=>r.results.has(s.key)).length;
-  return {asOf,sources,ranked,watch,candidates:eligible.length,minimum,fresh};
+  return {ranked,candidates:eligible.length,minimum};
 }
 
 const cache=new WeakMap();

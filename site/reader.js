@@ -1,9 +1,10 @@
-import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=30';
-import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=30';
-import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=30';
-import {currentIndex} from './consensus.js?v=30';
-import {natureSources} from './nature.js?v=30';
-import {community} from './community.js?v=30';
+import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=31';
+import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=31';
+import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=31';
+import {validCatalog} from './track-record.js?v=31';
+import {currentIndex} from './consensus.js?v=31';
+import {natureSources} from './nature.js?v=31';
+import {community} from './community.js?v=31';
 
 export const research={pulse:'报道对照',changes:'上次以来',outside:'视野之外',timeline:'追踪',globe:'世界地图',annals:'历史今天'};
 export const personal={desk:'工作台',library:'稍后读',follow:'关注',subscriptions:'订阅',status:'运行状态',community:'共建'};
@@ -12,7 +13,7 @@ export function dependencies(view){
   if(['community','subscriptions'].includes(view))return [];
   if(view==='library')return ['news'];
   if(view==='annals')return ['journal','history','meta'];
-  if(view==='status')return ['journal','meta','news','hot','digest','daily','airank','papers'];
+  if(view==='status')return ['journal','meta','news','hot','digest','daily','airank','papers','ai-history'];
   return ['news','hot','digest','threads','journal','meta',...(view==='desk'?['weather','github','history']:[])];
 }
 const tabs=(list,key,id)=>'<div class="fx-tabs">'+list.map(([k,name])=>`<button class="chip" data-fx="${id}" data-val="${esc(k)}" aria-pressed="${key===k}">${esc(name)}</button>`).join('')+'</div>';
@@ -275,6 +276,14 @@ function eventCard(g,open=false){
       records.push({key:'papers/'+name+'/'+cross,name:'论文库 · '+name+(cross?' · 跨刊':''),count,
         reason:stale?(count?'沿用题录':'未取得题录'):'',href:'#papers/'+tab,
         info:(cross?'OpenAlex':'期刊索引')+' · '+(channel.updatedAt?.slice(0,10)||'无日期')});
+    }
+    const history=d['ai-history'];
+    if(validCatalog(history)) {
+      const months=history.months,last=months.at(-1);
+      const sum=key=>months.reduce((n,m)=>n+m[key],0);
+      records.push({key:'benchmark/history',name:'模型历史 · 快照',count:sum('count'),href:'#trends',
+        reason:d.airank?.updatedAt&&Date.parse(last.at)<Date.parse(d.airank.updatedAt)?'历史待同步':'',
+        info:`${months[0].start} 至 ${last.end} · 共 ${sum('days')} 天 · 总榜 ${sum('rankDays')} 天 · 报价 ${sum('priceDays')} 天`});
     }
     if(d.airank) {
       const index=currentIndex(d.airank);

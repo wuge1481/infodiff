@@ -9,6 +9,7 @@ const checks = {
   weather: d=>Array.isArray(d.cities),
   threads: d=>Array.isArray(d.threads),
   history: d=>Array.isArray(d.dates),
+  'ai-history': d=>Array.isArray(d.months)&&d.schema===1,
   airank: d=>typeof d==='object',
   learn: d=>Array.isArray(d.concepts)&&Array.isArray(d.paths)&&Array.isArray(d.resources)&&Array.isArray(d.quiz),
   perks: d=>Array.isArray(d.domestic)&&Array.isArray(d.global),
@@ -24,7 +25,7 @@ function createLoader(readJson) {
     const path=key.includes('/') ? `./history/${key.split('/')[1]}/${view}.json` : paths[key] || `./data/${key}.json`;
     const current=cache;
     const request=readJson(path).then(data=>{
-      const valid = checks[view] || (d=>Array.isArray(d.items));
+      const valid = /^ai-history-\d{4}-\d\d$/.test(view)?d=>Array.isArray(d.snapshots):checks[view] || (d=>Array.isArray(d.items));
       if (!data || !valid(data)) throw new Error('数据格式不完整');
       return data;
     }).catch(error=>{ current.delete(key); throw error; });

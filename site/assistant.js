@@ -1,5 +1,5 @@
-import { seal, unseal, presets, validBase, directService, legacyServices } from './vault.js?v=30';
-import { esc, prefs, matches, safeUrl, external } from './ui.js?v=30';
+import { seal, unseal, presets, validBase, directService, legacyServices } from './vault.js?v=31';
+import { esc, prefs, matches, safeUrl, external } from './ui.js?v=31';
 
 function localAnswer(q, data) {
   if (/天气|气温|下雨/.test(q)) {

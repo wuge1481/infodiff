@@ -2,7 +2,7 @@
 
 免费、免登录的公开信息看板。日常使用从 [今日简报](https://wuge1481.github.io/infodiff/) 打开。项目自身坚持免费运营，不设广告、付费墙和用户画像。各服务商的流量、托管和模型调用仍可能收费。
 
-## v30 使用指南
+## v31 使用指南
 
 点顶部「全部」或按 `Ctrl / ⌘ + K` 打开 28 个栏目，输入「番剧」「小测」「学生 API」等词可直接跳转。「自定导航」可在今日解读后面置顶两个常用栏目，选择仅保存在当前浏览器。`/` 仍用于搜索当前页面。
 
@@ -13,6 +13,7 @@
 | 寻找平时少看的内容 | [视野之外](https://wuge1481.github.io/infodiff/#outside) 参考本机已读和关注。另有 [地区热点](https://wuge1481.github.io/infodiff/#globe)、[时间线](https://wuge1481.github.io/infodiff/#timeline) 和 [往年今日](https://wuge1481.github.io/infodiff/#annals) |
 | 建自己的阅读清单 | 在新闻或来源旁点「稍后读」。到 [稍后读](https://wuge1481.github.io/infodiff/#library) 写笔记、标记已读、分组。可保存 400 条，站内只保留标题和部分摘要 |
 | 自定关注、订阅与首页 | 在 [关注](https://wuge1481.github.io/infodiff/#follow) 加关键词或关注事件，去 [订阅](https://wuge1481.github.io/infodiff/#subscriptions) 读取公开 HTTPS RSS/Atom 或导入 XML。浏览器需来源允许跨域。手动更新，每个来源保留 16 条。到 [工作台](https://wuge1481.github.io/infodiff/#desk) 拖动或移动卡片，设为首页，导出布局或阅读备份 |
+| 查模型的历史变化 | [历史走势](https://wuge1481.github.io/infodiff/#trends) 查看排名、原始成绩和输入输出报价，选择同系列版本或任意型号，按日期核对原始提交。支持固定对手回算、分享和 CSV。 |
 | 看信息差自己的 AI 排名 | [AI 总榜](https://wuge1481.github.io/infodiff/#airank) 展开模型可查原始成绩和移除各来源后的名次。可[两两对比](https://wuge1481.github.io/infodiff/#airank/compare)、复制链接或下载本期总榜。新型号先看[观察名单](https://wuge1481.github.io/infodiff/#airank/watch) |
 | 找公开论文题录 | [Nature 论文库](https://wuge1481.github.io/infodiff/#papers) 按生命科学、材料科学、化学研究或期刊筛选。可搜标题、主题或 DOI，保存到稍后读 |
 | 在设备上选适合的模型 | 打开 [模型实验室](https://wuge1481.github.io/infodiff/#models)，尝试「16GB 中文写作」，调整权重和输入输出量，展开资料或勾选对比。[算法与局限](docs/MODELS.md) |
@@ -54,6 +55,7 @@
 ## 个性化与 AI 模型榜
 
 - 点顶栏调色盘即可试用 17 套外观。可以单独改封面、主色、背景纹理、字号、字体、圆角、明暗和信息密度。选择「经典 v10」回到旧版布局。点「保存外观」后在本机生效，自选图片只保存在当前浏览器中。
+- [模型历史](https://wuge1481.github.io/infodiff/#trends) 可从总榜、观察名单和两两对比进入。选择「固定对手排名」观察同一批模型，切换「能力变化」查看同一来源的原始成绩。最早记录始于 2026 年 12 月 11 日，旧榜名次标为历史回算。[覆盖范围与缺测处理](docs/MODELS.md#模型历史走势)。
 - [信息差 AI 总榜](https://wuge1481.github.io/infodiff/#airank) 只在同一来源内比较同版本的成绩，再按对手等权汇总。至少三项成绩才可能入榜。点击分数核对原始记录，[公开规则](docs/MODELS.md) 说明收录门槛和限制。
 - [原始榜单](https://wuge1481.github.io/infodiff/#benchmarks) 按综合、对话、编程、图像、视频、语音、音乐和专业任务区分来源。选择具体分榜后可展开单项、筛选或勾选最多三项对比。「来源与规则」解释梯队、测评口径和原始数据链接。
 - 展开「全球格局」可查看 AI 解读、分组与原始参考指标。架构推断有单独标记。
@@ -75,6 +77,7 @@ infodiff/
 ├── config.mjs               # 配置:分类、信源、城市、热搜平台(在这里改)
 ├── fetch.mjs                # 抓取脚本:新闻 RSS + 天气 + 热搜 + 翻译
 ├── papers.mjs               # 三个 Nature 学科的补查、跨刊筛选和题录校验
+├── model-history.mjs        # 从历史榜单增量生成月度分卷与目录
 ├── reference-rank.mjs       # SimpleBench、MathArena、Terminal-Bench、EQ-Bench
 ├── livebench.mjs            # LiveBench 榜单读取、校验及失败回退
 ├── steam.mjs                # Steam 分栏抓取、失败回退和游戏简报
@@ -93,6 +96,10 @@ infodiff/
 │   ├── landscape.js         # 日夜封面，内嵌 SVG
 │   ├── feeds.js             # 新闻、天气、热搜和侧栏
 │   ├── consensus.js         # 信息差 AI 总榜计算与导出
+│   ├── track-record.js      # 月度记录、旧榜兼容与校验
+│   ├── trend-data.js        # 走势时段、固定对手、对照与 CSV
+│   ├── trend-chart.js       # 日历轴与断线图
+│   ├── model-trends.js      # 模型历史与版本选择
 │   ├── index-board.js       # 总榜、观察、对比与计分说明
 │   ├── paper-library.js     # Nature 论文检索与稍后读
 │   ├── discover.js          # GitHub、插件和 AI 模型榜
