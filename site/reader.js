@@ -1,7 +1,9 @@
-import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=29';
-import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=29';
-import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=29';
-import {community} from './community.js?v=29';
+import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=30';
+import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=30';
+import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=30';
+import {currentIndex} from './consensus.js?v=30';
+import {natureSources} from './nature.js?v=30';
+import {community} from './community.js?v=30';
 
 export const research={pulse:'报道对照',changes:'上次以来',outside:'视野之外',timeline:'追踪',globe:'世界地图',annals:'历史今天'};
 export const personal={desk:'工作台',library:'稍后读',follow:'关注',subscriptions:'订阅',status:'运行状态',community:'共建'};
@@ -10,7 +12,7 @@ export function dependencies(view){
   if(['community','subscriptions'].includes(view))return [];
   if(view==='library')return ['news'];
   if(view==='annals')return ['journal','history','meta'];
-  if(view==='status')return ['journal','meta','news','hot','digest','daily','airank'];
+  if(view==='status')return ['journal','meta','news','hot','digest','daily','airank','papers'];
   return ['news','hot','digest','threads','journal','meta',...(view==='desk'?['weather','github','history']:[])];
 }
 const tabs=(list,key,id)=>'<div class="fx-tabs">'+list.map(([k,name])=>`<button class="chip" data-fx="${id}" data-val="${esc(k)}" aria-pressed="${key===k}">${esc(name)}</button>`).join('')+'</div>';
@@ -265,6 +267,28 @@ function eventCard(g,open=false){
       details.set(c.id+'/'+sub.id+'/'+f.name,{href:f.kept?'#news/'+encodeURIComponent(f.name):'',info});
     }
     const records=(j?.status||[]).map(r=>({...r,...details.get(r.key)}));
+    // 论文和模型独立维护各自的时间，不把未更新的索引计作健康新闻源。
+    if(d.papers&&!d.papers.partial)for(const channel of d.papers.status||[]) {
+      const {name,count,cross,stale}=channel,group=natureSources[name];
+      if(!group?.codes)continue;
+      const tab=group.key||'journals/'+group.codes[0];
+      records.push({key:'papers/'+name+'/'+cross,name:'论文库 · '+name+(cross?' · 跨刊':''),count,
+        reason:stale?(count?'沿用题录':'未取得题录'):'',href:'#papers/'+tab,
+        info:(cross?'OpenAlex':'期刊索引')+' · '+(channel.updatedAt?.slice(0,10)||'无日期')});
+    }
+    if(d.airank) {
+      const index=currentIndex(d.airank);
+      for(const source of index.sources) {
+        records.push({key:'benchmark/'+source.key,name:'总榜 · '+source.label,count:source.rows.length,
+          reason:source.reason||(!source.used?'无入榜匹配':''),href:source.rows.length?'#benchmarks/'+source.key:'#airank/method',
+          info:(source.fetchedOnly?'采集日 ':'原榜日期 ')+(source.date||'未知')+' · 匹配 '+source.used+' 个入榜模型'});
+      }
+      for(const [key,title] of Object.entries({fresh:'新上架',usage:'Token 用量',mathArena:'MathArena',terminalBench:'Terminal-Bench',eqBench:'EQ-Bench'})) {
+        const board=d.airank.boards?.[key],count=board?.items?.length||0;
+        records.push({key:'benchmark/'+key,name:'原始榜 · '+title,count,reason:!count?'暂无数据':board.stale||d.airank.stale?'沿用旧版':'',
+          href:count?'#benchmarks/'+key:'#benchmarks',info:board?.date?'原榜日期 '+board.date:'采集日 '+(board?.updatedAt?.slice(0,10)||'未知')});
+      }
+    }
     const flagged=records.filter(r=>r.reason);
     const tophubFlagged=flagged.filter(r=>r.key?.startsWith('hot/')&&TOPHUB_IDS.has(r.key.slice(4)));
     const alertGroups=[];
@@ -279,11 +303,11 @@ function eventCard(g,open=false){
         alertGroups.push(`<details class="panel fx-box fx-alert-group"><summary><b>批量提示：${esc(reason)}</b><span>共 ${items.length} 项（点击展开）</span>${icon('down',16)}</summary><div class="fx-alert-list">${items.map(r=>`<span>${r.href?'<a href="'+esc(r.href)+'">'+esc(r.name)+' ↗</a>':esc(r.name)}</span>`).join('')}</div></details>`);
       }
     }
-    return mast('我的  /  运行','站点运行状态','快照时间 '+(stamp(d.meta?.updatedAt)||'未知')+' · 北京时间。异常按本轮来源状态和过去 13 轮的数量中位数判断。',stat(records.length,'检查项'))+
+    return mast('我的  /  运行','站点运行状态','快照时间 '+(stamp(d.meta?.updatedAt)||'未知')+' · 北京时间。新闻和热搜参考近 13 轮数量。论文库和 AI 榜显示各入口本期状态。',stat(records.length,'检查项'))+
       (age>12?none('数据超过 12 小时未更新，请检查网络或自动任务。'):'')+
       alertGroups.join('')+
       `<div class="fx-pair"><section class="panel fx-box"><h2>数据新鲜度</h2>
-      ${[['digest','简报'],['daily','日榜'],['news','新闻'],['hot','热搜'],['airank','AI 榜'],['journal','历史索引']].map(([k,n])=>`<p class="fx-between"><a href="#${k==='journal'?'annals':k}">${n} ↗</a> <span>${esc(d[k]?.date||stamp(d[k]?.updatedAt)||'未载入')}${d[k]?.stale?' · 沿用':''}</span></p>`).join('')}</section>
+      ${[['digest','简报'],['daily','日榜'],['news','新闻'],['papers','论文库'],['hot','热搜'],['airank','AI 榜'],['journal','历史索引']].map(([k,n])=>`<p class="fx-between"><a href="#${k==='journal'?'annals':k}">${n} ↗</a> <span>${esc(d[k]?.partial?'仅新闻精选':d[k]?.date||stamp(d[k]?.updatedAt)||'未载入')}${d[k]?.stale?' · 沿用':''}</span></p>`).join('')}</section>
       <section class="panel fx-box"><h2>生成与用量</h2>
       ${a?`<p>${esc(({local:'本地模型',remote:'远程模型',rules:'规则摘要'})[a.mode]||a.mode)} · 本轮 ${esc(a.calls)} / ${esc(a.limit)} 次调用</p>
       <p>调用失败 ${esc(a.failed)} 次，拦截 ${esc(a.blocked)} 次。</p>`:hint('当前快照没有模型用量记录。')}
@@ -363,7 +387,7 @@ function eventCard(g,open=false){
     if(book.saved.length>=400)return notify('已存 400 条，请先导出并整理旧条目');
     book=cleanBook({...book,saved:[r,...book.saved]});
     if(store())notify('已加入稍后读');
-    if(state.view==='news')render();
+    if(state.view==='news'||state.view==='papers')render();
   }
   let feedEpoch=0;
   async function updateFeed(raw,file){

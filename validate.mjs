@@ -32,6 +32,12 @@ const hot = read("hot.json");
 check(meta && typeof meta.updatedAt === "string" && !isNaN(new Date(meta.updatedAt)), "meta.updatedAt 无效");
 check(meta && typeof meta.newsCount === "number", "meta.newsCount 缺失");
 
+// 独立论文库仅在新版抓取后出现。旧备份仍能单独恢复。
+if (existsSync(join(DATA, "papers.json"))) {
+  const {validPapers} = await import("./papers.mjs");
+  check(validPapers(read("papers.json")), "论文索引的渠道、日期、题录或数量异常");
+}
+
 // news
 if (news && Array.isArray(news.categories)) {
   check(news.categories.length >= 2, `新闻大类数量异常: ${news.categories?.length ?? 0}`);

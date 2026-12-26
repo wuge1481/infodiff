@@ -1,11 +1,11 @@
-import {esc, icon, matches, prefs} from './ui.js?v=29';
+import {esc, icon, matches, prefs} from './ui.js?v=30';
 
 // 与路由共用栏目名，子栏目也能从这里直达。帮助词只参与本机检索。
 const aliases={
   digest:'简报 摘要 今日解读', pulse:'信息差 多源对照', news:'分类资讯 信息源', hot:'热门 趋势',
   daily:'每日榜单 总榜', weekly:'每周', monthly:'每月', threads:'事件追踪',
   globe:'地图 国家', annals:'历史上的今天', changes:'最近变化', timeline:'时间线',
-  airank:'AI 模型榜单 排行', models:'AI 对比 价格', perks:'优惠 免费 额度 学生 API',
+  airank:'AI 模型榜单 排行',benchmarks:'各平台评测 原榜',papers:'期刊 论文 DOI 自然 学科', models:'AI 对比 价格', perks:'优惠 免费 额度 学生 API',
   learn:'学习 知识 问答 小测 课程', anime:'动画 动漫 番剧 番组 放送 追番',
   github:'开源 发现', steam:'Steam 游戏 特惠', weather:'城市 气温',
   desk:'我的', library:'收藏 笔记 阅读', follow:'关键词', subscriptions:'RSS 订阅',
@@ -46,9 +46,9 @@ export function initDirectory({sections,boards,research,personal,tools,modelView
   const dialog=document.querySelector('#directory'), input=document.querySelector('#findSection');
   const list=document.querySelector('#dirList');
   const groups=[
-    ['今日与榜单','calendar',{digest:'今日解读',news:'分类新闻',hot:'全网热搜',...boards}],
+    ['今日与榜单','calendar',{digest:'今日解读',news:'分类新闻',papers:'Nature 论文',hot:'全网热搜',...boards}],
     ['探索信息差','globe',research],
-    ['AI 与学习','sparkle',{airank:'AI 榜单',models:modelViews.models,perks:'AI 福利',learn:'计算机通识'}],
+    ['AI 与学习','sparkle',{...modelViews,perks:'AI 福利',learn:'计算机通识'}],
     ['发现','grid',{anime:'新番时间线',github:tools.github,plugins:tools.plugins,weather:tools.weather,steam:tools.steam}],
     ['我的','bookmark',personal],
   ];

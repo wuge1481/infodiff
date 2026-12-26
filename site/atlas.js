@@ -1,6 +1,6 @@
-import { esc, matches, icon, external, stamp, prefs } from './ui.js?v=29';
-import { localModels } from './catalog.js?v=29';
-import { architecture, renderLandscape } from './discover.js?v=29';
+import { esc, matches, icon, external, stamp, prefs } from './ui.js?v=30';
+import { localModels } from './catalog.js?v=30';
+import { architecture, renderLandscape } from './discover.js?v=30';
 
 const TOP_DIFF_BOARDS = ['intelligence', 'arenaText', 'arenaWebdev', 'benchlm'];
 const DIFF_KEY = 'airank-prev-v1';
@@ -13,7 +13,10 @@ function daysOld(dateStr) {
 }
 function freshnessBadge(b) {
   const days = daysOld(b?.date);
-  if (days === null) return `<span class="afresh none">来源未标日期</span>`;
+  if (days === null) {
+    const stamp=typeof b?.updatedAt==='string'?b.updatedAt.slice(0,10):'';
+    return `<span class="afresh ${b?.stale?'warn':'none'}">${b?.stale?'沿用旧版 · ':''}来源未标日期${daysOld(stamp)!==null?' · 采集于 '+esc(stamp):''}</span>`;
+  }
   if (b?.stale || days > 14) {
     const label = b?.stale ? `沿用旧版 · ${b.date}` : `${b.date} · 距今 ${days} 天`;
     return `<span class="afresh warn">${esc(label)}</span>`;
@@ -109,7 +112,7 @@ function renderModelDiff(all, data) {
 
 const labels = {all:'综合',text:'对话',code:'编程',image:'图像',video:'视频',voice:'语音',music:'音乐',research:'专业',local:'本地模型'};
 const names = {benchlm:'BenchLM 综合',intelligence:'智能指数',epoch:'Epoch ECI',livebench:'LiveBench',text:'网页生成',image:'图像生成'};
-const metrics = {score:'分数',elo:'Elo',eci:'ECI',overall:'综合分',intelligence:'智能指数',catalog:'参数规模'};
+const metrics = {score:'分数',elo:'Elo',eci:'ECI',overall:'综合分',intelligence:'智能指数',catalog:'参数规模',created:'上架日',tokens:'Token 用量'};
 const links = [
   ['Artificial Analysis','https://artificialanalysis.ai/leaderboards/models','语言模型智能指数、推理速度与成本。本站智能指数经 OpenRouter 获取。'],
   ['BenchLM','https://benchlm.ai/methodology','多项基准聚合。点估计和区间一起看，分数接近不代表有显著差距。'],
@@ -119,6 +122,11 @@ const links = [
   ['LiveBench','https://livebench.ai/','按题目类别看推理、数学、指令遵循与代码能力。'],
   ['Epoch AI','https://epoch.ai/benchmarks/eci','跨基准能力指数与估计区间。'],
   ['Vals AI','https://www.vals.ai/','金融、法律及科研等实际任务的专业表现。'],
+  ['ARC Prize','https://arcprize.org/leaderboard','抽象推理。原榜保留系统配置与其他版本的备注。'],
+  ['SimpleBench','https://simple-bench.com/','常识推理多项选择题，采用五次平均正确率。'],
+  ['MathArena','https://matharena.ai/','竞赛题上的预期表现，含原站估计。'],
+  ['Terminal-Bench','https://www.tbench.ai/','终端任务。成绩属于模型和执行工具的组合。'],
+  ['EQ-Bench','https://eqbench.com/','情境对话模拟，保留原站 Elo 与评测区间。'],
   ['SWE-bench','https://www.swebench.com/','真实仓库问题解决率。工具环境与代理配置也影响成绩。'],
   ['Hugging Face','https://huggingface.co/models','发布者的权重、模型卡和许可协议。'],
   ['AI 图像盲测','https://artificialanalysis.ai/image/leaderboard','图像生成和编辑的外部参照。'],
@@ -130,9 +138,9 @@ function atlasState() {
 }
 function domainFor(key,b) {
   if (key==='text') return 'code';
-  if (['benchlm','epoch','intelligence','livebench'].includes(key)) return 'all';
+  if (['benchlm','epoch','intelligence','livebench','fresh','usage'].includes(key)) return 'all';
   if (/^benchlm_/.test(key)) return /coding|agentic/.test(key)?'code':'text';
-  if (key.startsWith('aa_')) return 'research';
+  if (key==='arcPrize'||key.startsWith('aa_')) return 'research';
   if (key.startsWith('arena_')) return /image|logo|graphicdesign/.test(key)?'image':'code';
   if (Object.hasOwn(labels,b.domain)) return b.domain;
   const hint=key+' '+b.title;
@@ -170,17 +178,17 @@ function makeBoards(data) {
     // v10 的 models 含多个不同类别，无法恢复每条的原赛道。
     if (key==='text' && !b.title && data.schemaVersion<5) continue;
     const metric=b.metric||Object.keys(metrics).find(k=>known(b.items[0]?.[k]))||'score';
-    const rows=b.items.filter(r=>(r?.name||r?.model) && (metric==='catalog'||known(r[metric])));
+    const rows=b.items.filter(r=>(r?.name||r?.model) && (metric==='catalog'||(metric==='created'?/^\d{4}-\d\d-\d\d$/.test(r.created):known(r[metric]))));
     if (!rows.length) continue;
-    const board={...b,key,metric,title:b.title||names[key]||b.source,domain:domainFor(key,b)};
+    const board={...b,key,metric,unit:b.unit||(key==='arcPrize'?'%':''),title:b.title||names[key]||b.source,domain:domainFor(key,b)};
     board.items=rows.map(r=>{
       const rank=known(r.rank)?r.rank:null;
-      const row={...r,profile:undefined,rank,name:cleanName(r),tier:tierFor(rank),value:r[metric],purpose:tokens(r.purpose)||labels[board.domain]};
+      const row={...r,profile:undefined,rank,rawName:r.name,name:cleanName(r),tier:tierFor(rank),value:r[metric],purpose:tokens(r.purpose)||labels[board.domain]};
       return {...row,id:rowID(board,row)};
     });
     out.push(board);
   }
-  const leading=['benchlm','intelligence','epoch','livebench','arenaText','arenaWebdev','imageGen','imageEdit','textToVideo','imageToVideo','tts','musicGen','valsIndex'];
+  const leading=['benchlm','intelligence','epoch','livebench','fresh','usage','arcPrize','simpleBench','terminalBench','mathArena','eqBench','arenaText','arenaWebdev','imageGen','imageEdit','textToVideo','imageToVideo','tts','musicGen','valsIndex'];
   const priority=b=>leading.includes(b.key)?leading.indexOf(b.key):100;
   out.sort((x,y)=>priority(x)-priority(y));
   const profiles=new Map();
@@ -201,7 +209,7 @@ function makeBoards(data) {
 const tests = {tier:r=>r.tier,region:r=>r.country,access,cost,task:r=>r.task?[labels[r.task]]:r.purpose.split(/\s*[/、]\s*/),arch:r=>r.arch};
 function selectRows(b,filters,query) {
   const rows=b.items.filter(r=>Object.entries(tests).every(([k,get])=>!filters[k]||(k==='task'?get(r).includes(filters[k]):get(r)===filters[k])) &&
-    matches(query,r.name,r.company,r.country,r.model,r.purpose,r.arch,r.license,r.tier,access(r),cost(r),r.open===true?'开源':'',r.hfId,
+    matches(query,r.name,r.rawName,r.company,r.country,r.model,r.created,r.agent,r.note,r.purpose,r.arch,r.license,r.tier,access(r),cost(r),r.open===true?'开源':'',r.hfId,
       b.title,b.source,labels[b.domain],r.task && labels[r.task],r.profile?.map(p=>p.label),tokens(r.inputModalities),tokens(r.outputModalities)));
   if (filters.order) {
     const key=filters.order;
@@ -293,6 +301,7 @@ function symbol(k) {
 const action=(what,val,label,attr='')=>`<button data-atlas="${what}" data-value="${esc(val)}" ${attr}>${label}</button>`;
 const mark = t=>`<span class="atier" data-tier="${t}">${t}</span>`;
 function metric(r,b) {
+  if(b.metric==='tokens')return new Intl.NumberFormat('zh-CN',{notation:'compact',maximumFractionDigits:1}).format(r.value);
   return b.metric==='catalog'?esc(r.params||'—'):esc(r.value)+esc(b.unit||'');
 }
 function interval(r) {
@@ -311,7 +320,7 @@ function row(r,b,selected,extent) {
   const org=r.company||r.name;
   const tone=Array.from(org).reduce((sum,c)=>sum+c.codePointAt(0),0)%6;
   const tag=Array.from(org.replace(/^[^a-zA-Z0-9\u4e00-\u9fa5]+/,''))[0]||org[0]||'·';
-  const fraction=extent>0?Math.max(0,Math.min(100,100*r.value/extent)):0;
+  const fraction=known(r.value)&&extent>0?Math.max(0,Math.min(100,100*r.value/extent)):0;
   const label=`${r.name} ${selected?'移出对比':'添加对比'}`;
   const hint=interval(r)||evidence(r)||(known(r.votes)?r.votes.toLocaleString('zh-CN')+' 票':'')||(known(r.winRate)?`胜率 ${r.winRate}%`:r.releaseDate);
   return `<div class="atlas-line">
@@ -319,7 +328,7 @@ function row(r,b,selected,extent) {
     <div class="aname"><span aria-hidden="true" class="monogram tone${tone}">${esc(tag.toUpperCase())}</span>
       <div>${action('inspect',r.id,esc(r.name))}<small>${esc(shortOrg(r))}</small></div></div>
     <div class="ascore"><strong>${metric(r,b)}</strong>
-      ${b.metric!=='catalog'?`<i aria-hidden="true"><span style="width:${fraction.toFixed(2)}%"></span></i>`:''}
+      ${known(r.value)?`<i aria-hidden="true"><span style="width:${fraction.toFixed(2)}%"></span></i>`:''}
       ${hint?`<small>${esc(hint)}</small>`:''}</div>
     <div class="apurpose">${esc(r.purpose)}<small>${esc(architecture(r,b.key)||context(r.contextLength)||evidence(r)||r.agent||'')}</small></div>
     <div class="aprice"><span class="${r.open===true?'unlocked':''}">${esc(access(r))}</span>${r.license?`<small>${esc(r.license)}</small>`:''}<small>${esc(money(r))}${r.tieredPrice?' 起':''}</small></div>
@@ -378,7 +387,7 @@ function renderAtlas(data,state,empty) {
   const isLocal=b.key==='local';
   const n=all.filter(x=>x.key!=='local').length;
   const count=all.filter(x=>x.key!=='local').reduce((sum,t)=>sum+t.items.length,0);
-  const max=Math.max(...b.items.map(r=>r.value||0));
+  const max=Math.max(0,...b.items.map(r=>r.value).filter(known));
   const menu=Object.entries(labels).map(([key,label])=>domains.includes(key)?
     action('board',all.find(t=>t.domain===key).key,symbol(key)+label,`aria-pressed="${key===b.domain}"`):'').join('');
   const match=state.query?all.filter(t=>t!==b).map(t=>[t,selectRows(t,{},state.query).length]).filter(([,n])=>n):[];
@@ -392,9 +401,9 @@ function renderAtlas(data,state,empty) {
       <div class="alede"><span>${n} 个榜单</span><span>${count.toLocaleString('zh-CN')} 条评测记录</span>${action('guide','',`来源与规则 ${icon('arrow',15)}`)}</div>
     </div>${action('edition','','外观设置','class="aedition" aria-label="外观设置，可切换经典版"')}</header>
     ${data.stale?'<p class="warn">本期更新失败，当前沿用上一份有效数据。</p>':''}
-    ${renderQuickPicks(all)}
-    ${renderModelDiff(all,data)}
-    ${renderLandscape(data,state.query)}
+    ${a.board?`<p class="ix-return"><a href="#benchmarks">← 全部原榜与选型速查</a>
+      ${a.board!==b.key?'该榜暂不可用，当前显示 '+esc(b.title):''}</p>`:
+      renderQuickPicks(all)+renderModelDiff(all,data)+renderLandscape(data,state.query)}
     <div class="adomains" role="group" aria-label="模型领域">${menu}</div>
     <div class="atable panel">
       <div class="atools">
@@ -411,12 +420,13 @@ function renderAtlas(data,state,empty) {
       ${b.description?`<p class="adesc">${esc(b.description)}</p>`:''}
       ${['text','image','intelligence'].includes(b.key)&&b.items.some(r=>r.arch)?'<p class="adesc">架构由 AI 标注或按赛道推断，实际实现请核对厂商资料。</p>':''}
       ${next}
-      ${rows.length?`<div class="atable-head"><span>${isLocal?'类别':'排名'}</span><span>${isLocal?'模型与发布者':'模型 / 机构'}</span><span>${esc(b.metricLabel||metrics[b.metric]||'原始分')}</span><span>功能 / 架构与上下文</span><span>开放性 / 费用</span><span>对比</span></div>
+      ${rows.length?`<div class="atable-head"><span>${isLocal?'类别':b.metric==='created'?'上架':'排名'}</span><span>${isLocal?'模型与发布者':'模型 / 机构'}</span><span>${esc(b.metricLabel||metrics[b.metric]||'原始分')}</span><span>功能 / 架构与上下文</span><span>开放性 / 费用</span><span>对比</span></div>
         ${rows.slice(0,a.limit).map(r=>row(r,b,a.compare.includes(r.id),max)).join('')}
         ${rows.length>a.limit?action('more','','再看 '+Math.min(30,rows.length-a.limit)+' 条 '+icon('down',16),'class="aload"'):''}`
         :empty('当前榜单没有符合条件的记录')}
-      <p class="afine">${isLocal?'本地运行的硬件与用电成本另计。':'梯队按原榜名次分组。美元报价依次为每百万输入 / 输出 token，未知项不参与成本估算。'} ${action('guide','','查看来源与规则')}</p>
+      <p class="afine">${isLocal?'本地运行的硬件与用电成本另计。':'梯队仅按原榜提供的名次分组。美元报价依次为每百万输入 / 输出 token，未知项不参与成本估算。'} ${action('guide','','查看来源与规则')}</p>
     </div>
+    ${a.board?renderLandscape(data,state.query):''}
     ${compare.length?`<div class="atray">${compare.map(({r})=>action('pin',r.id,`<span>${esc(r.name)}</span>${icon('close',14)}`,`aria-label="移除 ${esc(r.name)}"`)).join('')}${action('compare','',`对比 ${compare.length} / 3`,'class="aprimary"')}</div>`:''}
     <dialog id="atlasDialog" aria-labelledby="atlasDialogTitle"></dialog>
   </div>`;

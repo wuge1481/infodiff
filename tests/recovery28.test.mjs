@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CATEGORIES} from '../config.mjs';
-import {natureJournals,natureSources,natureRecord} from '../site/nature.js';
+import {natureJournals,natureSources,natureRecord,multidisciplinary} from '../site/nature.js';
 import {readFeed,collectNews,journalReader} from '../rss.mjs';
 import {renderNews} from '../site/feeds.js';
 
@@ -24,12 +24,13 @@ const view={group:'all',sub:'all',filter:'all',read:new Set(),favs:new Set(),exp
 const page=(sources,items,newsSource='')=>renderNews({categories:[{subs:[{id:'one',sources,items}]}]},
   {...view,newsSource},()=>'');
 
-test('六路 Nature 对应 13 刊，两个索引的查询、离线刊表和单刊范围一致',async()=>{
+test('六路 Nature 对应 50 刊，另有综合刊补充，两个索引的查询、离线刊表和单刊范围一致',async()=>{
   const allCodes=names.flatMap(name=>natureSources[name].codes);
   assert.equal(names.length,6);
-  assert.equal(allCodes.length,13);
-  assert.equal(new Set(allCodes).size,13);
-  assert.equal(Object.keys(natureJournals).length,13);
+  assert.equal(allCodes.length,50);
+  assert.equal(new Set(allCodes).size,50);
+  assert.equal(Object.keys(natureJournals).length,52);
+  assert.deepEqual(multidisciplinary,[41467,41598]);
   for(const name of names){
     const f=feed(name), codes=natureSources[name].codes;
     const attempts=[f,...f.alternates];
@@ -43,8 +44,8 @@ test('六路 Nature 对应 13 刊，两个索引的查询、离线刊表和单�
       assert.ok(new URL(cr.url).searchParams.get('filter').split(',').includes('issn:'+ids[0]));
       for(const id of ids) assert.ok(new URL(ep.url).searchParams.get('query').includes('ISSN:'+id));
     }
-    // 每个索引都故意混入全部十三刊，检查是否只取配置范围。
-    const mixed=allCodes.map(code=>paper(code));
+    // 每个索引都故意混入全部期刊，检查是否只取配置范围。
+    const mixed=[...allCodes,...multidisciplinary].map(code=>paper(code));
     for(const a of [f,f.alternates[0]]){
       const calls=[];
       const r=await readFeed(f,async url=>{
@@ -111,8 +112,8 @@ test('两套期刊索引分别排队，限流时按服务端时间暂停，不�
   assert.equal(calls.length,7);
 });
 
-test('MDN 博客缺稿时发布说明需同时满足 Mozilla 正式版日期与 MDN 目录',async()=>{
-  const f=feed('MDN 博客'),a=f.alternates.find(a=>a.format==='mdn-firefox');
+test('WebKit 缺稿时发布说明需同时满足 Mozilla 正式版日期与 MDN 目录',async()=>{
+  const f=feed('WebKit 官方博客'),a=f.alternates.find(a=>a.format==='mdn-firefox');
   const releases=JSON.stringify({'162.0':'2026-12-08','162.1':'2026-12-13','163.0':'2026-12-23','164.0':'2026-12-29','161.0':'2026-10-01','165.0':'2026-12-18'});
   const link=(v,tag='')=>'<a href="/en-US/docs/Mozilla/Firefox/Releases/'+v+'">Firefox '+v+tag+'</a>';
   const index=link(162,' (Stable)')+link(162)+link(163,' (Beta)')+link(164)+link(161)+'<!--'+link(165)+'-->';
@@ -128,8 +129,8 @@ test('MDN 博客缺稿时发布说明需同时满足 Mozilla 正式版日期与 
 });
 
 test('游戏替代来源严格区分新闻、攻略和其他网站，保留 VG247 的旧链接',async()=>{
-  const f=feed('VG247'),alt=f.alternates.find(a=>a.publisher==='rpgsite.net');
-  assert.equal(f.url,'https://www.vg247.com/feed/news');
+  const f=feed('AUTOMATON 游戏新闻'),alt=f.alternates.find(a=>a.publisher==='rpgsite.net');
+  assert.equal(f.url,'https://automaton-media.com/en/feed/');
   const u='https://www.rpgsite.net/news/22004-news';
   const r=await readFeed(f,async url=>url===alt.url?
     xml(u)+xml(u.replace('/news/','/guides/'))+xml(u.replace('rpgsite.net','rpgsite.net.example.org')):fail(),now);

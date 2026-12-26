@@ -5,7 +5,7 @@
 // 零依赖, 仅用 Node 原生 fetch (Node >= 18)
 // ============================================================
 import { beijingDate, boardDateAt, precedingDay, belongsTo, selectSnapshot } from "./archive.mjs";
-import {collectNews, pacedReader, decodeEntities, geekParkApi, geekParkPosts, parseRSS} from "./rss.mjs";
+import {collectNews, journalReader, pacedReader, decodeEntities, geekParkApi, geekParkPosts, parseRSS} from "./rss.mjs";
 import {platformResult, redditBoard, trendRows, mergeHot} from "./hot-sources.mjs";
 import {communityItems, communityPlatforms} from "./community-rank.mjs";
 import {cnItems, cnPlatforms} from "./cn-rank.mjs";
@@ -13,6 +13,8 @@ import { applyTranslation } from "./translation.mjs";
 import { labBoards } from "./lab-rank.mjs";
 import { mediaBoards } from "./media-rank.mjs";
 import { benchBoards } from "./bench-rank.mjs";
+import { fetchTopics, fillJournals, makePapers } from "./papers.mjs";
+import { referenceBoards, referenceKeys } from "./reference-rank.mjs";
 import { AIRANK_VERSION, fetchModelRank, hasRankings, vendorMeta, exactModel } from "./model-rank.mjs";
 import { fetchSteam } from "./steam.mjs";
 import { assertPublicSite, safeError } from "./public-safety.mjs";
@@ -627,8 +629,9 @@ async function polishTitles(categories, platforms) {
 }
 
 // ---------------- 新闻抓取 ----------------
-function fetchNews() {
-  return collectNews(CATEGORIES,{sharedReader:readChannel,limit:OPTIONS.perSubMax,delay:OPTIONS.requestDelayMs,log,warn});
+function fetchNews(journals,journalRead) {
+  return collectNews(CATEGORIES,{journalRead,limit:OPTIONS.perSubMax,delay:OPTIONS.requestDelayMs,log,warn,
+    onPapers:(report,items)=>{if (items[0]?.via?.startsWith("Crossref ")||items[0]?.via?.startsWith("Europe PMC ")) journals.set(report.name,items);}});
 }
 
 // ---------------- 合并旧数据(容错回退) ----------------
@@ -1430,14 +1433,20 @@ async function fetchAiRank(oldAi, retry = false) {
       return Object.fromEntries(Object.entries(saved).map(([k,b])=>[k,{...b,stale:true}]));
     }
   }
-  const extra = Promise.all([supplement(labKeys,labBoards),supplement(mediaKeys,mediaBoards),supplement(benchExtraKeys,benchBoards)]);
+  const extra = Promise.all([supplement(labKeys,labBoards),supplement(mediaKeys,mediaBoards),supplement(benchExtraKeys,benchBoards),
+    supplement(referenceKeys,(read,previous,warn)=>referenceBoards(read,previous,warn,retry))]);
   const out = await fetchModelRank({
     readJSON:fetchJSON, readText:fetchText, previous:oldAi, recover:priorLiveBench, retry,
     // 只保留模块提供的榜单名与回退状态，省略后缀中的第三方错误。
     warn: message => warn(message.split("，", 1)[0]),
   });
   Object.assign(out.boards, ...await extra);
-  await annotateAiRank(out);
+  // 仅补抓独立分榜时沿用同一批次的解读，不重复消耗每日 AI 额度。
+  if (retry && oldAi?.text===out.text && oldAi?.intelligence===out.intelligence &&
+      oldAi.landscape?.tiers?.length && oldAi.text?.items?.some(r=>r.arch)) {
+    out.landscape=oldAi.landscape;
+    out.summary=oldAi.summary||'';
+  } else await annotateAiRank(out);
   return out;
 }
 
@@ -1449,7 +1458,12 @@ async function main() {
 
   log("== 新闻 ==");
   const oldNews = readJson("news.json");
-  const categories = mergeNews(await fetchNews(), oldNews);
+  const journals=new Map(),journalRead=journalReader(readChannel);
+  const [news,topics]=await Promise.all([fetchNews(journals,journalRead),fetchTopics(journalRead,warn)]);
+  const categories = mergeNews(news, oldNews);
+  await fillJournals(journals,journalRead,warn);
+  const papers=makePapers(journals,topics,readJson("papers.json"));
+  log("期刊题录 "+papers.items.length+" 条，未更新入口 "+papers.status.filter(s=>s.stale).length+" 个");
   const newsCount = categories.reduce(
     (n, c) => n + c.subs.reduce((m, s) => m + s.items.length, 0), 0);
 
@@ -1698,7 +1712,7 @@ async function main() {
   const sameDay = oldAi?.schemaVersion === AIRANK_VERSION && oldAi.date === today && !oldAi.stale;
   const needsRetry = sameDay && (
     ["text","image","intelligence","benchlm","epoch","livebench"].some(k => !oldAi[k]?.items?.length || oldAi[k].stale)
-    || [...labKeys,...mediaKeys,...benchExtraKeys,'fresh'].some(k=>missingBoard(oldAi.boards?.[k]))
+    || [...labKeys,...mediaKeys,...benchExtraKeys,...referenceKeys,'fresh'].some(k=>missingBoard(oldAi.boards?.[k]))
     || ['arenaChinese','summaryConsistency','freeApi'].some(k=>missingBoard(oldAi.boards?.[k]))
     || Object.values(oldAi.boards || {}).some(board => board.stale)
     || (generator.enabled && (!(oldAi.landscape?.tiers?.length) || !oldAi.text?.items?.some(r => r.arch)))
@@ -1755,6 +1769,7 @@ async function main() {
   }
   writeFileSync(join(DATA_DIR, "meta.json"), JSON.stringify(meta, null, 2));
   writeFileSync(join(DATA_DIR, "news.json"), JSON.stringify(snapshots["news.json"], null, 2));
+  writeFileSync(join(DATA_DIR, "papers.json"), JSON.stringify(papers));
   writeFileSync(join(DATA_DIR, "weather.json"), JSON.stringify(weather, null, 2));
   writeFileSync(join(DATA_DIR, "hot.json"), JSON.stringify(snapshots["hot.json"], null, 2));
 

@@ -112,24 +112,24 @@ test('人民网只取时政频道的真实文章路径，过滤脚本、注释�
   assert.equal(r.items[0].via,'人民网首页');
 });
 
-test('MDN 博客未更新时取兼容数据正式发行版，排除 next、草稿、错误仓库、改版旧记录',async()=>{
-  const f=feed('MDN 博客');
+test('WebKit 和杂志均缺稿时取兼容数据正式发行版，排除 next、草稿、错误仓库、改版旧记录',async()=>{
+  const f=feed('WebKit 官方博客');
   const releases=[release,{...release,tag_name:'next',prerelease:true},{...release,draft:true,tag_name:'v8.1.15',html_url:release.html_url.replace(/14$/,'15')},
     {...release,tag_name:'v8.1.13',html_url:'https://github.com/other/mdn/releases/tag/v8.1.13'},
     {...release,tag_name:'v8.1.12',html_url:release.html_url.replace(/14$/,'12'),published_at:'2026-03-03T08:00:00Z',updated_at:date}];
-  const r=await readFeed(f,async u=>u===f.url?old('developer.mozilla.org'):JSON.stringify(releases),now);
+  const r=await readFeed(f,async u=>u===f.url?article('旧稿','https://webkit.org/blog/1/sample/','2026-06-02'):JSON.stringify(releases),now);
   assert.equal(r.report.count,1);
-  assert.match(r.report.error,/MDN 博客.*2026-06-02/);
+  assert.match(r.report.error,/WebKit 官方博客.*2026-06-02/);
   assert.equal(r.report.name,'MDN 兼容性数据');
   assert.equal(r.items[0].source,r.report.name);
   assert.equal(r.items[0].url,release.html_url);
-  const restored=await readFeed(f,async u=>u===f.url?article('原站新文','https://developer.mozilla.org/en-US/blog/new/'):unavailable(),now);
-  assert.equal(restored.report.name,'MDN 博客');
+  const restored=await readFeed(f,async u=>u===f.url?article('原站新文','https://webkit.org/blog/2/new/'):unavailable(),now);
+  assert.equal(restored.report.name,'WebKit 官方博客');
   assert.equal(restored.report.backup,undefined);
 });
 
 test('MDN 仓库发布不可用时，仅接受 npm 原包仍存在的稳定版本及各自发布时间',async()=>{
-  const f=feed('MDN 博客'),name='@mdn/browser-compat-data';
+  const f=feed('WebKit 官方博客'),name='@mdn/browser-compat-data';
   const registry={name,versions:{'8.1.14':{name},'8.1.15-beta':{name},'8.1.13':{name:'other'}},
     time:{created:date,modified:date,'8.1.14':date,'8.1.15-beta':date,'8.1.13':date,'8.1.12':date}};
   const load=async data=>readFeed(f,async u=>u===f.alternates.find(a=>a.format==='mdn-npm').url?JSON.stringify(data):unavailable(),now);
@@ -140,32 +140,32 @@ test('MDN 仓库发布不可用时，仅接受 npm 原包仍存在的稳定版�
   assert.equal((await load({...registry,name:'other'})).items.length,0);
 });
 
-test('VG247 更新暂停时选用 AUTOMATON，排除非游戏频道和重复链接',async()=>{
-  const f=feed('VG247');
+test('AUTOMATON 作为首选渠道，排除非游戏频道和重复链接',async()=>{
+  const f=feed('AUTOMATON 游戏新闻');
   const story=article('新游戏','https://automaton-media.com/en/news/sample');
-  const r=await readFeed(f,async url=>url===f.url?old('www.vg247.com'):
-    story+story+article('非游戏','https://automaton-media.com/en/nongaming-news/example'),now);
+  const r=await readFeed(f,async url=>url===f.url?story+story+article('非游戏','https://automaton-media.com/en/nongaming-news/example'):unavailable(),now);
   assert.equal(r.report.name,'AUTOMATON 游戏新闻');
   assert.equal(r.report.count,1);
   assert.equal(r.items[0].source,r.report.name);
-  assert.match(r.report.error,/VG247/);
+  assert.equal(r.report.error,undefined);
+  assert.equal(r.report.backup,undefined);
 });
 
-test('VG247 订阅无近期稿时 VGC 署名独立，原订阅恢复后优先用回，双路断开不假报',async()=>{
-  const f=feed('VG247');
+test('AUTOMATON 订阅无近期稿时 VGC 署名独立，原订阅恢复后优先用回，双路断开不假报',async()=>{
+  const f=feed('AUTOMATON 游戏新闻');
   const recent=article('行业报道','https://www.videogameschronicle.com/news/example/');
-  const r=await readFeed(f,async u=>u===f.url?old('www.vg247.com'):recent+article('错误域名','https://videogameschronicle.com.test/a'),now);
+  const r=await readFeed(f,async u=>u===f.url?article('旧稿','https://automaton-media.com/en/news/old/','2026-06-02'):recent+article('错误域名','https://videogameschronicle.com.test/a'),now);
   assert.equal(r.items.length,1);
-  assert.match(r.report.error,/VG247.*2026-06-02/);
+  assert.match(r.report.error,/AUTOMATON 游戏新闻.*2026-06-02/);
   assert.equal(r.items[0].source,'VGC 游戏报道');
   assert.equal(r.report.name,r.items[0].source);
   assert.equal(r.report.backup,true);
-  const direct=await readFeed(f,async()=>article('原站回归','https://www.vg247.com/article'),now);
-  assert.equal(direct.items[0].source,'VG247');
+  const direct=await readFeed(f,async()=>article('原站回归','https://automaton-media.com/en/news/article/'),now);
+  assert.equal(direct.items[0].source,'AUTOMATON 游戏新闻');
   assert.equal(direct.report.backup,undefined);
-  const empty=await readFeed(f,async u=>u===f.url?old('www.vg247.com'):unavailable(),now);
+  const empty=await readFeed(f,async u=>u===f.url?article('旧稿','https://automaton-media.com/en/news/old/','2026-06-02'):unavailable(),now);
   assert.equal(empty.report.count,0);
-  assert.equal(empty.report.name,'VG247');
+  assert.equal(empty.report.name,'AUTOMATON 游戏新闻');
   assert.equal(empty.report.backupError,'HTTP 503');
 });
 
@@ -180,9 +180,9 @@ test('Nature 原文保留独立题录链接，仿冒域名无法生成期刊信�
 });
 
 test('完整分类统计与状态搜索入口展示真实署名，保留旧分享链接的替代来源提示',async()=>{
-  const f=feed('VG247');
+  const f=feed('AUTOMATON 游戏新闻');
   const categories=await collectNews([{id:'cat',name:'新闻',subs:[{id:'games',name:'游戏',feeds:[f]}]}],{
-    limit:18,readText:async u=>u===f.url?article('旧新闻','https://www.vg247.com/article','2001-01-01'):
+    limit:18,readText:async u=>u===f.url?article('旧新闻','https://automaton-media.com/en/news/article/','2001-01-01'):
       article('新报道','https://www.videogameschronicle.com/news/article/',new Date(Date.now()-3600000).toISOString())
   });
   const sub=categories[0].subs[0];
@@ -191,7 +191,7 @@ test('完整分类统计与状态搜索入口展示真实署名，保留旧分�
   const html=renderNews(data,state,()=>'-');
   assert.match(html,/data-find-feed/);
   assert.match(html,/备用 1/);
-  assert.match(html,/VG247 · 最新有效日期 2001-01-01/);
+  assert.match(html,/AUTOMATON 游戏新闻 · 最新有效日期 2001-01-01/);
   assert.match(html,/data-feed-state="alternate"/);
   assert.match(html,/新报道/);
   const legacy=renderNews(data,{...state,newsSource:'VG247'},()=>'-');

@@ -2,6 +2,13 @@
 
 这里记录各版代码提供的功能。线上部署进度可查 [GitHub Actions](https://github.com/wuge1481/infodiff/actions)，数据更新情况请看[运行状态](https://wuge1481.github.io/infodiff/#status)与各栏目时间。维护和复测细节见[交接记录](docs/HANDOFF.md)。
 
+## v30 · 信息差 AI 总榜与 Nature 论文库
+
+- 新增独立 AI 总榜。按六个来源的共同成绩两两计分，提供观察名单、原分核查、名次敏感度、可分享的模型对比和 JSON 导出。原始榜单与模型实验室均保留。
+- 新增 SimpleBench、MathArena、Terminal-Bench 和 EQ-Bench 四张原始表。修复上架日被过滤的问题，保留 Token 用量和 ARC 专项页。
+- WebKit 和 AUTOMATON 接替两条停更订阅，旧链接提示新入口。Nature 三个专题扩至 47 本选刊，另收 3 本单刊和 2 本按学科筛选的综合刊。论文库支持期刊、DOI、日期范围和阅读状态筛选。
+- 运行状态页列出计分来源、主要专项表和各路题录更新时间。单项采集失败时独立降级。
+
 ## v29 · 期刊题录链接
 
 - 根据实际收录渠道打开题录。Europe PMC 先收录的新论文可直接用 DOI 查询，避免另一套索引尚未登记时出现 404。

@@ -118,8 +118,11 @@ export const CATEGORIES = [
           { name: "Go 博客", url: "https://go.dev/blog/feed.atom" },
           { name: "Rust 博客", url: "https://blog.rust-lang.org/feed.xml" },
           { name: "Kubernetes 博客", url: "https://kubernetes.io/feed.xml" },
-          { name: "MDN 博客", url: "https://developer.mozilla.org/en-US/blog/rss.xml", publisher: "developer.mozilla.org",
+          { name: "WebKit 官方博客", url: "https://webkit.org/feed/", publisher: "webkit.org",
+            home: "https://webkit.org/blog/", paths: ["/blog/"],
             alternates: [
+              { name: "Smashing Magazine", url: "https://www.smashingmagazine.com/feed/", publisher: "smashingmagazine.com",
+                home: "https://www.smashingmagazine.com/articles/" },
               { name: "MDN 开发者说明", format: "mdn-firefox", via: "Mozilla 正式版日期与 MDN 目录",
                 url: "https://product-details.mozilla.org/1.0/firefox_history_major_releases.json",
                 home: "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases" },
@@ -257,14 +260,13 @@ export const CATEGORIES = [
           { name: "GameSpot", url: "https://www.gamespot.com/feeds/mashup/" },
           { name: "GamesRadar", url: "https://www.gamesradar.com/rss/" },
           { name: "Eurogamer", url: "https://www.eurogamer.net/feed", fallback: "eurogamer.net" },
-          { name: "VG247", url: "https://www.vg247.com/feed/news", publisher: "vg247.com",
+          { name: "AUTOMATON 游戏新闻", url: "https://automaton-media.com/en/feed/", publisher: "automaton-media.com",
+            home: "https://automaton-media.com/en/", paths: ["/en/news/", "/en/interviews/", "/en/features/"],
             alternates: [
-              { name: "AUTOMATON 游戏新闻", url: "https://automaton-media.com/en/feed/", publisher: "automaton-media.com",
-                home: "https://automaton-media.com/en/", paths: ["/en/news/", "/en/interviews/", "/en/features/"] },
               { name: "RPG Site 游戏新闻", url: "https://www.rpgsite.net/feed", publisher: "rpgsite.net",
                 home: "https://www.rpgsite.net/news", paths: ["/news/"] },
               { name: "VGC 游戏报道", url: "https://www.videogameschronicle.com/feed/",
-                publisher: "videogameschronicle.com", home: "https://www.videogameschronicle.com/" }
+                publisher: "videogameschronicle.com", home: "https://www.videogameschronicle.com/news/", paths: ["/news/"] }
             ] },
           { name: "Rock Paper Shotgun", url: "https://www.rockpapershotgun.com/feed", fallback: "rockpapershotgun.com" },
           { name: "谷歌新闻·电竞", gnews: "电竞 OR 游戏 OR 新游", hl: "zh-CN", gl: "CN" },
