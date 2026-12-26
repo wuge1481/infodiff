@@ -1,5 +1,5 @@
-import {natureRecord,natureSources,natureJournals} from './nature.js?v=28';
-import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=28';
+import {natureRecord,natureSources,natureJournals} from './nature.js?v=29';
+import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=29';
 
 function weatherIcon(code) {
   const sun = code <= 2;
@@ -213,13 +213,18 @@ function sourceReference(it) {
   // 官方文章可能限制访客访问。保留原文入口，并给读者可核对的出版记录。
   const paper=natureRecord(it.url);
   if (paper && it.url===paper.url) {
+    // 两个索引的登记时间可能相差数天，不能把已收录的论文一律交给另一家查询。
+    const pmc=it.via?.startsWith('Europe PMC ');
+    const record=pmc
+      ? 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query='+encodeURIComponent('DOI:"'+paper.doi+'"')+'&format=json&pageSize=1&resultType=core'
+      : 'https://api.crossref.org/works/'+paper.doi;
     const date=it.publishedAt?.slice(0,10);
     const published=/^\d{4}-\d\d-\d\d$/.test(date)?'<time datetime="'+date+'">'+date+'</time>':'';
     return `<div class="paper-record">
       <div><strong>${esc(paper.journal.title)}</strong>${published}</div>
       <div><span class="paper-doi">${esc(paper.doi)}</span>
         <button type="button" data-copy-doi="${esc(paper.doi)}">${icon('copy',14)}<span aria-live="polite">复制 DOI</span></button>
-        ${external('https://api.crossref.org/works/'+paper.doi,'Crossref 题录 ↗','paper-link')}</div>
+        ${external(record,pmc?'Europe PMC 题录 ↗':'Crossref 题录 ↗','paper-link')}</div>
     </div>`;
   }
   if (it.source==='MDN 开发者说明') {

@@ -2,6 +2,10 @@
 
 这里记录各版代码提供的功能。线上部署进度可查 [GitHub Actions](https://github.com/wuge1481/infodiff/actions)，数据更新情况请看[运行状态](https://wuge1481.github.io/infodiff/#status)与各栏目时间。维护和复测细节见[交接记录](docs/HANDOFF.md)。
 
+## v29 · 期刊题录链接
+
+- 根据实际收录渠道打开题录。Europe PMC 先收录的新论文可直接用 DOI 查询，避免另一套索引尚未登记时出现 404。
+
 ## v28 · 期刊来源与窄屏导航
 
 - Nature 六路改用两套期刊索引，按刊号与 DOI 核对出版记录，原站 RSS 保留为后备。按真实刊名搜索，查看在线发表日期、复制 DOI 或打开题录。

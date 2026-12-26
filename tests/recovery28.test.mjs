@@ -154,3 +154,20 @@ test('学科选刊来源卡列出范围，文章显示实际刊名、日期和�
   assert.match(html,/https:\/\/api.crossref.org\/works\/10.1038\/s44160-026-00123-x/);
   assert.ok(!page(sources,[{...items[0],url:'https://other.test/article'}]).includes('data-copy-doi'));
 });
+
+test('Europe PMC 新收录的文章按 DOI 直达自身题录，不依赖 Crossref 同步进度',()=>{
+  const item={source:'Nature 生命科学',title:'新研究',via:'Europe PMC 专题选刊',
+    publishedAt:'2026-12-23',url:'https://www.nature.com/articles/s41587-026-03438-0'};
+  for(const via of ['Europe PMC 专题选刊','Europe PMC 同刊索引']){
+    const html=page([], [{...item,via}]);
+    const link=html.match(/href="(https:\/\/www\.ebi\.ac\.uk[^"]+)"/)?.[1];
+    assert.ok(link);
+    const url=new URL(link.replaceAll('&amp;','&'));
+    assert.equal(url.pathname,'/europepmc/webservices/rest/search');
+    assert.equal(url.searchParams.get('query'),'DOI:"10.1038/s41587-026-03438-0"');
+    assert.equal(url.searchParams.get('pageSize'),'1');
+    assert.match(html,/Europe PMC 题录/);
+    assert.doesNotMatch(html,/api\.crossref\.org/);
+  }
+  assert.match(page([],[{...item,via:'Crossref 专题选刊'}]),/api\.crossref\.org\/works\/10\.1038\/s41587-026-03438-0/);
+});
