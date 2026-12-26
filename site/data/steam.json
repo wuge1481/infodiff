@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-26T07:04:52.028Z",
+  "updatedAt": "2026-12-26T07:45:05.161Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam多款大作开启特价",
+        "topic": "Steam 多款大作特价促销",
         "category": "折扣",
-        "overview": "Steam多款游戏降价促销，其中《双人成行》降价80%现价¥39.6（原价¥198），《Red Dead Redemption 2》降价75%现价¥69.75（原价¥279），《赛博朋克2077》降价70%现价¥89.4（原价¥298）。",
+        "overview": "Steam 平台开启特价活动，多款热门游戏降价促销，其中《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《赛博朋克 2077》降价 70% 现价 ¥89.4（原价 ¥298）。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -27,9 +27,9 @@
         ]
       },
       {
-        "topic": "Steam新品上架并打折",
+        "topic": "Steam 新品上架并打折",
         "category": "新品",
-        "overview": "Steam新品《Cozy Trails》《MOI》《Splitbeat》《BUBBA PEG SURVIVORS》均降价20%，现价分别为¥28、¥7.99、¥15.2、¥9.6；另有《Pencilman Legend》现价¥5、《奏的逃脱之路》现价¥52。",
+        "overview": "Steam 上架多款新品，其中《Cozy Trails》降价 20% 现价 ¥28（原价 ¥35），《MOI》降价 20% 现价 ¥7.99（原价 ¥9.99），《Splitbeat》降价 20% 现价 ¥15.2（原价 ¥19）。",
         "sources": [
           {
             "title": "Cozy Trails 降价 20% 现价 ¥28 原价 ¥35",
@@ -45,18 +45,37 @@
             "title": "Splitbeat 降价 20% 现价 ¥15.2 原价 ¥19",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/5043970/"
-          },
-          {
-            "title": "Pencilman Legend 现价 ¥5",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5786040/"
           }
         ]
       },
       {
-        "topic": "Steam多款游戏即将推出",
+        "topic": "Xbox Game Pass 2027年1月游戏名单传闻",
+        "category": "瓜",
+        "overview": "据 games.gg 报道，Xbox Game Pass 2027年1月可能包含6款游戏，其中《Armatus》在列。",
+        "sources": [
+          {
+            "title": "Xbox Game Pass 2027年1月据报有6款游戏名单，Armatus在列 - games.gg",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNR29HT2FqbHZXRUI2eXdRX3NxdGlhNFVMX0tiVXI5cXlKUHdhT1BSMXpMZlBTMWlqOGVlSDJ4LU1iQ2V5aTExQU1IY3MxQ2dNSWg0SEpvTEtWQUxRY1d1QU9lcEdyTExlbkllWUVhMzk1djFhS3pwbEZqNWI2azMwSVllVl9jU1h0WXVxczRodWRFVzRxMGJlbVFsNzVXcFJfd1FVbE5uT05vQVNNNUJXbFBhY1VQVGhGLVVSRjgwcFJmeUFHY3JnY2c1Ry0xa0NzNFdrdWdiWWh2S1ZuelVKNg?oc=5"
+          }
+        ]
+      },
+      {
+        "topic": "Nintendo Switch eShop 周榜更新",
+        "category": "动态",
+        "overview": "Nintendo Switch eShop 2026年12月26日周榜显示，《Mario Kart 8 Deluxe》有望超越《Smash Bros.》。",
+        "sources": [
+          {
+            "title": "Nintendo Switch eShop charts – December 26, 2026 – Mario Kart 8 Deluxe looks to overthrow Smash Bros. https://t.co/WOmjjBEa95 - X",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5WQXdiQ0NFdTlTT3RIcUhPb01HOG1CZHVuZklOQlJnMG9Ka0dDZXprSTRmMU1LUGRWSVpleUdoamZYYW9FMkdoQ1c3R1d5LUNjWW1HTC1hd1Y0SVg1bnN3OEdKR2I?oc=5"
+          }
+        ]
+      },
+      {
+        "topic": "Steam 即将推出多款新游",
         "category": "新品",
-        "overview": "Steam即将推出《Boom and Bust: A Minister's Dilemma》《Look Again》《小夜怪奇物语追加肉鸽模式：百夜异闻》《NoBody Found Demo》《Australian Rules Football Manager 2027》《Shhh! Babanne's Junkyard》。",
+        "overview": "Steam 即将推出《Boom and Bust: A Minister's Dilemma》、《Look Again》、《小夜怪奇物语追加肉鸽模式：百夜异闻》等多款游戏。",
         "sources": [
           {
             "title": "Boom and Bust: A Minister's Dilemma",
@@ -72,35 +91,6 @@
             "title": "小夜怪奇物语追加肉鸽模式：百夜异闻",
             "source": "Steam 即将推出",
             "url": "https://store.steampowered.com/app/5899660/"
-          },
-          {
-            "title": "NoBody Found Demo",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5867140/"
-          }
-        ]
-      },
-      {
-        "topic": "Xbox Game Pass 2027年1月据报名单",
-        "category": "动态",
-        "overview": "据games.gg报道，Xbox Game Pass 2027年1月有6款游戏名单，Armatus在列。",
-        "sources": [
-          {
-            "title": "Xbox Game Pass 2027年1月据报有6款游戏名单，Armatus在列 - games.gg",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNR29HT2FqbHZXRUI2eXdRX3NxdGlhNFVMX0tiVXI5cXlKUHdhT1BSMXpMZlBTMWlqOGVlSDJ4LU1iQ2V5aTExQU1IY3MxQ2dNSWg0SEpvTEtWQUxRY1d1QU9lcEdyTExlbkllWUVhMzk1djFhS3pwbEZqNWI2azMwSVllVl9jU1h0WXVxczRodWRFVzRxMGJlbVFsNzVXcFJfd1FVbE5uT05vQVNNNUJXbFBhY1VQVGhGLVVSRjgwcFJmeUFHY3JnY2c1Ry0xa0NzNFdrdWdiWWh2S1ZuelVKNg?oc=5"
-          }
-        ]
-      },
-      {
-        "topic": "Nintendo Switch eShop 榜单动态",
-        "category": "动态",
-        "overview": "Nintendo Switch eShop 2026年12月26日榜单显示，《Mario Kart 8 Deluxe》有望超越《Smash Bros.》。",
-        "sources": [
-          {
-            "title": "Nintendo Switch eShop charts – December 26, 2026 – Mario Kart 8 Deluxe looks to overthrow Smash Bros. https://t.co/WOmjjBEa95 - X",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5WQXdiQ0NFdTlTT3RIcUhPb01HOG1CZHVuZklOQlJnMG9Ka0dDZXprSTRmMU1LUGRWSVpleUdoamZYYW9FMkdoQ1c3R1d5LUNjWW1HTC1hd1Y0SVg1bnN3OEdKR2I?oc=5"
           }
         ]
       }
@@ -118,16 +108,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
     },
     {
-      "name": "博德之门3",
-      "appid": 1086940,
-      "url": "https://store.steampowered.com/app/1086940/",
-      "discount": 35,
-      "price": 174.2,
-      "original": 268,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
-    },
-    {
       "name": "Grand Theft Auto V 增强版",
       "appid": 3240220,
       "url": "https://store.steampowered.com/app/3240220/",
@@ -136,6 +116,16 @@
       "original": 149,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
+    },
+    {
+      "name": "博德之门3",
+      "appid": 1086940,
+      "url": "https://store.steampowered.com/app/1086940/",
+      "discount": 35,
+      "price": 174.2,
+      "original": 268,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
     },
     {
       "name": "Stardew Valley",
@@ -297,7 +287,7 @@
       "price": 19.6,
       "original": 28,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3625250/283e0a0c2ee2eeec6f7b2bd9e18aab4840e08c4c/capsule_616x353.jpg?t=1798265680"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3625250/283e0a0c2ee2eeec6f7b2bd9e18aab4840e08c4c/capsule_616x353.jpg?t=1798270639"
     },
     {
       "name": "Salty Pop!",
@@ -432,16 +422,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5899660/c9002ff714b9b40a675cb4f6c552046ee380c79d/capsule_616x353.jpg?t=1797906811"
     },
     {
-      "name": "NoBody Found Demo",
-      "appid": 5867140,
-      "url": "https://store.steampowered.com/app/5867140/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867140/34a7effd5b4601756d13d011fc99ac3548f7145a/capsule_616x353.jpg?t=1797855739"
-    },
-    {
       "name": "Australian Rules Football Manager 2027",
       "appid": 5707380,
       "url": "https://store.steampowered.com/app/5707380/",
@@ -450,6 +430,16 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5707380/a6ad3f16906d0945dc40a426166e734e539716ee/capsule_616x353.jpg?t=1797264495"
+    },
+    {
+      "name": "NoBody Found Demo",
+      "appid": 5867140,
+      "url": "https://store.steampowered.com/app/5867140/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867140/34a7effd5b4601756d13d011fc99ac3548f7145a/capsule_616x353.jpg?t=1797855739"
     },
     {
       "name": "Shhh! Babanne's Junkyard",
@@ -472,16 +462,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5830580/0ed286f7c587c07150f45d9b503e64e7064e609b/capsule_616x353.jpg?t=1798135710"
     },
     {
-      "name": "深緑の雫の中で",
-      "appid": 5335700,
-      "url": "https://store.steampowered.com/app/5335700/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335700/6c6084d897d880b1178f9dfbe9c70f00abfb952f/capsule_616x353.jpg?t=1796488801"
-    },
-    {
       "name": "『   』하지 않으면 나가지 못하는 방",
       "appid": 5795550,
       "url": "https://store.steampowered.com/app/5795550/",
@@ -490,6 +470,16 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5795550/74891d72a63291be404ded8621fa1bd85208d9e8/capsule_616x353.jpg?t=1797298507"
+    },
+    {
+      "name": "深緑の雫の中で",
+      "appid": 5335700,
+      "url": "https://store.steampowered.com/app/5335700/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335700/6c6084d897d880b1178f9dfbe9c70f00abfb952f/capsule_616x353.jpg?t=1796488801"
     },
     {
       "name": "Elsher",
@@ -726,6 +716,6 @@
       }
     ]
   },
-  "fp": "4763baa2c9e2eb3c",
+  "fp": "77126968d551a093",
   "note": ""
 }

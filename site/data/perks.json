@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T07:04:56.244Z",
+  "updatedAt": "2026-12-26T07:45:09.194Z",
   "domestic": [
     {
       "id": "cn-01",
@@ -18,7 +18,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-07",
+      "id": "cn-06",
       "name": "腾讯云混元（TokenHub）",
       "url": "https://console.cloud.tencent.com/tokenhub",
       "benefit": "新用户首次开通赠送一次性免费体验包：语言与多模态理解模型每款 100万 Tokens，部分视频/Hy3D 模型赠 50–500 积分",
@@ -33,7 +33,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-17",
+      "id": "cn-16",
       "name": "中国移动 MoMA",
       "url": "https://ecloud.10086.cn/portal/product/MaaS",
       "benefit": "2500万 Tokens 免费体验额度（适用于精选自营模型，不含合作/机密模型及 Qwen3.5-35B-A3B）",
@@ -63,7 +63,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-03",
+      "id": "cn-02",
       "name": "智谱AI（GLM）",
       "url": "https://www.bigmodel.cn/",
       "benefit": "新用户赠送 Token 体验包（具体额度以控制台实时活动为准）；特定轻量模型（如 GLM-4-Flash 128K、GLM-4.7-Flash 等）长期免费调用（受并发限制）。",
@@ -78,7 +78,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-08",
+      "id": "cn-07",
       "name": "MiniMax (稀宇科技)",
       "url": "https://platform.minimax.io/",
       "benefit": "注册并实名认证可查看控制台活动代金券/兑换码（随活动变动）；国内站 minimax.cn 提供 M Plan Free 免费档",
@@ -93,7 +93,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-13",
+      "id": "cn-12",
       "name": "科大讯飞星火 / 星辰 MaaS（星火开放平台）",
       "url": "https://maas.xfyun.cn/",
       "benefit": "星辰 MaaS 平台 Spark-X2.6 限时免费 10 亿 Tokens（每用户限领 1 次）；9 款模型推理免费/限时免费（Spark-X2.6-4B/1.7B、Spark-X2.5-4B/1.7B、PaddleOCR-VL-1.6、DeepSeek-OCR、HunyuanOCR、Qwen3-Reranker-8B、Qwen3-Embedding-8B）；星火 Lite API 仍永久免费",
@@ -108,7 +108,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-15",
+      "id": "cn-14",
       "name": "中国电信 (天翼AI / 息壤)",
       "url": "https://ctxirang.ctyun.cn/",
       "benefit": "息壤智算免费量包：每个支持模型赠送 50万 Tokens（原 2500 万 Tokens 为 2026 年 3 月春节限时活动）",
@@ -123,7 +123,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-19",
+      "id": "cn-18",
       "name": "360智脑",
       "url": "https://ai.360.com/open",
       "benefit": "个人实名认证首次认证送 20 元体验金（支付宝刷脸）；企业实名认证首次认证送 20 元体验金（营业执照）",
@@ -138,7 +138,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-20",
+      "id": "cn-19",
       "name": "云知声山海 MaaS（AI开放平台）",
       "url": "https://maas.unisound.com/",
       "benefit": "U Plan Free（¥0/月）：每周 2,500 积分 + 每 5 小时 500 积分动态窗口（覆盖 U2-Flash / U2-Med，高缓存命中下约 6,068 万 Tokens/周），另赠周期免费配额（U2-ASR 8h、U2-TTS 4万字、U2-OCR 737.5万 Token 等）；U2-Decision 限时免费（¥0） ai.unisound.com 语音类服务：注册送 7 天礼包，个人认证延长至 180 天，企业认证 10 倍量 / 365 天",
@@ -333,21 +333,6 @@
       "hasStudent": false
     },
     {
-      "id": "cn-02",
-      "name": "蚂蚁数科大模型服务平台（DTMaaS）",
-      "url": "https://maas.antdigital.com/",
-      "benefit": "Token Plan for Agent 提供 免费版（¥0，1,000 Credits，新客限 1 次）；另在模型广场提供 5 款限时免费模型（LingSante-3.1-air-VL、LingSante-MedGuard-4B、LingSante-3.1-flash、LingDT-Decision-Fast-1.0、LingDT-Decision-1.0，后者标 60 RPM）",
-      "validity": "套餐 Credits 按周期发放，到期未用完不结转、不退款（具体期限以控制台为准）",
-      "expiresAt": "",
-      "status": "unverified",
-      "referral": "控制台横幅已核实：「邀请新人，各得积分，注册成功各得 2,000 Credits」；提报反馈新用户注册后 24 小时内补录邀请码生效（因核验时登录会话过期，补录时限弹窗规则以控制台内实际显示为准）",
-      "student": "",
-      "requirement": "需通过蚂蚁数字科技统一登录（cloudauth.cloud.alipay.com）注册并进入控制台创建 API Key（含 Token Plan API Key 与按量付费 API Key 两种）",
-      "note": "蚂蚁集团旗下企业级 MaaS 平台，聚合 141 款模型（16 家厂商）。统一 Base URL https://maas-api.antdigital.com/v1，兼容 OpenAI 与 Anthropic 协议（支持 Claude Code、OpenCode、Qwen Code、OpenClaw 等）；Token Plan 另提供探索版 ¥29/月（3,750 Credits）至规模版 ¥1,289/月（200,000 Credits），按模型倍率计费（以 qwen3.7-plus 为 1x 基准）。核实于 2026-12-19。",
-      "verifiedAt": "2026-12-19",
-      "hasStudent": false
-    },
-    {
       "id": "cn-42",
       "name": "openKylin（开放麒麟 Token 中心）",
       "url": "https://www.openkylin.top/downloads/",
@@ -363,7 +348,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-04",
+      "id": "cn-03",
       "name": "美团 LongCat",
       "url": "https://longcat.chat/platform/",
       "benefit": "完成实名认证即送 1000万 Tokens（新老实名用户均有效） 特惠资源包：新品尝鲜包 5000万 Tokens ¥9.90（原价¥99，限购1次）；进阶特惠包 5000万 Tokens ¥29.90（原价¥99）；深度使用包 10亿 Tokens ¥399（原价¥1999）",
@@ -378,7 +363,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-05",
+      "id": "cn-04",
       "name": "阿里云百炼（Model Studio）",
       "url": "https://bailian.console.aliyun.com/",
       "benefit": "新用户每个支持模型赠送 100万 Tokens 免费推理额度（输入输出共享，涵盖 Qwen3.7-Plus / Qwen3.6-Plus 及 DeepSeek、GLM 等主流模型）；另赠标准版知识库 720小时。",
@@ -393,7 +378,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-06",
+      "id": "cn-05",
       "name": "百度智能云千帆",
       "url": "https://cloud.baidu.com/product/qianfan.html",
       "benefit": "新用户注册并实名认证赠送 20元全平台无门槛代金券（原每模型 100 万 Tokens 政策已调整）",
@@ -408,7 +393,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-09",
+      "id": "cn-08",
       "name": "Kimi 开放平台",
       "url": "https://platform.moonshot.cn/",
       "benefit": "中国大陆手机号注册并完成实名认证后，自动发放 15 元 体验金",
@@ -423,7 +408,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-10",
+      "id": "cn-09",
       "name": "火山引擎（火山方舟）",
       "url": "https://www.volcengine.com/product/ark",
       "benefit": "每个大模型（如豆包系列）均提供 50万 Tokens 免费推理额度",
@@ -438,7 +423,7 @@
       "hasStudent": true
     },
     {
-      "id": "cn-11",
+      "id": "cn-10",
       "name": "PPIO 派欧云",
       "url": "https://ppio.com/",
       "benefit": "新用户受邀注册立得 ¥5 免费额度（约 500 万 DeepSeek-V3 Tokens）；控制台模型列表提供带 「免费」 标签的免费体验模型",
@@ -453,7 +438,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-12",
+      "id": "cn-11",
       "name": "DeepSeek（深度求索）",
       "url": "https://platform.deepseek.com/",
       "benefit": "新用户赠送余额 ¥1.00 CNY（原 500 万 Tokens / ¥10 赠额已调整）",
@@ -468,7 +453,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-14",
+      "id": "cn-13",
       "name": "StreamLake (快手万擎)",
       "url": "https://www.streamlake.com/",
       "benefit": "早期 KAT-Coder-Air-V1 免费版本及 Pro V1 赠送 2000 万 Tokens 活动已随版本迭代调整，最新新用户赠额以控制台为准",
@@ -483,7 +468,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-16",
+      "id": "cn-15",
       "name": "商汤大装置（SenseNova）",
       "url": "https://www.sensenova.cn/",
       "benefit": "Token Plan Free·公测（¥0/月）：通用积分池模式，滚动 5 小时窗口上限 12 万积分（另设周窗口额度）",
@@ -498,7 +483,7 @@
       "hasStudent": false
     },
     {
-      "id": "cn-18",
+      "id": "cn-17",
       "name": "数眼智能 (DataEye)",
       "url": "https://shuyanai.com/",
       "benefit": "新用户注册并绑定手机号赠送 50万 Tokens API 额度",
@@ -631,6 +616,21 @@
       "note": "OpenAI 兼容，Base URL https://opencsg.com/aigateway/v1；公开 /models 包含 deepseek-v4-pro、deepseek-v4.1-flash-1017、kimi-k3、qwen3.8-max、glm-5.3、MiniMax-M2.5、OpenCSG/Agentic-27B 等模型。活动入口保留 issue #18 提报者邀请参数（实访活动页核实于 2026-12-12）。；活动/领取入口：开放引力 OPC 先锋挑战赛（提报者提供）",
       "verifiedAt": "2026-12-12",
       "hasStudent": true
+    },
+    {
+      "id": "cn-20",
+      "name": "蚂蚁数科大模型服务平台（DTMaaS）",
+      "url": "https://maas.antdigital.com/",
+      "benefit": "Token Plan for Agent 仍提供 免费版一月体验（¥0，1,000 Credits，新客限 1 次），但实测额度消耗较快、实际使用不太耐用；另在模型广场提供 5 款限时免费模型（LingSante-3.1-air-VL、LingSante-MedGuard-4B、LingSante-3.1-flash、LingDT-Decision-Fast-1.0、LingDT-Decision-1.0，后者标 60 RPM）",
+      "validity": "免费版体验期 1 个月；套餐 Credits 按周期发放，到期未用完不结转、不退款（具体期限以控制台为准）",
+      "expiresAt": "",
+      "status": "unverified",
+      "referral": "邀请活动已过期（原「邀请新人双方各得 2,000 Credits」活动已失效",
+      "student": "",
+      "requirement": "需通过蚂蚁数字科技统一登录（cloudauth.cloud.alipay.com）注册并进入控制台创建 API Key（含 Token Plan API Key 与按量付费 API Key 两种）",
+      "note": "蚂蚁集团旗下企业级 MaaS 平台，聚合 141 款模型（16 家厂商）。统一 Base URL https://maas-api.antdigital.com/v1，兼容 OpenAI 与 Anthropic 协议（支持 Claude Code、OpenCode、Qwen Code、OpenClaw 等）；Token Plan 另提供探索版 ¥29/月（3,750 Credits）至规模版 ¥1,289/月（200,000 Credits），按模型倍率计费（以 qwen3.7-plus 为 1x 基准）。 因邀请活动已过期且免费版 1,000 Credits 实测消耗较快不太耐用，已下调排名，仅建议轻度尝鲜（更新于 2026-12-24）。",
+      "verifiedAt": "",
+      "hasStudent": false
     }
   ],
   "global": [

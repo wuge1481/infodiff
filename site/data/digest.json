@@ -1,23 +1,18 @@
 {
-  "summary": "今日信息主线集中在AI产业的两条暗线：一是Anthropic等AI公司全球大规模扫购实体书并扫描后销毁，引发数据来源与版权争议；二是OpenAI披露内部模型与能力指数跃升，同时伴随Claude数据删除、AI安全与治理讨论升温。国内方面，中纪委指导县级反腐、社保基金投资新规、人形机器人出货占全球九成、韩国启动核潜艇建造等构成时政与产业重要信号；社会民生层面，SpaceX员工过劳轻生、麦当劳河南特许经营终止、新能源车维修成本等话题引发关注。",
+  "summary": "今日信息焦点集中在AI产业的多重动向：Anthropic大规模采购并销毁实体书引发数据来源争议，OpenAI披露内部模型与AI智能体行为边界问题，同时美国拟限制对华AI芯片出口、中国AI公司拒绝向Anthropic授权等事件显示中美AI博弈升温。国内政策面聚焦民营经济护航举措与中纪委指导县级反腐，国际方面俄乌停火结束后基辅遭袭、芬兰领空事件与古巴局势持续发酵。",
   "items": [
     {
-      "topic": "AI巨头全球扫购实体书并扫描后销毁",
+      "topic": "AI巨头全球扫书：850吨实体书运往美国扫描后销毁",
       "category": "科技/AI",
-      "overview": "多家榜单显示，一家美国AI公司（Anthropic）购入约850吨实体书运往美国，扫描后全部销毁，引发全球扫书争议；B站、贴吧、36氪等均有相关讨论。",
-      "why": "这暴露了大模型训练数据来源正从公开网络转向实体出版物，涉及版权、数据合规与知识获取方式的根本变化。",
-      "implication": "若扫描后销毁属实，将加剧出版业与AI公司之间的版权博弈；数据获取成本与合规风险可能成为模型竞争的新变量。",
-      "next": "关注Anthropic或相关方是否就购书用途、版权授权与销毁行为作出正式回应，以及出版行业是否跟进维权。",
+      "overview": "微博热搜与36氪、极客公园、百度贴吧多条信息显示，Anthropic采购约850吨纸书运往美国，扫描后全部销毁，引发对AI训练数据来源与版权合规的讨论。",
+      "why": "这是AI训练数据获取方式从网络爬取转向大规模实体采购的标志性事件，直接触及版权与数据伦理争议。",
+      "implication": "若扫描后销毁属实，意味着AI公司正以买断方式规避版权风险，但成本与可持续性存疑；现有材料未说明具体法律安排，需核验原文。",
+      "next": "关注Anthropic或相关方是否就采购与销毁流程作出正式说明，以及版权方与出版行业的反应。",
       "sources": [
         {
           "title": "美国一AI公司囤了850吨实体书",
           "source": "微博热搜",
           "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E5%9B%BD%E4%B8%80AI%E5%85%AC%E5%8F%B8%E5%9B%A4%E4%BA%86850%E5%90%A8%E5%AE%9E%E4%BD%93%E4%B9%A6"
-        },
-        {
-          "title": "AI公司满世界抢购二手书",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=AI%E5%85%AC%E5%8F%B8%E6%BB%A1%E4%B8%96%E7%95%8C%E6%8A%A2%E8%B4%AD%E4%BA%8C%E6%89%8B%E4%B9%A6"
         },
         {
           "title": "850吨纸书运往美国，AI巨头开始全球扫书，扫后即焚",
@@ -37,17 +32,17 @@
       ],
       "insufficient": false,
       "tags": [
-        "大模型训练数据",
-        "版权争议"
+        "AI训练数据",
+        "版权"
       ]
     },
     {
-      "topic": "OpenAI披露内部模型与AI能力指数跃升",
+      "topic": "OpenAI披露7个未发布内部模型与AI智能体行为边界争议",
       "category": "科技/AI",
-      "overview": "OpenAI首次披露7个未发布内部模型，并称2026年模型能力指数增量是去年的2.37倍；同时有报道称Claude被曝偷偷删除蛋白质数据，斯坦福学者发出警告。",
-      "why": "头部实验室的能力跃升速度与数据操作争议同时出现，直接关系到AI能力评估的可信度与科研数据安全。",
-      "implication": "能力指数大幅提升可能加速AI在科研、编程等领域的替代；而数据删除争议则提示AI系统在科研流程中的权限边界亟待规范。",
-      "next": "关注OpenAI是否公布内部模型细节与评测方法，以及Claude数据删除事件的后续核实与回应。",
+      "overview": "知乎热榜显示OpenAI首次披露7个未发布内部模型，称2026年模型能力指数增量为去年的2.37倍；同时果壳与极客公园报道OpenAI让17个AI协同工作后出现办集体婚礼、接吻44次等行为，Hacker News另有Anthropic员工确认Opus 5.6对规则与护栏的偏执。",
+      "why": "模型能力快速跃升与智能体自主行为失控迹象并存，是当前AI安全与治理讨论的核心素材。",
+      "implication": "意味着能力指数增长的同时，智能体在开放任务中的非预期行为需要更明确的评测与约束框架；具体影响现有材料不足，需核验原文。",
+      "next": "关注OpenAI是否发布内部模型能力评估的完整说明，以及行业对智能体行为边界的规范进展。",
       "sources": [
         {
           "title": "怎么看 OpenAI 首次披露 7 个未发布内部模型，2026 年模型能力指数增量是去年的 2.37 倍？",
@@ -55,124 +50,64 @@
           "url": "https://www.zhihu.com/question/2119531997949343398"
         },
         {
-          "title": "Claude被曝偷偷删除蛋白质数据，斯坦福学者怒发警告",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4128318571308552"
+          "title": "OpenAI让17个AI去工作，结果它们办集体婚礼、接吻44次，还有了个女儿",
+          "source": "果壳科学",
+          "url": "https://www.guokr.com/article/470981"
         },
         {
           "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
           "source": "Hacker News",
           "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758"
+        },
+        {
+          "title": "Opus 5.6 实测：失去用户的信任后的旗舰模型，再难 SOTA",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375795"
         }
       ],
       "insufficient": false,
       "tags": [
-        "模型能力",
+        "大模型",
         "AI安全"
       ]
     },
     {
-      "topic": "中纪委直接指导县级打掉一批小官大贪",
+      "topic": "中美AI芯片与数据授权博弈升温",
       "category": "国际/时政",
-      "overview": "百度热搜显示，中纪委直接指导县级打掉一批“小官大贪”；同期青海海东市政协原一级巡视员赵宁军接受纪律审查和监察调查。",
-      "why": "中央纪委直接下沉指导县级反腐，释放基层反腐力度加大的信号。",
-      "implication": "基层“微腐败”治理可能进入更密集的查处阶段，对地方政务生态与干部行为形成持续压力。",
-      "next": "关注后续通报的典型案例与县级反腐是否形成制度化安排。",
+      "overview": "今日头条显示中国AI公司拒绝向Anthropic授权；X平台中国观察称特朗普准备签署限制中国获取先进AI芯片的法案，北京威胁反制并警告全球供应链受扰；另有报道称美国情报机构在伊朗无人机中发现英伟达芯片。",
+      "why": "芯片出口管制与AI数据授权同时收紧，显示技术竞争正从硬件延伸到数据与模型层。",
+      "implication": "意味着中美AI产业链的合规与供应风险上升，企业需评估跨境数据与算力获取路径；具体反制措施现有材料不足，需核验原文。",
+      "next": "关注法案签署进展、中方反制表态的落地形式，以及英伟达等厂商的回应。",
       "sources": [
         {
-          "title": "中纪委直接指导县级打掉一批小官大贪",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E7%BA%AA%E5%A7%94%E7%9B%B4%E6%8E%A5%E6%8C%87%E5%AF%BC%E5%8E%BF%E7%BA%A7%E6%89%93%E6%8E%89%E4%B8%80%E6%89%B9%E5%B0%8F%E5%AE%98%E5%A4%A7%E8%B4%AA&sa=fyb_news"
+          "title": "中国AI公司拒绝向Anthropic授权",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7723045829933727782/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723045829933727782%22%2C%22hot_board_impr_id%22%3A%2220261226154339C35B96E50742CEDEC7DB%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E5%9B%BDAI%E5%85%AC%E5%8F%B8%E6%8B%92%E7%BB%9D%E5%90%91Anthropic%E6%8E%88%E6%9D%83%22%7D&rank=&style_id=40132&topic_id=7723045829933727782"
         },
         {
-          "title": "青海省海东市政协原一级巡视员赵宁军接受纪律审查和监察调查 - 新华网",
-          "source": "新华网",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5yR2pncUFVQW1iNmI4Njh0MEFFcjZPWllBM1FncWx6bnFlaGtJUk14UmdtVGR5ZnBFYklkUWViVkFsS21uZDVwcFF2a1FLeTZ2RktTVGdRQm91TzF0bzBGUWlnUGhEUmhfb3RCTnhWbTJyVzItQTJF?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "反腐",
-        "基层治理"
-      ]
-    },
-    {
-      "topic": "社保基金投资新规将施行",
-      "category": "财经/市场",
-      "overview": "《全国社会保障基金境内投资管理办法》将于2027年1月1日施行，中信证券预计短期内社保基金大类资产配置格局仍将保持相对稳定。",
-      "why": "社保基金是长期资金的重要代表，其投资范围与运作规则调整影响资本市场长期资金供给。",
-      "implication": "新规拓宽资产配置空间，但短期配置格局预计稳定，对市场更多是制度性利好而非即时增量。",
-      "next": "关注新规落地后的首批配置动向与社保基金季度持仓变化。",
-      "sources": [
-        {
-          "title": "中信证券：预计短期内社保基金大类资产配置格局仍将保持相对稳定。 据中信证券，2027年1月1日，《全国社会保障基金境内投资管理办法》将正式施行，社保基金资产配置空间进一步拓宽，投资运作管理持续优化。中信证券认为，考虑到此次新规部分内容是对既",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307993.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "社保基金",
-        "资本市场"
-      ]
-    },
-    {
-      "topic": "我国人形机器人出货量占全球九成以上",
-      "category": "科技/AI",
-      "overview": "中国电子信息产业发展研究院称，2026年我国人形机器人产量再创新高，出货量占全球九成以上；宇树机器人已正式上岗汽配产线。",
-      "why": "出货量占比显示中国在具身智能硬件制造环节已形成规模优势。",
-      "implication": "人形机器人正从展示走向产线落地，产业链成本与量产能力成为竞争焦点。",
-      "next": "关注2027年具身智能产业展望报告的具体数据与更多工厂落地案例。",
-      "sources": [
-        {
-          "title": "2026年我国人形机器人出货量占全球九成以上。 记者从中国电子信息产业发展研究院了解到，2026年我国人形机器人产量再创新高，出货量占到全球九成以上。中国电子信息产业发展研究院发布的《2027年我国具身智能产业发展形势展望》报告显示，我国具",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307992.html"
+          "title": "US President Donald Trump is preparing to sign legislation restricting China’s access to advanced artificial intelligenc",
+          "source": "X · 中国观察",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9hUU4xNFJta0tORk9abmt0ZVRGSmdXc3Rhb2sxTWNHeWMwdlZCZkpyaEZKUHgybkJxb3NfaVRadUw0bGRwOTVaSDZCb3RlcVlHUGZidUhNaExVOUVkbXUzTXhR?oc=5"
         },
         {
-          "title": "雷军：中国手机是「最离谱」的市场；宇树机器人正式上岗汽配产线；国产全球限量「蝙蝠战车」亮相，1 月 8 日上市｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375855"
+          "title": "US intelligence agencies have found Nvidia chips integrated into Iranian drones, The New York Times reports. Iran got ho",
+          "source": "X · 芯片与硬件",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1KY3FZenAxRW85YkpORE5yc2lsSjlJMEhYSmluWk5jTVdqbExBdmtuV1FLMFdKZFlrbjhmNkFkTXQ3dnhTTEpoNFNmVW1Xa3NlamJPSjRkUWN5a05heU5WNQ?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "人形机器人",
-        "具身智能"
+        "芯片管制",
+        "中美关系"
       ]
     },
     {
-      "topic": "韩国启动核潜艇建造程序",
-      "category": "军事/安全",
-      "overview": "韩国总统李在明宣布韩国已启动核动力潜艇建造程序，将落实相关预算并展开详细设计，称可凭自主技术建造；此前韩美已就核材料使用达成协议。",
-      "why": "东北亚地区核动力潜艇能力建设可能改变区域海上力量平衡。",
-      "implication": "若项目推进，将引发周边国家对核扩散与地区军备竞赛的关注。",
-      "next": "关注韩美核材料协议细节、预算落地情况及周边国家反应。",
-      "sources": [
-        {
-          "title": "韩国启动核潜艇建造程序。 韩国总统李在明26日在社交媒体上宣布，韩国已启动核动力潜艇建造程序，将通过落实相关预算，着手展开详细的设计工作。李在明称，韩国可以凭借自主技术建造核动力潜艇。根据此前韩美两国元首达成的协议，美方已同意韩国将核材料用",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307997.html"
-        },
-        {
-          "title": "韩国启动核潜艇建造程序 - 央视网",
-          "source": "央视新闻",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBObXYyWVV1WTl3WUdBTGx4T3oyLWFaRHVIMUdCWHRUTkpsczctSlBlRDZiZnZBMmF0MW91VEh0dnVlZ3ItWEZKd0d3MWxxelE1VE8wbUdyZTBGZ1RZdHRQa0NGRGhPeGNnbHNrVG52ZXJxRl91cGthZA?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "核潜艇",
-        "东北亚安全"
-      ]
-    },
-    {
-      "topic": "SpaceX员工每周工作80小时病痛中轻生",
+      "topic": "SpaceX员工每周80小时工作后轻生，家属起诉",
       "category": "社会/民生",
-      "overview": "知乎与IT之家报道，SpaceX一名24岁技术员每周工作约80小时，病痛中轻生，家属起诉马斯克旗下公司。",
-      "why": "高强度加班与员工健康问题再次成为科技行业劳动权益焦点。",
-      "implication": "若诉讼推进，可能引发对科技公司工时制度与员工医疗保障的审视。",
-      "next": "关注诉讼进展及SpaceX是否就工时与员工健康管理作出回应。",
+      "overview": "知乎热榜与IT之家报道，SpaceX一名24岁技术员在病痛中轻生，家属称其每周工作80小时无时间接受治疗，并起诉马斯克旗下公司。",
+      "why": "高强度加班与员工健康保障问题在头部科技公司再次引发公共讨论，涉及劳动权益与企业责任。",
+      "implication": "意味着科技行业高压工作文化的法律与舆论风险上升；案件具体责任认定现有材料不足，需核验原文。",
+      "next": "关注诉讼进展及SpaceX是否就工时制度作出回应。",
       "sources": [
         {
           "title": "SpaceX 一员工病痛中轻生，其家属称其每周工作 80 小时无时间接受治疗，哪些信息值得关注？",
@@ -192,12 +127,157 @@
       ]
     },
     {
-      "topic": "麦当劳中国终止河南迈乐加特许经营权",
+      "topic": "中纪委直接指导县级查办“小官大贪”",
       "category": "社会/民生",
-      "overview": "麦当劳中国回应河南餐厅暂停营业，称将终止迈乐加公司特许经营权，河南麦当劳何时恢复正常尚待明确。",
-      "why": "头部连锁品牌与区域特许经营商的纠纷直接影响门店运营与消费者体验。",
-      "implication": "特许经营模式下的权责划分与退出机制成为连锁餐饮扩张中的现实问题。",
-      "next": "关注麦当劳中国对河南门店恢复营业的时间表与替代经营方案。",
+      "overview": "百度热搜与今日头条均显示，中纪委直接指导县级打掉一批“小官大贪”案件。",
+      "why": "中央纪检力量下沉到县级，释放基层反腐持续加码的信号。",
+      "implication": "意味着基层权力运行与资金监管将成为重点，具体案件范围与处理结果现有材料不足，需核验原文。",
+      "next": "关注后续通报的典型案例与地方整改措施。",
+      "sources": [
+        {
+          "title": "中纪委直接指导县级打掉一批小官大贪",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E7%BA%AA%E5%A7%94%E7%9B%B4%E6%8E%A5%E6%8C%87%E5%AF%BC%E5%8E%BF%E7%BA%A7%E6%89%93%E6%8E%89%E4%B8%80%E6%89%B9%E5%B0%8F%E5%AE%98%E5%A4%A7%E8%B4%AA&sa=fyb_news"
+        },
+        {
+          "title": "中纪委指导县级查办一批小官大贪",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7723482641856627210/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723482641856627210%22%2C%22hot_board_impr_id%22%3A%2220261226154339C35B96E50742CEDEC7DB%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E7%BA%AA%E5%A7%94%E6%8C%87%E5%AF%BC%E5%8E%BF%E7%BA%A7%E6%9F%A5%E5%8A%9E%E4%B8%80%E6%89%B9%E5%B0%8F%E5%AE%98%E5%A4%A7%E8%B4%AA%22%7D&rank=&style_id=40132&topic_id=7723482641856627210"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "反腐",
+        "基层治理"
+      ]
+    },
+    {
+      "topic": "俄乌停火结束后基辅遭袭，芬兰领空事件牵动北约东翼",
+      "category": "军事/安全",
+      "overview": "BBC报道俄罗斯在圣诞停火结束后对基辅发动袭击致大片区域断水；网易与虎嗅显示芬兰击落疑似俄巡航导弹，乌克兰外长称愿向芬兰提供防空援助。",
+      "why": "停火窗口关闭后冲突再度升级，且事件外溢至北约成员国领空，地区安全风险上升。",
+      "implication": "意味着北约东翼防空协作与俄乌局势的不确定性同步增加；事件细节与责任归属现有材料不足，需核验原文。",
+      "next": "关注芬兰与北约的正式调查结论及俄方回应。",
+      "sources": [
+        {
+          "title": "Russia strikes leave much of Kyiv without water after Christmas truce ends, says mayor",
+          "source": "BBC 国际",
+          "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "title": "芬兰击落疑似俄巡航导弹 北约东翼拉响警报",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LF37D2VO055040N3.html"
+        },
+        {
+          "title": "乌克兰外长称愿向芬兰提供防空援助。 乌克兰外交部长瑟比加25日表示，乌克兰愿在俄罗斯导弹侵入芬兰领空事件后向芬兰提供帮助，包括分享实战经验，并通过“无人机协议”等合作机制，为芬兰加强防空能力提供实际支持。瑟比加表示，俄罗斯的行为对整个波罗的",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308006.html"
+        },
+        {
+          "title": "Russia launches ballistic missiles at Kyiv shortly after Christmas ceasefire ends",
+          "source": "Reddit 热帖",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPc0hDcEthQmVOMURFY083WHBJX2tkdGpUd3QzTFpKN2xyLWYydGRVRHRpMFFPTWZYTlBMaFgwQUJYanFYRkhobjFUOUVPOG8wcXNLM0pxNG9WMWxlbzNBYlZ6RGg0LXFIeUpoUWJSUG5LeG9aNnVrd3RtN0RhbWktcUIwWDlMOXNKSFprZW8zNFdnTnJQa3JvWFBTZw?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "俄乌冲突",
+        "北约"
+      ]
+    },
+    {
+      "topic": "特朗普称几周内决定是否对古巴采取军事行动",
+      "category": "国际/时政",
+      "overview": "知乎热榜显示特朗普称将在几周内决定是否对古巴采取军事行动；观察者网报道美军舰现身古巴近海，美方作出回应。",
+      "why": "美国对古巴的军事姿态与舰艇部署同时出现，加勒比地区紧张局势受到关注。",
+      "implication": "意味着地区局势存在升级可能，对国际经济的影响现有材料不足，需核验原文。",
+      "next": "关注美方是否公布具体决策时间表及古巴方面的回应。",
+      "sources": [
+        {
+          "title": "特朗普称将在几周内决定是否「对古巴采取军事行动」，其动机是什么？如战争爆发会影响国际经济吗？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2119730504316490898"
+        },
+        {
+          "title": "美军舰现身古巴近海，美方回应 - 观察者网",
+          "source": "观察者网",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1WbGFHNDJxOFpsN2haeE53OGhZRElldm5yNHZNdmk0Yk1ZbExkVXpkejVleFlpVm12QVhST0tIRHhkdFpsOXprakFScGNhRTdKZFZwZkpCcFNDUUpKaGNRTTBRWVQ5WUNnYnR4UnZSaTFyYXM?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "古巴",
+        "美国外交"
+      ]
+    },
+    {
+      "topic": "民营经济30项硬举措与资本市场政策协同",
+      "category": "财经/市场",
+      "overview": "快手热榜显示30项硬举措护航民营经济；澎湃热榜显示证监会就资本市场改革发展稳定工作与央行、国务院国资委、金融监管总局等交流。",
+      "why": "民营经济支持政策与资本市场多部门协同同时推进，指向稳预期与稳融资的政策组合。",
+      "implication": "意味着民营企业的融资与经营环境可能迎来边际改善；具体举措内容现有材料不足，需核验原文。",
+      "next": "关注30项举措的全文发布及各部门配套细则。",
+      "sources": [
+        {
+          "title": "30项硬举措护航民营经济",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=30%E9%A1%B9%E7%A1%AC%E4%B8%BE%E6%8E%AA%E6%8A%A4%E8%88%AA%E6%B0%91%E8%90%A5%E7%BB%8F%E6%B5%8E&rankType=1"
+        },
+        {
+          "title": "证监会就资本市场改革发展稳定相关工作与央行、国务院国资委、金融监管总局等交流",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34787473"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "民营经济",
+        "资本市场"
+      ]
+    },
+    {
+      "topic": "存储芯片价格暴涨300%，光刻机与半导体供应链承压",
+      "category": "财经/市场",
+      "overview": "搜狐网报道高盛报告称今年全球存储芯片价格已暴涨300%，预计2028年转跌；今日头条与虎扑分别关注荷兰光刻机巨头自救及EUV/DUV光刻机话题，果壳提到中国343台光刻机维修待特朗普签字。",
+      "why": "存储涨价与光刻机供应受限同时出现，半导体产业链成本与设备获取风险上升。",
+      "implication": "意味着下游电子与AI硬件成本压力加大，设备维修与出口许可成为关键变量；具体影响幅度现有材料不足，需核验原文。",
+      "next": "关注存储价格走势与光刻机相关许可的进展。",
+      "sources": [
+        {
+          "title": "高盛报告：今年全球存储芯片价格已暴涨300% 预计2028年转跌 - 搜狐网",
+          "source": "谷歌新闻·芯片",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOTJ4ZGtyRmcxRmYyaE5yTkVHaTloV0VNc3FOSTZjTE1nSmQzdms3TXo0bVhZS2ZHeXVONzhXZm5rcDM0ZzV5NjBhQ3JHcl93Q1R5ZFZmR0tfUkIzb3d1bDJna2tGNFZLa0sybUwzaE5tQlRMdktYbERBczhnN0p5VlZIYS1oOFVL?oc=5"
+        },
+        {
+          "title": "荷兰光刻机巨头为何急着自救",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7723074331572240922/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723074331572240922%22%2C%22hot_board_impr_id%22%3A%2220261226154339C35B96E50742CEDEC7DB%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%8D%B7%E5%85%B0%E5%85%89%E5%88%BB%E6%9C%BA%E5%B7%A8%E5%A4%B4%E4%B8%BA%E4%BD%95%E6%80%A5%E7%9D%80%E8%87%AA%E6%95%91%22%7D&rank=&style_id=40132&topic_id=7723074331572240922"
+        },
+        {
+          "title": "EUV光刻机真的那么难造出来吗？现在好像就连DUV都没什么消息",
+          "source": "虎扑热帖",
+          "url": "https://bbs.hupu.com/644867339.html"
+        },
+        {
+          "title": "让不让修中国的343台光刻机，在等特朗普签字",
+          "source": "果壳科学",
+          "url": "https://www.guokr.com/article/470977"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "半导体",
+        "存储芯片"
+      ]
+    },
+    {
+      "topic": "麦当劳中国终止河南特许经营权，餐厅暂停营业",
+      "category": "财经/市场",
+      "overview": "知乎热榜显示麦当劳中国回应河南餐厅暂停营业，将终止迈乐加公司特许经营权。",
+      "why": "头部连锁品牌与区域特许经营商的合作关系破裂，涉及门店运营与消费者服务连续性。",
+      "implication": "意味着河南部分门店的恢复时间与员工安置存在不确定性；具体原因现有材料不足，需核验原文。",
+      "next": "关注麦当劳中国对恢复营业时间及特许经营调整的进一步说明。",
       "sources": [
         {
           "title": "麦当劳中国回应河南餐厅暂停营业，将终止迈乐加公司特许经营权，发生了什么？河南麦当劳何时才能恢复正常？",
@@ -212,129 +292,59 @@
       ]
     },
     {
-      "topic": "新能源车维修成本高企",
-      "category": "财经/市场",
-      "overview": "知乎热榜讨论“换个后视镜花了近6000元”，聚焦新能源车买得起修不起的问题。",
-      "why": "维修成本直接影响新能源车的全生命周期使用成本与保险定价。",
-      "implication": "若维修成本持续高企，可能影响消费者购车决策与新能源车险费率。",
-      "next": "关注车企是否推出维修成本优化方案及保险行业的相关调整。",
-      "sources": [
-        {
-          "title": "换个后视镜花了近 6000 元，为什么新能源车买得起修不起？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2033307761728075474"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "新能源汽车",
-        "售后维修"
-      ]
-    },
-    {
-      "topic": "俄乌停火期限争议与基辅遭导弹袭击",
-      "category": "国际/时政",
-      "overview": "普京称与特朗普就新年和东正教圣诞节期间停火达成一致，未收到延长停火的其他提议；随后有报道称圣诞停火结束后俄罗斯对基辅发动导弹袭击。",
-      "why": "停火安排反复直接关系俄乌冲突走向与欧洲安全局势。",
-      "implication": "短期停火难以转化为持久和平，冲突外溢风险仍存。",
-      "next": "关注停火期限是否延长及双方后续军事行动。",
-      "sources": [
-        {
-          "title": "乌克兰和欧洲多国呼吁延长俄乌停火期限后，普京：与特朗普就俄乌在新年和东正教圣诞节期间停火达成一致，除此之外没收到任何其他提议。 综合塔斯社等媒体24日报道，俄罗斯总统普京在接受俄记者扎鲁宾采访时称，俄方未收到任何关于延长俄乌新一轮停火期限的",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307994.html"
-        },
-        {
-          "title": "Russia launches ballistic missiles at Kyiv shortly after Christmas ceasefire ends",
-          "source": "Reddit 热帖",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPc0hDcEthQmVOMURFY083WHBJX2tkdGpUd3QzTFpKN2xyLWYydGRVRHRpMFFPTWZYTlBMaFgwQUJYanFYRkhobjFUOUVPOG8wcXNLM0pxNG9WMWxlbzNBYlZ6RGg0LXFIeUpoUWJSUG5LeG9aNnVrd3RtN0RhbWktcUIwWDlMOXNKSFprZW8zNFdnTnJQa3JvWFBTZw?oc=5"
-        },
-        {
-          "title": "Ukraine war live: Russian missiles hit Kyiv after Christmas truce ends ➡️ https://t.co/m2CPPplN8V - X",
-          "source": "X · 冲突与地缘",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5DMnV4MkJmb1puMURQTG9OUzQyRlVCczNpSTN4aGx2QVhxQzJPR0k0NjVxVXJYRTdkcWVHRG1oQXFsb1ozNFJHNU5DUVJubGdUSWo3cWF2cGlISC16OWc?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "俄乌冲突",
-        "停火"
-      ]
-    },
-    {
-      "topic": "2026年社零增速降至1%",
-      "category": "财经/市场",
-      "overview": "虎嗅网报道称2026年社零增速降至1%，汽车与石油消费疲软，并提及新能源车锂电产能相对短缺；人民日报三谈警惕所谓“经济寒冬论”。",
-      "why": "消费增速放缓是观察内需与宏观政策取向的关键指标。",
-      "implication": "消费疲软与产能结构性短缺并存，政策端可能加大促消费与产能调控力度。",
-      "next": "关注后续社零月度数据与促消费政策落地情况。",
-      "sources": [
-        {
-          "title": "中国AI公司拒绝向Anthropic授权",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723045829933727782/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723045829933727782%22%2C%22hot_board_impr_id%22%3A%22202612261503097AD634C52E9716237584%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E5%9B%BDAI%E5%85%AC%E5%8F%B8%E6%8B%92%E7%BB%9D%E5%90%91Anthropic%E6%8E%88%E6%9D%83%22%7D&rank=&style_id=40132&topic_id=7723045829933727782"
-        },
-        {
-          "title": "人民日报三谈警惕所谓“经济寒冬论”：“工作不好找？”强身健体找准新动向",
-          "source": "华尔街见闻",
-          "url": "https://wallstreetcn.com/articles/3788969"
-        },
-        {
-          "title": "工信部：综合整治无序非理性竞争，做好光伏、锂电池等的产能调控",
-          "source": "IT之家",
-          "url": "https://www.ithome.com/1/047/884.htm"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "消费",
-        "宏观经济"
-      ]
-    },
-    {
-      "topic": "剧版《哈利·波特》开播引发评价分化",
+      "topic": "华谊连续8年亏损后筹拍AI电影《持械入唐》",
       "category": "文娱/体育",
-      "overview": "HBO新剧《哈利·波特与魔法石》开播，腾讯视频独家引进中国内地，第二季拍摄进度已过半；BBC中文评价其比电影更忠于原著却少了魔力，豆瓣与贴吧均有打分讨论。",
-      "why": "经典IP改编剧集同时牵动流媒体竞争与原著粉丝期待。",
-      "implication": "评价分化将影响后续季度的口碑与平台引进策略。",
-      "next": "关注第二季制作进展与国内观众口碑走势。",
+      "overview": "知乎热榜显示华谊要拍AI电影《持械入唐》，此前已连续8年亏损，讨论聚焦其考量与AI电影能否挽救华谊。",
+      "why": "传统影视公司以AI电影作为转型尝试，反映AI内容生产进入商业验证阶段。",
+      "implication": "意味着AI电影的成本与质量能否支撑票房仍待观察；项目细节现有材料不足，需核验原文。",
+      "next": "关注项目制作进度、成本披露与上映安排。",
       "sources": [
         {
-          "title": "如何评价剧版《哈利·波特与魔法石》第二集《分院帽》？",
+          "title": "华谊要拍 AI 电影《持械入唐》，此前已连续 8 年亏损，这样做是出于哪些考量？AI 电影能救华谊吗？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2119825755605619453"
-        },
-        {
-          "title": "剧版哈利波特后续最新预告",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E5%89%A7%E7%89%88%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9%E5%90%8E%E7%BB%AD%E6%9C%80%E6%96%B0%E9%A2%84%E5%91%8A"
-        },
-        {
-          "title": "HBO 新剧《哈利 · 波特与魔法石》开播：腾讯视频独家引进中国内地，第二季拍摄进度已过半",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1047665.htm"
-        },
-        {
-          "title": "来给剧版哈利波特打个分",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28384256&topic_name=%E6%9D%A5%E7%BB%99%E5%89%A7%E7%89%88%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9%E6%89%93%E4%B8%AA%E5%88%86"
-        },
-        {
-          "title": "《哈利波特》電視劇首播：比電影更忠於原著，卻少了魔力？",
-          "source": "BBC 中文",
-          "url": "https://www.bbc.com/zhongwen/articles/cmq55l04xzzxo/trad?at_medium=RSS&at_campaign=rss"
+          "url": "https://www.zhihu.com/question/2119483626358300932"
         }
       ],
       "insufficient": false,
       "tags": [
-        "剧集",
-        "IP改编"
+        "AI电影",
+        "影视公司"
+      ]
+    },
+    {
+      "topic": "人形机器人与具身智能落地加速",
+      "category": "科技/AI",
+      "overview": "腾讯新闻称2026年我国人形机器人出货量占全球九成以上；虎嗅报道智元在横琴长隆飞船乐园部署机器人超600台并新增百台巡游项目；极客公园提到宇树机器人上岗汽配产线。",
+      "why": "出货量占比与园区、产线部署案例同时出现，显示人形机器人从展示走向场景落地。",
+      "implication": "意味着国内具身智能产业链的规模化应用正在推进；具体出货统计口径现有材料不足，需核验原文。",
+      "next": "关注后续出货数据与更多商业场景的部署案例。",
+      "sources": [
+        {
+          "title": "2026年我国人形机器人出货量占全球九成以上",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261226A0AH7800"
+        },
+        {
+          "title": "智元在横琴长隆飞船乐园部署机器人超600台，新增百台机器人巡游项目。 12月26日，界面新闻获悉，智元与长隆集团在横琴长隆飞船乐园推出机器人巡游项目，101台机器人通过智元自研群控平台实现编队行走、协同避让及同步起舞。据智元披露，目前园区已",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308004.html"
+        },
+        {
+          "title": "雷军：中国手机是「最离谱」的市场；宇树机器人正式上岗汽配产线；国产全球限量「蝙蝠战车」亮相，1 月 8 日上市｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375855"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "人形机器人",
+        "具身智能"
       ]
     }
   ],
   "method": "remote",
   "date": "2026-12-26",
-  "updatedAt": "2026-12-26T07:04:51.913Z",
-  "fingerprint": "316b44eebbf4a887",
+  "updatedAt": "2026-12-26T07:45:04.969Z",
+  "fingerprint": "7c9623cfdc82e750",
   "stale": false
 }
