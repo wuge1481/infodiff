@@ -1,11 +1,11 @@
 {
-  "summary": "本月总榜话题围绕中央经济工作会议后的政策密集落地、中美G20互动与芯片博弈、甘肃会宁地震救灾、AI模型密集发布与安全争议、以及多起安全事故与反腐通报展开，多条线索跨日持续发酵。",
+  "summary": "本月总榜呈现多条跨日持续发酵的线索：中央经济工作会议后政策密集落地，G20迈阿密峰会与中美元首互动贯穿中下旬，AI模型发布与安全争议持续升温，甘肃会宁地震与纽约华人遇害案等社会事件引发持续关注。",
   "threads": [
     {
       "title": "中央经济工作会议与2027年经济政策密集落地",
       "category": "财经/市场",
       "importance": 92,
-      "development": "从12月初政治局会议定调明年经济与货币政策，到中央经济工作会议召开后国常会部署、财政部与住建部等部门密集出台举措，形成稳楼市、促消费、提养老金、消费税改革等一揽子政策组合。",
+      "development": "12月初中央政治局会议定调明年经济与货币政策，随后中央经济工作会议释放政策信号，国常会部署落实，财政部、住建部、央行等部委密集出台稳楼市、提高养老金、消费税改革、民营经济30项举措等配套政策。",
       "events": [
         {
           "date": "2026-12-07",
@@ -28,8 +28,8 @@
           "topic": "明年起调整部分消费税征收环节、税目、税率"
         },
         {
-          "date": "2026-12-20",
-          "topic": "2027年养老金将适当提高，向待遇较低群体倾斜"
+          "date": "2026-12-24",
+          "topic": "住建部部署2027年工作：稳楼市与基础制度落地并举"
         }
       ],
       "sources": [
@@ -57,10 +57,10 @@
       "insufficient": false
     },
     {
-      "title": "习近平赴美出席G20峰会与中美元首会晤",
+      "title": "G20迈阿密峰会与中美元首互动",
       "category": "国际/时政",
       "importance": 90,
-      "development": "从中方预告习近平将赴美出席G20峰会，到离京、抵达迈阿密并会见多国领导人，最终与特朗普在海湖庄园会晤达成重要共识，中美互动成为本月国际议题主线。",
+      "development": "习近平主席赴美出席G20领导人第二十一次峰会，期间会见多国领导人并与特朗普在海湖庄园会晤，双方达成重要共识，芯片合作与贸易休战成为焦点，峰会成果获多方关注。",
       "events": [
         {
           "date": "2026-12-11",
@@ -112,10 +112,65 @@
       "insufficient": false
     },
     {
-      "title": "甘肃白银会宁5.8级地震及抗震救灾",
-      "category": "社会/民生",
+      "title": "AI模型密集发布与安全争议",
+      "category": "科技/AI",
       "importance": 88,
-      "development": "会宁5.8级地震造成62人遇难，中国地震局启动四级应急响应，救援力量驰援震中，震区随后全面恢复供电并部署安置监测，中央政治局常委会专门研究部署救灾工作。",
+      "development": "OpenAI与Anthropic联合声明称新模型发现加密算法缺陷，引发P-256安全猜测；随后GPT-6.3 Astra与DeepSeek V4.1-Flash同日发布，AI模型竞争升级，同时出现叫停密码学研究、AI宣称攻克数学难题等争议。",
+      "events": [
+        {
+          "date": "2026-12-05",
+          "topic": "DeepSeek发布开源AI风险管控文件"
+        },
+        {
+          "date": "2026-12-05",
+          "topic": "谷歌淘汰P-256 CA证书引AI攻破加密猜测"
+        },
+        {
+          "date": "2026-12-06",
+          "topic": "OpenAI与Anthropic联合声明：新模型发现互联网加密算法重大缺陷"
+        },
+        {
+          "date": "2026-12-07",
+          "topic": "AI巨头被曝叫停密码学研究并撤回模型"
+        },
+        {
+          "date": "2026-12-12",
+          "topic": "GPT-6.3 Astra发布，AI模型竞争再升级"
+        },
+        {
+          "date": "2026-12-14",
+          "topic": "DeepSeek V4.1-Flash-1214发布并开源权重"
+        }
+      ],
+      "sources": [
+        {
+          "title": "DeepSeek 明确高危领域达标模型无充足安全缓冲证据将停止开源，落地难点有哪些？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2112152076054688842"
+        },
+        {
+          "title": "谷歌突然宣布淘汰 P-256 CA 证书，只留下三个多月的迁移时间，为什么会这样？AI 到底发现了什么？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2112199119024427845"
+        },
+        {
+          "title": "OpenAI、Anthropic再联发声明：新模型发现重大密码学缺陷",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4100074339714049"
+        },
+        {
+          "title": "突发！OpenAI、Anthropic被曝叫停密码学研究，最强模型已被紧急撤回",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4101424672802050"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "甘肃会宁5.8级地震及抗震救灾",
+      "category": "社会/民生",
+      "importance": 86,
+      "development": "甘肃白银会宁县发生5.8级地震致62人遇难，中国地震局启动四级应急响应，多方救援力量驰援，震区全面恢复供电，中央政治局常委会专题研究部署抗震救灾。",
       "events": [
         {
           "date": "2026-12-14",
@@ -159,120 +214,10 @@
       "insufficient": false
     },
     {
-      "title": "AI模型密集发布与安全争议",
-      "category": "科技/AI",
-      "importance": 86,
-      "development": "月初DeepSeek发布开源AI风险管控文件、谷歌淘汰P-256证书引发加密漏洞猜测，随后OpenAI与Anthropic联合声明称新模型发现加密算法缺陷，月中GPT-6.3 Astra与DeepSeek V4.1-Flash同日发布，月末DeepSeek宣布首次向普通用户收费。",
-      "events": [
-        {
-          "date": "2026-12-05",
-          "topic": "DeepSeek发布开源AI风险管控文件"
-        },
-        {
-          "date": "2026-12-06",
-          "topic": "OpenAI与Anthropic联合声明：新模型发现互联网加密算法重大缺陷"
-        },
-        {
-          "date": "2026-12-07",
-          "topic": "AI巨头被曝叫停密码学研究并撤回模型"
-        },
-        {
-          "date": "2026-12-12",
-          "topic": "GPT-6.3 Astra发布，AI模型竞争再升级"
-        },
-        {
-          "date": "2026-12-14",
-          "topic": "DeepSeek V4.1-Flash-1214发布并开源权重"
-        },
-        {
-          "date": "2026-12-21",
-          "topic": "DeepSeek将首次向普通用户收费"
-        }
-      ],
-      "sources": [
-        {
-          "title": "DeepSeek 明确高危领域达标模型无充足安全缓冲证据将停止开源，落地难点有哪些？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2112152076054688842"
-        },
-        {
-          "title": "OpenAI、Anthropic再联发声明：新模型发现重大密码学缺陷",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4100074339714049"
-        },
-        {
-          "title": "突发！OpenAI、Anthropic被曝叫停密码学研究，最强模型已被紧急撤回",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4101424672802050"
-        },
-        {
-          "title": "GPT-6.3 Astra 发布，全面升级",
-          "source": "V2EX 热榜",
-          "url": "https://www.v2ex.com/t/1264041"
-        }
-      ],
-      "insufficient": false
-    },
-    {
-      "title": "英伟达与黄仁勋风波及芯片出口博弈",
-      "category": "科技/AI",
-      "importance": 84,
-      "development": "从黄仁勋听证会风波与美议员施压，到英伟达将黄仁勋年薪降至1美元、暂停对华出货合规芯片，再到股价腰斩市值蒸发2.9万亿美元，同时美方释放愿向中国出口更多芯片的信号。",
-      "events": [
-        {
-          "date": "2026-12-04",
-          "topic": "黄仁勋听证会风波与美议员施压英伟达"
-        },
-        {
-          "date": "2026-12-10",
-          "topic": "英伟达将黄仁勋年薪降至1美元"
-        },
-        {
-          "date": "2026-12-11",
-          "topic": "黄仁勋承诺收紧AI芯片管控，外交部回应"
-        },
-        {
-          "date": "2026-12-16",
-          "topic": "英伟达暂停对华出货合规芯片"
-        },
-        {
-          "date": "2026-12-17",
-          "topic": "英伟达股价较历史高点腰斩，市值蒸发2.9万亿美元"
-        },
-        {
-          "date": "2026-12-18",
-          "topic": "美国芯片出口政策松动预期：贝森特称或向中国出售更先进芯片"
-        }
-      ],
-      "sources": [
-        {
-          "title": "美议员威胁黄仁勋这只是开始",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%AE%AE%E5%91%98%E5%A8%81%E8%83%81%E9%BB%84%E4%BB%81%E5%8B%8B%E8%BF%99%E5%8F%AA%E6%98%AF%E5%BC%80%E5%A7%8B"
-        },
-        {
-          "title": "黄仁勋基本年薪降至1美元",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%BB%84%E4%BB%81%E5%8B%8B%E5%9F%BA%E6%9C%AC%E5%B9%B4%E8%96%AA%E9%99%8D%E8%87%B31%E7%BE%8E%E5%85%83&sa=fyb_news"
-        },
-        {
-          "title": "黄仁勋承诺收紧AI芯片管控 外交部回应 - 东方财富网",
-          "source": "自然学科/AI / 人工智能",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9qZVFoVmVseVc5ZGtrNEh0eEtqVVdwcFdkWlR3ZTRmYTd1WXVZTHVfS3BEMWZ3NjBSTUZBV293dDdWclFpRWJiZ3l3amJsVEtyQWpUUG1RVEFjejM4T3NudA?oc=5"
-        },
-        {
-          "title": "英伟达暂停对华出货 L20 、 RTX Pro 5000 等四款合规芯片，合规型号为什么也要停？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2116175132351910211"
-        }
-      ],
-      "insufficient": false
-    },
-    {
       "title": "纽约华人厨师遇害案持续发酵",
       "category": "社会/民生",
-      "importance": 78,
-      "development": "42岁华人厨师在纽约地铁被围殴身亡，案件从嫌疑人被控谋杀、量刑争议引发众怒，发展到吴彦祖、杨紫琼等发声捐款、华人社区集会声援，并牵动中美舆论与政治反应。",
+      "importance": 80,
+      "development": "42岁华人厨师梁杰财在纽约地铁被围殴身亡，案件从嫌疑人被控谋杀升级为量刑争议，吴彦祖、杨紫琼等名人发声捐款，华人社区集会悼念，特朗普就纽约犯罪问题喊话。",
       "events": [
         {
           "date": "2026-12-05",
@@ -321,14 +266,10 @@
     },
     {
       "title": "日本安保三文件修订与地区反应",
-      "category": "国际/时政",
-      "importance": 76,
-      "development": "日本通过新版安保三文件并大幅增加防卫开支，中方外交部连用4个“不”回应，朝鲜、俄罗斯、韩国同日谴责日本，G20期间高市早苗“告状”未获回应。",
+      "category": "军事/安全",
+      "importance": 78,
+      "development": "日本通过新版安保三文件并大幅增加防卫开支，中国外交部连用4个“不”回应，朝鲜、俄罗斯、韩国同一天谴责日本，中方与地区国家高度关注。",
       "events": [
-        {
-          "date": "2026-12-17",
-          "topic": "G20峰会：高市早苗“告状”未获回应"
-        },
         {
           "date": "2026-12-18",
           "topic": "日本通过新版安保三文件，中方与地区国家高度关注"
@@ -344,14 +285,13 @@
         {
           "date": "2026-12-21",
           "topic": "日本决定大幅提升防卫费 外交部回应"
+        },
+        {
+          "date": "2026-12-26",
+          "topic": "日本修订“安保三文件”，欲使“无核三原则”空洞化"
         }
       ],
       "sources": [
-        {
-          "title": "中国在G20发出强音",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E5%9C%A8G20%E5%8F%91%E5%87%BA%E5%BC%BA%E9%9F%B3"
-        },
         {
           "title": "日本通过新版安保三文件",
           "source": "快手热榜",
@@ -366,15 +306,71 @@
           "title": "日本修订安保三文件 中国军事专家称谋求先发制人打击能力 - 联合早报",
           "source": "社会学科/国际冲突 / 地缘 / 国防",
           "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1GSUY1eHFvalB3VUxQaEduMmdQeGxwVWc4eEsyYTU4R0xSTEw3XzhFRndPWXVEQmtWN1dGeDZ1WWFCMFhtRXFscElUZ0dKR3RXX3ZLTWZiMlM2TUtLR2Z0czdiVFpmMHUwSl9n?oc=5"
+        },
+        {
+          "title": "外交部谈日本决定大幅提升防卫费",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%A4%96%E4%BA%A4%E9%83%A8%E8%B0%88%E6%97%A5%E6%9C%AC%E5%86%B3%E5%AE%9A%E5%A4%A7%E5%B9%85%E6%8F%90%E5%8D%87%E9%98%B2%E5%8D%AB%E8%B4%B9&rankType=1"
         }
       ],
       "insufficient": false
     },
     {
-      "title": "多起安全事故与反腐通报",
+      "title": "英伟达与芯片出口管制博弈",
+      "category": "科技/AI",
+      "importance": 76,
+      "development": "黄仁勋听证会风波后，英伟达将黄仁勋年薪降至1美元，暂停对华出货合规芯片，股价较历史高点腰斩；美国通过出口管制现代化法案，特朗普称愿向中国出口更多芯片，中方强调自主突破。",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "topic": "黄仁勋听证会风波与美议员施压英伟达"
+        },
+        {
+          "date": "2026-12-10",
+          "topic": "英伟达将黄仁勋年薪降至1美元"
+        },
+        {
+          "date": "2026-12-16",
+          "topic": "英伟达暂停对华出货合规芯片"
+        },
+        {
+          "date": "2026-12-17",
+          "topic": "英伟达股价较历史高点腰斩，市值蒸发2.9万亿美元"
+        },
+        {
+          "date": "2026-12-25",
+          "topic": "美国芯片出口管制立法化，中方回应并强调自主突破"
+        }
+      ],
+      "sources": [
+        {
+          "title": "美议员威胁黄仁勋这只是开始",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%AE%AE%E5%91%98%E5%A8%81%E8%83%81%E9%BB%84%E4%BB%81%E5%8B%8B%E8%BF%99%E5%8F%AA%E6%98%AF%E5%BC%80%E5%A7%8B"
+        },
+        {
+          "title": "黄仁勋基本年薪降至1美元",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%BB%84%E4%BB%81%E5%8B%8B%E5%9F%BA%E6%9C%AC%E5%B9%B4%E8%96%AA%E9%99%8D%E8%87%B31%E7%BE%8E%E5%85%83&sa=fyb_news"
+        },
+        {
+          "title": "英伟达暂停对华出货 L20 、 RTX Pro 5000 等四款合规芯片，合规型号为什么也要停？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116175132351910211"
+        },
+        {
+          "title": "英伟达一度跌破每股 120 美元， 股价较历史高点腰斩，市值蒸发 2.9 万亿美元，哪些信息值得关注？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2116464003002152082"
+        }
+      ],
+      "insufficient": false
+    },
+    {
+      "title": "沈海高速隧道火灾致26人死亡",
       "category": "社会/民生",
-      "importance": 74,
-      "development": "沈海高速隧道火灾致26人死亡、湖南浏阳烟花厂爆炸事故调查报告公布问责73名公职人员，同期易炼红、胡衡华等官员被双开，黑龙江濒死病猪事件60人被采取刑事强制措施。",
+      "importance": 72,
+      "development": "沈海高速宁德福鼎段吉坑隧道发生交通事故并起火，货车车轮起火引燃车载编织袋产生大量浓烟，事故造成26人身亡，亲历大巴司机发声，货车司机被控制。",
       "events": [
         {
           "date": "2026-12-05",
@@ -383,22 +379,6 @@
         {
           "date": "2026-12-06",
           "topic": "沈海高速吉坑隧道火灾致26人死亡"
-        },
-        {
-          "date": "2026-12-20",
-          "topic": "黑龙江濒死病猪事件：60人被采取刑事强制措施"
-        },
-        {
-          "date": "2026-12-21",
-          "topic": "易炼红严重违纪违法被“双开”"
-        },
-        {
-          "date": "2026-12-22",
-          "topic": "湖南浏阳烟花厂特别重大爆炸事故调查报告公布"
-        },
-        {
-          "date": "2026-12-23",
-          "topic": "重庆市原市长胡衡华被开除党籍和公职"
         }
       ],
       "sources": [
@@ -411,23 +391,13 @@
           "title": "沈海高速吉坑隧道车祸，货车车轮起火引燃车载编织袋，造成大量浓烟，轮胎起火可能原因是啥？暴露出哪些问题？",
           "source": "知乎热榜",
           "url": "https://www.zhihu.com/question/2112573170251329924"
-        },
-        {
-          "title": "病猪事件60人被采取刑事强制措施",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%97%85%E7%8C%AA%E4%BA%8B%E4%BB%B660%E4%BA%BA%E8%A2%AB%E9%87%87%E5%8F%96%E5%88%91%E4%BA%8B%E5%BC%BA%E5%88%B6%E6%8E%AA%E6%96%BD"
-        },
-        {
-          "title": "易炼红被双开",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%98%93%E7%82%BC%E7%BA%A2%E8%A2%AB%E5%8F%8C%E5%BC%80"
         }
       ],
       "insufficient": false
     }
   ],
   "month": "2026-12",
-  "updatedDay": "2026-12-25",
-  "updatedAt": "2026-12-25T13:46:24.684Z",
+  "updatedDay": "2026-12-26",
+  "updatedAt": "2026-12-26T17:02:17.450Z",
   "stale": false
 }

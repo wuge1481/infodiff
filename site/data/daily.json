@@ -1,365 +1,290 @@
 {
-  "summary": "今日要闻集中在高层政治、宏观政策与AI产业治理三条主线：中共中央政治局召开民主生活会；央行就股市发声、明年财政支出与民营经济30项举措出台；AI领域则出现巨头销毁纸质书训练模型、大厂关停Agent、芯片出口管制立法化等争议与博弈。国际方面，俄乌停火首日互相指责违约、芬兰称领空遭俄导弹侵犯，中东与欧洲安全风险上升。",
+  "summary": "今日新闻聚焦于国内政策与民生：中纪委强调严防年底突击花钱并部署元旦春节正风肃纪，30项硬举措护航民营经济；四川泸县发生4.5级地震引发广泛关注；科技领域，我国成功发射遥感五十六号04-09星，蚂蚁百灵开源Ling-3.3-flash模型。国际方面，俄乌冲突持续，日本修订安保三文件引发关注。",
   "items": [
     {
-      "topic": "中共中央政治局召开民主生活会，习近平主持并发表重要讲话",
-      "importance": 92,
+      "topic": "中纪委：严防年底突击花钱，印发元旦春节正风肃纪通知",
+      "importance": 88,
       "category": "国际/时政",
-      "overview": "中共中央政治局召开民主生活会，习近平主持会议并发表重要讲话。",
-      "why": "政治局民主生活会是党内最高层级政治生活安排，讲话通常为下一年度工作定调。",
-      "implication": "释放高层统一思想、强化纪律与部署明年重点任务的信号，对政策节奏具有风向标意义。",
-      "next": "关注讲话要点解读及随后中央经济工作会议等配套部署。",
+      "overview": "中纪委强调严防年底突击花钱，并印发通知做好元旦春节期间正风肃纪工作。",
+      "why": "涉及财政纪律和反腐败，影响各级党政机关和公共资金使用。",
+      "implication": "释放严控财政支出、杜绝浪费的信号，可能影响年底财政拨款和项目支出进度。",
+      "next": "关注各地各部门落实情况和后续通报的典型案例。",
       "sources": [
         {
-          "title": "中共中央政治局召开民主生活会",
+          "title": "中纪委：严防年底突击花钱",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%85%B1%E4%B8%AD%E5%A4%AE%E6%94%BF%E6%B2%BB%E5%B1%80%E5%8F%AC%E5%BC%80%E6%B0%91%E4%B8%BB%E7%94%9F%E6%B4%BB%E4%BC%9A&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E7%BA%AA%E5%A7%94%EF%BC%9A%E4%B8%A5%E9%98%B2%E5%B9%B4%E5%BA%95%E7%AA%81%E5%87%BB%E8%8A%B1%E9%92%B1&sa=fyb_news"
         },
         {
-          "title": "中共中央政治局召开民主生活会 习近平主持会议并发表重要讲话",
+          "title": "中纪委：严防年底突击花钱",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7723569632744869395/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723569632744869395%22%2C%22hot_board_impr_id%22%3A%22202612262047112AD36E559F0783C7DE95%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E7%BA%AA%E5%A7%94%EF%BC%9A%E4%B8%A5%E9%98%B2%E5%B9%B4%E5%BA%95%E7%AA%81%E5%87%BB%E8%8A%B1%E9%92%B1%22%7D&rank=&style_id=40132&topic_id=7723569632744869395"
+        },
+        {
+          "title": "做好元旦春节期间正风肃纪工作 中纪委印发通知",
           "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261225A0FU3D00"
+          "url": "https://view.inews.qq.com/a/20261226A0DD9Q00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "政治局",
-        "高层会议",
-        "政策定调"
+        "反腐",
+        "财政纪律",
+        "正风肃纪"
       ],
       "rank": 1,
       "tier": "S"
     },
     {
-      "topic": "央行就股市发声，明年财政支出与民营经济30项举措同步推进",
-      "importance": 88,
+      "topic": "30项硬举措护航民营经济再出招",
+      "importance": 85,
       "category": "财经/市场",
-      "overview": "央行就股市最新发声；国家层面明确明年财政资金投向，并推出30项举措促进民营经济高质量发展，商务部提出推动消费扩容提质。",
-      "why": "货币、财政与民营经济政策同日密集释放，直接关系资本市场预期与明年经济增长动能。",
-      "implication": "稳市场、稳预期、稳民企的政策组合拳加码，有助于改善风险偏好，但落地效果取决于执行细节。",
-      "next": "关注央行表态的具体工具、财政预算安排细节及民营经济举措的配套文件。",
+      "overview": "国家出台30项硬举措，进一步支持民营经济发展。",
+      "why": "民营经济是就业和创新重要主体，政策加码有助于稳定市场预期。",
+      "implication": "可能改善民营企业融资、市场准入等环境，提振投资信心。",
+      "next": "关注具体措施落地细则及对民营上市公司的影响。",
       "sources": [
         {
-          "title": "事关股市 央行最新发声",
+          "title": "30项硬举措！护航民营经济再出招",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%BA%8B%E5%85%B3%E8%82%A1%E5%B8%82+%E5%A4%AE%E8%A1%8C%E6%9C%80%E6%96%B0%E5%8F%91%E5%A3%B0&sa=fyb_news"
-        },
-        {
-          "title": "明年 国家的钱这样花",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%98%8E%E5%B9%B4+%E5%9B%BD%E5%AE%B6%E7%9A%84%E9%92%B1%E8%BF%99%E6%A0%B7%E8%8A%B1&sa=fyb_news"
-        },
-        {
-          "title": "财经老王丨明年，国家的钱要怎么花？",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261225A0CMBE00"
-        },
-        {
-          "title": "视频丨国家推出30项举措促进民营经济高质量发展",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261225A0G9JO00"
-        },
-        {
-          "title": "商务部2027年将推动消费扩容提质",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%95%86%E5%8A%A1%E9%83%A82027%E5%B9%B4%E5%B0%86%E6%8E%A8%E5%8A%A8%E6%B6%88%E8%B4%B9%E6%89%A9%E5%AE%B9%E6%8F%90%E8%B4%A8&rankType=1"
+          "url": "https://m.baidu.com/s?word=30%E9%A1%B9%E7%A1%AC%E4%B8%BE%E6%8E%AA%EF%BC%81%E6%8A%A4%E8%88%AA%E6%B0%91%E8%90%A5%E7%BB%8F%E6%B5%8E%E5%86%8D%E5%87%BA%E6%8B%9B&sa=fyb_news"
         }
       ],
       "insufficient": false,
       "tags": [
-        "央行",
-        "财政",
-        "民营经济"
+        "民营经济",
+        "政策",
+        "稳增长"
       ],
       "rank": 2,
       "tier": "S"
     },
     {
-      "topic": "美国芯片出口管制立法化，中方回应并强调自主突破",
-      "importance": 86,
-      "category": "科技/AI",
-      "overview": "美国国会通过《2026年出口管制现代化法案》，特朗普称将签署芯片出口管制法案，外交部回应；求是网、人民锐评等发文称芯片管制换不来技术优势，中国有突破阶梯；另有报道称中国对美反制远不止稀土牌。",
-      "why": "芯片管制由行政措施升级为立法，意味着限制长期化、制度化，直接冲击全球半导体供应链与AI算力布局。",
-      "implication": "中美科技博弈进入规则化对抗阶段，国产替代与反制工具将成为长期主线，相关产业链波动加大。",
-      "next": "关注法案签署生效时间、中方反制清单及光刻机等关键设备出口许可动向。",
+      "topic": "四川泸县发生4.5级地震，重庆等多地震感强烈",
+      "importance": 82,
+      "category": "社会/民生",
+      "overview": "四川泸州市泸县发生4.5级地震，重庆等多地震感明显，有居民反映家中灯晃、有人冲下楼。",
+      "why": "地震涉及人口密集区，可能造成财产损失和公众恐慌。",
+      "implication": "需关注余震和次生灾害风险，以及当地应急响应和灾损评估。",
+      "next": "关注官方灾情通报和救援进展。",
       "sources": [
         {
-          "title": "特朗普称他将签署美芯片出口管制法案 外交部回应",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LF19PC9P00019B3E.html"
+          "title": "四川泸州市泸县发生4.5级地震",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%9B%9B%E5%B7%9D%E6%B3%B8%E5%B7%9E%E5%B8%82%E6%B3%B8%E5%8E%BF%E5%8F%91%E7%94%9F4.5%E7%BA%A7%E5%9C%B0%E9%9C%87&rankType=1"
         },
         {
-          "title": "求是网：芯片管制换不来技术优势。 求是网发文称，近日，美国国会通过《2026年出口管制现代化法案》，以立法形式将近年来持续收紧的芯片出口限制固定下来，并待总统签署后正式生效。人工智能不能成为“富国和富人的游戏”。芯片制造、人工智能研发等高度",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307926.html"
-        },
-        {
-          "title": "人民锐评：美国的出口管制，中国的突破阶梯",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34783709"
-        },
-        {
-          "title": "媒体人：中国对美反制远不止稀土牌",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723161932689051145/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723161932689051145%22%2C%22hot_board_impr_id%22%3A%2220261225215856F2C6C18E30A826EF9111%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%AA%92%E4%BD%93%E4%BA%BA%EF%BC%9A%E4%B8%AD%E5%9B%BD%E5%AF%B9%E7%BE%8E%E5%8F%8D%E5%88%B6%E8%BF%9C%E4%B8%8D%E6%AD%A2%E7%A8%80%E5%9C%9F%E7%89%8C%22%7D&rank=&style_id=40132&topic_id=7723161932689051145"
-        },
-        {
-          "title": "让不让修中国的343台光刻机，在等特朗普签字",
-          "source": "果壳科学",
-          "url": "https://www.guokr.com/article/470977"
+          "title": "四川泸县发生4.5级地震，重庆多地震感强烈，“家里的灯在晃，小区有人冲下了楼”",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261226A0DWGQ00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "芯片管制",
-        "中美博弈",
-        "半导体"
+        "地震",
+        "四川",
+        "应急"
       ],
       "rank": 3,
       "tier": "S"
     },
     {
-      "topic": "AI巨头被曝收购并销毁850吨纸质书用于训练，引发文明与版权争议",
-      "importance": 82,
+      "topic": "我国成功发射遥感五十六号04-09星",
+      "importance": 80,
       "category": "科技/AI",
-      "overview": "Anthropic被曝在东亚收购超850吨纸质书，扫描后即焚用于AI训练；36氪、极客公园等跟进报道，讨论AI巨头争夺数据资源的逻辑。",
-      "why": "以销毁实体书籍方式获取训练数据，触及版权、文化遗产保存与AI数据伦理的边界。",
-      "implication": "AI训练数据争夺白热化，可能推动版权立法、数据授权市场与公共知识保存机制的调整。",
-      "next": "关注Anthropic回应、相关版权诉讼及各国对AI训练数据的监管动向。",
+      "overview": "12月26日19时40分，我国在酒泉卫星发射中心用长征四号乙运载火箭成功发射遥感五十六号04-09星，卫星进入预定轨道。",
+      "why": "遥感卫星用于科学试验、国土资源普查等，体现航天能力。",
+      "implication": "增强我国对地观测和资源调查能力，服务于国民经济和国家安全。",
+      "next": "关注卫星在轨测试和后续数据应用。",
       "sources": [
         {
-          "title": "Anthropic 被曝「焚书」训练 AI，在东亚收书超 850 吨，扫后即焚式训练会对人类文明造成什么伤害？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2119802131851101542"
+          "title": "我国成功发射遥感五十六号04-09星。 12月26日19时40分，我国在酒泉卫星发射中心使用长征四号乙运载火箭，成功将遥感五十六号04-09星发射升空，卫星顺利进入预定轨道，发射任务取得圆满成功。遥感五十六号04-09星主要用于科学试验、国",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308055.html"
         },
         {
-          "title": "买下850吨纸质书再销毁，AI巨头到底在争夺什么？",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4127017269027590"
+          "title": "我国成功发射遥感五十六号 04-09 星，主要用于科学试验、国土资源普查等",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/047/974.htm"
         },
         {
-          "title": "29.6 亿次，DeepSeek 霸榜中国 AI 工具市场；中国仙侠风，OpenAI 智能体「婚礼」现场照曝光；Anthropic 狂扫亚洲 850 吨书，扫描后全部销毁｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375912"
+          "title": "我国成功发射遥感五十六号04-09星",
+          "source": "中新网时政",
+          "url": "https://www.chinanews.com.cn/gn/2026/12-26/10755362.shtml"
         }
       ],
       "insufficient": false,
       "tags": [
-        "Anthropic",
-        "AI训练数据",
-        "版权"
+        "航天",
+        "遥感卫星",
+        "发射"
       ],
       "rank": 4,
       "tier": "A"
     },
     {
-      "topic": "俄乌停火首日互相指责违约，芬兰称领空遭俄导弹侵犯",
-      "importance": 80,
-      "category": "国际/时政",
-      "overview": "俄国防部称停火首日记录3556起乌军违约行为，乌方称俄军继续袭击、双方爆发101次战斗；欧盟与芬兰称一枚俄导弹侵犯芬兰领空。",
-      "why": "停火协议执行脆弱，冲突外溢至北约成员国领空，欧洲安全风险显著上升。",
-      "implication": "停火前景不确定，北约与俄对抗可能升级，能源与粮食市场面临新的扰动。",
-      "next": "关注停火监督机制、北约反应及芬兰是否启动集体防御磋商。",
+      "topic": "蚂蚁百灵开源Ling-3.3-flash模型，登顶开源Flash模型榜",
+      "importance": 78,
+      "category": "科技/AI",
+      "overview": "蚂蚁百灵发布并开源Ling-3.3-flash，参数规模不变，智能水平登顶开源Flash模型榜，并完成平头哥AI芯片适配。",
+      "why": "开源模型竞争加剧，中国AI公司在大模型效率上取得进展。",
+      "implication": "可能推动开源AI生态发展，降低AI应用门槛，并促进国产芯片适配。",
+      "next": "关注模型实际性能评测和社区采用情况。",
       "sources": [
         {
-          "title": "俄乌停火首日：俄罗斯国防部称共记录3556起乌军违反停火规定的行为，乌方称俄军继续对乌方发动袭击，双方爆发101次战斗。 俄罗斯国防部25日称，俄军自莫斯科时间24日零时1分起按停火规定驻守战线和阵地，乌克兰武装部队继续对俄军阵地实施攻击，",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307919.html"
+          "title": "科学家发现幽门螺杆菌天然抗体",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%A7%91%E5%AD%A6%E5%AE%B6%E5%8F%91%E7%8E%B0%E5%B9%BD%E9%97%A8%E8%9E%BA%E6%9D%86%E8%8F%8C%E5%A4%A9%E7%84%B6%E6%8A%97%E4%BD%93"
         },
         {
-          "title": "欧盟外交与安全政策高级代表：俄罗斯导弹侵犯芬兰领空。 欧盟外交与安全政策高级代表卡拉斯表示，芬兰已确认一枚俄罗斯导弹于12月23日侵犯其领空，这是莫斯科一系列鲁莽挑衅行为中的最新一起。芬兰迅速而果断的反应表明，该国及北约已做好保卫盟国领土的",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307924.html"
+          "title": "复杂任务执行比肩前沿模型，Token 时延降低50%！蚂蚁百灵开源 Ling-3.3-flash",
+          "source": "InfoQ 中文",
+          "url": "https://www.infoq.cn/article/2OXBHwpRX0p9QPiGV1Te?utm_source=rss&utm_medium=article"
         },
         {
-          "title": "黑龙江漠河气温降至-40℃左右",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718286808693441034/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718286808693441034%22%2C%22hot_board_impr_id%22%3A%2220261225215856F2C6C18E30A826EF9111%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%BB%91%E9%BE%99%E6%B1%9F%E6%BC%A0%E6%B2%B3%E6%B0%94%E6%B8%A9%E9%99%8D%E8%87%B3-40%E2%84%83%E5%B7%A6%E5%8F%B3%22%7D&rank=&style_id=40132&topic_id=7718286808693441034"
-        },
-        {
-          "title": "血管干净的人有何特征",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723140257998372890/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723140257998372890%22%2C%22hot_board_impr_id%22%3A%2220261225215856F2C6C18E30A826EF9111%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%A1%80%E7%AE%A1%E5%B9%B2%E5%87%80%E7%9A%84%E4%BA%BA%E6%9C%89%E4%BD%95%E7%89%B9%E5%BE%81%22%7D&rank=&style_id=40132&topic_id=7723140257998372890"
+          "title": "蚂蚁百灵发布及开源新一代Flash模型Ling-3.3-flash 完成平头哥AI晶片适配 - 星島頭條",
+          "source": "谷歌新闻·开源动态",
+          "url": "https://news.google.com/rss/articles/CBMinANBVV95cUxQSjNKaExxdzFvdEt1aXFYNWFycnRwaG5xWk42RHJaU1dDcFZldUthTUpnWFdPaFl5X0pRSEIwQVR5bGlMd2szUFVRdFROWFRvUE1HYmdGbXFET3VvWXp4bTEzWGpQYjlwUDFrUlNuaTdzbG92djlUMUdQOHlWMTZLZGRPVkZUQXNRaHdrOVpDV2JtVmkwb01rUEpVWlRPa3NOS1ZrSk9HWmtYXzVEZndoX0xLc0FUSEN1eEpvdHI2NVpFRWlPem5LekM0TjFpREYtbnE4RkJQNjNHcnNldHBTek95UmMyVUFPeG9wUDFvZ1E4RVdGZjJPUjE0UjZzbmY2UzlJdVdka3RJdEtRYktMZ0NVR0VTV1MxRm5CVFM0NVBpZjZEc0wtaTBwUGlwaVJfdElQNWxRSHlfRmVKX0txMndSQ3V0N3N3SHJVQjZFRElRcDRSRnViUFVwWTc3ckxjYURiRW5qSGJFaXNxbVVKNFFzNDhiSmk3eV92bjBzbEM3UlVHWUN2QXByQUp3Z2pRQnhiRnFkaUhyRzVM?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "俄乌冲突",
-        "停火",
-        "北约"
+        "AI",
+        "开源",
+        "大模型"
       ],
       "rank": 5,
       "tier": "A"
     },
     {
-      "topic": "大厂集体关停Agent，AI智能体进入淘汰赛",
-      "importance": 78,
-      "category": "科技/AI",
-      "overview": "多家大厂集体关停Agent产品，36氪称AI智能体开始淘汰赛；同期OpenAI多模型曝光、17个AI智能体办婚礼等话题引发讨论。",
-      "why": "智能体从概念热潮转向商业化筛选，反映AI应用层同质化竞争与盈利模式尚未跑通。",
-      "implication": "行业将加速出清，资源向具备场景与数据壁垒的玩家集中，开发者需重新评估Agent赛道。",
-      "next": "关注关停名单扩大情况、头部厂商Agent商业化数据及监管对AI智能体行为的规范。",
+      "topic": "日本修订“安保三文件”，欲使“无核三原则”空洞化",
+      "importance": 76,
+      "category": "国际/时政",
+      "overview": "日本修订安保三文件，分析认为其精心设计欲使“无核三原则”空洞化。",
+      "why": "涉及日本防务政策重大调整，影响亚太安全格局。",
+      "implication": "可能加剧地区军备竞赛和紧张局势，引发周边国家警惕。",
+      "next": "关注日本后续防务预算和具体政策落地。",
       "sources": [
         {
-          "title": "大厂集体关停Agent：AI智能体开始淘汰赛",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4126520917091072"
-        },
-        {
-          "title": "OpenAI七大神秘模型连夜曝光，17个AI办浪漫中式婚礼，还生了个女儿",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4126875385387529"
+          "title": "兵韬志略｜日本修订“安保三文件”，精心设计欲使“无核三原则”空洞化",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34783873"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI Agent",
-        "行业洗牌",
-        "大厂"
+        "日本",
+        "安保",
+        "地缘政治"
       ],
       "rank": 6,
       "tier": "B"
     },
     {
-      "topic": "星舰一二级全部回收成功，人类航天告别一次性时代",
-      "importance": 76,
-      "category": "科技/AI",
-      "overview": "星舰完成一二级全部回收，被称人类航天正式告别“一次性时代”；同期SpaceX被曝24岁技术员因每周80小时工作压力轻生，家属起诉。",
-      "why": "完全可重复使用火箭是降低太空运输成本的关键里程碑，同时高强度用工争议暴露商业航天治理问题。",
-      "implication": "商业航天进入复用常态化阶段，将重塑发射市场格局；劳工与安全问题或引发监管关注。",
-      "next": "关注后续复用飞行频次、成本数据及SpaceX用工诉讼进展。",
+      "topic": "俄乌冲突持续：圣诞停火结束后俄发动导弹和无人机袭击",
+      "importance": 75,
+      "category": "国际/时政",
+      "overview": "圣诞停火结束后数小时，俄罗斯对乌克兰包括基辅发动导弹和无人机袭击。",
+      "why": "冲突升级影响全球能源和粮食安全，加剧地缘紧张。",
+      "implication": "和平前景黯淡，西方可能加大对乌援助和对俄制裁。",
+      "next": "关注战场态势和西方援助决策。",
       "sources": [
         {
-          "title": "刚刚，星舰一二级全部回收，人类航天正式告别“一次性时代”！",
-          "source": "果壳科学",
-          "url": "https://www.guokr.com/article/470968"
-        },
-        {
-          "title": "每周 80 小时连轴转：24 岁 SpaceX 技术员病痛中绝望轻生，家属怒告马斯克旗下公司",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1047515.htm"
-        },
-        {
-          "title": "SpaceX employee died after being pressured to work 80 hours a week and denied medical leave, lawsuit says",
-          "source": "Lemmy 科技热议",
-          "url": "https://lemmy.world/post/56155069"
+          "title": "Just hours after the Christmas ceasefire ended, Russia launched missile and drone attacks across Ukraine, including Kyiv",
+          "source": "X · 冲突与地缘",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5QVHY4bXIxS1BTMWFYaEx0NjhVTk1RMVV6Y2lvd1B4RVEzenVjRE5Pcm11US1HRE42UXo2aUJhVmZPYUdHYmlKeWJ0ZHBYWEdnZy1PTmhIeVQ5RjRl?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "星舰",
-        "SpaceX",
-        "可重复使用"
+        "俄乌冲突",
+        "军事",
+        "国际"
       ],
       "rank": 7,
       "tier": "B"
     },
     {
-      "topic": "全国最能生娃省份排名与生育话题升温，韩国生育率回升受关注",
+      "topic": "济滨高铁通车，京冀首条跨省域地铁正式通车",
       "importance": 72,
       "category": "社会/民生",
-      "overview": "“全国最能生娃省份排名”登上热搜，腾讯新闻同步报道；同时“韩国人为何爱生娃了”引发讨论。",
-      "why": "人口出生数据是判断区域人口结构与长期经济潜力的核心指标，中韩对比具有政策参考价值。",
-      "implication": "生育支持政策效果分化，地方人口竞争与老龄化压力将持续影响财政与公共服务配置。",
-      "next": "关注官方出生人口数据发布及各地生育补贴、托育政策调整。",
+      "overview": "济滨高铁今天通车；京冀首条跨省域地铁正式通车。",
+      "why": "交通基础设施改善促进区域经济一体化和民生便利。",
+      "implication": "缩短城市间通勤时间，带动沿线经济发展。",
+      "next": "关注客流情况和后续线路规划。",
       "sources": [
         {
-          "title": "全国最能生娃省份排名来了",
+          "title": "济滨高铁今天通车",
           "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%85%A8%E5%9B%BD%E6%9C%80%E8%83%BD%E7%94%9F%E5%A8%83%E7%9C%81%E4%BB%BD%E6%8E%92%E5%90%8D%E6%9D%A5%E4%BA%86"
+          "url": "https://s.weibo.com/weibo?q=%E6%B5%8E%E6%BB%A8%E9%AB%98%E9%93%81%E4%BB%8A%E5%A4%A9%E9%80%9A%E8%BD%A6"
         },
         {
-          "title": "全国最能生娃省份排名来了",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261225A0G6Z500"
-        },
-        {
-          "title": "韩国人为何爱生娃了",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E9%9F%A9%E5%9B%BD%E4%BA%BA%E4%B8%BA%E4%BD%95%E7%88%B1%E7%94%9F%E5%A8%83%E4%BA%86"
+          "title": "京冀首条跨省域地铁正式通车",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34790185"
         }
       ],
       "insufficient": false,
       "tags": [
-        "人口",
-        "生育率",
-        "区域排名"
+        "高铁",
+        "地铁",
+        "交通"
       ],
       "rank": 8,
       "tier": "B"
     },
     {
-      "topic": "寒潮持续，漠河气温降至-40℃左右",
+      "topic": "《柳叶刀》研究称奥司他韦对危重流感患者或增加死亡风险",
       "importance": 70,
-      "category": "社会/民生",
-      "overview": "黑龙江漠河气温降至-40℃左右，本轮寒潮持续，多地出现极寒天气，相关话题登上热搜。",
-      "why": "极端低温影响交通、能源供应与居民健康，是冬季民生保障的重点。",
-      "implication": "供暖、电力负荷与户外作业安全压力上升，需关注弱势群体防寒与应急响应。",
-      "next": "关注寒潮持续时长、气象部门最新研判及各地应急措施。",
+      "category": "健康/科学",
+      "overview": "《柳叶刀》研究称奥司他韦对危重流感患者可能增加死亡风险，引发公众对普通患者用药安全的关注。",
+      "why": "涉及常用抗流感药物安全性，影响临床用药和公众健康。",
+      "implication": "需重新评估危重患者用药策略，普通患者应在医生指导下使用。",
+      "next": "关注权威机构解读和临床指南更新。",
       "sources": [
         {
-          "title": "黑龙江漠河气温降至-40℃左右",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7718286808693441034/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718286808693441034%22%2C%22hot_board_impr_id%22%3A%2220261225215856F2C6C18E30A826EF9111%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%BB%91%E9%BE%99%E6%B1%9F%E6%BC%A0%E6%B2%B3%E6%B0%94%E6%B8%A9%E9%99%8D%E8%87%B3-40%E2%84%83%E5%B7%A6%E5%8F%B3%22%7D&rank=&style_id=40132&topic_id=7718286808693441034"
-        },
-        {
-          "title": "冻冻冻冻！本轮寒潮还将持续多久？最新研判",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261225A0FBD900"
-        },
-        {
-          "title": "今天到底有多冷",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%BB%8A%E5%A4%A9%E5%88%B0%E5%BA%95%E6%9C%89%E5%A4%9A%E5%86%B7&sa=fyb_news"
+          "title": "《柳叶刀》研究称奥司他韦对危重流感患者或增加死亡风险，普通患者还能吃吗？日常该如何安全使用奥司他韦？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2118334010631909682"
         }
       ],
       "insufficient": false,
       "tags": [
-        "寒潮",
-        "极端天气",
-        "民生保障"
+        "奥司他韦",
+        "流感",
+        "药物安全"
       ],
       "rank": 9,
       "tier": "B"
     },
     {
-      "topic": "上海打车新规引发人民日报评论，出租车行业调整受关注",
-      "importance": 66,
-      "category": "社会/民生",
-      "overview": "人民日报评上海打车新规，澎湃新闻追问如何答好市民与司机的期待，新规涉及出租车运营与乘客体验。",
-      "why": "一线城市出行政策调整直接关系市民日常与司机生计，具有示范效应。",
-      "implication": "网约车与巡游车利益平衡、司机权益保障将成为城市治理的持续议题。",
-      "next": "关注新规实施细则、司机与乘客反馈及是否向其他城市推广。",
+      "topic": "麦当劳中国回应河南餐厅暂停营业，将终止迈乐加公司特许经营权",
+      "importance": 68,
+      "category": "财经/市场",
+      "overview": "麦当劳中国回应河南餐厅暂停营业，称将终止迈乐加公司特许经营权。",
+      "why": "涉及知名跨国企业在华经营调整，影响消费者和加盟商。",
+      "implication": "可能反映特许经营模式问题，麦当劳或调整河南市场布局。",
+      "next": "关注餐厅恢复营业时间和员工安置方案。",
       "sources": [
         {
-          "title": "人民日报评上海打车新规",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E4%B8%8A%E6%B5%B7%E6%89%93%E8%BD%A6%E6%96%B0%E8%A7%84"
-        },
-        {
-          "title": "人民日报评上海打车新规",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717133749548224034/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717133749548224034%22%2C%22hot_board_impr_id%22%3A%2220261225215856F2C6C18E30A826EF9111%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E4%B8%8A%E6%B5%B7%E6%89%93%E8%BD%A6%E6%96%B0%E8%A7%84%22%7D&rank=&style_id=40132&topic_id=7717133749548224034"
-        },
-        {
-          "title": "大江东｜上海出租车新政：如何答好市民、司机的期待？",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34780316"
+          "title": "麦当劳中国回应河南餐厅暂停营业，将终止迈乐加公司特许经营权，发生了什么？河南麦当劳何时才能恢复正常？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2120075837743685781"
         }
       ],
       "insufficient": false,
       "tags": [
-        "上海",
-        "出租车",
-        "城市治理"
+        "麦当劳",
+        "特许经营",
+        "商业"
       ],
       "rank": 10,
       "tier": "B"
     }
   ],
   "method": "remote",
-  "date": "2026-12-25",
-  "updatedAt": "2026-12-25T13:59:56.713Z",
-  "fingerprint": "76a68eed9fcb37a3",
+  "date": "2026-12-26",
+  "updatedAt": "2026-12-26T17:01:45.290Z",
+  "fingerprint": "0757e998c4b700f2",
   "stale": false
 }
