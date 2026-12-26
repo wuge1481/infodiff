@@ -1,5 +1,5 @@
-import {ballots,rankPool} from './consensus.js?v=33';
-import {newBook,takeSnapshot,validCatalog,validBook,summarize,dateOK,shaOK} from './track-record.js?v=33';
+import {ballots,rankPool} from './consensus.js?v=34';
+import {newBook,takeSnapshot,validCatalog,validBook,summarize,dateOK,shaOK} from './track-record.js?v=34';
 
 const modes={rank:'排名变化',score:'能力变化',price:'价格走势',compare:'版本对比'};
 const periods={7:'7 天',30:'30 天',90:'90 天',all:'全部',custom:'自选'};
@@ -23,7 +23,7 @@ function trendState(fragment='') {
   const p=new URLSearchParams(fragment.slice(0,2400));
   const get=k=>(p.get(k)||'').slice(0,540);
   return {...(dateOK(get('from'))?{from:get('from')}:{}),a:get('a'),b:get('b'),mode:Object.hasOwn(modes,get('mode'))?get('mode'):'rank',metric:get('metric'),
-    range:Object.hasOwn(periods,get('range'))?get('range'):'30',on:dateOK(get('on'))?get('on'):'',
+    range:Object.hasOwn(periods,get('range'))?get('range'):'30',on:get('on')==='latest'||dateOK(get('on'))?get('on'):'',
     rev:/^[a-f0-9]{40,64}$/.test(get('rev'))?get('rev'):'',to:dateOK(get('to'))?get('to'):''};
 }
 function trendLink(config) {
@@ -178,7 +178,7 @@ function buildTrend(data,options={}) {
     const hits=series.filter(d=>finite(d.value));
     return {id,i,...ids.get(id),series,hits,start:hits[0],end:hits.at(-1)};
   });
-  const chosen=dates.indexOf(cfg.on);
+  const chosen=cfg.on==='latest'?days.length-1:dates.indexOf(cfg.on);
   const recentMatch=cfg.mode==='compare'?days.findLastIndex(s=>selected.every(id=>s.rows.has(id))):-1;
   const point=chosen!==-1?chosen:recentMatch!==-1?recentMatch:days.length-1;
   const focus=groups.get(dates[point]).find(s=>cfg.rev&&(cfg.rev===s.sha||cfg.rev===s.digest))||days[point];

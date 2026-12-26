@@ -1,5 +1,5 @@
 // 社区福利表与免费 API 探测。站点同步日期、社区核实日期和活动截止日期各自独立。
-import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=33';
+import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=34';
 
 const STATUS = { ending:'即将到期', active:'常规福利', unverified:'待核实', expired:'已结束' };
 const PROBES = { ok:'全部通过', partial:'部分通过', down:'未通过', unknown:'暂无探测' };

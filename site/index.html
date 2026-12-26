@@ -9,8 +9,8 @@
   <meta name="description" content="每日信息差看板，汇集分类新闻、跨平台热搜、事件脉络、AI 简报和本地天气。">
   <title>每日信息差看板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%234359ee%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M8%2012%2024%207v6L8%2018zm0%209%2024-8v6L8%2027zm0%209%2017-6v6L11%2035z%22%2F%3E%3C%2Fsvg%3E">
-  <link rel="manifest" href="./manifest.webmanifest?v=33">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=33">
+  <link rel="manifest" href="./manifest.webmanifest?v=34">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=34">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="信息差">
   <script>
@@ -28,19 +28,19 @@
       document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="./styles.css?v=33">
-  <link rel="stylesheet" id="editionCss" href="./atlas.css?v=33">
+  <link rel="stylesheet" href="./styles.css?v=34">
+  <link rel="stylesheet" id="editionCss" href="./atlas.css?v=34">
   <script>if (document.documentElement.dataset.edition==="classic") document.getElementById("editionCss").media="not all";</script>
-  <link rel="stylesheet" href="./studio.css?v=33">
-  <link rel="stylesheet" href="./reader.css?v=33">
-  <link rel="stylesheet" href="./model-lab.css?v=33">
-  <link rel="stylesheet" href="./learn.css?v=33">
-  <link rel="stylesheet" href="./perks.css?v=33">
-  <link rel="stylesheet" href="./anime.css?v=33">
-  <link rel="stylesheet" href="./directory.css?v=33">
-  <link rel="stylesheet" href="./index-board.css?v=33">
-  <link rel="stylesheet" href="./model-trends.css?v=33">
-  <link rel="stylesheet" href="./history-panel.css?v=33">
+  <link rel="stylesheet" href="./studio.css?v=34">
+  <link rel="stylesheet" href="./reader.css?v=34">
+  <link rel="stylesheet" href="./model-lab.css?v=34">
+  <link rel="stylesheet" href="./learn.css?v=34">
+  <link rel="stylesheet" href="./perks.css?v=34">
+  <link rel="stylesheet" href="./anime.css?v=34">
+  <link rel="stylesheet" href="./directory.css?v=34">
+  <link rel="stylesheet" href="./index-board.css?v=34">
+  <link rel="stylesheet" href="./model-trends.css?v=34">
+  <link rel="stylesheet" href="./history-panel.css?v=34">
 </head>
 <body>
   <a class="skip" href="#main" id="skipLink">跳到正文</a>
@@ -94,6 +94,7 @@
     <span>AI 解读基于标题与摘要，重要信息请核对原文。收藏、已读和偏好仅保存在此浏览器。</span>
   </footer>
   <div class="floating">
+    <button id="updateReady" type="button" aria-live="polite" hidden></button>
     <button id="toTop" class="icon-btn" data-icon="back" aria-label="回到顶部" hidden></button>
   </div>
   <aside id="qaPanel" aria-label="问 AI" hidden>
@@ -119,10 +120,12 @@
       </div>
       <label>自动刷新
         <select id="refreshSel">
-          <option value="0">关闭</option><option value="10">每 10 分钟</option>
-          <option value="30">每 30 分钟</option><option value="60">每 60 分钟</option>
+          <option value="5" selected>每 5 分钟</option><option value="10">每 10 分钟</option>
+          <option value="30">每 30 分钟</option><option value="60">每 60 分钟</option><option value="0">关闭</option>
         </select>
       </label>
+      <p class="note">回到页面或恢复联网时也会检查。阅读中或有未保存的输入时，会先提示你更新。</p>
+      <p class="note" id="refreshInfo" role="status">打开页面时读取最新数据</p>
       <h3>问答服务</h3>
       <section class="key-box" id="legacy" hidden>
         <b>旧版明文密钥已停用</b>
@@ -168,6 +171,6 @@
     <a id="detailLink" class="solid" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
   </dialog>
   <div id="toast" role="status" hidden></div>
-  <script type="module" src="./app.js?v=33"></script>
+  <script type="module" src="./app.js?v=34"></script>
 </body>
 </html>

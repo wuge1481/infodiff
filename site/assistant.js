@@ -1,5 +1,5 @@
-import { seal, unseal, presets, validBase, directService, legacyServices } from './vault.js?v=33';
-import { esc, prefs, matches, safeUrl, external } from './ui.js?v=33';
+import { seal, unseal, presets, validBase, directService, legacyServices } from './vault.js?v=34';
+import { esc, prefs, matches, safeUrl, external } from './ui.js?v=34';
 
 function localAnswer(q, data) {
   if (/天气|气温|下雨/.test(q)) {
@@ -213,7 +213,7 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
     mode.value=connection.kind;
     mode.disabled=embedded;
     $('#disconnect').hidden=connection.kind==='local';
-    $('#refreshSel').value=prefs.get('refresh','0');
+    $('#refreshSel').value=prefs.get('refresh','5');
     storagePanel();
     fields(connection.kind==='local'?null:connection);
     settings.showModal();

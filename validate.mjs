@@ -53,6 +53,8 @@ const series=join(__dirname,'site','series');
 if (existsSync(series)) {
   try {
     const {validIndex,filePath}=await import('./site/history-archive.js');
+    const {validateSupplements}=await import('./weekly-series.mjs');
+    validateSupplements(join(__dirname,'site'));
     const catalog=JSON.parse(readFileSync(join(series,'catalog.json'),'utf8'));
     if(!validIndex(catalog))throw new Error('index');
     const files=new Set(readdirSync(series).filter(f=>f.endsWith('.json.gz')));

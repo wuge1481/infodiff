@@ -1,6 +1,6 @@
-import {esc,external,icon,matches} from './ui.js?v=33';
-import {format} from './trend-data.js?v=33';
-import {atName,credit,eventLedger,evidence,leadersOverTime,ranked,sources,standings} from './history-archive.js?v=33';
+import {esc,external,icon,matches} from './ui.js?v=34';
+import {format} from './trend-data.js?v=34';
+import {atName,credit,eventLedger,evidence,leadersOverTime,ranked,sources,standings} from './history-archive.js?v=34';
 
 const money=n=>format('price','input',n);
 const marker=i=>`<span class="tr-token tr-${i}">${i?'B':'A'}</span>`;
@@ -20,6 +20,27 @@ const choices=[
   ['text','文本'],['text-chinese','中文'],['text-coding','编程'],['prices','价格'],['vision','视觉'],['agent','智能体'],
   ['swe-verified','SWE-bench'],['aa-intelligence','AA 指数'],['design-website','设计']
 ];
+function syncLabel(data) {
+  if(data.partial)return '<div class="tr-notice" role="status">周更分卷暂不可用，先显示初始档案。<button data-retry>重试</button></div>';
+  const sources=data.updates?.sources;
+  if(!sources)return '<div class="ha-sync">正在显示初始档案 · 周更状态暂不可用</div>';
+  const key=data.meta.source;
+  const selected=key==='router'?['router','ledger']:[key==='arena'||key==='swe'?key:'router'];
+  const pending=selected.some(k=>sources[k].pending.length);
+  const verified=selected.map(k=>sources[k].success||'').sort()[0];
+  const checks={arena:'Arena 数据集',swe:'SWE-bench',router:'报价与附带评测',ledger:'调价表'};
+  const rows=Object.entries(checks).map(([id,name])=>{
+    const src=sources[id],n=src.pending.length;
+    const info=n?'待重试'+(src.pending.includes('source')?'':' · '+n+(id==='arena'?' 个子集':' 期')):'本次核对完成';
+    const range=src.through?' · 已检查至 '+src.through:src.asOf?' · 原表截至 '+src.asOf:'';
+    return `<li><b>${name}</b> ${info}${range} · ${src.success?'上次成功 '+src.success.slice(0,10):'尚待首次成功'}</li>`;
+  }).join('');
+  return `<details class="ha-sync"${pending?' data-pending':''}>
+    <summary>每周同步${pending?' · 有资料待补，已保留旧记录':verified?' · 最近检查 '+verified.slice(0,10):''}<span>同步详情</span></summary>
+    <ul>${rows}</ul>
+    <p>日期按 UTC 记录。核对时间和榜单发布日期分开显示。抓取失败后自动重试，只补来源仍可查到的记录。${sources.ledger.corrections?'原表部分历史值有修订，仍保留首次采集值。':''}</p>
+  </details>`;
+}
 function archiveHead(data,ready) {
   const {meta:m,catalog}=data;
   const groups=new Map();
@@ -33,8 +54,9 @@ function archiveHead(data,ready) {
     <div><div class="tr-kicker">MODEL ARCHIVE</div><h1>模型历史档案</h1></div>
     ${m?`<div class="tr-meta"><strong>${m.start} — ${m.end}</strong>${m.periods} 期 · ${m.models} ${m.source==='swe'?'项提交':m.source==='arena'?'个型号':'条路由'} · ${timeBasis(m)}</div>`:''}
     ${ready?`<div class="tr-actions"><button type="button" data-tr-action="csv">导出 CSV</button>
-      <button type="button" data-tr-action="share">${icon('copy',15)} 分享视图</button></div>`:''}
-    </header>${m?`<div class="ha-picker"><label><small>${catalog.tracks.length} 份档案</small>
+      <button type="button" data-tr-action="share">${icon('copy',15)} 分享此期</button>
+      <button type="button" data-tr-action="follow" title="链接打开时显示最新一期">分享最新</button></div>`:''}
+    </header>${ready?syncLabel(data):''}${m?`<div class="ha-picker"><label><small>${catalog.tracks.length} 份档案</small>
     <select data-tr-field="track" aria-label="历年分榜">${options}</select></label>
     <div class="ha-jumps">${choices.map(([key,text])=>`<button type="button" data-ha-track="${key}" aria-pressed="${m.id===key}">${text}</button>`).join('')}</div></div>`:''}`;
 }
@@ -143,9 +165,9 @@ function ledger(v) {
   const events=v.lines.flatMap(l=>(v.events.get(l.id)||[]).map(p=>({...p,line:l})))
     .sort((a,b)=>b.date.localeCompare(a.date)||a.line.i-b.line.i||b.j-a.j);
   return `<details class="panel tr-records ha-log" ${!v.lines.some(l=>l.hits.length)?'open':''}><summary>首次报价与历次调价 <small>所选路由共 ${events.length} 条</small></summary>
-    <p class="tr-sub">同一天可有多次变动，编号较大的是后续记录。金额为每百万 Token 美元。${external(eventLedger(v.data.catalog),'变价表原件 ↗')}</p>
+    <p class="tr-sub">${v.meta.asOf?`原表截至 ${esc(v.meta.asOf)}。`:''}同一天可有多次变动，编号较大的是后续记录。金额为每百万 Token 美元。${external(eventLedger(v.data.catalog,v.data.updates?.sources.ledger.revision),'变价表原件 ↗')}</p>
     ${events.length?`<div class="tr-overflow"><table><thead><tr><th>日期与序号</th><th>路由</th><th>输入</th><th>输出</th></tr></thead><tbody>
-    ${events.map(p=>`<tr><th>${p.date} · ${p.j?'#'+(p.j+1):'首次'}</th><td>${marker(p.line.i)} ${esc(p.line.id)}</td>${[p.input,p.output].map((n,i)=>
+    ${events.map(p=>`<tr><th>${p.sha?external(eventLedger(v.data.catalog,p.sha),p.date+' ↗'):p.date} · ${p.j?'#'+(p.j+1):'首次'}</th><td>${marker(p.line.i)} ${esc(p.line.id)}</td>${[p.input,p.output].map((n,i)=>
       `<td>${p.previous&&p.previous[1+i]!==n?money(p.previous[1+i])+' → ':''}${money(n)}</td>`).join('')}</tr>`).join('')}
     </tbody></table></div>`:'<p class="tr-sub">本段没有首次报价或调价记录。</p>'}</details>`;
 }
@@ -165,7 +187,7 @@ function archiveNotes(v) {
     <details class="panel tr-method"><summary>档案来源与阅读方法</summary>
       <p>${esc(credit(m))}　${proof(v,v.focus)}</p><p>${limits}</p>
       <p>半年和一年从当前分榜最后一期往回计算。曲线只连接相邻有记录的两期，缺席处或超过 45 天的间隔断开。变化值按各自区间内首末有效记录计算，不能单独说明模型本身进步或退步。</p>
-      <p>这是一批固定日期的外部档案，独立于<a href="#trends">本站历史快照</a>。已有模型不会向发布前补点。CSV 含两项的逐期记录和原件链接。</p>
+      <p>历年原榜按周核对，与<a href="#trends">本站历史快照</a>独立保存。已有模型不会向发布前补点。CSV 含两项的逐期记录和原件链接。</p>
       <p><a href="./series/NOTICE.txt" target="_blank" rel="noopener">数据署名与许可 ↗</a>　${external('https://github.com/wuge1481/infodiff/blob/main/docs/MODEL-ARCHIVE.md','查看导入方法 ↗')}</p>
     </details>
     <div class="tr-end"><span>${esc(credit(m))}</span><a href="#trends">查看本站走势 ${icon('right',14)}</a></div>`;

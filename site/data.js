@@ -34,10 +34,22 @@ function createLoader(readJson) {
   }
   return {load,reset(){ cache=new Map(); }};
 }
+let revision='',freshOnly=false,readOffline=false;
+const usedOffline=()=>readOffline;
+function setRevision(value,strict=false) {
+  freshOnly=strict;
+  if(strict)readOffline=false;
+  revision=/^[0-9a-f]{24}$/.test(value)?value:'';
+}
 async function readJson(path) {
+  if(revision&&/^\.\/(data|history)\//.test(path))path+='?rev='+revision;
   const res=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(15000)});
   if (!res.ok) throw new Error(String(res.status));
+  if(res.headers.get('X-Infodiff-Offline')) {
+    readOffline=true;
+    if(freshOnly)throw Error('暂时只能读取上次数据');
+  }
   return res.json();
 }
 
-export { createLoader, readJson };
+export { createLoader, readJson, setRevision, usedOffline };

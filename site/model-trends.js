@@ -1,11 +1,11 @@
-import {esc,external,icon,matches} from './ui.js?v=33';
-import {saveFile} from './reader-store.js?v=33';
-import {ballots} from './consensus.js?v=33';
-import {modes,periods,trendLink,buildTrend,format,variation,compareRows,changeEvents,trendCSV,labelTime,sourceURL} from './trend-data.js?v=33';
-import {plot,cursor,pointTitle,xAt} from './trend-chart.js?v=33';
+import {esc,external,icon,matches} from './ui.js?v=34';
+import {saveFile} from './reader-store.js?v=34';
+import {ballots} from './consensus.js?v=34';
+import {modes,periods,trendLink,buildTrend,format,variation,compareRows,changeEvents,trendCSV,labelTime,sourceURL} from './trend-data.js?v=34';
+import {plot,cursor,pointTitle,xAt} from './trend-chart.js?v=34';
 
-import {archiveLink,archiveCSV,periods as archivePeriods,buildArchive} from './history-archive.js?v=33';
-import {historyTabs,archiveHead,yearMenu,chartCaption,archiveTip,archivePoint,archiveFacts,archiveTable,archiveNotes} from './history-panel.js?v=33';
+import {archiveLink,archiveCSV,periods as archivePeriods,buildArchive} from './history-archive.js?v=34';
+import {historyTabs,archiveHead,yearMenu,chartCaption,archiveTip,archivePoint,archiveFacts,archiveTable,archiveNotes} from './history-panel.js?v=34';
 
 const finite=Number.isFinite;
 const short=d=>d.slice(5).replace('-','/');
@@ -23,7 +23,8 @@ function overview(v) {
     <h1>模型历史走势</h1></div>
     <div class="tr-meta"><strong>${first} — ${last}</strong>已存 ${count} 份快照 · 北京时间</div>
     <div class="tr-actions"><button type="button" data-tr-action="csv">导出 CSV</button>
-      <button type="button" data-tr-action="share">${icon('copy',15)} 分享视图</button></div></header>`;
+      <button type="button" data-tr-action="share">${icon('copy',15)} 分享此期</button>
+      <button type="button" data-tr-action="follow" title="链接打开时显示最新一期">分享最新</button></div></header>`;
 }
 function dateRange(v) {
   if(v.cfg.range!=='custom')return '';
@@ -202,7 +203,8 @@ function renderYears(data,state) {
   v.query=state.query;
   const notice=[data.requested!==v.meta.id?'指定分榜不存在，已打开文本原榜。':'',
     v.changed?'原选型号在此范围没有记录，已切换为下方所示组合。':'',
-    cfg.on&&!v.dates.includes(cfg.on)?'该日没有发布记录，已定位到有记录的日期。':'',
+    cfg.on&&cfg.on!=='latest'&&!v.dates.includes(cfg.on)?'该日没有发布记录，已定位到有记录的日期。':'',
+    v.window.end<v.window.last||cfg.on&&v.focus.date<v.window.last?'<button type="button" data-tr-action="latest">查看最新一期</button>':'',
     cfg.mode==='price'&&v.lines.some(l=>!l.hits.length&&v.events.has(l.id))?'有路由仅在变价表中出现，请展开下方调价记录。':''].filter(Boolean);
   return `${head}${tabs}${notice.length?`<div class="tr-notice" role="status">${notice.join(' ')}</div>`:''}
     <div class="tr-stage panel">${selectModels(v,state.query)}
@@ -220,7 +222,7 @@ function renderTrends(data,state) {
   const {cfg,window}=v;
   const notice=[data.partial?'未读取到历史文件，仅展示当前一期。':data.missing.length?'部分月份未载入或尚未同步，当前结果不完整。':'',
     v.changed?'原选型号在该时段没有记录，已换为下方所示型号。':'',v.unavailable?'该指标在当前组合中不可用，已切换指标。':'',
-    window.end<window.last?`视图截至 ${window.end}。<button type="button" data-tr-action="latest">回到最新</button>`:''].filter(Boolean);
+    window.end<window.last||cfg.on&&v.focus.date<window.last?`所选日期 ${v.focus.date}，视图截至 ${window.end}。<button type="button" data-tr-action="latest">回到最新</button>`:''].filter(Boolean);
   return `<div class="tr tr-view-${cfg.mode}">${historyTabs(cfg.mode==='price'?archiveLink({track:'prices',a:cfg.a,b:cfg.b,metric:cfg.metric}):false)}${overview(v)}
     ${notice.length?`<div class="tr-notice" role="status">${notice.join(' ')}</div>`:''}
     <div class="tr-tabs">${actions('mode',modes,cfg.mode)}${actions('range',periods,cfg.range)}</div>
@@ -400,11 +402,12 @@ function initTrends({main,state,render,show,notify}) {
       const key=`[data-tr-action="${action}"]`;
       focus(main.querySelector(key).disabled?'[data-tr-field="on"]':key);
     }
-    if(action==='latest')set({range:v.cfg.range==='custom'?'30':v.cfg.range,from:'',to:'',on:'',rev:''},null,true);
+    const rolling=()=>({...v.cfg,range:v.cfg.range==='custom'||/^20\d\d$/.test(v.cfg.range)?v.periodic?'1y':'30':v.cfg.range,from:'',to:'',on:'latest',rev:''});
+    if(action==='latest')set(rolling(),null,true);
     if(action==='swap')set({a:v.cfg.b,b:v.cfg.a},'[data-tr-action="swap"]');
-    if(action==='share') {
-      const hash=v.periodic?archiveLink({...v.cfg,on:v.focus.date}):trendLink({...v.cfg,to:v.window.end,on:v.focus.date,rev:v.focus.sha||v.focus.digest||''});
-      try {await navigator.clipboard.writeText(new URL(hash,location.href).href);notify('已复制模型、指标和日期链接');}
+    if(action==='share'||action==='follow') {
+      const hash=action==='follow'?(v.periodic?archiveLink:trendLink)(rolling()):v.periodic?archiveLink({...v.cfg,to:v.window.end,on:v.focus.date}):trendLink({...v.cfg,to:v.window.end,on:v.focus.date,rev:v.focus.sha||v.focus.digest||''});
+      try {await navigator.clipboard.writeText(new URL(hash,new URL('./',location.href)).href);notify(action==='follow'?'已复制随更新显示最新一期的链接':'已复制模型、指标和日期链接');}
       catch {history.replaceState(null,'',hash);notify('已更新地址栏，可复制当前网址');}
     }
     if(action==='csv') {

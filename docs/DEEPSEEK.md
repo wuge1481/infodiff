@@ -33,7 +33,7 @@ node check.mjs
 node serve.mjs
 ```
 
-2. 建议使用 Node.js 22 或更新版本，不需要安装 npm 包。`node check.mjs` 运行数据校验、全部回归测试和当前简报检查。测试只用临时副本、模拟响应和本机端口，包含仅 DeepSeek、无密钥、接口失败、Worker 自动选择和 PWA 缓存。非零退出时先看首个失败项。单跑接管演练可用 `node --test tests/continuity.test.mjs`。
+2. 建议使用 Node.js 22 或更新版本，不需要安装 npm 包。`node check.mjs` 运行数据校验、全部回归测试和当前简报检查。测试只用临时副本、模拟响应和本机端口，包含仅 DeepSeek、无密钥、接口失败、Worker 自动选择和 PWA 缓存。非零退出时先看首个失败项。如需核对外部榜单，先看[每周同步与恢复](MODEL-ARCHIVE.md)及公开的 `data/series-updates.json`，单独重跑用 `node --test tests/updates34.test.mjs`。单跑接管演练可用 `node --test tests/continuity.test.mjs`。
 3. 打开 [本地预览](http://127.0.0.1:8787/)，用 320 像素窄屏和电脑宽屏查看简报、新闻、热搜。检查日夜主题、历史日期、分类复制、收藏、问答和详情。结束预览用 Ctrl+C。直接解压备份可从第二步开始。
 4. 对照最近一次 `update` 和 `deploy`，检查线上 `meta.json` 的 `updatedAt`、`newsCount`、`hotPlatforms`、`translation.untranslated`，再看 [简报](https://wuge1481.github.io/infodiff/data/digest.json) 的 `date`、`stale` 和内容条数。时间戳末尾 Z 表示 UTC，北京时间需加 8 小时。检查各来源的 `stale`，单凭任务成功或时间变新无法确定信源已恢复。
 

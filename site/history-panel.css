@@ -158,3 +158,12 @@
   .ha-jumps button:nth-child(n+6):not([aria-pressed=true]) {display:none}
   .ha-jumps:has(button:nth-child(n+6)[aria-pressed=true]) button:nth-child(5) {display:none}
 }
+
+.ha .ha-sync {padding:0;background:none;border:0;color:var(--soft);font-size:.79rem;line-height:1.65;margin:-6px 0 13px}
+.ha-sync summary {display:flex;align-items:center;gap:8px;cursor:pointer;width:fit-content;max-width:100%;flex-wrap:wrap}
+.ha-sync summary::before {content:"";width:7px;height:7px;border-radius:50%;background:var(--ta)}
+.ha-sync[data-pending] summary::before {background:#d18d20}
+.ha-sync summary span {color:var(--ta);font-weight:600}
+.ha-sync ul {padding-left:1.3rem;margin:8px 0}
+.ha-sync p {margin:5px 0}
+.tr-header .tr-actions {flex-wrap:wrap}
