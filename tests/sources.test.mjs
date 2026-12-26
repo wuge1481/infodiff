@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pacedReader,parseRSS,chooseArticles,readFeed,collectNews} from '../rss.mjs';
-import {mergeHot,platformResult,redditMentions,trendRows} from '../hot-sources.mjs';
+import {mergeHot,platformResult,redditMentions,redditGnewsRows,interleaveReddit,redditBoard,trendRows} from '../hot-sources.mjs';
 import {renderNews,renderHot} from '../site/feeds.js';
 import {CATEGORIES,HOT_PLATFORMS} from '../config.mjs';
 
@@ -77,6 +77,30 @@ test('Reddit 备用仅展示真实讨论地址，过滤旧链接并按 HN 得分
   assert.equal(rows.length,1);
   assert.equal(rows[0].hot,'HN ▲7');
   assert.equal(rows[0].url,'https://www.reddit.com/r/news/comments/abcd/');
+});
+test('Reddit 谷歌新闻收录：只留 Google 新闻链接与近 3 天内容，去掉 - Reddit 后缀并按社区轮流出条',async()=>{
+  const gurl='https://news.google.com/rss/articles/abc?oc=5';
+  const fresh='2026-12-14T00:30:00Z', old='2026-12-01T00:00:00Z';
+  const rows=redditGnewsRows([
+    {title:'Real title - Reddit',url:gurl,publishedAt:fresh},
+    {title:'Old - Reddit',url:'https://news.google.com/rss/articles/old',publishedAt:old},
+    {title:'NSFW thing - Reddit',url:'https://news.google.com/rss/articles/nsfw',publishedAt:fresh},
+    {title:'Not gnews - Reddit',url:'https://example.org/a',publishedAt:fresh},
+  ],'technology',now);
+  assert.deepEqual(rows,[{title:'Real title',url:gurl,community:'r/technology',publishedAt:'2026-12-14T00:30:00.000Z',hot:''}]);
+  const a={title:'A',community:'r/a'},b={title:'B',community:'r/b'},a2={title:'A',community:'r/a'},a3={title:'C',community:'r/a'};
+  assert.deepEqual(interleaveReddit([[a,a2,a3],[b]]).map(r=>r.community+':'+r.title),['r/a:A','r/b:B','r/a:C']);
+  const calls=[];
+  const board=await redditBoard({now,gnewsDelayMs:0,readJSON:async()=>{throw Error('不该走 HN');},readText:async url=>{
+    calls.push(url);
+    return url.includes('technology')?item('Story - Reddit',gurl,'<pubDate>Sun, 14 Dec 2026 00:20:00 GMT</pubDate>'):'<rss><channel></channel></rss>';
+  }});
+  assert.equal(calls.length,16);
+  assert.ok(calls.every(u=>u.startsWith('https://news.google.com/rss/search?q=site%3Areddit.com%2Fr%2F')));
+  assert.equal(board.rows.length,1);
+  assert.equal(board.rows[0].title,'Story');
+  assert.ok(!board.extra.alternate);
+  assert.match(board.extra.description,/Google 新闻/);
 });
 test('空榜不会冒充更新成功，多次沿用不覆盖旧时间和备用榜名称',()=>{
   const p={id:'sample',name:'A',kind:'cn'};
