@@ -1,5 +1,6 @@
-import {byDays,csvCell} from './trend-data.js?v=33';
-import {dateOK} from './track-record.js?v=33';
+import {checkUpdateIndex,supplementName,checkPart,mergeParts} from './series-updates.js?v=34';
+import {byDays,csvCell} from './trend-data.js?v=34';
+import {dateOK} from './track-record.js?v=34';
 
 const periods={ '6m':'半年','1y':'一年',all:'全部',custom:'自选' };
 const sources={arena:'Arena',router:'OpenRouterList',design:'DesignArena',aa:'Artificial Analysis',swe:'SWE-bench'};
@@ -10,10 +11,10 @@ const priceNames={input:'输入单价',output:'输出单价',mix:'组合用量'}
 const sha=v=>/^[0-9a-f]{40}$/.test(v);
 const validKey=v=>/^[a-z][a-z0-9-]{0,79}$/.test(v);
 const ranked=m=>m.source!=='router'&&m.source!=='aa';
-const eventLedger=catalog=>`${gh}/blob/${catalog.router}/data/history/prices.json`;
+const eventLedger=(catalog,rev)=>`${gh}/blob/${sha(rev)?rev:catalog.router}/data/history/prices.json`;
 function evidence(data,day) {
   if(data.meta.source==='arena')
-    return `${hf}/blob/${data.catalog.arena}/${data.meta.subset}/full-00000-of-00001.parquet`;
+    return `${hf}/blob/${sha(day.sha)?day.sha:data.catalog.arena}/${data.meta.subset}/full-00000-of-00001.parquet`;
   if(!sha(day.sha))return '';
   return data.meta.source==='swe'?`${swe}/blob/${day.sha}/data/leaderboards.json`:`${gh}/blob/${day.sha}/data/output.json`;
 }
@@ -24,7 +25,7 @@ function archiveState(fragment='') {
   const range=get('range');
   return {track:validKey(get('track'))?get('track'):'text',range:Object.hasOwn(periods,range)||/^20\d\d$/.test(range)?range:'1y',
     a:get('a'),b:get('b'),mode:['score','lead'].includes(get('mode'))?get('mode'):'rank',metric:Object.hasOwn(priceNames,get('metric'))?get('metric'):'input',
-    from:day('from'),to:day('to'),on:day('on')};
+    from:day('from'),to:day('to'),on:get('on')==='latest'?'latest':day('on')};
 }
 function archiveLink(cfg) {
   const p=new URLSearchParams();
@@ -61,49 +62,77 @@ async function offlineArchive(path,load,decode=reply=>reply) {
     throw error;
   }
 }
-async function readTrack(meta,refresh=false) {
-  const res=await offlineArchive(filePath(meta),path=>fetch(path,{cache:refresh?'reload':'default',signal:AbortSignal.timeout(30000)}));
+async function verifiedJSON(res,info) {
   if(!res.ok)throw Error('找不到分卷');
   let raw=new Uint8Array(await res.arrayBuffer());
-  // Some static servers already expand gzip. Inspect the actual bytes.
   if(raw[0]===31&&raw[1]===139) {
     if(typeof DecompressionStream!=='function')throw Error('gzip');
-    // WebKit 离线时可能经由临时 URL 读取 Blob，直接将内存中的字节交给解压流。
     const stream=new Response(raw).body.pipeThrough(new DecompressionStream('gzip'));
     raw=new Uint8Array(await new Response(stream).arrayBuffer());
   }
   if(globalThis.crypto?.subtle) {
     const bytes=await crypto.subtle.digest('SHA-256',raw);
     const hash=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
-    if(hash!==meta.sha256)throw Error('分卷校验失败');
+    if(hash!==info.sha256)throw Error('分卷校验失败');
   }
   return JSON.parse(new TextDecoder().decode(raw));
 }
+async function readTrack(meta,refresh=false) {
+  const res=await offlineArchive(filePath(meta),path=>fetch(path,{cache:refresh?'reload':'default',signal:AbortSignal.timeout(30000)}));
+  return verifiedJSON(res,meta);
+}
+
+async function readSupplement(meta,year,info) {
+  const path='./data/'+supplementName(meta.id,year);
+  const res=await offlineArchive(path,url=>fetch(url+'?rev='+info.sha256.slice(0,24),
+    {cache:'no-store',signal:AbortSignal.timeout(30000)}));
+  return checkPart(await verifiedJSON(res,info),meta,year,info);
+}
 async function loadArchive(cfg,readJson,previous,refresh=false,read=readTrack) {
-  let catalog;
+  let catalog,updates=null;
+  const requested=cfg.track;
+  const old=previous?.board&&previous.requested===requested;
   try {
     catalog=!refresh&&previous?.catalog||await offlineArchive('./series/catalog.json',readJson,r=>r.json());
     if(!validIndex(catalog))throw Error('历史目录有误');
   } catch(error) {
     if(refresh&&previous?.board)throw error;
-    return {requested:cfg.track,error:'未能读取历年目录。联网后可重试，也可以查看本站快照。'};
+    return {requested,error:'未能读取历年目录。联网后可重试，也可以查看本站快照。'};
   }
-  const meta=catalog.tracks.find(t=>t.id===cfg.track)||catalog.tracks.find(t=>t.id==='text');
-  const requested=cfg.track;
+  const meta=catalog.tracks.find(t=>t.id===requested)||catalog.tracks.find(t=>t.id==='text');
+  if(!refresh&&old&&!previous.partial&&previous.meta.sha256===meta.sha256)return previous;
+  const updateRequest=(!refresh&&previous?.updates?Promise.resolve(previous.updates):
+    offlineArchive('./data/series-updates.json',readJson,r=>r.json()).then(v=>checkUpdateIndex(v,catalog))).catch(()=>null);
+  let board;
   try {
-    const board=!refresh&&previous?.meta?.sha256===meta.sha256&&previous.board||await read(meta,refresh);
+    board=await read(meta,refresh);
     if(board?.id!==meta.id||board.schema!==1||board.models?.length!==meta.models||board.days?.length!==meta.periods||
        board.days[0]?.[0]!==meta.start||board.days.at(-1)?.[0]!==meta.end)throw Error('历史分卷有误');
-    return {catalog,meta,board,requested};
   } catch(error) {
-    if(refresh&&previous?.board&&previous.requested===requested)throw error;
+    if(refresh&&old)throw error;
     return {catalog,meta,requested,error:error.message==='gzip'?'当前浏览器不支持解压历史分卷。请使用新版浏览器，或查看本站快照。':
       '本分榜未能载入。可以选择其他分榜，或联网后重试。'};
+  }
+  updates=await updateRequest;
+  const original={catalog,meta,board,requested};
+  if(!updates) {
+    if(old&&previous.updates)throw Error('周更目录暂不可用');
+    return original;
+  }
+  try {
+    const parts=await Promise.all(Object.entries(updates.tracks[meta.id]||{}).map(([year,info])=>readSupplement(meta,year,info)));
+    const merged=mergeParts(meta,board,parts);
+    if(old&&previous.updates&&(previous.meta.periods>merged.meta.periods||previous.meta.changes>merged.meta.changes))
+      throw Error('周更目录尚未同步');
+    return {...original,...merged,updates};
+  } catch(error) {
+    if(old&&previous.updates)throw error;
+    return {...original,partial:true};
   }
 }
 function bounds(meta,cfg) {
   const first=meta.start,last=meta.end;
-  let start=first,end=last,range=cfg.range;
+  let start=first,end=cfg.to&&cfg.to>=first&&cfg.to<last?cfg.to:last,range=cfg.range;
   if(/^20\d\d$/.test(range)) {
     start=range+'-01-01';
     end=range+'-12-31';
@@ -111,12 +140,13 @@ function bounds(meta,cfg) {
     start=cfg.from||first;
     end=cfg.to||last;
   } else if(range!=='all') {
-    const d=new Date(last);
+    const d=new Date(end);
     const day=d.getUTCDate();
     d.setUTCMonth(d.getUTCMonth()-(range==='6m'?6:12),1);
     const max=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
     d.setUTCDate(Math.min(day,max));
     start=byDays(d.toISOString().slice(0,10),1);
+    if(!cfg.to&&dateOK(cfg.on)&&cfg.on>=first&&cfg.on<start)return bounds(meta,{...cfg,to:cfg.on});
   }
   return {first,last,start:start<first?first:start,end:end>last?last:end};
 }
@@ -177,8 +207,9 @@ function buildArchive(data,options={}) {
   if(!dates.length)return {...base,empty:true};
   const count=new Map(),events=new Map();
   for(const d of days)for(const id of d.rows.keys())count.set(id,(count.get(id)||0)+1);
+  const eventsThrough=price&&window.end===window.last&&['6m','1y','all'].includes(cfg.range)&&meta.asOf>window.end?meta.asOf:window.end;
   for(const [id,all] of raw.events) {
-    const changes=all.map(([date,input,output],j)=>({date,input,output,j,previous:all[j-1]})).filter(p=>inRange(p.date));
+    const changes=all.map(([date,input,output,sha],j)=>({date,input,output,sha,j,previous:all[j-1]})).filter(p=>p.date>=window.start&&p.date<=eventsThrough);
     if(changes.length)events.set(id,changes);
   }
   const models=raw.models.filter(m=>count.has(m.id)||events.has(m.id));
@@ -209,7 +240,7 @@ function buildArchive(data,options={}) {
     return {...ids.get(id),i,series,hits,start:hits[0],end:hits.at(-1)};
   });
   const shared=days.filter(d=>selected.every(id=>d.rows.has(id)));
-  const point=dates.includes(cfg.on)?dates.indexOf(cfg.on):shared.length?days.indexOf(shared.at(-1)):days.length-1;
+  const point=cfg.on==='latest'?days.length-1:dates.includes(cfg.on)?dates.indexOf(cfg.on):shared.length?days.indexOf(shared.at(-1)):days.length-1;
   return {...base,lines,values,models,pairs,selected,changed,events,point,focus:days[point],
     shared:shared.length,allModels:raw.models,shifts:[]};
 }
@@ -246,7 +277,7 @@ function archiveCSV(v) {
   const row=(d,line,r,kind,ordinal='')=>[d.date,meta.source==='arena'?'榜单发布日':ordinal?'变价表日期':'提交日 UTC',d.at,
     sources[meta.source],meta.group+' / '+meta.name,line.id,atName(line,d.date),price?'':r?.[1],price?r?.[1]:r?.[2],
     price?r?.[2]:r?.[3],r?.[4],r?.[5],meta.unit,cfg.mode==='lead'?readValue(cfg,r,d):'',
-    price&&cfg.metric==='mix'&&r?readValue(cfg,r,d):'',kind,ordinal,ordinal?eventLedger(data.catalog):evidence(data,d),credit(meta)];
+    price&&cfg.metric==='mix'&&r?readValue(cfg,r,d):'',kind,ordinal,ordinal?eventLedger(data.catalog,d.sha):evidence(data,d),credit(meta)];
   for(const d of v.days)for(const line of lines) {
     const r=d.rows.get(line.id);
     result.push(row(d,line,r,r?price?'按周抽样':'榜单记录':'缺测'));

@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-26 · v34 外部档案周更与旧网址刷新
+
+从 main `f94a017` 建立 `codex/v34-weekly-history`。[开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8092731850)和发布结果见 #4。此次未更改工作流、Worker、密钥和总榜算法。
+
+- `extras.mjs` 在 main 的现有更新步骤里调用 `weekly-series.mjs`。初始档案保持固定，`ops/sync-series.py` 只输出候选增量。发布前校验并保留原始记录，`site/data/series-*.json` 随原有数据提交和备份走。见[核对与恢复](MODEL-ARCHIVE.md)。不要用旧的整个 data 目录覆盖新快照。
+- `site/updates.js` 核对 `data/meta.json` 的页面版本、时间和内容标记。入口、模块版本和缓存清单仍须一起更新。手动测试可在同一地址依次提供两个版本，对照旧入口、前后台切换、未保存输入、离线重开及设置关闭。浏览器自动检查只在前台运行。
+- `node check.mjs` 包含周更导入、自检、分享和缓存测试。已用原始档案重建对照，模拟漏期、回补和重复运行。未来实际周界与上游结构变化需持续观察。v33 已打开的标签页可能要重开一次。
+
 ## 2026-12-26 · v33 WebKit 离线修复
 
 v32 `a28cc14` 复核中发现 Windows WebKit 在断网时无法从 Blob 读取已缓存的分卷。v33 直接从内存创建 Response 数据流，若浏览器在离线时提前拦截请求，则按完整地址读取已访问的缓存。保留 v32 的全部分卷、摘要、方法和分享链接，沿用同一任务分支。复测方法为先联网访问两份不同的历史档案，确认分卷已缓存，断网切换，再刷新并反向切换。独立 HTML 与 Web App 分别复核，详情见 #4。

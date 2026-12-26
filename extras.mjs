@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync,renameSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {realpathSync} from 'node:fs';
+import {weeklySeries,stampRelease} from './weekly-series.mjs';
 import {assertPublicSite} from './public-safety.mjs';
 
 const root=fileURLToPath(new URL('./site',import.meta.url));
@@ -76,6 +77,10 @@ export async function buildExtras(dir=root,query=fetch){
   return result;
 }
 if(process.argv[1]&&existsSync(process.argv[1])&&pathToFileURL(realpathSync.native(process.argv[1])).href===import.meta.url){
-  buildExtras().then(x=>console.log('近期归档',x.past.length,'历史事件',x.today.items.length,'来源状态',x.status.length))
+  buildExtras().then(x=>{
+    console.log('近期归档',x.past.length,'历史事件',x.today.items.length,'来源状态',x.status.length);
+    weeklySeries(root);
+    stampRelease(root);
+  })
     .catch(()=>{console.error('派生索引构建或公开文件校验失败');process.exitCode=1});
 }

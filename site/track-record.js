@@ -1,5 +1,5 @@
 // 抓取与旧备份的单期预览共用同一份投影。只保存身份、数值和核对所需的时间，不复制解读。
-import {ballots,buildIndex} from './consensus.js?v=33';
+import {ballots,buildIndex} from './consensus.js?v=34';
 
 const METHOD='infodiff-ai-v1';
 const LAUNCH=Date.parse('2026-12-26T09:22:18Z'); // 86d221f 在 main 上启用总榜 v1

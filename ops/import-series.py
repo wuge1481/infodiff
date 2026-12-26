@@ -17,8 +17,6 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-import duckdb
-
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = json.loads((ROOT / 'ops/series-lock.json').read_text('utf8'))
 ARENA = 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset'
@@ -160,7 +158,7 @@ class Series:
         return meta
 
 
-def arena_track(conn, cache, group, track, name):
+def arena_track(conn, cache, group, track, name, known=()):
     subset, _, category = track.partition(':')
     category = category or 'overall'
     path = str(cache / f'{subset}.parquet')
@@ -172,13 +170,14 @@ def arena_track(conn, cache, group, track, name):
     else:
         fields, unit = 'rating,vote_count,rating_lower,rating_upper', 'Arena 分'
     query = f"""SELECT leaderboard_publish_date, model_name, organization, rank, {fields}
-                FROM read_parquet(?) WHERE category = ? ORDER BY 1, 2, 3"""
+                FROM read_parquet(?) WHERE category = ?
+                AND leaderboard_publish_date NOT IN (SELECT unnest(?::VARCHAR[])) ORDER BY 1, 2, 3"""
     key = track.replace(':', '-').replace('_', '-')
     board = Series(key, group, name, unit, source='arena', subset=subset, category=category)
     pending = defaultdict(set)
     previous = None
     precision = 5 if unit == 'IPS' else 2
-    for day, label, org, rank, score, n, low, high in conn.execute(query, [path, category]).fetchall():
+    for day, label, org, rank, score, n, low, high in conn.execute(query, [path, category, sorted(known)]).fetchall():
         if day != previous and previous:
             board.add(previous, pending)
             pending.clear()
@@ -189,7 +188,8 @@ def arena_track(conn, cache, group, track, name):
         values = (int(rank), rounded(score, precision), rounded(n, 0),
                   rounded(low, precision), rounded(high, precision))
         pending[identity].add((label, org, values))
-    board.add(previous, pending)
+    if previous:
+        board.add(previous, pending)
     return board
 
 
@@ -207,7 +207,7 @@ def price(v):
     return rounded(float(amount * 1_000_000), 8)
 
 
-def router_tracks(cache):
+def router_tracks(cache, samples=None):
     boards = {'prices': Series('prices', 'OpenRouter', '模型报价', '美元 / 百万 Token', source='router')}
     for key, label in AA.items():
         boards[key] = Series('aa-' + key.split('_')[0], 'Artificial Analysis', label, '分',
@@ -215,7 +215,7 @@ def router_tracks(cache):
     for key, label in DESIGN.items():
         boards[key] = Series('design-' + key, 'DesignArena', label, 'Elo', source='design', field=key)
 
-    for revision, at, _ in LOCK['router']['samples']:
+    for revision, at, _ in LOCK['router']['samples'] if samples is None else samples:
         day = at[:10]
         document = json.loads((cache / f'price-{day}.json').read_text('utf8'))
         pending = {key: defaultdict(set) for key in boards}
@@ -239,6 +239,9 @@ def router_tracks(cache):
         for key, board in boards.items():
             board.add(day, pending[key], revision, at)
 
+    if samples is not None:
+        return boards.values()
+
     # Every first observation / revision in the ledger is retained. No intraday times
     # are available. Never forward-fill a change log into weekly observations.
     ledger = json.loads((cache / 'or-prices.json').read_text('utf8'))
@@ -252,11 +255,11 @@ def router_tracks(cache):
     return boards.values()
 
 
-def swe_tracks(cache):
+def swe_tracks(cache, samples=None):
     """Recompute standings within each archived split, preserving tied solve rates."""
     boards = {split: Series('swe-' + split.lower(), 'SWE-bench', split, '%', source='swe',
                             missing=0) for split in ('Verified', 'Lite', 'Test', 'Multimodal')}
-    for sha, at, _ in LOCK['swe']:
+    for sha, at, _ in LOCK['swe'] if samples is None else samples:
         day = at[:10]
         page = json.loads((cache / f'swe-{day}.json').read_text('utf8'))
         for split in page['leaderboards']:
@@ -279,6 +282,7 @@ def swe_tracks(cache):
 
 
 def build(cache, output):
+    import duckdb
     output.mkdir(parents=True, exist_ok=True)
     catalog = dict(schema=1, arena=LOCK['arena']['revision'], router=LOCK['router']['revision'], tracks=[])
     with duckdb.connect() as conn:

@@ -1,23 +1,24 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=33';
-import { renderTrends, initTrends } from './model-trends.js?v=33';
-import {archiveState,loadArchive} from './history-archive.js?v=33';
-import { trendState, loadTrends } from './trend-data.js?v=33';
-import { renderIndex, initIndex, indexState } from './index-board.js?v=33';
-import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=33';
-import { initModelLab, renderModelLab } from './model-lab.js?v=33';
-import { icon, esc, prefs } from './ui.js?v=33';
-import { createLoader, readJson } from './data.js?v=33';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=33';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=33';
-import { renderDiscover } from './discover.js?v=33';
-import { renderSteam } from './steam.js?v=33';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=33';
-import { initStudio } from './appearance.js?v=33';
-import { initAssistant } from './assistant.js?v=33';
-import { renderLearn, initLearn } from './learn.js?v=33';
-import { renderPerks } from './perks.js?v=33';
-import { initDirectory } from './directory.js?v=33';
-import { renderAnime } from './anime.js?v=33';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=34';
+import { renderTrends, initTrends } from './model-trends.js?v=34';
+import {archiveState,loadArchive} from './history-archive.js?v=34';
+import { trendState, loadTrends } from './trend-data.js?v=34';
+import { renderIndex, initIndex, indexState } from './index-board.js?v=34';
+import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=34';
+import { initModelLab, renderModelLab } from './model-lab.js?v=34';
+import { icon, esc, prefs } from './ui.js?v=34';
+import { initUpdates } from './updates.js?v=34';
+import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=34';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=34';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=34';
+import { renderDiscover } from './discover.js?v=34';
+import { renderSteam } from './steam.js?v=34';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=34';
+import { initStudio } from './appearance.js?v=34';
+import { initAssistant } from './assistant.js?v=34';
+import { renderLearn, initLearn } from './learn.js?v=34';
+import { renderPerks } from './perks.js?v=34';
+import { initDirectory } from './directory.js?v=34';
+import { renderAnime } from './anime.js?v=34';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
@@ -39,7 +40,8 @@ const state = {
 };
 const loader=createLoader(readJson);
 const wide=matchMedia('(min-width: 981px)');
-let ticket=0, cycle=0, toastTimer, refreshTimer;
+let ticket=0, cycle=0, toastTimer;
+const updates=initUpdates({prefs,refresh,setRevision,usedOffline,notify});
 const currentKey = ()=>state.long?'trends-archive':state.date?state.view+'/'+state.date:state.view;
 const current = ()=>{
   const data=state.data[currentKey()];
@@ -174,7 +176,7 @@ const summarySize=new ResizeObserver(()=>{
   const btn=$('.read-summary');
   btn.hidden=!p.classList.contains('full') && p.scrollHeight<=p.clientHeight+1;
 });
-async function show(refresh=false) {
+async function show(refresh=false,ready=null) {
   const n=++ticket, key=currentKey();
   if (!refresh && !current()) main.innerHTML=navigation()+'<div class="loading" role="status">正在加载…</div>';
   $('#refreshBtn').classList.toggle('busy',refresh);
@@ -190,14 +192,15 @@ async function show(refresh=false) {
       if (state.data.papers && !state.data.papers.partial) throw error;
       return loader.load('news').then(newsPapers);
     }):await loader.load(Object.hasOwn(modelViews,key)?'airank':key);
-    if (n!==ticket) return;
+    if (n!==ticket||ready&&!ready()) return false;
     state.data[key]=data;
     if(readerView)reader.capture(state.data,dependencies(state.view).filter(k=>['digest','hot','news'].includes(k)));
     else if(['digest','hot','news'].includes(key))reader.capture(state.data,[key]);
     state.newTopics=reader.count();
     render();
     extras();
-    if (refresh) notify('已重新读取数据');
+    if (refresh) notify(ready?'已同步最新数据':'已重新读取数据');
+    return !data?.error&&!data?.partial;
   } catch (e) {
     if (n!==ticket) return;
     if (current() && refresh) { notify('刷新失败，已保留现有内容'); return; }
@@ -219,15 +222,14 @@ async function show(refresh=false) {
     if (ticket===n) $('#refreshBtn').classList.remove('busy');
   }
 }
-function refresh() {
+function refresh(ready=null) {
   cycle++;
   loader.reset();
-  return show(true);
+  if(!state.long)delete state.data['trends-archive'];
+  return show(true,ready);
 }
 function configureRefresh() {
-  clearInterval(refreshTimer);
-  const mins=Number(prefs.get('refresh'));
-  if ([10,30,60].includes(mins)) refreshTimer=setInterval(()=>{if(!document.hidden) refresh();},mins*60000);
+  updates.configure();
 }
 function reset() {
   state.query=search.value='';
@@ -271,7 +273,6 @@ function route() {
 $('#skipLink').onclick=e=>{ e.preventDefault(); main.focus(); main.scrollIntoView(); };
 window.addEventListener('hashchange',route);
 wide.addEventListener('change',extras);
-$('#refreshBtn').onclick=refresh;
 $('#toTop').onclick=()=>window.scrollTo(0,0);
 window.addEventListener('scroll',()=>$('#toTop').hidden=scrollY<700,{passive:true});
 const openDetail=initAssistant({$,loadData,notify,configureRefresh});
@@ -465,7 +466,6 @@ function theme() {
 }
 
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon,20));
-if ('serviceWorker' in navigator && location.protocol!=='file:') navigator.serviceWorker.register('./sw.js').catch(()=>{});
 const reader=createReader({main,state,notify,render});
 state.saved=reader.has;
 initIndex({main,state,render,notify});
@@ -475,5 +475,4 @@ initModelLab({main,state,render,notify});
 initLearn({main,state,render,notify});
 initNewsReport(main);
 initStudio({state,render,theme,notify});
-configureRefresh();
-route();
+updates.start().catch(()=>{}).then(route);
