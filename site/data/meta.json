@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-27T13:18:03.388Z",
+  "updatedAt": "2026-12-27T17:33:27.801Z",
   "newsCount": 252,
   "hotPlatforms": 46,
   "translation": {
-    "untranslated": 0
+    "untranslated": 1
   },
   "generatedBy": "fetch.mjs",
   "ai": {
     "mode": "remote",
     "calls": 8,
     "limit": 16,
-    "failed": 1,
+    "failed": 0,
     "blocked": 0
   },
   "release": {
     "shell": 38,
-    "data": "e22c4d2f2f5289e46470cb59"
+    "data": "005a9a2edfc7ce962586b61d"
   }
 }

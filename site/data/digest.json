@@ -2,7 +2,7 @@
   "summary": "本期材料有限，请对照各条原始链接阅读。",
   "items": [
     {
-      "topic": "Microsoft let AI agents rebuild the Photos app in Windows 11, and it's now the d",
+      "topic": "A team of experimental OpenAI agents wrote love songs, built a virtual wedding, ",
       "category": "科技/AI",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
@@ -10,59 +10,57 @@
       "next": "",
       "sources": [
         {
-          "title": "Microsoft let AI agents rebuild the Photos app in Windows 11, and it's now the default on hundreds of millions of PCs. T",
+          "title": "A team of experimental OpenAI agents wrote love songs, built a virtual wedding, and trained a tiny AI they called their ",
           "source": "X · AI 机构与人物",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9wXy1KU0FwOE1DTFozS0EtTU1FbmJUZDVEWFpiOGtXcGcwdUJxRjh2ZjBMR3N5a0pFVHFUMVQ2dFl3SUUwa0p2LVRrMElpeGRPb0U4V09aS1NIN3A3b2lZ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBMWm44VlN6RndCZGViWTQwV21IdW5NQVlOU1BKNkdSWHhXc0dOMzVFVWVZbWRfelhvSlZhSkVqNHBpRHlraG43OFJyTEM5Y0NjY0NHOVFUWF83QS1KeXBULQ?oc=5"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "AI攻防剪刀差扩大网络安全临界点",
+      "topic": "DeepSeek、月之暗面转向华为芯片",
       "category": "科技/AI",
-      "overview": "东方财富报道指出AI放大攻防剪刀差，网络安全临界点已至；同时有报道称银企直连端口遭入侵致企业百万级损失。",
-      "why": "攻击方利用AI提升效率，防守方面临不对称压力，金融等关键基础设施风险加剧。",
-      "implication": "企业需加速部署AI驱动的安全防御，监管可能加强对银企直连等接口的安全要求。",
-      "next": "核查银企直连入侵事件的具体攻击路径与影响范围，以及网络安全行业对AI攻防的最新应对方案。",
+      "overview": "日经亚洲报道称，DeepSeek与月之暗面（Moonshot AI）采用华为芯片以降低对英伟达的依赖。",
+      "why": "反映中国大模型厂商在算力供应链上的替代进展，直接关系训练与推理成本。",
+      "implication": "若规模化落地，可能改变国内AI算力采购结构与英伟达在华份额。",
+      "next": "核查两家公司是否确认，以及所用华为芯片型号与部署规模。",
       "sources": [
         {
-          "title": "AI放大攻防剪刀差，网络安全临界点已至 - 东方财富",
-          "source": "谷歌新闻·AI 治理",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE83bEZFLUhJWDQyVkY4MmlNRy1ZeW45RGs2UG9ON2xiVFlrR3ZrUXRhSkJ3R1ZuaFFuZEtPc3dKeW9wQ3dCMjlRMV9IMnBEeE83a0RHM0lBU3R4THYxaFZLYnBXTQ?oc=5"
-        },
-        {
-          "title": "银企直连端口遭入侵，有企业出现百万元级损失。 记者从多个渠道了解到，此前多家支付机构银企直连端口被入侵，涉及多家头部ERP厂商。近期多家银行向客户发出风险提示，提及有企业出现百万级资金损失。银行建议企业就内部对接银行的系统进行安全加固，对资",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308199.html"
+          "title": "China's DeepSeek, Moonshoot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
+          "source": "谷歌新闻·AI 英文",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOOC1oUlhCUmI5TVlMbTFNZWNqSTF0aHVsc3JYbmpqVm4zUUJSanBKbTczakNlMkNmckFGRTAzVldXUWNzNTlPTDQ5a0pwVU8wR0JhNDlIa0JZOV9HbXhSNkpaRTY3ZXJydUREc0NhZVdzVnZtUTl4bnozZ09YZjctU09kUEdHeG5PMVJYWl96aUdLTGgwekpkUkJiMjlRbEdOQzhoaGpmc0ZiRGMxTElzTnprMDFsbWt5S0FhbHhRZDZJWGJYcGt4Q2lJVXk2UDRuVUhuLXd3?oc=5"
         }
       ],
       "insufficient": true,
       "tags": [
-        "网络安全",
-        "AI攻防",
-        "金融安全"
+        "芯片",
+        "算力",
+        "供应链"
       ]
     },
     {
-      "topic": "要闻解说 - 特朗普考虑对古巴采取军事行动：加勒比海局势是否正在走向冲突？ - RFI",
-      "category": "军事/安全",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "topic": "AI多轮对话安全建议放弃率达83%",
+      "category": "科技/AI",
+      "overview": "搜狐网报道称，AI多轮对话中安全建议的放弃率达到83%。",
+      "why": "若数据成立，说明安全提示在多轮交互中易被稀释，影响AI产品安全设计。",
+      "implication": "可能促使厂商改进多轮对话中的安全提醒机制与干预策略。",
+      "next": "核查该数据的来源、样本与统计口径。",
       "sources": [
         {
-          "title": "要闻解说 - 特朗普考虑对古巴采取军事行动：加勒比海局势是否正在走向冲突？ - RFI",
-          "source": "谷歌新闻·军事",
-          "url": "https://news.google.com/rss/articles/CBMi-gNBVV95cUxNZ0xfcDlMaHo3WjAzVkRkc1hUcFFrdXN1WFQxUTBXdkQyU3REbzZSTjV6V2F1RE14N1kwSHZ3SE9KTHhUblpNMEJydkVKTnRlMTRGMkpEV1dXbnFjcDlmd3liQUcwcUpBY05uNXZWZFZSdTJVQzlJSVlEdWRabWd4MTlMWVpLRXZoWEllSEp2ZGk2eEZCZmw0ZW9meVpaTXVTZkFSdUhha1dzMTRNMjBucDdlQVh6VFNka0djZ3RCSGozUXRJbHJrOE9jNjlTQkVIUmpIY1RpcWM2bXhRV0J2NUI1cEZMYm5IblNBclRaQXJ6Umpzd0pTOWM5T2pTR0xRX3JOcHZ1YTllMV9EbkhyaWs3dWw0b09Ja1djNTVsd2FFU3I3dFc4ZGJudVl6T0dVdGlRUV95SzQwdGVPUTlSaFRjWm1xZkdMNGt0LWpVUTI0Z1J4NHAwOHBoU0xYMDNsLXNEejRhUE5LNFkwN1RaS1dzQS1VZ2JFYWJfOWwzQnBWQXFZY0pvQ2U1YkVCdm96cWlEaFQxbzA1ZVAyWktyMXVxTTJ4b0FOSklXeUtDNTM5aWh6RmpRTDhIaENrYzdIQ2E0YklhbE1vOEp2VEhjMm92VHRLT2l5RHR3c1ZST0cwY3FiWGtoV3VNQ1RDb2tfVzl1ZTRYcWxsZw?oc=5"
+          "title": "AI多轮对话安全建议放弃率达83% - 搜狐网",
+          "source": "谷歌新闻·AI 治理",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOa3hvTzRwel8xVi1oSjdxRnpUTHEtMng5cEsySlRSbWhPY0xEX0lFNkNrbVo5a2JjV3BGNHRnMmpMTFYxZ05IZklLeTdZbGg4aVlvNWZIMy1rQ0ZIYWJsbjRmMkdxRDA1VThmSFc4WVhaSUYtMWVYbDJLWFloR3lmV19jTEh1Tlp6?oc=5"
         }
       ],
       "insufficient": true,
-      "tags": []
+      "tags": [
+        "AI治理",
+        "对话安全"
+      ]
     },
     {
-      "topic": "地平线星空6P舱驾一体芯片量产 首搭奇瑞风云T9L - 汽车之家",
+      "topic": "大模型巨头竞逐“物理AI”！2026年全球人形机器人出货量或达7万台，机构称2027年迎“实际部署”元年 - 东方财富",
       "category": "科技/AI",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
@@ -70,38 +68,21 @@
       "next": "",
       "sources": [
         {
-          "title": "地平线星空6P舱驾一体芯片量产 首搭奇瑞风云T9L - 汽车之家",
-          "source": "谷歌新闻·芯片",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Vd3BZTUFPcGRnTlcydDRibGhqcXE2TlZmUDdReDRUQzNUTjVaSXd6LWN4TkFwc0gwaUFIRFptbTQ1VmR2Z1VVSGZ4VkVtNzc5alBvUmVGbm5sdGs?oc=5"
+          "title": "大模型巨头竞逐“物理AI”！2026年全球人形机器人出货量或达7万台，机构称2027年迎“实际部署”元年 - 东方财富",
+          "source": "谷歌新闻·AI",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA1bzZmVDEzczZzZDdtWnI2MnlSU3F2ZlRTODhPdFNvalB3MkYzOU5jM01Ccm5CcG5ETm1Da2QxVVpvVC1IVWd0MjNnTWhVcWdsTnJxdllHaWVYT1pPNVlSeA?oc=5"
         },
         {
-          "title": "SK海力士，宣布提前量产新一代高带宽内存。 12月27日，SK海力士宣布已完成面向AI的新一代高带宽内存（HBM）产品HBM4E的研发，并较原计划提前启动量产。此次量产的为8层堆叠、容量32GB的产品，单引脚传输速率达16Gbps以上，能效",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308194.html"
+          "title": "自变量发布椰仔，兑现具身大模型的硬件红利",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375834"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "雄安互联网卫星智造中心（超级工厂）卫星生产线正式贯通 - 中新经纬",
-      "category": "科技/AI",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "雄安互联网卫星智造中心（超级工厂）卫星生产线正式贯通 - 中新经纬",
-          "source": "谷歌新闻·航天",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5Dbmt1STAtTVlqb3MzaWY2OV9zWmphUTBmQTU5czZWVXk0RllWeGFGTFBXTnpYVFZLcjdUT0FESHNPTmI5ZGEtUHZzSUpJTjlzNWY2c0Z5QUpQUkZNcUdUUXpsSnBTZUE?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "江西省委原常委任珠峰接受审查调查 - 央视网",
+      "topic": "Video from the producer of Ukraine's FP-7 ballistic missile purported to show th",
       "category": "其他",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
@@ -109,60 +90,83 @@
       "next": "",
       "sources": [
         {
-          "title": "江西省委原常委任珠峰接受审查调查 - 央视网",
-          "source": "央视新闻",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5tdU93MWZPSDJneWFhaGpFQzZuQzhXVklrLVNWOEFZUFV4Z1JtN2JPSkswVERYWlZPclQtUDlXaEozWE1pQmZKNGdyaWJYcTJVUURJWHV5QUV1OWg3QlJnQmVOUlVwM19KejJEUnVRdFhRbHBiUDE3Wg?oc=5"
-        },
-        {
-          "title": "江西省委原常委任珠峰被查",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%B1%9F%E8%A5%BF%E7%9C%81%E5%A7%94%E5%8E%9F%E5%B8%B8%E5%A7%94%E4%BB%BB%E7%8F%A0%E5%B3%B0%E8%A2%AB%E6%9F%A5&sa=fyb_news"
-        },
-        {
-          "title": "中纪委周末打虎 江西省委原常委任珠峰被查",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LF6BEUCL0001899O.html"
+          "title": "Video from the producer of Ukraine's FP-7 ballistic missile purported to show the launch of said missile that President ",
+          "source": "X · 冲突与地缘",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBaeUd6cTVhaHJTZ3NUa3Z3WmlMUlhkWEhEdTNTOG5EclNXWExKWnRIV1pCZWRjTWhLajhHU0NxT2V6ZnN2bWVta3pfeGNqVS15Yk5OV0MycEZHR2s0bUdXR0hPSlo?oc=5"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "A New Standard for AI-Augmented Peer Review at @NEJM_AI https://t.co/kCxJhjJcUV ",
+      "topic": "喀麦隆首都体育场踩踏事件",
+      "category": "国际/时政",
+      "overview": "喀麦隆总理府通报，26日晚首都雅温得一座体育场在演唱会开始前发生踩踏，造成21人死亡、31人受伤。",
+      "why": "重大公共安全事件，暴露大型活动人群管理问题。",
+      "implication": "可能促使当地加强大型活动安保与人群疏导措施。",
+      "next": "核查伤亡更新、事故原因调查与责任认定。",
+      "sources": [
+        {
+          "title": "喀麦隆首都发生踩踏事件致21死31伤",
+          "source": "中新网国际",
+          "url": "https://www.chinanews.com.cn/gj/2026/12-28/10755712.shtml"
+        },
+        {
+          "title": "喀麦隆首都发生踩踏事件致21死31伤。 喀麦隆总理府27日发布通报说，26日晚，该国首都雅温得一座体育场在一场演唱会开始前发生踩踏事件，造成21人死亡、31人受伤。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308228.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "公共安全",
+        "踩踏事故"
+      ]
+    },
+    {
+      "topic": "多国就苏丹东部边境近期局势发表联合声明。 当地时间12月27日，巴基斯坦外交部发布通告称，埃及、科威特、巴基斯坦、卡塔尔、沙特阿拉伯和土耳其对苏丹东部边境近期事",
+      "category": "国际/时政",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "多国就苏丹东部边境近期局势发表联合声明。 当地时间12月27日，巴基斯坦外交部发布通告称，埃及、科威特、巴基斯坦、卡塔尔、沙特阿拉伯和土耳其对苏丹东部边境近期事态发展，特别是隶属于苏丹快速支援部队的武装人员自埃塞俄比亚境内进入苏丹一事表示深",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308236.html"
+        },
+        {
+          "title": "苏丹安全与国防委员会举行会议，讨论国内安全局势。 当地时间12月27日，苏丹安全与国防委员会在首都喀土穆举行会议，会议由苏丹主权委员会主席兼武装部队总司令布尔汉主持。会议讨论了苏丹国内安全局势，重点涉及12月25日苏丹快速支援部队从埃塞俄比",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308233.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "Vodafone遭网络攻击",
       "category": "科技/AI",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "overview": "TechCrunch报道，Vodafone称网络攻击影响了“部分客户的有限信息”。",
+      "why": "电信运营商掌握大量用户数据，安全事件具外溢风险。",
+      "implication": "可能引发用户对数据泄露的担忧与监管关注。",
+      "next": "核查受影响客户范围、数据类型及是否涉及通知与补救。",
       "sources": [
         {
-          "title": "A New Standard for AI-Augmented Peer Review at @NEJM_AI https://t.co/kCxJhjJcUV - X",
-          "source": "X · 研究与论文",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE04Z25ybFNRRXhSb2lKWXJzSGJSRU13dFl2RUlacmtlNTBCMXlXT2VOamFvWE9QRjk3NkhBYWpkS2tZQlBqaThGTUprRDg3ZEl1RnVOU2hmcVFDN2s?oc=5"
+          "title": "Vodafone says cyberattack affected ‘limited information about some customers’",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/"
         }
       ],
       "insufficient": true,
-      "tags": []
+      "tags": [
+        "网络安全",
+        "数据泄露"
+      ]
     },
     {
-      "topic": "商务部：对美两起贸易壁垒调查已完成 将适时公布结论 - 新华网",
-      "category": "财经/市场",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "商务部：对美两起贸易壁垒调查已完成 将适时公布结论 - 新华网",
-          "source": "新华网",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMkRhcHRMMlhramNySTJ1aEY5RGxhRE5jaVQxTm92ZFZKUGIySEFOc2hMMy1qcnhudTkwdlNUQ0V2Sk1DZUVtYVBSay1GejZZQjJiaU53OWtVMU55aXlaQWUxOFhQTGxUZmQ4VGVPVmZseWNKWHVJTHQ2NkI5ZGc?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "比亚迪：天神之眼C智能辅助驾驶终身免费。 在今日举办的比亚迪智能化发布会上，比亚迪推出天神之眼C城市领航（视觉版），分别于12月27日、2027年1月底和202",
+      "topic": "山东魏桥8比5逆转夺乒超男团冠军",
       "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -170,19 +174,26 @@
       "next": "",
       "sources": [
         {
-          "title": "比亚迪：天神之眼C智能辅助驾驶终身免费。 在今日举办的比亚迪智能化发布会上，比亚迪推出天神之眼C城市领航（视觉版），分别于12月27日、2027年1月底和2027年2月底分批开启升级。比亚迪集团高级副总裁、汽车新技术研究院院长杨冬生表示，天",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308202.html"
-        },
+          "title": "山东魏桥8比5逆转夺乒超男团冠军",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%B1%B1%E4%B8%9C%E9%AD%8F%E6%A1%A58%E6%AF%945%E9%80%86%E8%BD%AC%E5%A4%BA%E4%B9%92%E8%B6%85%E7%94%B7%E5%9B%A2%E5%86%A0%E5%86%9B&rankType=1"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "视频丨中国科大为全校师生每人每天提供1亿词元 给他们带来了什么",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
         {
-          "title": "比亚迪于 12 月 27 日 19:00 举行智能化发布会，有哪些值得关注的亮点？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2119764834745049797"
-        },
-        {
-          "title": "这次很City——比亚迪智能化发布会",
-          "source": "数字尾巴",
-          "url": "https://www.dgtle.com/article/1537531"
+          "title": "视频丨中国科大为全校师生每人每天提供1亿词元 给他们带来了什么",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261227A0D6IE00"
         }
       ],
       "insufficient": true,
@@ -206,34 +217,22 @@
       "tags": []
     },
     {
-      "topic": "Auto Routing is now available on AI Gateway",
-      "category": "科技/AI",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "topic": "今起全国铁路运行新图，T（特）K（快）高铁开跑。 今天起，T（特）K（快）字头的“新身份”列车，就和旅客朋友们见面了。12月28日零时起，全国铁路将实行2027",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "Auto Routing is now available on AI Gateway",
-          "source": "Vercel 更新",
-          "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "蚂蚁、声湃等中国公司限制 Claude 爬取；传新款小米 SU7 Ultra 明年二季度上市；25% 游戏玩家拒绝 AI 生成游戏",
-      "category": "科技/AI",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
+          "title": "今起全国铁路运行新图，T（特）K（快）高铁开跑。 今天起，T（特）K（快）字头的“新身份”列车，就和旅客朋友们见面了。12月28日零时起，全国铁路将实行2027年一季度列车运行图，同时实施第二批列车车次变更。按照2026版《列车车次编排规定",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308235.html"
+        },
         {
-          "title": "蚂蚁、声湃等中国公司限制 Claude 爬取；传新款小米 SU7 Ultra 明年二季度上市；25% 游戏玩家拒绝 AI 生成游戏",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375975"
+          "title": "12月28日起全国铁路实行新列车运行图",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261227A0E5V700"
         }
       ],
       "insufficient": true,
@@ -245,12 +244,12 @@
     "review": "rules",
     "flags": 0,
     "links": 509,
-    "groups": 504,
+    "groups": 507,
     "duplicates": 9
   },
   "method": "remote",
-  "date": "2026-12-27",
-  "updatedAt": "2026-12-27T13:18:15.107Z",
-  "fingerprint": "12ce6c0246ba6599",
+  "date": "2026-12-28",
+  "updatedAt": "2026-12-27T17:33:35.390Z",
+  "fingerprint": "efd5bc5f0c799035",
   "stale": false
 }
