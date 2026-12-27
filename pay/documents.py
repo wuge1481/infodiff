@@ -12,6 +12,14 @@ def parse_document(data, sections, body='', seed=None):
     proof = hashlib.sha256(data).hexdigest()
     if seed and proof != seed['proof']:
         raise Review('changed')
+    if any(s.get('template')=='tj-pay' for s in sections) and not data.startswith(b'%PDF'):
+        from tianjin import extract
+        return extract(data,sections,body)
+    if data.startswith((b'\xd0\xcf\x11\xe0',b'PK\x03\x04')):
+        target = next((s for s in sections if s.get('template')=='nx-occupation'),None)
+        if target:
+            from ningxia import extract
+            return dict(tables=[extract(data,target,body)],problems={})
     if data.startswith(b'%PDF'):
         reader, tables = choose_pdf, read_pdf(data)
     elif data.startswith(b'PK\x03\x04'):

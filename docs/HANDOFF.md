@@ -6,7 +6,7 @@
 
 从 main `19f5c48` 建立 `codex/v37-regional-pay`。见 [#4 开工留言](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8116681323)，正式提交、线上检查和抓取结果以 #4 后续留言及 Actions 为准。
 
-- [地区与来源](https://wuge1481.github.io/infodiff/#careers/regions)与[薪酬说明](PAY.md)列明来源、复核、已知缺项及恢复办法。职业样本首批覆盖 25 个省区市，跨地区调查单列。[省份行业榜](https://wuge1481.github.io/infodiff/#careers/atlas)覆盖内地 31 个省区市，工资年从 2016 年开始。两类数据分开排名。请保留内置的 v36 数据，地区档案有内容重叠时自动去重。
+- [地区与来源](https://wuge1481.github.io/infodiff/#careers/regions)与[薪酬说明](PAY.md)列明来源、复核、已知缺项及恢复办法。职业样本从 25 个省区市扩至 27 个，跨地区调查单列。天津的早期表、全体职业中类和新毕业人员各自比较。宁夏只用同名且有完整数值的职业计算跨年名次。[省份行业榜](https://wuge1481.github.io/infodiff/#careers/atlas)覆盖内地 31 个省区市，工资年从 2016 年开始。两类数据分开排名。请保留内置的 v36 数据，地区档案有内容重叠时自动去重。
 - 现有 `extras.mjs` 调用 `pay-update.mjs`，复用同一个更新工作流。Python 采集、候选核验和写入详见 [PAY.md](PAY.md)。未改问答 Worker 和私人计划存储。采集只走登记的官方域名。失败保留年度表。新报表的未知格式、数字异常和同年修订须核对。
 - [同轮补充](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8118916183)基于 `0cad292`。66 个渠道中含 33 个市级目录。首发后新增 15 张年度分类表，湖南中类连续五年。中卫等口径不齐的记录保留原文。新增的 [备用 HTTPS 读取](../pay/retry.py)只在连接失败时用于同一公开地址，线上与本地的目录可用性可能不同。正式统计见 #4 交接。
 - [AI 同源对照](https://wuge1481.github.io/infodiff/#airank/v2/common)与两两复算复用 v2 的参照池，固定来源和参赛者解释名次改变。见 [MODELS.md](MODELS.md)。原有 v1、v2 和历史分卷算法继续可用。

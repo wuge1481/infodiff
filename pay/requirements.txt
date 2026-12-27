@@ -1,2 +1,3 @@
-# Only needed to read text PDF reports. All other collectors use Python 3.10+ standard library.
+# Optional text PDF and single-piece DOC readers. Both are isolated from the online collector.
 pypdf==7.4.2 --hash=sha256:50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7
+olefile==0.47 --hash=sha256:543c7da2a7adadf21214938bb79c83ea12b473a4b6ee4ad4bf854e7715e13d1f

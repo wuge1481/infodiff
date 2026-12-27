@@ -272,6 +272,58 @@ test('固定湖南五个工资年和 38 个共同职业，区分工资不变与�
   }finally{installReports(raw);}
 });
 
+test('宁夏三年按同名和完整年度组排名，空白与补充估算不作零工资',()=>{
+  const keep=copy();
+  keep.tables=keep.tables.filter(t=>t.key!=='nx'||t.year>=2023&&t.year<=2025);
+  installReports(keep);
+  try{
+    const periods=keep.tables.filter(t=>t.key==='nx');
+    assert.deepEqual(periods.map(t=>[t.year,t.rows.length,t.omitted]),[
+      [2023,67,['5']],[2024,67,['39']],[2025,67,['39']]
+    ]);
+    assert.ok(periods.every(t=>t.rows.every(row=>+row[6]<=68&&!t.omitted.includes(row[6]))));
+    const line=payView(get('nx/697977670'));
+    assert.equal(line.common,49);
+    assert.deepEqual(line.lines[0].points.map(p=>[p.year,p.value,p.rank]),[
+      [2023,80400,11],[2024,88000,7],[2025,91200,9]
+    ]);
+    for(const q of ['烟草及其制品加工人员','飞机和船舶技术人员']){
+      const r=dataset('nx').list.find(r=>r.name===q);
+      const p=payView(get('nx/'+r.id)).lines[0].points;
+      assert.ok(p.every(a=>a.rank==null)&&p.some(a=>a.value==null)&&p.some(a=>a.value>0));
+    }
+  }finally{installReports(raw);}
+});
+
+test('天津早期、全体与新毕业人员分榜，按实际工资年对齐八期来源',()=>{
+  const keep=copy();
+  const windows=new Map([['tjEarly',[2018,2019]],['tj',[2020,2025]],['tjGraduates',[2021,2025]]]);
+  keep.tables=keep.tables.filter(t=>!windows.has(t.key)||
+    t.year>=windows.get(t.key)[0]&&t.year<=windows.get(t.key)[1]);
+  installReports(keep);
+  try{
+    assert.ok(inventory().covered>=27);
+    assert.ok(keep.tables.length>=144&&keep.tables.reduce((n,t)=>n+t.rows.length,0)>=12465);
+    const old=payView(get('tjEarly/697977670'));
+    assert.deepEqual(old.lines[0].points.map(p=>[p.year,p.value]),[[2018,93501],[2019,98158]]);
+    const city=payView(get('tj/697977670')),grad=payView(get('tjGraduates/697977670'));
+    assert.equal(city.common,41);
+    assert.deepEqual(city.lines[0].points.map(p=>[p.year,p.value]),
+      [[2020,78547],[2021,86273],[2022,85739],[2023,85739],[2024,85739],[2025,89333]]);
+    assert.equal(grad.common,4);
+    assert.deepEqual(grad.lines[0].points.map(p=>[p.year,p.value,p.rank]),[
+      [2021,84000,2],[2022,74572,2],[2023,83305,2],[2024,87420,2],[2025,82481,3]
+    ]);
+    assert.equal(grad.lines[0].last.source.url,city.lines[0].last.source.url);
+    assert.match(grad.lines[0].last.source.title,/2026-10-22/);
+    assert.equal(wages.tjGraduates.length,6);
+    assert.equal(wages.tj.length,57);
+    assert.match(csv(grad),/天津新毕业人员/);
+    assert.ok(grad.lines[0].points.every(p=>p.source.attachment.endsWith('.docx')));
+    assert.equal(payState(payLink(grad.cfg)).key,'tjGraduates');
+  }finally{installReports(raw);}
+});
+
 test('本机存在 Python 3.10+ 时一起离线检查工资抓取、异常恢复和回填',t=>{
   const bin=process.platform==='win32'?'python':'python3';
   const opts={cwd:root,encoding:'utf8',windowsHide:true,timeout:60000};

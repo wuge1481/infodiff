@@ -42,7 +42,7 @@ export function updatePay(root,ci=process.env.GITHUB_ACTIONS==='true'){
       scratch=mkdtempSync(join(tmpdir(),'infodiff-pay-'));
       const install=file=>run(['-m','pip','--isolated','install','--disable-pip-version-check','--no-deps',
         '--no-input','--only-binary=:all:','--require-hashes','--target',scratch,'-r',join(root,'pay',file)],75000);
-      if(install('requirements.txt').status!==0)console.warn('未能安装 PDF 读取器，继续检查通知、网页与 Office 表格。');
+      if(install('requirements.txt').status!==0)console.warn('PDF 或 DOC 读取器安装未完成，继续检查通知、网页、DOCX 与 XLSX。');
       if(due==='images'&&install('images.txt').status!==0)console.warn('未能安装年鉴读取器，沿用已核年鉴。');
       env.PYTHONPATH=scratch;
     }

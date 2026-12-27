@@ -73,6 +73,7 @@ def reports(config, url, fetch, today):
     if page and config.get('article') and not re.search(config['article'],compact(page.title+' '+page.body[:500])):
         raise Review('scope')
     files = {}
+    word97 = any(s.get('template') in ('nx-occupation','tj-pay') for s in config['tables'])
     if page:
         # Read a literal PDF viewer path only. Never publish virtual attachment parameters.
         if config.get('viewer'):
@@ -85,7 +86,8 @@ def reports(config, url, fetch, today):
                 file = address(url,https_link(ref),hosts)
             except Review:
                 continue
-            if not re.search(r'(?i)\.(?:pdf|docx|xlsx)(?:\?|$|&)|/download|downfile\.jsp',file):
+            if not (re.search(r'(?i)\.(?:pdf|docx|xlsx)(?:\?|$|&)|/download|downfile\.jsp',file)
+                    or word97 and file.lower().endswith('.doc')):
                 continue
             if file not in files:
                 files[file] = compact(title)
@@ -154,7 +156,11 @@ def update_source(config, previous, tables, fetch, today):
     discovered,errors,works = discovery(config,fetch)
     catalog = {t['url'] for t in tables}
     linked = {r['url'] for r in config.get('references',[]) if r.get('separate')}
-    skip = linked | set(config.get('skip',())) | {t['url'] for t in tables if t.get('reviewed') or t.get('omitted')}
+    # A complete row of explicit "not reported" markers is machine-readable in the Ningxia layout.
+    # Other omissions came from manual reconciliation and still require human review.
+    automatic = {s['key'] for s in config['tables'] if s.get('template')=='nx-occupation'}
+    skip = linked | set(config.get('skip',())) | {t['url'] for t in tables
+            if t.get('reviewed') or (t.get('omitted') and t['key'] not in automatic)}
     queue = {item['url']:dict(item) for item in previous.get('pending',[]) if item['url'] not in skip}
     for url,label in discovered.items():
         if url not in catalog and url not in skip:
