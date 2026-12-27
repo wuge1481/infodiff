@@ -60,6 +60,37 @@ function withoutEcho(text,seen,limit) {
   return value;
 }
 
+// 编号只能证明链接存在。额外的引文还要和首条材料直接共享标题线索。
+// 用词和连续汉字兼顾中英文及音译专名，单独的数字、常见栏目词不算依据。
+const words=new Intl.Segmenter('zh',{granularity:'word'});
+const generic=new Set([
+  '新闻 消息 最新消息 最新 今日 近日 视频 快讯 官方 回应 发布 报道 据悉 记者 来源 中国 全球 公司 企业 表示 如何 什么 哪些 影响 今年 明年',
+  'the this that with from about after will have into more news says latest today update breaking reports'
+].join(' ').split(' '));
+function clues(title) {
+  const text=title.slice(0,120).normalize('NFKC').split(/\s+[-|–—]\s+/u)[0];
+  const keys=new Set(),parts=[];
+  for(const {segment,isWordLike} of words.segment(text)) {
+    const t=segment.toLowerCase();
+    const usable=isWordLike&&!generic.has(t)&&/\p{L}/u.test(t);
+    parts.push(usable?t:' ');
+    if(!usable)continue;
+    if(t.length>=(/\p{Script=Han}/u.test(t)?2:4)||/^[A-Z\d]{3,}$/.test(segment))keys.add(t);
+  }
+  for(const token of parts.join('').match(/\p{Script=Han}{4,}/gu)||[]){
+    for(let i=0;i<=token.length-4;i++)keys.add(token.slice(i,i+4));
+  }
+  return keys;
+}
+
+function selectEvidence(requested,index){
+  if(requested.length<2)return requested;
+  const lead=requested.find(id=>id.startsWith('N'))||requested[0];
+  const title=index.get(lead).title,keys=clues(title);
+  const matches=other=>normalized(title)===normalized(other)||[...clues(other)].some(k=>keys.has(k));
+  return [lead,...requested.filter(id=>id!==lead&&matches(index.get(id).title))];
+}
+
 function auditDraft(draft,bundle,review,daily,category){
   if(!Array.isArray(draft?.items))throw Error('简报缺少条目');
   const items=[],topics=new Set(),coverage=new Set(),bodies=new Set();
@@ -69,26 +100,29 @@ function auditDraft(draft,bundle,review,daily,category){
   let pruned=false;
   for(const it of rows){
     if(!it||typeof it!=='object'||daily&&score(it)<50)continue;
-    const ids=[...new Set((Array.isArray(it.sources)?it.sources:[])
+    const requested=[...new Set((Array.isArray(it.sources)?it.sources:[])
       .filter(x=>typeof x==='string').map(x=>x.trim()).filter(id=>bundle.byId.has(id)))].slice(0,6);
+    const ids=selectEvidence(requested,bundle.byId);
+    const mismatch=ids.length!==requested.length;
     const sources=resolveCitations(ids,bundle.byId);
     if(!sources.length){pruned=true;continue;}
     const news=ids.filter(id=>id.startsWith('N'));
     const risk=ids.map(id=>review.flags.get(id)).find(Boolean);
-    const cautious=!news.length||!!risk;
-    const first=bundle.byId.get(news[0]||ids[0]);
+    const cautious=!news.length||!!risk||mismatch;
+    const first=bundle.byId.get(ids[0]);
     const topic=clean(cautious?first.title:it.topic,80);
     const key=normalized(topic),basis=ids.slice().sort().join('/');
     if(!key||topics.has(key)||coverage.has(basis))continue;
     const seen=new Set([key]);
-    const overview=cautious?(risk?codes[risk]+'，请核对原文。':'仅有热榜或讨论线索，尚无对应新闻标题。'):
-      withoutEcho(it.overview,seen,300);
+    const warning=risk?codes[risk]+'，请核对原文。':!news.length?'仅有热榜或讨论线索，尚无对应新闻标题。':
+      '部分标题无法相互对照，已移除存疑引用。请核对原文。';
+    const overview=cautious?warning:withoutEcho(it.overview,seen,300);
     if(!cautious&&overview&&bodies.has(normalized(overview)))continue;
     if(cautious)pruned=true;
     else if(overview)bodies.add(normalized(overview));
     topics.add(key);coverage.add(basis);
     const tags=[...new Set((Array.isArray(it.tags)?it.tags:[]).map(x=>clean(x,28)).filter(Boolean))].slice(0,3);
-    items.push({topic,category:category(clean(it.category,48)||tags.join(' ')),overview,
+    items.push({topic,category:category(cautious?topic:clean(it.category,48)||tags.join(' ')),overview,
       why:cautious?'':withoutEcho(it.why,seen,200),
       implication:cautious?'':withoutEcho(it.implication,seen,300),
       next:cautious?'':withoutEcho(it.next,seen,200),sources,
@@ -111,7 +145,7 @@ async function writeBrief(generator,news,hot,kind,category){
   const daily=kind==='daily';
   const review=await reviewOnce(generator,bundle);
   const cautions=[...review.flags].map(([id,code])=>id+' '+codes[code]).join('，');
-  const system='你只担任中文简报主编。每个事件只写一次，不要在不同字段重复同一结论。仅按材料整理，不要拼接无关事件，不要推断题面没有的事实。N 为新闻标题，H 仅为讨论，热度与转载数均不能证明事实。优先有直接报道的事件。每条 sources 只列已给的 1 至 6 个直接相关编号，不能写网址。把有争议的材料降为待核线索，缺少依据的字段留空。只输出严格 JSON。'+
+  const system='你只担任中文简报主编。每个事件只写一次，不要在不同字段重复同一结论。仅按材料整理，不要拼接无关事件，不要推断题面没有的事实。N 为新闻标题，H 仅为讨论，热度与转载数均不能证明事实。优先有直接报道的事件。每条 sources 只列已给的 1 至 6 个直接相关编号，不能写网址。先列最直接的新闻，其余标题须与首条共享具体的主体或事件关键词，拿不准就只列首条。把有争议的材料降为待核线索，缺少依据的字段留空。只输出严格 JSON。'+
     (daily?'写全天新闻总榜，选 1 至 10 个重要事件。importance 为 0 到 100 的整数，按影响面、持续性、关注度综合评分。':'写今日信息差简报，按重要性从高到低列至多 12 个话题，优先列出最重要的 4 至 6 个。');
   const format={summary:'全局概括 1 至 2 句',items:[{topic:'简短话题',category:'科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他之一',
     overview:'发生了什么',why:'为何重要',implication:'可能影响',next:'接下来可查什么',sources:['N1'],tags:['细分标签'],...(daily?{importance:85}:{})}]};

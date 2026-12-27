@@ -68,6 +68,48 @@ test('单模型默认不加调用，不发无依据条目，去掉重复结论�
   assert.equal(calls.length,1);
 });
 
+test('热榜只能引用与首条直接关联的标题，不能由中间一条串入无关话题',async()=>{
+  const lines=['青岛港公布新航线','青岛港新增货轮，带动冷链运输','冷链运输仓库价格调整','青岛港启用新码头'];
+  const hot=[{name:'讨论',items:lines.map((title,i)=>({title,url:'https://board.invalid/'+i}))}];
+  const service={generate:async()=>({summary:'拼接总述',items:[
+    {topic:'混合话题',sources:['H1','H2','H3','H4'],overview:'无依据的延伸'},
+    {topic:'同一件事',sources:['H1','H2','H4']}
+  ]})};
+  const out=await writeBrief(service,[],hot,'digest',String);
+  assert.equal(out.items.length,1);
+  assert.deepEqual(out.items[0].sources.map(s=>s.title),[lines[0],lines[1],lines[3]]);
+  assert.equal(out.items[0].topic,lines[0]);
+  assert.match(out.items[0].overview,/仅有热榜/);
+  assert.doesNotMatch(JSON.stringify(out),/仓库价格|拼接总述|无依据的延伸/);
+});
+
+test('新闻放在讨论之前，识别外文同名和音译词，不能只匹配媒体后缀、年份或栏目词',async()=>{
+  const input=[{subs:[{items:[
+    {source:'早报',title:'最新消息：2026 年 Orion 望远镜启用 - 城市日报',url:'https://press.invalid/1'},
+    {source:'晚报',title:'ORION telescope launch',url:'https://press.invalid/2'},
+    {source:'地方台',title:'最新消息：2026 年公园增设步道 - 城市日报',url:'https://press.invalid/3'},
+    {source:'气象台',title:'厄尔尼诺将怎样影响来年天气',url:'https://press.invalid/4'},
+  ]}]}];
+  const threads=[{name:'热议',items:[
+    {title:'Orion 的新镜头',url:'https://board.invalid/1'},
+    {title:'观测厄尔尼诺现象',url:'https://board.invalid/2'}
+  ]}];
+  const draft={summary:'无关的总述',items:[
+    {sources:['H1','N1','N2','N3'],topic:'错误关联',overview:'错误关联被当真',why:'无关正文',tags:['错误'],importance:80},
+    {sources:['N4','H2'],topic:'气象情况',overview:'了解后续从何入手',importance:70}
+  ]};
+  const result=await writeBrief({generate:async()=>draft},input,threads,'daily',String);
+  const [first,second]=result.items;
+  assert.deepEqual(first.sources.map(x=>x.source),['早报','热议','晚报']);
+  assert.equal(first.topic,input[0].subs[0].items[0].title);
+  assert.match(first.overview,/移除存疑引用/);
+  assert.equal(first.insufficient,true);
+  assert.equal(first.why,'');
+  assert.equal(second.sources.length,2);
+  assert.equal(second.overview,draft.items[1].overview);
+  assert.doesNotMatch(JSON.stringify(result),/错误|无关|公园增设/);
+});
+
 test('独立复核只传有效编号和预设原因，中文主编独自执笔，同批次复用复核，日榜排序连续',async()=>{
   const flags=[{id:'N3',code:'timing',title:'伪造的正文'},{id:'N1',code:'__proto__'},{id:'N90',code:'inference'}];
   const {service,calls,run}=mock({env:{LOCAL_AI_REVIEW_MODEL:'checker',AI_CALL_LIMIT:'3'},

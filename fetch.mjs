@@ -715,7 +715,7 @@ const aiJson = generator.generate;
 
 // ---------------- AI 每日解读 (DeepSeek) ----------------
 function digestFingerprint(newsCategories, hotPlatforms) {
-  const parts = ["brief-v36",generator.review?"review":"single"];
+  const parts = ["brief-v36-evidence",generator.review?"review":"single"];
   for (const c of newsCategories) for (const s of c.subs) if(!s.stale)
     for (const it of s.items.slice(0,5)) parts.push(it.source||s.name,it.title,it.url);
   for (const p of hotPlatforms) if(!p.stale)
