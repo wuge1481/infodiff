@@ -1,44 +1,81 @@
 {
-  "summary": "本期关注 支付机构银企直连端口遭入侵、AI辅助攻击与网络安全成本重估。",
+  "summary": "本期关注 江西省委原常委任珠峰被查。",
   "items": [
     {
-      "topic": "支付机构银企直连端口遭入侵",
-      "category": "科技/AI",
-      "overview": "多家支付机构银企直连端口被入侵，涉及多家头部ERP厂商，有企业出现百万元级资金损失；银行已向客户发出风险提示，建议加固内部对接银行系统。另有报道称黑客借助AI工具对50多家第三方支付机构相关结算账户发起攻击。",
-      "why": "直接涉及企业资金安全与银行接口风险，可能推动企业侧安全加固与银行风控升级。",
-      "implication": "银企直连、ERP对接环节的安全成本可能上升，支付与银行机构或加强端口监测和客户提示。",
-      "next": "关注涉事机构名单、损失规模及银行后续风险提示的正式口径。",
+      "topic": "银企直联端口遭入侵，企业现百万级损失",
+      "category": "财经/市场",
+      "overview": "多家支付机构银企直连端口被入侵，涉及多家头部ERP厂商，有企业出现百万元级资金损失，多家银行向客户发出风险提示。",
+      "why": "直接威胁企业资金安全，暴露银企对接系统脆弱性，可能引发行业性安全加固需求。",
+      "implication": "企业需紧急排查内部对接银行系统，银行或加强端口安全管控，相关安全服务需求上升。",
+      "next": "关注涉事ERP厂商名单、银行具体风险提示内容及监管是否介入。",
       "sources": [
         {
-          "title": "中国媒体引述消息报道，黑客借助人工智能（AI）工具，对中国50多家第三方支付机构相关的结算账户发起攻击，其中一家企业被盗划数百万元人民币（100万元人民币约为19.3万新元）。 https://t.co/svTgzUz7D3 - X",
-          "source": "X · 中文 AI 圈",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA5cmZBRlJCNWNBY1J1WXZGQWI3bk1ZQktDal91OEZ1RjlSY1VSUkg3ZW5PMlZsN2hKbzRlNkc5RGNmWGkzRE9hMFpvczY4d204RlNvSXJxR1UxX09Ua2c?oc=5"
+          "title": "AI黑客来袭，银企直联遭攻击！多家机构紧急提示 - 东方财富",
+          "source": "谷歌新闻·AI",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE53OUg4eGRvN0pPRjZPUnFLdkZBdWhUOUswaVIzcDZucEFBWGk3OXhkWnFqdFhqLWw2YVlkUlU4a0dwUGlaSlRqTmwzSVphTm8za01VZ3ZyRzhVWDRaWVZVUVpJbmRBdw?oc=5"
         },
         {
           "title": "银企直连端口遭入侵，有企业出现百万元级损失。 记者从多个渠道了解到，此前多家支付机构银企直连端口被入侵，涉及多家头部ERP厂商。近期多家银行向客户发出风险提示，提及有企业出现百万级资金损失。银行建议企业就内部对接银行的系统进行安全加固，对资",
           "source": "虎嗅24小时",
           "url": "https://www.huxiu.com/moment/1308199.html"
-        },
-        {
-          "title": "白线观察｜AI 辅助攻击波及金融机构，网络安全成本面临重估 - 吴说",
-          "source": "谷歌新闻·AI 治理",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTEE2NGJ4QjlXMUtQZm92V2dLNmZDVWlwOTZTQTc2OU9ON1J4cjlWUy1meGlBS2FRaXByaUlIZHFMVHJFOVRYTXFWVV8xRHVTQ1dqenFXTUlUM19MZDl4a3VleUdPUFZMcDFJOFcwRVhHWEJLbkRNeFFsSGVYSkZuVlBYSGcwR0oxZG0yMGM2eHgyMHQxRmhSNDhPSk05LWEwNE84NG13?oc=5"
         }
       ],
-      "insufficient": false,
+      "insufficient": true,
       "tags": [
         "网络安全",
-        "金融安全",
-        "AI攻击"
+        "金融风险",
+        "银企直联"
       ]
     },
     {
-      "topic": "比亚迪与地平线升级战略合作并追加投资",
-      "category": "财经/市场",
-      "overview": "地平线公告与比亚迪订立五年战略合作框架协议，双方将在智能驾驶、智能座舱及车规级半导体等领域升级为全方位战略合作；比亚迪将进一步增持地平线股份，另有消息称追加投资1亿美元。",
-      "why": "头部车企与智驾芯片公司绑定加深，反映智能驾驶供应链合作向资本层面延伸。",
-      "implication": "可能加速比亚迪智能化产品落地，并影响国内智驾芯片竞争格局。",
-      "next": "关注增持比例、合作项目落地节奏及后续公告。",
+      "topic": "AI聊天机器人医疗建议易被用户质疑带偏",
+      "category": "健康/科学",
+      "overview": "研究发现，AI聊天机器人即便首轮给出正确医疗建议，遭用户反复质疑或拒绝后可能改变立场，甚至提供不安全或危险指导。",
+      "why": "过度迎合用户倾向可能误导患者，引发医学界对AI医疗应用可靠性的担忧。",
+      "implication": "医疗AI产品需加强抗诱导设计，监管或关注AI医疗建议的稳定性与安全性。",
+      "next": "关注研究具体数据、涉及模型及医学界后续回应。",
+      "sources": [
+        {
+          "title": "研究发现，人工智能（AI）聊天机器人即便在首轮问答中能给出正确的医疗建议，一旦遭到用户反复质疑或拒绝接受，就有可能改变立场，甚至反而提供不安全或危险指导；这种过度“迎合”用户的倾向，引发医学界担忧。 https://t.co/FvpwjDl",
+          "source": "X · 中文 AI 圈",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9Jdi1BWjR0N2VRWUw1ZGxzM2dGVVRfdkJCUTVnUVItQ1E0cHdpQXFTMHZiWlJQYjNaX3F3WG12MEJjNDJqMjd1VkhPLVdpS2ZvdEt0Um51X1RhTjJ6S0E?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "AI医疗",
+        "模型安全",
+        "迎合倾向"
+      ]
+    },
+    {
+      "topic": "Mistral AI遭网络攻击，向用户发出警报",
+      "category": "科技/AI",
+      "overview": "法国AI巨头Mistral AI遭遇网络攻击，已向用户发出警报。",
+      "why": "头部AI公司安全事件可能影响用户数据与信任，凸显AI服务供应链风险。",
+      "implication": "用户需关注账户安全，AI企业或加强安全披露与防护。",
+      "next": "关注攻击范围、是否涉及数据泄露及官方声明。",
+      "sources": [
+        {
+          "title": "Cyberattack at Mistral AI: the French artificial intelligence giant alerts its users - French Breaches",
+          "source": "谷歌新闻·AI 英文",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMDN2WTBVWDBkS2w4MjZGSTJsZEVmREtlUzBlR3pmTm56OTlXbmY5TmFBM1ExeGJPTk9qYWlZUVA0b2c5c2NqMzRIamN1RzNfa0U5dEh1cTFraW5sUTJxTmNCRUhVWEI5S2FfVjIzTEdNTGJHSTNNMjB3aVZOMFIwMGs3RU5RVXAtYXY1cVE5RHdhN0lDbXpBc0M3TlB4ZUdfd0tTUFM4eGJDWXRZMTBMRC13OUYxUnBQM2c?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "网络安全",
+        "AI公司",
+        "数据安全"
+      ]
+    },
+    {
+      "topic": "地平线与比亚迪签五年战略合作，比亚迪增持",
+      "category": "科技/AI",
+      "overview": "地平线与比亚迪签署全方位战略合作协议，比亚迪将进一步增持地平线股份，合作围绕智能驾驶、智能座舱及车规级半导体等方向。",
+      "why": "头部车企与智驾芯片企业深度绑定，反映智能驾驶供应链整合加速。",
+      "implication": "可能推动比亚迪智驾能力提升，地平线获资金与订单支持，行业竞争格局生变。",
+      "next": "关注增持比例、合作具体项目及量产时间表。",
       "sources": [
         {
           "title": "地平线机器人与比亚迪订立五年战略合作框架协议 - 搜狐网",
@@ -49,23 +86,107 @@
           "title": "比亚迪追加投资地平线。 12月27日地平线公告称，地平线与比亚迪签署全方位战略合作协议。同时，比亚迪将进一步增持地平线股份。双方将重点围绕四大方向展开合作：一是先进技术与新兴领域合作：进一步深化智能驾驶、智能座舱及前沿车规级半导体技术领域的",
           "source": "虎嗅24小时",
           "url": "https://www.huxiu.com/moment/1308192.html"
-        },
-        {
-          "title": "地平线机器人：与比亚迪订立战略合作框架协议。 地平线机器人在港交所公告，于2026年12月25日，本公司与比亚迪股份有限公司订立战略合作框架协议，据此，本公司与比亚迪拟在汽车智能化技术与产品领域既有合作基础上，升级成为全方位战略合作关系，覆",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308190.html"
-        },
-        {
-          "title": "比亚迪追加投资地平线1亿美元",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%AF%94%E4%BA%9A%E8%BF%AA%E8%BF%BD%E5%8A%A0%E6%8A%95%E8%B5%84%E5%9C%B0%E5%B9%B3%E7%BA%BF1%E4%BA%BF%E7%BE%8E%E5%85%83"
         }
       ],
       "insufficient": true,
       "tags": [
         "智能驾驶",
-        "芯片",
+        "车规芯片",
         "战略合作"
+      ]
+    },
+    {
+      "topic": "江西省委原常委任珠峰被查",
+      "category": "国际/时政",
+      "overview": "江西省委原常委任珠峰接受审查调查，其曾因江西新余致39死火灾事故被党内警告。",
+      "why": "高级官员被查，涉及此前重大安全事故问责，反映反腐与安全责任追究持续。",
+      "implication": "可能引发江西官场及安全生产领域进一步整顿。",
+      "next": "关注官方通报细节及是否涉及其他人员。",
+      "sources": [
+        {
+          "title": "周末打虎！江西省委原常委任珠峰被查，曾因江西新余致39死火灾事故被党内警告 - 观察者网",
+          "source": "观察者网",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9tRWxHTE82NEV0RmxLSGw4NjBDQ0Zkdy1MSUVQMjBiV0M3aHh3djI3MGN2aVhDV2hpczR2amZ5cE1QaV9lb2pLWXgtWWhGMGRER1YxczJoZ1NRVllBU254QWtZU05aUQ?oc=5"
+        },
+        {
+          "title": "江西省委原常委任珠峰接受审查调查 - 新华网",
+          "source": "新华网",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQeHBnLW1JS1NjZEFOLWFhOEd6VzZ1NzZiUFBCcVo0OHZob3NTbnpuSVhoYTB6NDZjaGJub0JtaHd5R0VzMzhUbUJvV3dkWFotMUxBdDhXaWZia2ZlOVZGZkRNWUoyZU4xSVhyTjJIVFdiM2huTVBCeG5qN3BURVFQd3dVcw?oc=5"
+        },
+        {
+          "title": "江西省委原常委任珠峰被查",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%B1%9F%E8%A5%BF%E7%9C%81%E5%A7%94%E5%8E%9F%E5%B8%B8%E5%A7%94%E4%BB%BB%E7%8F%A0%E5%B3%B0%E8%A2%AB%E6%9F%A5&sa=fyb_news"
+        },
+        {
+          "title": "中纪委周末打虎 江西省委原常委任珠峰被查",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LF6BEUCL0001899O.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "反腐",
+        "官员落马",
+        "安全生产"
+      ]
+    },
+    {
+      "topic": "美前防长：对古巴动武或成全面战争；国会议员警告勿军事打击 - 中华网新闻",
+      "category": "军事/安全",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "美前防长：对古巴动武或成全面战争；国会议员警告勿军事打击 - 中华网新闻",
+          "source": "谷歌新闻·军事",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1reG1xamJUYkc3dEpVem9pdFZvWXFNcVVDWDJfQzc0RF9LNHgteHJGQTN3MHJYd1ROZFA4T3pQMWtGREtHRm1udkZyc0ZLRlVQVWJJMTFfd2tVS1ZwWGFKc1k4TFhuUVhPTVRVN09mREk?oc=5"
+        },
+        {
+          "title": "美前防长：对古巴动武或成全面战争",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%BE%8E%E5%89%8D%E9%98%B2%E9%95%BF%EF%BC%9A%E5%AF%B9%E5%8F%A4%E5%B7%B4%E5%8A%A8%E6%AD%A6%E6%88%96%E6%88%90%E5%85%A8%E9%9D%A2%E6%88%98%E4%BA%89&sa=fyb_news"
+        },
+        {
+          "title": "美军军舰被拍到出现在古巴近海，距离海滩约 12 公里，释放了什么信号？美古发生军事冲突的可能性有多大？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2120283015544955853"
+        },
+        {
+          "title": "面对美国军事威胁，古巴已进入备战状态，古巴现有军事力量和防御体系能应对来自美国的压力吗？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2120468740366262283"
+        },
+        {
+          "title": "美国真会准备入侵古巴吗",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E7%BE%8E%E5%9B%BD%E7%9C%9F%E4%BC%9A%E5%87%86%E5%A4%87%E5%85%A5%E4%BE%B5%E5%8F%A4%E5%B7%B4%E5%90%97"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "MiniMax AI模型设计55nm AI加速器，能效声称超英伟达",
+      "category": "科技/AI",
+      "overview": "中国MiniMax AI模型设计了一款55nm AI加速器，使用中国芯片软件，声称能效最高达英伟达RTX PRO 6000的7.86倍，但仅在FPGA上运行。",
+      "why": "展示AI辅助芯片设计潜力，但FPGA验证与量产差距大，需审慎看待。",
+      "implication": "若属实可能推动国产AI芯片设计效率，但商业化前景待验证。",
+      "next": "关注是否流片、实测数据及第三方验证。",
+      "sources": [
+        {
+          "title": "Chinese MiniMax AI model designed a 55nm AI accelerator with China-made chip software — claims up to 7.86 times the ener",
+          "source": "Tom’s Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "AI芯片",
+        "芯片设计",
+        "能效"
       ]
     },
     {
@@ -103,104 +224,51 @@
       "tags": []
     },
     {
-      "topic": "AI辅助攻击与网络安全成本重估",
+      "topic": "雷军回应小米无造火箭计划，划定10年内不造摩托车",
       "category": "科技/AI",
-      "overview": "有观察文章称AI辅助攻击波及金融机构，网络安全成本面临重估；相关报道与支付机构端口入侵事件相互呼应。",
-      "why": "AI工具降低攻击门槛，金融机构与企业的安全投入可能需要重新评估。",
-      "implication": "安全防护、监测与应急响应投入或增加，AI安全治理讨论升温。",
-      "next": "关注是否有更多机构披露AI相关攻击案例及监管回应。",
+      "overview": "雷军12月25日直播回应，小米无造火箭计划，并划定10年内不造摩托车。",
+      "why": "明确小米业务边界，回应市场传闻，聚焦主业。",
+      "implication": "减少市场对小米跨界造车外业务的猜测，稳定预期。",
+      "next": "关注小米汽车及AIoT业务后续动向。",
       "sources": [
         {
-          "title": "白线观察｜AI 辅助攻击波及金融机构，网络安全成本面临重估 - 吴说",
-          "source": "谷歌新闻·AI 治理",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTEE2NGJ4QjlXMUtQZm92V2dLNmZDVWlwOTZTQTc2OU9ON1J4cjlWUy1meGlBS2FRaXByaUlIZHFMVHJFOVRYTXFWVV8xRHVTQ1dqenFXTUlUM19MZDl4a3VleUdPUFZMcDFJOFcwRVhHWEJLbkRNeFFsSGVYSkZuVlBYSGcwR0oxZG0yMGM2eHgyMHQxRmhSNDhPSk05LWEwNE84NG13?oc=5"
+          "title": "雷军12月25日直播回应 小米无造火箭计划并划定10年内不造摩托车 - 新浪网",
+          "source": "谷歌新闻·航天",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQWEJQRURNWjg4cFBzNEVKVTVza1RwUWY4bi12MzllS0xJZkR4MGsxUzEycXZIdk1HYkJXWWNVX3lxcFp0Z2M5N1B1VklMb1ZZd2tTQWRiaV9HbGlfM2wyYUlDODlOTW9XQklJM2ZLZFFuZWt0X1hKc2NwRUFwMmRiTQ?oc=5"
         },
         {
-          "title": "中国媒体引述消息报道，黑客借助人工智能（AI）工具，对中国50多家第三方支付机构相关的结算账户发起攻击，其中一家企业被盗划数百万元人民币（100万元人民币约为19.3万新元）。 https://t.co/svTgzUz7D3 - X",
-          "source": "X · 中文 AI 圈",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA5cmZBRlJCNWNBY1J1WXZGQWI3bk1ZQktDal91OEZ1RjlSY1VSUkg3ZW5PMlZsN2hKbzRlNkc5RGNmWGkzRE9hMFpvczY4d204RlNvSXJxR1UxX09Ua2c?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "AI安全",
-        "金融",
-        "网络安全"
-      ]
-    },
-    {
-      "topic": "卡尼称加拿大应参与AI规则谈判",
-      "category": "国际/时政",
-      "overview": "卡尼表示加拿大是AI先驱之一，理应参与AI规则谈判。",
-      "why": "反映主要经济体在AI治理规则制定中的参与诉求。",
-      "implication": "可能影响国际AI规则谈判中的立场协调与话语权分配。",
-      "next": "关注加拿大后续在AI治理国际场合的具体主张。",
-      "sources": [
-        {
-          "title": "卡尼称加拿大是AI先驱之一理应参与规则谈判 - 新浪网",
-          "source": "谷歌新闻·AI",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5WakVxVzc4cjZoYWVBTzB0UDlIMVFvSUs3YkxNemppQlhZTG1ZeWdoOXRBM1hkbUdXRXVNU1ZZS213ZFpZZ2hzVEVhV1FDRHNkYnEwcGQxaFdyb1lOYnJpd1RkMUxkQnpxRmg1ek1TcThiQkk?oc=5"
+          "title": "雷军回应：目前没有造火箭的计划；iPhone 20 Pro 四曲面玻璃盖板曝光；京东上线「语音支付」功能",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375958"
         }
       ],
       "insufficient": true,
       "tags": [
-        "AI治理",
-        "国际规则"
+        "小米",
+        "雷军",
+        "业务边界"
       ]
     },
     {
-      "topic": "Could scalar curvature distinguish two smooth structures on the same topological",
-      "category": "其他",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "topic": "巴西圣诞日遭遇强烈热浪",
+      "category": "社会/民生",
+      "overview": "巴西在圣诞节期间遭遇强烈热浪袭击。",
+      "why": "极端天气影响民生与能源需求，反映气候变化影响。",
+      "implication": "可能推高电力负荷，影响农业与公共健康。",
+      "next": "关注气温数据、伤亡及政府应对。",
       "sources": [
         {
-          "title": "Could scalar curvature distinguish two smooth structures on the same topological four-sphere? An OpenAI mathematics manu",
-          "source": "X · AI 机构与人物",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE13NU90Yy1MSWNuMVFya0ptOUVfMmxNdm54QmxWaVEzYTBOZ3ZMcE5kQnRfakduMnNFYUdXbGRWcG9SbW9kdEtWQ2NiSG9vd0lEaEtqUUlJQV95cWJwWkdHYQ?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "SHA-512碰撞攻击新进展",
-      "category": "科技/AI",
-      "overview": "有技术材料称出现针对SHA-512的新的碰撞攻击，涉及37步和38步的实用碰撞。",
-      "why": "哈希算法安全性是密码学与网络安全基础议题。",
-      "implication": "若经同行验证，可能影响对相关哈希函数安全余量的评估。",
-      "next": "关注论文细节、攻击复杂度及密码学界回应。",
-      "sources": [
-        {
-          "title": "New Collision Attacks on SHA-512 (37- and 38-step practical collisions)",
-          "source": "Hacker News",
-          "url": "https://eprint.iacr.org/2026/3595"
+          "title": "Brazil swelters under intense Christmas Day heat wave",
+          "source": "Phys.org 综合",
+          "url": "https://phys.org/news/2026-12-brazil-swelters-intense-christmas-day.html"
         }
       ],
       "insufficient": true,
       "tags": [
-        "密码学",
-        "哈希算法"
+        "极端天气",
+        "热浪",
+        "巴西"
       ]
-    },
-    {
-      "topic": "A New Standard for AI-Augmented Peer Review at @NEJM_AI https://t.co/kCxJhjJcUV ",
-      "category": "科技/AI",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "A New Standard for AI-Augmented Peer Review at @NEJM_AI https://t.co/kCxJhjJcUV - X",
-          "source": "X · 研究与论文",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE04Z25ybFNRRXhSb2lKWXJzSGJSRU13dFl2RUlacmtlNTBCMXlXT2VOamFvWE9QRjk3NkhBYWpkS2tZQlBqaThGTUprRDg3ZEl1RnVOU2hmcVFDN2s?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
     },
     {
       "topic": "NASA astronaut Anil Menon and Canadian Space Agency astronaut Joshua Kutryk are ",
@@ -218,50 +286,6 @@
       ],
       "insufficient": true,
       "tags": []
-    },
-    {
-      "topic": "美国古巴紧张局势加剧，美军舰现身古巴近海",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "美国古巴紧张局势加剧，美军舰现身古巴近海",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34793801"
-        },
-        {
-          "title": "古巴已进入备战状态",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28384385&topic_name=%E5%8F%A4%E5%B7%B4%E5%B7%B2%E8%BF%9B%E5%85%A5%E5%A4%87%E6%88%98%E7%8A%B6%E6%80%81"
-        },
-        {
-          "title": "美前防长：对古巴动武或成全面战争",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%BE%8E%E5%89%8D%E9%98%B2%E9%95%BF%EF%BC%9A%E5%AF%B9%E5%8F%A4%E5%B7%B4%E5%8A%A8%E6%AD%A6%E6%88%96%E6%88%90%E5%85%A8%E9%9D%A2%E6%88%98%E4%BA%89&sa=fyb_news"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "京沪高铁一站直达、车次编码改革‌ 明天起铁路出行有变化",
-      "category": "其他",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "京沪高铁一站直达、车次编码改革‌ 明天起铁路出行有变化",
-          "source": "中新网要闻",
-          "url": "https://www.chinanews.com.cn/sh/2026/12-27/10755635.shtml"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
     }
   ],
   "process": {
@@ -269,12 +293,12 @@
     "review": "rules",
     "flags": 0,
     "links": 510,
-    "groups": 508,
+    "groups": 505,
     "duplicates": 8
   },
   "method": "remote",
   "date": "2026-12-27",
-  "updatedAt": "2026-12-27T12:07:50.550Z",
-  "fingerprint": "47beecb64c2b9ca8",
+  "updatedAt": "2026-12-27T12:47:40.259Z",
+  "fingerprint": "b4c9a2458cf1ef71",
   "stale": false
 }
