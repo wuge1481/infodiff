@@ -69,6 +69,9 @@ def run():
         if 'kind' in request:
             from yearbook import decode
             out = decode(data, **request)
+        elif 'supplement' in request:
+            from supplement import extract
+            out = extract(data, **request)
         else:
             out = parse_document(data, **request)
     except Review as exc:

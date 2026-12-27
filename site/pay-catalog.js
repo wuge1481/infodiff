@@ -1,5 +1,5 @@
 // Immutable 2025 reference tables remain available if the optional regional file is offline.
-import {wages as original,national} from './work-data.js?v=37';
+import {wages as original,national} from './work-data.js?v=38';
 
 const keyName=k=>typeof k==='string'&&/^[a-z][a-zA-Z0-9]{0,30}$/.test(k)&&
   !Object.hasOwn(Object.prototype,k)&&!['ns','np','whArchive','history','salary','regions','atlas','service','paths','national','benefits'].includes(k);
@@ -84,6 +84,58 @@ function readYears(book){
   return {...book,editions,last,years:[...editions.keys()]};
 }
 
+// Auxiliary series have different populations. They never enter indexRows or the salary leaderboard.
+const auxiliary=new Map([
+  ['bj',['offers','rsj.beijing.gov.cn']],['jl',['cities','hrss.jl.gov.cn']],['sh',['skills','rsj.sh.gov.cn']]
+]);
+const columns=['low','q1','median','q3','high'];
+const chartGroups=['industry','sector','cluster','urgent'];
+function readSupplements(src){
+  if(!Object.hasOwn(src,'supplements'))return;
+  const [kind,host]=auxiliary.get(src.id)||[];
+  const link=url=>official(url)&&new URL(url).hostname===host;
+  requireValid(kind&&Array.isArray(src.supplements)&&src.supplements.length>0,'补充资料');
+  const urls=new Set();
+  let previous=1999;
+  for(const t of src.supplements){
+    requireValid(t?.source===src.id&&t.kind===kind&&Number.isInteger(t.year)&&t.year>previous&&t.year<2100&&
+      link(t.url)&&!urls.has(t.url)&&date(t.published)&&t.year<=Number(t.published.slice(0,4))&&digest(t.sha256)&&
+      (t.reviewed===undefined||t.reviewed===true)&&(t.reportedHigh===undefined||kind==='skills'&&t.reportedHigh===true)&&
+      Array.isArray(t.rows)&&t.rows.length>0&&t.rows.length<=800,'补充资料年度');
+    previous=t.year;
+    urls.add(t.url);
+    const suffix=kind==='offers'?'.pdf':kind==='cities'?'.docx':'';
+    requireValid(suffix?link(t.attachment)&&t.attachment.toLowerCase().endsWith(suffix):t.attachment===undefined,'补充资料附件');
+    if(t.figures!==undefined)requireValid(kind==='skills'&&t.reviewed&&t.figures&&!Array.isArray(t.figures)&&
+      Object.entries(t.figures).every(([k,f])=>chartGroups.includes(k)&&link(f?.url)&&f.url.endsWith('.png')&&digest(f.sha256)&&
+        t.rows.some(r=>r.group===k)),'补充资料图表');
+    const names=new Set(),codes=new Set();
+    for(const [i,r] of t.rows.entries()){
+      const group=kind==='skills'?r?.group:'';
+      const key=group+'/'+r?.name;
+      const available=columns.filter(k=>r&&Object.hasOwn(r,k));
+      requireValid(text(r?.name,60)&&/^[\u3400-\u9fff、]+$/u.test(r.name)&&!names.has(key)&&
+        (available.length||money(r.mean))&&available.every((k,j)=>money(r[k])&&(!j||r[k]>=r[available[j-1]]))&&
+        (!Object.hasOwn(r,'mean')||money(r.mean)),'补充资料数值');
+      names.add(key);
+      if(kind==='offers'){
+        requireValid(Object.keys(r).every(k=>['name','median','code','need','mark','page','seq'].includes(k))&&
+          money(r.median)&&typeof r.code==='string'&&(!r.code||/^\d(?:-\d\d){3,4}$/.test(r.code)&&!codes.has(r.code))&&
+          ['一般','比较','非常'].includes(r.need)&&['','S','L','L/S','S/L'].includes(r.mark)&&
+          r.seq===i+1&&Number.isInteger(r.page)&&r.page>0&&r.page<=60&&(!i||r.page>=t.rows[i-1].page),'招聘年薪');
+        if(r.code)codes.add(r.code);
+      }else if(kind==='cities'){
+        requireValid(Object.keys(r).every(k=>['name','mean',...columns].includes(k))&&available.length===5&&
+          money(r.mean)&&/(市|州|管委会)$/.test(r.name),'地区分位数');
+      }else{
+        requireValid(Object.keys(r).every(k=>['name','group','median','mean','low','high','sector'].includes(k))&&
+          (chartGroups.includes(group)?t.figures?.[group]:['total','grade','job','short'].includes(group))&&
+          (['cluster','urgent'].includes(group)?text(r.sector,30):r.sector===undefined),'技能人才');
+      }
+    }
+  }
+}
+
 export function readCatalog(data){
   requireValid(data?.version===1&&Array.isArray(data.sources)&&data.sources.length&&
     Array.isArray(data.tables)&&data.tables.length,'文件');
@@ -106,6 +158,7 @@ export function readCatalog(data){
       requireValid(keyName(key)&&!owners.has(key),'分表编号');
       owners.set(key,src);
     }
+    readSupplements(src);
     bySource.set(src.id,src);
   }
   const groups=new Map();

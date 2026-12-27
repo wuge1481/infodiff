@@ -2,7 +2,7 @@
 
 免费、免登录的公开信息看板。日常使用从 [今日简报](https://wuge1481.github.io/infodiff/) 打开。项目自身坚持免费运营，不设广告、付费墙和用户画像。各服务商的流量、托管和模型调用仍可能收费。
 
-## v37 使用指南
+## v38 使用指南
 
 点顶部「全部」或按 `Ctrl / ⌘ + K` 打开 33 个栏目，输入「番剧」「小测」「学生 API」等词可直接跳转。「自定导航」可在今日解读后面置顶两个常用栏目，选择仅保存在当前浏览器。`/` 仍用于搜索当前页面。
 
@@ -11,6 +11,7 @@
 | 比较薪酬、福利与发展 | [职业榜](https://wuge1481.github.io/infodiff/#careers) 按原调查分组，点开看五档年薪、技能和晋升难点。每次可对比三个岗位 |
 | 跟踪历年薪酬 | [薪酬历史](https://wuge1481.github.io/infodiff/#careers/history) 按调查表比较两个职业，查历史名次、年薪分布和同比，核对原表并下载 CSV |
 | 查各地职业样本 | [地区与来源](https://wuge1481.github.io/infodiff/#careers/regions) 看哪些年份有数据、最近检查和待核公告。详见[自动更新与回补](docs/PAY.md) |
+| 查独立参考资料 | [北京技能岗位招聘年薪](https://wuge1481.github.io/infodiff/#careers/regions/bj) · [吉林地区工资](https://wuge1481.github.io/infodiff/#careers/regions/jl) · [上海技能人才工资](https://wuge1481.github.io/infodiff/#careers/regions/sh) 可切换年份、查原件和导出 |
 | 比较分行业工资 | [省份行业榜](https://wuge1481.github.io/infodiff/#careers/atlas) 比较内地 31 个省区市私营、非私营单位年平均工资，查看 2016 年以来的年度走势 |
 | 复核 AI 排名 | [同源对照](https://wuge1481.github.io/infodiff/#airank/v2/common) 只比较做过同一组评测的型号，查看与原 v2 顺序的差别和未入选原因 |
 | 找能尝试的收入途径 | [赚钱榜](https://wuge1481.github.io/infodiff/#income) 按小时、天、月分开。展开查看样品、机会入口、条件和结算风险 |
@@ -141,7 +142,7 @@ infodiff/
 - 热搜默认列出前六个平台和当前平台。展开可查看全部，搜索始终覆盖所有平台。展开“来源与翻译状态”时再读取新闻和统计数据。问答入口在顶栏。
 - 打开网页会检查页面和数据版本，默认每 5 分钟、切回前台和恢复联网时复查。阅读设置可调整间隔或关闭。正在阅读或编辑时先提示更新。可转发[最新简报](https://wuge1481.github.io/infodiff/#digest)、[AI 总榜](https://wuge1481.github.io/infodiff/#airank)和[历年原榜最新一期](https://wuge1481.github.io/infodiff/#trends/archive/track=text&on=latest)。
 - 搜索按板块过滤，热搜跨平台检索。新闻收藏、已读、主题、自动刷新和服务配置沿用原有的 `infodiff-*` 键。
-- 修改静态资源时请同步更新 `sw.js` 的缓存版本、预缓存清单、`index.html`、`manifest.webmanifest` 及模块导入中的资源版本。当前为 v37。私人入口 `plan.html` 的版本也要一致。按需载入的 JSON 仍优先取网络数据。
+- 修改静态资源时请同步更新 `sw.js` 的缓存版本、预缓存清单、`index.html`、`manifest.webmanifest` 及模块导入中的资源版本。当前为 v38。私人入口 `plan.html` 的版本也要一致。按需载入的 JSON 仍优先取网络数据。
 - 发布前检查手机窄屏、日夜模式、归档切换与复制、来源打开、搜索及清空、收藏、天气和本机问答。保留主分支中定时任务新生成的数据。
 
 ## 本地预览

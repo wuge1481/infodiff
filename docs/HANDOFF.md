@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-27 · v38 北京、吉林、上海分组参考
+
+沿用 `codex/v37-regional-pay`，基于 [甘肃补录后的线上数据](https://github.com/wuge1481/infodiff/commit/fbf73c9cd1ed88371f750af4efa169cdae2854d9)。[协调记录](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8120661090)及后续 #4 留言记录本轮发布和复核结果。
+
+- [北京招聘年薪](https://wuge1481.github.io/infodiff/#careers/regions/bj)、[吉林地区工资](https://wuge1481.github.io/infodiff/#careers/regions/jl)与[上海技能工资](https://wuge1481.github.io/infodiff/#careers/regions/sh)均为独立参考。修正吉林分位点说明。原职业样本和 AI 参照组的分母不受补充资料影响。
+- `pay/supplement.py` 和 `site/pay-reference.js` 分别处理解析与呈现。沿用原有周检及缺失重试，不增加任务。新版可读旧档案，旧版忽略可选字段。详见 [PAY.md](PAY.md)。
+- 已用官方样本重放、断网与公告移出首页模拟、独立 PDF 表格核对、三种浏览器内核验证。未来改版和未发现的旧公告仍可能需要人工处理。回退时保留新收录的原始数据，入口和缓存版本同步更新。
+
 ## 2026-12-27 · v37 各地薪酬周检、十年行业工资、AI 同源对照
 
 从 main `19f5c48` 建立 `codex/v37-regional-pay`。见 [#4 开工留言](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8116681323)，正式提交、线上检查和抓取结果以 #4 后续留言及 Actions 为准。

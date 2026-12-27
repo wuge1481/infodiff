@@ -1,7 +1,7 @@
-import {readCatalog} from './pay-catalog.js?v=37';
-import {wages as original,benefits,national} from './work-data.js?v=37';
-import {describe,profiles} from './work-paths.js?v=37';
-import {matches} from './ui.js?v=37';
+import {readCatalog} from './pay-catalog.js?v=38';
+import {wages as original,benefits,national} from './work-data.js?v=38';
+import {describe,profiles} from './work-paths.js?v=38';
+import {matches} from './ui.js?v=38';
 
 export const pdf='https://imgbdb3.bendibao.com/szbdb/202611/06/20261106104431_76998.pdf';
 export const nationalURL='https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html';
@@ -65,13 +65,14 @@ export function amount(value,unit) {
   return unit==='month'?Math.round(value/12).toLocaleString('en-US'):(value/10000).toFixed(2);
 }
 export function boardState(view,hash) {
-  const [,key,focus]=hash.replace(/^#/,'').split('/');
+  const [,key,focus,yr,subset]=hash.replace(/^#/,'').split('/');
   const income=view==='income';
   const tab=income?(['hour','day','month','sample'].includes(key)?key:'all'):
     Object.hasOwn(facets,key)?key:'salary';
   const source=Object.hasOwn(surveys,key)?key:'gd';
   const id=income?/^[a-z-]{1,32}$/.test(focus)?focus:'':/^[1-9]\d{0,8}$/.test(focus)?+focus:0;
   return {tab,source,region:tab==='regions'&&catalog?.bySource.has(focus)?focus:'all',sort:tab==='paths'?'steady':'p50',unit:'year',group:'0',min:0,order:'low',
+    refYear:tab==='regions'&&/^20\d\d$/.test(yr)?Number(yr):0,refGroup:tab==='regions'?subset||'':'',
     type:'',cost:'2',sector:'1',limit:cap,opened:new Set(id?[id]:[]),focus:id,picked:[]};
 }
 

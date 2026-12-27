@@ -1,6 +1,7 @@
-import {esc,external,icon,matches} from './ui.js?v=37';
-import {catalog,amount,wages,surveys,latestYear} from './work-core.js?v=37';
-import {dataset} from './pay-history.js?v=37';
+import {esc,external,icon,matches} from './ui.js?v=38';
+import {catalog,amount,wages,surveys,latestYear} from './work-core.js?v=38';
+import {dataset} from './pay-history.js?v=38';
+import {referenceEntry,referenceHit,referenceMenu,referenceView} from './pay-reference.js?v=38';
 
 const issues={
   network:'连接失败',timeout:'读取超时',access:'站点限制访问',http:'请求失败',size:'文件大小异常',
@@ -52,6 +53,7 @@ function details(src){
     ${queue.map(a=>`<div>${external(a.url,esc(a.label)+' ↗')}<small>${issues[a.issue]||'暂未入榜'} · 发现于 ${a.seen}</small></div>`).join('')}</details>`;
 }
 function scopeNote(key){
+  if(key==='gs')return '2020 至 2025 年涉及多版职业分类，仅以同名职业对照。';
   if(key==='js')return '2025 年表中两处名称在原件已截断，保留原文。';
   if(key==='delta')return '仅限上海青浦、江苏吴江、浙江嘉善的制造业样本。';
   const level=catalog?.entries.get(key)?.latest.level;
@@ -80,7 +82,7 @@ function publication(row,years,q){
   const {src,groups}=row;
   return `<article class="pr-card">
     <div class="pr-flex"><h3>${esc(src.place)}${src.province===src.place||src.province==='川渝'?'':` <small>${esc(src.province)}</small>`}</h3>${flag(src)}</div>
-    ${groups.map(g=>series(g,years,q)).join('')||'<p class="pr-empty">还没有可核实的同口径职业表。</p>'}
+    ${groups.map(g=>series(g,years,q)).join('')||(referenceEntry(src)||'<p class="pr-empty">暂未收录可核实的职业分位表。</p>')}
     ${src.references?.length?`<details class="pr-queue"><summary>相关原文 · 单独参考</summary>
       ${src.references.map(r=>`<div>${external(r.url,esc(r.title)+' ↗')}<small>${esc(r.note)}</small></div>`).join('')}</details>`:''}
     ${details(src)}
@@ -107,19 +109,20 @@ function regionView(w,q=''){
   const list=pool.filter(({src,groups})=>{
     if(w.scope==='tables'&&!groups.length)return false;
     if(w.scope==='gaps'&&src.state==='ok')return false;
-    return !q||matches(q,src.province,src.place,src.issuer)||src.references?.some(r=>matches(q,r.title))||groups.some(g=>matches(q,g.title)||wages[g.key].some(r=>matches(q,r[1])));
+    return !q||referenceHit(src,q)||matches(q,src.province,src.place,src.issuer)||src.references?.some(r=>matches(q,r.title))||groups.some(g=>matches(q,g.title)||wages[g.key].some(r=>matches(q,r[1])));
   }).sort((a,b)=>Number(b.src.id===source?.id)-Number(a.src.id===source?.id)||
     b.years.length-a.years.length||b.groups.length-a.groups.length);
-  const summary=current?`${current.groups.length} 张分类表 · ${current.sources.length} 个来源`:
+  const aux=source?.supplements;
+  const summary=current?`${current.groups.length} 张职业分类表${aux?' · '+aux.length+' 期单独参考':''} · ${current.sources.length} 个来源`:
     `内地 31 个省区市中，${covered} 个有省级或市级职业样本。联合调查单列。`;
   return `<section class="pr" aria-label="地区与来源">
-    <div class="pr-panel"><div class="pr-flex"><div><div class="pr-kicker">工资年度　/　${period(years)}</div><h2>${active?esc(active)+' · 薪酬资料':'各地薪酬资料'}</h2></div>
+    <div class="pr-panel"><div class="pr-flex"><div><div class="pr-kicker">${aux?'单独参考　/　'+aux[0].year+(aux.length>1?'–'+aux.at(-1).year:''):'职业工资年度　/　'+period(current?.years||years)}</div><h2>${active?esc(active)+' · 薪酬资料':'各地薪酬资料'}</h2></div>
       <a class="pr-reset" href="#careers/regions"${active?'':' aria-current="page"'}>全部地区</a></div>
       <p>${summary}${active?'':' 亮格从左至右代表逐年有记录，空格表示暂无数据。'}</p>
       ${active?'<details class="pr-more"><summary>切换地区</summary>':''}
       <nav class="pr-grid" aria-label="选择调查地区">${places.filter(p=>catalog.provinces.has(p.name)).map(p=>`<a href="#careers/regions/${p.key}" ${active===p.name?'aria-current="page"':''}
-        aria-label="${esc(p.name)}，${p.years.length?p.years.join('、')+' 年有记录':'暂无职业样本'}" class="${p.groups.length?'':'pr-off'}">
-        <span>${esc(p.name)}</span>${historyStrip(p.years,years)}</a>`).join('')}<a href="#careers/atlas">省份行业榜 ${icon('arrow',13)}</a></nav>
+        aria-label="${esc(p.name)}，${p.years.length?p.years.join('、')+' 年有记录':p.sources.some(r=>r.src.supplements)?'有单独参考资料':'暂无职业样本'}" class="${p.groups.length?'':p.sources.some(r=>r.src.supplements)?'pr-other':'pr-off'}">
+        <span>${esc(p.name)}</span>${!p.groups.length&&p.sources.some(r=>r.src.supplements)?'<small>单独参考</small>':historyStrip(p.years,years)}</a>`).join('')}<a href="#careers/atlas">省份行业榜 ${icon('arrow',13)}</a></nav>
       <nav class="pr-joint" aria-label="跨地区调查"><span>联合调查</span>${places.filter(p=>!catalog.provinces.has(p.name)&&p.sources.length).map(p=>
         `<a href="#careers/regions/${p.key}"${active===p.name?' aria-current="page"':''}>${p.name==='长三角'?'长三角 · 示范区制造业':'川渝地区'}</a>`).join('')}</nav>
       ${active?'</details>':''}
@@ -128,9 +131,10 @@ function regionView(w,q=''){
         '<a href="#careers/atlas">查 31 个省区市的分行业年平均工资 →</a>'}</p>
       ${floors(active)}
     </div>
+    ${current?referenceView(source,w,q):referenceMenu(records,q)}
     <div class="pr-tools">
       <div><h2>${q?'匹配的来源':'调查目录'} <small aria-live="polite">${list.length} 个</small></h2>
-      <p>每周检查，目录读取失败后隔天重试。最近 ${checked} / ${records.length} 个渠道读到目录。工资年度以报告内的调查期为准。</p></div>
+      <p>每周检查，目录读取失败后隔天重试。最近一次有 ${checked} / ${records.length} 个渠道完整读取目录。工资年度以报告内的调查期为准。</p></div>
       <select data-w-field="scope" aria-label="筛选地区来源">${[['all','全部来源'],['tables','有职业数据'],['gaps','待核或异常']].map(([v,t])=>
         `<option value="${v}"${w.scope===v?' selected':''}>${t}</option>`).join('')}</select>
       <button type="button" class="w-find" data-w-act="find">${icon('search',15)} 搜索</button>

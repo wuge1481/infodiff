@@ -1,12 +1,12 @@
-import {esc,icon,external,matches,prefs} from './ui.js?v=37';
-import {saveFile} from './reader-store.js?v=37';
-import {trendLink} from './trend-data.js?v=37';
-import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=37';
+import {esc,icon,external,matches,prefs} from './ui.js?v=38';
+import {saveFile} from './reader-store.js?v=38';
+import {trendLink} from './trend-data.js?v=38';
+import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=38';
 
-import {currentV2,snapshotExport,tierWidth} from './consensus-v2.js?v=37';
+import {currentV2,snapshotExport,tierWidth} from './consensus-v2.js?v=38';
 
-import {commonPanel,exportCommon} from './comparable.js?v=37';
-import {commonView,summary,pairCheck,panelURL} from './compare-board.js?v=37';
+import {commonPanel,exportCommon} from './comparable.js?v=38';
+import {commonView,summary,pairCheck,panelURL} from './compare-board.js?v=38';
 
 const views={list:'总榜',common:'同源对照',watch:'观察名单',compare:'两两对比',preference:'人类偏好',method:'评分方法'};
 const shortcuts={fresh:'新上架',usage:'Token 用量',arcPrize:'抽象推理',simpleBench:'常识推理',mathArena:'数学竞赛',terminalBench:'终端任务',eqBench:'情境对话',arenaChinese:'中文对话'};

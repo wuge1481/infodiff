@@ -1,13 +1,14 @@
-import {payState,payLink,payView} from './pay-history.js?v=37';
-import {historyView,historyAction,payHeader} from './work-history.js?v=37';
-import {esc,external,icon,matches} from './ui.js?v=37';
-import {atlasView,atlasAction} from './pay-atlas.js?v=37';
-import {regionView,sourceGuide} from './pay-regions.js?v=37';
-import {nationalRows as national} from './work-core.js?v=37';
-import {axes,describe,labels} from './work-paths.js?v=37';
-import {evidence,skills,types,routes,unitText,rate,incomeOrder} from './income-data.js?v=37';
+import {payState,payLink,payView} from './pay-history.js?v=38';
+import {historyView,historyAction,payHeader} from './work-history.js?v=38';
+import {esc,external,icon,matches} from './ui.js?v=38';
+import {atlasView,atlasAction} from './pay-atlas.js?v=38';
+import {regionView,sourceGuide} from './pay-regions.js?v=38';
+import {referenceAction} from './pay-reference.js?v=38';
+import {nationalRows as national} from './work-core.js?v=38';
+import {axes,describe,labels} from './work-paths.js?v=38';
+import {evidence,skills,types,routes,unitText,rate,incomeOrder} from './income-data.js?v=38';
 import {surveys,pdf,nationalURL,groups,facets,measures,careerMeasures,costs,sectors,units,
-  totalCount,pathCount,amount,cap,columnLabels,highLow,catalog,reportError,latestYear,wages,boardState,ranked,salaryRows,benefitRows,industryRows,industryValue} from './work-core.js?v=37';
+  totalCount,pathCount,amount,cap,columnLabels,highLow,catalog,reportError,latestYear,wages,boardState,ranked,salaryRows,benefitRows,industryRows,industryValue} from './work-core.js?v=38';
 
 
 const ncss='https://www.ncss.cn/';
@@ -280,6 +281,7 @@ function workAction(el,{state,render,notify,main,search}) {
   if(!w)return;
   if(w.tab==='atlas'&&(action==='atlas'||field?.startsWith('atlas-')))return atlasAction(el,{state,render,notify,main,search});
   if(w.tab==='history')return historyAction(el,{state,render,notify,main,search});
+  if(w.tab==='regions'&&action==='ref')return referenceAction(el,{state,render,notify,main});
   const income=state.view==='income';
   const id=income?key:Number(key);
   const byClass=s=>main.querySelector(s);
@@ -328,6 +330,6 @@ function workAction(el,{state,render,notify,main,search}) {
   }
 }
 
-export {installReports} from './pay-history.js?v=37';
+export {installReports} from './pay-history.js?v=38';
 export const reportFailure=()=>reportError;
 export {workPage,workAction,workSearch};

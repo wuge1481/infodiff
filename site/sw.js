@@ -1,20 +1,20 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v37';
+const CACHE = 'infodiff-reader-v38';
 const scope = self.registration.scope;
-const shell = ['./plan.html?v=37','./plan.css?v=37','./plan.js?v=37','./plan-guide.js?v=37','./plan-store.js?v=37',
-  './pay-atlas.js?v=37','./pay-atlas.css?v=37','./pay-catalog.js?v=37','./pay-regions.js?v=37','./pay-regions.css?v=37','./comparable.js?v=37','./compare-board.js?v=37',
-  './pay-history.js?v=37','./pay-series.js?v=37','./work-history.js?v=37','./consensus-v2.js?v=37',
-  './work-core.js?v=37','./work-data.js?v=37','./income-data.js?v=37','./work-paths.js?v=37','./work-board.js?v=37','./work.css?v=37',
-  './updates.js?v=37','./series-updates.js?v=37','./history-panel.css?v=37','./history-panel.js?v=37','./history-archive.js?v=37',
-  './track-record.js?v=37','./trend-data.js?v=37','./trend-chart.js?v=37','./model-trends.js?v=37','./model-trends.css?v=37',
-  './index-board.css?v=37','./index-board.js?v=37','./consensus.js?v=37','./paper-library.js?v=37',
-  './reader.css?v=37','./reader.js?v=37','./reader-store.js?v=37','./signals.js?v=37','./land.svg?v=37','./community.js?v=37',
-  './model-lab.css?v=37','./model-lab.js?v=37','./model-metrics.js?v=37','./model-cards.js?v=37','./scenes.js?v=37',
-  './', './index.html', './styles.css?v=37', './app.js?v=37', './learn.js?v=37', './learn.css?v=37',
-  './anime.css?v=37', './perks.css?v=37', './directory.css?v=37', './directory.js?v=37',
-  './manifest.webmanifest?v=37', './icons/icon-192.png?v=37', './icons/icon-512.png?v=37',
-  './studio.css?v=37', './daylight.js?v=37', './appearance.js?v=37', './artwork.js?v=37', './cosmos.js?v=37',
-  './atlas.css?v=37', './atlas.js?v=37', './catalog.js?v=37', './ui.js?v=37', './brief.js?v=37', './data.js?v=37', './discover.js?v=37', './feeds.js?v=37', './nature.js?v=37', './assistant.js?v=37', './vault.js?v=37', './landscape.js?v=37', './steam.js?v=37', './perks.js?v=37', './anime.js?v=37'];
+const shell = ['./plan.html?v=38','./plan.css?v=38','./plan.js?v=38','./plan-guide.js?v=38','./plan-store.js?v=38',
+  './pay-atlas.js?v=38','./pay-atlas.css?v=38','./pay-catalog.js?v=38','./pay-reference.js?v=38','./pay-regions.js?v=38','./pay-regions.css?v=38','./comparable.js?v=38','./compare-board.js?v=38',
+  './pay-history.js?v=38','./pay-series.js?v=38','./work-history.js?v=38','./consensus-v2.js?v=38',
+  './work-core.js?v=38','./work-data.js?v=38','./income-data.js?v=38','./work-paths.js?v=38','./work-board.js?v=38','./work.css?v=38',
+  './updates.js?v=38','./series-updates.js?v=38','./history-panel.css?v=38','./history-panel.js?v=38','./history-archive.js?v=38',
+  './track-record.js?v=38','./trend-data.js?v=38','./trend-chart.js?v=38','./model-trends.js?v=38','./model-trends.css?v=38',
+  './index-board.css?v=38','./index-board.js?v=38','./consensus.js?v=38','./paper-library.js?v=38',
+  './reader.css?v=38','./reader.js?v=38','./reader-store.js?v=38','./signals.js?v=38','./land.svg?v=38','./community.js?v=38',
+  './model-lab.css?v=38','./model-lab.js?v=38','./model-metrics.js?v=38','./model-cards.js?v=38','./scenes.js?v=38',
+  './', './index.html', './styles.css?v=38', './app.js?v=38', './learn.js?v=38', './learn.css?v=38',
+  './anime.css?v=38', './perks.css?v=38', './directory.css?v=38', './directory.js?v=38',
+  './manifest.webmanifest?v=38', './icons/icon-192.png?v=38', './icons/icon-512.png?v=38',
+  './studio.css?v=38', './daylight.js?v=38', './appearance.js?v=38', './artwork.js?v=38', './cosmos.js?v=38',
+  './atlas.css?v=38', './atlas.js?v=38', './catalog.js?v=38', './ui.js?v=38', './brief.js?v=38', './data.js?v=38', './discover.js?v=38', './feeds.js?v=38', './nature.js?v=38', './assistant.js?v=38', './vault.js?v=38', './landscape.js?v=38', './steam.js?v=38', './perks.js?v=38', './anime.js?v=38'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。

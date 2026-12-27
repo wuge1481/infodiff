@@ -11,7 +11,8 @@ export function checkPayUpdate(before,after){
   const ready=readCatalog(after);
   const tables=new Map(after.tables.map(t=>[t.key+'/'+t.year,t]));
   if(!isDeepStrictEqual(before.floors,after.floors)||
-    before.sources.some(s=>!ready.bySource.has(s.id))||
+    before.sources.some(s=>!ready.bySource.has(s.id)||s.supplements?.some(t=>
+      !isDeepStrictEqual(t,ready.bySource.get(s.id).supplements?.find(x=>x.year===t.year))))||
     before.tables.some(t=>!isDeepStrictEqual(t,tables.get(t.key+'/'+t.year)))||
     before.yearbook.editions.some(t=>!isDeepStrictEqual(t,ready.yearbook.editions.get(t.year)))){
     throw Error('拒绝删除或改写历史薪酬档案');

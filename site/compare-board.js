@@ -1,6 +1,6 @@
-import {esc,icon,matches} from './ui.js?v=37';
-import {ballots} from './consensus.js?v=37';
-import {inspectPanel,matchedPair} from './comparable.js?v=37';
+import {esc,icon,matches} from './ui.js?v=38';
+import {ballots} from './consensus.js?v=38';
+import {inspectPanel,matchedPair} from './comparable.js?v=38';
 
 const label=key=>ballots.find(b=>b.key===key)?.label||key;
 const sources=keys=>keys.map(label).join(' · ');

@@ -117,6 +117,52 @@ def reports(config, url, fetch, today):
     return tables,issues
 
 
+def supplement_report(config, url, fetch, today):
+    rule = config['supplement']
+    kind = rule['kind']
+    hosts = origins(config)
+    raw = fetch.get(url, hosts, 4_500_000)
+    page = Page(raw)
+    if not re.search(rule['match'], compact(page.title)):
+        raise Review('scope')
+    if not page.published or page.published>today.isoformat():
+        raise Review('date')
+    file = url
+    if kind in ('offers','cities'):
+        title = '技能人才需求目录' if kind=='offers' else '吉林省人力资源市场工资指导价位'
+        suffix = '.pdf' if kind=='offers' else '.docx'
+        links = {address(url, https_link(href), hosts) for label,href in page.links
+                 if title in compact(label) and href.lower().endswith(suffix)}
+        if len(links)!=1:
+            raise Review('ambiguous' if links else 'format')
+        file = links.pop()
+        if not public_file(file):
+            raise Review('link')
+        raw = fetch.get(file, hosts, 18_000_000)
+    report = run_reader(raw, dict(supplement=kind, body=compact(page.body)[:10000]))
+    if not 2000 <= report['year'] <= int(page.published[:4]):
+        raise Review('year')
+    return make_table(config, report, url, file, page.published)
+
+
+def append_supplement(history, item):
+    # Keep the original document and coordinates even if a duplicate appears on another listing.
+    existing = next((t for t in history if t['year']==item['year']), None)
+    if existing:
+        if existing['kind']!=item['kind'] or existing['rows']!=item['rows']:
+            raise Review('revision')
+        return
+    if history:
+        nearest = min(history, key=lambda t:abs(t['year']-item['year']))
+        if (nearest['kind']!=item['kind'] or any(t['url']==item['url'] for t in history)
+                or not {r['name'] for r in nearest['rows']}.intersection(r['name'] for r in item['rows'])):
+            raise Review('scope')
+        if item['kind']!='skills' and len(item['rows'])*2 < len(nearest['rows']):
+            raise Review('count')
+    history.append(item)
+    history.sort(key=lambda a:a['year'])
+
+
 def signature(entry):
     return sorted(r[:6] for r in entry['rows'])
 
@@ -154,12 +200,15 @@ def update_source(config, previous, tables, fetch, today):
     record = status(config,previous)
     now = today.isoformat()
     discovered,errors,works = discovery(config,fetch)
-    catalog = {t['url'] for t in tables}
+    extra = list(previous.get('supplements', []))
+    archive = tables + extra
+    rule = config.get('supplement')
+    catalog = {t['url'] for t in archive}
     linked = {r['url'] for r in config.get('references',[]) if r.get('separate')}
     # A complete row of explicit "not reported" markers is machine-readable in the Ningxia layout.
     # Other omissions came from manual reconciliation and still require human review.
     automatic = {s['key'] for s in config['tables'] if s.get('template')=='nx-occupation'}
-    skip = linked | set(config.get('skip',())) | {t['url'] for t in tables
+    skip = linked | set(config.get('skip',())) | {t['url'] for t in archive
             if t.get('reviewed') or (t.get('omitted') and t['key'] not in automatic)}
     queue = {item['url']:dict(item) for item in previous.get('pending',[]) if item['url'] not in skip}
     for url,label in discovered.items():
@@ -168,7 +217,7 @@ def update_source(config, previous, tables, fetch, today):
     # Rotate the oldest candidates first, including notices no longer visible on page one.
     todo = sorted(queue,key=lambda link:(queue[link].get('checked',''),queue[link]['seen'],link))[:5]
     if previous.get('recheck','')<=now:
-        choices = [t for t in tables if t['url'] in discovered and t['url'] not in skip and t['url'] not in queue]
+        choices = [t for t in archive if t['url'] in discovered and t['url'] not in skip and t['url'] not in queue]
         if choices:
             url = max(choices,key=lambda t:t['year'])['url']
             queue[url] = dict(url=url,label=discovered[url],seen=now,issue='queued')
@@ -180,6 +229,10 @@ def update_source(config, previous, tables, fetch, today):
         item = queue[url]
         try:
             address('',url,origins(config))
+            if rule and re.search(rule['match'], compact(item['label'])):
+                append_supplement(extra, supplement_report(config,url,fetch,today))
+                del queue[url]
+                continue
             fresh,problems = reports(config,url,fetch,today)
             valid,conflicts = additions(tables+new,fresh,config)
             problems = conflicts+problems
@@ -191,6 +244,8 @@ def update_source(config, previous, tables, fetch, today):
             item.update(issue=str(exc),checked=now)
         except Exception:
             item.update(issue='internal',checked=now)
+    if extra:
+        record['supplements'] = extra
     if works and not errors:
         record['success'] = now
     pending = sorted(queue.values(),key=lambda x:(x['seen'],x['url']))
@@ -291,6 +346,9 @@ def main():
         if item['checked']==today.isoformat():
             print(item['id'],item['state'],','.join(item['errors']),len(item['pending']))
     print('New regional wage tables:',len(result['tables'])-len(baseline['tables']))
+    def extras(archive):
+        return sum(len(s.get('supplements', [])) for s in archive['sources'])
+    print('New separate reference tables:',extras(result)-extras(baseline))
     if yearly:
         b = result['yearbook']
         print('Yearbook:',b['editions'][-1]['year'],','.join(b['errors']) or 'ok')

@@ -1,7 +1,7 @@
-import {esc,external,icon} from './ui.js?v=37';
-import {saveFile} from './reader-store.js?v=37';
-import {amount,units,columnLabels,highLow,catalog,wages} from './work-core.js?v=37';
-import {seriesNames,dataset,payView,payState,payLink,olderWuhan,csv} from './pay-history.js?v=37';
+import {esc,external,icon} from './ui.js?v=38';
+import {saveFile} from './reader-store.js?v=38';
+import {amount,units,columnLabels,highLow,catalog,wages} from './work-core.js?v=38';
+import {seriesNames,dataset,payView,payState,payLink,olderWuhan,csv} from './pay-history.js?v=38';
 
 const d=(x,n=1)=>Number.isFinite(x)?(x>0?'+':'')+x.toFixed(n)+'%':'—';
 const select=(name,label,items,value)=>`<label class="w-select"><span>${label}</span>
@@ -135,7 +135,7 @@ function historyView(w,q,v=payView(w.pay,q)) {
     ${options(v,q)}
     ${mix&&catalog?`<div class="ph-regional"><a href="#careers/atlas/cn/${cfg.a}/${cfg.key==='ns'?'non':'private'}/${cfg.year}/areas/value/cn">比较这一行业在各省份的工资 ↗</a></div>`:''}
     ${entry?`<div class="ph-regional"><a href="#careers/regions/${entry.source.id}">查看${entry.source.place}的来源与更新状态 ↗</a>
-      <span>${entry.latest.level.endsWith('同名摘录')?'只收录能与职业'+entry.latest.level.slice(0,2)+'名称逐字匹配的岗位。':cfg.key==='delta'?'仅限上海青浦、江苏吴江、浙江嘉善的制造业样本。':cfg.key==='js'?'2025 年原表部分名称截断，保留原文。':''}仅在同一调查、同一分类层级内匹配同名职业。</span></div>`:''}
+      <span>${entry.latest.level.endsWith('同名摘录')?'只收录能与职业'+entry.latest.level.slice(0,2)+'名称逐字匹配的岗位。':cfg.key==='delta'?'仅限上海青浦、江苏吴江、浙江嘉善的制造业样本。':cfg.key==='gs'?'甘肃各年职业分类版本和样本可能不同。':cfg.key==='js'?'2025 年原表部分名称截断，保留原文。':''}仅在同一调查、同一分类层级内匹配同名职业。</span></div>`:''}
     ${cfg.missing?'<p class="warn">链接中的样本或对比项不可用，已显示上方所选项目。</p>':''}
     ${cfg.key.startsWith('wh')?`<div class="ph-note">武汉 2022 年旧表按具体岗位发布，未与 2025 年职业中类或数字职业拼接。
       ${cfg.key==='whArchive'?'<a href="#careers/history/whDigital">查看数字职业表</a>':'<a href="#careers/history/whArchive">查阅 167 个旧表岗位</a>'}　${external(olderWuhan,'查看 2022 年旧表 ↗')}
