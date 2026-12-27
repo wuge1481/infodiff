@@ -9,7 +9,11 @@ const privateFile = /^(?:\.env(?:\..*)?|\.dev\.vars(?:\..*)?|\.wrangler|\.git|\.
 const credentialPatterns = [
   /-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----/,
   /\b(?:sk-[\w-]{20,}|AIza[\w-]{35}|(?:AKIA|ASIA)[A-Z0-9]{16}|gh[oprsu]_[\w-]{25,}|github_pat_[\w-]{40,}|hf_[\w-]{26,})/,
-  /\bBearer\s+[\w.+/=-]{20,}/i,
+  /\b(?:Bearer|Basic)\s+[\w.+/~-]{16,}={0,2}/i,
+  /\b(?:xai-[A-Za-z0-9]{28,}|xox[baprs]-[0-9a-zA-Z-]{30,}|glpat-[A-Za-z0-9_-]{20,})/,
+  /\b(?:worker[_-]?(?:access[_-]?)?token|proxy[_-]?(?:key|token|auth)|token|secret)["']?\s*[:=]\s*["'][a-zA-Z0-9.+_/%~-]{12,}={0,2}["']/i,
+  /(?:[?&#]|&amp;|%3[fF]|%26)(?:auth(?:orization)?|token|access[_-]?token|proxy[_-]?(?:key|token)|api[_-]?key|secret|client[_-]?secret|password|x-amz-(?:signature|credential))(?:=|%3d)[\w.%+~/=-]{10,}/i,
+  /https?:\/\/[^/:@"'\s]{6,128}@[^/:\s"']+/i,
   /(?:^|[^\w])(?:[\w-]{0,24}api[_-]?key|client[_-]?secret|access[_-]?token|refresh[_-]?token|password|steam[_-]?id)["']?\s*[:=]\s*["'][\w.+/%=-]{12,}["']/i,
   /[?&](?:api[_-]?key|key|access[_-]?token|client[_-]?secret|password|steamid)=[\w.%+-]{12,}/i,
   /https?:\/\/[^/:@\s"']{1,128}:[^/@\s"']{4,256}@/i,
@@ -26,7 +30,8 @@ function privateValues(env) {
     values.add(JSON.stringify(value).slice(1, -1));
   }
   for (const name of ["AI_API_KEY", "DEEPSEEK_API_KEY", "STEAM_API_KEY", "STEAM_ID",
-    "REDDIT_CLIENT_ID", "REDDIT_CLIENT_SECRET", "REDDIT_COOKIE", "ZHIHU_COOKIE"]) add(env[name]);
+    "REDDIT_CLIENT_ID", "REDDIT_CLIENT_SECRET", "REDDIT_COOKIE", "ZHIHU_COOKIE",
+    "WORKER_ACCESS_TOKEN", "PROXY_TOKEN", "AI_PROXY_TOKEN", "CLOUDFLARE_API_TOKEN", "GITHUB_TOKEN"]) add(env[name]);
   if (env.REDDIT_CLIENT_ID && env.REDDIT_CLIENT_SECRET) {
     add(Buffer.from(env.REDDIT_CLIENT_ID + ":" + env.REDDIT_CLIENT_SECRET).toString("base64"));
   }
@@ -40,9 +45,11 @@ function privateValues(env) {
   return [...values];
 }
 
+export const containsCredential=content=>credentialPatterns.some(re=>re.test(content));
+
 export function assertPublicSite(directory, env = {}) {
   const secrets = privateValues(env);
-  const checkText = content => secrets.some(value => content.includes(value)) || credentialPatterns.some(re => re.test(content));
+  const checkText = content => secrets.some(value => content.includes(value)) || containsCredential(content);
   function visit(path) {
     const stat = lstatSync(path);
     if (stat.isDirectory()) {

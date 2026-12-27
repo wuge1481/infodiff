@@ -1,24 +1,24 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=35';
-import { renderTrends, initTrends } from './model-trends.js?v=35';
-import {archiveState,loadArchive} from './history-archive.js?v=35';
-import { trendState, loadTrends } from './trend-data.js?v=35';
-import { renderIndex, initIndex, indexState } from './index-board.js?v=35';
-import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=35';
-import { initModelLab, renderModelLab } from './model-lab.js?v=35';
-import { icon, esc, prefs } from './ui.js?v=35';
-import { initUpdates } from './updates.js?v=35';
-import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=35';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=35';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=35';
-import { renderDiscover } from './discover.js?v=35';
-import { renderSteam } from './steam.js?v=35';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=35';
-import { initStudio } from './appearance.js?v=35';
-import { initAssistant } from './assistant.js?v=35';
-import { renderLearn, initLearn } from './learn.js?v=35';
-import { renderPerks } from './perks.js?v=35';
-import { initDirectory } from './directory.js?v=35';
-import { renderAnime } from './anime.js?v=35';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=36';
+import { renderTrends, initTrends } from './model-trends.js?v=36';
+import {archiveState,loadArchive} from './history-archive.js?v=36';
+import { trendState, loadTrends } from './trend-data.js?v=36';
+import { renderIndex, initIndex, indexState } from './index-board.js?v=36';
+import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=36';
+import { initModelLab, renderModelLab } from './model-lab.js?v=36';
+import { icon, esc, prefs } from './ui.js?v=36';
+import { initUpdates } from './updates.js?v=36';
+import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=36';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=36';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=36';
+import { renderDiscover } from './discover.js?v=36';
+import { renderSteam } from './steam.js?v=36';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=36';
+import { initStudio } from './appearance.js?v=36';
+import { initAssistant } from './assistant.js?v=36';
+import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=36';
+import { renderPerks } from './perks.js?v=36';
+import { initDirectory } from './directory.js?v=36';
+import { renderAnime } from './anime.js?v=36';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
@@ -192,7 +192,7 @@ async function show(refresh=false,ready=null) {
   try {
     const readerView=Object.hasOwn(deskViews,state.view);
     if(readerView)await loadData(dependencies(state.view));
-    const data=Object.hasOwn(workViews,key)?await import('./work-board.js?v=35'):readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
+    const data=Object.hasOwn(workViews,key)?await import('./work-board.js?v=36'):readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
       if (state.data.papers && !state.data.papers.partial) throw error;
       return loader.load('news').then(newsPapers);
     }):await loader.load(Object.hasOwn(modelViews,key)?'airank':key);
@@ -253,7 +253,9 @@ function setBenchmark(key) {
   history.replaceState(null,'','#benchmarks'+(key?'/'+encodeURIComponent(key):''));
 }
 function route() {
-  const [page,param='',model='']=location.hash.slice(1).split('/');
+  const hash=location.hash, anchor=learnAnchor(hash);
+  const [rawPage,param='',model='']=hash.slice(1).split('/');
+  const page=anchor?'learn':rawPage;
   state.view=Object.hasOwn(renderers,page)?page:!page&&prefs.get('home')==='desk'?'desk':'digest';
   reader.reset(param);
   state.date=['digest','daily'].includes(page) && /^\d{4}-\d\d-\d\d$/.test(param)?param:'';
@@ -273,10 +275,27 @@ function route() {
   search.placeholder=({careers:'搜岗位、行业或技能',income:'搜技能或赚钱途径',learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',trends:'筛选型号或厂商',benchmarks:'搜索评测',papers:'搜索论文',perks:'搜索平台、额度或活动',anime:'搜索番名、类型或制作公司'})[state.view] || '搜索当前板块';
   closeSearch();
   window.scrollTo(0,0);
-  show();
+  const loading=show(),expected=ticket;
+  if(anchor)loading.then(ok=>{
+    if(ok)requestAnimationFrame(()=>{
+      if(ticket===expected&&location.hash===hash&&!state.query)focusLearn(main,hash);
+    });
+  });
 }
 $('#skipLink').onclick=e=>{ e.preventDefault(); main.focus(); main.scrollIntoView(); };
 window.addEventListener('hashchange',route);
+// 已在此页时浏览器不会再派发 hashchange。保留答题、展开状态，只恢复定位。
+document.addEventListener('click',e=>{
+  if(state.view!=='learn'||e.defaultPrevented||e.button||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+  const hash=e.target.closest('a[href^="#learn"]')?.hash;
+  if(!hash||hash!==location.hash)return;
+  e.preventDefault();
+  if(state.query||!main.querySelector('#learn'))route();
+  else requestAnimationFrame(()=>{if(location.hash===hash)focusLearn(main,hash);});
+});
+window.addEventListener('pageshow',e=>{
+  if(e.persisted&&learnAnchor(location.hash)&&(!main.querySelector('#learn')||state.view!=='learn'))route();
+});
 wide.addEventListener('change',extras);
 $('#toTop').onclick=()=>window.scrollTo(0,0);
 window.addEventListener('scroll',()=>$('#toTop').hidden=scrollY<700,{passive:true});
@@ -448,8 +467,8 @@ search.addEventListener('input',e=>{
     state.query=search.value.trim().slice(0,160);
     if(state.view==='benchmarks'&&location.hash.split('/').length>2)setBenchmark(state.atlas.board);
     if (state.query&&state.view==='airank'&&['compare','method'].includes(state.index.view)) {
-      state.index=indexState();
-      history.replaceState(null,'','#airank');
+      state.index=indexState([state.index.edition]);
+      history.replaceState(null,'','#airank/'+state.index.edition);
     }
     if(state.view==='papers') state.papers.limit=15;
     if(state.work)current()?.workSearch(state);

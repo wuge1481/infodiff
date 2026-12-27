@@ -1,6 +1,6 @@
-import {wages,benefits,national} from './work-data.js?v=35';
-import {describe,profiles} from './work-paths.js?v=35';
-import {matches} from './ui.js?v=35';
+import {wages,benefits,national} from './work-data.js?v=36';
+import {describe,profiles} from './work-paths.js?v=36';
+import {matches} from './ui.js?v=36';
 
 export const pdf='https://imgbdb3.bendibao.com/szbdb/202611/06/20261106104431_76998.pdf';
 export const nationalURL='https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html';
@@ -16,7 +16,7 @@ export const surveys={
   cq:['重庆 · 职业中类','重庆市人社局 · 表 2',cq]
 };
 export const groups=['全部类别','单位负责人','专业技术','办事人员','社会与生活服务','农业生产','生产制造'];
-export const facets={salary:'薪酬分布',paths:'稳定与晋升',benefits:'福利投入',national:'全国行业',service:'公共岗位'};
+export const facets={salary:'薪酬分布',history:'薪酬历史',paths:'稳定与晋升',benefits:'福利投入',national:'全国行业',service:'公共岗位'};
 export const measures={p50:'薪资中位',p90:'高位 P90',p10:'低位 P10',p75:'上四分位',p25:'下四分位'};
 export const careerMeasures={steady:'稳定线索多',growth:'成长通道多',gates:'冲高门槛少',p90:'高位 P90',p50:'薪资中位'};
 export const costs={2:'福利费用',4:'保险费用',6:'住房费用',3:'教育经费',5:'劳动保护'};

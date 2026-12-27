@@ -26,7 +26,8 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { updateLearn } from "./learn-update.mjs";
 import { createGenerator } from "./generation.mjs";
-import { buildDataIndex, archiveLine, resolveCitations } from "./citations.mjs";
+import { writeBrief } from "./brief-pipeline.mjs";
+import { archiveLine, resolveCitations } from "./citations.mjs";
 import { ruleBrief, canUseRules } from "./rule-brief.mjs";
 import { gunzipSync } from "node:zlib";
 import {
@@ -714,9 +715,11 @@ const aiJson = generator.generate;
 
 // ---------------- AI 每日解读 (DeepSeek) ----------------
 function digestFingerprint(newsCategories, hotPlatforms) {
-  const parts = [];
-  for (const c of newsCategories) for (const s of c.subs) for (const it of s.items) parts.push(it.title, it.url);
-  for (const p of hotPlatforms) for (const it of p.items) parts.push(it.title, it.url);
+  const parts = ["brief-v36",generator.review?"review":"single"];
+  for (const c of newsCategories) for (const s of c.subs) if(!s.stale)
+    for (const it of s.items.slice(0,5)) parts.push(it.source||s.name,it.title,it.url);
+  for (const p of hotPlatforms) if(!p.stale)
+    for (const it of p.items.slice(0,10)) parts.push(p.name,it.title,it.url);
   return createHash("sha256").update(parts.join("\u0001")).digest("hex").slice(0, 16);
 }
 
@@ -736,35 +739,8 @@ function normalizeCategory(s) {
   return "其他";
 }
 
-async function generateDigest(newsCategories, hotPlatforms) {
-  if (!generator.enabled) { warn("本轮未启用模型，跳过 AI 解读生成"); return null; }
-  const { index, dataText } = buildDataIndex(newsCategories, hotPlatforms);
-  const digest = await aiJson(
-    "你是资深信息分析师,每天为用户生成「每日信息差」解读。任务:基于给定的热搜榜与新闻标题,总结当天最重要的 10-12 个话题(按重要性从高到低,前 4-6 条为当日最重要的核心话题),每个话题说明:发生了什么、为什么重要、意味着什么、接下来关注什么,并标注所属领域。硬性要求:①每个话题必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接，只选直接相关的条目，热搜词与讨论不能作为独立事实确认;②只依据给定数据,数据中没有的信息不要写,重要影响或预测若无材料支持,明确写「现有材料不足,需核验原文」;③每个话题只归纳同一事件簇内直接相关的事实,严禁把不同事件或无关行业新闻强行拼接进同一句话;④客观中立不站队;⑤输出严格 JSON。",
-    `今天的数据(每条都有编号,引用依据时用编号):\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"整体形势 2-3 句","items":[{"topic":"话题","category":"领域(只能从以下选:科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["H3","N12"],"tags":["细分标签1"]}]}。items 按全局重要性从高到低排序, 共 10-12 条(前 4-6 条是最重要核心话题); sources 为依据编号数组, 每项 1-6 个编号。`,
-    5000
-  );
-  if (!digest || !Array.isArray(digest.items) || !digest.items.length) throw new Error("AI 解读返回格式无效");
-  const idxMap = new Map(index.map((x) => [x.id, x]));
-  digest.items = digest.items
-    .slice(0, 12)
-    .map((it) => {
-      const srcs = resolveCitations(it.sources, idxMap);
-      return {
-        topic: String(it.topic || "").slice(0, 80),
-        category: normalizeCategory(it.category || it.tags?.join(" ") || ""),
-        overview: String(it.overview || "").slice(0, 300),
-        why: String(it.why || "").slice(0, 200),
-        implication: String(it.implication || "").slice(0, 300),
-        next: String(it.next || "").slice(0, 200),
-        sources: srcs,
-        insufficient: srcs.length === 0,
-        tags: Array.isArray(it.tags) ? it.tags.slice(0, 3).map(String) : [],
-      };
-    })
-    .filter((it) => it.topic);
-  digest.summary = String(digest.summary || "").slice(0, 500);
-  return digest;
+function generateDigest(newsCategories,hotPlatforms) {
+  return writeBrief(generator,newsCategories,hotPlatforms,"digest",normalizeCategory);
 }
 
 // 从上一份有效结果切换到新日期前保留存档，即使不在 Git 仓库里也可跨日阅读。
@@ -790,7 +766,7 @@ async function updateBrief(file, date, categories, platforms) {
       next = file==="digest.json" ? await generateDigest(categories,platforms) : await generateDaily(categories,platforms);
       if (!next?.items?.length) throw new Error("没有可用话题");
       // 不让模型指定额外的顶层字段。
-      next = {summary:next.summary, items:next.items, method:generator.stats.mode};
+      next = {summary:next.summary, items:next.items, process:next.process, method:generator.stats.mode};
     } catch (err) {
       next = null;
       warn(file+" 模型生成未完成，"+safeError(err));
@@ -1097,40 +1073,8 @@ async function generateThreads(yearMonth) {
   t.summary = String(t.summary || "").slice(0, 300);
   return t;
 }
-async function generateDaily(newsCategories, hotPlatforms) {
-  if (!generator.enabled) { warn("本轮未启用模型，跳过每日总榜生成"); return null; }
-  const { index, dataText } = buildDataIndex(newsCategories, hotPlatforms);
-  const daily = await aiJson(
-    "你是资深信息分析师,生成「全天新闻总榜」。基于今天全天收集的热搜与新闻,列出今天真正重要的新闻事件。数量不固定:只挑真正重要的(通常 3-10 个,大事多就多列,大事少就少列,没有大事可只列 1-2 个)。每件给出 importance 重要性评分(0-100 整数,综合考虑影响面、深远程度、关注度),并说明:发生了什么、为什么重要、意味着什么、接下来关注什么。硬性要求:①每件必须给依据(sources 字段),只能引用数据中真实出现的编号(H1、N12 等),严禁编造标题或链接，只选直接相关的条目，热搜词与讨论不能作为独立事实确认;②只依据给定数据,无材料支持时明确写「现有材料不足,需核验原文」;③客观中立不站队;④输出严格 JSON。",
-    `今天的数据(每条都有编号,引用依据时用编号):\n${dataText}\n\n请输出 JSON(不要 markdown 代码块),格式:{"summary":"全天总结 2-3 句","items":[{"topic":"事件","importance":85,"category":"领域(科技/AI、财经/市场、国际/时政、社会/民生、健康/科学、军事/安全、文娱/体育、其他)","overview":"发生了什么 1-2 句","why":"为什么重要 1 句","implication":"意味着什么/影响 1-2 句","next":"接下来关注什么 1 句","sources":["H3","N12"],"tags":["标签"]}]}。items 按 importance 从高到低排序, 数量灵活(3-10 个)。`,
-    4000
-  );
-  if (!daily || !Array.isArray(daily.items) || !daily.items.length) throw new Error("每日总榜返回格式无效");
-  const idxMap = new Map(index.map((x) => [x.id, x]));
-  daily.items = daily.items
-    .map((it) => {
-      const srcs = resolveCitations(it.sources, idxMap);
-      const score = Math.max(0, Math.min(100, parseInt(it.importance, 10) || 0));
-      return {
-        topic: String(it.topic || "").slice(0, 80),
-        importance: score,
-        category: normalizeCategory(it.category || it.tags?.join(" ") || ""),
-        overview: String(it.overview || "").slice(0, 300),
-        why: String(it.why || "").slice(0, 200),
-        implication: String(it.implication || "").slice(0, 300),
-        next: String(it.next || "").slice(0, 200),
-        sources: srcs,
-        insufficient: srcs.length === 0,
-        tags: Array.isArray(it.tags) ? it.tags.slice(0, 3).map(String) : [],
-      };
-    })
-    .filter((it) => it.topic && it.importance >= 50)
-    .sort((a, b) => b.importance - a.importance)
-    .slice(0, 10)
-    .map((it, i) => ({ ...it, rank: i + 1, tier: i < 3 ? "S" : i < 5 ? "A" : "B" }));
-  if (!daily.items.length) throw new Error("每日总榜无有效条目(全部低于阈值)");
-  daily.summary = String(daily.summary || "").slice(0, 500);
-  return daily;
+function generateDaily(newsCategories,hotPlatforms) {
+  return writeBrief(generator,newsCategories,hotPlatforms,"daily",normalizeCategory);
 }
 
 // ---------------- 排行榜: GitHub 热门 / DSH 插件 ----------------

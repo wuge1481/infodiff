@@ -1,5 +1,5 @@
-import {esc} from './ui.js?v=35';
-import {format,byDays} from './trend-data.js?v=35';
+import {esc} from './ui.js?v=36';
+import {format,byDays} from './trend-data.js?v=36';
 
 const finite=Number.isFinite;
 const short=date=>date.slice(5).replace('-','/');
@@ -72,7 +72,7 @@ function plot(view) {
       labels.push(`<span class="tr-date${distance<.08?' tr-near':''}${distance<.2?' tr-close':''}${i>0&&i!==dates.length-1&&labels.length%2?' tr-minor':''}" style="left:${pct(loc)}%;transform:translateX(${-pct(loc)}%)">${label}</span>`);
       last=loc;
     }
-    if(shifts[i]&&cfg.metric==='index'&&dates.length<=90)
+    if(shifts[i]&&['index','v2'].includes(cfg.metric)&&dates.length<=90)
       marks.push(`<span class="tr-mark" style="left:${pct(loc)}%" title="${esc(shifts[i])}"></span>`);
   }
   const dots=[];

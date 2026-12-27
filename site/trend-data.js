@@ -1,5 +1,6 @@
-import {ballots,rankPool} from './consensus.js?v=35';
-import {newBook,takeSnapshot,validCatalog,validBook,summarize,dateOK,shaOK} from './track-record.js?v=35';
+import {replayV2} from './consensus-v2.js?v=36';
+import {ballots,rankPool} from './consensus.js?v=36';
+import {newBook,takeSnapshot,validCatalog,validBook,summarize,dateOK,shaOK} from './track-record.js?v=36';
 
 const modes={rank:'排名变化',score:'能力变化',price:'价格走势',compare:'版本对比'};
 const periods={7:'7 天',30:'30 天',90:'90 天',all:'全部',custom:'自选'};
@@ -87,7 +88,9 @@ function unpack(data) {
       for(const [key,points] of Object.entries(s.series))
         for(const [i,value,rank,extra] of points)row(i).values.set(key,{value,rank,extra});
       if(!groups.has(s.date))groups.set(s.date,[]);
-      groups.get(s.date).push({...s,rows});
+      let replay;
+      // 旧分卷保持原样，仅在查看标准分时按当时的参照池回算一次。
+      groups.get(s.date).push({...s,rows,get v2(){return replay??=replayV2(this);}});
     }
   }
   const all={ids,metrics,groups};
@@ -124,6 +127,7 @@ function measurement(mode,key,s,id,cohort) {
   const r=s?.rows.get(id);
   if(!r)return null;
   if(mode==='price')return r[key]??null;
+  if(key==='v2')return s.v2.byId.get(id)?.[mode]??null;
   if(key==='fixed')return cohort?.fixed.get(s)?.get(id)?.[mode]??null;
   if(key==='index')return r[mode]??null;
   const e=r.values.get(key);
@@ -132,8 +136,9 @@ function measurement(mode,key,s,id,cohort) {
 function choicesFor(mode,ids,observations,metrics) {
   if(mode==='compare')return [];
   if(mode==='price')return Object.entries(priceLabels).map(([key,name])=>({key,name,unit:'$'}));
-  const items=[{key:'index',name:mode==='rank'?'信息差总榜':'本站相对得分',unit:''},
-    {key:'fixed',name:mode==='rank'?'固定对手排名':'固定对手得分',unit:''}];
+  const items=[{key:'index',name:mode==='rank'?'信息差总榜 v1':'本站相对得分 v1',unit:''},
+    {key:'v2',name:mode==='rank'?'信息差总榜 v2':'v2 标准分',unit:''},
+    {key:'fixed',name:mode==='rank'?'固定对手排名 v1':'固定对手得分 v1',unit:''}];
   const sorted=[...new Set(['intelligence','benchlm','epoch','valsIndex','simpleBench','arcPrize',
     ...[...metrics.keys()].sort((a,b)=>a.localeCompare(b,'en'))])];
   for(const key of sorted) {
@@ -184,10 +189,12 @@ function buildTrend(data,options={}) {
   const focus=groups.get(dates[point]).find(s=>cfg.rev&&(cfg.rev===s.sha||cfg.rev===s.digest))||days[point];
   const shifts=days.map((s,i)=>{
     const prev=days[i-1];
-    if(!prev?.ranked.length||!s.ranked.length)return '';
-    const n=s.ranked.length-prev.ranked.length;
-    const change=s.voters.join()!==prev.voters.join();
-    return [Math.abs(n)>=3?'参榜 '+prev.ranked.length+' → '+s.ranked.length:'',change?'计分来源调整':''].filter(Boolean).join(' · ');
+    const size=x=>cfg.metric==='v2'?x.v2.size:x.ranked.length;
+    const keys=x=>cfg.metric==='v2'?x.v2.active:x.voters;
+    if(!prev||!size(prev)||!size(s))return '';
+    const n=size(s)-size(prev);
+    const change=keys(s).join()!==keys(prev).join();
+    return [Math.abs(n)>=3?'参榜 '+size(prev)+' → '+size(s):'',change?'计分来源调整':''].filter(Boolean).join(' · ');
   });
   return {data,cfg,window,dates,days,observations,groups,models,metrics,selected,pairs,lines,choice,choices,cohort,values,
     point,focus,changed,unavailable,shifts};
@@ -197,12 +204,13 @@ function format(mode,key,value,unit='') {
   if(!finite(value))return '—';
   if(mode==='rank')return '#'+value;
   if(mode==='price')return '$'+number(value);
+  if(key==='v2')return Math.abs(value)<.0005?'0.000':(value>0?'+':'')+value.toFixed(3);
   return (key==='index'||key==='fixed'?value.toFixed(1):number(value))+(unit==='%'?'%':'');
 }
 function variation(mode,key,start,end,unit='') {
   if(!start||!end)return {text:'暂无记录'};
   if(start.date===end.date)return {text:'仅 1 天'};
-  const diff=+(end.value-start.value).toFixed(8);
+  const diff=+(end.value-start.value).toFixed(key==='v2'?3:8);
   if(!diff)return {text:'持平'};
   if(mode==='rank')return {text:(diff<0?'上升 ':'下降 ')+Math.abs(diff)+' 名',good:diff<0};
   if(mode==='price') {
@@ -216,13 +224,14 @@ function variation(mode,key,start,end,unit='') {
 function compareRows(view,s) {
   const {selected,metrics}=view;
   const row=(mode,key,name,unit='')=>({mode,key,name,unit,values:selected.map(id=>measurement(mode,key,s,id))});
-  return [row('rank','index','总榜名次'),row('score','index','本站得分'),
+  return [row('rank','index','总榜名次 v1'),row('score','index','本站得分 v1'),
+    row('rank','v2','总榜名次 v2'),row('score','v2','v2 标准分'),
     row('price','input','输入 / 百万'),row('price','output','输出 / 百万'),
-    ...choicesFor('score',selected,[s],metrics).slice(2).map(m=>row('score',m.key,m.name,m.unit))];
+    ...choicesFor('score',selected,[s],metrics).slice(3).map(m=>row('score',m.key,m.name,m.unit))];
 }
 function changeEvents(view) {
   const {cfg,lines,choice,days,shifts}=view;
-  if(cfg.mode==='compare'||cfg.metric==='index')
+  if(cfg.mode==='compare'||['index','v2'].includes(cfg.metric))
     return days.map((s,i)=>({date:s.date,info:shifts[i]})).filter(m=>m.info).reverse();
   const events=[];
   for(const {i,series} of lines) {
@@ -250,15 +259,16 @@ function trendCSV(view) {
       {...view.choice,mode:cfg.mode,values:view.values(s)}];
     for(const item of items)for(const {id,name,i} of lines) {
       const {key,mode,unit}=item,r=s.rows.get(id),fixed=cohort?.fixed.get(s)?.get(id);
-      const calc=key==='index'||key==='fixed';
+      const calc=['index','fixed','v2'].includes(key);
       const price=mode==='price';
-      const basis=key==='fixed'?'固定样本回算':calc?(s.backcast?'v1 历史回算':'v1 总榜'):
+      const basis=key==='v2'?'v2 标准分回算':key==='fixed'?'固定样本回算':calc?(s.backcast?'v1 历史回算':'v1 总榜'):
         price?'OpenRouter 估价':r?.values.get(key)?.extra?'OpenRouter 附带 AA 原分':'原榜';
       const credit=calc?'BenchLM.ai · CC BY-NC 4.0 / Vals AI · CC BY 4.0':
         key.startsWith('benchlm')?'BenchLM.ai · CC BY-NC 4.0':key==='valsIndex'?'Vals AI · CC BY 4.0':'';
       rows.push([s.date,s.at,view.groups.get(s.date).at(-1)===s?'是':'否',id,name,modes[mode],item.name,item.values[i],
         mode==='rank'?'名次':price?(key==='mix'?'美元':'美元 / 百万 Token'):unit||'分',basis,
-        calc?cohort?.size??s.ranked.length:'',calc?(cohort?fixed?.n:r?.n):'',calc?(cohort?fixed?.keys:s.voters)?.join('|'):'',
+        key==='v2'?s.v2.size:calc?cohort?.size??s.ranked.length:'',calc&&key!=='v2'?(cohort?fixed?.n:r?.n):'',
+        key==='v2'?s.v2.byId.get(id)?.keys.join('|'):calc?(cohort?fixed?.keys:s.voters)?.join('|'):'',
         price&&r?.tier!=null?['旧版两位小数','基础报价','阶梯起价'][r.tier+1]:'',
         s.sources[key]?.[0],s.sources[key]?.[1],sourceURL(s),credit]);
     }

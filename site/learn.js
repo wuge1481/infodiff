@@ -1,4 +1,4 @@
-import { esc, prefs, matches, external } from './ui.js?v=35';
+import { esc, prefs, matches, external } from './ui.js?v=36';
 
 // 「计算机通识」板块：每日一词 / 知识地图 / 学习路径 / 每周小测 / 资源库 / 进度。
 // 概念覆盖 AI 专题与计算机基础（网络、安全、硬件、编程、算法）。
@@ -261,7 +261,7 @@ export function renderLearn(data, state, empty) {
   const doneCount = stageKeys.filter(k => stages[k] === true).length;
   const jump = (id, label) => `<button class="learn-link" data-learn-act="jump" data-v="${id}">${label}</button>`;
 
-  const head = `<h1>${esc(data.title || '计算机通识')}</h1>
+  const head = `<h1 id="learn" tabindex="-1">${esc(data.title || '计算机通识')}</h1>
   <p class="note">${esc(data.intro || '')}</p>
   <div class="learn-progress panel">
     ${jump('learned', `已学会 <b>${learned.size}/${concepts.length}</b>`)}
@@ -382,6 +382,7 @@ export function initLearn({ main, state, render, notify = () => {} }) {
       if (progress || v === 'map') ui.area = progress ? v : 'all';
       resetSearch();
       refresh();
+      if(!progress)history.replaceState(null,'','#learn/'+v);
       show(main.querySelector(`#learn-${progress ? 'map' : v} h2`));
     } else if (act === 'goto') {
       const id = btn.dataset.id;
@@ -439,3 +440,25 @@ export function initLearn({ main, state, render, notify = () => {} }) {
     }
   });
 }
+
+// 只解析本站提供的公开章节。旧版 #learn-map 和新书签 #learn/map 都有效。
+function learnAnchor(hash='') {
+  const [root,part]=hash.split(/[/?&-]/);
+  if(root!=='#learn')return '';
+  return ['daily','map','paths','res','quiz'].includes(part)?'learn-'+part:'learn';
+}
+function focusLearn(main,hash) {
+  const id=learnAnchor(hash);
+  if(!id||document.querySelector('dialog[open]')||
+    document.activeElement?.matches('input,textarea,select,[contenteditable]'))return;
+  const title=main.querySelector('#learn');
+  if(!title)return;
+  const target=id==='learn'?title:main.querySelector('#'+id+' h2')||title;
+  target.tabIndex=-1;
+  target.focus({preventScroll:true});
+  const header=document.querySelector('.topbar')?.getBoundingClientRect();
+  const top=Math.max(0,target.getBoundingClientRect().top+window.scrollY-(header?.bottom||0)-18);
+  window.scrollTo({top,behavior:'instant'});
+}
+
+export {learnAnchor,focusLearn};

@@ -1,5 +1,5 @@
-import { icon, esc, external, safeUrl, chip, matches, dayLabel, stamp } from './ui.js?v=35';
-import { panorama } from './landscape.js?v=35';
+import { icon, esc, external, safeUrl, chip, matches, dayLabel, stamp } from './ui.js?v=36';
+import { panorama } from './landscape.js?v=36';
 
 // 清除模型生成的内部编号，保留可核对的来源与全文链接。
 const clean = text => String(text ?? '').replace(/[（(]\s*[HN]\d+(?:[\s、,，]+[HN]\d+)*\s*[）)]/g,'');
@@ -155,6 +155,17 @@ function story(it, index, state) {
   </article>`;
 }
 
+function productionNote(data) {
+  const work=data.process;
+  if(data.method==='rules'||work?.version!==1)return '';
+  const check=work.review==='model'?`独立模型标记 ${Number(work.flags)||0} 条待核线索`:
+    work.review==='budget'?'复核预算不足，使用本地规则':
+    work.review==='failed'?'独立复核未完成，使用本地规则':'本地规则检查引用与重复内容';
+  return `<details class="brief-process"><summary>这份简报是怎么做的？ ${icon('down',14)}</summary>
+    <p>本地去重后保留 ${Number(work.links)||0} 条链接，按标题分为 ${Number(work.groups)||0} 组。${check}。由一个模型撰写中文简报，程序核对来源编号，缺少引用的条目不发布。</p>
+    <p>只读到标题或热榜讨论时，不能据此独立核实事实。请展开每条的来源查看原文。</p></details>`;
+}
+
 function renderBrief(data, state, empty) {
   const isDigest = state.view === 'digest';
   const items = data.items || data.threads || [];
@@ -179,6 +190,7 @@ function renderBrief(data, state, empty) {
         </div>
         ${state.query ? `<div class="result-info" role="status">找到 ${subset.length} 条相关内容<button data-clear>清除搜索</button></div>` : ''}
         ${cards && state.mode==='scan' ? `<div class="panel scan">${cards}</div>` : cards || empty(items.length ? '' : '本期暂无内容，请切换日期或稍后再试。')}
+        ${productionNote(data)}
         <p class="note">${data.method==='rules'?'本期由规则整理，依据标题与来源归组，未调用 AI 生成摘要。':isDigest?'解读依据所收录的标题整理。热度和讨论量无法证明消息属实。':'重要性由 AI 根据影响范围、持续时间和关注度综合评分。'}请以原始报道为准。</p>
       </section>
       <aside class="rail" id="rail" aria-label="最新天气与热搜"></aside>

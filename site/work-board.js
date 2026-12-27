@@ -1,9 +1,11 @@
-import {esc,external,icon,matches} from './ui.js?v=35';
-import {wages,national} from './work-data.js?v=35';
-import {axes,describe,labels} from './work-paths.js?v=35';
-import {evidence,skills,types,routes,unitText,rate,incomeOrder} from './income-data.js?v=35';
+import {payState,payLink,payView} from './pay-history.js?v=36';
+import {historyView,historyAction,payHeader} from './work-history.js?v=36';
+import {esc,external,icon,matches} from './ui.js?v=36';
+import {wages,national} from './work-data.js?v=36';
+import {axes,describe,labels} from './work-paths.js?v=36';
+import {evidence,skills,types,routes,unitText,rate,incomeOrder} from './income-data.js?v=36';
 import {surveys,pdf,nationalURL,groups,facets,measures,careerMeasures,costs,sectors,units,
-  totalCount,pathCount,amount,cap,percentile,boardState,ranked,salaryRows,benefitRows,industryRows,industryValue} from './work-core.js?v=35';
+  totalCount,pathCount,amount,cap,percentile,boardState,ranked,salaryRows,benefitRows,industryRows,industryValue} from './work-core.js?v=36';
 
 
 const ncss='https://www.ncss.cn/';
@@ -20,7 +22,7 @@ const act=(action,key,label,extra='')=>`<button type="button" data-w-act="${acti
 const badge=text=>`<span class="w-tag">${esc(text)}</span>`;
 const link=(href,label)=>external(href,esc(label)+' '+icon('arrow',14));
 function tabs(links,active,view) {
-  const compact={salary:"薪酬",paths:"晋升",benefits:"福利",national:"行业",service:"公共岗"};
+  const compact={salary:"薪酬",history:"历史",paths:"晋升",benefits:"福利",national:"行业",service:"公共岗"};
   return `<nav class="w-tabs" aria-label="${view==='income'?'报酬单位':'职业榜分类'}">${Object.entries(links).map(([k,label])=>
     `<a href="#${view}/${k}" aria-label="${label}" ${active===k?'aria-current="page"':''}>${compact[k]?`<span>${label}</span><span class="w-short">${compact[k]}</span>`:label}</a>`).join('')}</nav>`;
 }
@@ -71,6 +73,7 @@ function roleDetail(r,w,info) {
     ${moneyBox(r,w)}
     ${info?profileBody(info):`<p class="w-note">该记录仅收录薪酬。${same?`<a href="#careers/gd/${same[0]}">另看同名职业的技能解读</a>，两份样本分开统计。`:'可查职业资格目录，结合用人单位的准入、班次和晋升要求判断。'}</p>`}
     <div class="w-sources">${otherTable?link(surveys[w.source][2],surveys[w.source][1]):page(r[7])}
+      <a href="${esc(payLink({key:w.source,a:r[0],unit:w.unit}))}">查看历年薪酬 ${icon('arrow',14)}</a>
       ${link(qualification,'中国政府网 · 职业资格指南')}<a href="#careers/${key}/${r[0]}">单项链接 ${icon('link',14)}</a></div>
   </div>`;
 }
@@ -176,7 +179,7 @@ function industries(w,q) {
     <div class="w-industry ${cost?'w-cost':''}">
     <div class="w-line w-caption"><span>#</span><span>行业</span>${columns.map(([,label])=>`<span>${label}</span>`).join('')}</div>
     ${rows.map(({row,rank})=>`<div class="w-line"><span class="w-rank ${rank<4?'top':''}">${count(rank)}</span>
-      <div class="w-job"><b>${esc(row[0])}</b>${cost?`<small>同业工资中位 ${amount(row[8])} 万/年 · ${page(row[9])}</small>`:''}</div>
+      <div class="w-job"><b>${esc(row[0])}</b>${cost?`<small>同业工资中位 ${amount(row[8])} 万/年 · ${page(row[9])}</small>`:`<small><a href="${payLink({key:[3,4].includes(+metric)&&row[3]!=null?'np':'ns',a:national.indexOf(row)})}">历年均值 ↗</a></small>`}</div>
       ${rowCells(row)}</div>`).join('')||empty()}</div>
     <p class="w-foot">${cost?'比例的分母包括报酬、福利、教育、保险、劳动保护、住房及其他成本。工资中位数另见 '+page(7,'分行业工资'):'金额单位为元/年。同比按 2025 与 2024 两年公布的年平均工资计算，保留一位小数。'}</p></div>`;
 }
@@ -248,11 +251,13 @@ function safeguards(income) {
 function workPage(state) {
   const income=state.view==='income', q=state.query;
   const w=state.work??=boardState(state.view,location.hash);
+  if(w.tab==='history')w.pay??=payState(location.hash);
+  const past=w.tab==='history'?payView(w.pay,q):null;
   const content=income?earning(w,q):tabs(facets,w.tab,'careers')+
-    (w.tab==='service'?publicJobs(q):['benefits','national'].includes(w.tab)?industries(w,q):salaryPage(w,q));
+    (past?historyView(w,q,past):w.tab==='service'?publicJobs(q):['benefits','national'].includes(w.tab)?industries(w,q):salaryPage(w,q));
   return `<section class="work ${income?'income':''}">
-    ${hero(income)}${content}${safeguards(income)}
-    <footer class="w-end"><span>公开版仅按所选公开条件排序。最后核对 2026.12.26</span>
+    ${past?payHeader(past):hero(income)}${content}${safeguards(income)}
+    <footer class="w-end"><span>公开版仅按所选公开条件排序。最后核对 ${w.tab==='history'?'2026.12.27':'2026.12.26'}</span>
     <a href="#${income?'careers':'income'}">${income?'看看职业榜':'看看赚钱榜'} →</a></footer></section>`;
 }
 function workSearch(state) {
@@ -267,6 +272,7 @@ function workSearch(state) {
 function workAction(el,{state,render,notify,main,search}) {
   const w=state.work, {wAct:action,wKey:key,wField:field}=el.dataset;
   if(!w)return;
+  if(w.tab==='history')return historyAction(el,{state,render,notify,main,search});
   const income=state.view==='income';
   const id=income?key:Number(key);
   const byClass=s=>main.querySelector(s);

@@ -2,6 +2,16 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-27 · v36 总榜双版本、薪酬历史与留言反馈
+
+从 main `8987ac3` 建立 `codex/v36-benchmarks-pay`。参见[开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8114618982)、[权重建议](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8114637077)和[四项反馈](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8103450523)。发布后以 #4 交接与 Actions 记录核对正式提交和部署状态。
+
+- [总榜规则](MODELS.md)解释 v2 等权标准分、AA 与 SimpleBench 半权对照及分档。旧链接按 v1 解释，未改历史分卷结构。`node ops/check-weights.mjs` 可从本地快照独立重算。前端导出可附快照和分榜摘要。
+- [薪酬历史](WORK.md)按工资年核对，跨年序号不是身份。保留无可比数据的空档。新表需人工核对再纳入。私人计划不读写这些筛选条件。
+- 旧记录提示在阅读设置中。通识可通过 `#learn`、`#learn/map`、`#learn/quiz` 等直达。浏览器检查覆盖 Edge、Firefox 和 WebKit 模拟视口、离线入口及返回，未覆盖全部真机。
+- 简报只在显式设置第二模型时启用独立审读，详见[单人维护](DEEPSEEK.md)。使用已有端点和预算，未改 Worker。复查时运行 `node check.mjs`。历史扫描 `node ops/audit-history.mjs` 只供本机审阅，不向公开日志输出命中内容。
+- 回退时页面静态资源、入口和 Service Worker 应一起处理，并保留之后的自动数据提交。切回 v1 无需部署。
+
 ## 2026-12-27 · v35 职业、收入与旧版入口
 
 - 从 `fa8e070` 开始，在 `codex/v35-careers` 同步到 `8f4e677`。交接和部署结果见 [#4](https://github.com/wuge1481/infodiff/issues/4)。天气参考城市改用通用示例。不改抓取流程、定时任务、存档、代理或仓库权限。

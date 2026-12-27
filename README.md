@@ -2,13 +2,14 @@
 
 免费、免登录的公开信息看板。日常使用从 [今日简报](https://wuge1481.github.io/infodiff/) 打开。项目自身坚持免费运营，不设广告、付费墙和用户画像。各服务商的流量、托管和模型调用仍可能收费。
 
-## v35 使用指南
+## v36 使用指南
 
 点顶部「全部」或按 `Ctrl / ⌘ + K` 打开 33 个栏目，输入「番剧」「小测」「学生 API」等词可直接跳转。「自定导航」可在今日解读后面置顶两个常用栏目，选择仅保存在当前浏览器。`/` 仍用于搜索当前页面。
 
 | 想做什么 | 从哪里开始 |
 | --- | --- |
 | 比较薪酬、福利与发展 | [职业榜](https://wuge1481.github.io/infodiff/#careers) 按原调查分组，点开看五档年薪、技能和晋升难点。每次可对比三个岗位 |
+| 跟踪历年薪酬 | [薪酬历史](https://wuge1481.github.io/infodiff/#careers/history) 查看 2020 至 2025 年公开样本，选择两个职业、五个分位或行业均值，核对逐年原表并下载 CSV |
 | 找能尝试的收入途径 | [赚钱榜](https://wuge1481.github.io/infodiff/#income) 按小时、天、月分开。展开查看样品、机会入口、条件和结算风险 |
 | 只在自己的浏览器制定计划 | [私人计划](https://wuge1481.github.io/infodiff/plan.html) 可临时试用或独立加密保存。换设备请携带加密备份和口令。[数据口径和维护](docs/WORK.md) |
 | 比较同一事件的不同报道 | [报道对照](https://wuge1481.github.io/infodiff/#pulse) 中展开来源，或从两列各自选择一条材料。复制链接指向本期话题，后续快照可能变化 |
@@ -17,7 +18,7 @@
 | 建自己的阅读清单 | 在新闻或来源旁点「稍后读」。到 [稍后读](https://wuge1481.github.io/infodiff/#library) 写笔记、标记已读、分组。可保存 400 条，站内只保留标题和部分摘要 |
 | 自定关注、订阅与首页 | 在 [关注](https://wuge1481.github.io/infodiff/#follow) 加关键词或关注事件，去 [订阅](https://wuge1481.github.io/infodiff/#subscriptions) 读取公开 HTTPS RSS/Atom 或导入 XML。浏览器需来源允许跨域。手动更新，每个来源保留 16 条。到 [工作台](https://wuge1481.github.io/infodiff/#desk) 拖动或移动卡片，设为首页，导出布局或阅读备份 |
 | 查模型的历史变化 | [历史走势](https://wuge1481.github.io/infodiff/#trends) 查看排名、原始成绩和输入输出报价，选择同系列版本或任意型号，按日期核对原始提交。支持固定对手回算、分享和 CSV。 |
-| 看信息差自己的 AI 排名 | [AI 总榜](https://wuge1481.github.io/infodiff/#airank) 展开模型可查原始成绩和移除各来源后的名次。可[两两对比](https://wuge1481.github.io/infodiff/#airank/compare)、复制链接或下载本期总榜。新型号先看[观察名单](https://wuge1481.github.io/infodiff/#airank/watch) |
+| 看信息差自己的 AI 排名 | [标准分 v2](https://wuge1481.github.io/infodiff/#airank/v2) 和[得票率 v1](https://wuge1481.github.io/infodiff/#airank/v1) 可切换。展开核对覆盖、原分与权重影响，也可[两两对比](https://wuge1481.github.io/infodiff/#airank/v2/compare)、看[观察名单](https://wuge1481.github.io/infodiff/#airank/v2/watch)和[人类偏好](https://wuge1481.github.io/infodiff/#airank/v2/preference) |
 | 找公开论文题录 | [Nature 论文库](https://wuge1481.github.io/infodiff/#papers) 按生命科学、材料科学、化学研究或期刊筛选。可搜标题、主题或 DOI，保存到稍后读 |
 | 在设备上选适合的模型 | 打开 [模型实验室](https://wuge1481.github.io/infodiff/#models)，尝试「16GB 中文写作」，调整权重和输入输出量，展开资料或勾选对比。[算法与局限](docs/MODELS.md) |
 | 计算机通识 | [通识](https://wuge1481.github.io/infodiff/#learn)：从 AI 到计算机基础（网络、安全、硬件、系统、编程、算法），10 个领域、每日一词、知识地图、学习路径、每周小测与资源库。小测可续答、逐题复盘。进度只记在本机。`fetch.mjs` 在本轮剩余额度内每周尝试补充概念和小测 |
@@ -60,7 +61,7 @@
 - 点顶栏调色盘即可试用 17 套外观。可以单独改封面、主色、背景纹理、字号、字体、圆角、明暗和信息密度。选择「经典 v10」回到旧版布局。点「保存外观」后在本机生效，自选图片只保存在当前浏览器中。
 - [模型历史](https://wuge1481.github.io/infodiff/#trends) 可从总榜、观察名单和两两对比进入。选择「固定对手排名」观察同一批模型，切换「能力变化」查看同一来源的原始成绩。本站快照始于 2026 年 12 月 11 日，旧榜名次标为历史回算。[覆盖范围与缺测处理](docs/MODELS.md#模型历史走势)。
 - [历年原榜](https://wuge1481.github.io/infodiff/#trends/archive) 可回看 2023 年起的 Arena、SWE-bench 方案、OpenRouter 周报价和附带评测。按半年、一年、整年或自选日期看双线、榜首更替与当期记录。档案自动按周核对，恢复后补抓缺期。「分享此期」保留所选日期，「分享最新」让链接跟随更新。各分榜起止日期不同，详见[档案与来源](docs/MODEL-ARCHIVE.md)。
-- [信息差 AI 总榜](https://wuge1481.github.io/infodiff/#airank) 只在同一来源内比较同版本的成绩，再按对手等权汇总。至少三项成绩才可能入榜。点击分数核对原始记录，[公开规则](docs/MODELS.md) 说明收录门槛和限制。
+- [信息差 AI 总榜](https://wuge1481.github.io/infodiff/#airank) 默认按 v2 各来源标准分等权汇总，至少四项，缺测留空。可切回 v1 查看双方共同评测的平均得票率。分差小的模型按档展示，快照、权重对照、原始分与计算门槛见[公开规则](docs/MODELS.md)。
 - [原始榜单](https://wuge1481.github.io/infodiff/#benchmarks) 按综合、对话、编程、图像、视频、语音、音乐和专业任务区分来源。选择具体分榜后可展开单项、筛选或勾选最多三项对比。「来源与规则」解释梯队、测评口径和原始数据链接。
 - 展开「全球格局」可查看 AI 解读、分组与原始参考指标。架构推断有单独标记。
 - 梯队按分榜原始名次标注，筛选不会改写名次。不同任务的分数不能直接横比。报价按每百万输入和输出 token 分列，免费接口、开放权重和本地运行分别标识。「本地模型」提供带许可与出处的模型卡片。
@@ -79,6 +80,7 @@
 ```
 infodiff/
 ├── config.mjs               # 配置:分类、信源、城市、热搜平台(在这里改)
+├── brief-pipeline.mjs       # 证据去重、可选独立审读、编辑与引文核对
 ├── fetch.mjs                # 抓取脚本:新闻 RSS + 天气 + 热搜 + 翻译
 ├── papers.mjs               # 三个 Nature 学科的补查、跨刊筛选和题录校验
 ├── model-history.mjs        # 从历史榜单增量生成月度分卷与目录
@@ -99,7 +101,10 @@ infodiff/
 │   ├── brief.js             # 简报、日周月榜、事件脉络与复制
 │   ├── landscape.js         # 日夜封面，内嵌 SVG
 │   ├── feeds.js             # 新闻、天气、热搜和侧栏
-│   ├── consensus.js         # 信息差 AI 总榜计算与导出
+│   ├── consensus.js         # 信息差 AI 总榜 v1
+│   ├── consensus-v2.js      # 标准分、权重对照与历史回算
+│   ├── pay-history.js       # 薪酬原表、年度比较与导出
+│   ├── work-history.js      # 薪酬历史页面
 │   ├── track-record.js      # 月度记录、旧榜兼容与校验
 │   ├── trend-data.js        # 走势时段、固定对手、对照与 CSV
 │   ├── trend-chart.js       # 日历轴与断线图
@@ -128,7 +133,7 @@ infodiff/
 - 热搜默认列出前六个平台和当前平台。展开可查看全部，搜索始终覆盖所有平台。展开“来源与翻译状态”时再读取新闻和统计数据。问答入口在顶栏。
 - 打开网页会检查页面和数据版本，默认每 5 分钟、切回前台和恢复联网时复查。阅读设置可调整间隔或关闭。正在阅读或编辑时先提示更新。可转发[最新简报](https://wuge1481.github.io/infodiff/#digest)、[AI 总榜](https://wuge1481.github.io/infodiff/#airank)和[历年原榜最新一期](https://wuge1481.github.io/infodiff/#trends/archive/track=text&on=latest)。
 - 搜索按板块过滤，热搜跨平台检索。新闻收藏、已读、主题、自动刷新和服务配置沿用原有的 `infodiff-*` 键。
-- 修改静态资源时请同步更新 `sw.js` 的缓存版本、预缓存清单、`index.html`、`manifest.webmanifest` 及模块导入中的资源版本。当前为 v35。私人入口 `plan.html` 的版本也要一致。按需载入的 JSON 仍优先取网络数据。
+- 修改静态资源时请同步更新 `sw.js` 的缓存版本、预缓存清单、`index.html`、`manifest.webmanifest` 及模块导入中的资源版本。当前为 v36。私人入口 `plan.html` 的版本也要一致。按需载入的 JSON 仍优先取网络数据。
 - 发布前检查手机窄屏、日夜模式、归档切换与复制、来源打开、搜索及清空、收藏、天气和本机问答。保留主分支中定时任务新生成的数据。
 
 ## 本地预览

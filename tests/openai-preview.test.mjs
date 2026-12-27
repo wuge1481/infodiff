@@ -64,6 +64,7 @@ test('实际问答下拉只展示配置的档位，高价档必须主动选择�
     closest(){return new Element();}
     focus(){}
     setAttribute(){}
+    toggleAttribute(name,on){this[name]=on;}
     setCustomValidity(){}
     reportValidity(){}
     showModal(){this.open=true;}

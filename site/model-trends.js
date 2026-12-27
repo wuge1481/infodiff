@@ -1,11 +1,11 @@
-import {esc,external,icon,matches} from './ui.js?v=35';
-import {saveFile} from './reader-store.js?v=35';
-import {ballots} from './consensus.js?v=35';
-import {modes,periods,trendLink,buildTrend,format,variation,compareRows,changeEvents,trendCSV,labelTime,sourceURL} from './trend-data.js?v=35';
-import {plot,cursor,pointTitle,xAt} from './trend-chart.js?v=35';
+import {esc,external,icon,matches} from './ui.js?v=36';
+import {saveFile} from './reader-store.js?v=36';
+import {ballots} from './consensus.js?v=36';
+import {modes,periods,trendLink,buildTrend,format,variation,compareRows,changeEvents,trendCSV,labelTime,sourceURL} from './trend-data.js?v=36';
+import {plot,cursor,pointTitle,xAt} from './trend-chart.js?v=36';
 
-import {archiveLink,archiveCSV,periods as archivePeriods,buildArchive} from './history-archive.js?v=35';
-import {historyTabs,archiveHead,yearMenu,chartCaption,archiveTip,archivePoint,archiveFacts,archiveTable,archiveNotes} from './history-panel.js?v=35';
+import {archiveLink,archiveCSV,periods as archivePeriods,buildArchive} from './history-archive.js?v=36';
+import {historyTabs,archiveHead,yearMenu,chartCaption,archiveTip,archivePoint,archiveFacts,archiveTable,archiveNotes} from './history-panel.js?v=36';
 
 const finite=Number.isFinite;
 const short=d=>d.slice(5).replace('-','/');
@@ -72,6 +72,7 @@ function metricNote(v) {
   const tied=lines.length===2&&lines[0].hits.length&&lines[0].series.every((p,i)=>p.value===lines[1].series[i].value);
   const info=cfg.mode==='price'?(cfg.metric==='mix'?'按指定用量估算美元费用':'美元 / 百万 Token')+' · 阶梯按起价':
     cfg.metric==='fixed'?`${lines.length>1?'共同入榜':'上榜'} ${cohort.count} 天 · 固定 ${cohort.size} 个型号`:
+    cfg.metric==='v2'?'按当时快照回算 v2 · 每期至少四项 · 参照样本随时间变化':
     cfg.metric==='index'?(cfg.mode==='rank'?'名次越靠上越好':'相对得分（0–100）')+' · 竖线标记参榜或来源变化':
     cfg.mode==='rank'?'原榜名次 · 越靠上越好':'原始成绩'+(choice.unit?' · '+choice.unit:'');
   return `<small>${info}${tied?' · 两线重合':''}</small>`;
@@ -89,7 +90,8 @@ function chart(v) {
 function proof(s) {
   return sourceURL(s)?external(sourceURL(s),'原始提交 '+s.sha.slice(0,7)+' ↗'):'本站快照 · 暂无固定提交号';
 }
-function displayBasis(s) {
+function displayBasis(s,cfg) {
+  if(cfg.metric==='v2')return s.v2.size?'v2 回算':'v2 样本不足';
   return s.ranked.length?s.backcast?'历史回算':'总榜 v1':'仅原榜记录';
 }
 function pointControl(v) {
@@ -101,18 +103,20 @@ function pointControl(v) {
     <button type="button" aria-label="后一天有记录的日期" data-tr-action="next"${point<dates.length-1?'':' disabled'}>›</button>
     </div><div class="tr-time">${group.length>1&&cfg.metric!=='fixed'?
       select('rev','当日快照',group.map((p,i)=>[String(i),labelTime(p.at)+(i===group.length-1?' · 日终':' · 第 '+(i+1)+' 次')]),String(group.indexOf(s))):
-      `<span>${labelTime(s.at)} · 日终</span>`}<b>${displayBasis(s)}</b></div>`;
+      `<span>${labelTime(s.at)} · 日终</span>`}<b>${displayBasis(s,cfg)}</b></div>`;
 }
 function detailRows(v) {
   const {cfg,choice,focus:s,lines,cohort}=v;
   const vals=v.values(s);
   return lines.map(({id,i,name})=>{
     const r=s.rows.get(id),fixed=cohort?.fixed.get(s)?.get(id),e=r?.values.get(cfg.metric);
+    const z=cfg.metric==='v2'&&s.v2.byId.get(id);
     const fallback=r?'本期缺少这项记录':'这次快照未收录';
     const meta=!finite(vals[i])?fallback:
       cfg.mode==='price'?`输入 ${format('price','input',r.input)} · 输出 ${format('price','output',r.output)}`+
           (r.tier===1?' · 阶梯起价':r.tier===-1?' · 旧版精度':''):
       cfg.metric==='fixed'?`得分 ${fixed.score.toFixed(1)} · ${fixed.n} 个对手`:
+      z?`标准分 ${format('score','v2',z.score)} · 第 ${z.tier} 档 · ${z.count} 项 · 名次范围 ${z.best}–${z.worst}`:
       cfg.metric==='index'?`得分 ${r.score.toFixed(1)} · ${r.n} 个对手 · 名次范围 ${r.best}–${r.worst}`:
       e?.extra?'附带的 AA 原分，未计入总榜':cfg.mode==='rank'?'原分 '+format('score',cfg.metric,e?.value,choice.unit):
         e?.rank?'原榜 #'+e.rank:'未提供原榜名次';
@@ -121,15 +125,16 @@ function detailRows(v) {
 }
 function datePanel(v) {
   const {cfg,focus:s,days,choice,cohort}=v;
-  const core=cfg.metric==='index'||cfg.mode==='compare';
+  const second=cfg.metric==='v2';
+  const core=second||cfg.metric==='index'||cfg.mode==='compare';
   const source=s.sources[cfg.metric];
-  const voters=ballots.filter(b=>s.voters.includes(b.key)).map(b=>b.label);
+  const voters=ballots.filter(b=>(second?s.v2.active:s.voters).includes(b.key)).map(b=>b.label);
   return `<div class="tr-snapshot">
     <div class="tr-spothead"><h2>当日快照</h2><small>北京时间</small></div>
     ${pointControl(v)}
     ${cfg.mode==='compare'?'':s!==days[v.point]?'<small>正在看日内记录，曲线仍按日终绘制。</small>':''}
     ${cfg.mode==='compare'?'':detailRows(v)}
-    ${core?`<div class="tr-source"><strong>${s.ranked.length} 个入榜 · ${voters.length} 个计分来源</strong><small>${esc(voters.join('、'))}</small></div>`:
+    ${core?`<div class="tr-source"><strong>${cfg.mode==='compare'?`v2 ${s.v2.size} 个 · v1 `:''}${second?s.v2.size:s.ranked.length} 个入榜 · ${voters.length} 个计分来源</strong><small>${esc(voters.join('、'))}</small></div>`:
       cohort?`<div class="tr-source">固定参榜型号和各自的可比评测，使用相同的总榜规则重算。${cohort.size} 个型号符合门槛。</div>`:
       cfg.mode==='price'?'<div class="tr-source">OpenRouter 基础报价。缓存、阶梯、地区和供应商可能影响实际账单。</div>':
       `<div class="tr-source">${esc(choice.name)}${source?.[0]?'<br>原榜日期 '+esc(source[0]):''}${source?.[1]?'<br>采集 '+esc(new Date(Date.parse(source[1])+28800000).toISOString().slice(0,16).replace('T',' ')):''}</div>`}
@@ -141,7 +146,7 @@ function gap(row) {
   const [a,b]=row.values;
   if(!finite(a)||!finite(b))return '—';
   const price=row.mode==='price',rank=row.mode==='rank';
-  const diff=+(a-b).toFixed(8);
+  const diff=+(a-b).toFixed(row.key==='v2'?3:8);
   if(!diff)return '持平';
   const unit=rank?' 名':row.unit==='%'?' 个百分点':price?'':row.unit==='Elo'?' Elo':' 分';
   const good=price||rank?diff<0:diff>0;
@@ -166,24 +171,25 @@ function comparison(v) {
 function changes(v) {
   const events=changeEvents(v);
   if(!events.length)return '';
-  return `<section class="tr-events"><h2>${v.cfg.mode==='compare'||v.cfg.metric==='index'?'总榜口径变化':'最近变化'}</h2>${events.slice(0,5).map(m=>
+  return `<section class="tr-events"><h2>${v.cfg.mode==='compare'||['index','v2'].includes(v.cfg.metric)?'总榜口径变化':'最近变化'}</h2>${events.slice(0,5).map(m=>
     `<button type="button" data-tr-date="${m.date}"><b>${short(m.date)}</b><span>${esc(m.info)}</span>${icon('right',14)}</button>`).join('')}</section>`;
 }
 function records(v) {
   const {cfg,days,lines,observations,choice}=v;
   const list=cfg.metric==='fixed'?days:observations;
-  return `<details class="tr-records panel"><summary>逐次记录与出处 <small>${list.length} 份 · ${esc(choice?.name||'总榜名次')}</small></summary>
+  return `<details class="tr-records panel"><summary>逐次记录与出处 <small>${list.length} 份 · ${esc(choice?.name||'总榜名次 v1')}</small></summary>
     <div class="tr-overflow"><table><thead><tr><th>日期 / 北京时间</th>${lines.map(l=>`<th>${esc(l.name)}</th>`).join('')}<th>总榜口径</th><th>原始快照</th></tr></thead>
     <tbody>${[...list].reverse().map(s=>{
       const values=cfg.mode==='compare'?lines.map(l=>format('rank','index',s.rows.get(l.id)?.rank)):v.values(s).map(n=>val(v,n));
       return `<tr><th scope="row"><button type="button" data-tr-date="${s.date}" data-tr-rev="${esc(s.sha||s.digest||'')}">${s.date} ${labelTime(s.at)}${v.groups.get(s.date).at(-1)===s?' · 日终':''}</button></th>
-        ${values.map(n=>`<td>${n}</td>`).join('')}<td>${displayBasis(s)}</td><td>${proof(s)}</td></tr>`;
+        ${values.map(n=>`<td>${n}</td>`).join('')}<td>${displayBasis(s,cfg)}</td><td>${proof(s)}</td></tr>`;
     }).join('')}</tbody></table></div></details>`;
 }
 function methodology() {
   return `<details class="tr-method panel"><summary>数据来源与计算方法</summary>
     <p>横轴为北京时间的快照日。每天最后一份有效记录用于画图。缺测、下榜和没有报价均留空，已有的零报价才显示 $0。同一天的多次更新可在当日快照中切换。</p>
     <p>2026 年 12 月 26 日总榜 v1 启用前的名次均为历史回算。按当时已有的分数和来源重算，旧版 BenchLM 仅按相同标识补足型号。评测样本或版本发生变化时，名次和分数可能随之波动。</p>
+    <p><a href="#airank/v2/method">v2 标准分</a>以每次快照原有的 v1 入榜型号为参照，用当时的原始成绩重新计算。每期至少四项且包含两项综合来源。回算名次不表示当时已发布该榜。不同日期的零点会变化。</p>
     <p>固定对手模式只看所选型号均上榜的日终记录，至少两天。只纳入这些日子里一直上榜的型号，每个型号只保留自己一直有成绩的计分来源，重新执行<a href="#airank/method">总榜规则</a>。原榜各项按各自量纲展示，分数变化不能直接解释为模型本身的能力增减。</p>
     <p>只按完整路由或无歧义的厂商与完整名称识别。版本组合供快速选择，可更换任意两项，或在 B 菜单选择「只看模型 A」。报价来自 OpenRouter，旧版保留两位小数，缺失价格不估算。输入、输出分别按百万 Token 标价，组合用量估算不含缓存和阶梯加价。</p>
     <p>Data from BenchLM.ai · CC BY-NC 4.0　/　Vals AI · CC BY 4.0　${external('https://github.com/wuge1481/infodiff/blob/main/docs/MODELS.md','完整方法与限制 ↗')}</p></details>`;
@@ -383,7 +389,7 @@ function initTrends({main,state,render,show,notify}) {
         main.querySelector('.tr-stage').scrollIntoView({block:'start'});return;
       }
     }
-    if(mode&&mode!==v.cfg.mode)set({mode,metric:'',b:mode==='compare'&&v.cfg.b==='solo'?'':v.cfg.b},`[data-tr-mode="${mode}"]`);
+    if(mode&&mode!==v.cfg.mode)set({mode,metric:['rank','score'].includes(mode)&&v.cfg.metric==='v2'?'v2':'',b:mode==='compare'&&v.cfg.b==='solo'?'':v.cfg.b},`[data-tr-mode="${mode}"]`);
     if(range&&range!==v.cfg.range) {
       if(range==='custom')set({range,from:v.window.start,to:v.window.end},'.tr-custom input');
       else set({range,from:'',to:'',on:'',rev:''},`[data-tr-range="${range}"]`,true);

@@ -11,7 +11,7 @@ globalThis.setTimeout = (fn, ms, ...args) => timer(fn, ms < 10000 ? 0 : ms, ...a
 
 const models = [];
 globalThis.fetch = async (url, options = {}) => {
-  if (process.env.DRILL === 'rules' && String(url)==='https://openai.com/news/rss.xml') {
+  if (['rules','success'].includes(process.env.DRILL) && String(url)==='https://openai.com/news/rss.xml') {
     return new Response('<rss><channel><item><title>开源软件可持续性研讨会发布日程</title><link>https://offline.invalid/item</link><description>新日程</description></item></channel></rss>');
   }
   if (process.env.DRILL === 'no-key' && String(url) === 'https://openrouter.ai/api/v1/models') {
@@ -24,7 +24,7 @@ globalThis.fetch = async (url, options = {}) => {
   models.push(String(url));
   if (process.env.DRILL !== 'success') return new Response(null, {status:503});
   if (options.headers?.Authorization !== 'Bearer offline-test') return new Response(null, {status:401});
-  const content = JSON.stringify({summary:'离线演练',items:[{topic:'模拟解读',sources:['H1']}]});
+  const content = JSON.stringify({summary:'离线演练',items:[{topic:'模拟解读',sources:['N1']}]});
   return Response.json({choices:[{message:{content}}]});
 };
 process.on('exit', () => writeFileSync('model-calls.json', JSON.stringify(models)));

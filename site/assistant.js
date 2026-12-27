@@ -1,5 +1,5 @@
-import { seal, unseal, presets, validBase, directService, legacyServices } from './vault.js?v=35';
-import { esc, prefs, matches, safeUrl, external } from './ui.js?v=35';
+import { seal, unseal, presets, validBase, directService, legacyServices } from './vault.js?v=36';
+import { esc, prefs, matches, safeUrl, external } from './ui.js?v=36';
 
 function localAnswer(q, data) {
   if (/天气|气温|下雨/.test(q)) {
@@ -141,7 +141,13 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
   const hasLegacy=()=>!!stored('dskey') || !!stored('connection').trimStart().startsWith('{');
   const legacy=()=>legacyServices(stored('connection'),stored('dskey'));
   const vaultName='vault-v1';
-  const warn=()=>{ $('#keyWarning').hidden=embedded || !hasLegacy(); };
+  const warn=()=>{
+    const review=!embedded&&hasLegacy(),gear=$('#settingsBtn');
+    $('#legacy').hidden=!review;
+    gear.toggleAttribute('data-review',review);
+    gear.title=review?'刷新与问答设置，有旧记录待处理':'刷新与问答设置';
+    gear.setAttribute('aria-label',gear.title);
+  };
   warn();
   // 已解锁的密钥不回填 DOM，复用须同时匹配服务和完整地址。
   let draft=null, revision=0;
@@ -198,7 +204,6 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
     warn();
     $('#locked').hidden=embedded || !stored(vaultName);
     $('#unlock').disabled=!secure;
-    $('#legacy').hidden=$('#keyWarning').hidden;
     $('#legacyChoices').replaceChildren();
     if (!$('#legacy').hidden) for (const [i,service] of legacy().entries()) {
       const b=document.createElement('button');
@@ -219,7 +224,7 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
     settings.showModal();
     settings.scrollTop=0;
   }
-  $('#settingsBtn').onclick=$('#qaKeyBtn').onclick=$('#reviewKeys').onclick=showSettings;
+  $('#settingsBtn').onclick=$('#qaKeyBtn').onclick=showSettings;
   settings.onclose=()=>{clearFields();$('#legacyChoices').replaceChildren();};
   for (const [id,secret] of [['endpoint','key'],['worker','token']]) {
     $('#'+id).oninput=()=>{

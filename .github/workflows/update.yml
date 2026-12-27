@@ -49,6 +49,7 @@ jobs:
           AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
           AI_CALL_LIMIT: ${{ vars.AI_CALL_LIMIT }}
           AI_MODEL: ${{ secrets.AI_MODEL }}
+          AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
           PUBLISH_STEAM_LIBRARY: ${{ vars.PUBLISH_STEAM_LIBRARY }}
           STEAM_ID: ${{ secrets.STEAM_ID }}
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}

@@ -1,18 +1,19 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v35';
+const CACHE = 'infodiff-reader-v36';
 const scope = self.registration.scope;
-const shell = ['./plan.html?v=35','./plan.css?v=35','./plan.js?v=35','./plan-guide.js?v=35','./plan-store.js?v=35',
-  './work-core.js?v=35','./work-data.js?v=35','./income-data.js?v=35','./work-paths.js?v=35','./work-board.js?v=35','./work.css?v=35',
-  './updates.js?v=35','./series-updates.js?v=35','./history-panel.css?v=35','./history-panel.js?v=35','./history-archive.js?v=35',
-  './track-record.js?v=35','./trend-data.js?v=35','./trend-chart.js?v=35','./model-trends.js?v=35','./model-trends.css?v=35',
-  './index-board.css?v=35','./index-board.js?v=35','./consensus.js?v=35','./paper-library.js?v=35',
-  './reader.css?v=35','./reader.js?v=35','./reader-store.js?v=35','./signals.js?v=35','./land.svg?v=35','./community.js?v=35',
-  './model-lab.css?v=35','./model-lab.js?v=35','./model-metrics.js?v=35','./model-cards.js?v=35','./scenes.js?v=35',
-  './', './index.html', './styles.css?v=35', './app.js?v=35', './learn.js?v=35', './learn.css?v=35',
-  './anime.css?v=35', './perks.css?v=35', './directory.css?v=35', './directory.js?v=35',
-  './manifest.webmanifest?v=35', './icons/icon-192.png?v=35', './icons/icon-512.png?v=35',
-  './studio.css?v=35', './daylight.js?v=35', './appearance.js?v=35', './artwork.js?v=35', './cosmos.js?v=35',
-  './atlas.css?v=35', './atlas.js?v=35', './catalog.js?v=35', './ui.js?v=35', './brief.js?v=35', './data.js?v=35', './discover.js?v=35', './feeds.js?v=35', './nature.js?v=35', './assistant.js?v=35', './vault.js?v=35', './landscape.js?v=35', './steam.js?v=35', './perks.js?v=35', './anime.js?v=35'];
+const shell = ['./plan.html?v=36','./plan.css?v=36','./plan.js?v=36','./plan-guide.js?v=36','./plan-store.js?v=36',
+  './pay-history.js?v=36','./pay-series.js?v=36','./work-history.js?v=36','./consensus-v2.js?v=36',
+  './work-core.js?v=36','./work-data.js?v=36','./income-data.js?v=36','./work-paths.js?v=36','./work-board.js?v=36','./work.css?v=36',
+  './updates.js?v=36','./series-updates.js?v=36','./history-panel.css?v=36','./history-panel.js?v=36','./history-archive.js?v=36',
+  './track-record.js?v=36','./trend-data.js?v=36','./trend-chart.js?v=36','./model-trends.js?v=36','./model-trends.css?v=36',
+  './index-board.css?v=36','./index-board.js?v=36','./consensus.js?v=36','./paper-library.js?v=36',
+  './reader.css?v=36','./reader.js?v=36','./reader-store.js?v=36','./signals.js?v=36','./land.svg?v=36','./community.js?v=36',
+  './model-lab.css?v=36','./model-lab.js?v=36','./model-metrics.js?v=36','./model-cards.js?v=36','./scenes.js?v=36',
+  './', './index.html', './styles.css?v=36', './app.js?v=36', './learn.js?v=36', './learn.css?v=36',
+  './anime.css?v=36', './perks.css?v=36', './directory.css?v=36', './directory.js?v=36',
+  './manifest.webmanifest?v=36', './icons/icon-192.png?v=36', './icons/icon-512.png?v=36',
+  './studio.css?v=36', './daylight.js?v=36', './appearance.js?v=36', './artwork.js?v=36', './cosmos.js?v=36',
+  './atlas.css?v=36', './atlas.js?v=36', './catalog.js?v=36', './ui.js?v=36', './brief.js?v=36', './data.js?v=36', './discover.js?v=36', './feeds.js?v=36', './nature.js?v=36', './assistant.js?v=36', './vault.js?v=36', './landscape.js?v=36', './steam.js?v=36', './perks.js?v=36', './anime.js?v=36'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。
