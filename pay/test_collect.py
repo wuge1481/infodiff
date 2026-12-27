@@ -60,6 +60,34 @@ def run(old,files,days=0,site=SITE,force=False):
 
 
 class Updates(unittest.TestCase):
+    def test_occupation_table_does_not_include_position_grades(self):
+        # The occupational middle groups have discontinuous codes in recent editions.
+        # The next table uses the very same percentile headings for management grades.
+        config = next(s for s in load(Path(__file__).with_name('sources.json')) if s['id']=='gs')
+        config['tables'][0]['minimum'] = 2
+        config['lists'] = [FEED]
+        header = '<tr><th>10%</th><th>25%</th><th>50%</th><th>75%</th><th>90%</th></tr>'
+        body = f"""<h1>甘肃省2025年企业薪酬调查信息</h1>
+        <p>发布时间： 2026-01-08</p><p>1-1 甘肃省分职业中类企业从业人员工资价位（2025 年）</p>
+        <table><tr><td>单位：万元 /年</td></tr>
+        <tr><td>序号</td><td>职业名称</td><td>分位值</td></tr>{header}
+        <tr><td>202</td><td>工程技术人员</td><td>3.8</td><td>4</td><td>6.23</td><td>9</td><td>10.11</td></tr>
+        <tr><td>208</td><td>教学人员✱</td><td>3</td><td>6</td><td>7.15</td><td>8</td><td>12</td><td></td></tr>
+        </table><table><tr><td>1-2 甘肃省分岗位等级企业从业人员工资价位（2025 年）</td></tr>
+        <tr><td>单位：万元/年</td></tr><tr><td>岗位等级</td><td>分位值</td></tr>{header}
+        <tr><td>高级职称</td><td>8</td><td>9</td><td>10</td><td>12</td><td>14</td></tr></table>"""
+        first, _ = run(EMPTY, {FEED:notice()}, site=config)
+        filled, _ = run(first, {FEED:OTHER, LINK:body}, 1, site=config)
+        self.assertEqual(len(filled['tables']), 1)
+        item = filled['tables'][0]
+        self.assertEqual((item['key'], item['year'], item['published']), ('gs', 2025, '2026-01-08'))
+        self.assertEqual(item['rows'], [
+            ['工程技术人员', 38000, 40000, 62300, 90000, 101100, '202', 0],
+            ['教学人员', 30000, 60000, 71500, 80000, 120000, '208', 0],
+        ])
+        self.assertFalse(filled['sources'][0]['pending'])
+        self.assertEqual(first['tables'], [])
+
     def test_disappeared_article_is_retried_even_if_list_fails(self):
         failed,_ = run(EMPTY,{FEED:notice()})
         s = failed['sources'][0]

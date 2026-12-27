@@ -324,6 +324,42 @@ test('天津早期、全体与新毕业人员分榜，按实际工资年对齐�
   }finally{installReports(raw);}
 });
 
+test('甘肃六期保留原编号和职业分类变化，跨年只用完整同名职业排名',()=>{
+  const sample=copy();
+  sample.tables=sample.tables.filter(t=>t.key!=='gs'||t.year>=2020&&t.year<=2025);
+  installReports(sample);
+  try{
+    const tables=sample.tables.filter(t=>t.key==='gs');
+    assert.equal(tables.length,6);
+    assert.deepEqual(tables.map(t=>t.rows.length),[39,41,50,47,46,55]);
+    assert.ok(tables.every(t=>t.hashBasis==='rows'&&t.reviewed&&t.level==='中类'&&
+      t.source==='gs'&&t.published.startsWith(String(t.year+1))&&t.url.startsWith('https://rst.gansu.gov.cn/')));
+    assert.ok(inventory().covered>=28);
+    assert.ok(catalog.bySource.get('gs').references.some(r=>r.note.includes('2015 版')&&r.note.includes('2022 版')));
+    const view=payView(get('gs/697977670'));
+    assert.equal(view.lines[0].name,'工程技术人员');
+    assert.equal(view.common,24);
+    assert.deepEqual(view.lines[0].points.map(p=>[p.year,p.value,p.rank,p.seq]),[
+      [2020,64800,5,'1'],[2021,68200,6,'1'],[2022,69400,6,'1'],
+      [2023,93700,4,'1'],[2024,79600,6,'1'],[2025,79500,6,'202']
+    ]);
+    assert.deepEqual(view.lines[0].points.map(p=>p.source.url),tables.map(t=>t.url));
+    const list=dataset('gs').list;
+    assert.equal(list.length,67);
+    const byName=name=>payView(get('gs/'+list.find(r=>r.name===name).id)).lines[0];
+    for(const [name,years] of [['办事人员',[2020,2021]],['行政办事及辅助人员',[2022,2023,2024,2025]],
+        ['采矿人员',[2023,2025]]]){
+      const points=byName(name).points;
+      assert.deepEqual(points.filter(p=>p.value!=null).map(p=>p.year),years);
+      assert.ok(points.every(p=>p.rank==null));
+    }
+    const mine=byName('采矿人员').last;
+    assert.deepEqual(mine.values,[53800,86900,125700,166700,238800]);
+    assert.equal(mine.change,null);
+    assert.ok(csv(view).includes('编号 202'));
+  }finally{installReports(raw);}
+});
+
 test('本机存在 Python 3.10+ 时一起离线检查工资抓取、异常恢复和回填',t=>{
   const bin=process.platform==='win32'?'python':'python3';
   const opts={cwd:root,encoding:'utf8',windowsHide:true,timeout:60000};

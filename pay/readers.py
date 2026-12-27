@@ -173,7 +173,7 @@ def annual(values, factor):
 
 
 def role(value):
-    s = compact(value).strip('*★※')
+    s = compact(value).strip('*★※✱')
     s = re.sub(r'(?<=[\u3400-\u9fff])(?:S/L|L/S|[SL]{1,2})$','',s)
     if not 2<=len(s)<=84 or not re.search(r'[\u3400-\u9fff]',s) or re.search(r'[<>{}\x00-\x1f]|https?:|^[-=+@]',s):
         raise Review('label')
