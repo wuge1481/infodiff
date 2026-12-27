@@ -277,7 +277,10 @@ def main():
     if not needed:
         print('Regional salary archive is up to date')
         return
-    result = collect(configs,baseline,Fetcher(),today,args.force)
+    fetch = Fetcher()
+    result = collect(configs,baseline,fetch,today,args.force)
+    if fetch.diagnostics:
+        print('HTTPS transport:',json.dumps(fetch.diagnostics,sort_keys=True))
     for item in result['sources']:
         if item['checked']==today.isoformat():
             print(item['id'],item['state'],','.join(item['errors']),len(item['pending']))

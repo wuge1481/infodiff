@@ -380,6 +380,13 @@ def choose_pdf(pages, config, body='', fixed=None):
             if re.search('(?:序号|分位值|10%|单位:|^注:)',compact(line)):
                 continue
             parts = line.split()
+            if config.get('groupedYuan') and len(parts)>=6:
+                for at in range(-5,0):
+                    token = parts[at]
+                    if re.fullmatch(r'[0-9,.]+',token) and ',' in token:
+                        if factor!=1 or not re.fullmatch(r'[1-9][0-9]{0,2}(?:,[0-9]{3})+(?:\.[0-9]+)?',token):
+                            raise Review('values')
+                        parts[at] = token.replace(',','')
             if len(parts)<6 or not all(re.fullmatch(r'\d+(?:\.\d+)?',v) for v in parts[-5:]):
                 if sum(bool(re.fullmatch(r'\d+(?:\.\d+)?',v)) for v in parts)>=4:
                     raise Review('values')

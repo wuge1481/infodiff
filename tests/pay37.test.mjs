@@ -237,6 +237,41 @@ test('全国行业历史继承年鉴，旧六期逐项对齐，自动接上新�
   }finally{installReports(raw);}
 });
 
+test('新增目录保留本地口径，长图的同名冲突剔除，千位分隔符不改变金额',()=>{
+  assert.ok(raw.sources.length>=66&&raw.tables.length>=128);
+  assert.ok(raw.tables.reduce((n,t)=>n+t.rows.length,0)>=11691);
+  for(const src of registry)assert.deepEqual(catalog.bySource.get(src.id).references,src.references);
+  const archive=(key,year)=>raw.tables.find(t=>t.key===key&&t.year===year);
+  const nt=archive('nantong',2025);
+  assert.equal(nt.published,'2026-12-09');
+  assert.deepEqual(nt.rows[0].slice(0,6),['科学研究人员',70020,84729,100107,121833,161250]);
+  assert.equal(archive('yanchengDetail',2023).level,'细类同名摘录');
+  assert.equal(archive('yancheng',2024).level,'中类');
+  assert.ok(catalog.bySource.get('zhongwei').references.some(r=>r.separate&&r.note.includes('金额单位')));
+  assert.deepEqual([2022,2023,2024].map(y=>archive('huangshi',y).rows.length),[48,41,44]);
+  const detail=archive('hnDetail',2021);
+  assert.ok(detail.reviewed&&detail.rows.length===92&&detail.rows.every(r=>+r[6]<193));
+  assert.ok(catalog.bySource.get('hn').references.some(r=>r.note.includes('193')&&r.note.includes('220')));
+});
+
+test('固定湖南五个工资年和 38 个共同职业，区分工资不变与相对名次变化',()=>{
+  // Freeze the comparison window even when later editions enter the real archive.
+  const sample=copy();
+  sample.tables=sample.tables.filter(t=>t.key!=='hn'||t.year>=2020&&t.year<=2024);
+  installReports(sample);
+  try{
+    const cfg=get('hn/697977670');
+    const view=payView(cfg),line=view.lines[0];
+    assert.equal(line.name,'工程技术人员');
+    assert.equal(view.common,38);
+    assert.deepEqual(line.points.map(p=>[p.year,p.value,p.rank]),[
+      [2020,52900,8],[2021,57300,5],[2022,57000,4],[2023,60000,3],[2024,60000,5]
+    ]);
+    assert.equal(line.last.change,0);
+    assert.equal(payView(cfg,'科学研究人员').lines[0].last.rank,5);
+  }finally{installReports(raw);}
+});
+
 test('本机存在 Python 3.10+ 时一起离线检查工资抓取、异常恢复和回填',t=>{
   const bin=process.platform==='win32'?'python':'python3';
   const opts={cwd:root,encoding:'utf8',windowsHide:true,timeout:60000};

@@ -1,9 +1,9 @@
 """Small HTTPS reader for explicitly configured government publication channels."""
 from __future__ import annotations
 
+from collections import Counter
 import json
 import re
-import socket
 import threading
 import time
 from urllib.error import HTTPError, URLError
@@ -11,6 +11,9 @@ from urllib.parse import quote, unquote, urljoin, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Request
 
 from readers import Page, Review, compact
+from retry import failure, retry_https
+
+AGENT = 'Mozilla/5.0 (compatible; Infodiff/37; +https://github.com/wuge1481/infodiff)'
 
 
 def origins(config):
@@ -56,6 +59,11 @@ class Fetcher:
         self.locks = {}
         self.cache = {}
         self.last = {}
+        self.diagnostics = Counter()
+
+    def record(self, key):
+        with self.mutex:
+            self.diagnostics[key] += 1
 
     def get(self, url, hosts, limit=4_500_000):
         url = address('',url,hosts)
@@ -76,8 +84,7 @@ class Fetcher:
                 raise Review('timeout')
             self.last[host] = time.monotonic()
             reader = build_opener(ProxyHandler({}),LocalRedirect(hosts))
-            req = Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; Infodiff/37; +https://github.com/wuge1481/infodiff)',
-                                       'Accept-Encoding':'identity'})
+            req = Request(url,headers={'User-Agent':AGENT,'Accept-Encoding':'identity'})
             try:
                 with reader.open(req,timeout=16) as resp:
                     final = address('',resp.url,hosts)
@@ -91,18 +98,39 @@ class Fetcher:
                         if not part:
                             break
                         data.extend(part)
+                    length = resp.headers.get('Content-Length')
+                    if length and length.strip()!=str(len(data)):
+                        raise Review('network')
                     if not data or len(data)>limit:
                         raise Review('size')
                     data = bytes(data)
-                    if limit<=4_500_000 and len(data)<600000 and len(self.cache)<60:
-                        self.cache[url,limit] = final,data
-                    return data
             except HTTPError as exc:
+                self.record('http_'+str(exc.code))
                 raise Review('access' if exc.code in (401,403,429) else 'http') from exc
-            except (TimeoutError,socket.timeout) as exc:
-                raise Review('timeout') from exc
             except (URLError,OSError) as exc:
-                raise Review('network') from exc
+                kind = failure(exc)
+                self.record(kind)
+                # Leave any rejected HTTP response or bad certificate alone. Only give
+                # an interrupted transport one more chance, on the same approved URL.
+                if kind=='certificate' or not public_file(url):
+                    raise Review('timeout' if kind=='timeout' else 'network') from exc
+                delay = self.last[host]+0.8-time.monotonic()
+                if delay>0:
+                    time.sleep(delay)
+                self.last[host] = time.monotonic()
+                remaining = min(14,int(self.until-self.last[host]))
+                if remaining<2:
+                    raise Review('timeout') from exc
+                try:
+                    data = retry_https(url,limit,remaining,AGENT)
+                except Review as issue:
+                    self.record('retry_'+str(issue))
+                    raise
+                final = url
+                self.record('retry_ok')
+            if limit<=4_500_000 and len(data)<600000 and len(self.cache)<60:
+                self.cache[url,limit] = final,data
+            return data
 
 
 def https_link(raw):
