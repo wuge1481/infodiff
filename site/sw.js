@@ -1,28 +1,35 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v34';
+const CACHE = 'infodiff-reader-v35';
 const scope = self.registration.scope;
-const shell = ['./updates.js?v=34','./series-updates.js?v=34','./history-panel.css?v=34','./history-panel.js?v=34','./history-archive.js?v=34',
-  './track-record.js?v=34','./trend-data.js?v=34','./trend-chart.js?v=34','./model-trends.js?v=34','./model-trends.css?v=34',
-  './index-board.css?v=34','./index-board.js?v=34','./consensus.js?v=34','./paper-library.js?v=34',
-  './reader.css?v=34','./reader.js?v=34','./reader-store.js?v=34','./signals.js?v=34','./land.svg?v=34','./community.js?v=34',
-  './model-lab.css?v=34','./model-lab.js?v=34','./model-metrics.js?v=34','./model-cards.js?v=34','./scenes.js?v=34',
-  './', './index.html', './styles.css?v=34', './app.js?v=34', './learn.js?v=34', './learn.css?v=34',
-  './anime.css?v=34', './perks.css?v=34', './directory.css?v=34', './directory.js?v=34',
-  './manifest.webmanifest?v=34', './icons/icon-192.png?v=34', './icons/icon-512.png?v=34',
-  './studio.css?v=34', './daylight.js?v=34', './appearance.js?v=34', './artwork.js?v=34', './cosmos.js?v=34',
-  './atlas.css?v=34', './atlas.js?v=34', './catalog.js?v=34', './ui.js?v=34', './brief.js?v=34', './data.js?v=34', './discover.js?v=34', './feeds.js?v=34', './nature.js?v=34', './assistant.js?v=34', './vault.js?v=34', './landscape.js?v=34', './steam.js?v=34', './perks.js?v=34', './anime.js?v=34'];
+const shell = ['./plan.html?v=35','./plan.css?v=35','./plan.js?v=35','./plan-guide.js?v=35','./plan-store.js?v=35',
+  './work-core.js?v=35','./work-data.js?v=35','./income-data.js?v=35','./work-paths.js?v=35','./work-board.js?v=35','./work.css?v=35',
+  './updates.js?v=35','./series-updates.js?v=35','./history-panel.css?v=35','./history-panel.js?v=35','./history-archive.js?v=35',
+  './track-record.js?v=35','./trend-data.js?v=35','./trend-chart.js?v=35','./model-trends.js?v=35','./model-trends.css?v=35',
+  './index-board.css?v=35','./index-board.js?v=35','./consensus.js?v=35','./paper-library.js?v=35',
+  './reader.css?v=35','./reader.js?v=35','./reader-store.js?v=35','./signals.js?v=35','./land.svg?v=35','./community.js?v=35',
+  './model-lab.css?v=35','./model-lab.js?v=35','./model-metrics.js?v=35','./model-cards.js?v=35','./scenes.js?v=35',
+  './', './index.html', './styles.css?v=35', './app.js?v=35', './learn.js?v=35', './learn.css?v=35',
+  './anime.css?v=35', './perks.css?v=35', './directory.css?v=35', './directory.js?v=35',
+  './manifest.webmanifest?v=35', './icons/icon-192.png?v=35', './icons/icon-512.png?v=35',
+  './studio.css?v=35', './daylight.js?v=35', './appearance.js?v=35', './artwork.js?v=35', './cosmos.js?v=35',
+  './atlas.css?v=35', './atlas.js?v=35', './catalog.js?v=35', './ui.js?v=35', './brief.js?v=35', './data.js?v=35', './discover.js?v=35', './feeds.js?v=35', './nature.js?v=35', './assistant.js?v=35', './vault.js?v=35', './landscape.js?v=35', './steam.js?v=35', './perks.js?v=35', './anime.js?v=35'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。
 async function installShell() {
+  legacy=await legacyWindow().catch(()=>undefined);
   const request=path=>new Request(new URL(path,scope),{cache:'reload',redirect:'error'});
-  const assets=shell.filter(path=>path!=='./' && path!=='./index.html');
+  const assets=shell.filter(path=>path!=='./' && path!=='./index.html' && path!==planEntry);
   const entry=assets.find(path=>path.startsWith('./app.js?v='));
   for (const path of ['./index.html','./']) {
     const page=await fetch(request(path)).catch(()=>null);
     if (!page?.ok || !(await page.clone().text()).includes('src="'+entry+'"')) continue;
+    const plan=await fetch(request(planEntry));
+    if(!plan.ok||!(await plan.clone().text()).includes('src="./plan.js?v='+installed+'"'))
+      throw new Error('私人页版本尚未同步，稍后重试');
     const cache=await caches.open(CACHE);
     await cache.addAll(assets.map(request));
+    await cache.put(request(planEntry),plan);
     await cache.put(request('./index.html'),page.clone());
     await cache.put(request('./'),page);
     return self.skipWaiting();
@@ -35,8 +42,47 @@ self.addEventListener('install', event=>{
 });
 const pageNumber=html=>Number(html.match(/src="\.\/app\.js\?v=(\d+)"/)?.[1]);
 const installed=Number(CACHE.match(/v(\d+)$/)[1]);
+const planEntry=shell.find(path=>path.startsWith('./plan.html?v='));
 const volume=path=>/^series\/[a-z0-9-]+-[a-f0-9]{12}\.json\.gz$/.test(path);
 const dataFile=path=>path==='series/catalog.json'||volume(path)||/^(?:data|history)\/(?:\d{4}-\d\d-\d\d\/)?[\w-]+\.json$/.test(path);
+
+// v33 及更早的入口只读缓存，且没有 controllerchange 监听。
+// 只接管同一作用域内、安装前后都处于前台的单个阅读窗口。新版页面自行等待读写空闲。
+function landing(client) {
+  if(!client||client.visibilityState!=='visible'||client.frameType==='nested'||
+      typeof client.navigate!=='function')return false;
+  const url=new URL(client.url);
+  if(url.searchParams.has('_edition'))return false;
+  if(!['','index.html'].some(path=>new URL(path,scope).href===url.origin+url.pathname))return false;
+  return /^(?:#(?:digest|news|hot|daily|weekly|monthly|threads|airank|benchmarks|models|trends|github|plugins|papers|steam|anime|perks|pulse|changes|outside|timeline|globe|annals|status|community|careers|income)(?:\/.*)?)?$/.test(url.hash);
+}
+async function legacyWindow() {
+  if(!self.registration.active||!self.clients?.matchAll)return;
+  const versions=(await caches.keys()).filter(k=>/^infodiff-(?:reader-)?v\d+$/.test(k));
+  if(!versions.length||versions.some(k=>Number(k.split('v').pop())>=34))return;
+  const cache=await caches.open(versions.at(-1));
+  const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+  const visible=windows.filter(c=>c.url.startsWith(scope)&&c.visibilityState==='visible');
+  if(visible.length!==1||!landing(visible[0]))return;
+  const {id,url}=visible[0];
+  // Query variants not in this cache were already served live by the old worker.
+  const address=new URL(url);
+  address.hash='';
+  const doc=await cache.match(address);
+  if(doc?.ok&&pageNumber(await doc.text())<34)return {id,url,time:Date.now()};
+}
+let legacy;
+async function resumeLegacy() {
+  if(!legacy)return;
+  const candidate=legacy;
+  legacy=null;
+  const client=await self.clients.get(candidate.id);
+  if(!landing(client)||candidate.url!==client.url||Date.now()-candidate.time>15000)return;
+  const target=new URL(client.url);
+  target.searchParams.set('_edition',installed);
+  // The navigation's fetch may itself wait for activation. Never await it here.
+  client.navigate(target.href).catch(()=>{});
+}
 
 async function keepReadFiles(oldName) {
   const old=await caches.open(oldName),next=await caches.open(CACHE);
@@ -55,6 +101,7 @@ self.addEventListener('activate', event=>{
       await caches.delete(key);
     }
     await self.clients.claim();
+    await resumeLegacy().catch(()=>{});
   })());
 });
 
@@ -98,12 +145,14 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET'||!request.url.startsWith(scope))return;
   const relative=request.url.slice(scope.length).split('#',1)[0];
   const [path,query='']=relative.split('?');
+  const plan=request.mode==='navigate'&&path==='plan.html';
   const home=request.mode==='navigate'&&(!path||path==='index.html');
   // Freshness probes always reach the network. Only bounded version keys update the offline copy.
   const data=dataFile(path)&&(!query||/^rev=[0-9a-f]{24}$/.test(query));
-  if(!home&&!data&&!shell.includes('./'+relative))return;
+  if(!home&&!plan&&!data&&!shell.includes('./'+relative))return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
+    if(plan)return await cache.match(new URL(planEntry,scope))||fetch(new URL(planEntry,scope),{redirect:'error'});
     if(home)return entry(cache,request);
     if(data)return content(cache,request,path);
     return await cache.match(request)||fetch(request);

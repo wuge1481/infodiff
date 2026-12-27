@@ -6,9 +6,12 @@ import {natureFeed} from './news-channels.mjs';
 // ============================================================
 
 // ---- 天气城市 ----
+// Public reference stations, independent of any reader's device or profile.
 export const CITIES = [
-  { name: "珠海", lat: 22.2707, lon: 113.5767 },
-  { name: "澳门", lat: 22.1987, lon: 113.5439 },
+  { name: "北京", lat: 39.9042, lon: 116.4074 },
+  { name: "上海", lat: 31.2304, lon: 121.4737 },
+  { name: "广州", lat: 23.1291, lon: 113.2644 },
+  { name: "深圳", lat: 22.5431, lon: 114.0579 },
 ];
 
 // ---- 天气代码 → 中文 + emoji (WMO / Open-Meteo) ----

@@ -1,5 +1,5 @@
-import { seal, unseal, presets, validBase, directService, legacyServices } from './vault.js?v=34';
-import { esc, prefs, matches, safeUrl, external } from './ui.js?v=34';
+import { seal, unseal, presets, validBase, directService, legacyServices } from './vault.js?v=35';
+import { esc, prefs, matches, safeUrl, external } from './ui.js?v=35';
 
 function localAnswer(q, data) {
   if (/天气|气温|下雨/.test(q)) {
@@ -349,7 +349,7 @@ function initAssistant({$,loadData,configureRefresh,notify}) {
   document.addEventListener('keydown',e=>{
     if (e.key==='Escape' && !panel.hidden && !document.querySelector('dialog[open]')) toggle(false);
   });
-  const quicks = ['今天最值得关注的是什么？','科技有什么新进展？','财经和宏观动态','国际上有什么大事？','民生政策变化','珠海和澳门天气'];
+  const quicks = ['今天最值得关注的是什么？','科技有什么新进展？','财经和宏观动态','国际上有什么大事？','民生政策变化','看看各地天气'];
   function message(cls,text) {
     const el = document.createElement('div');
     el.className=cls; el.textContent=text; messages.append(el);

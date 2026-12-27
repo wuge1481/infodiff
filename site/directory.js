@@ -1,4 +1,4 @@
-import {esc, icon, matches, prefs} from './ui.js?v=34';
+import {esc, icon, matches, prefs} from './ui.js?v=35';
 
 // 与路由共用栏目名，子栏目也能从这里直达。帮助词只参与本机检索。
 const aliases={
@@ -6,6 +6,7 @@ const aliases={
   daily:'每日榜单 总榜', weekly:'每周', monthly:'每月', threads:'事件追踪',
   globe:'地图 国家', annals:'历史上的今天', changes:'最近变化', timeline:'时间线',
   airank:'AI 模型榜单 排行',trends:'AI 版本对比 走势 排名 历史 能力 价格 变化 趋势 历年原榜 半年 全年 Arena SWE-bench',benchmarks:'各平台评测 原榜',papers:'期刊 论文 DOI 自然 学科', models:'AI 对比 价格', perks:'优惠 免费 额度 学生 API',
+  careers:'薪酬 工资 职业榜 就业 晋升 稳定 福利 公务员 职位',income:'赚钱榜 收入 在校生 兼职 副业 实习 勤工 私人计划',
   learn:'学习 知识 问答 小测 课程', anime:'动画 动漫 番剧 番组 放送 追番',
   github:'开源 发现', steam:'Steam 游戏 特惠', weather:'城市 气温',
   desk:'我的', library:'收藏 笔记 阅读', follow:'关键词', subscriptions:'RSS 订阅',
@@ -49,6 +50,7 @@ export function initDirectory({sections,boards,research,personal,tools,modelView
     ['今日与榜单','calendar',{digest:'今日解读',news:'分类新闻',papers:'Nature 论文',hot:'全网热搜',...boards}],
     ['探索信息差','globe',research],
     ['AI 与学习','sparkle',{...modelViews,perks:'AI 福利',learn:'计算机通识'}],
+    ['职业与收入','list',{careers:'职业榜',income:'赚钱榜'}],
     ['发现','grid',{anime:'新番时间线',github:tools.github,plugins:tools.plugins,weather:tools.weather,steam:tools.steam}],
     ['我的','bookmark',personal],
   ];

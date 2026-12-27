@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>私人计划 · 每日信息差</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./plan.css?v=35">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./#careers"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#105c51"/><path d="M9 11l11-5M9 17l15-7M9 23l11-5" stroke="#d8ff96" stroke-width="4"/></svg>每日信息差</a>
+    <nav><a href="./#careers">职业榜</a><a href="./#income">赚钱榜</a><button id="lock" type="button" hidden>立即锁定</button></nav>
+  </header>
+  <main>
+    <div class="intro"><div class="kicker"><i></i>本机私密空间</div><h1>我的私人计划</h1>
+      <p>仅在这个浏览器中使用。公开榜单不会读取这里的内容。</p></div>
+    <p id="status" role="status" aria-live="polite">正在准备本地加密…</p>
+    <section id="gate" hidden>
+      <form id="entry" autocomplete="off" novalidate>
+        <h2 id="entryTitle">创建私人计划</h2>
+        <p id="tip"></p>
+        <label for="phrase">独立口令</label>
+        <input type="password" id="phrase" maxlength="256" autocomplete="off" spellcheck="false" placeholder="至少 12 个字符，建议使用长随机口令">
+        <div id="repeatBox"><label for="repeat">再输入一次</label>
+          <input type="password" id="repeat" maxlength="256" autocomplete="off" spellcheck="false"></div>
+        <button class="primary" id="enter" type="submit">创建并解锁</button>
+        <div class="options"><button type="button" id="try">仅试用，不保存</button>
+          <button type="button" id="choose">导入加密备份</button>
+          <button type="button" id="cancel" hidden>取消导入</button>
+          <input hidden type="file" id="file" accept=".json,application/json"></div>
+      </form>
+      <aside class="promise">
+        <svg viewBox="0 0 72 72" width="58" height="58" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M36 4 61 14V34Q61 53 36 67Q11 53 11 34V14Z"/><rect x="25" y="29" width="22" height="18" rx="4"/><path d="M29 29v-6a7 7 0 0 1 14 0v6M36 36v4"/></svg>
+        <h2>口令只由你保管</h2>
+        <p>本站没有云端账号。分享页面链接只会打开对方自己的入口。页面不连接问答、统计或同步服务。</p>
+        <p>保存后只在本浏览器留下密文。切到后台、离开页面或 5 分钟无操作会锁定，临时试用内容会消失。</p>
+        <p>换设备需导入加密备份并输入原口令。忘记口令无法恢复。清理站点存储或退出隐私窗口可能丢失记录。</p>
+        <p>在可信设备使用。不要填写证件号码、账号密码或其他人的资料。解锁时能看到屏幕或控制浏览器的人仍可能读到内容。</p>
+      </aside>
+    </section>
+    <div id="workspace" hidden></div>
+    <details id="forget" hidden><summary>忘记口令或清除本机计划</summary>
+      <p>仅删除这个浏览器的私人计划，无法撤销。已下载的备份仍需自行保管或删除。</p>
+      <button id="erase" class="danger" type="button">删除本机密文</button>
+    </details>
+    <noscript>需要启用 JavaScript 才能进行本机加密。请勿在无法确认安全的设备上填写信息。</noscript>
+  </main>
+  <script type="module" src="./plan.js?v=35"></script>
+</body>
+</html>

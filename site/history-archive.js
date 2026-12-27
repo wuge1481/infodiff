@@ -1,6 +1,6 @@
-import {checkUpdateIndex,supplementName,checkPart,mergeParts} from './series-updates.js?v=34';
-import {byDays,csvCell} from './trend-data.js?v=34';
-import {dateOK} from './track-record.js?v=34';
+import {checkUpdateIndex,supplementName,checkPart,mergeParts} from './series-updates.js?v=35';
+import {byDays,csvCell} from './trend-data.js?v=35';
+import {dateOK} from './track-record.js?v=35';
 
 const periods={ '6m':'半年','1y':'一年',all:'全部',custom:'自选' };
 const sources={arena:'Arena',router:'OpenRouterList',design:'DesignArena',aa:'Artificial Analysis',swe:'SWE-bench'};

@@ -1,31 +1,34 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=34';
-import { renderTrends, initTrends } from './model-trends.js?v=34';
-import {archiveState,loadArchive} from './history-archive.js?v=34';
-import { trendState, loadTrends } from './trend-data.js?v=34';
-import { renderIndex, initIndex, indexState } from './index-board.js?v=34';
-import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=34';
-import { initModelLab, renderModelLab } from './model-lab.js?v=34';
-import { icon, esc, prefs } from './ui.js?v=34';
-import { initUpdates } from './updates.js?v=34';
-import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=34';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=34';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=34';
-import { renderDiscover } from './discover.js?v=34';
-import { renderSteam } from './steam.js?v=34';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=34';
-import { initStudio } from './appearance.js?v=34';
-import { initAssistant } from './assistant.js?v=34';
-import { renderLearn, initLearn } from './learn.js?v=34';
-import { renderPerks } from './perks.js?v=34';
-import { initDirectory } from './directory.js?v=34';
-import { renderAnime } from './anime.js?v=34';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=35';
+import { renderTrends, initTrends } from './model-trends.js?v=35';
+import {archiveState,loadArchive} from './history-archive.js?v=35';
+import { trendState, loadTrends } from './trend-data.js?v=35';
+import { renderIndex, initIndex, indexState } from './index-board.js?v=35';
+import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=35';
+import { initModelLab, renderModelLab } from './model-lab.js?v=35';
+import { icon, esc, prefs } from './ui.js?v=35';
+import { initUpdates } from './updates.js?v=35';
+import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=35';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=35';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=35';
+import { renderDiscover } from './discover.js?v=35';
+import { renderSteam } from './steam.js?v=35';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=35';
+import { initStudio } from './appearance.js?v=35';
+import { initAssistant } from './assistant.js?v=35';
+import { renderLearn, initLearn } from './learn.js?v=35';
+import { renderPerks } from './perks.js?v=35';
+import { initDirectory } from './directory.js?v=35';
+import { renderAnime } from './anime.js?v=35';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
-const sections = [['digest','今日解读'],['pulse','信息差'],['news','新闻'],['hot','热搜'],['daily','榜单'],['airank','AI 榜'],['perks','AI 福利'],['anime','新番'],['learn','通识'],['github','发现'],['desk','我的']];
+const sections = [['digest','今日解读'],['pulse','信息差'],['news','新闻'],['hot','热搜'],['daily','榜单'],['airank','AI 榜'],['careers','职业'],['perks','AI 福利'],['anime','新番'],['learn','通识'],['github','发现'],['desk','我的']];
 const boards = {daily:'日榜',weekly:'周榜',monthly:'月榜',threads:'事件脉络'};
 const tools = {github:'GitHub 项目',plugins:'DSH 插件',airank:'AI 模型',weather:'天气',steam:'游戏'};
+const workViews={careers:'职业榜',income:'赚钱榜'};
+const workPage=(module,state)=>module.workPage(state);
 const renderers = {
+  careers:workPage, income:workPage,
   learn:renderLearn, perks:renderPerks, anime:renderAnime,
   trends:renderTrends,models:renderModelLab,...Object.fromEntries(Object.keys(deskViews).map(k=>[k,()=>reader.page()])),
   digest:renderBrief, daily:renderBrief, weekly:renderBrief, monthly:renderBrief, threads:renderBrief,
@@ -66,11 +69,12 @@ const directory=initDirectory({sections,boards,research,personal,tools,modelView
 function navigation() {
   const v=state.view;
   const section=Object.hasOwn(research,v)?'pulse':Object.hasOwn(personal,v)?'desk':
-    Object.hasOwn(modelViews,v)?'airank':Object.hasOwn(newsViews,v)?'news':Object.hasOwn(boards,v)?'daily':Object.hasOwn(tools,v)?'github':v;
+    Object.hasOwn(workViews,v)?'careers':Object.hasOwn(modelViews,v)?'airank':Object.hasOwn(newsViews,v)?'news':Object.hasOwn(boards,v)?'daily':Object.hasOwn(tools,v)?'github':v;
   directory.setActive(section);
-  const group=({daily:boards,github:tools,airank:modelViews,news:newsViews,pulse:research,desk:personal})[section];
+  const group=({careers:workViews,daily:boards,github:tools,airank:modelViews,news:newsViews,pulse:research,desk:personal})[section];
+  const privatePlan=section==='careers'?`<a href="./plan.html" class="w-private">${icon('lock',17)}我的私人计划</a>`:'';
   return group?`<nav class="subnav" aria-label="子板块">${Object.entries(group).map(([key,label])=>
-    `<a href="#${key}" ${key===state.view?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`:'';
+    `<a href="#${key}" ${key===state.view?'aria-current="page"':''}>${label}</a>`).join('')}${privatePlan}</nav>`:'';
 }
 function drawRail() {
   const rail=$('#rail');
@@ -188,7 +192,7 @@ async function show(refresh=false,ready=null) {
   try {
     const readerView=Object.hasOwn(deskViews,state.view);
     if(readerView)await loadData(dependencies(state.view));
-    const data=readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
+    const data=Object.hasOwn(workViews,key)?await import('./work-board.js?v=35'):readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
       if (state.data.papers && !state.data.papers.partial) throw error;
       return loader.load('news').then(newsPapers);
     }):await loader.load(Object.hasOwn(modelViews,key)?'airank':key);
@@ -233,6 +237,7 @@ function configureRefresh() {
 }
 function reset() {
   state.query=search.value='';
+  state.work=null;
   state.group=state.category=state.filter=state.sub='all';
   state.newsSource='';
   state.expansions.clear();
@@ -265,7 +270,7 @@ function route() {
   if(page==='news'&&param&&param.length<=600){
     try{state.newsSource=decodeURIComponent(param).trim().slice(0,100).replace(/^X · AI 官方与大佬$/,'X · AI 机构与人物')}catch{/* 无效来源链接回到全部 */}
   }
-  search.placeholder=({learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',trends:'筛选型号或厂商',benchmarks:'搜索评测',papers:'搜索论文',perks:'搜索平台、额度或活动',anime:'搜索番名、类型或制作公司'})[state.view] || '搜索当前板块';
+  search.placeholder=({careers:'搜岗位、行业或技能',income:'搜技能或赚钱途径',learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',trends:'筛选型号或厂商',benchmarks:'搜索评测',papers:'搜索论文',perks:'搜索平台、额度或活动',anime:'搜索番名、类型或制作公司'})[state.view] || '搜索当前板块';
   closeSearch();
   window.scrollTo(0,0);
   show();
@@ -289,6 +294,8 @@ main.addEventListener('load',e=>{
   if (e.target.matches('.deal-cover img, .anime-poster img')) e.target.classList.add('ready');
 },true);
 main.addEventListener('change',e=>{
+  if(e.target.matches('[data-w-field]')&&Object.hasOwn(workViews,state.view))
+    return current()?.workAction(e.target,{state,render,notify,main,search});
   if (e.target.matches('[data-news-source]')) {
     state.newsSource=e.target.value;
     history.replaceState(null,'',state.newsSource?'#news/'+encodeURIComponent(state.newsSource):'#news');
@@ -335,6 +342,7 @@ main.addEventListener('click', async e=>{
   const button=e.target.closest('button');
   if (!button) return;
   const ds=button.dataset;
+  if('wAct' in ds&&Object.hasOwn(workViews,state.view))return current()?.workAction(button,{state,render,notify,main,search});
   if ('copyDoi' in ds) {
     try {
       await navigator.clipboard.writeText(ds.copyDoi);
@@ -353,6 +361,7 @@ main.addEventListener('click', async e=>{
   }
   if ('retry' in ds) return refresh();
   if ('reset' in ds) {
+    if(Object.hasOwn(workViews,state.view))history.replaceState(null,'','#'+state.view);
     reset();
     if(state.view==='papers'||state.view==='benchmarks') history.replaceState(null,'','#'+state.view);
   }
@@ -443,6 +452,7 @@ search.addEventListener('input',e=>{
       history.replaceState(null,'','#airank');
     }
     if(state.view==='papers') state.papers.limit=15;
+    if(state.work)current()?.workSearch(state);
     window.scrollTo(0,0);
     render();
   },40);

@@ -2,6 +2,12 @@
 
 这里记录各版代码提供的功能。线上部署进度可查 [GitHub Actions](https://github.com/wuge1481/infodiff/actions)，数据更新情况请看[运行状态](https://wuge1481.github.io/infodiff/#status)与各栏目时间。维护和复测细节见[交接记录](docs/HANDOFF.md)。
 
+## v35 · 原网址升级、职业榜和赚钱榜
+
+- 支持把早期离线版的可见阅读入口带到新版，保留原网址和栏目。离线和不适合跳转的窗口继续留在原页。
+- [职业榜](https://wuge1481.github.io/infodiff/#careers) 分列 6 张职业工资表、福利投入与全国行业平均工资。可查看技能、晋升、门槛、职责，比较三个岗位。
+- [赚钱榜](https://wuge1481.github.io/infodiff/#income) 收录 20 种途径，注明报酬单位、案例条件和结算风险。[私人计划](https://wuge1481.github.io/infodiff/plan.html) 单独加密，支持临时试用和加密文件迁移。详见[资料说明](docs/WORK.md)。
+
 ## v34 · 历年原榜每周同步与页面自动刷新
 
 - 保留 63 个初始分榜。按周核对 Arena、SWE-bench、OpenRouterList 周快照和调价表，从可查的历史补回缺期。分榜下可展开同步详情。

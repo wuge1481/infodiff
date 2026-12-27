@@ -2,6 +2,13 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-27 · v35 职业、收入与旧版入口
+
+- 从 `fa8e070` 开始，在 `codex/v35-careers` 同步到 `8f4e677`。交接和部署结果见 [#4](https://github.com/wuge1481/infodiff/issues/4)。天气参考城市改用通用示例。不改抓取流程、定时任务、存档、代理或仓库权限。
+- 职业榜和赚钱榜从 `site/work-board.js` 进入。公开表格、编辑解读、引用核对与复测见[资料说明](WORK.md)。`site/plan.html` 为单独的本机加密页面，不参与阅读备份。勿在仓库、日志或反馈中记录真实计划。
+- `sw.js` 同时校验首页和私人页，再激活新版。只对早期缓存命中的单个前台阅读入口尝试一次自动跳转。v34 以后由已有的在线优先和更新检查接续，网络或浏览器限制下仍可能延后。
+- 用 `node check.mjs` 复测。浏览器检查了三种引擎的栏目、旧链接、窄屏、加密和备份隔离，离线复核包含私人页。没有覆盖全部真机或受管浏览器。薪酬调查是 2025 年样本，招聘条件需读原公告。
+
 ## 2026-12-26 · v34 外部档案周更与旧网址刷新
 
 从 main `e43b0a3` 建立 `codex/v34-weekly-history`。[开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8092731850)和发布结果见 #4。此次未更改工作流、Worker、密钥和总榜算法。

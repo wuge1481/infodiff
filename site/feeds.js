@@ -1,5 +1,5 @@
-import {natureRecord,natureSources,natureJournals} from './nature.js?v=34';
-import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=34';
+import {natureRecord,natureSources,natureJournals} from './nature.js?v=35';
+import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=35';
 
 function weatherIcon(code) {
   const sun = code <= 2;
@@ -43,7 +43,7 @@ function sideRail(state) {
   const tabs = hot?.platforms.filter(p=>p.items.length).slice(0,4) || [];
   const p = tabs.find(p=>p.id===state.peek)||tabs[0];
   return `${weather?.cities.length ? `<section class="panel widget">
-    <a href="#weather" class="rail-head">${icon('cloud',20)}本地天气 ${icon('right',17)}</a>
+    <a href="#weather" class="rail-head">${icon('cloud',20)}城市天气 ${icon('right',17)}</a>
     ${weather.cities.map(cityRow).join('')}</section>`:''}
     ${p ? `<section class="panel widget">
       <a href="#hot" class="rail-head hot-head">${icon('flame',20)}热搜快览 ${icon('right',17)}</a>
@@ -54,7 +54,7 @@ function sideRail(state) {
 }
 function renderWeather(data,state,empty) {
   const cities = data.cities.filter(c=>matches(state.query,c.name,c.current?.text,c.daily?.map(d=>d.text)));
-  return `<h1>天气预报</h1><p class="note">${esc(stamp(data.updatedAt))} 更新 · 北京时间</p>
+  return `<h1>天气预报</h1><p class="note">${esc(stamp(data.updatedAt))} 更新 · 北京时间 · 公共参考城市，不读取定位　${external('https://www.weather.com.cn/','查询其他城市 ↗','more')}</p>
     <div class="weather-grid">${cities.map(c=>`<section class="panel forecast">
       ${cityRow(c)}
       ${c.current?`<p>体感 ${esc(c.current.apparent)}°　湿度 ${esc(c.current.humidity)}%　风速 ${esc(c.current.wind)} km/h</p>`:''}

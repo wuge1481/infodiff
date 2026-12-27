@@ -111,8 +111,9 @@ test("异常请求返回对应状态码，服务继续响应", async () => {
 test("首页与目录缓存版本不一致时只安装匹配的版本，两者均过时则保留原工作线程", async () => {
   const sw = await readFile(new URL('../site/sw.js',import.meta.url),'utf8');
   const current = await readFile(new URL('../site/index.html',import.meta.url),'utf8');
+  const plan = await readFile(new URL('../site/plan.html',import.meta.url),'utf8');
   const old = current.replace(/app\.js\?v=\d+/, 'app.js?v=0');
-  for (const good of ['/index.html','/',null]) {
+  for (const good of ['/index.html','/',null,'mixed-plan']) {
     let install, pending, activated=false;
     const pages=new Map();
     const self={
@@ -126,11 +127,20 @@ test("首页与目录缓存版本不一致时只安装匹配的版本，两者�
       },
       async put(r,response){ pages.set(new URL(r.url).pathname,await response.text()); }
     })};
-    const mock=async r=>new Response(new URL(r.url).pathname===good?current:old);
+    const mock=async r=>{
+      const path=new URL(r.url).pathname;
+      if(path==='/plan.html')return new Response(good==='mixed-plan'?old:plan);
+      return new Response(good==='mixed-plan'||path===good?current:old);
+    };
     runInNewContext(sw,{self,caches,URL,Request,fetch:mock});
     install({waitUntil(p){pending=p;}});
-    if (good) {
+    if (good==='mixed-plan') {
+      await assert.rejects(pending,/私人页版本/);
+      assert.equal(activated,false);
+      assert.equal(pages.size,0);
+    } else if (good) {
       await pending;
+      assert.equal(pages.get('/plan.html'),plan);
       assert.equal(pages.get('/'),current);
       assert.equal(pages.get('/index.html'),current);
       assert.equal(activated,true);
