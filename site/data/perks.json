@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T08:25:22.071Z",
+  "updatedAt": "2026-12-27T11:05:48.364Z",
   "domestic": [
     {
       "id": "cn-02",
@@ -949,11 +949,11 @@
       "name": "AMD Radeon Cloud",
       "status": "unverified",
       "statusRaw": "Unverified",
-      "freeModels": 13,
+      "freeModels": 15,
       "probe": {
         "ok": 0,
         "failing": 0,
-        "untested": 13
+        "untested": 15
       },
       "maxContext": 1048576,
       "sum": "AMD Radeon Cloud Token Factory (CN .cn) — daily free credits, no card.",
@@ -1339,7 +1339,7 @@
         "untested": 0
       },
       "maxContext": 200000,
-      "sum": "Zhipu GLM-4.7-Flash — 200K context, no credit card, 1 concurrent request.",
+      "sum": "Z AI (Zhipu BigModel) — Free GLM-4.7-Flash (200K) & GLM-4.6V-Flash vision API; GLM-5.3 hosted free on partner clouds.",
       "detail": "Permanent free models, no credit card required.",
       "models": [
         "GLM-4.7-Flash",
@@ -1394,7 +1394,7 @@
       "home": "https://github.com/open-free-llm-api/awesome-freellm-apis",
       "count": 21,
       "status": "ok",
-      "updatedAt": "2026-12-26",
+      "updatedAt": "2026-12-27",
       "dashboard": "https://freellm.net/free-llm-api-status"
     },
     {
