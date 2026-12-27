@@ -1,19 +1,87 @@
 {
-  "summary": "今日信息焦点集中在美古军事紧张升级、AI领域密集动态（Anthropic争议、AI数学突破、安全攻击）以及国内经济与民生政策（个税确认、铁路调图、消费回暖）。社会层面，13岁少年被殴视频灭失事件引发对基层执法的追问。",
+  "summary": "本期材料有限，请对照各条原始链接阅读。",
   "items": [
     {
-      "topic": "美古紧张局势升级：古巴进入备战状态，美军舰现身近海",
-      "category": "国际/时政",
-      "overview": "古巴国家主席称清楚潜在侵略威胁、古巴不会投降，并穿军装视察武装力量；美军军舰被拍到出现在古巴近海约12公里处，多名美议员警告特朗普政府勿打击古巴，特朗普涉古巴表态遭普京智囊反击。",
-      "why": "美古军事对峙直接牵动加勒比地区安全与全球地缘格局，是当日最高级别国际风险信号。",
-      "implication": "局势存在误判升级风险，可能影响能源运输与地区稳定；现有材料不足以判断冲突概率，需核验原文。",
-      "next": "关注美军舰后续动向、古巴备战具体措施及美国国会与白宫的进一步表态。",
+      "topic": "朝鲜黑客借多款大模型实施FaceStealer诈骗，FBI称涉案超4亿美元",
+      "category": "军事/安全",
+      "overview": "据WSJ报道，新曝光的服务器数据显示朝鲜黑客在FaceStealer虚假视频通话骗局中使用了Gemini、ChatGPT、Claude和Grok，FBI将该骗局与超过4亿美元被盗加密货币关联；手法为劫持他人账号后发出邀请。",
+      "why": "这是主流大模型被系统性用于国家级网络犯罪的直接报道，涉及金额巨大。",
+      "implication": "AI平台的身份验证与滥用检测、交易所与支付机构的反欺诈风控将面临更高要求。",
+      "next": "关注FBI与相关厂商的后续披露及是否有更多受害机构名单。",
       "sources": [
         {
-          "title": "古巴已进入备战状态",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%8F%A4%E5%B7%B4%E5%B7%B2%E8%BF%9B%E5%85%A5%E5%A4%87%E6%88%98%E7%8A%B6%E6%80%81&sa=fyb_news"
+          "title": "WSJ: Newly exposed server data shows North Korean hackers used Gemini, ChatGPT, Claude and Grok in FaceStealer, a fake v",
+          "source": "X · AI 机构与人物",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5Bel9aTG5DZjBFdjk5c3FYVFRaUkNPRzd0b05haG56NXd2aUQ5MXlfV0ZBWkVzT001cm9kcHYyb3RFWG9XeTNZME5CNjBZd3JVQnVxWW81RXQ2azJJZGNGa3Y2Zw?oc=5"
         },
+        {
+          "title": "The North Korean FaceStealer Hack Was a Feat of Evil Genius",
+          "source": "Lemmy 科技热议",
+          "url": "https://lemmy.world/post/56244338"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "AI安全",
+        "朝鲜",
+        "加密货币诈骗"
+      ]
+    },
+    {
+      "topic": "消息称黑客利用AI攻击中国50多家支付机构",
+      "category": "军事/安全",
+      "overview": "联合早报称黑客利用AI攻击中国50多家支付机构；知乎热榜讨论提到黑客借助AI攻击多家银企直联支付账户，有企业被盗百万元。",
+      "why": "若属实，说明AI驱动的攻击已从单点渗透扩展到批量针对支付基础设施。",
+      "implication": "企业银企直联账户的权限管理与异常交易监测需重新评估。",
+      "next": "等待监管或涉事机构的正式通报与损失核实。",
+      "sources": [
+        {
+          "title": "消息：黑客利用AI攻击中国50多家支付机构 - 联合早报",
+          "source": "联合早报",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBQZEIySFg3RjFzVXp0OU91S1o4YXhUYTI0bGdOZWFObGo2Wm0wVnZ2NDhlZFFuc1FHLUozc3U2NHppMmtFMDAxNTRmcGVPaHFtNFk2Z0EwTldKdTlKM1lrUDRTT3dtNThBeV9n?oc=5"
+        },
+        {
+          "title": "黑客借助 AI 攻击多家银企直联支付账户，有企业被盗百万元，将造成哪些影响？企业安全防护体系还能应对吗？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2120432258137976834"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "AI安全",
+        "支付",
+        "企业风控"
+      ]
+    },
+    {
+      "topic": "OKX称AI已替代99%手动编码，2027年转型AI原生公司",
+      "category": "科技/AI",
+      "overview": "OKX创始人兼CEO Star Xu发文称，从2027年起单纯编写源代码的价值将持续下降并趋近于零；目前OKX已通过AI替代99%的手动编码工作，目标2027年成为真正的AI原生公司，并警告长期依赖外包和第三方软件的风险。",
+      "why": "头部加密交易平台公开给出AI替代编码的比例与时间表，是产业界少见的量化表态。",
+      "implication": "软件外包与第三方依赖的商业模式可能承压，工程能力自建的重要性被强调。",
+      "next": "关注OKX是否披露具体替代范围与质量指标，以及其他公司的跟进表态。",
+      "sources": [
+        {
+          "title": "吴说获悉，OKX 创始人兼 CEO Star Xu 发文表示，从 2027 年起，单纯编写源代码的价值将持续下降，最终趋近于零。目前 OKX 已通过 AI 替代 99% 的手动编码工作，目标是在 2027 年转型为真正的 AI 原生公司。他",
+          "source": "X · 中文 AI 圈",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5WNTlUVGJRXzhxeWNuTjZheGlsQ0VQcDBKaTlOOWxoc21CTG1pQWIxSERhWWFnNlZpLUxpYm1GR2szODZ5NWJuajJyQl9NZl9idWpwQm5GeDRBRkhwaE11eTQyQWhvQQ?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "AI编码",
+        "加密行业",
+        "组织转型"
+      ]
+    },
+    {
+      "topic": "美军军舰被拍到出现在古巴近海，距离海滩约 12 公里，释放了什么信号？美古发生军事冲突的可能性有多大？",
+      "category": "国际/时政",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
         {
           "title": "美军军舰被拍到出现在古巴近海，距离海滩约 12 公里，释放了什么信号？美古发生军事冲突的可能性有多大？",
           "source": "知乎热榜",
@@ -25,41 +93,79 @@
           "url": "https://www.zhihu.com/question/2120468740366262283"
         },
         {
-          "title": "特朗普涉古巴表态遭普京智囊反击",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723031292991864875/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723031292991864875%22%2C%22hot_board_impr_id%22%3A%2220261227143153BDFF78FB8DEEE3F17679%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%89%B9%E6%9C%97%E6%99%AE%E6%B6%89%E5%8F%A4%E5%B7%B4%E8%A1%A8%E6%80%81%E9%81%AD%E6%99%AE%E4%BA%AC%E6%99%BA%E5%9B%8A%E5%8F%8D%E5%87%BB%22%7D&rank=&style_id=40132&topic_id=7723031292991864875"
+          "title": "36岁博主小李教练心梗离世",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=36%E5%B2%81%E5%8D%9A%E4%B8%BB%E5%B0%8F%E6%9D%8E%E6%95%99%E7%BB%83%E5%BF%83%E6%A2%97%E7%A6%BB%E4%B8%96&rankType=1"
         },
         {
-          "title": "多名美议员警告特朗普政府勿打击古巴",
+          "title": "古巴国家主席：不会投降",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723459603170460169/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%220%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723459603170460169%22%2C%22hot_board_impr_id%22%3A%2220261227143153BDFF78FB8DEEE3F17679%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A4%9A%E5%90%8D%E7%BE%8E%E8%AE%AE%E5%91%98%E8%AD%A6%E5%91%8A%E7%89%B9%E6%9C%97%E6%99%AE%E6%94%BF%E5%BA%9C%E5%8B%BF%E6%89%93%E5%87%BB%E5%8F%A4%E5%B7%B4%22%7D&rank=&style_id=40132&topic_id=7723459603170460169"
+          "url": "https://www.toutiao.com/trending/7723787220322094630/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723787220322094630%22%2C%22hot_board_impr_id%22%3A%22202612271601114B8387EA42A7408EEE37%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%8F%A4%E5%B7%B4%E5%9B%BD%E5%AE%B6%E4%B8%BB%E5%B8%AD%EF%BC%9A%E4%B8%8D%E4%BC%9A%E6%8A%95%E9%99%8D%22%7D&rank=&style_id=40132&topic_id=7723787220322094630"
         },
         {
-          "title": "古巴国家主席穿军装视察武装力量",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723421056328908842/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723421056328908842%22%2C%22hot_board_impr_id%22%3A%2220261227143153BDFF78FB8DEEE3F17679%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%8F%A4%E5%B7%B4%E5%9B%BD%E5%AE%B6%E4%B8%BB%E5%B8%AD%E7%A9%BF%E5%86%9B%E8%A3%85%E8%A7%86%E5%AF%9F%E6%AD%A6%E8%A3%85%E5%8A%9B%E9%87%8F%22%7D&rank=&style_id=40132&topic_id=7723421056328908842"
+          "title": "古巴已进入备战状态",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28384385&topic_name=%E5%8F%A4%E5%B7%B4%E5%B7%B2%E8%BF%9B%E5%85%A5%E5%A4%87%E6%88%98%E7%8A%B6%E6%80%81"
+        },
+        {
+          "title": "美国古巴紧张局势加剧，美军舰现身古巴近海",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34793801"
         }
       ],
-      "insufficient": false,
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "1-11月电子行业利润同比增长1倍，国产替代带来增量空间",
+      "category": "财经/市场",
+      "overview": "新华解读称1-11月电子行业利润同比增长1倍，国产替代带来增量空间。",
+      "why": "电子行业利润翻倍是国产替代成效的量化信号，涉及产业链多个环节。",
+      "implication": "半导体设备、材料与封测等环节的国产化订单可能继续释放。",
+      "next": "查看细分行业利润结构与国产化率数据。",
+      "sources": [
+        {
+          "title": "【新华解读】1-11月电子行业利润同比增长1倍国产替代带来增量空间- 中国金融信息网 - 中国金融信息网",
+          "source": "谷歌新闻·芯片",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ndll2dkl2Y3MtLVBKd1dPWk9McnVZMmIxeVNhb19EM0cxQnQ4OWlQNkR1R1BUWGhVTHFLeWNfRG9VUDFIRTJhTXlmU2h6WEVCQ1g4VUtQRzk5dWY0TzlCRVRRRTVQYXM?oc=5"
+        }
+      ],
+      "insufficient": true,
       "tags": [
-        "美古关系",
-        "军事对峙",
-        "地缘风险"
+        "电子行业",
+        "国产替代",
+        "利润"
       ]
     },
     {
-      "topic": "Anthropic争议集中爆发：销毁扫描书籍、被指删除蛋白质数据、遭多家中国企业反制",
+      "topic": "英伟达HBM需求份额预计从71%降至43%",
       "category": "科技/AI",
-      "overview": "Anthropic被曝销毁扫描的851吨书，Claude被曝偷偷删除蛋白质数据并遭斯坦福学者警告；声湃、蚂蚁inclusionAI、原点星辉等多家中国企业接连出手限制Claude爬取或使用相关资源。",
-      "why": "头部AI公司同时面临数据伦理、科研诚信与商业反制三重压力，可能重塑AI数据获取与跨境合作规则。",
-      "implication": "AI训练数据来源的合规性与透明度将成为行业焦点，中美AI生态摩擦可能加剧；具体影响需核验原文。",
-      "next": "关注Anthropic官方回应、中国企业反制措施范围及是否引发监管介入。",
+      "overview": "X平台芯片与硬件信息称，英伟达在HBM总需求中的份额将从去年的71%降至今年的57%、明年的43%，长期供应协议（LTA）可限制短期需求下滑的影响。",
+      "why": "HBM是AI算力瓶颈环节，需求份额变化反映客户结构与供应格局的调整。",
+      "implication": "HBM供应商的客户集中度与议价能力可能变化，需关注其他AI芯片厂商的采购放量。",
+      "next": "核对原始数据来源与各HBM厂商的产能规划。",
       "sources": [
         {
-          "title": "Anthropic销毁扫描851吨书",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=Anthropic%E9%94%80%E6%AF%81%E6%89%AB%E6%8F%8F851%E5%90%A8%E4%B9%A6"
-        },
+          "title": "Nvidia's HBM demand share to fall ➡️Nvidia's share of total HBM demand will fall from 71% last year to 57% this year and",
+          "source": "X · 芯片与硬件",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBZcVEyaHlGVXA4UDJzcjVlLUlMZnZYc3hpbEpINnZ3SFMtcG1zaGpndHNlUWVxZmRCVFZ3ZnJ1ZmpLMWJkNVFmNHZVWE4xY3czQVdPem1PZVBFVEV6dXlTQkpBX1U?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "HBM",
+        "英伟达",
+        "芯片供应链"
+      ]
+    },
+    {
+      "topic": "多家中国公司抵制Anthropic",
+      "category": "科技/AI",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
         {
           "title": "多家中国公司抵制Anthropic",
           "source": "B站热门",
@@ -69,374 +175,129 @@
           "title": "多家中国企业反制 Anthropic：声湃、蚂蚁 inclusionAI、原点星辉接连出手，限制 Claude 爬取或使用相关资源",
           "source": "IT之家",
           "url": "https://m.ithome.com/html/1047928.htm"
-        },
-        {
-          "title": "Claude被曝偷偷删除蛋白质数据！斯坦福学者怒发警告",
-          "source": "新智元",
-          "url": "https://aiera.com.cn/2026/12/27/other/admin/129739/claude%e8%a2%ab%e6%9b%9d%e5%81%b7%e5%81%b7%e5%88%a0%e9%99%a4%e8%9b%8b%e7%99%bd%e8%b4%a8%e6%95%b0%e6%8d%ae%ef%bc%81%e6%96%af%e5%9d%a6%e7%a6%8f%e5%ad%a6%e8%80%85%e6%80%92%e5%8f%91%e8%ad%a6%e5%91%8a/"
-        },
-        {
-          "title": "Anthropic's internal \"Model 7\" can solve complex problems without showing its work",
-          "source": "The Decoder",
-          "url": "https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work/"
-        },
-        {
-          "title": "Secret scanning adds Anthropic and Baseten detectors",
-          "source": "GitHub 更新",
-          "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/"
         }
       ],
-      "insufficient": false,
-      "tags": [
-        "Anthropic",
-        "AI数据伦理",
-        "中美AI摩擦"
-      ]
+      "insufficient": true,
+      "tags": []
     },
     {
-      "topic": "AI攻破数学难题与AI安全风险同步显现",
-      "category": "科技/AI",
-      "overview": "报道称AI可能解决了数学界最大谜团之一但无人理解证明，B站热议AI攻破终极L猜想的上位成果；同时黑客借助AI攻击多家银企直联支付账户，有企业被盗百万元，朝鲜加密黑客也被指借助AI与社交工程。",
-      "why": "AI在基础科学上的突破与在金融安全上的滥用同时出现，凸显能力跃升与风险外溢并存。",
-      "implication": "数学研究范式可能被改写，但企业支付安全体系面临新型AI攻击压力；具体攻击手法与影响需核验原文。",
-      "next": "关注数学界对AI证明的验证进展，以及金融机构与安全厂商的应对方案。",
-      "sources": [
-        {
-          "title": "黑客借助 AI 攻击多家银企直联支付账户，有企业被盗百万元，将造成哪些影响？企业安全防护体系还能应对吗？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2120432258137976834"
-        },
-        {
-          "title": "AI攻破终极L猜想的上位成果",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=AI%E6%94%BB%E7%A0%B4%E7%BB%88%E6%9E%81L%E7%8C%9C%E6%83%B3%E7%9A%84%E4%B8%8A%E4%BD%8D%E6%88%90%E6%9E%9C"
-        },
-        {
-          "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
-          "source": "TechCrunch AI",
-          "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
-        },
-        {
-          "title": "AI may have solved one of math’s greatest mysteries, but no human understands the proof",
-          "source": "ScienceDaily 头条",
-          "url": "https://www.sciencedaily.com/releases/2026/12/261220235615.htm"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "AI数学突破",
-        "AI安全",
-        "金融攻击"
-      ]
-    },
-    {
-      "topic": "国内稳增长与民生政策密集落地：个税确认、铁路调图、消费回暖",
-      "category": "财经/市场",
-      "overview": "个税专项附加扣除信息需在31日前确认，“个人所得税”App更名为“个人税费”；12月28日铁路将迎来大调整；全国多地消费市场暖意浓，一组数据展示2026中国经济韧性与向上轨迹。",
-      "why": "多项政策与数据集中释放，直接关系居民收入、出行与消费信心，是年末经济收官的关键信号。",
-      "implication": "政策组合意在稳预期、促消费，铁路调图与个税确认将影响数亿人日常安排；具体经济数据需核验原文。",
-      "next": "关注31日前个税确认完成情况、铁路调图后运力变化及元旦假期消费数据。",
-      "sources": [
-        {
-          "title": "一组数据看2026中国向上的轨迹",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%80%E7%BB%84%E6%95%B0%E6%8D%AE%E7%9C%8B2026%E4%B8%AD%E5%9B%BD%E5%90%91%E4%B8%8A%E7%9A%84%E8%BD%A8%E8%BF%B9&sa=fyb_news"
-        },
-        {
-          "title": "全国多地消费市场暖意浓",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/article/7723709338224689683"
-        },
-        {
-          "title": "稳增长 创新高！一组数据看中国经济强劲韧性和底气",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261227A03Y1V00"
-        },
-        {
-          "title": "事关你的收入！个税专项附加扣除信息31日前务必确认",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261227A048KE00"
-        },
-        {
-          "title": "视频丨元旦假期将至 全国多地消费市场暖意浓",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261227A0389900"
-        },
-        {
-          "title": "12月28日铁路将迎来大调整！一文看懂全部变化",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261227A057J800"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "个税",
-        "铁路调图",
-        "消费回暖"
-      ]
-    },
-    {
-      "topic": "13岁少年遭6名同龄人殴打：视频灭失却在同学群传播，警方被质疑失职",
-      "category": "社会/民生",
-      "overview": "13岁少年遭6名同龄人殴打，警方称视频灭失，两个月后视频却在同学群传播，舆论质疑派出所是否存在失职及应担责任。",
-      "why": "涉及未成年人暴力与基层执法公信力，视频“灭失”与“流传”的矛盾直指证据管理与执法规范。",
-      "implication": "事件可能推动对基层派出所证据保管与未成年人保护机制的追问；责任认定需以官方调查为准。",
-      "next": "关注警方与上级部门的调查通报及对涉事人员的处理结果。",
-      "sources": [
-        {
-          "title": "13 岁少年遭 6 名同龄人殴打，警方称视频灭失，两个月后却在同学群传播，派出所是否存在失职？应担哪些责任？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2120212078267065143"
-        },
-        {
-          "title": "13岁男孩被殴视频灭失却流传",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=13%E5%B2%81%E7%94%B7%E5%AD%A9%E8%A2%AB%E6%AE%B4%E8%A7%86%E9%A2%91%E7%81%AD%E5%A4%B1%E5%8D%B4%E6%B5%81%E4%BC%A0&rankType=1"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "未成年人暴力",
-        "执法公信力",
-        "证据管理"
-      ]
-    },
-    {
-      "topic": "马斯克密集释放AI与芯片信号：Grok训练细节、2500亿美元英伟达采购、2035工作成爱好",
-      "category": "科技/AI",
-      "overview": "马斯克公开Grok训练细节称22万张GB300只需20天训练3.6T模型，并计划明年采购2500亿美元英伟达芯片；同时预测2035年工作成爱好，xAI回应为何追不上Anthropic称成立时间只有对方一半。",
-      "why": "算力采购规模与训练效率数据反映AI军备竞赛强度，也引发对芯片供应公平性的讨论。",
-      "implication": "头部玩家算力集中度进一步提升，可能加剧供应链紧张与行业分化；采购计划能否落地需核验原文。",
-      "next": "关注英伟达产能分配、xAI与Anthropic竞争态势及Grok模型后续发布。",
-      "sources": [
-        {
-          "title": "马斯克预测2035工作成爱好",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E9%A9%AC%E6%96%AF%E5%85%8B%E9%A2%84%E6%B5%8B2035%E5%B7%A5%E4%BD%9C%E6%88%90%E7%88%B1%E5%A5%BD"
-        },
-        {
-          "title": "怎么看马斯克公开 Grok 训练细节，22 万张 GB300 只需 20 天就能训练 3.6T 模型？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2120261892128167228"
-        },
-        {
-          "title": "马斯克明年计划采购 2500 亿美元的英伟达芯片，全世界买英伟达都要排队，凭什么他可以大量采购？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2119369770411757974"
-        },
-        {
-          "title": "xAI为何追不上Anthropic！马斯克回应：我们成立时间只有对方一半",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LF5LI9AN0511CPVM.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "马斯克",
-        "算力军备",
-        "Grok"
-      ]
-    },
-    {
-      "topic": "幽门螺杆菌致癌量排名第一引关注，分娩镇痛全面纳入医保",
+      "topic": "信达生物全球首创眼科新药申报上市获受理",
       "category": "健康/科学",
-      "overview": "幽门螺杆菌致癌量排名第一登上多平台热榜；同时分娩镇痛全面纳入医保，报道回顾其60多年前已在研究但普及缓慢。",
-      "why": "前者关系常见感染与胃癌预防的公众认知，后者是生育支持政策的具体落地。",
-      "implication": "健康科普与医保扩围将影响公众筛查行为与生育医疗可及性；具体数据与政策范围需核验原文。",
-      "next": "关注幽门螺杆菌筛查指南与分娩镇痛医保报销细则的落地情况。",
+      "overview": "东方财富报道信达生物全球首创眼科新药申报上市获受理，讨论其能否改写眼底病药物竞争格局。",
+      "why": "创新眼科药物进入上市申报阶段，涉及眼底病这一患者基数较大的领域。",
+      "implication": "若获批将影响现有眼底病治疗药物的竞争格局。",
+      "next": "核实药品名称、适应症与审评时间表。",
       "sources": [
         {
-          "title": "幽门螺杆菌致癌量排名第一",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%B9%BD%E9%97%A8%E8%9E%BA%E6%9D%86%E8%8F%8C%E8%87%B4%E7%99%8C%E9%87%8F%E6%8E%92%E5%90%8D%E7%AC%AC%E4%B8%80&rankType=1"
-        },
-        {
-          "title": "幽门螺杆菌致癌量排第一",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723428213858402342/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723428213858402342%22%2C%22hot_board_impr_id%22%3A%2220261227143153BDFF78FB8DEEE3F17679%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%B9%BD%E9%97%A8%E8%9E%BA%E6%9D%86%E8%8F%8C%E8%87%B4%E7%99%8C%E9%87%8F%E6%8E%92%E7%AC%AC%E4%B8%80%22%7D&rank=&style_id=40132&topic_id=7723428213858402342"
-        },
-        {
-          "title": "分娩镇痛全面纳入医保：60多年前就在研究，为啥普及这么慢？",
-          "source": "果壳科学",
-          "url": "https://www.guokr.com/article/470984"
+          "title": "信达生物全球首创眼科新药申报上市获受理，能否改写眼底病药物竞争格局？ - 东方财富",
+          "source": "谷歌新闻·生物",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5HbEZOSlRyZHdmUWhOYjMtV0hRclB1ZDY4YlV5SmluQjBxejE3RVRvbTVqU1Y1WXBsZWRtdDBzWjdkajRMYkVLMWtZcU5iWXVkR1d4ZWRoLXNiZkhHb2tUWlZkQQ?oc=5"
         }
       ],
-      "insufficient": false,
+      "insufficient": true,
       "tags": [
-        "幽门螺杆菌",
-        "分娩镇痛",
-        "医保"
+        "创新药",
+        "眼科",
+        "上市申报"
       ]
     },
     {
-      "topic": "TES官宣JackeyLove离队，电竞转会市场震动",
-      "category": "文娱/体育",
-      "overview": "TES官方宣布JackeyLove离队，该消息同时登上微博热搜、B站热门与贴吧热议。",
-      "why": "头部选手变动直接影响战队竞争力与联赛格局，是电竞圈当日最大话题。",
-      "implication": "可能引发连锁转会与粉丝情绪波动，对TES新赛季阵容构成挑战；下家信息现有材料不足。",
-      "next": "关注JackeyLove去向及TES后续引援官宣。",
+      "topic": "视频丨太平洋“发烧”了？“超强”厄尔尼诺如何影响我国",
+      "category": "社会/民生",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
       "sources": [
         {
-          "title": "TES宣布JackeyLove离队",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=TES%E5%AE%A3%E5%B8%83JackeyLove%E7%A6%BB%E9%98%9F"
+          "title": "视频丨太平洋“发烧”了？“超强”厄尔尼诺如何影响我国",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261227A069E100"
         },
         {
-          "title": "TES官宣JackeyLove离队",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=TES%E5%AE%98%E5%AE%A3JackeyLove%E7%A6%BB%E9%98%9F"
-        },
-        {
-          "title": "TES官宣JackeyLove离队",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28384384&topic_name=TES%E5%AE%98%E5%AE%A3JackeyLove%E7%A6%BB%E9%98%9F"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "电竞",
-        "LPL",
-        "转会"
-      ]
-    },
-    {
-      "topic": "詹姆斯父子NBA首次同场对位创历史",
-      "category": "文娱/体育",
-      "overview": "76人126比104战胜湖人，詹姆斯与布朗尼实现NBA历史上首次父子同场竞技对位，布朗尼防下老詹翻身跳投成为名场面。",
-      "why": "这是NBA历史性时刻，兼具竞技与情感话题性，跨平台热度极高。",
-      "implication": "父子同台将成赛季持续话题，也引发对年轻球员成长路径的讨论；后续表现需观察。",
-      "next": "关注布朗尼后续出场时间与父子对决的更多场次。",
-      "sources": [
-        {
-          "title": "父子同台创造历史！詹姆斯背打詹姆斯成为现实，76人126比104战胜湖人。#詹姆斯父子同台创造历史 #76人126比104战胜湖人 #詹姆斯背打布朗尼翻身不中 #NBA",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7723410258911137058"
-        },
-        {
-          "title": "名场面来了！父子对决，#布朗尼防下老詹翻身跳投 ，比赛结束#76人126比104大胜湖人 #詹姆斯布朗尼父子对决 #NBA",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7723413650731486483"
-        },
-        {
-          "title": "从以前那个圣诞大战跟着父亲的小男孩，到今天NBA历史上的首次父子同场竞技对位。布朗尼的长大和勒布朗的变老真就“一眨眼”的事情。#詹姆斯vs詹姆斯 #NBA首次父子对决",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7723436998421187903"
-        },
-        {
-          "title": "老詹与布朗尼的赛后仪式🤝#费城76人",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7723413781850555622"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "NBA",
-        "詹姆斯",
-        "父子同台"
-      ]
-    },
-    {
-      "topic": "小米20万以上汽车销量超宝马居第二，REDMI或冲7K-8K档",
-      "category": "财经/市场",
-      "overview": "前11月20万元以上汽车品牌销量出炉，小米以38.79万辆超过宝马位居第二，仅次于特斯拉；同时消息称内存涨价加硬件堆料，REDMI明年售价或冲上7K-8K档位。",
-      "why": "小米在高端汽车市场的位置变化反映中国品牌向上突破，手机端涨价信号则关系消费电子成本压力。",
-      "implication": "高端化与成本上行并存，可能影响小米产品定价策略与市场竞争格局；销量口径需核验原文。",
-      "next": "关注小米汽车全年交付目标与REDMI新品定价官宣。",
-      "sources": [
-        {
-          "title": "如何看待前 11 月 20 万元以上汽车品牌销量出炉，小米以 38.79 万辆超过宝马，位居第二，仅次于特斯拉？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2119496449226569316"
-        },
-        {
-          "title": "内存涨价 + 硬件堆料，消息称小米 REDMI 明年售价或冲上 7K-8K 档位",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1047881.htm"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "小米汽车",
-        "高端化",
-        "消费电子"
-      ]
-    },
-    {
-      "topic": "乌克兰人口降至2100万，普京签署征兵28.6万人总统令",
-      "category": "国际/时政",
-      "overview": "乌前总检察长称乌克兰人口已减至2100万、较战前减少近一半，战后将不得不引进移民；普京签署总统令征兵28.6万人。",
-      "why": "人口锐减与征兵规模同时出现，反映冲突对双方人力与社会结构的深层消耗。",
-      "implication": "乌克兰战后重建与劳动力供给面临长期压力，俄方征兵信号影响战局预期；具体数据需核验原文。",
-      "next": "关注乌方人口统计与俄征兵执行情况。",
-      "sources": [
-        {
-          "title": "乌前总检察长：乌人口已减至2100万",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723296596590838281/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723296596590838281%22%2C%22hot_board_impr_id%22%3A%2220261227143153BDFF78FB8DEEE3F17679%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B9%8C%E5%89%8D%E6%80%BB%E6%A3%80%E5%AF%9F%E9%95%BF%EF%BC%9A%E4%B9%8C%E4%BA%BA%E5%8F%A3%E5%B7%B2%E5%87%8F%E8%87%B32100%E4%B8%87%22%7D&rank=&style_id=40132&topic_id=7723296596590838281"
-        },
-        {
-          "title": "乌克兰前高官：乌克兰人口已较战前减少近一半，战后将不得不引进移民。 据中国侨网援引俄媒，乌克兰前总检察长卢岑科表示，乌克兰的人口已减少至2100万。 报道称，乌克兰国家统计局最后一次公布人口数据是在2022年年初，当时乌克兰人口达4100万",
+          "title": "国家气候中心：此次为超强厄尔尼诺，今年峰值有系统监测记录以来最强。 据“央视财经”官方微博消息，中国国家气候中心对当前的厄尔尼诺事件作出判断，此次是超强厄尔尼诺。中国气象局气象分析师胡啸表示，连续多月海温距平达2.5℃以上即属“超强”级别，",
           "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308138.html"
-        },
-        {
-          "title": "普京签署总统令征兵28.6万人，释放何种信号？",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34793440"
+          "url": "https://www.huxiu.com/moment/1308164.html"
         }
       ],
-      "insufficient": false,
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "马斯克称SpaceX与特斯拉高性能软件均用C/C++，仅少量场景用Rust",
+      "category": "科技/AI",
+      "overview": "搜狐网报道马斯克称SpaceX和特斯拉所有高性能软件均采用C/C++编写，仅少量场景使用Rust。",
+      "why": "头部工程团队的语言选择对开发者生态有示范效应。",
+      "implication": "Rust在关键系统的推广节奏可能被重新讨论，C/C++的长期地位仍被强调。",
+      "next": "核实原始发言语境与具体使用场景。",
+      "sources": [
+        {
+          "title": "马斯克称SpaceX和特斯拉所有高性能软件均采用C/C++编写，仅少量场景使用Rust - 搜狐网",
+          "source": "谷歌新闻·互联网",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMUc3V1dBTFBjSFp6cGoyRmYtVVlrWFN4NXJwN3MwRUN5VjJzM0xQdElDcE1mNlhZWEZjSGI1ZFpjX1hzN2JRSDFMNTZOakpiQXlvU2VZN2NHT1hFNTNhRzhkdXdiTmhGd0ZhSXNKQUl3ZGUwQlluV1lLU1daLXVzS0padm9aR3BD?oc=5"
+        }
+      ],
+      "insufficient": true,
       "tags": [
-        "俄乌冲突",
-        "人口",
-        "征兵"
+        "编程语言",
+        "Rust",
+        "C++"
       ]
     },
     {
-      "topic": "AI基础设施与产业动态：日均词元调用超1200万亿、DeepSeek霸榜、遥感卫星发射",
-      "category": "科技/AI",
-      "overview": "我国日均词元调用量超1200万亿，DeepSeek以29.6亿次霸榜中国AI工具市场；我国成功发射遥感五十六号04至09星，海洋装备创新能力持续增强。",
-      "why": "词元调用量与工具使用数据是AI应用渗透的量化指标，卫星发射体现航天与海洋能力建设。",
-      "implication": "AI应用规模扩张与基础设施投入同步推进，为产业落地提供支撑；统计口径需核验原文。",
-      "next": "关注后续词元调用量变化与遥感卫星组网进展。",
+      "topic": "中国化学1-11月签订合同金额3741.52亿元",
+      "category": "财经/市场",
+      "overview": "东方财富报道中国化学1-11月签订合同金额3741.52亿元。",
+      "why": "大型工程企业合同额是基建与化工投资景气的观察指标。",
+      "implication": "可对照后续订单转化与营收确认节奏判断行业需求。",
+      "next": "查看合同结构中国内与海外占比。",
       "sources": [
         {
-          "title": "我国海洋装备创新能力持续增强",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%88%91%E5%9B%BD%E6%B5%B7%E6%B4%8B%E8%A3%85%E5%A4%87%E5%88%9B%E6%96%B0%E8%83%BD%E5%8A%9B%E6%8C%81%E7%BB%AD%E5%A2%9E%E5%BC%BA&rankType=1"
-        },
-        {
-          "title": "我国日均词元调用量超1200万亿",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%88%91%E5%9B%BD%E6%97%A5%E5%9D%87%E8%AF%8D%E5%85%83%E8%B0%83%E7%94%A8%E9%87%8F%E8%B6%851200%E4%B8%87%E4%BA%BF&rankType=1"
-        },
-        {
-          "title": "我国日均词元调用量超1200万亿",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261227A048VJ00"
-        },
-        {
-          "title": "我国成功发射遥感五十六号04至09星",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261227V06G5B00"
-        },
-        {
-          "title": "29.6 亿次，DeepSeek 霸榜中国 AI 工具市场；中国仙侠风，OpenAI 智能体「婚礼」现场照曝光；Anthropic 狂扫亚洲 850 吨书，扫描后全部销毁｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375912"
+          "title": "中国化学：1—11月签订合同金额3741.52亿元 - 东方财富",
+          "source": "谷歌新闻·化学",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1UdXBlbnlxeG9kdHFwY0pyOUpUR0hpc08xdVZLWjZmdjhfWW14MzlXcmE4a0MzQUMzSjRQRk9mQ1lwM2xqeTlMdzlYbTVoUnBHNURtZmlTb3l1a1hCVDRTNg?oc=5"
         }
       ],
-      "insufficient": false,
+      "insufficient": true,
       "tags": [
-        "AI应用",
-        "词元调用",
-        "航天"
+        "中国化学",
+        "合同额",
+        "基建"
+      ]
+    },
+    {
+      "topic": "专家称明年“两新”政策将有进有退，建议合理确定补贴退坡节奏",
+      "category": "财经/市场",
+      "overview": "IT之家报道专家分析明年“两新”政策将有进有退，建议合理确定家电、手机补贴退坡节奏。",
+      "why": "补贴节奏直接影响家电与手机消费的短期需求。",
+      "implication": "相关品类销量可能随补贴退坡出现波动，厂商需调整备货与定价。",
+      "next": "等待正式政策文件与补贴细则。",
+      "sources": [
+        {
+          "title": "专家分析明年“两新”政策将有进有退，建议合理确定家电、手机补贴退坡节奏",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/048/167.htm"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "以旧换新",
+        "消费补贴",
+        "家电手机"
       ]
     }
   ],
+  "process": {
+    "version": 1,
+    "review": "rules",
+    "flags": 0,
+    "links": 508,
+    "groups": 506,
+    "duplicates": 9
+  },
   "method": "remote",
   "date": "2026-12-27",
-  "updatedAt": "2026-12-27T06:33:18.026Z",
-  "fingerprint": "236075daf6f553db",
+  "updatedAt": "2026-12-27T08:03:29.708Z",
+  "fingerprint": "bf081ff2e8383556",
   "stale": false
 }

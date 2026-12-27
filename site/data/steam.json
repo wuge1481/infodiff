@@ -1,45 +1,18 @@
 {
-  "updatedAt": "2026-12-27T06:33:18.279Z",
+  "updatedAt": "2026-12-27T08:03:29.930Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam 多款大作开启特价",
+        "topic": "Steam 多款大作限时特价",
         "category": "折扣",
-        "overview": "Steam 特价列表中，《双人成行》现价 ¥39.6（原价 ¥198），《博德之门3》现价 ¥174.2（原价 ¥268），《艾尔登法环》现价 ¥193.7（原价 ¥298）。此外《Stardew Valley》现价 ¥28.8（原价 ¥48），《Grand Theft Auto V 增强版》现价 ¥74.5（原价 ¥149）。",
+        "overview": "Steam 上《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《赛博朋克 2077》降价 70% 现价 ¥89.4（原价 ¥298）。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/1426210/"
-          },
-          {
-            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1086940/"
-          },
-          {
-            "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1245620/"
-          },
-          {
-            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/413150/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam 特价：RDR2、赛博朋克 2077 等",
-        "category": "折扣",
-        "overview": "《Red Dead Redemption 2》现价 ¥69.75（原价 ¥279），《赛博朋克 2077》现价 ¥89.4（原价 ¥298），《Sons Of The Forest》现价 ¥29.16（原价 ¥108），《双影奇境》现价 ¥118.8（原价 ¥198）。",
-        "sources": [
-          {
-            "title": "Sons Of The Forest 降价 73% 现价 ¥29.16 原价 ¥108",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1326470/"
           },
           {
             "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
@@ -50,19 +23,46 @@
             "title": "赛博朋克 2077 降价 70% 现价 ¥89.4 原价 ¥298",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/1091500/"
+          }
+        ]
+      },
+      {
+        "topic": "Steam 特价游戏一览",
+        "category": "折扣",
+        "overview": "《Stardew Valley》降价 40% 现价 ¥28.8（原价 ¥48），《博德之门3》降价 35% 现价 ¥174.2（原价 ¥268），《Grand Theft Auto V 增强版》降价 50% 现价 ¥74.5（原价 ¥149），《艾尔登法环》降价 35% 现价 ¥193.7（原价 ¥298），《双影奇境》降价 40% 现价 ¥118.8（原价 ¥198），《Sons Of The Forest》降价 73% 现价 ¥29",
+        "sources": [
+          {
+            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/413150/"
           },
           {
-            "title": "双影奇境 降价 40% 现价 ¥118.8 原价 ¥198",
+            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
             "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/2001120/"
+            "url": "https://store.steampowered.com/app/1086940/"
+          },
+          {
+            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/3240220/"
+          },
+          {
+            "title": "Sons Of The Forest 降价 73% 现价 ¥29.16 原价 ¥108",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1326470/"
           }
         ]
       },
       {
         "topic": "Steam 新品上架",
         "category": "新品",
-        "overview": "Steam 新品包括《Conveni》现价 ¥22、《SphereFront》现价 ¥13.2（原价 ¥22）、《Esports Dynasty Manager》现价 ¥46.75（原价 ¥55）、《ProtoForge》现价 ¥6（原价 ¥10）、《ASCII Dungeon Crawl: Doorfall》现价 ¥22，以及《Train Trek》。",
+        "overview": "Steam 新品包括《The Hardest Game Ever》降价 10% 现价 ¥13.5（原价 ¥15）、《Conveni》现价 ¥22、《SphereFront》降价 40% 现价 ¥13.2（原价 ¥22）、《Esports Dynasty Manager》降价 15% 现价 ¥46.75（原价 ¥55）、《ProtoForge》降价 40% 现价 ¥6（原价 ¥10）以及《Train Trek》。",
         "sources": [
+          {
+            "title": "The Hardest Game Ever 降价 10% 现价 ¥13.5 原价 ¥15",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5445570/"
+          },
           {
             "title": "Conveni 现价 ¥22",
             "source": "Steam 新品",
@@ -77,19 +77,19 @@
             "title": "Esports Dynasty Manager 降价 15% 现价 ¥46.75 原价 ¥55",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/5109620/"
-          },
-          {
-            "title": "ProtoForge 降价 40% 现价 ¥6 原价 ¥10",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5573650/"
           }
         ]
       },
       {
-        "topic": "Steam 即将推出新作",
+        "topic": "Steam 即将推出游戏",
         "category": "新品",
-        "overview": "Steam 即将推出《Grind With Your Friends》、《小夜怪奇物语追加肉鸽模式：百夜异闻》、《NoBody Found Demo》、《Australian Rules Football Manager 2027》、《Shhh! Babanne's Junkyard》和《Mineral Zone Demo》。",
+        "overview": "Steam 即将推出《Alpha Strike》《Grind With Your Friends》《小夜怪奇物语追加肉鸽模式：百夜异闻》《NoBody Found Demo》《Australian Rules Football Manager 2027》《Shhh! Babanne's Junkyard》。",
         "sources": [
+          {
+            "title": "Alpha Strike",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5850630/"
+          },
           {
             "title": "Grind With Your Friends",
             "source": "Steam 即将推出",
@@ -104,35 +104,30 @@
             "title": "NoBody Found Demo",
             "source": "Steam 即将推出",
             "url": "https://store.steampowered.com/app/5867140/"
-          },
-          {
-            "title": "Australian Rules Football Manager 2027",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5707380/"
           }
         ]
       },
       {
-        "topic": "《碧蓝航线》港区冬日快闪收官",
+        "topic": "任天堂在欧洲开售 Switch 2 原装电池更换套件",
         "category": "动态",
-        "overview": "《碧蓝航线》2026港区冬日快闪活动圆满收官，线上精彩活动喜迎新年。",
+        "overview": "任天堂在欧洲开售 Switch 2 原装电池更换套件，玩家开始计算更换成本。",
         "sources": [
           {
-            "title": "《碧蓝航线》2026港区冬日快闪圆满收官 线上精彩活动喜迎新年！",
+            "title": "任天堂在欧洲开售Switch 2原装电池更换套件，玩家开始算更换成本 - 搜狐网",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.gcores.com/articles/224049"
+            "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQdld5UnVySmw0VWQ1WWE5MlpzT3ItTVduWHRUU1dmNVJuM0xWMmMzSXVOWGZwck45SzlaT0poUldfY1RWdmVVNHB6VFl0eTg2ZFBJS2tlOFc0bFIwNm9MUVRwTG1sbnRGOEtpOGV0WGJ3dWxaa0FJTHlLc3VGcjdQR3BOWTBxc282?oc=5"
           }
         ]
       },
       {
-        "topic": "Jak & Daxter 赛车游戏登陆 PC",
-        "category": "动态",
-        "overview": "被忽视的 Jak & Daxter 赛车游戏通过非官方移植与原始三部曲一同登陆 PC。",
+        "topic": "Marvel Rivals Switch 2 配件包疑似现身商店",
+        "category": "瓜",
+        "overview": "有消息称 Marvel Rivals Switch 2 Accessory Pack 疑似在商店中被发现。",
         "sources": [
           {
-            "title": "The criminally overlooked Jak & Daxter racing game has joined the original trio on PC with an unofficial port",
+            "title": "Marvel Rivals Switch 2 Accessory Pack Supposedly Spotted In Stores https://t.co/XM8UIMmkTb - X",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.pcgamer.com/games/racing/the-criminally-overlooked-jak-and-daxter-racing-game-has-joined-the-original-trio-on-pc-with-an-unofficial-port/"
+            "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1EeTYyWUpNVnBLOWU2QVZjUy1hNmRYVEI0d1RLY0xUbEk2b2hBS2I4Zk5NQkszRTc2bDVSZVItQlg2cFpxbjl1X3h1VGxsTmlpbVkwcU1RMEg0bHlxa1owZlhNSQ?oc=5"
           }
         ]
       }
@@ -150,26 +145,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
     },
     {
-      "name": "博德之门3",
-      "appid": 1086940,
-      "url": "https://store.steampowered.com/app/1086940/",
-      "discount": 35,
-      "price": 174.2,
-      "original": 268,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
-    },
-    {
-      "name": "艾尔登法环",
-      "appid": 1245620,
-      "url": "https://store.steampowered.com/app/1245620/",
-      "discount": 35,
-      "price": 193.7,
-      "original": 298,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
-    },
-    {
       "name": "Stardew Valley",
       "appid": 413150,
       "url": "https://store.steampowered.com/app/413150/",
@@ -178,6 +153,16 @@
       "original": 48,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
+    },
+    {
+      "name": "博德之门3",
+      "appid": 1086940,
+      "url": "https://store.steampowered.com/app/1086940/",
+      "discount": 35,
+      "price": 174.2,
+      "original": 268,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
     },
     {
       "name": "Grand Theft Auto V 增强版",
@@ -200,6 +185,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
     },
     {
+      "name": "艾尔登法环",
+      "appid": 1245620,
+      "url": "https://store.steampowered.com/app/1245620/",
+      "discount": 35,
+      "price": 193.7,
+      "original": 298,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
+    },
+    {
       "name": "Red Dead Redemption 2",
       "appid": 1174180,
       "url": "https://store.steampowered.com/app/1174180/",
@@ -210,16 +205,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
     },
     {
-      "name": "赛博朋克 2077",
-      "appid": 1091500,
-      "url": "https://store.steampowered.com/app/1091500/",
-      "discount": 70,
-      "price": 89.4,
-      "original": 298,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/35f6cb011ffac4df86e325596f0c2a4294dd1633/capsule_616x353_schinese.jpg?t=1794474878"
-    },
-    {
       "name": "双影奇境",
       "appid": 2001120,
       "url": "https://store.steampowered.com/app/2001120/",
@@ -228,9 +213,29 @@
       "original": 198,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
+    },
+    {
+      "name": "赛博朋克 2077",
+      "appid": 1091500,
+      "url": "https://store.steampowered.com/app/1091500/",
+      "discount": 70,
+      "price": 89.4,
+      "original": 298,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/35f6cb011ffac4df86e325596f0c2a4294dd1633/capsule_616x353_schinese.jpg?t=1794474878"
     }
   ],
   "newReleases": [
+    {
+      "name": "The Hardest Game Ever",
+      "appid": 5445570,
+      "url": "https://store.steampowered.com/app/5445570/",
+      "discount": 10,
+      "price": 13.5,
+      "original": 15,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5445570/dbd2100cf22c244689e4a248277c3f6adce7ab7a/capsule_616x353.jpg?t=1798353959"
+    },
     {
       "name": "Conveni",
       "appid": 5614050,
@@ -420,19 +425,19 @@
       "original": 15,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5343140/388f28fb9efd622a7d08d9a851cd262b5bc0f2b8/capsule_616x353.jpg?t=1798304825"
-    },
-    {
-      "name": "Hidden Front",
-      "appid": 5309380,
-      "url": "https://store.steampowered.com/app/5309380/",
-      "discount": 20,
-      "price": 17.6,
-      "original": 22,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5309380/43161515e68d5bd755eaf76e6f4f863768002beb/capsule_616x353.jpg?t=1798302487"
     }
   ],
   "comingSoon": [
+    {
+      "name": "Alpha Strike",
+      "appid": 5850630,
+      "url": "https://store.steampowered.com/app/5850630/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5850630/443e100838af1e8dedfdc9fbe3be0118243ef3fc/capsule_616x353.jpg?t=1798354069"
+    },
     {
       "name": "Grind With Your Friends",
       "appid": 5460950,
@@ -522,19 +527,9 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5674030/2533b5211abf7af3440d4b038050e09c54325cdd/capsule_616x353.jpg?t=1798344342"
-    },
-    {
-      "name": "阿斯特拉战术",
-      "appid": 5800290,
-      "url": "https://store.steampowered.com/app/5800290/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5800290/9b61a15cc3c673f65048040968819eac6f2951e3/capsule_616x353.jpg?t=1797289685"
     }
   ],
   "myGames": null,
-  "fp": "1c63a8cad67c8bbf",
+  "fp": "82d5fe73b7d0d1ea",
   "note": ""
 }
