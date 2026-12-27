@@ -1,3 +1,4 @@
+import { updatePay } from './pay-update.mjs';
 // 公开资料的派生索引，不依赖 Git，也不需要模型或账户。
 import {readFileSync,writeFileSync,renameSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
@@ -79,6 +80,7 @@ export async function buildExtras(dir=root,query=fetch){
 if(process.argv[1]&&existsSync(process.argv[1])&&pathToFileURL(realpathSync.native(process.argv[1])).href===import.meta.url){
   buildExtras().then(x=>{
     console.log('近期归档',x.past.length,'历史事件',x.today.items.length,'来源状态',x.status.length);
+    updatePay(join(root,'..'));
     weeklySeries(root);
     stampRelease(root);
   })

@@ -1,24 +1,24 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=36';
-import { renderTrends, initTrends } from './model-trends.js?v=36';
-import {archiveState,loadArchive} from './history-archive.js?v=36';
-import { trendState, loadTrends } from './trend-data.js?v=36';
-import { renderIndex, initIndex, indexState } from './index-board.js?v=36';
-import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=36';
-import { initModelLab, renderModelLab } from './model-lab.js?v=36';
-import { icon, esc, prefs } from './ui.js?v=36';
-import { initUpdates } from './updates.js?v=36';
-import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=36';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=36';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=36';
-import { renderDiscover } from './discover.js?v=36';
-import { renderSteam } from './steam.js?v=36';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=36';
-import { initStudio } from './appearance.js?v=36';
-import { initAssistant } from './assistant.js?v=36';
-import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=36';
-import { renderPerks } from './perks.js?v=36';
-import { initDirectory } from './directory.js?v=36';
-import { renderAnime } from './anime.js?v=36';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=37';
+import { renderTrends, initTrends } from './model-trends.js?v=37';
+import {archiveState,loadArchive} from './history-archive.js?v=37';
+import { trendState, loadTrends } from './trend-data.js?v=37';
+import { renderIndex, initIndex, indexState } from './index-board.js?v=37';
+import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=37';
+import { initModelLab, renderModelLab } from './model-lab.js?v=37';
+import { icon, esc, prefs } from './ui.js?v=37';
+import { initUpdates } from './updates.js?v=37';
+import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=37';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=37';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=37';
+import { renderDiscover } from './discover.js?v=37';
+import { renderSteam } from './steam.js?v=37';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=37';
+import { initStudio } from './appearance.js?v=37';
+import { initAssistant } from './assistant.js?v=37';
+import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=37';
+import { renderPerks } from './perks.js?v=37';
+import { initDirectory } from './directory.js?v=37';
+import { renderAnime } from './anime.js?v=37';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
@@ -192,11 +192,17 @@ async function show(refresh=false,ready=null) {
   try {
     const readerView=Object.hasOwn(deskViews,state.view);
     if(readerView)await loadData(dependencies(state.view));
-    const data=Object.hasOwn(workViews,key)?await import('./work-board.js?v=36'):readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
+    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=37'),
+      key==='careers'?loader.load('pay-reports').catch(()=>null):null]):null;
+    const data=work?work[0]:readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
       if (state.data.papers && !state.data.papers.partial) throw error;
       return loader.load('news').then(newsPapers);
     }):await loader.load(Object.hasOwn(modelViews,key)?'airank':key);
     if (n!==ticket||ready&&!ready()) return false;
+    if(key==='careers'){
+      if(data.installReports(work[1]))state.work=null;
+      if(data.reportFailure()&&refresh){notify('地区档案暂时不可用，已保留可用表');return false;}
+    }
     state.data[key]=data;
     if(readerView)reader.capture(state.data,dependencies(state.view).filter(k=>['digest','hot','news'].includes(k)));
     else if(['digest','hot','news'].includes(key))reader.capture(state.data,[key]);
@@ -272,7 +278,7 @@ function route() {
   if(page==='news'&&param&&param.length<=600){
     try{state.newsSource=decodeURIComponent(param).trim().slice(0,100).replace(/^X · AI 官方与大佬$/,'X · AI 机构与人物')}catch{/* 无效来源链接回到全部 */}
   }
-  search.placeholder=({careers:'搜岗位、行业或技能',income:'搜技能或赚钱途径',learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',trends:'筛选型号或厂商',benchmarks:'搜索评测',papers:'搜索论文',perks:'搜索平台、额度或活动',anime:'搜索番名、类型或制作公司'})[state.view] || '搜索当前板块';
+  search.placeholder=({careers:param==='atlas'?'搜索当前榜单中的省份或行业':param==='regions'?'搜地区、职业或人社部门':'搜岗位、行业或技能',income:'搜技能或赚钱途径',learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',trends:'筛选型号或厂商',benchmarks:'搜索评测',papers:'搜索论文',perks:'搜索平台、额度或活动',anime:'搜索番名、类型或制作公司'})[state.view] || '搜索当前板块';
   closeSearch();
   window.scrollTo(0,0);
   const loading=show(),expected=ticket;

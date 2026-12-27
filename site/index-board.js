@@ -1,11 +1,14 @@
-import {esc,icon,external,matches,prefs} from './ui.js?v=36';
-import {saveFile} from './reader-store.js?v=36';
-import {trendLink} from './trend-data.js?v=36';
-import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=36';
+import {esc,icon,external,matches,prefs} from './ui.js?v=37';
+import {saveFile} from './reader-store.js?v=37';
+import {trendLink} from './trend-data.js?v=37';
+import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=37';
 
-import {currentV2,snapshotExport,tierWidth} from './consensus-v2.js?v=36';
+import {currentV2,snapshotExport,tierWidth} from './consensus-v2.js?v=37';
 
-const views={list:'总榜',watch:'观察名单',compare:'两两对比',preference:'人类偏好',method:'评分方法'};
+import {commonPanel,exportCommon} from './comparable.js?v=37';
+import {commonView,summary,pairCheck,panelURL} from './compare-board.js?v=37';
+
+const views={list:'总榜',common:'同源对照',watch:'观察名单',compare:'两两对比',preference:'人类偏好',method:'评分方法'};
 const shortcuts={fresh:'新上架',usage:'Token 用量',arcPrize:'抽象推理',simpleBench:'常识推理',mathArena:'数学竞赛',terminalBench:'终端任务',eqBench:'情境对话',arenaChinese:'中文对话'};
 const arenas={arenaText:'文本综合',arenaChinese:'中文对话',arenaWebdev:'网页开发'};
 const route=(id,cfg)=>'#airank/'+(cfg.edition==='v2'?'v2'+(id==='list'?'':'/'+id):id==='list'?'v1':id);
@@ -15,8 +18,9 @@ const scoreText=r=>r.tier?signed(r.score):r.score.toFixed(1);
 function editions(cfg) {
   return `<nav class="ix-switch" aria-label="总榜算法">${[['v2','标准分'],['v1','得票率']].map(([edition,name])=>{
     const next={...cfg,edition};
-    const url=cfg.view==='compare'&&cfg.left&&cfg.right?pairLink({id:cfg.left},{id:cfg.right},next):
-      route(cfg.view,next)+(cfg.view==='preference'?'/'+cfg.arena:'');
+    const url=cfg.view==='common'&&edition==='v2'?panelURL(/^[a-zA-Z,]{1,120}$/.test(cfg.selection)?cfg.selection.split(','):[]):
+      cfg.view==='compare'&&cfg.left&&cfg.right?pairLink({id:cfg.left},{id:cfg.right},next):
+      route(cfg.view==='common'?'list':cfg.view,next)+(cfg.view==='preference'?'/'+cfg.arena:'');
     return `<a href="${esc(url)}" data-index-edition="${edition}" ${cfg.edition===edition?'aria-current="true"':''}><b>${edition}</b> ${name}</a>`;
   }).join('')}</nav>`;
 }
@@ -38,17 +42,20 @@ function indexState(parts=[]) {
     left=decodeURIComponent(parts[1]||'').slice(0,290);
     right=decodeURIComponent(parts[2]||'').slice(0,290);
   } catch { /* 无效分享链接使用当前榜前两项 */ }
-  return {edition,arena,view:Object.hasOwn(views,parts[0])?parts[0]:'list',filter:'all',limit:15,left,right};
+  const common=edition==='v2'&&parts[0]==='common';
+  const view=Object.hasOwn(views,parts[0])&&(parts[0]!=='common'||common)?parts[0]:'list';
+  return {edition,arena,view,filter:'all',limit:15,left,right,...(common?{selection:left}:{})};
 }
 
-function cover({asOf,ranked,sources},cfg) {
+function cover({asOf,ranked,sources},cfg,panel) {
+  if(panel){ranked=panel.items;sources=sources.filter(s=>panel.keys.includes(s.key));}
   const art=Array.from({length:22},(_,n)=>{
     const d=n*8;
     return `<path d="M -5 ${150+d} Q 92 ${60+d} 193 ${167-d/3} T 379 ${154+d/3} T 595 ${19+d}" />`;
   }).join('');
   return `<header class="ix-cover">
     <div class="ix-title"><div class="ix-eyebrow">AI INDEX　/　${cfg.edition.toUpperCase()}　·　${esc(asOf)}</div>
-    <h1>${cfg.view==='preference'?'人类偏好榜':'信息差 AI 总榜'}</h1>
+    <h1>${panel?'同源对照':cfg.view==='preference'?'人类偏好榜':'信息差 AI 总榜'}</h1>
     ${editions(cfg)}
     <p>${cfg.view==='preference'?'LMArena 独立赛道 · 切换总榜算法不改变偏好名次':`${ranked.length} 个入榜模型 · ${sources.filter(s=>!s.reason).length} 个计分来源${cfg.edition==='v2'&&ranked[2]?.tier===1?' · 前三同档':''}`}</p>
     <a href="${route('method',cfg)}">${cfg.edition==='v2'?'标准分与分档规则':'同场成绩如何计算'} ${icon('right',15)}</a>
@@ -149,6 +156,7 @@ function compare(index,cfg) {
       <label>模型 B ${menu('right','模型 B',options.filter(([k])=>k!==left.id),right.id)}</label></div>
     ${cfg.edition==='v2'?`<div class="ix-result ix-totals"><strong>${scoreText(left)} · 第 ${left.tier} 档</strong><span>v2 标准分</span><strong>${scoreText(right)} · 第 ${right.tier} 档</strong></div>
     <div class="ix-result"><span>#${left.v1} · ${left.previous.toFixed(1)}%</span><span>v1 得票率</span><span>#${right.v1} · ${right.previous.toFixed(1)}%</span></div><p class="ix-hint">下面的票数只反映两者的直接交手，v2 依据各自全部有效成绩排名。</p>`:''}
+    ${cfg.edition==='v2'?pairCheck(left,right):''}
     <div class="ix-outcome"><strong>${wins[0]}</strong><span>${rows.length} 项共同成绩 · 平分各计半票</span><strong>${wins[1]}</strong></div>
     <div class="ix-duelbar" aria-hidden="true"><span style="width:${rows.length?100*wins[0]/rows.length:50}%"></span></div>
     ${cfg.edition==='v1'&&rows.length<2?'<p class="warn">共同成绩少于两项，这一对不计入总榜。</p>':''}
@@ -229,22 +237,24 @@ function renderIndex(data,state,empty) {
   const cfg=state.index||indexState(),second=cfg.edition==='v2';
   const index=second?currentV2(data):currentIndex(data);
   const v=cfg.view;
+  const panel=second&&v==='common'?commonPanel(index,cfg.selection):null;
   const quick=Object.entries(shortcuts).filter(([key])=>data.boards?.[key]?.items?.length);
-  return `<div class="ix${v==='list'?'':' ix-subpage'}">${cover(index,cfg)}
-    <nav class="ix-tabs" aria-label="总榜视图">${Object.entries(views).map(([id,title])=>
-       `<a href="${route(id,cfg)}" ${v===id?'aria-current="page"':''}>${title}${id==='watch'?`<small>${index.watch.length}</small>`:''}</a>`).join('')}</nav>
+  return `<div class="ix${v==='list'?'':' ix-subpage'}">${cover(index,cfg,panel)}
+    <nav class="ix-tabs" aria-label="总榜视图">${Object.entries(views).filter(([id])=>second||id!=='common').map(([id,title])=>
+       `<a href="${id==='common'&&panel?panelURL(panel.keys):route(id,cfg)}" ${v===id?'aria-current="page"':''}>${title}${id==='watch'?`<small>${index.watch.length}</small>`:''}</a>`).join('')}</nav>
     ${data.stale?'<p class="warn">当前整体沿用旧数据，暂停排名。可查看原始榜单。</p>':
       index.sources.some(s=>s.reason)?`<p class="warn">有不符合时效或数据要求的来源，已暂停计入。<a href="${route('method',cfg)}">核查来源</a></p>`:''}
+    ${second&&v==='list'?summary(index):''}
     ${second&&['list','method'].includes(v)?weightNote(index):''}
     ${second&&!index.ranked.length&&index.reference&&v==='list'?`<section class="ix-brief panel"><h2>本期 v2 可比样本不足</h2><a href="#airank/v1">改看 v1 的 ${index.reference} 个入榜模型 ↗</a>
       <div class="ix-bottom">${currentIndex(data).ranked.slice(0,3).map(r=>`<a href="${esc(trendLink({a:r.id,mode:'rank',metric:'index'}))}">${esc(r.name)} · v1 走势</a>`).join('')}</div></section>`:''}
-    ${v==='preference'?preferences(data,state,cfg,empty):v==='method'?methodology(index):v==='compare'?compare(index,cfg):
+    ${panel?commonView(index,state,panel):v==='preference'?preferences(data,state,cfg,empty):v==='method'?methodology(index):v==='compare'?compare(index,cfg):
       `<div class="ix-columns">${list(index,state,cfg,empty)}
         <aside>${quick.length?`<section class="ix-links panel"><h2>专项与动态</h2>
           ${quick.map(([k,name])=>`<a href="${rawLink(k)}"><span>${name}<small>${esc(data.boards[k].source||'')}${data.boards[k].stale?' · 沿用':''}</small></span>${icon('right',15)}</a>`).join('')}</section>`:''}
         <section class="ix-brief panel"><h2>读懂分数</h2><p>${second?'各项先换成相对均值的标准分。+1 表示平均领先一个标准差。至少四项入榜，缺测留空。':'先按共同评测两两比较，再平均得票占比。缺项留空，报价、用量和 AI 解读均不参与排名。'}</p><a href="${route('method',cfg)}">查看规则与数据来源 ↗</a></section></aside>
       </div>`}
-    ${v!=='preference'&&index.ranked.length?`<div class="ix-export"><button type="button" data-index-export>${icon('copy',16)} 下载本期总榜</button><small>JSON · 全部 ${index.ranked.length} 个入榜模型、计分依据和名次变化范围</small></div>`:''}
+    ${v!=='preference'&&(panel?panel.items.length:index.ranked.length)?`<div class="ix-export"><button type="button" data-index-export>${icon('copy',16)} 下载${panel?'同源对照':'本期总榜'}</button><small>JSON · ${panel?panel.items.length+' 个入选模型、同源分与 v2 参照数据':'全部 '+index.ranked.length+' 个入榜模型、计分依据和名次变化范围'}</small></div>`:''}
     <p class="ix-credit">信息差 AI 总榜 ${cfg.edition} · 公开评测再计算 · ${external('https://benchlm.ai/','Data from BenchLM.ai')} (${external('https://creativecommons.org/licenses/by-nc/4.0/','CC BY-NC 4.0')}) · ${external('https://www.vals.ai/benchmarks/vals_index','Vals AI')} (${external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')})</p>
   </div>`;
 }
@@ -253,7 +263,10 @@ function initIndex({main,state,render,notify}) {
     const key=e.target.dataset.indexSelect;
     if(!key||state.view!=='airank')return;
     const cfg=state.index;
-    if(key==='arena'&&Object.hasOwn(arenas,e.target.value)) {
+    if(key==='panel'&&cfg.view==='common'){
+      cfg.selection=e.target.value;
+      history.replaceState(null,'',panelURL(cfg.selection.split(',')));
+    } else if(key==='arena'&&Object.hasOwn(arenas,e.target.value)) {
       cfg.arena=e.target.value;cfg.limit=15;
       history.replaceState(null,'',route('preference',cfg)+'/'+cfg.arena);
     } else if(key==='filter') {
@@ -277,10 +290,11 @@ function initIndex({main,state,render,notify}) {
       if(!prefs.set('ai-edition',version))notify('存储不可用，版本选择仅本次有效');
     }
     if(e.target.closest('[data-index-export]')){
-      const edition=state.index.edition,data=state.data.airank;
+      const {edition,view,selection}=state.index,data=state.data.airank;
       try {
         const output=edition==='v2'?await snapshotExport(data):indexExport(currentIndex(data));
-        saveFile('infodiff-ai-'+edition+'-'+output.date+'.json',JSON.stringify(output,null,2));
+        if(view==='common')output.common=exportCommon(currentV2(data),selection);
+        saveFile('infodiff-ai-'+edition+(view==='common'?'-common-':'-')+output.date+'.json',JSON.stringify(output,null,2));
       }
       catch { notify('当前浏览器无法下载，请用系统浏览器打开'); }
       return;
@@ -289,7 +303,7 @@ function initIndex({main,state,render,notify}) {
     if(button){
       const url=new URL(button.dataset.copyPair,location.href);
       history.replaceState(null,'',url.hash);
-      try { await navigator.clipboard.writeText(url.href); notify('对比链接已复制'); }
+      try { await navigator.clipboard.writeText(url.href); notify(state.index.view==='common'?'组合链接已复制':'对比链接已复制'); }
       catch { notify('已更新地址栏，可复制当前网址'); }
       return;
     }

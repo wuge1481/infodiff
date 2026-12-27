@@ -58,7 +58,8 @@ node serve.mjs
 ### 新榜单的离线检查
 
 - `node ops/check-weights.mjs` 在本地分卷比较两种权重。标准分与旧版共同对手得票率的回算规则见[总榜说明](MODELS.md)。不要重写旧榜史料或为特定型号调权重。
-- [薪酬年度追踪](WORK.md)使用静态调查，职业键与来源须按年人工核对。私人计划保持独立。
+- `node --test tests/common37.test.mjs` 检查 v2 同源对照、共同评测数量、缺测和固定参赛者的名次变化。搜索和切换组合不会改变原 v1、v2。
+- [地区职业与年鉴](PAY.md)由同一更新流程每周检查，用 `python pay/collect.py --due` 查看是否到期。失败时先看[目录](https://wuge1481.github.io/infodiff/#careers/regions)与工作流日志。同年修订、未识别版式和可疑分位数需核实。未安装 Python 或缺少读取器时可继续使用已发布的档案。维护时先运行 `node --test tests/pay37.test.mjs tests/atlas37.test.mjs`。私人计划保持独立。
 - `node ops/audit-history.mjs` 只在可信的本地 Git 副本执行。对命中项私下核实，禁止贴出未脱敏内容。具体限制见[安全说明](../SECURITY.md)。
 
 ## 常见故障和修复入口

@@ -26,6 +26,9 @@ function fixture(t) {
   for (const name of ['self-host.mjs','serve.mjs','snapshots.mjs','public-safety.mjs','validate.mjs']) {
     copyFileSync(new URL('../'+name,import.meta.url),join(source,name));
   }
+  for (const name of ['pay-catalog.js','work-data.js','data/pay-reports.json']) {
+    copyFileSync(new URL('../site/'+name,import.meta.url),join(site,name));
+  }
   cpSync(new URL('../site/icons',import.meta.url),join(site,'icons'),{recursive:true});
   writeFileSync(join(site,'index.html'),'<h1>original</h1>');
   const data={
@@ -62,11 +65,15 @@ test('在临时副本执行刷新、回滚、异机恢复、静态导出与本�
   assert.equal(read(live),2);
   assert.equal(read(site),1);
   assert.ok(existsSync(join(live,'data','extra.json')));
+  const pay=join(live,'data','pay-reports.json');
+  const salary=readFileSync(pay,'utf8');
+  rmSync(pay);
   // 已启动过的旧版本只有原有数据，升级时从随包快照补上缺失的栏目。
   const lesson=JSON.stringify({areas:[],concepts:[],paths:[],resources:[],quiz:[]});
   writeFileSync(join(site,'data','learn.json'),lesson);
   writeFileSync(join(site,'data','perks.json'),JSON.stringify({domestic:[{name:'随包内容'}],global:[],sources:[]}));
   command(first,['export',join(dir,'upgrade')]);
+  assert.equal(readFileSync(join(dir,'upgrade','data','pay-reports.json'),'utf8'),salary);
   assert.equal(readFileSync(join(dir,'upgrade','data','learn.json'),'utf8'),lesson);
   assert.deepEqual(JSON.parse(readFileSync(join(dir,'upgrade','data','perks.json'))).domestic,[]);
   const backups=join(first,'backups');

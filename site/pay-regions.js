@@ -1,0 +1,154 @@
+import {esc,external,icon,matches} from './ui.js?v=37';
+import {catalog,amount,wages,surveys,latestYear} from './work-core.js?v=37';
+import {dataset} from './pay-history.js?v=37';
+
+const issues={
+  network:'连接失败',timeout:'读取超时',access:'站点限制访问',http:'请求失败',size:'文件大小异常',
+  link:'链接需复核',reader:'等待 PDF 读取组件',index:'未识别到公告列表',queued:'已排队',
+  format:'未识别到同口径表格',year:'工资年度待确认',unit:'单位待确认',values:'分位值待核对',
+  sequence:'原表编号不连续',ambiguous:'发现多张候选表',scope:'调查范围待确认',revision:'同年修订待核对',
+  count:'样本数量变化待核对',level:'分类层级待核对',repeated:'重名行待核对',date:'日期待确认',
+  structure:'表格格式变化',internal:'本次读取中断',label:'职业名称待核',formula:'含计算公式'
+};
+const states={pending:'尚未巡检',ok:'已检查',partial:'部分可读',review:'有待核报告',unavailable:'暂时不可读'};
+const flag=src=>`<span class="pr-state pr-${src.state}">${states[src.state]}</span>`;
+const sorted=values=>[...values].sort((a,b)=>a-b);
+const allYears=groups=>sorted(new Set(groups.flatMap(g=>g.years)));
+const period=list=>list.length>1?list[0]+'–'+list.at(-1):list[0]||'—';
+let lastCatalog,cached;
+function inventory(){
+  if(lastCatalog===catalog)return cached;
+  const records=catalog.sources.map(src=>{
+    const groups=src.keys.filter(k=>surveys[k]).map(key=>{
+      const ds=dataset(key);
+      const entry=catalog.entries.get(key);
+      return {key,title:entry?.latest.area?surveys[key][0]:surveys[key][0].split(' · ').slice(1).join(' · '),years:ds.observed,
+        total:wages[key].length,entry,year:latestYear(key),tracked:ds.list.filter(r=>r.points.size>1).length};
+    });
+    return {src,groups,years:allYears(groups)};
+  });
+  const places=[...catalog.provinces,'川渝','长三角'].map(name=>{
+    const sources=records.filter(row=>row.src.province===name);
+    const groups=sources.flatMap(row=>row.groups);
+    return {name,sources,groups,years:allYears(groups),key:sources.find(r=>r.src.place===name)?.src.id||sources[0]?.src.id};
+  });
+  const covered=places.filter(p=>catalog.provinces.has(p.name)&&p.groups.length).length;
+  const book={places,records,covered,years:allYears(records),checked:records.filter(r=>r.src.checked&&['ok','review'].includes(r.src.state)).length};
+  lastCatalog=catalog;cached=book;
+  return book;
+}
+function historyStrip(list,years){
+  return `<span class="pr-strip" aria-hidden="true">${years.map(y=>`<i${list.includes(y)?' class="lit"':''}></i>`).join('')}</span>`;
+}
+function timing(src){
+  if(!src.checked)return '等待首次目录检查';
+  const short=v=>v.slice(5).replace('-','/');
+  return `检查 ${short(src.checked)}${src.errors.length?' · '+esc(issues[src.errors[0]]||'本次未完成'):''}${src.next?' · 下次计划 '+short(src.next):''}`;
+}
+function details(src){
+  const queue=src.pending;
+  if(!queue.length)return '';
+  return `<details class="pr-queue"><summary>待核或待重试 · ${queue.length} 份</summary>
+    ${queue.map(a=>`<div>${external(a.url,esc(a.label)+' ↗')}<small>${issues[a.issue]||'暂未入榜'} · 发现于 ${a.seen}</small></div>`).join('')}</details>`;
+}
+function scopeNote(key){
+  if(key==='js')return '2025 年表中两处名称在原件已截断，保留原文。';
+  if(key==='delta')return '仅限上海青浦、江苏吴江、浙江嘉善的制造业样本。';
+  const level=catalog?.entries.get(key)?.latest.level;
+  return level?.endsWith('同名摘录')?'仅收录与职业'+level.slice(0,2)+'名称完全匹配的行。':'';
+}
+function series(g,years,q){
+  const {key,title,total,entry,year,tracked}=g;
+  const report=entry?.latest;
+  const pub=report?.published?'发布于 '+report.published:'';
+  const matchesHere=q?wages[key].filter(r=>matches(q,r[1])):[];
+  const missing=entry?[...entry.editions.values()].filter(t=>t.omitted?.length):[];
+  const recent=year===report?.year&&report?.reviewed?'图表核录':'';
+  return `<div class="pr-group">
+    <div class="pr-flex"><a class="pr-current" href="#careers/${key}">${esc(title)} ${icon('arrow',14)}</a>
+      <a class="pr-past" href="#careers/history/${key}" aria-label="${esc(surveys[key][0])} 薪酬历史">${historyStrip(g.years,years)}${g.years.length} 年记录</a></div>
+    <p>${year} 年工资 · ${total} 项${tracked?' · '+tracked+' 项有多期':''}</p>
+    ${recent||pub?`<small>${[pub,recent].filter(Boolean).join(' · ')}</small>`:''}
+    ${missing.map(t=>`<small>${external(t.attachment||t.url,t.year+' 年原表')} 编号 ${t.omitted.join('、')} 分位数异常或数值不清，已排除</small>`).join('')}
+    ${scopeNote(key)?`<small>${scopeNote(key)}</small>`:''}
+    ${key==='gd'?'<small>2025 年原表来自第三方转存，历史页按年度列出来源。</small>':''}
+    ${matchesHere.slice(0,5).map(r=>`<a class="pr-hit" href="#careers/${key}/${r[0]}"><span>${esc(r[1])}</span><b>${amount(r[4],'year')} 万</b></a>`).join('')}
+    ${matchesHere.length>5?`<small>另有 ${matchesHere.length-5} 项，进入本表检索</small>`:''}
+    </div>`;
+}
+function publication(row,years,q){
+  const {src,groups}=row;
+  return `<article class="pr-card">
+    <div class="pr-flex"><h3>${esc(src.place)}${src.province===src.place||src.province==='川渝'?'':` <small>${esc(src.province)}</small>`}</h3>${flag(src)}</div>
+    ${groups.map(g=>series(g,years,q)).join('')||'<p class="pr-empty">还没有可核实的同口径职业表。</p>'}
+    ${src.references?.length?`<details class="pr-queue"><summary>相关原文 · 单独参考</summary>
+      ${src.references.map(r=>`<div>${external(r.url,esc(r.title)+' ↗')}<small>${esc(r.note)}</small></div>`).join('')}</details>`:''}
+    ${details(src)}
+    <div class="pr-bottom">${external(src.home,esc(src.issuer)+' · 目录 ↗')}<small>${timing(src)}</small></div>
+  </article>`;
+}
+function floors(place){
+  const f=catalog.floors,chosen=catalog.provinces.has(place);
+  const rows=chosen?f.rows.filter(r=>r[0]===place||place==='广东'&&r[0]==='深圳'):f.rows;
+  return `<details class="pr-floor"><summary>${chosen?esc(place):'全国'}最低工资参考　<span>截至 ${f.asOf}</span></summary>
+    <p>各档按原表次序列出，深圳单列。月标准与小时标准的适用范围不同，实际地区和执行日期请核对当地最新文件。本表是独立的历史快照，未参与职业排名或每周更新。</p>
+    <div class="pr-table"><table><thead><tr><th>地区</th><th>月标准 · 元</th><th>小时标准 · 元</th></tr></thead>
+      <tbody>${rows.map(([s,m,h])=>`<tr><th scope="row">${esc(s)}</th><td>${m.join(' / ')}</td><td>${h.join(' / ')}</td></tr>`).join('')}</tbody></table></div>
+    <p>人社部汇总　${external(f.urls[0],'淮上区政府转载 ↗')}　${external(f.urls[1],'信丰县政府转载 ↗')}</p></details>`;
+}
+
+function regionView(w,q=''){
+  if(!catalog)return '<section class="w-panel pr-fallback">暂时读不到最新地区档案。<a href="#careers/gd">返回内置工资榜</a></section>';
+  const {places,years,records,covered,checked}=inventory();
+  const source=catalog.bySource.get(w.region);
+  const active=source?.province;
+  const current=places.find(p=>p.name===active);
+  const pool=current?.sources||records;
+  const list=pool.filter(({src,groups})=>{
+    if(w.scope==='tables'&&!groups.length)return false;
+    if(w.scope==='gaps'&&src.state==='ok')return false;
+    return !q||matches(q,src.province,src.place,src.issuer)||src.references?.some(r=>matches(q,r.title))||groups.some(g=>matches(q,g.title)||wages[g.key].some(r=>matches(q,r[1])));
+  }).sort((a,b)=>Number(b.src.id===source?.id)-Number(a.src.id===source?.id)||
+    b.years.length-a.years.length||b.groups.length-a.groups.length);
+  const summary=current?`${current.groups.length} 张分类表 · ${current.sources.length} 个来源`:
+    `内地 31 个省区市中，${covered} 个有省级或市级职业样本。联合调查单列。`;
+  return `<section class="pr" aria-label="地区与来源">
+    <div class="pr-panel"><div class="pr-flex"><div><div class="pr-kicker">工资年度　/　${period(years)}</div><h2>${active?esc(active)+' · 薪酬资料':'各地薪酬资料'}</h2></div>
+      <a class="pr-reset" href="#careers/regions"${active?'':' aria-current="page"'}>全部地区</a></div>
+      <p>${summary}${active?'':' 亮格从左至右代表逐年有记录，空格表示暂无数据。'}</p>
+      ${active?'<details class="pr-more"><summary>切换地区</summary>':''}
+      <nav class="pr-grid" aria-label="选择调查地区">${places.filter(p=>catalog.provinces.has(p.name)).map(p=>`<a href="#careers/regions/${p.key}" ${active===p.name?'aria-current="page"':''}
+        aria-label="${esc(p.name)}，${p.years.length?p.years.join('、')+' 年有记录':'暂无职业样本'}" class="${p.groups.length?'':'pr-off'}">
+        <span>${esc(p.name)}</span>${historyStrip(p.years,years)}</a>`).join('')}<a href="#careers/atlas">省份行业榜 ${icon('arrow',13)}</a></nav>
+      <nav class="pr-joint" aria-label="跨地区调查"><span>联合调查</span>${places.filter(p=>!catalog.provinces.has(p.name)&&p.sources.length).map(p=>
+        `<a href="#careers/regions/${p.key}"${active===p.name?' aria-current="page"':''}>${p.name==='长三角'?'长三角 · 示范区制造业':'川渝地区'}</a>`).join('')}</nav>
+      ${active?'</details>':''}
+      <p class="pr-atlas">${catalog.provinces.has(active)?
+        `<a href="#careers/atlas/${current.key}/0/non/${catalog.yearbook.last}/sectors/value/cn">查看${esc(active)}各行业年平均工资和走势 →</a>`:
+        '<a href="#careers/atlas">查 31 个省区市的分行业年平均工资 →</a>'}</p>
+      ${floors(active)}
+    </div>
+    <div class="pr-tools">
+      <div><h2>${q?'匹配的来源':'调查目录'} <small aria-live="polite">${list.length} 个</small></h2>
+      <p>每周检查，目录读取失败后隔天重试。最近 ${checked} / ${records.length} 个渠道读到目录。工资年度以报告内的调查期为准。</p></div>
+      <select data-w-field="scope" aria-label="筛选地区来源">${[['all','全部来源'],['tables','有职业数据'],['gaps','待核或异常']].map(([v,t])=>
+        `<option value="${v}"${w.scope===v?' selected':''}>${t}</option>`).join('')}</select>
+      <button type="button" class="w-find" data-w-act="find">${icon('search',15)} 搜索</button>
+    </div>
+    ${q?`<p class="pr-query">「${esc(q)}」· 匹配岗位显示该表最新年度的年薪中位数，各表单独计算。 <button data-w-act="all">清除搜索</button></p>`:''}
+    <div class="pr-cards">${list.map(row=>publication(row,years,q)).join('')||'<p>暂无符合条件的来源。<a href="#careers/regions">查看全部地区</a></p>'}</div>
+    <p class="pr-notes">目录检查不代表已经收录全部公告。图片、表头变更、缺少调查年份或数值异常的报告需核对后收录。各调查的范围、职业分类和年度不同，请在同表内比较。</p>
+  </section>`;
+}
+function sourceGuide(key){
+  if(!catalog)return '';
+  const entry=catalog.entries.get(key),id=entry?.source.id||(key==='gd'?'gdsource':'');
+  const src=catalog.bySource.get(id);
+  if(!src)return '';
+  const meta=dataset(key);
+  return `<div class="pr-guide"><a href="#careers/regions/${id}">${icon('grid',16)} 换地区与查看来源</a>
+    <span>${esc(src.place)} · ${meta.observed.length} 个工资年度${scopeNote(key)?' · '+scopeNote(key):''}</span>
+    <a href="#careers/history/${key}">查看历年薪酬 →</a></div>`;
+}
+
+export {regionView,sourceGuide,inventory};

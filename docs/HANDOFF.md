@@ -2,6 +2,15 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-27 · v37 各地薪酬周检、十年行业工资、AI 同源对照
+
+从 main `19f5c48` 建立 `codex/v37-regional-pay`。见 [#4 开工留言](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8116681323)，正式提交、线上检查和抓取结果以 #4 后续留言及 Actions 为准。
+
+- [地区与来源](https://wuge1481.github.io/infodiff/#careers/regions)与[薪酬说明](PAY.md)列明来源、复核、已知缺项及恢复办法。职业样本首批覆盖 25 个省区市，跨地区调查单列。[省份行业榜](https://wuge1481.github.io/infodiff/#careers/atlas)覆盖内地 31 个省区市，工资年从 2016 年开始。两类数据分开排名。请保留内置的 v36 数据，地区档案有内容重叠时自动去重。
+- 现有 `extras.mjs` 调用 `pay-update.mjs`，复用同一个更新工作流。Python 采集、候选核验和写入详见 [PAY.md](PAY.md)。未改问答 Worker 和私人计划存储。采集只走登记的官方域名。失败保留年度表。新报表的未知格式、数字异常和同年修订须核对。
+- [AI 同源对照](https://wuge1481.github.io/infodiff/#airank/v2/common)与两两复算复用 v2 的参照池，固定来源和参赛者解释名次改变。见 [MODELS.md](MODELS.md)。原有 v1、v2 和历史分卷算法继续可用。
+- 本机验证包括官网样本重读、重试和缺年、三种浏览器内核的筛选与下载、无效档案回退、Edge 离线和旧链接。未覆盖所有真机或未来网页改版。运行 `node check.mjs` 及 `python -m unittest discover -s pay`。回退前保留之后新增的公开数据，入口、脚本和缓存清单一起处理。
+
 ## 2026-12-27 · v36 总榜双版本、薪酬历史与留言反馈
 
 从 main `8987ac3` 建立 `codex/v36-benchmarks-pay`。参见[开工说明](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8114618982)、[权重建议](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8114637077)和[四项反馈](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8103450523)。发布后以 #4 交接与 Actions 记录核对正式提交和部署状态。

@@ -73,12 +73,19 @@ function stage(work, entries) {
   }
   writeFileSync(join(work,'package.json'),JSON.stringify({type:'module'}));
   const site=join(work,'site');
+  const pay=join(root,'pay');
+  if(existsSync(pay)){
+    mkdirSync(join(work,'pay'),{recursive:true});
+    for(const name of ['collect.py','documents.py','web.py','readers.py','yearbook.py','yearbook-layout.json','images.txt','middle.json','sources.json','requirements.txt']){
+      if(existsSync(join(pay,name)))copyFileSync(join(pay,name),join(work,'pay',name));
+    }
+  }
   cpSync(bundled,site,{
     recursive:true,filter:path=>!['data','history'].includes(relative(bundled,path)),
   });
   writeData(entries,site);
   // 旧版工作区和备份可能早于新栏目。只补缺失的公开种子，保留已有进度和快照。
-  for (const name of ['learn.json','perks.json','anime.json']) {
+  for (const name of ['learn.json','perks.json','anime.json','pay-reports.json']) {
     const seed=join(bundled,'data',name), target=join(site,'data',name);
     if (!existsSync(target) && existsSync(seed)) copyFileSync(seed,target);
   }

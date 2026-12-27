@@ -25,6 +25,18 @@ function read(name) {
   catch (e) { errors.push(`无法读取 ${name}: ${safeError(e)}`); return null; }
 }
 
+try {
+  const {readCatalog}=await import('./site/pay-catalog.js');
+  const reports=read('pay-reports.json');
+  const pay=readCatalog(reports);
+  for(const t of reports.tables.filter(t=>t.hashBasis==='rows')){
+    check(createHash('sha256').update(JSON.stringify(t.rows)).digest('hex')===t.sha256,
+      '核录薪酬行与校验值不符 '+t.key+' '+t.year);
+  }
+  check([...pay.provinces].every(area=>pay.sources.some(s=>s.place===area&&s.province===area)),
+    '地区薪酬缺少省级目录');
+} catch (e) { errors.push('地区薪酬档案不可用 '+safeError(e)); }
+
 const meta = read("meta.json");
 const news = read("news.json");
 const weather = read("weather.json");

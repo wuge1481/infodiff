@@ -14,3 +14,7 @@ deploy.bat
 *.key
 *.p12
 *.pfx
+
+# 薪酬报告读取器的本地缓存
+__pycache__/
+*.pyc

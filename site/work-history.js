@@ -1,7 +1,7 @@
-import {esc,external,icon} from './ui.js?v=36';
-import {saveFile} from './reader-store.js?v=36';
-import {amount,units,percentile} from './work-core.js?v=36';
-import {seriesNames,years,payView,payState,payLink,olderWuhan,csv} from './pay-history.js?v=36';
+import {esc,external,icon} from './ui.js?v=37';
+import {saveFile} from './reader-store.js?v=37';
+import {amount,units,columnLabels,highLow,catalog,wages} from './work-core.js?v=37';
+import {seriesNames,dataset,payView,payState,payLink,olderWuhan,csv} from './pay-history.js?v=37';
 
 const d=(x,n=1)=>Number.isFinite(x)?(x>0?'+':'')+x.toFixed(n)+'%':'—';
 const select=(name,label,items,value)=>`<label class="w-select"><span>${label}</span>
@@ -9,6 +9,7 @@ const select=(name,label,items,value)=>`<label class="w-select"><span>${label}</
     `<option value="${esc(k)}"${String(k)===String(value)?' selected':''}>${esc(v)}</option>`).join('')}</select></label>`;
 const button=(key,label,attr='')=>`<button type="button" data-w-act="pay" data-w-key="${esc(key)}" ${attr}>${label}</button>`;
 const controls={p50:'P50 中位',p10:'P10 低位',p25:'P25 下四分位',p75:'P75 上四分位',p90:'P90 高位'};
+const choicesFor=key=>highLow(key)?{...controls,p10:'原表低位数',p90:'原表高位数'}:controls;
 const sourceLink=s=>s?external(s.url,esc(s.title)+' ↗')+(s.attachment?'　'+external(s.attachment,'原表附件 ↗'):''):'';
 const historyN=n=>n>1?n+' 年记录':'单年';
 function options(v,q) {
@@ -18,7 +19,7 @@ function options(v,q) {
   const title=mix?'行业':'职业';
   return `<div class="ph-fields">
     ${select('key','调查表',Object.entries(seriesNames),cfg.key)}
-    ${mix?'<div class="ph-mean">指标　年平均工资</div>':select('metric','观察指标',Object.entries(controls),cfg.metric)}
+    ${mix?'<div class="ph-mean">指标　年平均工资</div>':select('metric','观察指标',Object.entries(choicesFor(cfg.key)),cfg.metric)}
     ${select('unit','显示',Object.entries(units),cfg.unit)}
     ${select('a',title+' A',matched.some(r=>r.id===cfg.a)?choices:[['',matched.length?'选择搜索结果':'没有匹配项'],...choices],matched.some(r=>r.id===cfg.a)?cfg.a:'')}
     ${select('b','对比 '+title+' B',[['','只看 A'],...pair],cfg.b??'')}
@@ -38,7 +39,7 @@ function runs(points){
   return groups;
 }
 function figure(v) {
-  const {cfg,lines,mix}=v;
+  const {cfg,lines,mix,axis:years}=v;
   const band=!mix&&lines.length===1&&cfg.metric==='p50';
   const vals=lines.flatMap(l=>l.points.filter(p=>p.value!=null).flatMap(p=>band?[p.values[1],p.values[3]]:[p.value]));
   const unit=cfg.unit==='month'?12:10000;
@@ -59,13 +60,13 @@ function figure(v) {
       <div class="ph-guide-line" style="left:${x(years.indexOf(cfg.year))}%"></div>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${traces}</svg>${dots}
     </div>
-    <div class="ph-years" role="group" aria-label="选择工资年度">${years.map(year=>
-      button(year,year,`aria-pressed="${cfg.year===year}"`)).join('')}</div>
+    <div class="ph-years${years.length>7?' ph-long':''}" role="group" aria-label="选择工资年度">${years.map(year=>
+      button(year,years.length>7?'<span>'+String(year).slice(0,2)+'</span>'+String(year).slice(2):year,`aria-label="${year} 年" aria-pressed="${cfg.year===year}"`)).join('')}</div>
     <p class="ph-muted">按年份查看数值。没有同口径记录的年份留空，不跨年连线。</p></div>`;
 }
 
 function readout(v) {
-  const {cfg,lines,common}=v;
+  const {cfg,lines,common,axis:years}=v;
   return `<aside class="ph-read" aria-live="polite">
     <h3>${cfg.year} 年 · ${v.metric}</h3>
     ${lines.map((line,j)=>{
@@ -81,7 +82,7 @@ function readout(v) {
 }
 function sourceTable(v,line,i) {
   const {cfg,mix}=v;
-  const header=mix?['平均工资']:percentile;
+  const header=mix?['平均工资']:columnLabels(cfg.key);
   return `<section class="ph-evidence"><h3><span class="ph-ink-${i}">${i?'B':'A'} · ${esc(line.name)}</span>　${historyN(line.count)}</h3>
     <div class="ph-ehead"><span>工资年度</span>${header.map(h=>`<span>${h}</span>`).join('')}<span>同比</span><span>出处</span></div>
     ${line.points.map(p=>`<div class="ph-erow ${p.year===cfg.year?'ph-active':''}">
@@ -108,7 +109,7 @@ function movers(v,w) {
 }
 function payHeader(v) {
   const {cfg,lines}=v;
-  const title=v.mix?'年平均工资':controls[cfg.metric];
+  const title=v.mix?'年平均工资':choicesFor(cfg.key)[cfg.metric];
   return `<header class="w-hero ph-top">
     <div class="ph-title"><div class="w-eyebrow"><i></i>公开版　/　${cfg.year} 工资年度</div>
       <h1>薪酬历史</h1><p>${seriesNames[cfg.key]} · ${title}</p></div>
@@ -122,13 +123,19 @@ function payHeader(v) {
 }
 
 function historyView(w,q,v=payView(w.pay,q)) {
-  const {cfg,mix,list,multiple,common,lines}=v;
+  const {cfg,mix,list,multiple,common,lines,axis}=v;
+  const entry=catalog?.entries.get(cfg.key);
+  const current=wages[cfg.key]?.some(r=>r[0]===cfg.a);
+  const first=axis[0],last=axis.at(-1);
   const unit=units[cfg.unit];
   return `<section class="w-panel ph${mix?' ph-industry':''}">
-    <div class="w-info"><div><h2>年度对比 · 2020–2025</h2>
-      <p>按工资年度展示。${seriesNames[cfg.key]}共 ${list.length} 项，${multiple} 项有多个年度。${mix?'各行业取平均工资，含单列合计。':'各职业取五个年薪分位数。'}</p></div>
-      <a href="#careers/${mix?'national':cfg.key==='whArchive'?'wh':cfg.key+'/'+cfg.a}">返回当期榜 ${icon('arrow',14)}</a></div>
+    <div class="w-info"><div><h2>年度对比 · ${first}${first===last?'':'–'+last}</h2>
+      <p>按工资年度展示。${seriesNames[cfg.key]}共 ${list.length} 项，${multiple} 项有多个年度。${mix?'各行业取平均工资，含单列合计。':highLow(cfg.key)?'原表只标明低位数和高位数，未指定两端的百分位。':'各职业取五个年薪分位数。'}</p></div>
+      <a href="#careers/${mix?'national':cfg.key==='whArchive'?'wh':cfg.key+(current?'/'+cfg.a:'')}">返回当期榜 ${icon('arrow',14)}</a></div>
     ${options(v,q)}
+    ${mix&&catalog?`<div class="ph-regional"><a href="#careers/atlas/cn/${cfg.a}/${cfg.key==='ns'?'non':'private'}/${cfg.year}/areas/value/cn">比较这一行业在各省份的工资 ↗</a></div>`:''}
+    ${entry?`<div class="ph-regional"><a href="#careers/regions/${entry.source.id}">查看${entry.source.place}的来源与更新状态 ↗</a>
+      <span>${entry.latest.level.endsWith('同名摘录')?'只收录能与职业'+entry.latest.level.slice(0,2)+'名称逐字匹配的岗位。':cfg.key==='delta'?'仅限上海青浦、江苏吴江、浙江嘉善的制造业样本。':cfg.key==='js'?'2025 年原表部分名称截断，保留原文。':''}仅在同一调查、同一分类层级内匹配同名职业。</span></div>`:''}
     ${cfg.missing?'<p class="warn">链接中的样本或对比项不可用，已显示上方所选项目。</p>':''}
     ${cfg.key.startsWith('wh')?`<div class="ph-note">武汉 2022 年旧表按具体岗位发布，未与 2025 年职业中类或数字职业拼接。
       ${cfg.key==='whArchive'?'<a href="#careers/history/whDigital">查看数字职业表</a>':'<a href="#careers/history/whArchive">查阅 167 个旧表岗位</a>'}　${external(olderWuhan,'查看 2022 年旧表 ↗')}
@@ -136,7 +143,7 @@ function historyView(w,q,v=payView(w.pay,q)) {
     <div class="ph-pair">${figure(v)}${readout(v)}</div>
     <div class="ph-flex ph-sources"><h3>逐年原表 · ${unit}</h3>${button('share',icon('link',15)+' 复制对比链接')}</div>
     ${lines.map((l,i)=>sourceTable(v,l,i)).join('')}
-    <div class="ph-note">同比只看相邻年份，累计只比较首末两个有记录的年份。${common?'固定样本名次仅在本表六年有记录的 '+common+' 项内按当前指标排序，合计除外。':''}
+    <div class="ph-note">同比只看相邻年份，累计只比较首末两个有记录的年份。${common>=2?'固定样本名次仅在本表连续 '+axis.length+' 年都有记录的 '+common+' 项内按当前指标排序，合计除外。':'没有足够的连续共同样本，不计算固定样本排名。'}
       ${mix?'计算采用公布年额，统计范围与经济普查调整会影响比较，可能与官方可比口径的增速不同。':'名称相同仍可能有样本和调查方法变化，分位数不是薪资上下限。'}
       金额为名义工资，月额按年薪除以 12 取整。各年样本独立，不能据此推算个人加薪。
       ${external('https://github.com/wuge1481/infodiff/blob/main/docs/WORK.md','数据与匹配说明 ↗')}</div>
@@ -159,7 +166,7 @@ async function historyAction(el,{state,render,notify,main,search}) {
     if(cfg.a===cfg.b)cfg.b=null;
     if(field==='a')clear();
   } else if(field==='metric'||field==='unit')cfg[field]=el.value;
-  else if(years.includes(+key))cfg.year=+key;
+  else if(dataset(cfg.key).axis.includes(+key))cfg.year=+key;
   else if(key==='clear')clear();
   else if(key==='more')w.limit+=18;
   else if(key==='find') {

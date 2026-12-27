@@ -2,14 +2,17 @@
 
 免费、免登录的公开信息看板。日常使用从 [今日简报](https://wuge1481.github.io/infodiff/) 打开。项目自身坚持免费运营，不设广告、付费墙和用户画像。各服务商的流量、托管和模型调用仍可能收费。
 
-## v36 使用指南
+## v37 使用指南
 
 点顶部「全部」或按 `Ctrl / ⌘ + K` 打开 33 个栏目，输入「番剧」「小测」「学生 API」等词可直接跳转。「自定导航」可在今日解读后面置顶两个常用栏目，选择仅保存在当前浏览器。`/` 仍用于搜索当前页面。
 
 | 想做什么 | 从哪里开始 |
 | --- | --- |
 | 比较薪酬、福利与发展 | [职业榜](https://wuge1481.github.io/infodiff/#careers) 按原调查分组，点开看五档年薪、技能和晋升难点。每次可对比三个岗位 |
-| 跟踪历年薪酬 | [薪酬历史](https://wuge1481.github.io/infodiff/#careers/history) 查看 2020 至 2025 年公开样本，选择两个职业、五个分位或行业均值，核对逐年原表并下载 CSV |
+| 跟踪历年薪酬 | [薪酬历史](https://wuge1481.github.io/infodiff/#careers/history) 按调查表比较两个职业，查历史名次、年薪分布和同比，核对原表并下载 CSV |
+| 查各地职业样本 | [地区与来源](https://wuge1481.github.io/infodiff/#careers/regions) 看哪些年份有数据、最近检查和待核公告。详见[自动更新与回补](docs/PAY.md) |
+| 比较分行业工资 | [省份行业榜](https://wuge1481.github.io/infodiff/#careers/atlas) 比较内地 31 个省区市私营、非私营单位年平均工资，查看 2016 年以来的年度走势 |
+| 复核 AI 排名 | [同源对照](https://wuge1481.github.io/infodiff/#airank/v2/common) 只比较做过同一组评测的型号，查看与原 v2 顺序的差别和未入选原因 |
 | 找能尝试的收入途径 | [赚钱榜](https://wuge1481.github.io/infodiff/#income) 按小时、天、月分开。展开查看样品、机会入口、条件和结算风险 |
 | 只在自己的浏览器制定计划 | [私人计划](https://wuge1481.github.io/infodiff/plan.html) 可临时试用或独立加密保存。换设备请携带加密备份和口令。[数据口径和维护](docs/WORK.md) |
 | 比较同一事件的不同报道 | [报道对照](https://wuge1481.github.io/infodiff/#pulse) 中展开来源，或从两列各自选择一条材料。复制链接指向本期话题，后续快照可能变化 |
@@ -90,6 +93,8 @@ infodiff/
 ├── perks.mjs                # AI 福利：平台赠送与海外免费 API 数据
 ├── anime.mjs                # 新番时间线：季度番表、下一话放送时刻与 Bangumi 周表
 ├── extras.mjs               # 历史回看与来源健康索引
+├── pay-update.mjs           # 地区薪酬与年鉴到期检查、校验和写入
+├── pay/                     # 公告来源、解析器和离线测试
 ├── self-host.mjs            # 独立运行、定时任务与备份
 ├── serve.mjs                # 本地预览服务器
 ├── site/                    # 前端(部署目录)
@@ -103,6 +108,9 @@ infodiff/
 │   ├── feeds.js             # 新闻、天气、热搜和侧栏
 │   ├── consensus.js         # 信息差 AI 总榜 v1
 │   ├── consensus-v2.js      # 标准分、权重对照与历史回算
+│   ├── comparable.js        # 固定评测来源和参赛者的 v2 对照
+│   ├── pay-atlas.js         # 分地区、分行业工资比较与历年曲线
+│   ├── pay-regions.js       # 公告目录、收录范围与最近检查
 │   ├── pay-history.js       # 薪酬原表、年度比较与导出
 │   ├── work-history.js      # 薪酬历史页面
 │   ├── track-record.js      # 月度记录、旧榜兼容与校验
@@ -133,7 +141,7 @@ infodiff/
 - 热搜默认列出前六个平台和当前平台。展开可查看全部，搜索始终覆盖所有平台。展开“来源与翻译状态”时再读取新闻和统计数据。问答入口在顶栏。
 - 打开网页会检查页面和数据版本，默认每 5 分钟、切回前台和恢复联网时复查。阅读设置可调整间隔或关闭。正在阅读或编辑时先提示更新。可转发[最新简报](https://wuge1481.github.io/infodiff/#digest)、[AI 总榜](https://wuge1481.github.io/infodiff/#airank)和[历年原榜最新一期](https://wuge1481.github.io/infodiff/#trends/archive/track=text&on=latest)。
 - 搜索按板块过滤，热搜跨平台检索。新闻收藏、已读、主题、自动刷新和服务配置沿用原有的 `infodiff-*` 键。
-- 修改静态资源时请同步更新 `sw.js` 的缓存版本、预缓存清单、`index.html`、`manifest.webmanifest` 及模块导入中的资源版本。当前为 v36。私人入口 `plan.html` 的版本也要一致。按需载入的 JSON 仍优先取网络数据。
+- 修改静态资源时请同步更新 `sw.js` 的缓存版本、预缓存清单、`index.html`、`manifest.webmanifest` 及模块导入中的资源版本。当前为 v37。私人入口 `plan.html` 的版本也要一致。按需载入的 JSON 仍优先取网络数据。
 - 发布前检查手机窄屏、日夜模式、归档切换与复制、来源打开、搜索及清空、收藏、天气和本机问答。保留主分支中定时任务新生成的数据。
 
 ## 本地预览
