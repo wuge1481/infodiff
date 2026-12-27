@@ -2,191 +2,228 @@
   "summary": "本期材料有限，请对照各条原始链接阅读。",
   "items": [
     {
-      "topic": "朝鲜黑客借多款大模型实施FaceStealer诈骗，FBI称涉案超4亿美元",
-      "category": "军事/安全",
-      "overview": "据WSJ报道，新曝光的服务器数据显示朝鲜黑客在FaceStealer虚假视频通话骗局中使用了Gemini、ChatGPT、Claude和Grok，FBI将该骗局与超过4亿美元被盗加密货币关联；手法为劫持他人账号后发出邀请。",
-      "why": "这是主流大模型被系统性用于国家级网络犯罪的直接报道，涉及金额巨大。",
-      "implication": "AI平台的身份验证与滥用检测、交易所与支付机构的反欺诈风控将面临更高要求。",
-      "next": "关注FBI与相关厂商的后续披露及是否有更多受害机构名单。",
-      "sources": [
-        {
-          "title": "WSJ: Newly exposed server data shows North Korean hackers used Gemini, ChatGPT, Claude and Grok in FaceStealer, a fake v",
-          "source": "X · AI 机构与人物",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5Bel9aTG5DZjBFdjk5c3FYVFRaUkNPRzd0b05haG56NXd2aUQ5MXlfV0ZBWkVzT001cm9kcHYyb3RFWG9XeTNZME5CNjBZd3JVQnVxWW81RXQ2azJJZGNGa3Y2Zw?oc=5"
-        },
-        {
-          "title": "The North Korean FaceStealer Hack Was a Feat of Evil Genius",
-          "source": "Lemmy 科技热议",
-          "url": "https://lemmy.world/post/56244338"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "AI安全",
-        "朝鲜",
-        "加密货币诈骗"
-      ]
-    },
-    {
-      "topic": "消息称黑客利用AI攻击中国50多家支付机构",
-      "category": "军事/安全",
-      "overview": "联合早报称黑客利用AI攻击中国50多家支付机构；知乎热榜讨论提到黑客借助AI攻击多家银企直联支付账户，有企业被盗百万元。",
-      "why": "若属实，说明AI驱动的攻击已从单点渗透扩展到批量针对支付基础设施。",
-      "implication": "企业银企直联账户的权限管理与异常交易监测需重新评估。",
-      "next": "等待监管或涉事机构的正式通报与损失核实。",
-      "sources": [
-        {
-          "title": "消息：黑客利用AI攻击中国50多家支付机构 - 联合早报",
-          "source": "联合早报",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBQZEIySFg3RjFzVXp0OU91S1o4YXhUYTI0bGdOZWFObGo2Wm0wVnZ2NDhlZFFuc1FHLUozc3U2NHppMmtFMDAxNTRmcGVPaHFtNFk2Z0EwTldKdTlKM1lrUDRTT3dtNThBeV9n?oc=5"
-        },
-        {
-          "title": "黑客借助 AI 攻击多家银企直联支付账户，有企业被盗百万元，将造成哪些影响？企业安全防护体系还能应对吗？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2120432258137976834"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "AI安全",
-        "支付",
-        "企业风控"
-      ]
-    },
-    {
-      "topic": "OKX称AI已替代99%手动编码，2027年转型AI原生公司",
+      "topic": "中国微短剧产量激增，AI制作占比超94%",
       "category": "科技/AI",
-      "overview": "OKX创始人兼CEO Star Xu发文称，从2027年起单纯编写源代码的价值将持续下降并趋近于零；目前OKX已通过AI替代99%的手动编码工作，目标2027年成为真正的AI原生公司，并警告长期依赖外包和第三方软件的风险。",
-      "why": "头部加密交易平台公开给出AI替代编码的比例与时间表，是产业界少见的量化表态。",
-      "implication": "软件外包与第三方依赖的商业模式可能承压，工程能力自建的重要性被强调。",
-      "next": "关注OKX是否披露具体替代范围与质量指标，以及其他公司的跟进表态。",
+      "overview": "据X平台中文AI圈消息，中国今年前10个月上线约55万部微短剧，是去年全年的近17倍，其中AI制作的微短剧超过94%。",
+      "why": "AI已深度渗透内容生产，微短剧成为AI规模化落地的典型场景，产量爆发式增长可能重塑内容生态与监管需求。",
+      "implication": "AI生成内容占比极高，可能引发内容质量、版权和平台审核的新挑战，同时推动AI视频生成工具需求。",
+      "next": "可查证官方统计口径、AI微短剧的商业模式及监管政策动向。",
       "sources": [
         {
-          "title": "吴说获悉，OKX 创始人兼 CEO Star Xu 发文表示，从 2027 年起，单纯编写源代码的价值将持续下降，最终趋近于零。目前 OKX 已通过 AI 替代 99% 的手动编码工作，目标是在 2027 年转型为真正的 AI 原生公司。他",
+          "title": "中国今年前10个月上线今55万部微短剧，是去年全年的近17倍，其中人工智能（AI）制作的微短剧超过94%。 https://t.co/gE26BDqhTw - X",
           "source": "X · 中文 AI 圈",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5WNTlUVGJRXzhxeWNuTjZheGlsQ0VQcDBKaTlOOWxoc21CTG1pQWIxSERhWWFnNlZpLUxpYm1GR2szODZ5NWJuajJyQl9NZl9idWpwQm5GeDRBRkhwaE11eTQyQWhvQQ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBBX01lVVZ2S0R2M3dTOEU4M3dEMEtSdTlDZzVOZ2FVbmIxMHg5NGxEZko3UTFtS2taU1oxbUVqUnBsOXJjQVllUXJYZEVMYzAwWm41bWxKcHVqZDRUcmc?oc=5"
         }
       ],
       "insufficient": true,
       "tags": [
-        "AI编码",
-        "加密行业",
-        "组织转型"
+        "微短剧",
+        "AIGC",
+        "内容产业"
       ]
     },
     {
-      "topic": "美军军舰被拍到出现在古巴近海，距离海滩约 12 公里，释放了什么信号？美古发生军事冲突的可能性有多大？",
-      "category": "国际/时政",
+      "topic": "Open Mercato CI事件：维护者账户泄露CI密钥至公开日志",
+      "category": "科技/AI",
+      "overview": "X平台开源与开发者消息称，Open Mercato项目一名有写权限的维护者账户被用于将存储的CI密钥（包括npm和代码签名密钥）打印到公开的GitHub Actions日志中。",
+      "why": "开源项目CI/CD安全事件可能导致供应链攻击，影响下游用户和软件分发安全。",
+      "implication": "需紧急轮换相关密钥，并审查开源项目权限管理和日志脱敏机制。",
+      "next": "关注项目方是否发布安全公告、密钥是否被滥用。",
+      "sources": [
+        {
+          "title": "🚨 OPEN MERCATO CI INCIDENT: MAINTAINER ACCOUNT USED TO PRINT STORED CI SECRETS, INCLUDING NPM AND CODE-SIGNING KEYS, IN",
+          "source": "X · 开源与开发者",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1zN1ptZkszRFl5b2RhdlM1X0tKSENCZFlfVTgxMkRMeHEySkF0N3BUb1ZCNmpOcjlOY01iUG1tZmFLQTUxX0Zva2ZPMVVmVWNtVTFkVnNfbm5ibzBkc2c5N3k0UQ?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "开源安全",
+        "CI/CD",
+        "供应链"
+      ]
+    },
+    {
+      "topic": "三星电子发生数据泄露，员工个人信息外泄",
+      "category": "科技/AI",
+      "overview": "据东方财富和虎嗅报道，三星电子发生数据泄露，超过1600条记录外泄，包含员工手机号等个人信息；韩国个人信息保护委员会已展开调查。",
+      "why": "大型科技公司员工数据泄露可能引发隐私合规风险，并影响企业声誉。",
+      "implication": "可能促使韩国加强数据保护执法，企业需强化内部访问控制。",
+      "next": "关注调查结果、泄露范围是否扩大及三星的应对措施。",
+      "sources": [
+        {
+          "title": "有报道称三星电子发生数据泄露 员工个人信息外泄 - 东方财富",
+          "source": "谷歌新闻·科学",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5IWk9vQXIzYVgzVWhjOVVFMW5XbE1mdC1IdFB3TmoweE9vMWR1M2RvZVFaam9qZzBWVk80Mk1Mbm9Ydy1XM2xEM3lBLVRSVUtkb2RSTlhnb1VzMzQ0NGxBbw?oc=5"
+        },
+        {
+          "title": "三星发生数据泄露，员工信息外泄。 周日有报道称，三星电子发生数据泄露，超过1600条记录外泄，包含员工手机号等个人信息。报道称，个人信息保护委员会在收到该议员办公室的信息后，已于12月23日对本次攻击展开调查。事件报告显示，黑客从三星芯片部",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308170.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "数据泄露",
+        "隐私",
+        "三星"
+      ]
+    },
+    {
+      "topic": "国家气候中心：此次为超强厄尔尼诺，今年峰值有系统监测记录以来最强。 据“央视财经”官方微博消息，中国国家气候中心对当前的厄尔尼诺事件作出判断，此次是超强厄尔尼诺",
+      "category": "财经/市场",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "美军军舰被拍到出现在古巴近海，距离海滩约 12 公里，释放了什么信号？美古发生军事冲突的可能性有多大？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2120283015544955853"
+          "title": "国家气候中心：此次为超强厄尔尼诺，今年峰值有系统监测记录以来最强。 据“央视财经”官方微博消息，中国国家气候中心对当前的厄尔尼诺事件作出判断，此次是超强厄尔尼诺。中国气象局气象分析师胡啸表示，连续多月海温距平达2.5℃以上即属“超强”级别，",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308164.html"
         },
         {
-          "title": "面对美国军事威胁，古巴已进入备战状态，古巴现有军事力量和防御体系能应对来自美国的压力吗？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2120468740366262283"
-        },
-        {
-          "title": "36岁博主小李教练心梗离世",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=36%E5%B2%81%E5%8D%9A%E4%B8%BB%E5%B0%8F%E6%9D%8E%E6%95%99%E7%BB%83%E5%BF%83%E6%A2%97%E7%A6%BB%E4%B8%96&rankType=1"
-        },
-        {
-          "title": "古巴国家主席：不会投降",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723787220322094630/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723787220322094630%22%2C%22hot_board_impr_id%22%3A%22202612271601114B8387EA42A7408EEE37%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%8F%A4%E5%B7%B4%E5%9B%BD%E5%AE%B6%E4%B8%BB%E5%B8%AD%EF%BC%9A%E4%B8%8D%E4%BC%9A%E6%8A%95%E9%99%8D%22%7D&rank=&style_id=40132&topic_id=7723787220322094630"
-        },
-        {
-          "title": "古巴已进入备战状态",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28384385&topic_name=%E5%8F%A4%E5%B7%B4%E5%B7%B2%E8%BF%9B%E5%85%A5%E5%A4%87%E6%88%98%E7%8A%B6%E6%80%81"
-        },
-        {
-          "title": "美国古巴紧张局势加剧，美军舰现身古巴近海",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34793801"
+          "title": "视频丨太平洋“发烧”了？“超强”厄尔尼诺如何影响我国",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261227A069E100"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "1-11月电子行业利润同比增长1倍，国产替代带来增量空间",
-      "category": "财经/市场",
-      "overview": "新华解读称1-11月电子行业利润同比增长1倍，国产替代带来增量空间。",
-      "why": "电子行业利润翻倍是国产替代成效的量化信号，涉及产业链多个环节。",
-      "implication": "半导体设备、材料与封测等环节的国产化订单可能继续释放。",
-      "next": "查看细分行业利润结构与国产化率数据。",
-      "sources": [
-        {
-          "title": "【新华解读】1-11月电子行业利润同比增长1倍国产替代带来增量空间- 中国金融信息网 - 中国金融信息网",
-          "source": "谷歌新闻·芯片",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ndll2dkl2Y3MtLVBKd1dPWk9McnVZMmIxeVNhb19EM0cxQnQ4OWlQNkR1R1BUWGhVTHFLeWNfRG9VUDFIRTJhTXlmU2h6WEVCQ1g4VUtQRzk5dWY0TzlCRVRRRTVQYXM?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "电子行业",
-        "国产替代",
-        "利润"
-      ]
-    },
-    {
-      "topic": "英伟达HBM需求份额预计从71%降至43%",
+      "topic": "马斯克预判AI明年走向",
       "category": "科技/AI",
-      "overview": "X平台芯片与硬件信息称，英伟达在HBM总需求中的份额将从去年的71%降至今年的57%、明年的43%，长期供应协议（LTA）可限制短期需求下滑的影响。",
-      "why": "HBM是AI算力瓶颈环节，需求份额变化反映客户结构与供应格局的调整。",
-      "implication": "HBM供应商的客户集中度与议价能力可能变化，需关注其他AI芯片厂商的采购放量。",
-      "next": "核对原始数据来源与各HBM厂商的产能规划。",
+      "overview": "新浪网报道马斯克对AI明年走向作出预判。",
+      "why": "马斯克作为AI领域关键人物，其预判可能影响行业预期和投资情绪。",
+      "implication": "需结合其具体言论判断对AI技术路线和监管讨论的影响。",
+      "next": "查证预判的具体内容及上下文。",
       "sources": [
         {
-          "title": "Nvidia's HBM demand share to fall ➡️Nvidia's share of total HBM demand will fall from 71% last year to 57% this year and",
-          "source": "X · 芯片与硬件",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBZcVEyaHlGVXA4UDJzcjVlLUlMZnZYc3hpbEpINnZ3SFMtcG1zaGpndHNlUWVxZmRCVFZ3ZnJ1ZmpLMWJkNVFmNHZVWE4xY3czQVdPem1PZVBFVEV6dXlTQkpBX1U?oc=5"
+          "title": "马斯克预判AI明年走向 - 新浪网",
+          "source": "谷歌新闻·AI",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5PVzhxdjFERk1zNnBrNUt4cE53Q2ZFUVBfLUZGc0Y5VGVhanE5RFlYc1ZmekdlTExvWUJNeEROV0RGS2dLWHotOVphWktGNXV1dUxKUjM4UDBxS3hqV1R6bEFOaHc2aUFETkViZUpTQ0IyS2JsTnZrOFo2SXdicXc?oc=5"
         }
       ],
       "insufficient": true,
       "tags": [
-        "HBM",
-        "英伟达",
-        "芯片供应链"
+        "马斯克",
+        "AI趋势"
       ]
     },
     {
-      "topic": "多家中国公司抵制Anthropic",
+      "topic": "Anthropic工程师称开源模型开发者不相信超级智能",
+      "category": "科技/AI",
+      "overview": "凤凰网科技报道，Anthropic工程师表示做开源模型的人根本不相信超级智能。",
+      "why": "反映AI安全与开源阵营之间的理念分歧，可能影响开源模型的发展方向和监管讨论。",
+      "implication": "加剧关于AI安全治理与开源自由的争论。",
+      "next": "查证原话背景及开源社区回应。",
+      "sources": [
+        {
+          "title": "Anthropic工程师：做开源模型的人，根本不相信超级智能 - 凤凰网科技",
+          "source": "谷歌新闻·开源动态",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5URVJaQnloN3JNZXVhR0hkNFF1cjN3VzhlNmp2cVRrQzF1TjcteVd5b09qd2gwLWEzd2cwZ29MMzVRLVFEVTFrdW1sQ2w?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "Anthropic",
+        "开源模型",
+        "AI安全"
+      ]
+    },
+    {
+      "topic": "多家中国企业反制 Anthropic：声湃、蚂蚁 inclusionAI、原点星辉接连出手，限制 Claude 爬取或使用相关资源",
       "category": "科技/AI",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
-        {
-          "title": "多家中国公司抵制Anthropic",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E5%A4%9A%E5%AE%B6%E4%B8%AD%E5%9B%BD%E5%85%AC%E5%8F%B8%E6%8A%B5%E5%88%B6Anthropic"
-        },
         {
           "title": "多家中国企业反制 Anthropic：声湃、蚂蚁 inclusionAI、原点星辉接连出手，限制 Claude 爬取或使用相关资源",
           "source": "IT之家",
           "url": "https://m.ithome.com/html/1047928.htm"
+        },
+        {
+          "title": "多家中国公司抵制Anthropic",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E5%A4%9A%E5%AE%B6%E4%B8%AD%E5%9B%BD%E5%85%AC%E5%8F%B8%E6%8A%B5%E5%88%B6Anthropic"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
+      "topic": "Cloudsmith发布AI技能注册表，面向智能体技能治理",
+      "category": "科技/AI",
+      "overview": "InfoQ中文报道，Cloudsmith发布面向智能体技能治理的AI技能注册表。",
+      "why": "AI智能体技能治理成为新需求，注册表可能推动技能标准化与安全管理。",
+      "implication": "为企业管理AI智能体技能提供基础设施，影响Agent生态发展。",
+      "next": "关注产品功能细节及行业采用情况。",
+      "sources": [
+        {
+          "title": "Cloudsmith 发布面向智能体技能治理的 AI 技能注册表",
+          "source": "InfoQ 中文",
+          "url": "https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4?utm_source=rss&utm_medium=article"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "AI智能体",
+        "技能治理",
+        "Cloudsmith"
+      ]
+    },
+    {
+      "topic": "Vercel AI Gateway上线Auto Routing功能",
+      "category": "科技/AI",
+      "overview": "Vercel更新宣布AI Gateway现已提供Auto Routing功能。",
+      "why": "自动路由可优化AI模型调用成本与性能，降低开发者多模型管理复杂度。",
+      "implication": "可能推动AI网关成为多模型调度标准组件。",
+      "next": "查看功能文档及定价策略。",
+      "sources": [
+        {
+          "title": "Auto Routing is now available on AI Gateway",
+          "source": "Vercel 更新",
+          "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "AI网关",
+        "Vercel",
+        "模型路由"
+      ]
+    },
+    {
+      "topic": "GitHub Secret Scanning新增Anthropic和Baseten检测器",
+      "category": "科技/AI",
+      "overview": "GitHub更新宣布Secret scanning增加Anthropic和Baseten的密钥检测器。",
+      "why": "扩展密钥泄露检测范围，有助于防止AI服务密钥意外公开。",
+      "implication": "提升使用Anthropic和Baseten的开发者的安全防护。",
+      "next": "了解检测器覆盖的密钥类型及启用方式。",
+      "sources": [
+        {
+          "title": "Secret scanning adds Anthropic and Baseten detectors",
+          "source": "GitHub 更新",
+          "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "GitHub",
+        "密钥扫描",
+        "安全"
+      ]
+    },
+    {
       "topic": "信达生物全球首创眼科新药申报上市获受理",
       "category": "健康/科学",
-      "overview": "东方财富报道信达生物全球首创眼科新药申报上市获受理，讨论其能否改写眼底病药物竞争格局。",
-      "why": "创新眼科药物进入上市申报阶段，涉及眼底病这一患者基数较大的领域。",
-      "implication": "若获批将影响现有眼底病治疗药物的竞争格局。",
-      "next": "核实药品名称、适应症与审评时间表。",
+      "overview": "东方财富报道，信达生物全球首创眼科新药申报上市获受理，可能改写眼底病药物竞争格局。",
+      "why": "创新眼科药物若获批将填补治疗空白，影响眼底病市场竞争。",
+      "implication": "需关注审评进度及潜在竞品。",
+      "next": "查证药物靶点、适应症及临床数据。",
       "sources": [
         {
           "title": "信达生物全球首创眼科新药申报上市获受理，能否改写眼底病药物竞争格局？ - 东方财富",
@@ -196,94 +233,30 @@
       ],
       "insufficient": true,
       "tags": [
-        "创新药",
-        "眼科",
-        "上市申报"
+        "信达生物",
+        "眼科药物",
+        "新药申报"
       ]
     },
     {
-      "topic": "视频丨太平洋“发烧”了？“超强”厄尔尼诺如何影响我国",
-      "category": "社会/民生",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "topic": "IASLC分享FDA对Ivonescimab在EGFR突变肺癌的决策",
+      "category": "健康/科学",
+      "overview": "IASLC在X平台分享FDA关于Ivonescimab用于EGFR突变肺癌的决策。",
+      "why": "该决策可能影响肺癌治疗格局及中国创新药出海前景。",
+      "implication": "需明确FDA是批准、拒绝还是其他决定。",
+      "next": "查证FDA具体决定内容及Ivonescimab临床数据。",
       "sources": [
         {
-          "title": "视频丨太平洋“发烧”了？“超强”厄尔尼诺如何影响我国",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261227A069E100"
-        },
-        {
-          "title": "国家气候中心：此次为超强厄尔尼诺，今年峰值有系统监测记录以来最强。 据“央视财经”官方微博消息，中国国家气候中心对当前的厄尔尼诺事件作出判断，此次是超强厄尔尼诺。中国气象局气象分析师胡啸表示，连续多月海温距平达2.5℃以上即属“超强”级别，",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308164.html"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "马斯克称SpaceX与特斯拉高性能软件均用C/C++，仅少量场景用Rust",
-      "category": "科技/AI",
-      "overview": "搜狐网报道马斯克称SpaceX和特斯拉所有高性能软件均采用C/C++编写，仅少量场景使用Rust。",
-      "why": "头部工程团队的语言选择对开发者生态有示范效应。",
-      "implication": "Rust在关键系统的推广节奏可能被重新讨论，C/C++的长期地位仍被强调。",
-      "next": "核实原始发言语境与具体使用场景。",
-      "sources": [
-        {
-          "title": "马斯克称SpaceX和特斯拉所有高性能软件均采用C/C++编写，仅少量场景使用Rust - 搜狐网",
-          "source": "谷歌新闻·互联网",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMUc3V1dBTFBjSFp6cGoyRmYtVVlrWFN4NXJwN3MwRUN5VjJzM0xQdElDcE1mNlhZWEZjSGI1ZFpjX1hzN2JRSDFMNTZOakpiQXlvU2VZN2NHT1hFNTNhRzhkdXdiTmhGd0ZhSXNKQUl3ZGUwQlluV1lLU1daLXVzS0padm9aR3BD?oc=5"
+          "title": "IASLC Shares FDA Decision on Ivonescimab in EGFR-Mutant Lung Cancer @IASLC https://t.co/I0BOUoYXoO - X",
+          "source": "X · 医药与临床",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5Zbi1BXy10V0RFQlgyMU5hT2dXUkZ2MXZZV0w5SWRYdWlrZ01ZM3hJWEl1emhmOUtfdk5mbTBiNjBwRjdqNGdVbXRmbGVPRlJ2VlNwZUs2MWlFcHVnS0JB?oc=5"
         }
       ],
       "insufficient": true,
       "tags": [
-        "编程语言",
-        "Rust",
-        "C++"
-      ]
-    },
-    {
-      "topic": "中国化学1-11月签订合同金额3741.52亿元",
-      "category": "财经/市场",
-      "overview": "东方财富报道中国化学1-11月签订合同金额3741.52亿元。",
-      "why": "大型工程企业合同额是基建与化工投资景气的观察指标。",
-      "implication": "可对照后续订单转化与营收确认节奏判断行业需求。",
-      "next": "查看合同结构中国内与海外占比。",
-      "sources": [
-        {
-          "title": "中国化学：1—11月签订合同金额3741.52亿元 - 东方财富",
-          "source": "谷歌新闻·化学",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1UdXBlbnlxeG9kdHFwY0pyOUpUR0hpc08xdVZLWjZmdjhfWW14MzlXcmE4a0MzQUMzSjRQRk9mQ1lwM2xqeTlMdzlYbTVoUnBHNURtZmlTb3l1a1hCVDRTNg?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "中国化学",
-        "合同额",
-        "基建"
-      ]
-    },
-    {
-      "topic": "专家称明年“两新”政策将有进有退，建议合理确定补贴退坡节奏",
-      "category": "财经/市场",
-      "overview": "IT之家报道专家分析明年“两新”政策将有进有退，建议合理确定家电、手机补贴退坡节奏。",
-      "why": "补贴节奏直接影响家电与手机消费的短期需求。",
-      "implication": "相关品类销量可能随补贴退坡出现波动，厂商需调整备货与定价。",
-      "next": "等待正式政策文件与补贴细则。",
-      "sources": [
-        {
-          "title": "专家分析明年“两新”政策将有进有退，建议合理确定家电、手机补贴退坡节奏",
-          "source": "IT之家",
-          "url": "https://www.ithome.com/1/048/167.htm"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "以旧换新",
-        "消费补贴",
-        "家电手机"
+        "Ivonescimab",
+        "肺癌",
+        "FDA"
       ]
     }
   ],
@@ -291,13 +264,13 @@
     "version": 1,
     "review": "rules",
     "flags": 0,
-    "links": 508,
-    "groups": 506,
-    "duplicates": 9
+    "links": 509,
+    "groups": 507,
+    "duplicates": 7
   },
   "method": "remote",
   "date": "2026-12-27",
-  "updatedAt": "2026-12-27T08:03:29.708Z",
-  "fingerprint": "bf081ff2e8383556",
+  "updatedAt": "2026-12-27T08:25:16.054Z",
+  "fingerprint": "13cb034ccc9eca1d",
   "stale": false
 }
