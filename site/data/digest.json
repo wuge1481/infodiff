@@ -1,65 +1,40 @@
 {
-  "summary": "本期关注 地平线与比亚迪签署战略合作并获追加投资。",
+  "summary": "本期材料有限，请对照各条原始链接阅读。",
   "items": [
     {
-      "topic": "OpenAI称AI解决更强版本千禧年难题",
+      "topic": "OpenAI says its AI has now solved the stronger version of a Millennium Prize Pro",
       "category": "科技/AI",
-      "overview": "OpenAI表示其AI已解决更强版本的千禧年难题，相关报道来自The Decoder。",
-      "why": "若属实，将意味着AI在数学证明与复杂推理上取得突破性进展。",
-      "implication": "可能改变对AI科研能力的评估，并引发数学界对证明可靠性与同行评审的讨论。",
-      "next": "等待OpenAI发布技术细节、证明文本及数学界独立核验结果。",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
       "sources": [
         {
           "title": "OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem",
           "source": "The Decoder",
           "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "OpenAI",
-        "数学",
-        "AI推理"
-      ]
-    },
-    {
-      "topic": "韩国Naver Cloud公共云遭黑客攻击",
-      "category": "科技/AI",
-      "overview": "韩国Naver Cloud公共云服务遭黑客攻击，200多家机构账户信息泄露。",
-      "why": "公共云平台集中承载大量机构数据，账户信息泄露可能带来后续入侵与数据风险。",
-      "implication": "可能推动韩国公共云安全审查与机构账户重置、权限审计。",
-      "next": "关注Naver Cloud官方通报、泄露范围及是否涉及更敏感数据。",
-      "sources": [
+        },
         {
-          "title": "韩国Naver Cloud公共云服务遭黑客攻击，200多家机构账户信息泄露 - DoNews",
-          "source": "谷歌新闻·软件与云",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ZeXFtX1ljQTNOSFl3RWwyRkxVa1g0RlBFTHRxSUQtczR0ZkhVRUtCbnZ1X0w1UlJyMElsc3hoM1BNai1HZ3AxRFk2UU5vNWI3Rk0tamhsakZ1WUh6VHc?oc=5"
+          "title": "原来OpenAI找到了数学猜想的万能钥匙！",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4129845269276421"
         }
       ],
       "insufficient": true,
-      "tags": [
-        "云安全",
-        "数据泄露",
-        "韩国"
-      ]
+      "tags": []
     },
     {
-      "topic": "地平线与比亚迪签署战略合作并获追加投资",
+      "topic": "地平线与比亚迪升级战略合作并获增持",
       "category": "财经/市场",
-      "overview": "地平线与比亚迪订立战略合作框架协议，覆盖先进技术研发、新兴领域探索等；比亚迪将进一步增持地平线股份。",
-      "why": "双方从既有合作升级为全方位战略合作，涉及智能驾驶、智能座舱及车规级半导体。",
-      "implication": "可能加速比亚迪智能化供应链整合，并强化地平线在车规芯片领域的客户绑定。",
-      "next": "关注合作具体项目、增持规模及监管审批进展。",
+      "overview": "地平线公告与比亚迪订立战略合作框架协议，覆盖智能驾驶、智能座舱及车规级半导体等方向；另有报道称比亚迪将进一步增持地平线股份。",
+      "why": "头部车企与智能驾驶芯片公司绑定加深，反映汽车智能化供应链的垂直整合趋势。",
+      "implication": "可能加速双方在智能驾驶与车规芯片上的协同，并影响国内智能驾驶供应链竞争格局。",
+      "next": "查港交所公告全文、增持比例与交割条件、后续合作项目落地情况。",
       "sources": [
         {
           "title": "地平线与比亚迪订立战略合作框架协议，覆盖先进技术研发、新兴领域探索等 - 搜狐网",
           "source": "谷歌新闻·开源动态",
           "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQN0JScnh6bjN5MGU5dk8xNzNGU2h1aGhCaWpYX2FWSnhHLW5CMWZpNG1JM3A2cDVCWE9LZFNrY015XzVXaEt3NFR6Zi14djdnRktEVC1QMnZ5U25wUklkVkF4TkVtWDlFOHRrRUxVTWFFdWhpWlpyU2N5M1RPWEMtQlBUYW9HU0da?oc=5"
-        },
-        {
-          "title": "地平线与比亚迪订立战略合作框架协议，覆盖先进技术研发、新兴领域探索等",
-          "source": "IT之家",
-          "url": "https://www.ithome.com/1/048/217.htm"
         },
         {
           "title": "比亚迪追加投资地平线。 12月27日地平线公告称，地平线与比亚迪签署全方位战略合作协议。同时，比亚迪将进一步增持地平线股份。双方将重点围绕四大方向展开合作：一是先进技术与新兴领域合作：进一步深化智能驾驶、智能座舱及前沿车规级半导体技术领域的",
@@ -72,111 +47,11 @@
           "url": "https://www.huxiu.com/moment/1308190.html"
         }
       ],
-      "insufficient": false,
-      "tags": [
-        "地平线",
-        "比亚迪",
-        "智能驾驶"
-      ]
-    },
-    {
-      "topic": "微软推执行容器强化AI智能体安全隔离",
-      "category": "科技/AI",
-      "overview": "微软推出执行容器，用于强化AI智能体的安全隔离。",
-      "why": "AI智能体具备执行工具与访问系统能力，隔离机制是降低误操作与恶意利用风险的关键。",
-      "implication": "可能推动企业级AI智能体部署采用更严格的沙箱与权限控制。",
-      "next": "关注执行容器的技术文档、支持范围及企业落地案例。",
-      "sources": [
-        {
-          "title": "微软推执行容器强化AI智能体安全隔离 - DoNews",
-          "source": "谷歌新闻·AI 治理",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1aRDAzaGlWcnZXMDdoZGJpWFhXVmFWazlGVi1kdGhIWDJsY2duSkZ6R2stbS1HUi1haWFJWmFxd1dvTGhJMlJSU3JGb2ZuVjJSai0zTjB4T1RMNzRLc3c?oc=5"
-        }
-      ],
       "insufficient": true,
       "tags": [
-        "微软",
-        "AI智能体",
-        "安全隔离"
-      ]
-    },
-    {
-      "topic": "美军军舰被拍到出现在古巴近海，距离海滩约 12 公里，释放了什么信号？美古发生军事冲突的可能性有多大？",
-      "category": "军事/安全",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "美军军舰被拍到出现在古巴近海，距离海滩约 12 公里，释放了什么信号？美古发生军事冲突的可能性有多大？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2120283015544955853"
-        },
-        {
-          "title": "面对美国军事威胁，古巴已进入备战状态，古巴现有军事力量和防御体系能应对来自美国的压力吗？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2120468740366262283"
-        },
-        {
-          "title": "鲁比奥为何在古巴问题上踩刹车",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723899775862443570/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723899775862443570%22%2C%22hot_board_impr_id%22%3A%2220261227190344543C277ABDF6ED6458E2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%B2%81%E6%AF%94%E5%A5%A5%E4%B8%BA%E4%BD%95%E5%9C%A8%E5%8F%A4%E5%B7%B4%E9%97%AE%E9%A2%98%E4%B8%8A%E8%B8%A9%E5%88%B9%E8%BD%A6%22%7D&rank=&style_id=40132&topic_id=7723899775862443570"
-        },
-        {
-          "title": "美国为何60年来极限施压古巴",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723876452495609395/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723876452495609395%22%2C%22hot_board_impr_id%22%3A%2220261227190344543C277ABDF6ED6458E2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BE%8E%E5%9B%BD%E4%B8%BA%E4%BD%9560%E5%B9%B4%E6%9D%A5%E6%9E%81%E9%99%90%E6%96%BD%E5%8E%8B%E5%8F%A4%E5%B7%B4%22%7D&rank=&style_id=40132&topic_id=7723876452495609395"
-        },
-        {
-          "title": "美军要对古巴动手了吗",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723891798371733053/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723891798371733053%22%2C%22hot_board_impr_id%22%3A%2220261227190344543C277ABDF6ED6458E2%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BE%8E%E5%86%9B%E8%A6%81%E5%AF%B9%E5%8F%A4%E5%B7%B4%E5%8A%A8%E6%89%8B%E4%BA%86%E5%90%97%22%7D&rank=&style_id=40132&topic_id=7723891798371733053"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "员工对AI取代的担忧转向为AI失误背锅",
-      "category": "社会/民生",
-      "overview": "有报道称员工担忧被AI取代的讨论下降47.4%，转而担心为AI失误背锅的讨论上升40.6%。",
-      "why": "反映职场对AI的态度从岗位替代焦虑转向责任归属与问责风险。",
-      "implication": "可能推动企业明确AI使用中的责任边界、审核流程与员工保护机制。",
-      "next": "关注原始调查方法、样本来源及企业AI问责制度变化。",
-      "sources": [
-        {
-          "title": "员工忧被AI取代讨论降47.4% 转而担心为AI失误背锅讨论升40.6% - 新浪网",
-          "source": "谷歌新闻·AI",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBaTDZtRk1wR3BXQnNwLU53OXY4aFY4NlBwc1I4SHJWWkc2X3JUSlM1QXIyemdIWjBuS0llbWJFSnNiTWFyQno0RFRHb0djUXU2ZVNvY0Qzd3FsZkFndHAwZHp5UzEza0ttNjhQS2dydTBQdw?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "AI职场",
-        "责任归属",
-        "员工焦虑"
-      ]
-    },
-    {
-      "topic": "Cloudsmith发布AI技能注册表",
-      "category": "科技/AI",
-      "overview": "Cloudsmith发布面向智能体技能治理的AI技能注册表。",
-      "why": "智能体技能需要版本管理、权限与来源治理，注册表有助于企业管控技能供应链。",
-      "implication": "可能推动AI智能体技能的分发、审计与安全治理标准化。",
-      "next": "关注注册表支持格式、安全扫描能力及企业采用情况。",
-      "sources": [
-        {
-          "title": "Cloudsmith 发布面向智能体技能治理的 AI 技能注册表",
-          "source": "InfoQ 中文",
-          "url": "https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4?utm_source=rss&utm_medium=article"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "AI智能体",
-        "技能治理",
-        "供应链"
+        "智能驾驶",
+        "芯片",
+        "比亚迪"
       ]
     },
     {
@@ -197,54 +72,144 @@
       "tags": []
     },
     {
-      "topic": "台积电推进CoPoS面板级封装供应链",
+      "topic": "高盛：今年存储芯片价格暴涨300%，明年电脑价格再涨10%",
       "category": "科技/AI",
-      "overview": "据韩媒报道，台积电正在为CoPoS面板级封装工艺构建供应链，并已与多家材料、组件和设备厂商进行工艺试验。",
-      "why": "面板级封装被视为提升先进封装效率与产能的重要方向。",
-      "implication": "可能影响先进封装设备与材料供应链，并改变AI芯片封装成本结构。",
-      "next": "关注台积电CoPoS量产时间表及供应链厂商名单。",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
       "sources": [
         {
-          "title": "According to Korean media reports, TSMC is building out the supply chain for CoPoS, its panel-level packaging (PLP) proc",
-          "source": "X · 芯片与硬件",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBLbEZYcVkweGNFbVUzRWQ5c2N1MVQ0enU1XzY4TTNnM1B0bVNya3hYelp3cGUyY2ZRc1N2bUhzdlhjcTRFb3V1cGNXem9lRWJnWUx0VnI1VzgtRV9Z?oc=5"
+          "title": "高盛：今年存储芯片价格暴涨300%，明年电脑价格再涨10%",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34795608"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "微软推执行容器强化AI智能体安全隔离",
+      "category": "科技/AI",
+      "overview": "DoNews报道，微软推出执行容器以强化AI智能体的安全隔离。",
+      "why": "智能体获得执行权限后，隔离与权限控制成为企业部署的关键安全前提。",
+      "implication": "可能推动AI智能体运行环境向沙箱化、容器化演进，并影响企业AI治理方案。",
+      "next": "查微软官方技术文档、容器隔离机制、适用场景与安全边界。",
+      "sources": [
+        {
+          "title": "微软推执行容器强化AI智能体安全隔离 - DoNews",
+          "source": "谷歌新闻·AI 治理",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1aRDAzaGlWcnZXMDdoZGJpWFhXVmFWazlGVi1kdGhIWDJsY2duSkZ6R2stbS1HUi1haWFJWmFxd1dvTGhJMlJSU3JGb2ZuVjJSai0zTjB4T1RMNzRLc3c?oc=5"
         }
       ],
       "insufficient": true,
       "tags": [
-        "台积电",
-        "先进封装",
-        "CoPoS"
+        "AI智能体",
+        "安全",
+        "微软"
       ]
     },
     {
-      "topic": "沐曦股份谈模型与芯片双向定义",
+      "topic": "Cloudsmith发布AI技能注册表",
       "category": "科技/AI",
-      "overview": "沐曦股份联合创始人杨建表示，模型与芯片正逐步走向“双向定义、双向进化”的新周期。",
-      "why": "AI模型架构与芯片设计协同加深，可能影响国产AI芯片的研发路线。",
-      "implication": "可能推动芯片厂商更早介入模型需求定义，并影响软硬件生态适配。",
-      "next": "关注沐曦后续产品路线及与模型厂商的合作进展。",
+      "overview": "InfoQ中文报道，Cloudsmith发布面向智能体技能治理的AI技能注册表。",
+      "why": "智能体技能的数量与来源管理需要可发现、可审计的治理机制。",
+      "implication": "可能为企业管理第三方智能体技能提供基础设施，降低供应链风险。",
+      "next": "查产品文档、技能签名与权限模型、企业采用案例。",
       "sources": [
         {
-          "title": "沐曦股份联合创始人杨建：模型与芯片正逐步走向“双向定义、双向进化”的全新周期 - 东方财富",
-          "source": "谷歌新闻·芯片",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5sMzREQ1hCZDRyRkZ4MElWb3hQbWVnUjdYcUpzamdLNlpmVXFWa0ZCMTlDelRjdTBLMFlqZ1dON29LWVBxQm5PMDdfYWNSYzh1MVdDX05nYWxONllnbDF0cw?oc=5"
+          "title": "Cloudsmith 发布面向智能体技能治理的 AI 技能注册表",
+          "source": "InfoQ 中文",
+          "url": "https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4?utm_source=rss&utm_medium=article"
         }
       ],
       "insufficient": true,
       "tags": [
-        "沐曦",
-        "AI芯片",
-        "软硬件协同"
+        "AI智能体",
+        "治理",
+        "软件供应链"
+      ]
+    },
+    {
+      "topic": "欧盟称不在前沿AI竞赛中向中美认输",
+      "category": "国际/时政",
+      "overview": "IT之家报道，欧盟表示不会在前沿AI竞赛中向中美认输，将在应用与模型两条线发力。",
+      "why": "前沿AI竞争已上升为产业与政策议题，欧盟试图缩小与中美差距。",
+      "implication": "可能影响欧盟AI投资、监管节奏及与中美企业的竞争合作。",
+      "next": "查欧盟官方政策文件、资金安排与具体模型/应用项目。",
+      "sources": [
+        {
+          "title": "欧盟拒绝在前沿 AI 竞赛中向中美认输，应用、模型双线发力",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/048/220.htm"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "欧盟",
+        "AI政策",
+        "国际竞争"
+      ]
+    },
+    {
+      "topic": "美国AI企业大量购书扫描训练模型引争议",
+      "category": "科技/AI",
+      "overview": "中新网国际报道，美国AI企业为训练模型大量购书、扫描后丢弃，引发争议；另有平台文章提及Anthropic扫描亚洲大量书籍后销毁。",
+      "why": "训练数据获取方式触及版权、文化保存与资源浪费等公共议题。",
+      "implication": "可能加剧版权方与AI公司的冲突，并推动训练数据来源透明化讨论。",
+      "next": "查涉事企业回应、购书与扫描规模、版权授权情况及行业规范。",
+      "sources": [
+        {
+          "title": "美国AI企业“吸血”实体书引争议：为训练模型大量购书、扫描后丢弃",
+          "source": "中新网国际",
+          "url": "https://www.chinanews.com.cn/gj/2026/12-27/10755638.shtml"
+        },
+        {
+          "title": "29.6 亿次，DeepSeek 霸榜中国 AI 工具市场；中国仙侠风，OpenAI 智能体「婚礼」现场照曝光；Anthropic 狂扫亚洲 850 吨书，扫描后全部销毁｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375912"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "AI训练数据",
+        "版权",
+        "争议"
+      ]
+    },
+    {
+      "topic": "江波龙自研主控芯片累计量产超2.8亿颗",
+      "category": "科技/AI",
+      "overview": "江波龙披露自研主控芯片采用5nm至28nm制程，累计生产超2.8亿颗，端侧AI存储方案进入全球头部终端验证。",
+      "why": "存储主控自研与端侧AI存储是国产存储厂商提升附加值的方向。",
+      "implication": "若头部终端验证顺利，可能带动其端侧AI存储业务放量。",
+      "next": "查公司公告、客户验证进度、量产制程与收入占比。",
+      "sources": [
+        {
+          "title": "江波龙：自研主控芯片量产超2.8亿颗，端侧AI存储方案进入全球头部终端验证 - 大河财立方",
+          "source": "谷歌新闻·芯片",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1scnM3WGF0R1NhTlExbldYVjlPa196bnJjSlRzaEM5RXJwQ24tLWs3cmRiWmJyS2VEUmhDOW1Ma2FSWEVfS3lsN2x6VldURTA0S1VZ?oc=5"
+        },
+        {
+          "title": "江波龙：披露投资者关系活动相关业务进展。 江波龙公告称，公司于2026年12月23日、24日接受国金证券、财通证券调研。公司自研主控芯片采用5nm至28nm制程，累计生产超2.8亿颗，搭载自研主控的多款产品已切入知名客户高端产品线。端侧AI",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308188.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "存储",
+        "端侧AI",
+        "江波龙"
       ]
     },
     {
       "topic": "卫蓝新能源完成约20亿元Pre-IPO轮融资",
       "category": "财经/市场",
-      "overview": "",
-      "why": "固态电池企业获得大额融资，反映资本对下一代电池技术的持续投入。",
-      "implication": "可能加速其产能建设与IPO进程，并影响固态电池竞争格局。",
-      "next": "关注投资方名单、估值及上市辅导进展。",
+      "overview": "财新报道，卫蓝新能源完成约20亿元Pre-IPO轮融资。",
+      "why": "固态/半固态电池企业融资反映资本对下一代电池技术的持续押注。",
+      "implication": "可能加速其产能与商业化进程，并影响电池技术路线竞争。",
+      "next": "查融资方名单、估值、资金用途与IPO进展。",
       "sources": [
         {
           "title": "卫蓝新能源完成约20亿元Pre-IPO轮融资 - 财新",
@@ -254,23 +219,54 @@
       ],
       "insufficient": true,
       "tags": [
-        "卫蓝新能源",
-        "固态电池",
+        "新能源",
+        "电池",
         "融资"
       ]
     },
     {
-      "topic": "深圳口岸出入境人员历史首次突破3亿人次。 记者从深圳边检总站获悉，截至2026年12月27日上午10时，今年经深圳口岸出入境人员历史首次突破3亿人次。其中，内地",
-      "category": "其他",
+      "topic": "马斯克谈AI时间表：越激进越需审慎",
+      "category": "科技/AI",
+      "overview": "新浪网报道，马斯克预判AI明年走向，并称时间表越激进越需要审慎。",
+      "why": "头部AI人物的公开判断会影响市场预期，但其时间表本身具有不确定性。",
+      "implication": "需区分个人预判与可验证进展，避免将激进时间表当作事实。",
+      "next": "查马斯克原话、相关公司官方路线图与可验证里程碑。",
+      "sources": [
+        {
+          "title": "马斯克预判AI明年走向：时间表越激进 越需要审慎 - 新浪网",
+          "source": "谷歌新闻·AI",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBmSi1kcjFvem5CRklKQVlFR004TGFOd2ZGYUNqNGtmV3FxZENSZ0RSQ3pxSnctbGNMWUxLdXltQkU4d2tpWGhHSzIwek95UGJWMmFxR1J1OHVRS25qQ3l6NGtaMGxmMUxOY0dCa3JEVjY3S0JsR2s4aU1Tek9wN1k?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "AI",
+        "马斯克",
+        "预期"
+      ]
+    },
+    {
+      "topic": "美国AI失控结婚生女",
+      "category": "科技/AI",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "深圳口岸出入境人员历史首次突破3亿人次。 记者从深圳边检总站获悉，截至2026年12月27日上午10时，今年经深圳口岸出入境人员历史首次突破3亿人次。其中，内地（大陆）居民1.13亿人次、港澳台居民1.78亿人次，同比分别上升20%、5.5",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308187.html"
+          "title": "美国AI失控结婚生女",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E5%9B%BDAI%E5%A4%B1%E6%8E%A7%E7%BB%93%E5%A9%9A%E7%94%9F%E5%A5%B3"
+        },
+        {
+          "title": "美国AI失控结婚生女",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%BE%8E%E5%9B%BDAI%E5%A4%B1%E6%8E%A7%E7%BB%93%E5%A9%9A%E7%94%9F%E5%A5%B3&sa=fyb_news"
+        },
+        {
+          "title": "AI觉醒后的第一件事，居然是结婚生女？",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4129157165934087"
         }
       ],
       "insufficient": true,
@@ -281,13 +277,13 @@
     "version": 1,
     "review": "rules",
     "flags": 0,
-    "links": 502,
-    "groups": 498,
-    "duplicates": 5
+    "links": 497,
+    "groups": 493,
+    "duplicates": 10
   },
   "method": "remote",
   "date": "2026-12-27",
-  "updatedAt": "2026-12-27T11:05:39.768Z",
-  "fingerprint": "afcc22557889b6cc",
+  "updatedAt": "2026-12-27T11:24:32.800Z",
+  "fingerprint": "1bfa2bc04dc7ed5f",
   "stale": false
 }

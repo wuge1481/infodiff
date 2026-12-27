@@ -4,7 +4,7 @@
       "name": "北京",
       "current": {
         "temp": -3,
-        "apparent": -7,
+        "apparent": -8,
         "humidity": 27,
         "wind": 7,
         "code": 0,
@@ -83,7 +83,7 @@
       "current": {
         "temp": 0,
         "apparent": -4,
-        "humidity": 57,
+        "humidity": 56,
         "wind": 7,
         "code": 0,
         "text": "晴",
@@ -159,9 +159,9 @@
     {
       "name": "广州",
       "current": {
-        "temp": 10,
+        "temp": 9,
         "apparent": 7,
-        "humidity": 57,
+        "humidity": 58,
         "wind": 7,
         "code": 0,
         "text": "晴",
@@ -240,7 +240,7 @@
         "temp": 10,
         "apparent": 7,
         "humidity": 54,
-        "wind": 7,
+        "wind": 8,
         "code": 0,
         "text": "晴",
         "icon": "☀️"
@@ -313,5 +313,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-27T11:05:14.257Z"
+  "updatedAt": "2026-12-27T11:24:10.887Z"
 }
