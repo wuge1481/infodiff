@@ -5,8 +5,8 @@
       "current": {
         "temp": -3,
         "apparent": -8,
-        "humidity": 27,
-        "wind": 7,
+        "humidity": 28,
+        "wind": 8,
         "code": 0,
         "text": "晴",
         "icon": "☀️"
@@ -84,7 +84,7 @@
         "temp": 0,
         "apparent": -4,
         "humidity": 56,
-        "wind": 7,
+        "wind": 8,
         "code": 0,
         "text": "晴",
         "icon": "☀️"
@@ -160,8 +160,8 @@
       "name": "广州",
       "current": {
         "temp": 9,
-        "apparent": 7,
-        "humidity": 58,
+        "apparent": 6,
+        "humidity": 59,
         "wind": 7,
         "code": 0,
         "text": "晴",
@@ -313,5 +313,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-27T11:24:10.887Z"
+  "updatedAt": "2026-12-27T11:33:03.818Z"
 }

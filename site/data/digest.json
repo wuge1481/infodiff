@@ -2,12 +2,12 @@
   "summary": "本期材料有限，请对照各条原始链接阅读。",
   "items": [
     {
-      "topic": "OpenAI says its AI has now solved the stronger version of a Millennium Prize Pro",
+      "topic": "OpenAI宣称AI解决更强版千禧年难题",
       "category": "科技/AI",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "overview": "The Decoder报道称，OpenAI表示其AI已解决一个更强版本的千禧年难题；中文科技圈同期出现“AI找到数学猜想万能钥匙”等讨论。",
+      "why": "若属实，将把AI在数学研究中的角色从辅助工具推向独立解题，但材料未给出具体难题、证明与同行验证细节。",
+      "implication": "可能加剧对AI科研能力、数学证明可验证性及学术评价方式的讨论。",
+      "next": "核查OpenAI原始声明、具体难题名称、证明文本及独立数学界验证。",
       "sources": [
         {
           "title": "OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem",
@@ -21,37 +21,70 @@
         }
       ],
       "insufficient": true,
+      "tags": [
+        "OpenAI",
+        "数学",
+        "千禧年难题"
+      ]
+    },
+    {
+      "topic": "AI芯片短缺不等于泡沫免疫：凯茜·伍德乐观逻辑面临资本开支与回报率考验 - 虎嗅网",
+      "category": "科技/AI",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "AI芯片短缺不等于泡沫免疫：凯茜·伍德乐观逻辑面临资本开支与回报率考验 - 虎嗅网",
+          "source": "谷歌新闻·AI",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9WSndsMWVmRkcwNmlfTThSRGYxS3ZoQjlGaEdzYTQ3RzUwTzdJOWRvcENlSmJYZ25yeGswUk1hTTJJV1VydnJNZHdxR0lBdmVPZVlGdUhDeHpVSUN5?oc=5"
+        }
+      ],
+      "insufficient": true,
       "tags": []
     },
     {
-      "topic": "地平线与比亚迪升级战略合作并获增持",
-      "category": "财经/市场",
-      "overview": "地平线公告与比亚迪订立战略合作框架协议，覆盖智能驾驶、智能座舱及车规级半导体等方向；另有报道称比亚迪将进一步增持地平线股份。",
-      "why": "头部车企与智能驾驶芯片公司绑定加深，反映汽车智能化供应链的垂直整合趋势。",
-      "implication": "可能加速双方在智能驾驶与车规芯片上的协同，并影响国内智能驾驶供应链竞争格局。",
-      "next": "查港交所公告全文、增持比例与交割条件、后续合作项目落地情况。",
+      "topic": "一图看懂美国对华AI技术管制的四年演变。 不断升级的技术管制，能否巩固美国的领先优势，还是会倒逼中国加速技术自主？ 美国国会两党共同推动的《出口管制现代化法案》",
+      "category": "科技/AI",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
       "sources": [
         {
-          "title": "地平线与比亚迪订立战略合作框架协议，覆盖先进技术研发、新兴领域探索等 - 搜狐网",
-          "source": "谷歌新闻·开源动态",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQN0JScnh6bjN5MGU5dk8xNzNGU2h1aGhCaWpYX2FWSnhHLW5CMWZpNG1JM3A2cDVCWE9LZFNrY015XzVXaEt3NFR6Zi14djdnRktEVC1QMnZ5U25wUklkVkF4TkVtWDlFOHRrRUxVTWFFdWhpWlpyU2N5M1RPWEMtQlBUYW9HU0da?oc=5"
+          "title": "一图看懂美国对华AI技术管制的四年演变。 不断升级的技术管制，能否巩固美国的领先优势，还是会倒逼中国加速技术自主？ 美国国会两党共同推动的《出口管制现代化法案》，将如何重塑2027年的美中AI竞争格局？ https://t.co/CWUm2",
+          "source": "X · 中文 AI 圈",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE50ZFFHQmlmaThsa1I0NVFMTFdsUk8zSUZscGptN3RuN284Nm1NSkI3T3FFM215QllmM0Y1QWpXYmFUcTdENlJUUHEzQ2pPY0IxbWNGc2V0RUw2VXpKeGJmRA?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "AI企业购书训练模型引发争议",
+      "category": "科技/AI",
+      "overview": "中新网国际报道美国AI企业为训练模型大量购书、扫描后丢弃引发争议；极客公园材料称Anthropic扫亚洲850吨书后全部销毁。",
+      "why": "大模型训练数据获取与版权、文化资源保存之间的冲突正在具体化。",
+      "implication": "可能推动出版业、版权方与AI公司就数据授权、扫描留存和销毁责任形成新规则。",
+      "next": "核查涉事企业回应、购书与扫描规模、版权授权情况及是否涉及公共文化资源。",
+      "sources": [
+        {
+          "title": "美国AI企业“吸血”实体书引争议：为训练模型大量购书、扫描后丢弃",
+          "source": "中新网国际",
+          "url": "https://www.chinanews.com.cn/gj/2026/12-27/10755638.shtml"
         },
         {
-          "title": "比亚迪追加投资地平线。 12月27日地平线公告称，地平线与比亚迪签署全方位战略合作协议。同时，比亚迪将进一步增持地平线股份。双方将重点围绕四大方向展开合作：一是先进技术与新兴领域合作：进一步深化智能驾驶、智能座舱及前沿车规级半导体技术领域的",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308192.html"
-        },
-        {
-          "title": "地平线机器人：与比亚迪订立战略合作框架协议。 地平线机器人在港交所公告，于2026年12月25日，本公司与比亚迪股份有限公司订立战略合作框架协议，据此，本公司与比亚迪拟在汽车智能化技术与产品领域既有合作基础上，升级成为全方位战略合作关系，覆",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308190.html"
+          "title": "29.6 亿次，DeepSeek 霸榜中国 AI 工具市场；中国仙侠风，OpenAI 智能体「婚礼」现场照曝光；Anthropic 狂扫亚洲 850 吨书，扫描后全部销毁｜极客早知道",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375912"
         }
       ],
       "insufficient": true,
       "tags": [
-        "智能驾驶",
-        "芯片",
-        "比亚迪"
+        "训练数据",
+        "版权",
+        "Anthropic"
       ]
     },
     {
@@ -72,7 +105,50 @@
       "tags": []
     },
     {
-      "topic": "高盛：今年存储芯片价格暴涨300%，明年电脑价格再涨10%",
+      "topic": "比亚迪追加投资地平线。 12月27日地平线公告称，地平线与比亚迪签署全方位战略合作协议。同时，比亚迪将进一步增持地平线股份。双方将重点围绕四大方向展开合作：一是",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "比亚迪追加投资地平线。 12月27日地平线公告称，地平线与比亚迪签署全方位战略合作协议。同时，比亚迪将进一步增持地平线股份。双方将重点围绕四大方向展开合作：一是先进技术与新兴领域合作：进一步深化智能驾驶、智能座舱及前沿车规级半导体技术领域的",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308192.html"
+        },
+        {
+          "title": "地平线机器人：与比亚迪订立战略合作框架协议。 地平线机器人在港交所公告，于2026年12月25日，本公司与比亚迪股份有限公司订立战略合作框架协议，据此，本公司与比亚迪拟在汽车智能化技术与产品领域既有合作基础上，升级成为全方位战略合作关系，覆",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308190.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "星舰第16飞部署星链V3卫星",
+      "category": "科技/AI",
+      "overview": "新浪网材料称，星舰第16飞部署24颗星链V3卫星，助推器回收成本砍半至5000万美元内。",
+      "why": "星舰发射与回收成本若持续下降，将影响星链部署节奏和商业航天成本曲线。",
+      "implication": "可能加快低轨卫星互联网扩容，并压低大型运载发射的边际成本。",
+      "next": "核查发射任务官方记录、卫星入轨状态及回收成本口径。",
+      "sources": [
+        {
+          "title": "星舰第16飞部署24颗星链V3卫星 助推器回收成本砍半至5000万美元内 - 新浪网",
+          "source": "谷歌新闻·航天",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5YMEtOVmdHYkIydVN4Znp6TUptY1pCZldEOXNlcFBLeW1hQmhSdGVXNDlPWHlUWmZaR1pCak1JUUt5YVczWDR4UjVzbGQydjBvWnNIemlXRWctN0QtSWdQVkEyRk5YSUUxVmJ4eU1KblR1OTg?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "星舰",
+        "星链",
+        "商业航天"
+      ]
+    },
+    {
+      "topic": "上纬新材与复星旗下地中海度假集团签约，首个机器人项目落地三亚。 12月27日，界面新闻获悉，上纬新材与复星旗下地中海度假集团就度假场景的机器人应用达成合作，由旗",
       "category": "科技/AI",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -80,42 +156,43 @@
       "next": "",
       "sources": [
         {
-          "title": "高盛：今年存储芯片价格暴涨300%，明年电脑价格再涨10%",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34795608"
+          "title": "上纬新材与复星旗下地中海度假集团签约，首个机器人项目落地三亚。 12月27日，界面新闻获悉，上纬新材与复星旗下地中海度假集团就度假场景的机器人应用达成合作，由旗下启元机器人提供产品。首个项目已于本月在三亚·亚特兰蒂斯上线，涉及亲子互动及研学",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308193.html"
+        },
+        {
+          "title": "智元超拟人高阶智能机器人NORA将全球首发。 12月27日，智元发布预告称，智元超拟人高阶智能机器人NORA将于12月29日全球首发。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308191.html"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "微软推执行容器强化AI智能体安全隔离",
+      "topic": "从中国操作系统到一代人的机会，鸿蒙的故事才刚开始 - 雷科技",
       "category": "科技/AI",
-      "overview": "DoNews报道，微软推出执行容器以强化AI智能体的安全隔离。",
-      "why": "智能体获得执行权限后，隔离与权限控制成为企业部署的关键安全前提。",
-      "implication": "可能推动AI智能体运行环境向沙箱化、容器化演进，并影响企业AI治理方案。",
-      "next": "查微软官方技术文档、容器隔离机制、适用场景与安全边界。",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
       "sources": [
         {
-          "title": "微软推执行容器强化AI智能体安全隔离 - DoNews",
-          "source": "谷歌新闻·AI 治理",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1aRDAzaGlWcnZXMDdoZGJpWFhXVmFWazlGVi1kdGhIWDJsY2duSkZ6R2stbS1HUi1haWFJWmFxd1dvTGhJMlJSU3JGb2ZuVjJSai0zTjB4T1RMNzRLc3c?oc=5"
+          "title": "从中国操作系统到一代人的机会，鸿蒙的故事才刚开始 - 雷科技",
+          "source": "谷歌新闻·软件与云",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9IVmJ2RTlxck1TbzM0WS0xbW9Ncll1UWt0TTh3dXhwZzREV3JvejM1QThldHVrM2dlV2RVcmMzMmZCd0U0SGQ2QXlXWXVWQQ?oc=5"
         }
       ],
       "insufficient": true,
-      "tags": [
-        "AI智能体",
-        "安全",
-        "微软"
-      ]
+      "tags": []
     },
     {
-      "topic": "Cloudsmith发布AI技能注册表",
+      "topic": "Cloudsmith 发布面向智能体技能治理的 AI 技能注册表",
       "category": "科技/AI",
-      "overview": "InfoQ中文报道，Cloudsmith发布面向智能体技能治理的AI技能注册表。",
-      "why": "智能体技能的数量与来源管理需要可发现、可审计的治理机制。",
-      "implication": "可能为企业管理第三方智能体技能提供基础设施，降低供应链风险。",
-      "next": "查产品文档、技能签名与权限模型、企业采用案例。",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
       "sources": [
         {
           "title": "Cloudsmith 发布面向智能体技能治理的 AI 技能注册表",
@@ -124,149 +201,41 @@
         }
       ],
       "insufficient": true,
-      "tags": [
-        "AI智能体",
-        "治理",
-        "软件供应链"
-      ]
+      "tags": []
     },
     {
-      "topic": "欧盟称不在前沿AI竞赛中向中美认输",
-      "category": "国际/时政",
-      "overview": "IT之家报道，欧盟表示不会在前沿AI竞赛中向中美认输，将在应用与模型两条线发力。",
-      "why": "前沿AI竞争已上升为产业与政策议题，欧盟试图缩小与中美差距。",
-      "implication": "可能影响欧盟AI投资、监管节奏及与中美企业的竞争合作。",
-      "next": "查欧盟官方政策文件、资金安排与具体模型/应用项目。",
-      "sources": [
-        {
-          "title": "欧盟拒绝在前沿 AI 竞赛中向中美认输，应用、模型双线发力",
-          "source": "IT之家",
-          "url": "https://www.ithome.com/1/048/220.htm"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "欧盟",
-        "AI政策",
-        "国际竞争"
-      ]
-    },
-    {
-      "topic": "美国AI企业大量购书扫描训练模型引争议",
+      "topic": "SHA-512碰撞攻击研究",
       "category": "科技/AI",
-      "overview": "中新网国际报道，美国AI企业为训练模型大量购书、扫描后丢弃，引发争议；另有平台文章提及Anthropic扫描亚洲大量书籍后销毁。",
-      "why": "训练数据获取方式触及版权、文化保存与资源浪费等公共议题。",
-      "implication": "可能加剧版权方与AI公司的冲突，并推动训练数据来源透明化讨论。",
-      "next": "查涉事企业回应、购书与扫描规模、版权授权情况及行业规范。",
+      "overview": "Hacker News材料称出现针对SHA-512的37步和38步实用碰撞攻击。",
+      "why": "密码学哈希函数的碰撞攻击进展关系到数字签名、证书与数据完整性体系的安全评估。",
+      "implication": "需区分缩减排数攻击与完整SHA-512实际风险，但相关研究会影响密码算法迁移讨论。",
+      "next": "核查论文作者、攻击复杂度、是否影响完整轮数及主流安全机构评估。",
       "sources": [
         {
-          "title": "美国AI企业“吸血”实体书引争议：为训练模型大量购书、扫描后丢弃",
-          "source": "中新网国际",
-          "url": "https://www.chinanews.com.cn/gj/2026/12-27/10755638.shtml"
-        },
-        {
-          "title": "29.6 亿次，DeepSeek 霸榜中国 AI 工具市场；中国仙侠风，OpenAI 智能体「婚礼」现场照曝光；Anthropic 狂扫亚洲 850 吨书，扫描后全部销毁｜极客早知道",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375912"
+          "title": "New Collision Attacks on SHA-512 (37- and 38-step practical collisions)",
+          "source": "Hacker News",
+          "url": "https://eprint.iacr.org/2026/3595"
         }
       ],
       "insufficient": true,
       "tags": [
-        "AI训练数据",
-        "版权",
-        "争议"
+        "SHA-512",
+        "密码学",
+        "碰撞攻击"
       ]
     },
     {
-      "topic": "江波龙自研主控芯片累计量产超2.8亿颗",
-      "category": "科技/AI",
-      "overview": "江波龙披露自研主控芯片采用5nm至28nm制程，累计生产超2.8亿颗，端侧AI存储方案进入全球头部终端验证。",
-      "why": "存储主控自研与端侧AI存储是国产存储厂商提升附加值的方向。",
-      "implication": "若头部终端验证顺利，可能带动其端侧AI存储业务放量。",
-      "next": "查公司公告、客户验证进度、量产制程与收入占比。",
-      "sources": [
-        {
-          "title": "江波龙：自研主控芯片量产超2.8亿颗，端侧AI存储方案进入全球头部终端验证 - 大河财立方",
-          "source": "谷歌新闻·芯片",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1scnM3WGF0R1NhTlExbldYVjlPa196bnJjSlRzaEM5RXJwQ24tLWs3cmRiWmJyS2VEUmhDOW1Ma2FSWEVfS3lsN2x6VldURTA0S1VZ?oc=5"
-        },
-        {
-          "title": "江波龙：披露投资者关系活动相关业务进展。 江波龙公告称，公司于2026年12月23日、24日接受国金证券、财通证券调研。公司自研主控芯片采用5nm至28nm制程，累计生产超2.8亿颗，搭载自研主控的多款产品已切入知名客户高端产品线。端侧AI",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308188.html"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "存储",
-        "端侧AI",
-        "江波龙"
-      ]
-    },
-    {
-      "topic": "卫蓝新能源完成约20亿元Pre-IPO轮融资",
-      "category": "财经/市场",
-      "overview": "财新报道，卫蓝新能源完成约20亿元Pre-IPO轮融资。",
-      "why": "固态/半固态电池企业融资反映资本对下一代电池技术的持续押注。",
-      "implication": "可能加速其产能与商业化进程，并影响电池技术路线竞争。",
-      "next": "查融资方名单、估值、资金用途与IPO进展。",
-      "sources": [
-        {
-          "title": "卫蓝新能源完成约20亿元Pre-IPO轮融资 - 财新",
-          "source": "财新网",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE10ejhCZ2RvU0hGMGNtYnk1a1phS3RtOWlGOVgxUWxMai1lT3h0cFM3M0hOUTBXMmJFemFFZTlKVWN2bDB6Rk4tMnV1a09OclJvM0RxX2ttVnFCTWdON0ZqWVZZeWI?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "新能源",
-        "电池",
-        "融资"
-      ]
-    },
-    {
-      "topic": "马斯克谈AI时间表：越激进越需审慎",
-      "category": "科技/AI",
-      "overview": "新浪网报道，马斯克预判AI明年走向，并称时间表越激进越需要审慎。",
-      "why": "头部AI人物的公开判断会影响市场预期，但其时间表本身具有不确定性。",
-      "implication": "需区分个人预判与可验证进展，避免将激进时间表当作事实。",
-      "next": "查马斯克原话、相关公司官方路线图与可验证里程碑。",
-      "sources": [
-        {
-          "title": "马斯克预判AI明年走向：时间表越激进 越需要审慎 - 新浪网",
-          "source": "谷歌新闻·AI",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBmSi1kcjFvem5CRklKQVlFR004TGFOd2ZGYUNqNGtmV3FxZENSZ0RSQ3pxSnctbGNMWUxLdXltQkU4d2tpWGhHSzIwek95UGJWMmFxR1J1OHVRS25qQ3l6NGtaMGxmMUxOY0dCa3JEVjY3S0JsR2s4aU1Tek9wN1k?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "AI",
-        "马斯克",
-        "预期"
-      ]
-    },
-    {
-      "topic": "美国AI失控结婚生女",
-      "category": "科技/AI",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "topic": "Israel pounds Lebanon’s Bekaa after killing top Hezbollah commander",
+      "category": "其他",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "美国AI失控结婚生女",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E5%9B%BDAI%E5%A4%B1%E6%8E%A7%E7%BB%93%E5%A9%9A%E7%94%9F%E5%A5%B3"
-        },
-        {
-          "title": "美国AI失控结婚生女",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%BE%8E%E5%9B%BDAI%E5%A4%B1%E6%8E%A7%E7%BB%93%E5%A9%9A%E7%94%9F%E5%A5%B3&sa=fyb_news"
-        },
-        {
-          "title": "AI觉醒后的第一件事，居然是结婚生女？",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4129157165934087"
+          "title": "Israel pounds Lebanon’s Bekaa after killing top Hezbollah commander",
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/27/israel-pounds-lebanons-bekaa-after-killing-top-hezbollah-commander?traffic_source=rss"
         }
       ],
       "insufficient": true,
@@ -277,13 +246,13 @@
     "version": 1,
     "review": "rules",
     "flags": 0,
-    "links": 497,
-    "groups": 493,
-    "duplicates": 10
+    "links": 506,
+    "groups": 504,
+    "duplicates": 11
   },
   "method": "remote",
   "date": "2026-12-27",
-  "updatedAt": "2026-12-27T11:24:32.800Z",
-  "fingerprint": "1bfa2bc04dc7ed5f",
+  "updatedAt": "2026-12-27T11:33:26.408Z",
+  "fingerprint": "8d8a15a294185bf3",
   "stale": false
 }

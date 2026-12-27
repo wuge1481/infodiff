@@ -1,13 +1,57 @@
 {
-  "updatedAt": "2026-12-27T11:24:33.007Z",
+  "updatedAt": "2026-12-27T11:33:26.626Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "《识质存在》×日清杯面免费联动DLC上线",
+        "topic": "Steam 多款大作限时特价",
+        "category": "折扣",
+        "overview": "Steam 多款游戏正在特价，其中《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《赛博朋克 2077》降价 70% 现价 ¥89.4（原价 ¥298）。",
+        "sources": [
+          {
+            "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1426210/"
+          },
+          {
+            "title": "赛博朋克 2077 降价 70% 现价 ¥89.4 原价 ¥298",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1091500/"
+          },
+          {
+            "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1174180/"
+          }
+        ]
+      },
+      {
+        "topic": "《博德之门3》《艾尔登法环》等参与特价",
+        "category": "折扣",
+        "overview": "《博德之门3》降价 35% 现价 ¥174.2（原价 ¥268），《艾尔登法环》降价 35% 现价 ¥193.7（原价 ¥298），《Stardew Valley》降价 40% 现价 ¥28.8（原价 ¥48）。",
+        "sources": [
+          {
+            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/413150/"
+          },
+          {
+            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1086940/"
+          },
+          {
+            "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1245620/"
+          }
+        ]
+      },
+      {
+        "topic": "《识质存在》×日清杯面免费联动 DLC 上线",
         "category": "新品",
-        "overview": "《识质存在》与日清杯面推出免费联动DLC，现已上线。",
+        "overview": "《识质存在》与日清杯面的免费联动 DLC 现已上线。",
         "sources": [
           {
             "title": "《识质存在》×日清杯面免费联动DLC现已上线 - 游研社",
@@ -17,36 +61,9 @@
         ]
       },
       {
-        "topic": "Steam多款游戏特价促销",
-        "category": "折扣",
-        "overview": "Steam开启特价活动，《双人成行》降价80%现价¥39.6（原价¥198），《博德之门3》降价35%现价¥174.2（原价¥268），《Stardew Valley》降价40%现价¥28.8（原价¥48），《Grand Theft Auto V 增强版》降价50%现价¥74.5（原价¥149），《艾尔登法环》降价35%现价¥193.7（原价¥298），《Sons Of The Forest》降价73%现价¥29.16（原价¥108），",
-        "sources": [
-          {
-            "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1426210/"
-          },
-          {
-            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1086940/"
-          },
-          {
-            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/413150/"
-          },
-          {
-            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam新品上架",
+        "topic": "Steam 新品上架",
         "category": "新品",
-        "overview": "Steam上架多款新品，包括《Pinsolvent》现价¥21.53、《SUMMIT》、《把这座岛拆成毛线！》降价10%现价¥11.7（原价¥13）、《NEONOVA Puzzle: Yellow》降价40%现价¥7.8（原价¥13）、《Glitch: Living Patch》降价25%现价¥21（原价¥28）、《The Hardest Game Ever》降价10%现价¥13.5（原价¥15）。",
+        "overview": "Steam 新品包括 Pinsolvent（现价 ¥21.53）和 SUMMIT；另有《把这座岛拆成毛线！》降价 10% 现价 ¥11.7（原价 ¥13），NEONOVA Puzzle: Yellow 降价 40% 现价 ¥7.8（原价 ¥13）。",
         "sources": [
           {
             "title": "Pinsolvent 现价 ¥21.53",
@@ -71,9 +88,9 @@
         ]
       },
       {
-        "topic": "Steam即将推出游戏",
-        "category": "新品",
-        "overview": "Steam即将推出《Alpha Strike》、《Grind With Your Friends》、《小夜怪奇物语追加肉鸽模式：百夜异闻》、《Australian Rules Football Manager 2027》、《NoBody Found Demo》、《Shhh! Babanne's Junkyard》。",
+        "topic": "Steam 即将推出多款游戏",
+        "category": "动态",
+        "overview": "Steam 即将推出 Alpha Strike、Grind With Your Friends、Australian Rules Football Manager 2027 等游戏，以及《小夜怪奇物语》追加肉鸽模式“百夜异闻”。",
         "sources": [
           {
             "title": "Alpha Strike",
@@ -96,18 +113,6 @@
             "url": "https://store.steampowered.com/app/5707380/"
           }
         ]
-      },
-      {
-        "topic": "《科隆在场》先导预告发布",
-        "category": "动态",
-        "overview": "《科隆在场》发布先导预告，探讨大环境变化下好游戏该怎么做。",
-        "sources": [
-          {
-            "title": "《科隆在场》先导预告：大环境变了，好游戏该怎么做？",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.gcores.com/videos/224067"
-          }
-        ]
       }
     ]
   },
@@ -123,16 +128,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
     },
     {
-      "name": "博德之门3",
-      "appid": 1086940,
-      "url": "https://store.steampowered.com/app/1086940/",
-      "discount": 35,
-      "price": 174.2,
-      "original": 268,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
-    },
-    {
       "name": "Stardew Valley",
       "appid": 413150,
       "url": "https://store.steampowered.com/app/413150/",
@@ -141,6 +136,16 @@
       "original": 48,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
+    },
+    {
+      "name": "博德之门3",
+      "appid": 1086940,
+      "url": "https://store.steampowered.com/app/1086940/",
+      "discount": 35,
+      "price": 174.2,
+      "original": 268,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
     },
     {
       "name": "Grand Theft Auto V 增强版",
@@ -153,16 +158,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
     },
     {
-      "name": "艾尔登法环",
-      "appid": 1245620,
-      "url": "https://store.steampowered.com/app/1245620/",
-      "discount": 35,
-      "price": 193.7,
-      "original": 298,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
-    },
-    {
       "name": "Sons Of The Forest",
       "appid": 1326470,
       "url": "https://store.steampowered.com/app/1326470/",
@@ -171,6 +166,16 @@
       "original": 108,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
+    },
+    {
+      "name": "双影奇境",
+      "appid": 2001120,
+      "url": "https://store.steampowered.com/app/2001120/",
+      "discount": 40,
+      "price": 118.8,
+      "original": 198,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
     },
     {
       "name": "赛博朋克 2077",
@@ -183,14 +188,14 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/35f6cb011ffac4df86e325596f0c2a4294dd1633/capsule_616x353_schinese.jpg?t=1794474878"
     },
     {
-      "name": "双影奇境",
-      "appid": 2001120,
-      "url": "https://store.steampowered.com/app/2001120/",
-      "discount": 40,
-      "price": 118.8,
-      "original": 198,
+      "name": "艾尔登法环",
+      "appid": 1245620,
+      "url": "https://store.steampowered.com/app/1245620/",
+      "discount": 35,
+      "price": 193.7,
+      "original": 298,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
     },
     {
       "name": "Red Dead Redemption 2",
@@ -508,6 +513,6 @@
     }
   ],
   "myGames": null,
-  "fp": "48dd11df89ee9feb",
+  "fp": "d265d1d1f9901f5a",
   "note": ""
 }
