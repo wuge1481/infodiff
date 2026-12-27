@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-27T11:33:26.626Z",
+  "updatedAt": "2026-12-27T12:07:50.779Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam 多款大作限时特价",
+        "topic": "Steam 多款大作特价",
         "category": "折扣",
-        "overview": "Steam 多款游戏正在特价，其中《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《赛博朋克 2077》降价 70% 现价 ¥89.4（原价 ¥298）。",
+        "overview": "Steam 开启多款游戏促销，其中《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《赛博朋克 2077》降价 70% 现价 ¥89.4（原价 ¥298）。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -27,43 +27,9 @@
         ]
       },
       {
-        "topic": "《博德之门3》《艾尔登法环》等参与特价",
-        "category": "折扣",
-        "overview": "《博德之门3》降价 35% 现价 ¥174.2（原价 ¥268），《艾尔登法环》降价 35% 现价 ¥193.7（原价 ¥298），《Stardew Valley》降价 40% 现价 ¥28.8（原价 ¥48）。",
-        "sources": [
-          {
-            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/413150/"
-          },
-          {
-            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1086940/"
-          },
-          {
-            "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1245620/"
-          }
-        ]
-      },
-      {
-        "topic": "《识质存在》×日清杯面免费联动 DLC 上线",
-        "category": "新品",
-        "overview": "《识质存在》与日清杯面的免费联动 DLC 现已上线。",
-        "sources": [
-          {
-            "title": "《识质存在》×日清杯面免费联动DLC现已上线 - 游研社",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBqTzR5dGFLZkxnYlVZSzgtb2hiMzRvU1RZNkNCUGgyQjEtRUs4LUVOOHp0NG5SdVVDSzgxeVNVV0ZnUWlK?oc=5"
-          }
-        ]
-      },
-      {
         "topic": "Steam 新品上架",
         "category": "新品",
-        "overview": "Steam 新品包括 Pinsolvent（现价 ¥21.53）和 SUMMIT；另有《把这座岛拆成毛线！》降价 10% 现价 ¥11.7（原价 ¥13），NEONOVA Puzzle: Yellow 降价 40% 现价 ¥7.8（原价 ¥13）。",
+        "overview": "Steam 新品区上架多款游戏，包括《Pinsolvent》现价 ¥21.53，以及《把这座岛拆成毛线！》降价 10% 现价 ¥11.7（原价 ¥13）。",
         "sources": [
           {
             "title": "Pinsolvent 现价 ¥21.53",
@@ -71,26 +37,16 @@
             "url": "https://store.steampowered.com/app/5615890/"
           },
           {
-            "title": "SUMMIT",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5023050/"
-          },
-          {
             "title": "把这座岛拆成毛线！ 降价 10% 现价 ¥11.7 原价 ¥13",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/5795260/"
-          },
-          {
-            "title": "NEONOVA Puzzle: Yellow 降价 40% 现价 ¥7.8 原价 ¥13",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5811120/"
           }
         ]
       },
       {
-        "topic": "Steam 即将推出多款游戏",
-        "category": "动态",
-        "overview": "Steam 即将推出 Alpha Strike、Grind With Your Friends、Australian Rules Football Manager 2027 等游戏，以及《小夜怪奇物语》追加肉鸽模式“百夜异闻”。",
+        "topic": "Steam 即将推出",
+        "category": "新品",
+        "overview": "Steam 即将推出列表新增《Alpha Strike》《Grind With Your Friends》及《小夜怪奇物语追加肉鸽模式：百夜异闻》等作品。",
         "sources": [
           {
             "title": "Alpha Strike",
@@ -106,11 +62,30 @@
             "title": "小夜怪奇物语追加肉鸽模式：百夜异闻",
             "source": "Steam 即将推出",
             "url": "https://store.steampowered.com/app/5899660/"
-          },
+          }
+        ]
+      },
+      {
+        "topic": "《识质存在》×日清杯面联动",
+        "category": "动态",
+        "overview": "《识质存在》与日清杯面的免费联动 DLC 现已上线。",
+        "sources": [
           {
-            "title": "Australian Rules Football Manager 2027",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5707380/"
+            "title": "《识质存在》×日清杯面免费联动DLC现已上线 - 游研社",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBqTzR5dGFLZkxnYlVZSzgtb2hiMzRvU1RZNkNCUGgyQjEtRUs4LUVOOHp0NG5SdVVDSzgxeVNVV0ZnUWlK?oc=5"
+          }
+        ]
+      },
+      {
+        "topic": "Wooting 60HE v2 获评最佳游戏键盘",
+        "category": "动态",
+        "overview": "PC Gamer Hardware Awards 将 2026 年最佳游戏键盘授予 Wooting 60HE v2。",
+        "sources": [
+          {
+            "title": "PC Gamer Hardware Awards: The best gaming keyboard of 2026 is... the Wooting 60HE v2",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.pcgamer.com/hardware/gaming-keyboards/pc-gamer-hardware-awards-the-best-gaming-keyboard-of-2026-is-the-wooting-60he-v2/"
           }
         ]
       }
@@ -513,6 +488,6 @@
     }
   ],
   "myGames": null,
-  "fp": "d265d1d1f9901f5a",
+  "fp": "5bae0800b86ac405",
   "note": ""
 }
