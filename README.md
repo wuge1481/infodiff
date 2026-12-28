@@ -30,7 +30,7 @@
 | 看信息差自己的 AI 排名 | [标准分 v2](https://wuge1481.github.io/infodiff/#airank/v2) 和[得票率 v1](https://wuge1481.github.io/infodiff/#airank/v1) 可切换。展开核对覆盖、原分与权重影响，也可[两两对比](https://wuge1481.github.io/infodiff/#airank/v2/compare)、看[观察名单](https://wuge1481.github.io/infodiff/#airank/v2/watch)和[人类偏好](https://wuge1481.github.io/infodiff/#airank/v2/preference) |
 | 找公开论文题录 | [Nature 论文库](https://wuge1481.github.io/infodiff/#papers) 按生命科学、材料科学、化学研究或期刊筛选。可搜标题、主题或 DOI，保存到稍后读 |
 | 在设备上选适合的模型 | 打开 [模型实验室](https://wuge1481.github.io/infodiff/#models)，尝试「16GB 中文写作」，调整权重和输入输出量，展开资料或勾选对比。[算法与局限](docs/MODELS.md) |
-| 计算机通识 | [通识](https://wuge1481.github.io/infodiff/#learn)有每日一词、每日一题、知识地图、学习路径和每周小测。[全部题库](https://wuge1481.github.io/infodiff/#learn/bank)可按日期回看、补做、练错题、导出或合并本机进度。[选题和保存规则](docs/LEARN.md) |
+| 计算机通识 | [通识](https://wuge1481.github.io/infodiff/#learn)支持未学优先、每日新题、错题间隔复习和统一轮换，保留知识地图、学习路径和每周小测。[全部题库](https://wuge1481.github.io/infodiff/#learn/bank)可按日期回看、补做、练错题、导出或合并本机进度。[选题和保存规则](docs/LEARN.md) |
 | 查新番口碑 | [口碑榜](https://wuge1481.github.io/infodiff/#anime/ratings)看 AniList、Bangumi、MyAnimeList 分数和评分人数，可切单站、多站中位或分歧，点分数回原作页面 |
 | 找免费额度和福利 | [AI 福利](https://wuge1481.github.io/infodiff/#perks)：国内平台的注册赠送、代金券、学生福利和即将到期活动，免费 API 的社区探测结果（全部通过、部分通过、未通过、暂无探测）。数据为公开社区索引，参与前请以官方页面为准 |
 | 看新番与放送日 | [新番时间线](https://wuge1481.github.io/infodiff/#anime)：上一季 / 本季 / 下一季的季度番表（AniList），下一话放送时刻与 Bangumi 中文周表，下一话按北京时间过滤已过时刻，中文周表沿用来源星期 |

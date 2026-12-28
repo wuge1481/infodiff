@@ -156,13 +156,18 @@ test('通识更新只接纳完整、唯一、答案有效且能回看概念的�
   assert.equal(calls,1);
 });
 
-test('容量不足时不引用被裁掉的概念，生成失败或内容无效不覆盖原文件', async t => {
+test('已达旧上限仍能追加，生成失败和无效内容不覆盖原文件', async t => {
   const concepts = Array.from({length:120}, (_,i) => ({...concept,id:'k-'+i,term:'条目'+i}));
   const file = fixture(t,{...course,concepts,quiz:[]});
   const initial = readFileSync(file,'utf8');
   for (const generate of [async () => { throw new Error('生成失败'); },
-    async () => ({concepts:[concept],quiz:[question]})]) {
+    async () => ({concepts:[{...concept,example:''}],quiz:[question]})]) {
     await updateLearn({file, now:today, generator:{enabled:true, generate}});
     assert.equal(readFileSync(file,'utf8'), initial);
   }
+  await updateLearn({file,now:today,generator:{enabled:true,generate:async()=>({concepts:[concept],quiz:[question]})}});
+  const next=JSON.parse(readFileSync(file,'utf8'));
+  assert.equal(next.concepts.length,121);
+  assert.deepEqual(next.concepts.slice(0,120),concepts);
+  assert.equal(next.quiz[0].concept,'dns');
 });

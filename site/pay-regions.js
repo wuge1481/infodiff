@@ -1,7 +1,7 @@
-import {esc,external,icon,matches} from './ui.js?v=41';
-import {catalog,amount,wages,surveys,latestYear} from './work-core.js?v=41';
-import {dataset} from './pay-history.js?v=41';
-import {referenceEntry,referenceHit,referenceMenu,referenceView} from './pay-reference.js?v=41';
+import {esc,external,icon,matches} from './ui.js?v=42';
+import {catalog,amount,wages,surveys,latestYear} from './work-core.js?v=42';
+import {dataset} from './pay-history.js?v=42';
+import {referenceEntry,referenceHit,referenceMenu,referenceView} from './pay-reference.js?v=42';
 
 const issues={
   network:'连接失败',timeout:'读取超时',access:'站点限制访问',http:'请求失败',size:'文件大小异常',

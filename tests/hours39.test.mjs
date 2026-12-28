@@ -1,11 +1,11 @@
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {hoursByYear} from '../site/hour-data.js?v=41';
+import {hoursByYear} from '../site/hour-data.js?v=42';
 import {hourRank,hourState,hourView,industryHours,offerValue,roleHours} from '../site/work-hours.js';
-import {catalog,totalCount,wages} from '../site/work-core.js?v=41';
-import {installReports as useReports,sourceAt,dataset} from '../site/pay-history.js?v=41';
-import {archive} from '../site/pay-series.js?v=41';
+import {catalog,totalCount,wages} from '../site/work-core.js?v=42';
+import {installReports as useReports,sourceAt,dataset} from '../site/pay-history.js?v=42';
+import {archive} from '../site/pay-series.js?v=42';
 import {readCatalog} from '../site/pay-catalog.js';
 import {regionView} from '../site/pay-regions.js';
 const raw=JSON.parse(readFileSync(new URL('../site/data/pay-reports.json',import.meta.url)));

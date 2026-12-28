@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-28 · v42 持续增补、按进度推荐与错题复习
+
+基于 v41 正式数据 [e733c9b](https://github.com/wuge1481/infodiff/commit/e733c9b065ed8b8366ee844ae02d0b927e6690ab)。本轮分支 `codex/v42-study-account`，[协作留言](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8148120690)。账号服务独立验证，不影响学习页和公开题库发布。
+
+- `learn-update.mjs` 继续共用本轮模型预算，不设总量上限，按成功增补日每满七天尝试一次。保留稳定编号与历史批次，模型输入按窗口抽样，程序仍检查全库。勿改成每次向模型发送全部内容。
+- `site/study-schedule.js`、`site/study-today.js` 和学习页保留公共日历，增加个人推荐与按答卷计算的间隔复习。新字段是可选的日期信息，旧备份仍能导入。[推荐机制](LEARN.md)。
+- `node --test tests/study42.test.mjs` 含大题库连续六轮增补、跨日、提前与延后复习、历史和分页。发布前跑 `node check.mjs`，用隔离浏览器测试新题与到期复习并列、复习时隐藏答案和按日期回看。回退保留新增内容及个人进度，统一调整缓存版本。
+
 ## 2026-12-28 · v41 首次阅读与离线地图复核
 
 基于 [v40 数据 05e8a8e](https://github.com/wuge1481/infodiff/commit/05e8a8ebf17f0bce41a5dd0ba60e7e6ab6b420ac)。[v40 正式抓取](https://github.com/wuge1481/infodiff/actions/runs/52262040350)中，原 29 组有 26 组主目录不可达、3 组部分可读。按组计 77 条补充检查可读 21 条，合并重复地址后是 69 个目录中 19 个可读。20 组能查补充目录，4 组命中 2 份不同省级公告。七条可自动验表的转载均未读到。保留既有表及核过的新增资料。新番按每站至少 100 票计，多站有 101 部，其中 87 部有三站。简报 11 条、日榜 10 条无缺译。以上为一次实测，后续数据会变。

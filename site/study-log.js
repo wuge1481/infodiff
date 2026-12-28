@@ -9,6 +9,26 @@ const distinct=xs=>[...new Set(xs)];
 const integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
 const choice=x=>integer(x,3);
 const day=86400000;
+const validDay=n=>integer(n,100000)&&n>0;
+function visits(map){
+  return Object.fromEntries(Object.entries(map||{}).filter(([id,n])=>validId(id)&&validDay(n)));
+}
+function days(map){
+  return Object.fromEntries(Object.entries(map||{}).filter(([k,v])=>String(Number(k))===k&&validDay(Number(k))&&
+    validId(v?.concept)&&(!v.question||validId(v.question))).map(([k,v])=>[k,{concept:v.concept,question:v.question||''}]));
+}
+export const viewed=()=>visits(readLearning('viewed',{}));
+export const dailyPicks=()=>days(readLearning('days',{}));
+export function markViewed(id,today,question){
+  if(!validId(id)||!validDay(today))return false;
+  const prior=viewed();
+  let ok=prior[id]===today||writeLearning('viewed',{...prior,[id]:today});
+  if(question!==undefined){
+    const history=dailyPicks();
+    if(!history[today])ok=writeLearning('days',{...history,[today]:{concept:id,question:question||''}})&&ok;
+  }
+  return ok;
+}
 export const currentWeek=()=>Math.floor((Date.now()+8*3600000)/(day*7));
 export const startOfWeek=week=>new Date(week*day*7).toISOString().slice(0,10);
 export const hasProblem=()=>!!volatile.size||!!bad.size;
@@ -112,13 +132,14 @@ export function questionHistory(sessions,questions){
 }
 export function learningBackup(){
   return {type:'infodiff-learning',version:1,learned:readList('learned'),saved:readList('saved'),
-    stages:Object.keys(readStages()),sessions:journal()};
+    stages:Object.keys(readStages()),sessions:journal(),viewed:viewed(),days:dailyPicks()};
 }
 export function parseBackup(input){
   const b=JSON.parse(input);
   if(b?.type!=='infodiff-learning'||b.version!==1||!['learned','saved','stages','sessions'].every(k=>Array.isArray(b[k]))||
      !b.learned.every(validId)||!b.saved.every(validId)||!b.stages.every(validStage)||!b.sessions.every(s=>validId(s?.uid)&&session(s)))throw Error('无法识别学习备份');
-  return {learned:distinct(b.learned),saved:distinct(b.saved),stages:distinct(b.stages),sessions:combine(b.sessions)};
+  return {learned:distinct(b.learned),saved:distinct(b.saved),stages:distinct(b.stages),sessions:combine(b.sessions),
+    viewed:visits(b.viewed),days:days(b.days)};
 }
 export function mergeBackup(backup){
   const current=learningBackup(),results=[];
@@ -126,5 +147,8 @@ export function mergeBackup(backup){
   results.push(writeLearning('stage',Object.fromEntries(distinct([...current.stages,...backup.stages]).map(k=>[k,true]))));
   const sessions=combine([...backup.sessions,...current.sessions]);
   results.push(writeLearning('history',sessions));
+  const view={...current.viewed};
+  for(const [id,date] of Object.entries(visits(backup.viewed)))view[id]=Math.max(view[id]||0,date);
+  results.push(writeLearning('viewed',view),writeLearning('days',{...days(backup.days),...current.days}));
   return results.every(Boolean);
 }

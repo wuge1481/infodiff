@@ -1,7 +1,7 @@
 // Fixed-panel checks reuse the saved v2 reference population. Neither filters nor common
 // participants get to change the normalization, missing observations or official v1/v2 order.
-import {ballots} from './consensus.js?v=41';
-import {tierWidth} from './consensus-v2.js?v=41';
+import {ballots} from './consensus.js?v=42';
+import {tierWidth} from './consensus-v2.js?v=42';
 
 const order=ballots.map(b=>b.key);
 const primary=new Set(ballots.filter(b=>b.primary).map(b=>b.key));

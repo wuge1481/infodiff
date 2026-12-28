@@ -78,13 +78,17 @@ test('另一标签刚写入的标记能立即读回，浏览器静默拒绝时�
   assert.ok(log.writeLearning('learned',log.readList('learned')));
   assert.equal(log.hasProblem(),false);
 });
-test('满库时停止补新，不能挤掉旧题、未做题或曾经关联的概念',async t=>{
+test('超过原 80 题后继续追加，不能挤掉旧题、未做题或曾经关联的概念',async t=>{
   const dir=mkdtempSync(join(tmpdir(),'study-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   const file=join(dir,'learn.json');
   const next={...data,updatedAt:'2020-01-01',quiz:Array.from({length:81},(_,i)=>({...q,id:'old-'+i}))};
+  next.rotation=[{since:next.updatedAt,concepts:data.concepts.map(c=>c.id),quiz:next.quiz.map(it=>it.id)}];
   writeFileSync(file,JSON.stringify(next));
   const generator={enabled:true,generate:async()=>({concepts:[],quiz:[{...q,id:'new',q:'新题'}]})};
   await updateLearn({file,generator});
-  assert.deepEqual(JSON.parse(read(file)).quiz,next.quiz);
+  const result=JSON.parse(read(file));
+  assert.deepEqual(result.quiz.slice(0,-1),next.quiz);
+  assert.equal(result.quiz.length,82);
+  assert.deepEqual(result.rotation.at(-1).quiz,['new']);
 });

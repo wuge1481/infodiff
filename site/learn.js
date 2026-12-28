@@ -1,7 +1,9 @@
-import { esc, matches, external } from './ui.js?v=41';
+import { esc, matches, external } from './ui.js?v=42';
 import { currentWeek as weekNo, currentPaper, readList, readStages, writeLearning, recordQuiz, recordPractice,
-  learningBackup, parseBackup, mergeBackup } from './study-log.js?v=41';
-import { renderBank, tagline, backupTools } from './study-bank.js?v=41';
+  learningBackup, parseBackup, mergeBackup, markViewed } from './study-log.js?v=42';
+import { todaysLesson, recommendationBar, lessonTasks } from './study-today.js?v=42';
+import { studyDay } from './study-schedule.js?v=42';
+import { renderBank, tagline, backupTools } from './study-bank.js?v=42';
 
 // 「计算机通识」板块：每日一词 / 知识地图 / 学习路径 / 每周小测 / 资源库 / 进度。
 // 概念覆盖 AI 专题与计算机基础（网络、安全、硬件、编程、算法）。
@@ -46,11 +48,12 @@ const QUIZ_CONCEPT = {
   q11: 'rag', q12: 'system-prompt', q13: 'agent', q14: 'mcp', q15: 'function-calling',
   q16: 'memory', q17: 'alignment', q18: 'guardrails', q19: 'privacy', q20: 'evaluation',
 };
-const ui = { area: 'all', resLevel: 'all', offset: 0, quiz: null, bank:'all', page:0, retry:'', imported:null, message:'' };
+const ui = { area: 'all', resLevel: 'all', pick: '', quiz: null, bank:'all', page:0, retry:'', imported:null, message:'' };
 let currentData = null;
 
 const todayBJ = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
-const dayNo = day => Math.floor(Date.parse(day + 'T00:00:00Z') / 86400000);
+const mapPageSize=80;
+let visibleLesson=null;
 // 保留原有周次及旧版成绩。答过题后按题目 id 恢复，追加题目时答案不会错位。
 function weeklyQuiz(questions) {
   const week = weekNo();
@@ -78,11 +81,13 @@ const saveQuiz=recordQuiz;
 const answerCount = quiz => quiz.answers.filter(a => a !== null).length;
 const conceptOf = question => question.concept || QUIZ_CONCEPT[question.id];
 
-function dailyOf(data) {
-  const list = data.concepts || [];
-  if (!list.length) return null;
-  const n = list.length;
-  return list[(((dayNo(todayBJ()) % n) + n + ui.offset) % n)];
+function markDaily(main) {
+  const plan=visibleLesson;
+  const el=main.querySelector('#learn-daily');
+  if(!el||!plan?.concept||el.dataset?.concept!==plan.concept.id||!plan.personal||plan.day!==studyDay())return;
+  if(ui.shown===plan.concept.id&&ui.shownDay===plan.day)return;
+  ui.shown=plan.concept.id;ui.shownDay=plan.day;
+  if(!markViewed(plan.concept.id,plan.day,plan.question?.q.id||''))ui.shown='';
 }
 
 function tag(areaName, level) {
@@ -233,7 +238,8 @@ export function renderLearn(data, state, empty) {
   const saved = new Set(readList('saved').filter(id => byId.has(id)));
   const practice=new Map();
   for(const item of data.quiz||[])if(!practice.has(conceptOf(item)))practice.set(conceptOf(item),item.id);
-  const ctx = { byId, terms, learned, saved, areaName, practice };
+  const plan=visibleLesson=todaysLesson(data,learned,ui);
+  const ctx = { byId, terms, learned, saved, areaName, practice, plan };
   const [,page,part='']=(globalThis.location?.hash||'').split('/');
   if(ui.retry!==part)ui.retry='';
   const quiz = ui.quiz = weeklyQuiz(data.quiz);
@@ -266,9 +272,10 @@ export function renderLearn(data, state, empty) {
       : (resHTML ? '' : (empty ? empty('没有找到相关概念或资源') : ''))) + resHTML;
   }
 
-  const daily = dailyOf(data);
-  const dailyHTML = daily ? `<section class="panel block learn-block learn-daily" id="learn-daily">
-    <div class="learn-head"><h2>每日一词 <small>${todayBJ()}</small></h2><button class="more" data-learn-act="next">换一个</button></div>
+  const daily=plan.concept;
+  const dailyHTML = daily ? `<section class="panel block learn-block learn-daily" id="learn-daily" data-concept="${esc(daily.id)}">
+    ${recommendationBar(plan)}
+    <div class="learn-head"><h2>每日一词 <small>${todayBJ()} · ${esc(plan.reason)}</small></h2>${plan.next?'<button class="more" data-learn-act="next">换一个</button>':''}</div>
     <div class="learn-card">
       ${conceptBody(daily, ctx, true)}
     </div>
@@ -276,10 +283,15 @@ export function renderLearn(data, state, empty) {
 
   const filter = ui.area === 'all';
   const progress = ui.area === 'saved' ? saved : ui.area === 'learned' ? learned : null;
-  const shown = concepts.filter(c => progress ? progress.has(c.id) : filter || c.area === ui.area);
+  const shown = concepts.filter(c => progress ? progress.has(c.id) : ui.area==='unlearned'?!learned.has(c.id):filter || c.area === ui.area);
+  if(single)ui.mapPage=Math.floor(shown.findIndex(c=>c.id===part)/mapPageSize);
+  const pageCount=Math.ceil(shown.length/mapPageSize);
+  ui.mapPage=Math.max(0,Math.min(ui.mapPage||0,pageCount-1));
+  const slice=shown.slice(ui.mapPage*mapPageSize,(ui.mapPage+1)*mapPageSize);
   const areaChip = a => `<button class="chip" data-learn-act="area" data-v="${esc(a.id)}" aria-pressed="${ui.area === a.id}">${esc(a.name)} ${concepts.filter(c => c.area === a.id).length}</button>`;
   const areaGroups = [...new Set(areas.map(a => a.group).filter(Boolean))];
   const mapChips = `<div class="chips learn-filter"><button class="chip" data-learn-act="area" data-v="all" aria-pressed="${filter}">全部 ${concepts.length}</button>
+    <button class="chip" data-learn-act="area" data-v="unlearned" aria-pressed="${ui.area==='unlearned'}">未学会 ${concepts.length-learned.size}</button>
     <button class="chip" data-learn-act="area" data-v="saved" aria-pressed="${ui.area === 'saved'}">已收藏 ${saved.size}</button>
     <button class="chip" data-learn-act="area" data-v="learned" aria-pressed="${ui.area === 'learned'}">已学会 ${learned.size}</button>` +
     (areaGroups.length ? '' : areas.map(areaChip).join('')) + '</div>' +
@@ -288,15 +300,14 @@ export function renderLearn(data, state, empty) {
     <h2>知识地图 <small>${areas.length} 个领域 · ${concepts.length} 个概念</small></h2>
     ${mapChips}
     ${shown.length ? '' : '<p class="note">这里还没有概念。切换到「全部」，展开词条即可收藏或标记学会。</p>'}
-    <div class="learn-list">${shown.map(c => conceptDetails(c, ctx)).join('')}</div>
+    <div class="learn-list">${slice.map(c => conceptDetails(c, ctx)).join('')}</div>
+    ${pageCount>1?`<div class="study-actions">
+    ${ui.mapPage?'<button class="chip" data-learn-act="map-back">上一页</button>':''}
+    <span>${ui.mapPage+1} / ${pageCount}</span>
+    ${ui.mapPage+1<pageCount?'<button class="chip" data-learn-act="map-more">下一页</button>':''}</div>`:''}
   </section>`;
 
-  const todayQuestion=data.quiz?.length&&data.quiz[dayNo(todayBJ())%data.quiz.length];
-  const dailyTask=todayQuestion?`<div class="study-today">
-    <b>每日一题</b><span>${esc(todayQuestion.q)}</span>
-    <a class="learn-btn" href="#learn/bank/${esc(todayQuestion.id)}">去练习 ↗</a>
-    <small>每日推荐轮换，做过和没做的题都保留在<a href="#learn/bank">全部题库</a>。${data.rotation?`<a href="#learn/bank/date/${todayBJ()}">按日期回看 →</a>`:''}</small>
-    </div>`:'';
+  const dailyTask=quiz?lessonTasks(plan,data):'';
   return head + dailyHTML + dailyTask + mapHTML + renderPaths(data, ctx) + renderQuiz(ctx) + backupTools(ui.imported,ui.message) + renderResources(data, '');
 }
 
@@ -346,15 +357,51 @@ export function initLearn({ main, state, render, notify = () => {} }) {
 
   if(typeof window!=='undefined'){
     window.addEventListener('storage',e=>{
-      if(state?.view==='learn'&&(e.key===null||e.key.startsWith('infodiff-learn-')))refresh();
+      if(state?.view==='learn'&&(e.key===null||e.key.startsWith('infodiff-learn-')&&!['infodiff-learn-viewed','infodiff-learn-days'].includes(e.key)))refresh();
     });
     window.addEventListener('pageshow',e=>{if(e.persisted&&state?.view==='learn')refresh()});
+    const roll=()=>{
+      if(state?.view!=='learn'||!visibleLesson||visibleLesson.day===studyDay()||document.hidden)return;
+      if(document.activeElement?.matches('input,textarea,select')||main.querySelector('.study-detail'))return;
+      refresh();
+    };
+    document.addEventListener('visibilitychange',roll);
+    setInterval(roll,60000);
+    main.addEventListener('toggle',e=>{
+      const card=e.target;
+      if(card.open&&card.matches?.('details[data-cid]')&&main.contains(card)&&visibleLesson?.personal){
+        if(!markViewed(card.dataset.cid,studyDay()))notify(storageWarning);
+      }
+    },true);
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(events=>{
+        for(const e of events)if(e.isIntersecting&&main.contains(e.target))markDaily(main);
+      },{threshold:.12});
+      const track=new MutationObserver(()=>{
+        observer.disconnect();
+        const el=main.querySelector('#learn-daily .learn-card h3');
+        if(el)observer.observe(el);
+      });
+      track.observe(main,{childList:true});
+    }
   }
   main.addEventListener('click', e => {
     const btn = e.target.closest('[data-learn-act]');
     if (!btn) return;
     const act = btn.dataset.learnAct;
-    if(act==='bank'||act==='page'){
+    if(act==='mode'){
+      ui.pick='';ui.shown='';
+      if(!writeLearning('recommendation',btn.dataset.v==='rotate'?'rotate':'personal'))notify(storageWarning);
+      refresh('[data-learn-act="mode"][aria-pressed="true"]');
+    }else if(act==='open-bank'){
+      e.preventDefault();
+      ui.bank=btn.dataset.v;ui.page=0;
+      if(location.hash==='#learn/bank'){refresh();show(main.querySelector('#learn-bank h2'))}
+      else location.hash='#learn/bank';
+    }else if(act==='map-back'||act==='map-more'){
+      ui.mapPage+=act==='map-back'?-1:1;
+      history.replaceState(null,'','#learn/map');refresh();show(main.querySelector('#learn-map h2'));
+    }else if(act==='bank'||act==='page'){
       if(act==='bank'){ui.bank=btn.dataset.v;ui.page=0}
       else ui.page=Number(btn.dataset.v)||0;
       history.replaceState(null,'','#learn/bank');
@@ -364,6 +411,7 @@ export function initLearn({ main, state, render, notify = () => {} }) {
       const id=act==='practice'?btn.dataset.id:btn.dataset.v;
       if(!currentData?.quiz?.some(q=>q.id===id))return;
       ui.retry=act==='practice-again'?id:'';
+      if(globalThis.location?.hash.endsWith('/review'))history.replaceState(null,'','#learn/bank/'+encodeURIComponent(id));
       if(act==='practice'&&!recordPractice(id,Number(btn.dataset.v)))notify(storageWarning);
       refresh();
       show(main.querySelector('.study-detail h3'));
@@ -397,19 +445,21 @@ export function initLearn({ main, state, render, notify = () => {} }) {
       refresh(`${section} [data-learn-act="${act}"][data-id="${CSS.escape(id)}"]`);
       if (section === '#learn-map' && !cardFor(id)) show(main.querySelector('#learn-map h2'));
     } else if (act === 'next') {
-      ui.offset = (ui.offset + 1) % Math.max(1, (currentData?.concepts || []).length);
+      ui.pick=visibleLesson?.next?.id||'';
       refresh('[data-learn-act="next"]');
     } else if (act === 'area' || act === 'res') {
       if (act === 'area') {
         if(globalThis.location?.hash.startsWith('#learn/card/'))history.replaceState(null,'','#learn/map');
-        ui.area = btn.dataset.v;
+        ui.area = btn.dataset.v;ui.mapPage=0;
       }
       else ui.resLevel = btn.dataset.v;
       refresh(`[data-learn-act="${act}"][aria-pressed="true"]`);
     } else if (act === 'jump') {
       const v = btn.dataset.v;
-      const progress = v === 'saved' || v === 'learned';
+      if(btn.tagName==='A')e.preventDefault();
+      const progress = v === 'saved' || v === 'learned'||v==='unlearned';
       if (progress || v === 'map') ui.area = progress ? v : 'all';
+      ui.mapPage=0;
       resetSearch();
       if(globalThis.location?.hash.startsWith('#learn/card/'))history.replaceState(null,'','#learn/'+(progress?'map':v));
       refresh();
@@ -424,6 +474,8 @@ export function initLearn({ main, state, render, notify = () => {} }) {
       if (!cardFor(id)) {
         resetSearch();
         ui.area = 'all';
+        ui.mapPage=Math.max(0,Math.floor(currentData.concepts.findIndex(c=>c.id===id)/mapPageSize));
+        if(globalThis.location?.hash.startsWith('#learn/card/'))history.replaceState(null,'','#learn/map');
         refresh();
       }
       const card = cardFor(id);
@@ -508,6 +560,7 @@ function focusLearn(main,hash) {
     document.activeElement?.matches('input,textarea,select,[contenteditable]'))return;
   const title=main.querySelector('#learn');
   if(!title)return;
+  if(id==='learn'||id==='learn-daily')markDaily(main);
   const [,part,key]=hash.split('/');
   const card=part==='card'&&key&&main.querySelector('details[data-cid="'+CSS.escape(key)+'"]');
   if(card)card.open=true;

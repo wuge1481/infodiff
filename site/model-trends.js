@@ -1,11 +1,11 @@
-import {esc,external,icon,matches} from './ui.js?v=41';
-import {saveFile} from './reader-store.js?v=41';
-import {ballots} from './consensus.js?v=41';
-import {modes,periods,trendLink,buildTrend,format,variation,compareRows,changeEvents,trendCSV,labelTime,sourceURL} from './trend-data.js?v=41';
-import {plot,cursor,pointTitle,xAt} from './trend-chart.js?v=41';
+import {esc,external,icon,matches} from './ui.js?v=42';
+import {saveFile} from './reader-store.js?v=42';
+import {ballots} from './consensus.js?v=42';
+import {modes,periods,trendLink,buildTrend,format,variation,compareRows,changeEvents,trendCSV,labelTime,sourceURL} from './trend-data.js?v=42';
+import {plot,cursor,pointTitle,xAt} from './trend-chart.js?v=42';
 
-import {archiveLink,archiveCSV,periods as archivePeriods,buildArchive} from './history-archive.js?v=41';
-import {historyTabs,archiveHead,yearMenu,chartCaption,archiveTip,archivePoint,archiveFacts,archiveTable,archiveNotes} from './history-panel.js?v=41';
+import {archiveLink,archiveCSV,periods as archivePeriods,buildArchive} from './history-archive.js?v=42';
+import {historyTabs,archiveHead,yearMenu,chartCaption,archiveTip,archivePoint,archiveFacts,archiveTable,archiveNotes} from './history-panel.js?v=42';
 
 const finite=Number.isFinite;
 const short=d=>d.slice(5).replace('-','/');

@@ -1,5 +1,5 @@
 // Immutable 2025 reference tables remain available if the optional regional file is offline.
-import {wages as original,national} from './work-data.js?v=41';
+import {wages as original,national} from './work-data.js?v=42';
 
 const keyName=k=>typeof k==='string'&&/^[a-z][a-zA-Z0-9]{0,30}$/.test(k)&&
   !Object.hasOwn(Object.prototype,k)&&!['ns','np','whArchive','history','salary','hours','regions','atlas','service','paths','national','benefits'].includes(k);

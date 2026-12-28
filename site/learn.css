@@ -154,3 +154,46 @@ fieldset.learn-q { min-width:0; }
  .study-detail,.study-backup {padding:13px}
  .study-actions a:first-of-type {margin-left:0}
 }
+
+/* 今日学习：新题和到期复习各有独立入口。 */
+.lesson-bar,.lesson-modes,.lesson-tally,.lesson-foot,.lesson-review-line,
+.lesson-tile header,.lesson-tile footer {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.lesson-bar,.lesson-foot,.lesson-tile header {justify-content:space-between}
+.lesson-bar {border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.lesson-modes {gap:3px;border-radius:14px;padding:4px;background:var(--inset)}
+.lesson-modes button.chip {border:1px solid transparent;background:transparent;padding:8px 12px;cursor:pointer;font-weight:600;color:var(--body);border-radius:10px}
+.lesson-modes button[aria-pressed=true] {background:var(--card);color:var(--blue);border-color:var(--line);box-shadow:0 2px 4px #182c2710}
+.lesson-tally {gap:8px 18px;font-size:.85rem;font-variant-numeric:tabular-nums}
+.lesson-tally a,.lesson-foot a,.lesson-tile a,.lesson-review-line a {text-decoration:none;color:var(--blue)}
+.lesson-tally a {color:var(--body)}
+.lesson-tally b {color:var(--blue);font-size:1.04rem;padding-left:3px}
+.lesson-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;line-height:1.65}
+.lesson-tile {display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;padding:20px;border-radius:17px;
+ border:1px solid var(--line);background:linear-gradient(110deg,var(--card) 25%,var(--tint));overflow-wrap:anywhere}
+.lesson-review {background:linear-gradient(115deg,var(--card),var(--inset))}
+.lesson-tile:before {content:"";position:absolute;right:-43px;bottom:-72px;width:140px;height:140px;z-index:-1;
+  border:1px solid currentColor;box-shadow:0 0 0 12px var(--card),0 0 0 13px currentColor,0 0 0 26px var(--card),0 0 0 27px currentColor;
+  color:var(--blue);opacity:.115;border-radius:43%;transform:rotate(-17deg);pointer-events:none}
+.lesson-review:before {border-radius:100%;bottom:-85px;right:-24px}
+.lesson-tile header b {font-size:1.07rem}
+.lesson-tile header small {color:var(--blue);letter-spacing:.02em;font-size:.81rem}
+.lesson-tile p {flex:1;font-size:.98rem;line-height:1.7;margin:12px 0 18px;color:var(--body)}
+.lesson-tile footer,.lesson-foot,.lesson-review-line {font-size:.88rem}
+.lesson-tile a.learn-btn {background:var(--blue);color:var(--card);border-color:transparent;min-height:38px;display:inline-flex;align-items:center;padding:5px 14px;font-weight:600}
+.lesson-foot {padding:11px 2px;color:var(--soft);line-height:1.7;align-items:flex-start}
+.lesson-foot p {color:var(--body);max-width:65ch}
+.lesson-foot summary {cursor:pointer}
+.lesson-tally a:hover,.lesson-tile a:hover,.lesson-foot a:hover,.lesson-foot summary:hover {text-decoration:underline}
+.lesson-review-line {margin-top:14px;padding:12px 14px;background:var(--tint);border-radius:13px}
+.lesson-review-line b,#learn-bank .study-cycle {color:var(--blue)}
+.lesson-review-line a {margin-left:auto;background:var(--card)}
+@media(max-width:670px){
+ .lesson-pair {grid-template-columns:minmax(0,1fr);gap:10px}
+ .lesson-tile {padding:15px}
+ .lesson-tile p {margin:9px 0 12px}
+ .lesson-bar {gap:12px}
+ .lesson-modes,.lesson-tally {width:100%;justify-content:space-between}
+ .lesson-modes button.chip {flex:1;min-height:38px;font-size:.85rem;padding:6px 2px}
+ .lesson-tally {font-size:.79rem;gap:4px 8px}
+ .lesson-foot {font-size:.82rem}
+}
