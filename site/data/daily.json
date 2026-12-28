@@ -1,8 +1,9 @@
 {
-  "summary": "本期材料有限，请对照各条原始链接阅读。",
+  "summary": "本期关注 Anthropic相关争议报道。",
   "items": [
     {
-      "topic": "江西省委原常委任珠峰接受审查调查 - 央视网",
+      "topic": "随着以色列围困加深电力危机，加沙医院面临“全面崩溃”",
+      "topicTranslation": "source",
       "category": "其他",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
@@ -10,99 +11,112 @@
       "next": "",
       "sources": [
         {
-          "title": "江西省委原常委任珠峰接受审查调查 - 央视网",
-          "source": "央视新闻",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5tdU93MWZPSDJneWFhaGpFQzZuQzhXVklrLVNWOEFZUFV4Z1JtN2JPSkswVERYWlZPclQtUDlXaEozWE1pQmZKNGdyaWJYcTJVUURJWHV5QUV1OWg3QlJnQmVOUlVwM19KejJEUnVRdFhRbHBiUDE3Wg?oc=5"
-        },
-        {
-          "title": "江西省委原常委任珠峰被查",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%B1%9F%E8%A5%BF%E7%9C%81%E5%A7%94%E5%8E%9F%E5%B8%B8%E5%A7%94%E4%BB%BB%E7%8F%A0%E5%B3%B0%E8%A2%AB%E6%9F%A5&sa=fyb_news"
-        },
-        {
-          "title": "中纪委周末打虎 江西省委原常委任珠峰被查",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LF6BEUCL0001899O.html"
+          "title": "Gaza hospitals face ‘comprehensive collapse’ as Israel siege deepens power crisis - X",
+          "source": "X · 冲突与地缘",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE81V2NqZGxqelRVdGh0OFh2a0JXR1AzVGw5NlUzMG81clRyZVlMQ1pvQkpPWWhqQVNBWGtlNkN4Tlk4NXBySWpISG1DOEVwcG1kT2pUWUlXaW1EQXVvLVVoZk43emo?oc=5"
         }
       ],
       "insufficient": true,
       "tags": [],
-      "importance": 88,
+      "importance": 95,
       "rank": 1,
       "tier": "S"
     },
     {
-      "topic": "商务部：对美两起贸易壁垒调查已完成 将适时公布结论 - 新华网",
+      "topic": "多家银企直联账户遭AI攻击",
       "category": "财经/市场",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "overview": "报道称多家银企直联账户遭AI攻击，网络和数据安全被列入工信部明年重点工作，金融政企紧急追加预算；另有报道称50多家支付机构遭AI黑客攻击。",
+      "why": "AI驱动的金融网络攻击直接威胁企业资金安全，并推动监管与安全预算调整。",
+      "implication": "金融机构和企业可能加快安全投入与账户风控升级，监管政策或进一步收紧。",
+      "next": "关注工信部具体部署、受影响机构范围及攻击手法披露。",
       "sources": [
         {
-          "title": "商务部：对美两起贸易壁垒调查已完成 将适时公布结论 - 新华网",
-          "source": "新华网",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMkRhcHRMMlhramNySTJ1aEY5RGxhRE5jaVQxTm92ZFZKUGIySEFOc2hMMy1qcnhudTkwdlNUQ0V2Sk1DZUVtYVBSay1GejZZQjJiaU53OWtVMU55aXlaQWUxOFhQTGxUZmQ4VGVPVmZseWNKWHVJTHQ2NkI5ZGc?oc=5"
+          "title": "多家银企直联账户遭AI攻击：网络和数据安全列入工信部明年重点工作，金融政企紧急追加预算 - 东方财富",
+          "source": "谷歌新闻·科学",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1Xa3dMN1VZQzB3WGMzMXZHWlQtN2VNczhTM3FHWUtzUTgwVmVHR1RnRFZhdkhRSE9sek1qSllheXdzLTZGaGJRRWJhN0s2bFR2bDNyOVltc2tueC1fX1pvZw?oc=5"
+        },
+        {
+          "title": "50多家支付机构遭AI黑客攻击，企业账户里的钱是怎么被转走的？",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4131093897570053"
         }
       ],
       "insufficient": true,
-      "tags": [],
-      "importance": 80,
+      "tags": [
+        "AI攻击",
+        "金融安全",
+        "银企直联"
+      ],
+      "importance": 82,
       "rank": 2,
       "tier": "S"
     },
     {
-      "topic": "SK海力士，宣布提前量产新一代高带宽内存。 12月27日，SK海力士宣布已完成面向AI的新一代高带宽内存（HBM）产品HBM4E的研发，并较原计划提前启动量产。",
+      "topic": "特朗普拒签芯片管制法案",
       "category": "科技/AI",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "overview": "特朗普表示不会签署《出口管制现代化法案》，称其严重损害中美关系；中方对此作出回应。",
+      "why": "芯片出口管制政策走向直接影响中美科技产业与供应链。",
+      "implication": "美国芯片管制立法进程可能受阻，中美科技摩擦出现新的变量。",
+      "next": "关注法案后续修订、美国国会反应及中方进一步表态。",
       "sources": [
         {
-          "title": "SK海力士，宣布提前量产新一代高带宽内存。 12月27日，SK海力士宣布已完成面向AI的新一代高带宽内存（HBM）产品HBM4E的研发，并较原计划提前启动量产。此次量产的为8层堆叠、容量32GB的产品，单引脚传输速率达16Gbps以上，能效",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308194.html"
+          "title": "中方回应特朗普拒签芯片管制法案 - 新浪网",
+          "source": "谷歌新闻·芯片",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OamdTT1c5SzFZYjhzZ3cwN1F3bnN0TmtnSU9FaHRqeEl1X2hZLVRYc3ltYzNtaWFiTXcwTmtDdnYzMFhQRDRiTTlWWU5aYzR2N3BJWl9wNjBPaDNKUGFFSUFoMDZpSVY0VVdhWWpIUmY?oc=5"
+        },
+        {
+          "title": "特朗普：我不会签署《出口管制现代化法案》，因为它严重损害中美关系",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1048283.htm"
+        },
+        {
+          "title": "特朗普称不会签署芯片管制法案：对美国有害，会严重损害美中关系",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34799835"
         }
       ],
       "insufficient": true,
-      "tags": [],
+      "tags": [
+        "芯片",
+        "出口管制",
+        "中美关系"
+      ],
       "importance": 78,
       "rank": 3,
       "tier": "S"
     },
     {
-      "topic": "美军军舰被拍到出现在古巴近海，距离海滩约 12 公里，释放了什么信号？美古发生军事冲突的可能性有多大？",
-      "category": "军事/安全",
+      "topic": "特朗普把台湾放进括号里",
+      "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "美军军舰被拍到出现在古巴近海，距离海滩约 12 公里，释放了什么信号？美古发生军事冲突的可能性有多大？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2120283015544955853"
+          "title": "特朗普把台湾放进括号里",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%89%B9%E6%9C%97%E6%99%AE%E6%8A%8A%E5%8F%B0%E6%B9%BE%E6%94%BE%E8%BF%9B%E6%8B%AC%E5%8F%B7%E9%87%8C"
         },
         {
-          "title": "面对美国军事威胁，古巴已进入备战状态，古巴现有军事力量和防御体系能应对来自美国的压力吗？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2120468740366262283"
-        },
-        {
-          "title": "古巴已进入备战状态",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28384385&topic_name=%E5%8F%A4%E5%B7%B4%E5%B7%B2%E8%BF%9B%E5%85%A5%E5%A4%87%E6%88%98%E7%8A%B6%E6%80%81"
-        },
-        {
-          "title": "圆桌｜古巴国家主席誓言不会投降，“委内瑞拉模式”在古巴行得通吗？",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34796222"
-        },
-        {
-          "title": "美前防长：对古巴动武或成全面战争",
+          "title": "中方回应特朗普称台湾为中国一部分",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%BE%8E%E5%89%8D%E9%98%B2%E9%95%BF%EF%BC%9A%E5%AF%B9%E5%8F%A4%E5%B7%B4%E5%8A%A8%E6%AD%A6%E6%88%96%E6%88%90%E5%85%A8%E9%9D%A2%E6%88%98%E4%BA%89&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E6%96%B9%E5%9B%9E%E5%BA%94%E7%89%B9%E6%9C%97%E6%99%AE%E7%A7%B0%E5%8F%B0%E6%B9%BE%E4%B8%BA%E4%B8%AD%E5%9B%BD%E4%B8%80%E9%83%A8%E5%88%86&sa=fyb_news"
+        },
+        {
+          "title": "中方回应特朗普称台湾为中国一部分",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7723946394256261174/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723946394256261174%22%2C%22hot_board_impr_id%22%3A%2220261228211044843179A0B334AF4C2B89%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E6%96%B9%E5%9B%9E%E5%BA%94%E7%89%B9%E6%9C%97%E6%99%AE%E7%A7%B0%E5%8F%B0%E6%B9%BE%E4%B8%BA%E4%B8%AD%E5%9B%BD%E4%B8%80%E9%83%A8%E5%88%86%22%7D&rank=&style_id=40132&topic_id=7723946394256261174"
+        },
+        {
+          "title": "特朗普重申台湾是中国的一部分，外交部回应",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261228A0C0PB00"
+        },
+        {
+          "title": "特朗普表态：所有人都承认台湾属于中国",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LF8USM5H0556FC3X.html"
         }
       ],
       "insufficient": true,
@@ -112,77 +126,37 @@
       "tier": "A"
     },
     {
-      "topic": "比亚迪：天神之眼C智能辅助驾驶终身免费。 在今日举办的比亚迪智能化发布会上，比亚迪推出天神之眼C城市领航（视觉版），分别于12月27日、2027年1月底和202",
-      "category": "其他",
+      "topic": "提升全民科学素质实施方案来了",
+      "category": "健康/科学",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "比亚迪：天神之眼C智能辅助驾驶终身免费。 在今日举办的比亚迪智能化发布会上，比亚迪推出天神之眼C城市领航（视觉版），分别于12月27日、2027年1月底和2027年2月底分批开启升级。比亚迪集团高级副总裁、汽车新技术研究院院长杨冬生表示，天",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308202.html"
+          "title": "提升全民科学素质实施方案来了",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E6%8F%90%E5%8D%87%E5%85%A8%E6%B0%91%E7%A7%91%E5%AD%A6%E7%B4%A0%E8%B4%A8%E5%AE%9E%E6%96%BD%E6%96%B9%E6%A1%88%E6%9D%A5%E4%BA%86"
         },
         {
-          "title": "比亚迪于 12 月 27 日 19:00 举行智能化发布会，有哪些值得关注的亮点？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2119764834745049797"
+          "title": "提升全民科学素质实施方案来了",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/article/7724277587232555561"
         },
         {
-          "title": "这次很City——比亚迪智能化发布会",
-          "source": "数字尾巴",
-          "url": "https://www.dgtle.com/article/1537531"
+          "title": "2030年达22% 提升全民科学素质实施方案来了",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261228A0DT6700"
         }
       ],
       "insufficient": true,
       "tags": [],
-      "importance": 74,
+      "importance": 68,
       "rank": 5,
       "tier": "A"
     },
     {
-      "topic": "银企直连端口遭入侵，有企业出现百万元级损失。 记者从多个渠道了解到，此前多家支付机构银企直连端口被入侵，涉及多家头部ERP厂商。近期多家银行向客户发出风险提示，",
-      "category": "财经/市场",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "银企直连端口遭入侵，有企业出现百万元级损失。 记者从多个渠道了解到，此前多家支付机构银企直连端口被入侵，涉及多家头部ERP厂商。近期多家银行向客户发出风险提示，提及有企业出现百万级资金损失。银行建议企业就内部对接银行的系统进行安全加固，对资",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308199.html"
-        }
-      ],
-      "insufficient": true,
-      "tags": [],
-      "importance": 72,
-      "rank": 6,
-      "tier": "B"
-    },
-    {
-      "topic": "前11月规上工业企业利润增14.8%",
-      "category": "财经/市场",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "前11月规上工业企业利润增14.8%",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%89%8D11%E6%9C%88%E8%A7%84%E4%B8%8A%E5%B7%A5%E4%B8%9A%E4%BC%81%E4%B8%9A%E5%88%A9%E6%B6%A6%E5%A2%9E14.8%25&rankType=1"
-        }
-      ],
-      "insufficient": true,
-      "tags": [],
-      "importance": 70,
-      "rank": 7,
-      "tier": "B"
-    },
-    {
-      "topic": "近半数人胃里有幽门螺杆菌",
+      "topic": "京沪高铁告别和谐号，仅需 4 小时 08 分即可「一站直达」，意味着啥？将给乘客带来哪些便利？",
       "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -190,44 +164,29 @@
       "next": "",
       "sources": [
         {
-          "title": "近半数人胃里有幽门螺杆菌",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E8%BF%91%E5%8D%8A%E6%95%B0%E4%BA%BA%E8%83%83%E9%87%8C%E6%9C%89%E5%B9%BD%E9%97%A8%E8%9E%BA%E6%9D%86%E8%8F%8C&sa=fyb_news"
+          "title": "京沪高铁告别和谐号，仅需 4 小时 08 分即可「一站直达」，意味着啥？将给乘客带来哪些便利？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2120780257141847135"
         },
         {
-          "title": "幽门螺杆菌致癌量排第一",
+          "title": "京沪高铁开进4小时 哪些航司受冲击",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723428213858402342/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723428213858402342%22%2C%22hot_board_impr_id%22%3A%222026122721155141467656485E78A38BD7%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%B9%BD%E9%97%A8%E8%9E%BA%E6%9D%86%E8%8F%8C%E8%87%B4%E7%99%8C%E9%87%8F%E6%8E%92%E7%AC%AC%E4%B8%80%22%7D&rank=&style_id=40132&topic_id=7723428213858402342"
-        }
-      ],
-      "insufficient": true,
-      "tags": [],
-      "importance": 66,
-      "rank": 8,
-      "tier": "B"
-    },
-    {
-      "topic": "多地提高医保最低缴费年限",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
+          "url": "https://www.toutiao.com/trending/7724306943069654571/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227724306943069654571%22%2C%22hot_board_impr_id%22%3A%2220261228211044843179A0B334AF4C2B89%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BA%AC%E6%B2%AA%E9%AB%98%E9%93%81%E5%BC%80%E8%BF%9B4%E5%B0%8F%E6%97%B6+%E5%93%AA%E4%BA%9B%E8%88%AA%E5%8F%B8%E5%8F%97%E5%86%B2%E5%87%BB%22%7D&rank=&style_id=40132&topic_id=7724306943069654571"
+        },
         {
-          "title": "多地提高医保最低缴费年限",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%A4%9A%E5%9C%B0%E6%8F%90%E9%AB%98%E5%8C%BB%E4%BF%9D%E6%9C%80%E4%BD%8E%E7%BC%B4%E8%B4%B9%E5%B9%B4%E9%99%90&sa=fyb_news"
+          "title": "仅需 4 小时 08 分：今起京沪高铁可“一站直达”，1318 公里中途不停",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1048276.htm"
         }
       ],
       "insufficient": true,
       "tags": [],
       "importance": 65,
-      "rank": 9,
+      "rank": 6,
       "tier": "B"
     },
     {
-      "topic": "父子同台创造历史！詹姆斯背打詹姆斯成为现实，76人126比104战胜湖人。#詹姆斯父子同台创造历史 #76人126比104战胜湖人 #詹姆斯背打布朗尼翻身不中 ",
+      "topic": "央视曝光多家酒厂偷排废水：有农田发黑撂荒，村民“臭到不敢开窗”",
       "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -235,29 +194,103 @@
       "next": "",
       "sources": [
         {
-          "title": "父子同台创造历史！詹姆斯背打詹姆斯成为现实，76人126比104战胜湖人。#詹姆斯父子同台创造历史 #76人126比104战胜湖人 #詹姆斯背打布朗尼翻身不中 #NBA",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7723410258911137058"
-        },
-        {
-          "title": "名场面来了！父子对决，#布朗尼防下老詹翻身跳投 ，比赛结束#76人126比104大胜湖人 #詹姆斯布朗尼父子对决 #NBA",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7723413650731486483"
-        },
-        {
-          "title": "从以前那个圣诞大战跟着父亲的小男孩，到今天NBA历史上的首次父子同场竞技对位。布朗尼的长大和勒布朗的变老真就“一眨眼”的事情。#詹姆斯vs詹姆斯 #NBA首次父子对决",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7723436998421187903"
-        },
-        {
-          "title": "老詹与布朗尼的赛后仪式🤝#费城76人",
-          "source": "抖音热点",
-          "url": "https://www.douyin.com/video/7723413781850555622"
+          "title": "央视曝光多家酒厂偷排废水：有农田发黑撂荒，村民“臭到不敢开窗”",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34798293"
         }
       ],
       "insufficient": true,
       "tags": [],
       "importance": 62,
+      "rank": 7,
+      "tier": "B"
+    },
+    {
+      "topic": "大回暖后又要“冻紫”",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "大回暖后又要“冻紫”",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%A4%A7%E5%9B%9E%E6%9A%96%E5%90%8E%E5%8F%88%E8%A6%81%E2%80%9C%E5%86%BB%E7%B4%AB%E2%80%9D&sa=fyb_news"
+        },
+        {
+          "title": "新一轮寒潮“定档”！大回暖后又要“冻紫”，跨年夜会非常冷",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261228A0EWY300"
+        }
+      ],
+      "insufficient": true,
+      "tags": [],
+      "importance": 60,
+      "rank": 8,
+      "tier": "B"
+    },
+    {
+      "topic": "A股尾盘又爆天量",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "A股尾盘又爆天量",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7724243805273145866/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227724243805273145866%22%2C%22hot_board_impr_id%22%3A%2220261228211044843179A0B334AF4C2B89%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22A%E8%82%A1%E5%B0%BE%E7%9B%98%E5%8F%88%E7%88%86%E5%A4%A9%E9%87%8F%22%7D&rank=&style_id=40132&topic_id=7724243805273145866"
+        }
+      ],
+      "insufficient": true,
+      "tags": [],
+      "importance": 58,
+      "rank": 9,
+      "tier": "B"
+    },
+    {
+      "topic": "Anthropic相关争议报道",
+      "category": "科技/AI",
+      "overview": "多篇报道与社交平台帖文称Anthropic存在安全、伦理及产品争议，包括被指在Windows版本植入间谍软件、工程师相关言论等；相关说法多来自社交平台，尚待核实。",
+      "why": "涉及头部AI公司的安全与伦理争议，可能影响公众信任与监管关注。",
+      "implication": "若属实可能引发监管审查与用户信任危机，但目前证据有限。",
+      "next": "关注Anthropic官方回应及独立媒体核实。",
+      "sources": [
+        {
+          "title": "Anthropic ‘riskiest’ superintelligence company? | Former White House AI official David Sacks took to X to criticise arti",
+          "source": "X · AI 机构与人物",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9EOFVNVG9jZDdsUzhJUVRnWHdSbUNjeUJueXgyR1NVRG1yNVhfVjJwSXl1dUM5dVlzYmNodVFoT1JCX0RyUXhnSzVPWTJCeUFNck1TSEpYVFA4UlJTb0MtakFGY0I?oc=5"
+        },
+        {
+          "title": "Anthropic has lost the plot. Four outrageous, breaking reports about Anthropic, which collectively paint a picture of ar",
+          "source": "X · AI 产品与工具",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8zcUJCVl9OLVIwb1NNb2NOeEZ5cUFkYnhuTkE1ZXVnRmI2SnoyUzhBWDN5ZkxtTkJsNkxIR0pQZUhFUC1ZMnVuWXFUa2RyVXBibElhdExmYi1Gbkxzd0wxMg?oc=5"
+        },
+        {
+          "title": "Anthropic给80亿人定生死，新宪法竟只禁杀「很大一部分人类」",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4131056484624137"
+        },
+        {
+          "title": "Anthropic engineer claims its models should be allowed to kill people and become a part of the ruling class in Twitter t",
+          "source": "Reddit 热帖",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZDZOdlNnTm1IWmdRc29nZGZQTi1YMHJGX0t5YlR0WExTRF91akxtVVdRM0Jta2twbUpnQ0o0R3M4RWQ3UzJqNUdVSDFoUVlTNVpVci14bUdTazZLZFYybHNwWHFLV3hDbEJ5RjViSDFvRmFNRk5lVWpXMUxTWjhhOTd5bzhqOXhsRDd1LXh0WnMyNEJDd21GSFpmNThqQ2lBaDFR?oc=5"
+        },
+        {
+          "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+          "source": "Hacker News",
+          "url": "https://twitter.com/addyosmani/status/2137276318526148657"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "Anthropic",
+        "AI安全",
+        "伦理争议"
+      ],
+      "importance": 55,
       "rank": 10,
       "tier": "B"
     }
@@ -266,13 +299,13 @@
     "version": 1,
     "review": "rules",
     "flags": 0,
-    "links": 509,
-    "groups": 504,
-    "duplicates": 9
+    "links": 500,
+    "groups": 494,
+    "duplicates": 8
   },
   "method": "remote",
-  "date": "2026-12-27",
-  "updatedAt": "2026-12-27T13:18:21.389Z",
-  "fingerprint": "12ce6c0246ba6599",
+  "date": "2026-12-28",
+  "updatedAt": "2026-12-28T13:12:46.486Z",
+  "fingerprint": "20ef36f3b3b04795",
   "stale": false
 }

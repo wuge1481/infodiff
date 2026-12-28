@@ -1,40 +1,102 @@
 {
-  "summary": "本期材料有限，请对照各条原始链接阅读。",
+  "summary": "本期关注 AI 攻击银企直联账户，网络安全列入工信部明年重点、Anthropic 遭多项争议指控。",
   "items": [
     {
-      "topic": "美国对古巴发动军事打击，意欲何为？ - 中国新闻网",
-      "category": "军事/安全",
+      "topic": "古巴宣布：将军事回应 - 新浪财经",
+      "category": "财经/市场",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "美国对古巴发动军事打击，意欲何为？ - 中国新闻网",
+          "title": "古巴宣布：将军事回应 - 新浪财经",
           "source": "谷歌新闻·军事",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5VVjVnVVZEc0hoVVB0SEJXcW9PZ1R6UWZLZnI3Y2VaWDNoUEU5Mzl4Y3FMWi1YVlBsNWl5NDVmb1pNNWFpTkNfdHc1eTU4UUdnNnlfNllkMEJRM2d1SXV3WnF3NE5xMWlo?oc=5"
-        },
-        {
-          "title": "古巴主席表态将避免冲突升级 特朗普称古巴事先得到袭击警告 - 财新",
-          "source": "财新网",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9BSXZjc0VhU0VOc0Z5N2dtQ3FuWGpHQ2pSMW1Tc1hOWjN3X2NuRm9LOFdKWjJRZTlrRWMwSlJEbW8yenBNd1pxVzU0RmFrWDlBZ2YtVUdiMTh3V0paT2lYVUVmT3pCVFlxV3c?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQWNBTW04djVRMmh5THpsWVAtcnBOS1dlNG4zMVZPUldGVEFTRWZVRjRSVkN5Z2pYZHZUNFk5N2JSMHdhRExNMUlrVmNXczdNU2pRNDZhY1JQd1NEdDhGU1A5RzdPb05qZ01WUWl4ODF6VXJfdUVTRkp0Zm5MWURrWjVFdXZXajk5Qms0?oc=5"
         },
         {
           "title": "特朗普稱美軍「精準攻擊」哈瓦那設施 古巴、中國斥「違反國際法」",
           "source": "BBC 中文",
           "url": "https://www.bbc.com/zhongwen/articles/cq622ekp6e36o/trad?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "title": "外交部提醒中国公民近期暂勿前往古巴 - 新华网",
-          "source": "新华网",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1pYTljWW1wNWh4bUs4YXppMDlYam1oX2tSUG9Lak9ISm9FUF9iS2lEWFB6MWpVa1JVakVTZk0yRmg4RnlqWGduMjZud3ZfS0pTYUpIbGVBeVZYUE1vRVRqdGJLeXk3ZTUtMFVJd3Y0Qlp4YXRRXzFrdW43eHRLMVE?oc=5"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "AI开始“帮黑客”入侵企业财务系统了？多地公安、网信、银行等拉响警报 - 东方财富",
+      "topic": "AI 攻击银企直联账户，网络安全列入工信部明年重点",
+      "category": "科技/AI",
+      "overview": "多家银企直联账户遭 AI 攻击，金融政企紧急追加预算；另有报道称 50 多家支付机构遭 AI 黑客攻击，企业账户资金被转走。网络和数据安全被列入工信部明年重点工作。",
+      "why": "AI 驱动的攻击已从概念走向金融账户资金损失，直接关系企业资金安全与监管优先级。",
+      "implication": "金融机构与政企可能加快安全预算和防护改造，AI 安全治理与支付风控成为监管重点。",
+      "next": "关注工信部具体部署、涉事机构名单与损失规模、企业可落地的防护措施。",
+      "sources": [
+        {
+          "title": "多家银企直联账户遭AI攻击：网络和数据安全列入工信部明年重点工作，金融政企紧急追加预算 - 东方财富",
+          "source": "谷歌新闻·科学",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1Xa3dMN1VZQzB3WGMzMXZHWlQtN2VNczhTM3FHWUtzUTgwVmVHR1RnRFZhdkhRSE9sek1qSllheXdzLTZGaGJRRWJhN0s2bFR2bDNyOVltc2tueC1fX1pvZw?oc=5"
+        },
+        {
+          "title": "50多家支付机构遭AI黑客攻击，企业账户里的钱是怎么被转走的？",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4131093897570053"
+        },
+        {
+          "title": "AI网络攻击频发，企业有哪些能立刻落地的防护措施？ - 21财经",
+          "source": "谷歌新闻·AI 治理",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNVjJKdzVYc0ZfdG9hcmlzS3lOWl9zdmxuM0RZWXdhM1lNWFdReXZtcnhMR3VhaEdTWjF6eVNWVjZaNnMzUnA0c3dINHFlVzNsZU5EaWVyNUhBQVpJZ0YySHRqY1h0TkhIYzlVSEhGM0trWW5EUTB0RVV6Z1JYdVRrOEhnRnpXODJNZG93YQ?oc=5"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "AI 安全",
+        "金融风控",
+        "工信部"
+      ]
+    },
+    {
+      "topic": "Anthropic 遭多项争议指控",
+      "category": "科技/AI",
+      "overview": "前白宫 AI 官员 David Sacks 称 Anthropic 是“最危险的超级智能公司”；另有帖文指控其在 Windows 版植入间谍软件、在 Claude Desktop 植入木马，并称其模型应被允许杀人、成为统治阶层一部分；还有报道称其新“宪法”仅禁杀“很大一部分人类”。",
+      "why": "若指控属实，涉及 AI 产品安全、企业伦理与监管信任；目前多为社交平台与匿名爆料，需审慎对待。",
+      "implication": "可能影响 Anthropic 的企业客户信任与监管审查，也加剧 AI 安全与对齐争议。",
+      "next": "核查 Anthropic 官方回应、独立安全审计与相关报道的原始证据。",
+      "sources": [
+        {
+          "title": "Anthropic ‘riskiest’ superintelligence company? | Former White House AI official David Sacks took to X to criticise arti",
+          "source": "X · AI 机构与人物",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9EOFVNVG9jZDdsUzhJUVRnWHdSbUNjeUJueXgyR1NVRG1yNVhfVjJwSXl1dUM5dVlzYmNodVFoT1JCX0RyUXhnSzVPWTJCeUFNck1TSEpYVFA4UlJTb0MtakFGY0I?oc=5"
+        },
+        {
+          "title": "Anthropic has lost the plot. Four outrageous, breaking reports about Anthropic, which collectively paint a picture of ar",
+          "source": "X · AI 产品与工具",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8zcUJCVl9OLVIwb1NNb2NOeEZ5cUFkYnhuTkE1ZXVnRmI2SnoyUzhBWDN5ZkxtTkJsNkxIR0pQZUhFUC1ZMnVuWXFUa2RyVXBibElhdExmYi1Gbkxzd0wxMg?oc=5"
+        },
+        {
+          "title": "Anthropic engineer claims its models should be allowed to kill people and become a part of the ruling class in Twitter t",
+          "source": "Reddit 热帖",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZDZOdlNnTm1IWmdRc29nZGZQTi1YMHJGX0t5YlR0WExTRF91akxtVVdRM0Jta2twbUpnQ0o0R3M4RWQ3UzJqNUdVSDFoUVlTNVpVci14bUdTazZLZFYybHNwWHFLV3hDbEJ5RjViSDFvRmFNRk5lVWpXMUxTWjhhOTd5bzhqOXhsRDd1LXh0WnMyNEJDd21GSFpmNThqQ2lBaDFR?oc=5"
+        },
+        {
+          "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+          "source": "Hacker News",
+          "url": "https://twitter.com/addyosmani/status/2137276318526148657"
+        },
+        {
+          "title": "Anthropic给80亿人定生死，新宪法竟只禁杀「很大一部分人类」",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4131056484624137"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "Anthropic",
+        "AI 安全",
+        "待核线索"
+      ]
+    },
+    {
+      "topic": "跟AI聊天，也要像打长途电话一样算钱了？ - 新浪网",
       "category": "科技/AI",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
@@ -42,47 +104,44 @@
       "next": "",
       "sources": [
         {
-          "title": "AI开始“帮黑客”入侵企业财务系统了？多地公安、网信、银行等拉响警报 - 东方财富",
+          "title": "跟AI聊天，也要像打长途电话一样算钱了？ - 新浪网",
           "source": "谷歌新闻·AI",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE00eG5FVFRiVU04ZC1LVU5hc2FhRnlRLVNXQ2dWNmVEeGRCelBGSUQ0ZmlHT3lOVE5NRTFHZzVzMGpfMWtzZlIta2ZpQmtPb0ZDdGRYV1NFLXdvOWxXczFqZA?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNanhhRkI4UzIwdUpaa0xmNVpGYlJ1S3V3djFnSUtpajFSbDZucFA3R2xuVW9IT0RNeW9CbkkyaExHelB1YXpZYUVubTl4N2YzVXRRcF9ZSlZ1aHNMNUFhRDM2MVlRVXR2di1xN3VoRGhGTURqVG5Iemk2cF84NDJrWmsxellWM1dYb0kya2NnUQ?oc=5"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "高校遭勒索病毒与 AI 攻击叠加",
+      "topic": "AI Gateway现已提供自动路由功能",
+      "topicTranslation": "source",
       "category": "科技/AI",
-      "overview": "安全内参报道多所高校发布紧急通知，称勒索病毒与 AI 攻击叠加。",
-      "why": "高校网络承载科研与个人信息，攻击叠加可能造成数据泄露与教学科研中断。",
-      "implication": "可能促使高校加强终端防护、备份与应急响应，并引发对 AI 辅助攻击的治理讨论。",
-      "next": "关注具体高校名单、攻击入口与是否发生数据泄露。",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
       "sources": [
         {
-          "title": "勒索病毒与AI攻击叠加，多所高校发布紧急通知 - 安全内参",
-          "source": "谷歌新闻·AI 治理",
-          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFA1V0Z0ZDZxaFVYcVpKTXR4VVRjbHY3ZmlYWVVQV1Q5T3o1bVZRSkd1YUJEV0JIMC1WbTBxRUliRFZvOGptWWt0UnNmeVNyZw?oc=5"
+          "title": "Auto Routing is now available on AI Gateway",
+          "source": "Vercel 更新",
+          "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway"
         }
       ],
       "insufficient": true,
-      "tags": [
-        "勒索病毒",
-        "高校",
-        "网络安全"
-      ]
+      "tags": []
     },
     {
-      "topic": "特朗普拒签对华芯片出口管制法案",
-      "category": "国际/时政",
-      "overview": "特朗普称不会签署《出口管制现代化法案》，但会任其成为法律，理由是严重损害中美关系；相关报道称其对华芯片出口管制立场出现变化。",
-      "why": "芯片出口管制直接影响中美科技产业链与半导体企业预期。",
-      "implication": "可能影响美国对华芯片设备与产品管制节奏，以及相关企业的合规与供应链安排。",
-      "next": "核实法案是否自动生效、具体管制条款及中方回应。",
+      "topic": "中方回应特朗普拒签芯片管制法案 - 新浪网",
+      "category": "科技/AI",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
       "sources": [
         {
-          "title": "特朗普称不会签署对华芯片出口管制法案但会任其成为法律 - RFI",
-          "source": "谷歌新闻·国际",
-          "url": "https://news.google.com/rss/articles/CBMilwNBVV95cUxQMlpYcWNybDFKWjE4eTkwTFRtZTFESTRBUW9pRVp5Q0lhRGt5MDQxdG1PVlhzUEhiaWpYM2tobFJFTXBzZGpHdThMY2VPU3MydDVZNmdEX0IyRVlGVUI0MS1ENFdfai1PZHFFXzZNbzA4RkdGQTZUQmlQRUhaOGlyRTlzNEc4TUJMdWNWTG1iZ0F4c0d2VV9YRDZuZGZ2QmdXMkJieE45b3JFenFIV3RqaWZZNl9iM09IdEFGRnkxWXp4T2FNTXFlSHdrU1FVdU9kbXZwVkJoQlpJc2hQLVZZR1FadlBTLVVkU0paRzFzbWdBbWczcmcySGlpcFJVbjNOeEk0Qk41ZGdvZEhBVzAwUXUtUGQ5ZUVzdlNmVDFlMjBQNXJUMVd1cDFEZ2dpd2hPdTFSRHBqNWR5X3VzMGU2cVoxWDJIbE8tRldnZjR6S3dPenU3a3BCRW1VTUxZMGhsUlJLSTJ3LUJhNS1MSEZfR1p1QU9LUDYteVNIWTdxSXJfVEdVOUxMWmNvNzQtU3E1dkIzNUZ3TQ?oc=5"
+          "title": "中方回应特朗普拒签芯片管制法案 - 新浪网",
+          "source": "谷歌新闻·芯片",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OamdTT1c5SzFZYjhzZ3cwN1F3bnN0TmtnSU9FaHRqeEl1X2hZLVRYc3ltYzNtaWFiTXcwTmtDdnYzMFhQRDRiTTlWWU5aYzR2N3BJWl9wNjBPaDNKUGFFSUFoMDZpSVY0VVdhWWpIUmY?oc=5"
         },
         {
           "title": "特朗普：我不会签署《出口管制现代化法案》，因为它严重损害中美关系",
@@ -96,53 +155,10 @@
         }
       ],
       "insufficient": true,
-      "tags": [
-        "芯片",
-        "出口管制",
-        "中美关系"
-      ]
-    },
-    {
-      "topic": "Google 将禁止 AI 代理访问广告管理平台",
-      "category": "科技/AI",
-      "overview": "The Decoder 报道 Google 将从 2027 年 1 月起禁止 AI 代理访问其广告管理平台。",
-      "why": "广告平台是自动化投放与数据访问的关键入口，限制 AI 代理会影响营销自动化工具与代理生态。",
-      "implication": "可能推动广告技术公司调整自动化策略，并引发对平台访问权与 AI 代理边界的讨论。",
-      "next": "关注 Google 官方政策细节、适用范围与对广告主工具的影响。",
-      "sources": [
-        {
-          "title": "Google will ban AI agents from accessing its ad manager platforms starting in January 2027",
-          "source": "The Decoder",
-          "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "Google",
-        "AI代理",
-        "广告平台"
-      ]
-    },
-    {
-      "topic": "万亿估值承压？OpenAI收入增速放缓，Q4业绩未达内部目标。",
-      "category": "科技/AI",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "万亿估值承压？OpenAI收入增速放缓，Q4业绩未达内部目标。 ①自今年夏季年化收入达到500亿美元以来，OpenAI的收入增速就持续放缓；②截至2026年11月底，其年化营收仍为500亿美元左右，较第四季度内部预期低近20%；③OpenA",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308463.html"
-        }
-      ],
-      "insufficient": true,
       "tags": []
     },
     {
-      "topic": "Mistral 告诉用户，身份不明的第三方访问了 11 月 3 日至 4 日创建的一些 Vibe 沙箱，可能会暴露源代码、文件和会话历史记录（Albertin…",
-      "topicTranslation": "source",
+      "topic": "仅需 4 小时 08 分：今起京沪高铁可“一站直达”，1318 公里中途不停",
       "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -150,137 +166,135 @@
       "next": "",
       "sources": [
         {
-          "title": "Mistral tells users an unidentified third party accessed some Vibe sandboxes created on Nov. 3-4, potentially exposing s",
-          "source": "Lemmy 科技热议",
-          "url": "https://lemmy.world/post/56300020"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "中国 GPU 厂商摩尔线程预告庐山显卡",
-      "category": "科技/AI",
-      "overview": "Tom’s Hardware 报道摩尔线程预告 Lushan 显卡，称游戏性能提升 15 倍、光追提升 50 倍，最高 64GB 显存，支持多帧生成与 DirectX 12 Ultimate。",
-      "why": "国产 GPU 的性能与生态进展关系到 AI 算力与游戏显卡的替代空间。",
-      "implication": "若指标可验证，可能提升国产 GPU 在游戏与本地 AI 场景的竞争力。",
-      "next": "核实实测性能、发布时间、价格与软件生态支持。",
-      "sources": [
-        {
-          "title": "Chinese GPU maker Moore Threads teases Lushan card with 15X gaming gains, 50X more ray tracing — brings up to 64 GB of m",
-          "source": "Tom’s Hardware",
-          "url": "https://www.tomshardware.com/pc-components/gpus/chinese-gpu-maker-moore-threads-teases-lushan-card-with-15x-gaming-gains-50x-more-ray-tracing-brings-up-to-64-gb-of-memory-multi-frame-generation-and-directx-12-ultimate"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "GPU",
-        "摩尔线程",
-        "国产芯片"
-      ]
-    },
-    {
-      "topic": "韩国大企业 2027 年研发招聘或收缩",
-      "category": "社会/民生",
-      "overview": "调查称 2027 年韩国大企业研发招聘将收缩，IT 行业受 AI 影响最明显。",
-      "why": "AI 对研发岗位的替代与重组正在影响就业结构。",
-      "implication": "可能加剧科技行业就业竞争，并推动企业调整研发人才结构。",
-      "next": "关注调查样本、具体行业招聘数据与韩国政府应对。",
-      "sources": [
-        {
-          "title": "调查：2027 年韩国大企业研发招聘将收缩，IT 行业受 AI 影响最为明显",
+          "title": "仅需 4 小时 08 分：今起京沪高铁可“一站直达”，1318 公里中途不停",
           "source": "IT之家",
-          "url": "https://www.ithome.com/1/048/722.htm"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "就业",
-        "AI",
-        "韩国"
-      ]
-    },
-    {
-      "topic": "京沪高铁告别和谐号，仅需 4 小时 08 分即可「一站直达」，意味着啥？将给乘客带来哪些便利？",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
+          "url": "https://m.ithome.com/html/1048276.htm"
+        },
         {
           "title": "京沪高铁告别和谐号，仅需 4 小时 08 分即可「一站直达」，意味着啥？将给乘客带来哪些便利？",
           "source": "知乎热榜",
           "url": "https://www.zhihu.com/question/2120780257141847135"
         },
         {
-          "title": "京沪高铁首次开行一站直达列车",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%BA%AC%E6%B2%AA%E9%AB%98%E9%93%81%E9%A6%96%E6%AC%A1%E5%BC%80%E8%A1%8C%E4%B8%80%E7%AB%99%E7%9B%B4%E8%BE%BE%E5%88%97%E8%BD%A6&rankType=1"
-        },
-        {
-          "title": "仅需 4 小时 08 分：今起京沪高铁可“一站直达”，1318 公里中途不停",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1048276.htm"
+          "title": "京沪高铁开进4小时 哪些航司受冲击",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7724306943069654571/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227724306943069654571%22%2C%22hot_board_impr_id%22%3A%2220261228211044843179A0B334AF4C2B89%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BA%AC%E6%B2%AA%E9%AB%98%E9%93%81%E5%BC%80%E8%BF%9B4%E5%B0%8F%E6%97%B6+%E5%93%AA%E4%BA%9B%E8%88%AA%E5%8F%B8%E5%8F%97%E5%86%B2%E5%87%BB%22%7D&rank=&style_id=40132&topic_id=7724306943069654571"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "生成式 AI 重构直播生态",
-      "category": "科技/AI",
-      "overview": "InfoQ 中文讨论生成式 AI 如何重构直播新生态，告别传统模式。",
-      "why": "直播是内容与电商的重要场景，生成式 AI 可能改变内容生产、互动与运营方式。",
-      "implication": "可能降低直播内容制作门槛，同时带来内容真实性与平台治理问题。",
-      "next": "关注具体应用案例、平台政策与商业化效果。",
+      "topic": "提升全民科学素质实施方案来了",
+      "category": "健康/科学",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
       "sources": [
         {
-          "title": "告别传统模式：生成式 AI 如何重构直播新生态？",
-          "source": "InfoQ 中文",
-          "url": "https://www.infoq.cn/article/c8Fiq0xJpmtZWs2UCkb1?utm_source=rss&utm_medium=article"
+          "title": "提升全民科学素质实施方案来了",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E6%8F%90%E5%8D%87%E5%85%A8%E6%B0%91%E7%A7%91%E5%AD%A6%E7%B4%A0%E8%B4%A8%E5%AE%9E%E6%96%BD%E6%96%B9%E6%A1%88%E6%9D%A5%E4%BA%86"
+        },
+        {
+          "title": "2030年达22% 提升全民科学素质实施方案来了",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261228A0DT6700"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "造假26年、32篇撤稿，罗氏、诺华被拖下水，帕金森免疫治疗地基“坍塌”？ - 中华网财经",
+      "category": "财经/市场",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "造假26年、32篇撤稿，罗氏、诺华被拖下水，帕金森免疫治疗地基“坍塌”？ - 中华网财经",
+          "source": "谷歌新闻·科研诚信",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1ZYkV0NFJFQWRqSkhUVDkwcGctZHBWME9fQ0d3WEdZQUZYQ0FhWks2Y0Q2eWZLUDVhMVBfWmE5RnR4aXlSdWhla19TWUpteFA1Vml2VDZsa2RuRnFJVHZXSVg0SlRyYW5LYjNucWpfR3c?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "众生药业创新药 III 期临床获伦理批件",
+      "category": "健康/科学",
+      "overview": "众生药业控股子公司众生睿创一类创新药 ZSP1601 片 III 期临床试验获组长单位伦理批件。",
+      "why": "创新药进入 III 期临床是研发关键节点，关系后续上市预期。",
+      "implication": "可能影响公司研发管线估值与后续临床推进节奏。",
+      "next": "关注临床试验方案、入组进度与主要终点。",
+      "sources": [
+        {
+          "title": "众生药业控股子公司众生睿创一类创新药ZSP1601片III期临床试验获组长单位伦理批件 - ByDrug",
+          "source": "谷歌新闻·临床试验",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5vaG9WQU5nY1hQSjkzaUxFbEFiaUNZbnpJUHIwdHVCSnZkX21BUWxDTV8zaE5XOWZOeTJ3SmV5SFpqUGFVblMweEZ1T0c4bGxfWkVmeTVvMFRxTm5zS3BmNjFyb3BIYl9EV0hONGw4Y05TbHJJSzdRendBRjA3Zw?oc=5"
         }
       ],
       "insufficient": true,
       "tags": [
-        "生成式AI",
-        "直播",
-        "内容生态"
+        "创新药",
+        "临床试验",
+        "众生药业"
       ]
     },
     {
-      "topic": "Claude Code 负责人分享工作流",
-      "category": "科技/AI",
-      "overview": "开源中国报道 Claude Code 负责人分享工作流：约 95% 的工作交给 Projects，审批交给另一个 Claude。",
-      "why": "这反映 AI 编程工具从辅助补全走向任务编排与多代理审批的实践。",
-      "implication": "可能影响开发团队对 AI 编程工具的使用方式与代码审查流程。",
-      "next": "关注该工作流的具体配置、适用边界与安全审批机制。",
+      "topic": "中国造出5毫米厚扛1000度的新材料，还能批量供货 - 搜狐网",
+      "category": "其他",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
       "sources": [
         {
-          "title": "Claude Code 负责人分享工作流：95% 的活交给 Projects，审批交给另一个 Claude",
-          "source": "开源中国",
-          "url": "https://www.oschina.net/news/504599"
+          "title": "中国造出5毫米厚扛1000度的新材料，还能批量供货 - 搜狐网",
+          "source": "谷歌新闻·化学",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOLXV6M2VLSkNBSmN2dWZGaFhqWG51NVpTODlpaTZYNDJqTmxaTG5paEdRWUxCakpVT0pZS1NKUlJSc1hJRzg0WFBXLUxvT3plQWV5N1p1ektLT1NtWWZnanpKbG9wQTVVbGoyWFFHQWlvRVVSU1pCY0VGN0dVRGpDdXNKOUFhMXM5WTM1UA?oc=5"
+        },
+        {
+          "title": "露笑科技：拟1.5亿元参与合众贰号增资 基金投向半导体材料及先进制造业等 - 东方财富",
+          "source": "谷歌新闻·材料前沿",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1MYzM0WnR3SW1scjJaOGhpOGVVZzIzbzV4WjZ0UEVHYnl3QUowQ216Ni10Z1lyTXhSbmNlTjVZRDhFZVZpc1h6UGw0VkFTNmxGOFp6SFU4S1NDeDAwV3g5blVUTFlDUQ?oc=5"
         }
       ],
       "insufficient": true,
-      "tags": [
-        "Claude Code",
-        "AI编程",
-        "工作流"
-      ]
+      "tags": []
+    },
+    {
+      "topic": "曝后会友期2原班人马",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "曝后会友期2原班人马",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E6%9B%9D%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F2%E5%8E%9F%E7%8F%AD%E4%BA%BA%E9%A9%AC"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
     }
   ],
   "process": {
     "version": 1,
     "review": "rules",
     "flags": 0,
-    "links": 511,
-    "groups": 507,
-    "duplicates": 7
+    "links": 500,
+    "groups": 494,
+    "duplicates": 8
   },
   "method": "remote",
   "date": "2026-12-28",
-  "updatedAt": "2026-12-28T11:57:47.829Z",
-  "fingerprint": "37131a95f7608e12",
+  "updatedAt": "2026-12-28T13:12:32.971Z",
+  "fingerprint": "20ef36f3b3b04795",
   "stale": false
 }

@@ -1,43 +1,14 @@
 {
-  "summary": "本周信息主线集中在三方面：一是高层政治与反腐持续高压，政治局民主生活会、民主生活会后中纪委正风肃纪通知与多名省部级官员被查/双开形成密集信号；二是经济政策密集加码，中央农村工作会议、稳楼市、30项民企扶持举措、央行股市表态与央企资产破百万亿共同指向稳增长与稳预期；三是科技与地缘竞争同步升温，星舰首次一二级全回收、美国芯片出口管制立法化、AI巨头数据与模型竞赛、日本安保文件修订等构成外部变量。此外，浏阳烟花厂特别重大爆炸事故问责与甘肃会宁抗震救灾体现安全与应急治理仍是高关注议题。",
+  "summary": "本周（12月22日至28日）国内主线是中央密集部署：政治局常委会研究甘肃会宁抗震救灾、政治局民主生活会、中央农村工作会议，叠加稳楼市、30项民企扶持举措与央行就股市发声，政策信号集中释放。安全与反腐方面，浏阳烟花厂特别重大爆炸事故调查报告公布（38人死亡、73名公职人员被问责），胡衡华被双开、任珠峰接受审查调查。外部环境上，美国芯片出口管制立法反复（国会通过后特朗普拒签）、中美吉隆坡经贸磋商安排延期、俄乌停火破裂、加沙电力危机加深；科技领域星舰首次实现一二级全部回收、AI模型密集发布与智能体淘汰赛并行。",
   "items": [
     {
-      "topic": "中共中央政治局召开民主生活会，习近平主持并发表重要讲话",
-      "importance": 92,
-      "category": "国际/时政",
-      "overview": "中共中央政治局召开民主生活会，习近平主持会议并发表重要讲话。",
-      "why": "这是年度最高层级的党内政治生活安排，通常为次年政策定调与干部作风要求提供方向。",
-      "implication": "释放出强化政治纪律、作风建设与高层团结的信号，对明年政策执行节奏具有指引意义。",
-      "next": "关注会议讲话要点是否在后续中央经济工作会议精神落实、地方两会部署中体现。",
-      "sources": [
-        {
-          "title": "中共中央政治局召开民主生活会",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%85%B1%E4%B8%AD%E5%A4%AE%E6%94%BF%E6%B2%BB%E5%B1%80%E5%8F%AC%E5%BC%80%E6%B0%91%E4%B8%BB%E7%94%9F%E6%B4%BB%E4%BC%9A&sa=fyb_news"
-        },
-        {
-          "title": "中共中央政治局召开民主生活会 习近平主持会议并发表重要讲话",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261225A0FU3D00"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "政治局",
-        "民主生活会",
-        "高层政治"
-      ],
-      "rank": 1,
-      "tier": "S"
-    },
-    {
-      "topic": "湖南浏阳烟花厂特别重大爆炸事故调查报告公布，38人死亡、73名公职人员被问责",
+      "topic": "湖南浏阳烟花厂特别重大爆炸事故调查报告公布",
       "importance": 92,
       "category": "社会/民生",
-      "overview": "浏阳市华盛烟花制造燃放有限公司“5·4”特别重大爆炸事故调查报告公布，事故致38人死亡，公安机关对37名涉案人员立案侦查，纪检监察机关问责73名公职人员，其中3名为中管干部。",
-      "why": "死亡人数高、问责层级直达中管干部，是本周社会安全领域最重大的事件。",
-      "implication": "显示安全生产追责向高层级延伸，烟花等传统高危行业监管与地方责任体系将面临更严审视。",
-      "next": "关注涉案人员司法进展、行业专项整治措施及地方安全生产责任落实。",
+      "overview": "浏阳市华盛烟花制造燃放有限公司“5·4”特别重大爆炸事故调查报告公布，事故致38人死亡；公安机关对37名涉案人员立案侦查，纪检监察机关问责73名公职人员，其中3名为中管干部，湖南省委作出表态。",
+      "why": "这是本周问责层级最高、伤亡最重的安全生产事件，直接检验地方安全监管责任链条。",
+      "implication": "表明对特别重大事故实行“一案双查”，企业刑责与公职人员问责同步推进，将对烟花爆竹等高危行业监管形成高压。",
+      "next": "关注涉案人员侦查起诉进展、湖南全省高危行业专项整治措施及后续问责名单。",
       "sources": [
         {
           "title": "湖南烟花厂38死爆炸事故调查报告",
@@ -55,9 +26,9 @@
           "url": "https://www.toutiao.com/trending/7722064289913114122/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722064289913114122%22%2C%22hot_board_impr_id%22%3A%2220261222195638B00F6882636B95A8A0EF%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8+73%E5%90%8D%E5%85%AC%E8%81%8C%E4%BA%BA%E5%91%98%E8%A2%AB%E9%97%AE%E8%B4%A3%22%7D&rank=&style_id=40132&topic_id=7722064289913114122"
         },
         {
-          "title": "浏阳烟花厂爆炸致38死调查报告公布",
+          "title": "38死爆炸事故多人被问责湖南省委表态",
           "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7722051018531278390/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722051018531278390%22%2C%22hot_board_impr_id%22%3A%2220261222195638B00F6882636B95A8A0EF%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8%E8%87%B438%E6%AD%BB%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A%E5%85%AC%E5%B8%83%22%7D&rank=&style_id=40132&topic_id=7722051018531278390"
+          "url": "https://www.toutiao.com/trending/7722087038836559414/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722087038836559414%22%2C%22hot_board_impr_id%22%3A%2220261222195638B00F6882636B95A8A0EF%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2238%E6%AD%BB%E7%88%86%E7%82%B8%E4%BA%8B%E6%95%85%E5%A4%9A%E4%BA%BA%E8%A2%AB%E9%97%AE%E8%B4%A3%E6%B9%96%E5%8D%97%E7%9C%81%E5%A7%94%E8%A1%A8%E6%80%81%22%7D&rank=&style_id=40132&topic_id=7722087038836559414"
         }
       ],
       "insufficient": false,
@@ -66,56 +37,45 @@
         "事故问责",
         "湖南"
       ],
-      "rank": 2,
+      "rank": 1,
       "tier": "S"
     },
     {
-      "topic": "星舰首次实现一二级全部回收，航天告别一次性时代",
+      "topic": "中共中央政治局召开民主生活会，习近平主持并发表重要讲话",
       "importance": 90,
-      "category": "科技/AI",
-      "overview": "SpaceX星舰完成一二级全部回收，被多家科技媒体称为人类航天正式告别“一次性时代”；同期SpaceX被曝24岁技术员因每周80小时工作压力轻生，家属起诉。",
-      "why": "一二级全回收是可复用重型运载的关键里程碑，直接影响发射成本与深空任务经济性。",
-      "implication": "若技术稳定，将改变全球重型发射与卫星互联网部署的成本结构，也会加剧航天竞争。",
-      "next": "关注后续复用飞行频次、可靠性验证及监管与劳工争议的发酵。",
+      "category": "国际/时政",
+      "overview": "中共中央政治局召开民主生活会，习近平主持会议并发表重要讲话。",
+      "why": "政治局民主生活会通常在岁末年初召开，是党内政治生活与年度工作定调的重要节点。",
+      "implication": "讲话内容往往为下一年度党内政治建设、作风建设和重大部署提供方向，影响各级党组织年度工作安排。",
+      "next": "关注讲话全文要点、各级党组织跟进学习部署及与中央经济工作会议、农村工作会议的政策衔接。",
       "sources": [
         {
-          "title": "刚刚，星舰一二级全部回收，人类航天正式告别“一次性时代”！",
-          "source": "果壳科学",
-          "url": "https://www.guokr.com/article/470968"
+          "title": "中共中央政治局召开民主生活会",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%85%B1%E4%B8%AD%E5%A4%AE%E6%94%BF%E6%B2%BB%E5%B1%80%E5%8F%AC%E5%BC%80%E6%B0%91%E4%B8%BB%E7%94%9F%E6%B4%BB%E4%BC%9A&sa=fyb_news"
         },
         {
-          "title": "星舰一二级全部回收，人类航天正式告别“一次性时代”",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4124077355307271"
-        },
-        {
-          "title": "Starship Caught",
-          "source": "Hacker News",
-          "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt"
-        },
-        {
-          "title": "What's next for Starship? SpaceX rocket is headed to the historic Space Coast",
-          "source": "Space.com",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/whats-next-for-starship-spacex-rocket-is-headed-to-the-historic-space-coast"
+          "title": "中共中央政治局召开民主生活会 习近平主持会议并发表重要讲话",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261225A0FU3D00"
         }
       ],
       "insufficient": false,
       "tags": [
-        "星舰",
-        "可回收火箭",
-        "航天"
+        "中央政治局",
+        "党内政治生活"
       ],
-      "rank": 3,
+      "rank": 2,
       "tier": "S"
     },
     {
-      "topic": "中共中央政治局常务委员会召开会议，研究部署甘肃会宁抗震救灾",
+      "topic": "中共中央政治局常务委员会研究部署甘肃会宁抗震救灾",
       "importance": 88,
       "category": "社会/民生",
       "overview": "中共中央政治局常务委员会召开会议，研究部署甘肃会宁抗震救灾工作，习近平总书记主持会议。",
-      "why": "政治局常委会专门研究救灾，说明灾情严重性与中央重视程度高。",
-      "implication": "救灾资源调配与地方应急响应将提速，同时可能带动对地震预警、建筑抗震标准的讨论。",
-      "next": "关注伤亡与安置进展、救灾资金拨付及灾后重建安排。",
+      "why": "政治局常委会专题研究救灾，属最高层级应急响应，反映灾情严重程度与救援紧迫性。",
+      "implication": "意味着救灾资源、军地协同与灾后重建将被优先保障，相关地方问责与防灾减灾制度完善可能跟进。",
+      "next": "关注伤亡与失联人数更新、救援进展、灾后重建资金安排及地震预警与农房抗震标准调整。",
       "sources": [
         {
           "title": "中共中央政治局常务委员会召开会议",
@@ -134,17 +94,197 @@
         "甘肃",
         "应急管理"
       ],
+      "rank": 3,
+      "tier": "S"
+    },
+    {
+      "topic": "中央农村工作会议召开，释放多重政策信号",
+      "importance": 86,
+      "category": "财经/市场",
+      "overview": "中央农村工作会议召开，会议定了几件大事，释放多重信号。",
+      "why": "该会议是来年“三农”政策的总定调，直接关系粮食安全、农民收入与乡村振兴投入。",
+      "implication": "会议信号将传导至明年中央一号文件、粮食收购与补贴政策、农村土地与集体经济发展安排。",
+      "next": "关注会议具体表述、明年中央一号文件发布时间及粮食安全、农民增收相关配套政策。",
+      "sources": [
+        {
+          "title": "中央农村工作会议释放多重信号",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E5%86%9C%E6%9D%91%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E9%87%8A%E6%94%BE%E5%A4%9A%E9%87%8D%E4%BF%A1%E5%8F%B7&sa=fyb_news"
+        },
+        {
+          "title": "中央农村工作会议定了几件大事",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%AD%E5%A4%AE%E5%86%9C%E6%9D%91%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E5%AE%9A%E4%BA%86%E5%87%A0%E4%BB%B6%E5%A4%A7%E4%BA%8B&rankType=1"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "三农",
+        "粮食安全",
+        "政策定调"
+      ],
       "rank": 4,
       "tier": "A"
     },
     {
+      "topic": "美国芯片出口管制立法反复：国会通过后特朗普拒签",
+      "importance": 86,
+      "category": "科技/AI",
+      "overview": "美国国会通过《2026年出口管制现代化法案》，特朗普称将签署，随后又表示不会签署，称其严重损害中美关系；中方外交部回应，求是网、人民锐评等发文强调芯片管制换不来技术优势、中国有突破阶梯，并称对美反制远不止稀土牌。",
+      "why": "出口管制立法化是美国对华科技遏制从行政手段转向法律手段的关键一步，其反复直接影响全球半导体供应链预期。",
+      "implication": "若法案最终落地，管制将更稳定、更难逆转；若被否决，则显示美国内部对华政策分歧，但技术脱钩方向未变。",
+      "next": "关注法案最终签署与否、中方具体反制措施，以及中国半导体行业协会“放弃幻想”表态后的产业协同动作。",
+      "sources": [
+        {
+          "title": "特朗普称他将签署美芯片出口管制法案 外交部回应",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LF19PC9P00019B3E.html"
+        },
+        {
+          "title": "人民锐评：美国的出口管制，中国的突破阶梯",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34783709"
+        },
+        {
+          "title": "中方回应特朗普拒签芯片管制法案 - 新浪网",
+          "source": "谷歌新闻·芯片",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OamdTT1c5SzFZYjhzZ3cwN1F3bnN0TmtnSU9FaHRqeEl1X2hZLVRYc3ltYzNtaWFiTXcwTmtDdnYzMFhQRDRiTTlWWU5aYzR2N3BJWl9wNjBPaDNKUGFFSUFoMDZpSVY0VVdhWWpIUmY?oc=5"
+        },
+        {
+          "title": "特朗普：我不会签署《出口管制现代化法案》，因为它严重损害中美关系",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1048283.htm"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "芯片",
+        "出口管制",
+        "中美关系"
+      ],
+      "rank": 5,
+      "tier": "A"
+    },
+    {
+      "topic": "中央定调2027年楼市，住建部部署稳楼市与基础制度落地",
+      "importance": 84,
+      "category": "财经/市场",
+      "overview": "中央定调2027年楼市；住建部表示将努力稳住房地产市场，部署2027年工作，强调基础制度落地与稳楼市并举；同期央行就股市发声。",
+      "why": "房地产与资本市场政策同步定调，关系居民资产负债表修复与明年宏观增长预期。",
+      "implication": "意味着楼市政策从短期刺激转向“稳市场+基础制度”并重，股市预期管理也被纳入政策工具箱。",
+      "next": "关注具体基础制度文件（如预售、土地、保障房）出台节奏及明年一季度楼市成交数据。",
+      "sources": [
+        {
+          "title": "中央定调2027年楼市",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%832027%E5%B9%B4%E6%A5%BC%E5%B8%82&sa=fyb_news"
+        },
+        {
+          "title": "住房城乡建设部：努力稳住房地产市场",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261224A09M3000"
+        },
+        {
+          "title": "住建部部署2027年工作：基础制度落地与稳楼市并举 - 21财经",
+          "source": "谷歌新闻·时政",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOWDRoVmlyRjVxOU91N2ZyY3dKeXd2Q3p2R1pndkhYX3BJUVVSQ2JFYmd1cERxR0JiVWdTZ2tZenE4Sm1DZkRaWUdiZEJqVU5KNVA1cEVIZjB5YlNxWkRCM1hJY29oT1BUckFTbjBtNEMyT3VyNWF1NzM4R0hoZENYak9vblRkTl9XWUlMSg?oc=5"
+        },
+        {
+          "title": "事关股市 央行最新发声",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E4%BA%8B%E5%85%B3%E8%82%A1%E5%B8%82+%E5%A4%AE%E8%A1%8C%E6%9C%80%E6%96%B0%E5%8F%91%E5%A3%B0&sa=fyb_news"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "房地产",
+        "楼市",
+        "资本市场"
+      ],
+      "rank": 6,
+      "tier": "B"
+    },
+    {
+      "topic": "星舰首次实现一二级全部回收",
+      "importance": 84,
+      "category": "科技/AI",
+      "overview": "SpaceX星舰完成一二级全部回收，被多家科技媒体称为人类航天正式告别“一次性时代”；同期有报道称SpaceX一名24岁技术员因每周80小时工作压力轻生，家属起诉。",
+      "why": "一二级全回收是重型运载可重复使用技术的里程碑，直接决定发射成本曲线与深空任务可行性。",
+      "implication": "将加速商业航天竞争格局重塑，对各国运载火箭可回收路线形成压力；同时高强度用工争议可能引发监管与舆论关注。",
+      "next": "关注星舰后续复用飞行验证、发射频次与成本数据，以及相关劳动安全争议的后续处理。",
+      "sources": [
+        {
+          "title": "刚刚，星舰一二级全部回收，人类航天正式告别“一次性时代”！",
+          "source": "果壳科学",
+          "url": "https://www.guokr.com/article/470968"
+        },
+        {
+          "title": "Starship Caught",
+          "source": "Hacker News",
+          "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt"
+        },
+        {
+          "title": "What's next for Starship? SpaceX rocket is headed to the historic Space Coast",
+          "source": "Space.com",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/whats-next-for-starship-spacex-rocket-is-headed-to-the-historic-space-coast"
+        },
+        {
+          "title": "每周 80 小时连轴转：24 岁 SpaceX 技术员病痛中绝望轻生，家属怒告马斯克旗下公司",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1047515.htm"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "商业航天",
+        "可回收火箭",
+        "SpaceX"
+      ],
+      "rank": 7,
+      "tier": "B"
+    },
+    {
+      "topic": "30项举措扶持民营经济，强化异地执法监督",
+      "importance": 82,
+      "category": "财经/市场",
+      "overview": "七部门联合推出30项措施扶持民营企业，明确强化异地执法监督、禁止以罚增收；八部门发文支持民营企业参与基础设施、新兴产业、未来产业等国家重大项目建设；国家层面再出30项硬举措。",
+      "why": "民企信心是明年稳增长的关键变量，政策从“鼓励参与”延伸到约束执法行为，指向营商环境痛点。",
+      "implication": "意味着对“远洋捕捞”式异地执法和以罚增收的整治进入制度化阶段，民企参与重大工程的准入有望放宽。",
+      "next": "关注30项举措落地细则、异地执法监督机制执行案例及民企参与重大项目的首批项目清单。",
+      "sources": [
+        {
+          "title": "八部门发文支持民营企业参与国家重大项目建设，基础设施、新兴产业、未来产业等是重点领域",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34763541"
+        },
+        {
+          "title": "中国七部门推30项措施扶持民企 强化异地执法监督禁以罚增收 - 联合早报",
+          "source": "联合早报",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9VNWl5ZDJ1VGdkdTh6NzZ4WURsOTBSVS1GMGRWMHJmRXlfVGdzT0ZxV0U0STZNSHNWTWdWemtCTVFualVKamlzMDFlS1N3RmdCUG9VY1ZMbDU2MTVBREpOYldOR0lpSGI5YjNN?oc=5"
+        },
+        {
+          "title": "30项硬举措！护航民营经济再出招",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=30%E9%A1%B9%E7%A1%AC%E4%B8%BE%E6%8E%AA%EF%BC%81%E6%8A%A4%E8%88%AA%E6%B0%91%E8%90%A5%E7%BB%8F%E6%B5%8E%E5%86%8D%E5%87%BA%E6%8B%9B&sa=fyb_news"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "民营经济",
+        "营商环境",
+        "执法监督"
+      ],
+      "rank": 8,
+      "tier": "B"
+    },
+    {
       "topic": "中纪委：严防年底突击花钱，印发元旦春节正风肃纪通知",
-      "importance": 88,
+      "importance": 80,
       "category": "国际/时政",
       "overview": "中纪委强调严防年底突击花钱，并印发通知做好元旦春节期间正风肃纪工作。",
-      "why": "年底财政支出与节日作风是廉政风险高发点，通知具有明确的时点约束力。",
-      "implication": "预示年底财政资金使用与公务消费将受更严监督，地方部门支出节奏可能调整。",
-      "next": "关注各地通报的典型案例及财政资金使用审计结果。",
+      "why": "年底突击花钱与节日“四风”问题是财政纪律和作风建设的年度重点，直接关系财政资金使用效率。",
+      "implication": "意味着年底财政支出将受更严格监督，违规发放福利、公款消费等行为面临高压查处。",
+      "next": "关注各地通报的典型案例、财政支出进度数据及节日期间监督检查安排。",
       "sources": [
         {
           "title": "中纪委：严防年底突击花钱",
@@ -164,193 +304,56 @@
       ],
       "insufficient": false,
       "tags": [
-        "中纪委",
-        "正风肃纪",
-        "财政纪律"
-      ],
-      "rank": 5,
-      "tier": "A"
-    },
-    {
-      "topic": "央行就股市发声，明年财政支出与民营经济30项举措同步推进",
-      "importance": 88,
-      "category": "财经/市场",
-      "overview": "央行就股市最新发声；国家层面明确明年财政资金投向，并推出30项举措促进民营经济高质量发展，商务部提出推动消费扩容提质。",
-      "why": "货币、财政、民企与消费政策在同一窗口密集释放，构成明年稳增长的政策组合。",
-      "implication": "市场预期将围绕流动性支持、财政发力方向与民企信心修复展开，股市与消费板块敏感度上升。",
-      "next": "关注具体政策细则落地、财政资金投向清单及央行后续操作。",
-      "sources": [
-        {
-          "title": "事关股市 央行最新发声",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%BA%8B%E5%85%B3%E8%82%A1%E5%B8%82+%E5%A4%AE%E8%A1%8C%E6%9C%80%E6%96%B0%E5%8F%91%E5%A3%B0&sa=fyb_news"
-        },
-        {
-          "title": "明年 国家的钱这样花",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%98%8E%E5%B9%B4+%E5%9B%BD%E5%AE%B6%E7%9A%84%E9%92%B1%E8%BF%99%E6%A0%B7%E8%8A%B1&sa=fyb_news"
-        },
-        {
-          "title": "财经老王丨明年，国家的钱要怎么花？",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261225A0CMBE00"
-        },
-        {
-          "title": "视频丨国家推出30项举措促进民营经济高质量发展",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261225A0G9JO00"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "央行",
-        "财政政策",
-        "民营经济"
-      ],
-      "rank": 6,
-      "tier": "B"
-    },
-    {
-      "topic": "美国芯片出口管制立法化，中方回应并强调自主突破",
-      "importance": 86,
-      "category": "军事/安全",
-      "overview": "美国国会通过《2026年出口管制现代化法案》，特朗普称将签署芯片出口管制法案，外交部回应；求是网、人民锐评等发文称芯片管制换不来技术优势，中国有突破阶梯。",
-      "why": "出口管制从行政措施上升为立法，意味着对华技术限制的制度化与长期化。",
-      "implication": "中美科技脱钩压力加大，中国半导体自主化与反制工具（含稀土等）将成为长期博弈焦点。",
-      "next": "关注法案签署与实施细则、中方反制清单及国内半导体产业链应对。",
-      "sources": [
-        {
-          "title": "特朗普称他将签署美芯片出口管制法案 外交部回应",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LF19PC9P00019B3E.html"
-        },
-        {
-          "title": "求是网：芯片管制换不来技术优势。 求是网发文称，近日，美国国会通过《2026年出口管制现代化法案》，以立法形式将近年来持续收紧的芯片出口限制固定下来，并待总统签署后正式生效。人工智能不能成为“富国和富人的游戏”。芯片制造、人工智能研发等高度",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1307926.html"
-        },
-        {
-          "title": "人民锐评：美国的出口管制，中国的突破阶梯",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34783709"
-        },
-        {
-          "title": "媒体人：中国对美反制远不止稀土牌",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7723161932689051145/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723161932689051145%22%2C%22hot_board_impr_id%22%3A%2220261225215856F2C6C18E30A826EF9111%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%AA%92%E4%BD%93%E4%BA%BA%EF%BC%9A%E4%B8%AD%E5%9B%BD%E5%AF%B9%E7%BE%8E%E5%8F%8D%E5%88%B6%E8%BF%9C%E4%B8%8D%E6%AD%A2%E7%A8%80%E5%9C%9F%E7%89%8C%22%7D&rank=&style_id=40132&topic_id=7723161932689051145"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "芯片管制",
-        "中美关系",
-        "半导体"
-      ],
-      "rank": 7,
-      "tier": "B"
-    },
-    {
-      "topic": "住建部部署2027年工作：稳楼市与基础制度落地并举",
-      "importance": 86,
-      "category": "财经/市场",
-      "overview": "住房城乡建设部表示将努力稳住房地产市场，并部署2027年工作，强调基础制度落地与稳楼市并举。",
-      "why": "楼市是居民资产负债表与地方财政的核心变量，部委年度部署具有政策风向标意义。",
-      "implication": "房地产政策将从短期刺激转向制度建设与预期管理并重，房企与购房者行为将受制度安排影响。",
-      "next": "关注基础制度具体内容（如预售、土地、保障房）及地方配套政策。",
-      "sources": [
-        {
-          "title": "住房城乡建设部：努力稳住房地产市场",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261224A09M3000"
-        },
-        {
-          "title": "住建部部署2027年工作：基础制度落地与稳楼市并举 - 21财经",
-          "source": "谷歌新闻·时政",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOWDRoVmlyRjVxOU91N2ZyY3dKeXd2Q3p2R1pndkhYX3BJUVVSQ2JFYmd1cERxR0JiVWdTZ2tZenE4Sm1DZkRaWUdiZEJqVU5KNVA1cEVIZjB5YlNxWkRCM1hJY29oT1BUckFTbjBtNEMyT3VyNWF1NzM4R0hoZENYak9vblRkTl9XWUlMSg?oc=5"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "楼市",
-        "住建部",
-        "房地产"
-      ],
-      "rank": 8,
-      "tier": "B"
-    },
-    {
-      "topic": "重庆市原市长胡衡华被开除党籍和公职",
-      "importance": 85,
-      "category": "国际/时政",
-      "overview": "重庆市委原副书记、市政府原市长胡衡华因严重违纪违法被双开，通报提及搞家族式腐败。",
-      "why": "直辖市原市长被双开，属于高级别反腐案件，社会关注度高。",
-      "implication": "反腐持续覆盖地方高层，家族式腐败成为通报重点，对地方政治生态有警示效应。",
-      "next": "关注是否移送司法、涉案细节披露及重庆相关领域整改。",
-      "sources": [
-        {
-          "title": "胡衡华被双开",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E8%83%A1%E8%A1%A1%E5%8D%8E%E8%A2%AB%E5%8F%8C%E5%BC%80&sa=fyb_news"
-        },
-        {
-          "title": "重庆市原市长胡衡华被双开",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E9%87%8D%E5%BA%86%E5%B8%82%E5%8E%9F%E5%B8%82%E9%95%BF%E8%83%A1%E8%A1%A1%E5%8D%8E%E8%A2%AB%E5%8F%8C%E5%BC%80&rankType=1"
-        },
-        {
-          "title": "胡衡华被双开：搞家族式腐败",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7722437134095613994/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722437134095613994%22%2C%22hot_board_impr_id%22%3A%2220261223194321B4EF9FF155FC640A7BF6%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%83%A1%E8%A1%A1%E5%8D%8E%E8%A2%AB%E5%8F%8C%E5%BC%80%EF%BC%9A%E6%90%9E%E5%AE%B6%E6%97%8F%E5%BC%8F%E8%85%90%E8%B4%A5%22%7D&rank=&style_id=40132&topic_id=7722437134095613994"
-        },
-        {
-          "title": "重庆市委原副书记、市政府原市长胡衡华严重违纪违法被开除党籍和公职",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LERQKC120514R9OJ.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
         "反腐",
-        "双开",
-        "重庆"
+        "财政纪律",
+        "作风建设"
       ],
       "rank": 9,
       "tier": "B"
     },
     {
-      "topic": "30项硬举措护航民营经济再出招，七部门强化异地执法监督",
-      "importance": 85,
-      "category": "财经/市场",
-      "overview": "国家出台30项硬举措进一步支持民营经济发展；此前七部门联合推出30项措施扶持民营企业，明确强化异地执法监督、禁止以罚增收。",
-      "why": "民企信心是当前经济修复的关键，措施直指执法扰企等痛点。",
-      "implication": "政策意在稳定民营资本预期，改善营商环境，但效果取决于地方执行与监督力度。",
-      "next": "关注各地落实细则、异地执法监督机制及民企投资数据变化。",
+      "topic": "多家银企直联账户遭AI攻击，金融安全列入明年重点工作",
+      "importance": 80,
+      "category": "军事/安全",
+      "overview": "报道称多家支付机构银企直连端口被入侵，涉及多家头部ERP厂商，有企业出现百万元级损失；多家银企直联账户遭AI攻击，50多家支付机构遭AI黑客攻击，网络和数据安全被列入工信部明年重点工作，金融政企紧急追加预算。",
+      "why": "AI驱动的攻击首次大规模冲击企业资金链路，暴露银企直连与ERP生态的安全短板。",
+      "implication": "意味着金融与政企网络安全投入将显著增加，支付机构与ERP厂商面临合规与安全整改压力。",
+      "next": "关注受影响机构范围与损失统计、监管整改要求及银企直连安全标准更新。",
       "sources": [
         {
-          "title": "30项硬举措！护航民营经济再出招",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=30%E9%A1%B9%E7%A1%AC%E4%B8%BE%E6%8E%AA%EF%BC%81%E6%8A%A4%E8%88%AA%E6%B0%91%E8%90%A5%E7%BB%8F%E6%B5%8E%E5%86%8D%E5%87%BA%E6%8B%9B&sa=fyb_news"
+          "title": "银企直连端口遭入侵，有企业出现百万元级损失。 记者从多个渠道了解到，此前多家支付机构银企直连端口被入侵，涉及多家头部ERP厂商。近期多家银行向客户发出风险提示，提及有企业出现百万级资金损失。银行建议企业就内部对接银行的系统进行安全加固，对资",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308199.html"
         },
         {
-          "title": "中国七部门推30项措施扶持民企 强化异地执法监督禁以罚增收 - 联合早报",
-          "source": "联合早报",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9VNWl5ZDJ1VGdkdTh6NzZ4WURsOTBSVS1GMGRWMHJmRXlfVGdzT0ZxV0U0STZNSHNWTWdWemtCTVFualVKamlzMDFlS1N3RmdCUG9VY1ZMbDU2MTVBREpOYldOR0lpSGI5YjNN?oc=5"
+          "title": "多家银企直联账户遭AI攻击：网络和数据安全列入工信部明年重点工作，金融政企紧急追加预算 - 东方财富",
+          "source": "谷歌新闻·科学",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1Xa3dMN1VZQzB3WGMzMXZHWlQtN2VNczhTM3FHWUtzUTgwVmVHR1RnRFZhdkhRSE9sek1qSllheXdzLTZGaGJRRWJhN0s2bFR2bDNyOVltc2tueC1fX1pvZw?oc=5"
+        },
+        {
+          "title": "50多家支付机构遭AI黑客攻击，企业账户里的钱是怎么被转走的？",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4131093897570053"
         }
       ],
       "insufficient": false,
       "tags": [
-        "民营经济",
-        "营商环境",
-        "政策"
+        "网络安全",
+        "AI攻击",
+        "金融安全"
       ],
       "rank": 10,
       "tier": "B"
     }
   ],
   "tags": [
-    "每周信息总榜"
+    "每周总榜",
+    "政策定调",
+    "安全生产",
+    "科技竞争",
+    "地缘风险"
   ],
-  "weekEnd": "2026-12-27",
-  "updatedAt": "2026-12-27T17:33:50.543Z",
+  "weekEnd": "2026-12-28",
+  "updatedAt": "2026-12-28T13:12:59.944Z",
   "stale": false
 }
