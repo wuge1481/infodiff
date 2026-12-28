@@ -1,6 +1,6 @@
-import {accessProof,cloudLimit,sealProfile,unsealProfile} from './account-crypto.js?v=43';
-import {cleanProfile,mergeProfiles,sameProfile} from './account-data.js?v=43';
-import {endpoint} from './account-config.js?v=43';
+import {accessProof,cloudLimit,sealProfile,unsealProfile} from './account-crypto.js?v=44';
+import {cleanProfile,mergeProfiles,sameProfile} from './account-data.js?v=44';
+import {endpoint} from './account-config.js?v=44';
 
 function issue(code){
   return Object.assign(Error(({
@@ -39,6 +39,26 @@ export async function api(lock,action,revision,values,replace,origin=endpoint,se
   const remote=await unsealProfile(lock,data.box,'cloud',data.revision);
   if(remote?.v!==1||!remote.values)throw Error('云端账号版本不兼容。');
   return {revision:data.revision,values:cleanProfile(remote.values)};
+}
+
+// A phone can lose the reply after the service has already created the account.
+// Recover only after the server authenticates this key and the browser decrypts the copy.
+export async function connectProfile(lock,record,call=api){
+  const {values}=record;
+  try{
+    const created=await call(lock,'create',0,values);
+    return {...record,base:values,shared:null,rev:created.revision,checked:Date.now()};
+  }catch(error){
+    // A timeout is ambiguous. Check once, without sending another create.
+    // If the check also fails, preserve the original error and the staged copy.
+    const ambiguous=error.status>=500&&error.status<600&&error.status!==507;
+    if(error.status!==409&&!ambiguous)throw error;
+    let existing;
+    try{existing=await call(lock,'read',0)}
+    catch(check){throw ambiguous?error:check}
+    return {...record,values:mergeProfiles({},values,existing.values),base:existing.values,
+      shared:null,rev:existing.revision,checked:Date.now()};
+  }
 }
 
 // A write based on an outdated revision cannot replace a more recent cloud copy.

@@ -1,7 +1,7 @@
-import {groups,fields} from './account-scope.js?v=43';
-import {cleanBook} from './reader-store.js?v=43';
-import {safeUrl} from './ui.js?v=43';
-import {readSettings} from './model-metrics.js?v=43';
+import {groups,fields} from './account-scope.js?v=44';
+import {cleanBook} from './reader-store.js?v=44';
+import {safeUrl} from './ui.js?v=44';
+import {readSettings} from './model-metrics.js?v=44';
 
 export const label={study:'学习进度',library:'阅读与收藏',settings:'外观与偏好'};
 const asArray=v=>Array.isArray(v)?v:[];

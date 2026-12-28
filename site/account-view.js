@@ -1,12 +1,12 @@
-import {returnPath} from './account-scope.js?v=43';
-import {esc} from './ui.js?v=43';
-import {displayNumber,accountNumber} from './account-crypto.js?v=43';
-import {endpoint} from './account-config.js?v=43';
-import {counts,guestSnapshot,planCopy,label} from './account-data.js?v=43';
-import {localIds,signOutDevice,pulseKey} from './account-device.js?v=43';
-import {readFile,supported,chooseFile} from './account-file.js?v=43';
-import {prepare,activate,startSession} from './account-session.js?v=43';
-import {saveFile} from './reader-store.js?v=43';
+import {returnPath} from './account-scope.js?v=44';
+import {esc} from './ui.js?v=44';
+import {displayNumber,accountNumber} from './account-crypto.js?v=44';
+import {endpoint} from './account-config.js?v=44';
+import {counts,guestSnapshot,planCopy,label} from './account-data.js?v=44';
+import {localIds,signOutDevice,pulseKey} from './account-device.js?v=44';
+import {readFile,supported,chooseFile} from './account-file.js?v=44';
+import {prepare,activate,startSession} from './account-session.js?v=44';
+import {saveFile} from './reader-store.js?v=44';
 
 const $=s=>document.querySelector(s),surface=$('#surface'),status=$('#feedback');
 const localServer=endpoint&&endpoint===location.origin;
@@ -53,11 +53,11 @@ function sections(prefix,enabled){
 const selected=prefix=>Object.keys(label).filter(k=>$('#'+prefix+k)?.checked);
 const exclude='<p>问答密钥、服务地址、聊天、自选照片及私人计划不会自动合并。游客原件仍留在此浏览器，退出后会恢复游客视图。</p>';
 function guidance(){
-  return `<section class="box"><h2>换浏览器时怎么做</h2>
+  return `<section class="box"><h2>${endpoint&&!localServer?'在手机和电脑上接着用':'换浏览器时怎么做'}</h2>
     <ol class="info">
-      <li><b>01　先在有进度的浏览器打开</b>创建账号并勾选要带走的游客记录。已有账号可登录后合并。</li>
+      <li><b>01　先在有进度的浏览器打开</b>创建账号并勾选要带走的游客记录。已有账号可登录后合并。${endpoint?'要自动接续，请勾选「启用'+remote+'同步」，或登录后点「连接'+remote+'」。':''}</li>
       <li><b>02　记好账号和独立口令</b>系统分配随机账号，无需手机号和邮箱。请用密码管理器保存两者。忘记口令无法重置。</li>
-      <li><b>03　在另一个浏览器继续</b>${endpoint?'选择「'+remote+'」并使用同一账号和口令。也能用加密账号文件恢复。':'选「导出加密账号」，把文件带到新浏览器，点「从文件恢复」并输入口令。文件是导出时的副本。'}</li>
+      <li><b>03　在另一个浏览器继续</b>${endpoint?'在「登录」选择「'+remote+'」，输入同一编号和口令。请勿再创建第二个账号。':'选「导出加密账号」，把文件带到新浏览器，点「从文件恢复」并输入口令。文件是导出时的副本。'}</li>
     </ol>
     <p class="tint">${localServer?'本服务只供这台电脑的浏览器使用。请一直使用同一条 127.0.0.1 地址。':endpoint?'同步时学习、阅读与偏好会在本机加密。只有登录并启用同步才会传输。':'当前是本机加密账号。此站尚未连接云服务。' + (supported()?'电脑上可以手动授权共用一份加密文件。':'换浏览器时请用加密文件迁移。')}</p>
     <p class="sub">无需创建账号也能继续在<a href="${back}">游客模式</a>使用全部公开功能。</p></section>`;
@@ -71,6 +71,7 @@ function showLogin(mode=tab){
   const last=ids.length===1?displayNumber(ids[0]):'';
   surface.innerHTML=`<section class="box">
     <div class="switch" role="group" aria-label="账号操作">${tabs}</div>
+    ${endpoint&&!localServer&&!fromFile?'<p class="tint">'+(create?'另一台设备已有云端账号？点上方「登录」即可接续。':'请使用每日信息差分配的 32 位账号和独立口令。这里无需输入邮箱或 Cloudflare 密码。')+'</p>':''}
     <form id="loginForm">
       ${create?'<h2>设置独立口令</h2><p>下一步会生成一个随机账号。请使用长且唯一的口令，不要复用私人计划或其他网站的密码。</p>':
         fromFile?file('fromFile','加密账号文件')+'<p>请选择账号中心导出的 JSON 文件。原有同账号记录将保留，确认前不会写入。</p>':
@@ -132,6 +133,7 @@ function showAccount(){
     <div class="bar"><h2>账号编号</h2>${button('logout','退出登录')}</div>${accountId(s.id)}
     <p class="sub">${s.trust?'这台设备可保持登录 30 天。':'限本标签页，刷新可继续使用。关闭标签页后需重新登录。'}</p>
     <p id="syncState" role="status"></p>
+    ${s.service&&!localServer?'<p class="sub">在另一台设备打开本站的账号中心，选择「登录 → 云端」，输入上方编号和账号口令。切换前请确认已同步。</p>':''}
     <div class="actions"><a class="primary" href="${back}">继续使用 →</a>${(s.service||s.file)&&!s.paused?button('sync','立即同步'):''}${s.service?button(s.paused?'resume':'pause',s.paused?'恢复同步':'暂停同步'):''}${button('download','导出加密账号')}</div>
     ${!s.service&&supported()?`<details id="linkFile" class="sub" ${s.file?'open':''}><summary>${s.file?'正在共用加密文件':'多浏览器共用加密文件'}</summary>
       <p>先「导出加密账号」，在另一浏览器用同一份文件恢复。两边都在此选择这份文件并允许读写。仅限这个账号。</p>
@@ -139,7 +141,7 @@ function showAccount(){
       <p>退出登录或解除关联会停止写入，文件仍在原处。重新登录后需要再次选择文件。</p>
       <div class="actions">${button('link',s.file?'重新授权文件':'选取文件并启用自动同步','primary')}${s.file?button('unlink','解除关联'):''}</div>
     </details>`:''}
-    ${!s.service&&!s.file&&endpoint?`<details class="sub"><summary>连接${remote}</summary><p>将本账号已有内容和以后新增的学习、阅读及设置加密同步。这个账号若已在服务端存在，将核对口令后合并。</p>
+    ${!s.service&&!s.file&&endpoint?`<details class="sub" ${localServer?'':'open'}><summary>连接${remote}</summary><p>将本账号已有内容和以后新增的学习、阅读及设置加密同步。这个账号若已在服务端存在，将核对口令后合并。</p>
       <div class="actions">${button('connect','确认连接并同步','primary')}</div></details>`:''}
   </section>
   <section class="box"><h2>补充本机游客记录</h2><p>旧浏览器里还有记录时，在那边登录同一账号即可选择合并。</p>
@@ -202,7 +204,12 @@ async function submitForm(id){
       const source=tab==='device'?$('#method')?.value||'device':tab;
       const number=tab==='device'?accountNumber($('#loginId').value):'';
       const pack=tab==='file'?await readFile($('#fromFile').files[0]):undefined;
-      staged=await prepare({number,password,source,pack});
+      try{staged=await prepare({number,password,source,pack})}
+      catch(error){
+        if(source==='cloud'&&ids.includes(number)&&[401,503].includes(error.status))
+          throw Error(error.message+' 此浏览器有同号记录，可选择「仅解锁本机副本」。若从未启用同步，请解锁后再连接'+remote+'。');
+        throw error;
+      }
       preview();
       const attempt=++run;
       setTimeout(()=>{
@@ -290,7 +297,10 @@ async function action(name){
       try{await session.pauseSync(name==='pause')}finally{showAccount()}
       return name==='pause'?'已暂停同步。':'已恢复同步。';
     case 'sync':
-      await session.sync();return '已核对最新同步版本。';
+      await session.sync();
+      if(session.status().pending)await session.sync();
+      if(session.status().pending)return '仍有本机改动等待同步，请暂时保留这个页面。';
+      return '已核对最新同步版本。';
     case 'connect':
       await session.connect();showAccount();return '已连接'+remote+'。';
     case 'plan-download':
@@ -347,7 +357,7 @@ async function init(){
   try{
     ids=await localIds();
     session=await startSession();
-    if(session){previous=await session.previous();showAccount()}else showLogin(ids.length?'device':'create');
+    if(session){previous=await session.previous();showAccount()}else showLogin(ids.length||endpoint&&!localServer?'device':'create');
   }catch(error){
     surface.innerHTML='<section class="box"><h2>本机账号暂时无法打开</h2><p>请检查浏览器是否允许本站使用本机存储，或退出后用账号口令重新登录。原加密副本会保留。</p><div class="actions">'+button('unlock-again','退出本机登录')+'<a href="'+back+'">返回看板</a></div></section>';
     feedback(message(error),true);

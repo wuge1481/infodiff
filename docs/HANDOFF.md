@@ -2,6 +2,15 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-28 · v44 手机与电脑的可选云端同步
+
+基于 v43 正式数据 `788c211`，分支 `codex/v44-cloud-sync`。见[本轮协调](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8150931676)、[使用和部署](ACCOUNT.md)与[隐私说明](../PRIVACY.md)。
+
+- 正式站[账号中心](https://wuge1481.github.io/infodiff/account.html#learn)可选云端登录。创建时由用户勾选启用同步，旧本机账号可先解锁再连接。游客数据只在选择后合并。独立计划、照片、密钥和对话不会自动迁移。保留加密文件与回环地址共享版。
+- `site/account-config.js` 限制站点来源与路径，`site/account.html` 仅允许指定的外部连接。专用 Cloudflare Pages 入口 `worker/account-pages/` 仅在生产环境通过服务绑定调用私有账号 Worker。D1、限流与原问答、社区服务隔离。代码推送、日常抓取和 GitHub Pages 更新均不会部署云端服务。
+- 前台修改稍后自动上传，转入后台时尽早尝试。首次创建的响应中断时先核对同号密文。复测请用虚构记录，核对两端标记、取消、离线恢复、改口令和删除。覆盖 `tests/account43.test.mjs`，运行 `node check.mjs`。浏览器模拟不能代表所有手机和网络。
+- 回退时优先暂停新连接，保留本机解锁、导出、旧数据库和原账号入口。修改服务地址前先安排用户备份与数据迁移。禁止把浏览器凭据、数据库、授权文件或真实测试资料放入 Git 和公开留言。
+
 ## 2026-12-28 · v43 可选全站账号与进度接续
 
 基于 v42 [a7e47c3](https://github.com/wuge1481/infodiff/commit/a7e47c37acc0aa791b71f2d19acdf7dbc0756d5a) 和正式数据 `a82df26`，同一分支 `codex/v42-study-account`。见[账号说明](ACCOUNT.md)与[隐私说明](../PRIVACY.md)。

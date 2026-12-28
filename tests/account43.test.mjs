@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {localDB} from '../account-local.mjs';
 import {serveAccount} from '../worker/account.js';
 import {unlockProfile,accessProof,freshId,displayNumber,unsealProfile,sealProfile,resumeProfile} from '../site/account-crypto.js';
-import {api,reconcile} from '../site/account-api.js';
+import {api,reconcile,connectProfile} from '../site/account-api.js';
 import {cleanProfile,mergeProfiles,counts,guestSnapshot,planCopy} from '../site/account-data.js';
 import {makeDeviceKey} from '../site/account-device.js';
 const secret='sample-'+freshId();
@@ -110,10 +110,55 @@ test('隔离账号服务支持创建、断网重联、并发合并、改口令�
   assert.equal((await db.prepare('SELECT used FROM account_quota').bind().first()).used,0);
 });
 
+test('首次连接响应超时时只查一次已加密的副本，绝不盲目重复注册',async t=>{
+  const db=await localDB();t.after(()=>db.close());
+  const {call}=mock(db);
+  const lock=await unlockProfile(freshId(),secret);
+  const local={service,rev:0,values:{'learn-learned':'["dns"]'}};
+  const ops=[];
+  const interrupted=async(key,action,...args)=>{
+    ops.push(action);
+    const done=await call(key,action,...args);
+    if(action==='create')throw Object.assign(Error('超时'),{status:503});
+    return done;
+  };
+  const joined=await connectProfile(lock,local,interrupted);
+  assert.deepEqual(ops,['create','read']);
+  assert.deepEqual(joined.base,local.values);assert.equal(joined.rev,1);
+  for(const status of [400,401,403,413,429,507]){
+    const calls=[];
+    await assert.rejects(connectProfile(lock,local,async(key,action)=>{
+      calls.push(action);throw Object.assign(Error('拒绝'),{status});
+    }),{status});
+    assert.deepEqual(calls,['create']);
+  }
+});
+
+test('首次连接回包丢失后可安全重试，核对原账号并合并，不覆盖他端已写入的进度',async t=>{
+  const db=await localDB();t.after(()=>db.close());
+  const {call}=mock(db);
+  const id=freshId(),lock=await unlockProfile(id,secret);
+  const local={service,rev:0,values:{'learn-learned':'["dns"]'}};
+  const lost=async(...args)=>{
+    await call(...args);
+    throw Object.assign(Error('未收到确认'),{status:503});
+  };
+  await assert.rejects(connectProfile(lock,local,lost),{status:503});
+  assert.equal(local.rev,0);
+  await call(lock,'write',1,{'learn-learned':'["dns","phishing"]'});
+  const other=await unlockProfile(id,secret+'-mistyped');
+  await assert.rejects(connectProfile(other,local,call),{status:401});
+  const retried=await connectProfile(lock,{...local,values:{'learn-learned':'["dns","git"]'}},call);
+  assert.equal(retried.rev,2);
+  const done=await reconcile(lock,retried,call);
+  assert.equal(done.rev,3);
+  assert.deepEqual(JSON.parse((await call(lock,'read',0)).values['learn-learned']).sort(),['dns','git','phishing']);
+});
+
 import {backup,readFile,openFile,reconcileFile} from '../site/account-file.js';
-import {bindProfile,fields} from '../site/account-scope.js?v=43';
-import {readList,readLearning,writeLearning,journal} from '../site/study-log.js?v=43';
-import {prefs} from '../site/ui.js?v=43';
+import {bindProfile,fields} from '../site/account-scope.js?v=44';
+import {readList,readLearning,writeLearning,journal} from '../site/study-log.js?v=44';
+import {prefs} from '../site/ui.js?v=44';
 import {readFileSync} from 'node:fs';
 import {newLock,pack} from '../site/plan-store.js';
 import {endpoint} from '../site/account-config.js';
@@ -213,6 +258,32 @@ test('共用文件只写已授权同账号，拒绝旧文件、并发替换和�
   assert.equal(file.raw,original);assert.equal(file.aborts,2);assert.equal(file.writes,2);
 });
 
+test('账号请求只走本站绑定的 HTTPS 地址或本机共享服务，网址参数不能指定目的地',async t=>{
+  const previous=Object.getOwnPropertyDescriptor(globalThis,'location');
+  t.after(()=>{
+    if(previous)Object.defineProperty(globalThis,'location',previous);
+    else delete globalThis.location;
+  });
+  const {cloudOrigin}=await import('../site/account-config.js');
+  const page=readFileSync(new URL('../site/account.html',import.meta.url),'utf8');
+  if(cloudOrigin)assert.match(cloudOrigin,/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+$/);
+  assert.equal(page.match(/connect-src ([^;]+);/)?.[1],"'self'"+(cloudOrigin?' '+cloudOrigin:''));
+  const root='https://wuge1481.github.io';
+  const fixture=[
+    [root+'/infodiff/',cloudOrigin],
+    [root+'/infodiff/account.html?endpoint=https://other.invalid#learn',cloudOrigin],
+    [root+'/another/',''],[root+'/infodiff-copy/',''],
+    ['https://fork.example.org/infodiff/',''],['http://wuge1481.github.io/infodiff/',''],
+    ['http://127.0.0.1:8794/account.html','http://127.0.0.1:8794'],
+    ['http://127.0.0.1:8795/',''],['http://localhost:8794/','']
+  ];
+  for(const [index,[address,expected]] of fixture.entries()){
+    Object.defineProperty(globalThis,'location',{value:new URL(address),configurable:true});
+    const config=await import('../site/account-config.js?case='+index);
+    assert.equal(config.endpoint,expected,address);
+  }
+});
+
 test('部署入口与账号服务隔离，不缓存 POST，拒绝错误来源、额外字段与超限请求',async t=>{
   const page=readFileSync(new URL('../site/account.html',import.meta.url),'utf8');
   const sw=readFileSync(new URL('../site/sw.js',import.meta.url),'utf8');
@@ -235,4 +306,48 @@ test('部署入口与账号服务隔离，不缓存 POST，拒绝错误来源、
   assert.equal(created.headers.get('access-control-allow-origin'),origin);
   assert.equal((await send(body)).status,409);
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM accounts_v1').bind().first()).n,1);
+});
+
+import gateway from '../worker/account-pages/public/_worker.js';
+
+test('正式 Pages 入口只转发指定网站的账号请求，预览和其他路径不访问私有服务',async t=>{
+  const json=name=>JSON.parse(readFileSync(new URL('../worker/'+name,import.meta.url),'utf8'));
+  const worker=json('account.example.json'),pages=json('account-pages/wrangler.jsonc');
+  const {vars,services}=pages.env.production;
+  assert.equal(worker.workers_dev,false);assert.equal(worker.preview_urls,false);
+  assert.equal(worker.observability.enabled,false);
+  assert.equal(vars.SITE_ORIGIN,worker.vars.SITE_ORIGIN);
+  assert.equal(vars.PUBLIC_ORIGIN,'https://'+pages.name+'.pages.dev');
+  assert.equal((await import('../site/account-config.js')).cloudOrigin,vars.PUBLIC_ORIGIN);
+  assert.deepEqual(services,[{binding:'PROFILES',service:worker.name}]);
+  assert.equal(pages.env.preview,undefined);
+  const db=await localDB();t.after(()=>db.close());
+  let calls=0;
+  const env={...vars,PROFILES:{fetch:r=>{
+    calls++;
+    return serveAccount(r,{...mock(db).env,SITE_ORIGIN:vars.SITE_ORIGIN});
+  }}};
+  const account=vars.PUBLIC_ORIGIN+'/v1/account';
+  const make=(url=account,method='OPTIONS',from=vars.SITE_ORIGIN)=>
+    new Request(url,{method,headers:{Origin:from}});
+  for(const req of [make(account+'?to=somewhere'),make(account+'/'),make(vars.PUBLIC_ORIGIN+'/'),
+    make(account,'GET'),make(account,'POST','https://other.invalid'),make(account.replace('://','://preview.'))]){
+    const response=await gateway.fetch(req,env);
+    assert.equal(response.status,403);assert.equal(response.headers.get('Cache-Control'),'no-store');
+    assert.equal(response.headers.get('Access-Control-Allow-Origin'),null);
+  }
+  assert.equal((await gateway.fetch(make(),{})).status,403);
+  assert.equal((await gateway.fetch(make(),vars)).status,503);
+  assert.equal(calls,0);
+  const pre=await gateway.fetch(make(),env);
+  assert.equal(pre.status,204);assert.equal(pre.headers.get('Access-Control-Allow-Origin'),vars.SITE_ORIGIN);
+  const send=(url,options)=>gateway.fetch(new Request(url,{...options,
+    headers:{...options.headers,Origin:vars.SITE_ORIGIN}}),env);
+  const lock=await unlockProfile(freshId(),secret);
+  const call=(action,revision,values)=>api(lock,action,revision,values,null,vars.PUBLIC_ORIGIN,send);
+  const values={'learn-learned':'["dns"]'};
+  assert.equal((await call('create',0,values)).revision,1);
+  assert.deepEqual((await call('read',0)).values,values);
+  assert.equal((await call('delete',1)).revision,0);
+  assert.equal(calls,4);
 });

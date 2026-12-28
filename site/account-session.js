@@ -1,10 +1,10 @@
-import {bindProfile,fields} from './account-scope.js?v=43';
-import {accountNumber,accessProof,freshId,unlockProfile} from './account-crypto.js?v=43';
-import {currentDevice,deviceState,deviceValid,makeDeviceKey,savedRecord,previousCopies,writeRecord,signOutDevice,removeRecord,useTicket,pulseKey} from './account-device.js?v=43';
-import {checkFile,backup,openFile,reconcileFile} from './account-file.js?v=43';
-import {api,reconcile} from './account-api.js?v=43';
-import {cleanProfile,mergeProfiles,sameProfile,guestSnapshot,counts} from './account-data.js?v=43';
-import {endpoint} from './account-config.js?v=43';
+import {bindProfile,fields} from './account-scope.js?v=44';
+import {accountNumber,accessProof,freshId,unlockProfile} from './account-crypto.js?v=44';
+import {currentDevice,deviceState,deviceValid,makeDeviceKey,savedRecord,previousCopies,writeRecord,signOutDevice,removeRecord,useTicket,pulseKey} from './account-device.js?v=44';
+import {checkFile,backup,openFile,reconcileFile} from './account-file.js?v=44';
+import {api,reconcile,connectProfile} from './account-api.js?v=44';
+import {cleanProfile,mergeProfiles,sameProfile,guestSnapshot,counts} from './account-data.js?v=44';
+import {endpoint} from './account-config.js?v=44';
 
 const empty=()=>({serial:'',rev:0,checked:0,base:{},values:{},service:''});
 const conflict=()=>Error('另一个页面刚更新了账号，请重试。');
@@ -52,8 +52,7 @@ export async function activate(pending,{include=[],trust=false,register=false}={
   }
   if(register){
     if(!endpoint||source!=='create'||record.rev)throw Error('请核对同步服务和账号。');
-    const remote=await api(lock,'create',0,record.values);
-    record={...record,base:record.values,service:endpoint,shared:null,rev:remote.revision,checked:Date.now()};
+    record=await connectProfile(lock,{...record,service:endpoint});
     pending.record=record;
   }
   const serial=await writeRecord(lock,record);
@@ -210,7 +209,16 @@ async function createSession(){
     if(stopped)return;
     if(!e.key||e.key===pulseKey)checkDevice();
   });
-  document.addEventListener('visibilitychange',refresh);
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden)return refresh();
+    // On phones background timers can be suspended before the debounce fires.
+    // Best effort only. The next opening still reconciles any unsent local copy.
+    if(!stopped&&record.service&&!paused&&navigator.onLine!==false&&
+      (changed!==persisted||!sameProfile(record.base,values)))sync().catch(()=>{});
+  });
+  window.addEventListener('focus',()=>{
+    if(Date.now()-record.checked>10000)refresh();
+  });
   window.addEventListener('online',refresh);
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
   window.addEventListener('beforeunload',e=>{
@@ -254,16 +262,9 @@ async function createSession(){
     connect:()=>serial(async()=>{
       await commit();
       if(!endpoint||record.rev||linked)throw Error('请先核对同步服务。');
-      let remote;
-      try{remote=await api(lock,'create',0,record.values)}
-      catch(error){
-        if(error.status!==409)throw error;
-        const fresh=await api(lock,'read',0);
-        await remember({...record,values:mergeProfiles({},record.values,fresh.values),base:fresh.values,
-          service:endpoint,shared:null,rev:fresh.revision,checked:Date.now()});
-        debounceSync();return;
-      }
-      await remember({...record,base:record.values,service:endpoint,shared:null,rev:remote.revision,checked:Date.now()});
+      const next=await connectProfile(lock,{...record,service:endpoint});
+      await remember(next);
+      if(!sameProfile(next.base,next.values))debounceSync();
     }),
     async changePassword(password,replacement){
       await serial(async()=>{

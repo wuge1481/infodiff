@@ -1,12 +1,12 @@
-import {prefs} from './ui.js?v=43';
-import {groups} from './account-scope.js?v=43';
+import {prefs} from './ui.js?v=44';
+import {groups} from './account-scope.js?v=44';
 
 const ticket='infodiff-account-active';
 const hasTicket=()=>{try{return !!(localStorage.getItem(ticket)||sessionStorage.getItem(ticket))}catch{return false}};
 export async function loadAccount(){
   if(window.top!==window.self||!hasTicket())return null;
   try{
-    const {startSession}=await import('./account-session.js?v=43');
+    const {startSession}=await import('./account-session.js?v=44');
     return await startSession();
   }catch{return {unavailable:true}}
 }
