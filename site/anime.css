@@ -1,6 +1,6 @@
 /* 新番页的视图切换与放送日筛选沿用主站按钮和配色。 */
 .anime-views, .anime-filters {display:grid;gap:6px;margin:0 0 12px}
-.anime-views {grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;background:var(--inset);border-radius:14px}
+.anime-views {grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;background:var(--inset);border-radius:14px}
 .anime-filters {grid-template-columns:repeat(8,minmax(0,1fr))}
 .anime-views .chip,.anime-filters .chip {min-width:0;min-height:40px;white-space:normal;padding:6px 3px}
 .anime-views .chip:not([aria-pressed=true]) {background:transparent;border-color:transparent}
@@ -22,10 +22,74 @@
 .anime-weekly:not(.anime-bangumi) .anime-day li small {color:var(--blue);font-variant-numeric:tabular-nums}
 @media (max-width:640px) {
   .anime-filters {grid-template-columns:repeat(4,minmax(0,1fr))}
-  .anime-views {gap:2px}
+  .anime-views {gap:4px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .anime-views .chip {font-size:.81rem;height:100%}
   .anime-grid,.anime-days {grid-template-columns:minmax(0,1fr)}
   .anime-card {padding:10px;gap:10px}
   .anime-day {padding:12px}
   .anime-day li b {-webkit-line-clamp:3}
 }
+
+/* Separate source links keep each site's vote count next to its score. */
+.as-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:0}
+.as-card .anime-card{flex:1}
+.as-card .anime-card:hover .anime-title,.as-show:hover b{color:var(--blue)}
+.as-links{display:flex;align-items:stretch;gap:4px;font-variant-numeric:tabular-nums}
+.as-card .as-links,.as-pending{margin:0 10px 10px}
+.as-pending{font-size:.8rem;padding:7px;color:var(--soft);text-align:center;background:var(--inset);border-radius:9px}
+.as-one{display:flex;flex:1;align-items:center;justify-content:center;padding:6px 3px;min-width:0;text-align:center;overflow-wrap:anywhere;border-radius:9px;color:var(--body);background:var(--inset);font-size:.72rem;text-decoration:none;line-height:1.45}
+.as-one>span{min-width:0}
+.as-one strong,.as-one small{display:block}
+.as-one strong{font-size:1.06rem;color:var(--ink)}
+.as-one small{color:var(--soft);font-size:.72rem}
+.as-one.as-in{background:color-mix(in srgb,var(--blue) 8%,var(--card));box-shadow:inset 0 -2px color-mix(in srgb,var(--blue) 37%,transparent)}
+.as-one.as-excluded{background:transparent;border:1px dashed var(--line)}
+.as-one:is(:hover,:focus-visible){box-shadow:inset 0 0 0 1px var(--blue)}
+.as-board{display:grid;gap:9px;font-variant-numeric:tabular-nums}
+.as-head{padding:clamp(13px,2.5vw,24px);background:linear-gradient(125deg,color-mix(in srgb,var(--blue) 6%,var(--card)),var(--card) 73%)}
+.as-stats,.as-row,.as-show{display:flex;align-items:center;gap:14px}
+.as-stats{justify-content:space-between;color:var(--body);font-size:.9rem;margin-bottom:17px}
+.as-stats h2{color:var(--ink);font-size:1.14rem;margin-bottom:3px}
+.as-stats>div+div{white-space:nowrap}
+.as-stats b,.as-value strong{color:var(--blue);font-size:1.55rem}
+.as-board .chips{margin:9px 0;flex-wrap:wrap}
+.as-board .chips button{font-size:.84rem;min-height:37px}
+.as-head details{font-size:.84rem;color:var(--body);line-height:1.7}
+.as-head summary{cursor:pointer;color:var(--blue)}
+.as-row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(94px,auto) minmax(255px,34%);padding:13px 18px}
+.as-row .anime-poster{width:51px;height:72px;flex-shrink:0;border-radius:7px}
+.as-rank{font-size:1.09rem;color:var(--soft);text-align:center}
+.as-row:nth-of-type(-n+3) .as-rank{color:var(--blue);font-weight:750}
+.as-show{text-decoration:none;color:var(--ink);font-size:.95rem;gap:11px;overflow-wrap:anywhere}
+.as-show small,.as-value small{display:block;color:var(--soft);font-size:.78rem;line-height:1.45}
+.as-value{text-align:center}
+@media(max-width:800px){
+  .as-row{grid-template-columns:24px minmax(0,1fr) auto;padding:13px;gap:10px}
+  .as-row .as-links{grid-column:2/-1}
+  .as-value{max-width:95px}
+  .as-board .chips{gap:6px}
+}
+@media(max-width:540px){
+  .as-board .as-head{padding:11px 12px}
+  .as-head .as-stats{gap:0;margin-bottom:9px}
+  .as-head .as-stats>div:first-child{width:100%;position:relative}
+  .as-head .as-stats h2{font-size:1rem}
+  .as-head .as-stats>div:first-child p{font-size:.8rem;line-height:1.55}
+  .as-head .as-stats>div:last-child{display:none}
+  .as-head .chips{margin:6px 0;gap:4px}
+  .as-head .chips .chip{font-size:.74rem;min-height:34px;flex:auto;padding:4px 6px}
+  .as-head .as-tally{display:inline;font-size:.75rem;font-weight:500}
+  .as-board .as-head .note{margin:4px 0 0;font-size:.78rem}
+  .as-head details{font-size:.77rem}
+  .as-row .as-links{grid-column:1/-1}
+  .as-stats{flex-wrap:wrap;gap:3px}
+  .as-row .anime-poster{width:38px;height:54px}
+  .as-rank{font-size:.95rem}
+  .as-value strong{font-size:1.19rem}
+  .as-value{max-width:64px}
+  .as-row{padding:10px;gap:7px;grid-template-columns:20px minmax(0,1fr) auto}
+  .as-board .chips button{font-size:.78rem;padding:5px 9px}
+  .as-show{font-size:.87rem;gap:7px}
+  .as-show small,.as-value small{font-size:.72rem}
+}
+@media(min-width:541px){.as-tally{display:none}}

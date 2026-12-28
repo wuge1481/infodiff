@@ -128,6 +128,18 @@ if (existsSync(join(DATA,"learn.json"))) {
   for (const key of ["areas","concepts","paths","resources","quiz"]) {
     check(Array.isArray(course?.[key]),"learn."+key+" 缺失或非数组");
   }
+  if(course.rotation!=null){
+    const validDay=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&new Date(s).toJSON()?.slice(0,10)===s;
+    const batches=course.rotation;
+    check(validDay(course.questionSince)&&Array.isArray(batches)&&batches.length>0&&
+      batches.every((r,i)=>validDay(r.since)&&(!i||r.since>batches[i-1].since)),'通识推荐批次日期异常');
+    for(const k of ['concepts','quiz']){
+      const history=batches.flatMap(b=>b[k]);
+      check(new Set(history).size===history.length&&history.length===course[k].length&&
+        history.every((id,i)=>typeof id==='string'&&/^[a-zA-Z0-9][\w-]{0,79}$/.test(id)&&id===course[k][i]?.id),
+        '通识旧编号缺失、重复或重排，追加内容时请保留原顺序并登记新批次 '+k);
+    }
+  }
   if (Array.isArray(course?.quiz)) for (const q of course.quiz) {
     check(q?.id && q.q && Array.isArray(q.options) && q.options.length>=2 &&
       q.options.every(option=>typeof option==="string" && option.trim()) &&
@@ -151,6 +163,29 @@ if (anime) {
   }
   check(anime.week && Array.isArray(anime.week.days), "anime.week.days 缺失或非数组");
   check(anime.bangumi && Array.isArray(anime.bangumi.days), "anime.bangumi.days 缺失或非数组");
+  if(anime.ratings){
+    const {entries,version}=anime.ratings;
+    const shows=new Map();
+    for(const q of anime.quarters)for(const it of q.items){
+      if(!q.stale||!shows.has(it.id))shows.set(it.id,it);
+      check(it.votes==null||Number.isSafeInteger(it.votes)&&it.votes>0,'AniList 评分人数异常');
+    }
+    check(version===1&&entries&&typeof entries==='object'&&!Array.isArray(entries),'新番评分结构异常');
+    for(const key of ['bgm','mal']){
+      const meta=anime.ratings[key],used=new Set();
+      check(['ok','partial','empty','stale','error'].includes(meta?.status)&&meta?.checked===anime.today,'评分采集状态异常 '+key);
+      for(const [id,row] of Object.entries(entries||{})){
+        const it=shows.get(Number(id)),r=row?.[key];
+        check(it&&it.start===row?.start&&it.start<=anime.today&&it.status!=='NOT_YET_RELEASED','跨站条目首播日异常 '+id);
+        if(!r)continue;
+        check(Number.isSafeInteger(r.id)&&r.id>0&&!used.has(r.id)&&(key==='bgm'?['ids','exact'].includes(r.match):r.id===it?.idMal),'跨站作品编号异常 '+id);
+        used.add(r.id);
+        check(Number.isFinite(r.score)&&r.score>0&&r.score<=10&&Number.isSafeInteger(r.count)&&r.count>0&&r.count<=1e8,'跨站评分或人数异常 '+id);
+        const age=Date.parse(anime.today)-Date.parse(r.asOf);
+        check(/^\d{4}-\d\d-\d\d$/.test(r.asOf)&&r.asOf>=it?.start&&age>=0&&age<=14*86400000&&(!age||r.stale===true),'跨站评分日期异常 '+id);
+      }
+    }
+  }
 }
 
 // HTTP 200 仍可能是空文件。检查 PNG 文件头、像素尺寸、图像数据和结束符。

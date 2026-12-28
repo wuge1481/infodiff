@@ -1,8 +1,11 @@
-import { esc, prefs, matches, external } from './ui.js?v=38';
+import { esc, matches, external } from './ui.js?v=39';
+import { currentWeek as weekNo, currentPaper, readList, readStages, writeLearning, recordQuiz, recordPractice,
+  learningBackup, parseBackup, mergeBackup } from './study-log.js?v=39';
+import { renderBank, tagline, backupTools } from './study-bank.js?v=39';
 
 // 「计算机通识」板块：每日一词 / 知识地图 / 学习路径 / 每周小测 / 资源库 / 进度。
 // 概念覆盖 AI 专题与计算机基础（网络、安全、硬件、编程、算法）。
-// 进度只存在本机浏览器（prefs → localStorage），不上传任何服务器。
+// 进度仅存本机。旧版周次、收藏、路径和已学会标记仍用原来的键读取。
 
 const LEVELS = { 1: '入门', 2: '进阶', 3: '实战' };
 const PITFALLS = {
@@ -43,34 +46,11 @@ const QUIZ_CONCEPT = {
   q11: 'rag', q12: 'system-prompt', q13: 'agent', q14: 'mcp', q15: 'function-calling',
   q16: 'memory', q17: 'alignment', q18: 'guardrails', q19: 'privacy', q20: 'evaluation',
 };
-const ui = { area: 'all', resLevel: 'all', offset: 0, quiz: null };
+const ui = { area: 'all', resLevel: 'all', offset: 0, quiz: null, bank:'all', page:0, retry:'', imported:null, message:'' };
 let currentData = null;
 
 const todayBJ = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
 const dayNo = day => Math.floor(Date.parse(day + 'T00:00:00Z') / 86400000);
-const weekNo = () => Math.floor((Date.now() + 8 * 3600000) / (7 * 86400000));
-
-function readList(key) {
-  try {
-    const raw = prefs.get('learn-' + key, '');
-    if (raw) {
-      const v = JSON.parse(raw);
-      return Array.isArray(v) ? v : [];
-    }
-    if (key === 'saved') {
-      const legacy = JSON.parse(prefs.get('learn-learn-saved', '[]'));
-      if (Array.isArray(legacy)) return legacy;
-    }
-    return [];
-  } catch { return []; }
-}
-function writeList(key, arr) { return prefs.set('learn-' + key, JSON.stringify(arr)); }
-function readStages() {
-  try {
-    const v = JSON.parse(prefs.get('learn-stage', '{}'));
-    return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
-  } catch { return {}; }
-}
 // 保留原有周次及旧版成绩。答过题后按题目 id 恢复，追加题目时答案不会错位。
 function weeklyQuiz(questions) {
   const week = weekNo();
@@ -78,9 +58,7 @@ function weeklyQuiz(questions) {
   const bank = new Map(questions.filter(q => q?.id && q.q && Array.isArray(q.options)
     && q.options.length === 4 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4).map(q => [q.id, q]));
   if (!bank.size) return null;
-  let saved;
-  try { saved = JSON.parse(prefs.get('learn-quiz', 'null')); } catch { /* 损坏的本机记录 */ }
-  if (saved?.week !== week) saved = null;
+  const saved=currentPaper(week);
   const all = [...bank.values()], count = Math.min(5, all.length);
   const pinned = Array.isArray(saved?.ids) && saved.ids.length > 0 && saved.ids.length <= 5
     && new Set(saved.ids).size === saved.ids.length && saved.ids.every(id => bank.has(id));
@@ -96,9 +74,7 @@ function weeklyQuiz(questions) {
   const score = legacy ? saved.score : picks.filter((q, i) => q.answer === answers[i]).length;
   return { week, picks, answers, done, legacy, score };
 }
-function saveQuiz({ week, picks, answers }, submitted = false) {
-  return prefs.set('learn-quiz', JSON.stringify({ week, ids: picks.map(q => q.id), answers, submitted }));
-}
+const saveQuiz=recordQuiz;
 const answerCount = quiz => quiz.answers.filter(a => a !== null).length;
 const conceptOf = question => question.concept || QUIZ_CONCEPT[question.id];
 
@@ -135,6 +111,7 @@ function conceptBody(c, ctx, daily = false) {
       <button class="learn-btn${learnedOn ? ' on' : ''}" data-learn-act="learn" data-id="${esc(c.id)}" aria-pressed="${learnedOn}">${learnedOn ? '✓ 学会了' : '标记学会'}</button>
       <button class="learn-btn${savedOn ? ' on' : ''}" data-learn-act="save" data-id="${esc(c.id)}" aria-pressed="${savedOn}">${savedOn ? '★ 已收藏' : '☆ 收藏'}</button>
       <button class="learn-btn" data-learn-act="ask" data-id="${esc(c.id)}">向 AI 提问</button>
+      ${ctx.practice.has(c.id)?`<a class="learn-btn" href="#learn/bank/${esc(ctx.practice.get(c.id))}">练习这道题 ↗</a>`:''}
       ${!daily && ui.quiz?.done && !ui.quiz.legacy && ui.quiz.picks.some(q => conceptOf(q) === c.id)
         ? '<button class="learn-btn" data-learn-act="jump" data-v="quiz">返回小测</button>' : ''}
     </div>
@@ -143,7 +120,7 @@ function conceptBody(c, ctx, daily = false) {
 
 function conceptDetails(c, ctx) {
   return `<details class="learn-item" data-cid="${esc(c.id)}">
-    <summary><span class="learn-item-term">${esc(c.term)}</span><span class="learn-item-line">${esc(c.oneLiner || '')}</span><span class="learn-tag level-${esc(c.level)}">${esc(LEVELS[c.level] || '入门')}</span></summary>
+    <summary><span class="learn-item-term">${esc(c.term)}${ctx.learned.has(c.id)?'<small class="study-check"> ✓ 已学会</small>':''}</span><span class="learn-item-line">${esc(c.oneLiner || '')}</span><span class="learn-tag level-${esc(c.level)}">${esc(LEVELS[c.level] || '入门')}</span></summary>
     <div class="learn-item-body">${conceptBody(c, ctx)}</div>
   </details>`;
 }
@@ -254,7 +231,11 @@ export function renderLearn(data, state, empty) {
   const areaName = id => (areas.find(a => a.id === id) || {}).name || id;
   const learned = new Set(readList('learned').filter(id => byId.has(id)));
   const saved = new Set(readList('saved').filter(id => byId.has(id)));
-  const ctx = { byId, terms, learned, saved, areaName };
+  const practice=new Map();
+  for(const item of data.quiz||[])if(!practice.has(conceptOf(item)))practice.set(conceptOf(item),item.id);
+  const ctx = { byId, terms, learned, saved, areaName, practice };
+  const [,page,part='']=(globalThis.location?.hash||'').split('/');
+  if(ui.retry!==part)ui.retry='';
   const quiz = ui.quiz = weeklyQuiz(data.quiz);
   const stages = readStages();
   const stageKeys = (data.paths || []).flatMap(p => (p.stages || []).map((_, i) => p.id + ':' + i));
@@ -262,17 +243,21 @@ export function renderLearn(data, state, empty) {
   const jump = (id, label) => `<button class="learn-link" data-learn-act="jump" data-v="${id}">${label}</button>`;
 
   const head = `<h1 id="learn" tabindex="-1">${esc(data.title || '计算机通识')}</h1>
-  <p class="note">${esc(data.intro || '')}</p>
+  <p class="note">${esc(data.intro || '')}</p>${tagline()}
   <div class="learn-progress panel">
     ${jump('learned', `已学会 <b>${learned.size}/${concepts.length}</b>`)}
     ${jump('saved', `收藏 <b>${saved.size}</b>`)}
     ${quiz ? jump('quiz', `本周小测 <b>${quiz.done ? quiz.score + '/' + quiz.picks.length : answerCount(quiz) ? '继续答题' : '未做'}</b>`) : ''}
     ${stageKeys.length ? jump('paths', `路径完成 <b>${doneCount}/${stageKeys.length}</b> 段`) : ''}
+    ${quiz?`<a class="learn-link study-open" href="#learn/bank">全部题库 <b>${data.quiz.length}</b></a>`:''}
     ${jump('map', '知识地图')}
     ${data.resources?.length ? jump('res', '资源库') : ''}
     <span class="learn-progress-links"><a href="#news">今日新闻</a> · <a href="#airank">AI 模型榜</a> · <a href="#digest">今日解读</a></span>
   </div>`;
 
+  if(page==='bank'&&quiz)return head+renderBank(data,ctx,ui,q,part,conceptOf);
+  const single=page==='card'&&byId.has(part)&&!q;
+  if(single)ui.area='all';
   if (q) {
     const hits = concepts.filter(c => matches(q, c.term, c.oneLiner, c.analogy, c.detail, c.why, c.example));
     const resHTML = renderResources(data, q);
@@ -306,7 +291,13 @@ export function renderLearn(data, state, empty) {
     <div class="learn-list">${shown.map(c => conceptDetails(c, ctx)).join('')}</div>
   </section>`;
 
-  return head + dailyHTML + mapHTML + renderPaths(data, ctx) + renderQuiz(ctx) + renderResources(data, '');
+  const todayQuestion=data.quiz?.length&&data.quiz[dayNo(todayBJ())%data.quiz.length];
+  const dailyTask=todayQuestion?`<div class="study-today">
+    <b>每日一题</b><span>${esc(todayQuestion.q)}</span>
+    <a class="learn-btn" href="#learn/bank/${esc(todayQuestion.id)}">去练习 ↗</a>
+    <small>每日推荐轮换，做过和没做的题都保留在<a href="#learn/bank">全部题库</a>。${data.rotation?`<a href="#learn/bank/date/${todayBJ()}">按日期回看 →</a>`:''}</small>
+    </div>`:'';
+  return head + dailyHTML + dailyTask + mapHTML + renderPaths(data, ctx) + renderQuiz(ctx) + backupTools(ui.imported,ui.message) + renderResources(data, '');
 }
 
 function askAI(text, notify) {
@@ -353,19 +344,55 @@ export function initLearn({ main, state, render, notify = () => {} }) {
     return false;
   }
 
+  if(typeof window!=='undefined'){
+    window.addEventListener('storage',e=>{
+      if(state?.view==='learn'&&(e.key===null||e.key.startsWith('infodiff-learn-')))refresh();
+    });
+    window.addEventListener('pageshow',e=>{if(e.persisted&&state?.view==='learn')refresh()});
+  }
   main.addEventListener('click', e => {
     const btn = e.target.closest('[data-learn-act]');
     if (!btn) return;
     const act = btn.dataset.learnAct;
-    if (act === 'learn' || act === 'save') {
+    if(act==='bank'||act==='page'){
+      if(act==='bank'){ui.bank=btn.dataset.v;ui.page=0}
+      else ui.page=Number(btn.dataset.v)||0;
+      history.replaceState(null,'','#learn/bank');
+      refresh();
+      show(main.querySelector('#learn-bank h2'));
+    }else if(act==='practice'||act==='practice-again'){
+      const id=act==='practice'?btn.dataset.id:btn.dataset.v;
+      if(!currentData?.quiz?.some(q=>q.id===id))return;
+      ui.retry=act==='practice-again'?id:'';
+      if(act==='practice'&&!recordPractice(id,Number(btn.dataset.v)))notify(storageWarning);
+      refresh();
+      show(main.querySelector('.study-detail h3'));
+    }else if(act==='export'){
+      const payload=JSON.stringify(learningBackup(),null,2);
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([payload],{type:'application/json'}));
+      a.download='信息差-学习进度-'+todayBJ()+'.json';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    }else if(act==='import'){
+      main.querySelector('[data-study-file]')?.click();
+    }else if(act==='merge'||act==='cancel-import'){
+      ui.message=act==='merge'&&ui.imported?(mergeBackup(ui.imported)?'已合并到本机。':storageWarning):'已取消导入。';
+      ui.imported=null;
+      refresh('[data-learn-act="import"]');
+      notify(ui.message);
+    }else if (act === 'learn' || act === 'save') {
       const key = act === 'learn' ? 'learned' : 'saved';
       const cur = [...new Set(readList(key))];
       const id = btn.dataset.id;
       const i = cur.indexOf(id);
-      if (i >= 0) cur.splice(i, 1); else cur.push(id);
-      const ok = writeList(key, cur);
+      // An outdated tab showing "mark" must not undo a mark another tab just wrote.
+      const remove=btn.getAttribute?.('aria-pressed')==='true';
+      if(remove&&i>=0)cur.splice(i,1);
+      else if(!remove&&i<0)cur.push(id);
+      const ok = writeLearning(key, cur);
       if (!ok) notify(storageWarning);
-      else notify(act === 'learn' ? (i >= 0 ? '已取消「学会了」' : '已标记学会 ✓') : (i >= 0 ? '已取消收藏' : '已收藏 ☆'));
+      else notify(act === 'learn' ? (remove ? '已取消「学会了」' : '已标记学会 ✓') : (remove ? '已取消收藏' : '已收藏 ☆'));
       const section = btn.closest('.learn-daily') ? '#learn-daily' : '#learn-map';
       refresh(`${section} [data-learn-act="${act}"][data-id="${CSS.escape(id)}"]`);
       if (section === '#learn-map' && !cardFor(id)) show(main.querySelector('#learn-map h2'));
@@ -373,7 +400,10 @@ export function initLearn({ main, state, render, notify = () => {} }) {
       ui.offset = (ui.offset + 1) % Math.max(1, (currentData?.concepts || []).length);
       refresh('[data-learn-act="next"]');
     } else if (act === 'area' || act === 'res') {
-      if (act === 'area') ui.area = btn.dataset.v;
+      if (act === 'area') {
+        if(globalThis.location?.hash.startsWith('#learn/card/'))history.replaceState(null,'','#learn/map');
+        ui.area = btn.dataset.v;
+      }
       else ui.resLevel = btn.dataset.v;
       refresh(`[data-learn-act="${act}"][aria-pressed="true"]`);
     } else if (act === 'jump') {
@@ -381,7 +411,12 @@ export function initLearn({ main, state, render, notify = () => {} }) {
       const progress = v === 'saved' || v === 'learned';
       if (progress || v === 'map') ui.area = progress ? v : 'all';
       resetSearch();
+      if(globalThis.location?.hash.startsWith('#learn/card/'))history.replaceState(null,'','#learn/'+(progress?'map':v));
       refresh();
+      if(globalThis.location?.hash.startsWith('#learn/bank')){
+        location.hash='#learn/'+(progress?'map':v);
+        return;
+      }
       if(!progress)history.replaceState(null,'','#learn/'+v);
       show(main.querySelector(`#learn-${progress ? 'map' : v} h2`));
     } else if (act === 'goto') {
@@ -421,12 +456,31 @@ export function initLearn({ main, state, render, notify = () => {} }) {
     }
   });
 
-  main.addEventListener('change', e => {
+  main.addEventListener('change', async e => {
+    if(e.target.matches('[data-study-day]')){
+      const day=e.target.value;
+      if(e.target.validity.valid&&day)location.hash='#learn/bank/date/'+day;
+      return;
+    }
+    if(e.target.matches('[data-study-file]')){
+      const f=e.target.files?.[0];
+      if(!f)return;
+      ui.imported=null;
+      try{
+        if(f.size>12*1024*1024)throw Error();
+        ui.imported=parseBackup(await f.text());ui.message='';
+      }catch{ui.message='无法识别这个学习备份，原进度未改动。'}
+      if(state.view==='learn'){
+        refresh('[data-learn-act="merge"]');
+        show(main.querySelector('.study-backup'));
+      }
+      return;
+    }
     if (e.target.matches('[data-learn-stage]')) {
       const key = e.target.dataset.learnStage;
       const stages = readStages();
       if (e.target.checked) stages[key] = true; else delete stages[key];
-      const ok = prefs.set('learn-stage', JSON.stringify(stages));
+      const ok = writeLearning('stage', stages);
       if (!ok) notify(storageWarning);
       refresh(`[data-learn-stage="${CSS.escape(key)}"]`);
       return;
@@ -434,7 +488,7 @@ export function initLearn({ main, state, render, notify = () => {} }) {
     if (e.target.matches('[data-learn-quiz]') && checkWeek()) {
       const quiz = ui.quiz;
       quiz.answers[Number(e.target.dataset.learnQuiz)] = Number(e.target.value);
-      if (!saveQuiz(quiz)) notify(storageWarning);
+      if (!saveQuiz(quiz)){ notify(storageWarning);refresh(); }
       main.querySelector('[data-learn-count]').textContent = `已答 ${answerCount(quiz)}/${quiz.picks.length}`;
       main.querySelector('[data-learn-act="jump"][data-v="quiz"] b').textContent = '继续答题';
     }
@@ -445,7 +499,8 @@ export function initLearn({ main, state, render, notify = () => {} }) {
 function learnAnchor(hash='') {
   const [root,part]=hash.split(/[/?&-]/);
   if(root!=='#learn')return '';
-  return ['daily','map','paths','res','quiz'].includes(part)?'learn-'+part:'learn';
+  if(part==='card')return 'learn-map';
+  return ['daily','map','paths','res','quiz','bank'].includes(part)?'learn-'+part:'learn';
 }
 function focusLearn(main,hash) {
   const id=learnAnchor(hash);
@@ -453,7 +508,11 @@ function focusLearn(main,hash) {
     document.activeElement?.matches('input,textarea,select,[contenteditable]'))return;
   const title=main.querySelector('#learn');
   if(!title)return;
-  const target=id==='learn'?title:main.querySelector('#'+id+' h2')||title;
+  const [,part,key]=hash.split('/');
+  const card=part==='card'&&key&&main.querySelector('details[data-cid="'+CSS.escape(key)+'"]');
+  if(card)card.open=true;
+  const target=card?.querySelector?.('summary')||(id==='learn-bank'&&main.querySelector(key==='date'?'.study-calendar>summary':'.study-detail h3'))||
+    (id==='learn'?title:main.querySelector('#'+id+' h2')||title);
   target.tabIndex=-1;
   target.focus({preventScroll:true});
   const header=document.querySelector('.topbar')?.getBoundingClientRect();

@@ -1,3 +1,4 @@
+import {needsChinese} from './brief-language.mjs';
 // 标题允许新闻和国际热搜共享，摘要单独匹配。只复用完全相同的原文。
 function targets({ categories = [], platforms = [] }) {
   const news = categories.flatMap(c => c.subs.flatMap(s => s.items)).filter(it => it.lang === "en");
@@ -10,7 +11,8 @@ async function translateField(items, previous, field, translateMany) {
   const isTitle = field === "title";
   const cache = new Map();
   function remember(text, value) {
-    if (text && typeof value === "string" && value.trim() && value.trim() !== text.trim()) {
+    if (text && typeof value === "string" && value.trim() && value.trim() !== text.trim() &&
+        (!needsChinese(text)||/\p{Script=Han}/u.test(value))) {
       cache.set(text, value);
     }
   }

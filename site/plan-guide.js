@@ -1,4 +1,4 @@
-import {routes,skills} from './income-data.js?v=38';
+import {routes,skills} from './income-data.js?v=39';
 
 // 三种方案都可切换。只给出练习与核验顺序，不能代替对工作地或岗位资格的确认。
 export const tracks=[

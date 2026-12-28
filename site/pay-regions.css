@@ -162,3 +162,5 @@
   .ref-options{gap:4px}
 }
 @media(forced-colors:active){.ref-options [aria-pressed=true]{outline:2px solid Highlight}}
+.pr-alternates .pr-related{display:block;margin-top:5px;line-height:1.55;overflow-wrap:anywhere}
+.pr-alternates>p{padding:9px 0;color:var(--soft);font-size:.79rem}

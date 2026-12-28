@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {ballots} from '../site/consensus.js?v=38';
-import {currentV2} from '../site/consensus-v2.js?v=38';
-import {indexState,renderIndex} from '../site/index-board.js?v=38';
-import {panelURL,pairCheck,commonView} from '../site/compare-board.js?v=38';
-import {matchedPair,inspectPanel,commonPanel,exportCommon} from '../site/comparable.js?v=38';
+import {ballots} from '../site/consensus.js?v=39';
+import {currentV2} from '../site/consensus-v2.js?v=39';
+import {indexState,renderIndex} from '../site/index-board.js?v=39';
+import {panelURL,pairCheck,commonView} from '../site/compare-board.js?v=39';
+import {matchedPair,inspectPanel,commonPanel,exportCommon} from '../site/comparable.js?v=39';
 
 const all=ballots.map(b=>b.key), four=all.slice(0,4);
 const row=(id,rank,values,score)=>({id,rank,name:id,

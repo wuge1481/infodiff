@@ -1,24 +1,24 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=38';
-import { renderTrends, initTrends } from './model-trends.js?v=38';
-import {archiveState,loadArchive} from './history-archive.js?v=38';
-import { trendState, loadTrends } from './trend-data.js?v=38';
-import { renderIndex, initIndex, indexState } from './index-board.js?v=38';
-import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=38';
-import { initModelLab, renderModelLab } from './model-lab.js?v=38';
-import { icon, esc, prefs } from './ui.js?v=38';
-import { initUpdates } from './updates.js?v=38';
-import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=38';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=38';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=38';
-import { renderDiscover } from './discover.js?v=38';
-import { renderSteam } from './steam.js?v=38';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=38';
-import { initStudio } from './appearance.js?v=38';
-import { initAssistant } from './assistant.js?v=38';
-import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=38';
-import { renderPerks } from './perks.js?v=38';
-import { initDirectory } from './directory.js?v=38';
-import { renderAnime } from './anime.js?v=38';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=39';
+import { renderTrends, initTrends } from './model-trends.js?v=39';
+import {archiveState,loadArchive} from './history-archive.js?v=39';
+import { trendState, loadTrends } from './trend-data.js?v=39';
+import { renderIndex, initIndex, indexState } from './index-board.js?v=39';
+import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=39';
+import { initModelLab, renderModelLab } from './model-lab.js?v=39';
+import { icon, esc, prefs } from './ui.js?v=39';
+import { initUpdates } from './updates.js?v=39';
+import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=39';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=39';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=39';
+import { renderDiscover } from './discover.js?v=39';
+import { renderSteam } from './steam.js?v=39';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=39';
+import { initStudio } from './appearance.js?v=39';
+import { initAssistant } from './assistant.js?v=39';
+import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=39';
+import { renderPerks } from './perks.js?v=39';
+import { initDirectory } from './directory.js?v=39';
+import { renderAnime } from './anime.js?v=39';
 
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
@@ -192,7 +192,7 @@ async function show(refresh=false,ready=null) {
   try {
     const readerView=Object.hasOwn(deskViews,state.view);
     if(readerView)await loadData(dependencies(state.view));
-    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=38'),
+    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=39'),
       key==='careers'?loader.load('pay-reports').catch(()=>null):null]):null;
     const data=work?work[0]:readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
       if (state.data.papers && !state.data.papers.partial) throw error;
@@ -267,6 +267,15 @@ function route() {
   state.date=['digest','daily'].includes(page) && /^\d{4}-\d\d-\d\d$/.test(param)?param:'';
   state.platform=page==='hot'?param:'';
   reset();
+  if(page==='anime'&&['quarter','next','bangumi','ratings'].includes(param)){
+    state.group=param;
+    if(param==='ratings'){
+      const [,,,amount,quarter]=hash.split('/');
+      if(['ani','bgm','mal','spread'].includes(model))state.sub=model;
+      if(['1','100','500','1000'].includes(amount))state.category=amount;
+      if(/^\d{4}-(WINTER|SPRING|SUMMER|FALL)$/.test(quarter))state.filter=quarter;
+    }else if(/^[1-7]$/.test(model))state.filter=model;
+  }
   if(page==='benchmarks'&&/^[\w-]{1,130}$/.test(param)) {
     state.atlas.board=param;
     state.group=param;
@@ -318,6 +327,9 @@ function storeList(key) {
 main.addEventListener('load',e=>{
   if (e.target.matches('.deal-cover img, .anime-poster img')) e.target.classList.add('ready');
 },true);
+main.addEventListener('input',e=>{
+  if(state.view==='careers'&&e.target.matches('[data-hour]'))current()?.offerInput(e.target,state,main);
+});
 main.addEventListener('change',e=>{
   if(e.target.matches('[data-w-field]')&&Object.hasOwn(workViews,state.view))
     return current()?.workAction(e.target,{state,render,notify,main,search});
@@ -351,7 +363,9 @@ main.addEventListener('toggle',async e=>{
   const {meta,news}=await loadData(['meta','news']);
   const stale=news?.categories.flatMap(c=>c.subs).filter(s=>s.stale).length;
   const count=meta?.translation?.untranslated;
-  note.textContent=[count!=null?`未翻译 ${count} 条`:'暂时无法读取翻译状态',
+  note.textContent=[count!=null?`资讯和热搜待译 ${count} 条`:'暂时无法读取翻译状态',
+    Number.isInteger(meta?.translation?.digestMissing)&&`简报标题待译 ${meta.translation.digestMissing} 条`,
+    Number.isInteger(meta?.translation?.dailyMissing)&&`日榜标题待译 ${meta.translation.dailyMissing} 条`,
     stale!=null && `${stale} 个新闻子类沿用旧数据`].filter(Boolean).join(' · ');
 },true);
 main.addEventListener('click', async e=>{
@@ -437,8 +451,16 @@ main.addEventListener('click', async e=>{
   else {
     const prop=['platform','group','sub','category','filter'].find(k=>k in ds);
     if (!prop) return;
+    if(state.view==='anime'&&prop==='group'&&(ds[prop]==='ratings'||state.group==='ratings')){
+      state.filter=state.category='all';
+    }
     state[prop]=ds[prop];
     if (prop==='group') state.sub='all';
+    if(state.view==='anime'){
+      const view=state.group==='all'?(main.querySelector('.anime-views [aria-pressed=true]')?.dataset.group||'quarter'):state.group;
+      const suffix=view==='ratings'?'/'+state.sub+'/'+(state.category==='all'?'100':state.category)+'/'+state.filter:state.filter==='all'?'':'/'+state.filter;
+      history.replaceState(null,'','#anime/'+view+suffix);
+    }
     if (prop==='group'&&state.view==='benchmarks')setBenchmark(state.group==='all'?'':state.group);
     if (prop==='group'||prop==='sub') {
       if(state.view==='news'&&state.newsSource)history.replaceState(null,'','#news');

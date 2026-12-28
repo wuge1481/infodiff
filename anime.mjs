@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { countRatings,collectRatings } from './anime-ratings.mjs';
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const OUT = join(DIR, 'site', 'data', 'anime.json');
@@ -67,7 +68,7 @@ const clean = (html, max = 120) => String(html || '')
   .replace(/\s+/g, ' ').trim().slice(0, max);
 
 // —— AniList：季度番组 ——
-const ANILIST_QUERY = `query($season:MediaSeason,$year:Int){Page(page:1,perPage:50){pageInfo{hasNextPage}media(season:$season,seasonYear:$year,type:ANIME,sort:POPULARITY_DESC,isAdult:false){id idMal title{romaji native userPreferred english} coverImage{extraLarge large color} description(asHtml:false) format episodes duration status genres averageScore popularity startDate{year month day} endDate{year month day} nextAiringEpisode{airingAt episode timeUntilAiring} studios(isMain:true){nodes{name}} siteUrl}}}`;
+const ANILIST_QUERY = `query($season:MediaSeason,$year:Int){Page(page:1,perPage:50){pageInfo{hasNextPage}media(season:$season,seasonYear:$year,type:ANIME,sort:POPULARITY_DESC,isAdult:false){id idMal title{romaji native userPreferred english} coverImage{extraLarge large color} description(asHtml:false) format episodes duration status genres averageScore stats{scoreDistribution{score amount}} popularity startDate{year month day} endDate{year month day} nextAiringEpisode{airingAt episode timeUntilAiring} studios(isMain:true){nodes{name}} siteUrl}}}`;
 
 async function fetchSeason(season, year) {
   let lastError;
@@ -117,7 +118,8 @@ function mapMedia(m) {
     titleEn: m.title?.english || '',
     cover: m.coverImage?.extraLarge || m.coverImage?.large || '',
     color: m.coverImage?.color || '',
-    score: Number.isFinite(m.averageScore) ? m.averageScore : null,
+    score: Number.isFinite(m.averageScore)&&m.averageScore>0&&m.averageScore<=100 ? m.averageScore : null,
+    votes: countRatings(m.stats?.scoreDistribution),
     popularity: Number.isFinite(m.popularity) ? m.popularity : null,
     format: m.format || '',
     formatLabel: FORMAT[m.format] || m.format || '',
@@ -151,13 +153,14 @@ async function fetchBangumi() {
   const days = arr.map(day => ({
     weekday: Number(day.weekday?.id) || 0,
     items: (day.items || [])
-      .filter(it => Number.isInteger(it?.id) && it.id > 0 && (it.name_cn || it.name) && (it.type == null || it.type === 2))
+      .filter(it => Number.isInteger(it?.id) && it.id > 0 && !it.nsfw && (it.name_cn || it.name) && (it.type == null || it.type === 2))
       .map(it => ({
         id: it.id,
         name: it.name || '',
         nameCn: it.name_cn || '',
         cover: it.images?.common || it.images?.medium || it.images?.small || '',
         score: Number.isFinite(it.rating?.score) ? it.rating.score : null,
+        votes: Number.isSafeInteger(it.rating?.total)&&it.rating.total>0 ? it.rating.total : null,
         rank: Number.isFinite(it.rating?.rank) ? it.rating.rank : null,
         airDate: it.air_date || '',
         url: `https://bgm.tv/subject/${it.id}`,
@@ -185,7 +188,7 @@ for (const [season, year] of plan) {
   try {
     const items = await fetchSeason(season, year);
     quarters.push({
-      key, season, year,
+      key, season, year, checked:ymd(now),
       label: `${year}年${SEASON_MONTH[season]}月 · ${SEASON_CN[season]}`,
       title: `${year}年${SEASON_MONTH[season]}月新番`,
       items,
@@ -265,6 +268,8 @@ const data = {
   ],
   note: '每季收录 AniList 热度前 50 部。下一话时刻已换算为北京时间，中文周表按 Bangumi 原站星期展示。具体安排以官方公告为准。',
 };
+await collectRatings(data,prev);
+for(const src of data.sources.slice(2))log(src.name+' '+src.status+' · '+src.count+' 部');
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify(data));
 log(`写入 site/data/anime.json：季度 ${quarterCount} 部 / 放送时刻 ${weekCount} 部 / Bangumi ${bangumi.count} 部`);

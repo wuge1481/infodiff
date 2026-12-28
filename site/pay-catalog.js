@@ -1,8 +1,8 @@
 // Immutable 2025 reference tables remain available if the optional regional file is offline.
-import {wages as original,national} from './work-data.js?v=38';
+import {wages as original,national} from './work-data.js?v=39';
 
 const keyName=k=>typeof k==='string'&&/^[a-z][a-zA-Z0-9]{0,30}$/.test(k)&&
-  !Object.hasOwn(Object.prototype,k)&&!['ns','np','whArchive','history','salary','regions','atlas','service','paths','national','benefits'].includes(k);
+  !Object.hasOwn(Object.prototype,k)&&!['ns','np','whArchive','history','salary','hours','regions','atlas','service','paths','national','benefits'].includes(k);
 const text=(s,n=120)=>typeof s==='string'&&s.length>0&&s.length<=n&&!/[<>{}\u0000-\u001f]/.test(s)&&!/^[=+@-]/.test(s);
 const digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
 const date=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&new Date(s+'T00:00Z').toJSON()?.slice(0,10)===s;
@@ -14,6 +14,23 @@ export function official(url){
   } catch{return false;}
 }
 const requireValid=(test,code)=>{if(!test)throw Error('地区薪酬档案校验失败 · '+code);};
+function checkAlternates(src){
+  if(src.alternates==null&&src.mirrorChecks==null)return;
+  const routes=src.alternates;
+  requireValid(Array.isArray(routes)&&routes.length<=8&&Number.isInteger(src.routeVersion)&&
+    routes.every(r=>text(r.title,60)&&official(r.url)&&date(r.checked)&&(!r.success||date(r.success))&&
+      ['notice','reprint'].includes(r.kind)&&['hit','empty','failed'].includes(r.state)&&
+      (!r.issue||safeIssue(r.issue))&&Array.isArray(r.matches)&&r.matches.length<=6&&
+      (r.state==='failed'||(r.state==='hit')===!!r.matches.length)&&
+      r.matches.every(x=>text(x.label,90)&&official(x.url)&&new URL(x.url).origin===new URL(r.url).origin)),
+    '补充渠道');
+  const checks=src.mirrorChecks??{};
+  requireValid(typeof checks==='object'&&!Array.isArray(checks)&&Object.keys(checks).length<=routes.length*8&&
+    Object.entries(checks).every(([url,until])=>official(url)&&date(until)&&
+      routes.some(r=>r.kind==='reprint'&&new URL(r.url).origin===new URL(url).origin)),'转载复核');
+  requireValid(src.pending.every(x=>!x.alternate||routes.some(r=>r.url===x.alternate&&
+    r.kind==='reprint'&&new URL(r.url).origin===new URL(x.url).origin)),'转载候选');
+}
 const money=v=>Number.isSafeInteger(v)&&v>=1000&&v<=30000000;
 const positive=s=>Array.isArray(s)&&s.length>=1&&s.length<=4&&s.every((x,i)=>
   Number.isFinite(x)&&x>0&&(!i||x<s[i-1]));
@@ -158,6 +175,7 @@ export function readCatalog(data){
       requireValid(keyName(key)&&!owners.has(key),'分表编号');
       owners.set(key,src);
     }
+    checkAlternates(src);
     readSupplements(src);
     bySource.set(src.id,src);
   }

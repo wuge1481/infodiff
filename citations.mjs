@@ -9,7 +9,7 @@ export function buildDataIndex(newsCategories,hotPlatforms) {
       const url=publicLink(item.url);
       if(!url||!item.title)continue;
       const id='H'+(hotLines.length+1);
-      index.push({id,title:item.title,source:p.name,url});
+      index.push({id,title:item.title,titleZh:item.titleZh,source:p.name,url});
       hotLines.push(`[${id}] ${p.name} #${item.rank}: ${item.title}`);
     }
   }
@@ -20,7 +20,7 @@ export function buildDataIndex(newsCategories,hotPlatforms) {
       if(!url||!item.title||newsLines.length>=120)continue;
       const id='N'+(newsLines.length+1);
       const source=item.source||sub.name;
-      index.push({id,title:item.title,source,url});
+      index.push({id,title:item.title,titleZh:item.titleZh,source,url});
       newsLines.push(`[${id}] ${cat.name}/${sub.name} · ${source}: ${item.title}`);
     }
   }

@@ -31,6 +31,7 @@ function initUpdates({prefs,refresh,setRevision,usedOffline,notify}) {
   const shellDue=()=>pending?.shell>shell;
   const setStatus=text=>{info.textContent=text;};
   function drafts() {
+    if($('#main [data-hour-draft]'))return true;
     return [...document.querySelectorAll('#main form textarea,#main form input:not([type=radio],[type=checkbox],[type=hidden])')].some(el=>el.value!==el.defaultValue);
   }
   function paused() {

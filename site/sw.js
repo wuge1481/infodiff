@@ -1,20 +1,21 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v38';
+const CACHE = 'infodiff-reader-v39';
 const scope = self.registration.scope;
-const shell = ['./plan.html?v=38','./plan.css?v=38','./plan.js?v=38','./plan-guide.js?v=38','./plan-store.js?v=38',
-  './pay-atlas.js?v=38','./pay-atlas.css?v=38','./pay-catalog.js?v=38','./pay-reference.js?v=38','./pay-regions.js?v=38','./pay-regions.css?v=38','./comparable.js?v=38','./compare-board.js?v=38',
-  './pay-history.js?v=38','./pay-series.js?v=38','./work-history.js?v=38','./consensus-v2.js?v=38',
-  './work-core.js?v=38','./work-data.js?v=38','./income-data.js?v=38','./work-paths.js?v=38','./work-board.js?v=38','./work.css?v=38',
-  './updates.js?v=38','./series-updates.js?v=38','./history-panel.css?v=38','./history-panel.js?v=38','./history-archive.js?v=38',
-  './track-record.js?v=38','./trend-data.js?v=38','./trend-chart.js?v=38','./model-trends.js?v=38','./model-trends.css?v=38',
-  './index-board.css?v=38','./index-board.js?v=38','./consensus.js?v=38','./paper-library.js?v=38',
-  './reader.css?v=38','./reader.js?v=38','./reader-store.js?v=38','./signals.js?v=38','./land.svg?v=38','./community.js?v=38',
-  './model-lab.css?v=38','./model-lab.js?v=38','./model-metrics.js?v=38','./model-cards.js?v=38','./scenes.js?v=38',
-  './', './index.html', './styles.css?v=38', './app.js?v=38', './learn.js?v=38', './learn.css?v=38',
-  './anime.css?v=38', './perks.css?v=38', './directory.css?v=38', './directory.js?v=38',
-  './manifest.webmanifest?v=38', './icons/icon-192.png?v=38', './icons/icon-512.png?v=38',
-  './studio.css?v=38', './daylight.js?v=38', './appearance.js?v=38', './artwork.js?v=38', './cosmos.js?v=38',
-  './atlas.css?v=38', './atlas.js?v=38', './catalog.js?v=38', './ui.js?v=38', './brief.js?v=38', './data.js?v=38', './discover.js?v=38', './feeds.js?v=38', './nature.js?v=38', './assistant.js?v=38', './vault.js?v=38', './landscape.js?v=38', './steam.js?v=38', './perks.js?v=38', './anime.js?v=38'];
+const shell = ['./plan.html?v=39','./plan.css?v=39','./plan.js?v=39','./plan-guide.js?v=39','./plan-store.js?v=39',
+  './study-log.js?v=39','./study-bank.js?v=39','./anime-scores.js?v=39','./hour-data.js?v=39','./work-hours.js?v=39','./work-hours.css?v=39',
+  './pay-atlas.js?v=39','./pay-atlas.css?v=39','./pay-catalog.js?v=39','./pay-reference.js?v=39','./pay-regions.js?v=39','./pay-regions.css?v=39','./comparable.js?v=39','./compare-board.js?v=39',
+  './pay-history.js?v=39','./pay-series.js?v=39','./work-history.js?v=39','./consensus-v2.js?v=39',
+  './work-core.js?v=39','./work-data.js?v=39','./income-data.js?v=39','./work-paths.js?v=39','./work-board.js?v=39','./work.css?v=39',
+  './updates.js?v=39','./series-updates.js?v=39','./history-panel.css?v=39','./history-panel.js?v=39','./history-archive.js?v=39',
+  './track-record.js?v=39','./trend-data.js?v=39','./trend-chart.js?v=39','./model-trends.js?v=39','./model-trends.css?v=39',
+  './index-board.css?v=39','./index-board.js?v=39','./consensus.js?v=39','./paper-library.js?v=39',
+  './reader.css?v=39','./reader.js?v=39','./reader-store.js?v=39','./signals.js?v=39','./land.svg?v=39','./community.js?v=39',
+  './model-lab.css?v=39','./model-lab.js?v=39','./model-metrics.js?v=39','./model-cards.js?v=39','./scenes.js?v=39',
+  './', './index.html', './styles.css?v=39', './app.js?v=39', './learn.js?v=39', './learn.css?v=39',
+  './anime.css?v=39', './perks.css?v=39', './directory.css?v=39', './directory.js?v=39',
+  './manifest.webmanifest?v=39', './icons/icon-192.png?v=39', './icons/icon-512.png?v=39',
+  './studio.css?v=39', './daylight.js?v=39', './appearance.js?v=39', './artwork.js?v=39', './cosmos.js?v=39',
+  './atlas.css?v=39', './atlas.js?v=39', './catalog.js?v=39', './ui.js?v=39', './brief.js?v=39', './data.js?v=39', './discover.js?v=39', './feeds.js?v=39', './nature.js?v=39', './assistant.js?v=39', './vault.js?v=39', './landscape.js?v=39', './steam.js?v=39', './perks.js?v=39', './anime.js?v=39'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。

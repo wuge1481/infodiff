@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yearbook
+import backups
 from readers import Page, Review, compact
 from web import Fetcher, address, discovery, https_link, origins, public_file
 
@@ -75,6 +76,13 @@ def reports(config, url, fetch, today):
     files = {}
     word97 = any(s.get('template') in ('nx-occupation','tj-pay') for s in config['tables'])
     if page:
+        if config.get('id')=='xining':
+            # The publisher embeds a literal, relative attachment name in hasFJ.
+            # Do not run the surrounding script or follow arbitrary script links.
+            refs = re.findall(rb"""\bvar\s+hasFJ\s*=\s*'<a href="(\./P[0-9]{12,23}\.xls)">[^'<>]{1,180}</a>'""",raw)
+            if len(set(refs))!=1:
+                raise Review('format')
+            files[address(url,refs[0].decode('ascii'),hosts)] = 'XLS'
         # Read a literal PDF viewer path only. Never publish virtual attachment parameters.
         if config.get('viewer'):
             for ref in re.findall(rb"""(?:showVsbpdfIframe\(|<iframe[^>]{0,350}?\bsrc=)["'](/virtual_attach_file\.vsb\?afc=[a-zA-Z0-9_-]{5,700})["']""",raw,re.I)[:7]:
@@ -200,6 +208,10 @@ def update_source(config, previous, tables, fetch, today):
     record = status(config,previous)
     now = today.isoformat()
     discovered,errors,works = discovery(config,fetch)
+    extra_routes,mirrors = backups.scan(config,previous,fetch,now)
+    if config.get('alternates'):
+        record['alternates'] = extra_routes
+        record['routeVersion'] = config['routeVersion']
     extra = list(previous.get('supplements', []))
     archive = tables + extra
     rule = config.get('supplement')
@@ -214,6 +226,13 @@ def update_source(config, previous, tables, fetch, today):
     for url,label in discovered.items():
         if url not in catalog and url not in skip:
             queue.setdefault(url,dict(url=url,label=label,seen=now,issue='queued'))
+    # Archival mirrors can supply missing years even while the primary is healthy.
+    # Each report retains its own publisher and must pass the existing checks.
+    compared = {link:expiry for link,expiry in previous.get('mirrorChecks',{}).items()
+                if link in mirrors and now<expiry<=(today+DAY*35).isoformat()}
+    for url,(label,route) in mirrors.items():
+        if url not in catalog and url not in skip and url not in compared:
+            queue.setdefault(url,dict(url=url,label=label,seen=now,issue='queued',alternate=route['url']))
     # Rotate the oldest candidates first, including notices no longer visible on page one.
     todo = sorted(queue,key=lambda link:(queue[link].get('checked',''),queue[link]['seen'],link))[:5]
     if previous.get('recheck','')<=now:
@@ -228,17 +247,22 @@ def update_source(config, previous, tables, fetch, today):
     for url in todo:
         item = queue[url]
         try:
-            address('',url,origins(config))
-            if rule and re.search(rule['match'], compact(item['label'])):
+            publisher = backups.article_config(config,item.get('alternate'))
+            if not publisher:
+                raise Review('link')
+            address('',url,origins(publisher))
+            if rule and not item.get('alternate') and re.search(rule['match'], compact(item['label'])):
                 append_supplement(extra, supplement_report(config,url,fetch,today))
                 del queue[url]
                 continue
-            fresh,problems = reports(config,url,fetch,today)
+            fresh,problems = reports(publisher,url,fetch,today)
             valid,conflicts = additions(tables+new,fresh,config)
             problems = conflicts+problems
             new.extend(valid)
             if problems:
                 raise Review(next((code for code in problems if code!='format'),problems[0]))
+            if item.get('alternate') and fresh:
+                compared[url] = (today+DAY*35).isoformat()
             del queue[url]
         except Review as exc:
             item.update(issue=str(exc),checked=now)
@@ -246,6 +270,8 @@ def update_source(config, previous, tables, fetch, today):
             item.update(issue='internal',checked=now)
     if extra:
         record['supplements'] = extra
+    if compared or 'mirrorChecks' in record:
+        record['mirrorChecks'] = compared
     if works and not errors:
         record['success'] = now
     pending = sorted(queue.values(),key=lambda x:(x['seen'],x['url']))
@@ -260,6 +286,10 @@ def due(prev, today):
     return prev.get('next','')<=today.isoformat() or prev.get('checked','')>today.isoformat()
 
 
+def source_due(config, prev, today):
+    return due(prev,today) or bool(config.get('routeVersion') and prev.get('routeVersion')!=config['routeVersion'])
+
+
 def collect(configs, baseline, fetch, today, force=False):
     existing = {s['id']:s for s in baseline['sources']}
     codes = {c['id'] for c in configs}
@@ -268,7 +298,7 @@ def collect(configs, baseline, fetch, today, force=False):
     tables = baseline['tables'][:]
     def work(cfg):
         old = existing.get(cfg['id'],{})
-        if not force and not due(old,today):
+        if not force and not source_due(cfg,old,today):
             return old,[]
         local = [t for t in tables if t['source']==cfg['id']]
         try:
@@ -278,7 +308,7 @@ def collect(configs, baseline, fetch, today, force=False):
             unchanged.update(checked=today.isoformat(),next=(today+DAY).isoformat(),
                              errors=['internal'],state='unavailable',pending=old.get('pending',[]))
             return unchanged,[]
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=7) as pool:
         updates = list(pool.map(work,configs))
     for record,extra in updates:
         tables.extend(extra)
@@ -331,7 +361,7 @@ def main():
     books = baseline.get('yearbook')
     yearly = bool(books) and (args.force or due(books,today))
     need_images = yearly and books['editions'][-1]['year']+1<today.year
-    needed = yearly or args.force or any(due(records.get(c['id'],{}),today) for c in configs)
+    needed = yearly or args.force or any(source_due(c,records.get(c['id'],{}),today) for c in configs)
     if args.due:
         print('images' if need_images else 'yes' if needed else 'no')
         return
@@ -344,7 +374,9 @@ def main():
         print('HTTPS transport:',json.dumps(fetch.diagnostics,sort_keys=True))
     for item in result['sources']:
         if item['checked']==today.isoformat():
-            print(item['id'],item['state'],','.join(item['errors']),len(item['pending']))
+            routes = [r for r in item.get('alternates',[]) if r['checked']==today.isoformat()]
+            info = ','.join(r['state']+('/'+r['issue'] if r.get('issue') else '') for r in routes)
+            print(item['id'],item['state'],','.join(item['errors']),len(item['pending']),info)
     print('New regional wage tables:',len(result['tables'])-len(baseline['tables']))
     def extras(archive):
         return sum(len(s.get('supplements', [])) for s in archive['sources'])

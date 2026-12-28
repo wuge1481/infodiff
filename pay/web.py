@@ -13,7 +13,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Requ
 from readers import Page, Review, compact
 from retry import failure, retry_https
 
-AGENT = 'Mozilla/5.0 (compatible; Infodiff/37; +https://github.com/wuge1481/infodiff)'
+AGENT = 'Mozilla/5.0 (compatible; Infodiff/39; +https://github.com/wuge1481/infodiff)'
 
 
 def origins(config):
@@ -38,7 +38,10 @@ def address(base, raw, hosts):
 
 def public_file(url):
     # One-time download strings remain on the publisher's article. Only expose stable document links.
-    q = urlsplit(url).query
+    parsed = urlsplit(url)
+    q = parsed.query
+    if parsed.netloc=='www.chengan.gov.cn' and parsed.path=='/zfxxgk/bmView.jsp':
+        return bool(re.fullmatch(r'id=[1-9]\d{2,8}&(?:xxfl=0404&websiteid=910|websiteid=910&xxfl=)',q))
     return not q or bool(re.fullmatch(r'(?:classid=\d+&)?(?:showname=[^&]+&)?filename=[a-zA-Z0-9._-]{1,120}',q))
 
 
@@ -59,6 +62,7 @@ class Fetcher:
         self.locks = {}
         self.cache = {}
         self.last = {}
+        self.offline = {}
         self.diagnostics = Counter()
 
     def record(self, key):
@@ -77,6 +81,11 @@ class Fetcher:
                 final, data = self.cache[url,limit]
                 address('',final,hosts)
                 return data
+            # A new run always starts clean. Avoid spending every other publisher's
+            # budget on repeated dual transport timeouts from one origin.
+            if time.monotonic()<self.offline.get(host,0):
+                self.record('cooldown')
+                raise Review('timeout')
             delay = self.last.get(host,0)+0.55-time.monotonic()
             if delay>0:
                 time.sleep(delay)
@@ -86,7 +95,8 @@ class Fetcher:
             reader = build_opener(ProxyHandler({}),LocalRedirect(hosts))
             req = Request(url,headers={'User-Agent':AGENT,'Accept-Encoding':'identity'})
             try:
-                with reader.open(req,timeout=16) as resp:
+                timeout = min(10 if limit<=4_500_000 else 16,max(1,self.until-time.monotonic()))
+                with reader.open(req,timeout=timeout) as resp:
                     final = address('',resp.url,hosts)
                     if resp.status!=200 or resp.headers.get('Content-Encoding','identity')!='identity':
                         raise Review('access')
@@ -118,17 +128,19 @@ class Fetcher:
                 if delay>0:
                     time.sleep(delay)
                 self.last[host] = time.monotonic()
-                remaining = min(14,int(self.until-self.last[host]))
+                remaining = min(9 if limit<=4_500_000 else 14,int(self.until-self.last[host]))
                 if remaining<2:
                     raise Review('timeout') from exc
                 try:
                     data = retry_https(url,limit,remaining,AGENT)
                 except Review as issue:
                     self.record('retry_'+str(issue))
+                    if kind=='timeout' and str(issue)=='timeout':
+                        self.offline[host] = time.monotonic()+25
                     raise
                 final = url
                 self.record('retry_ok')
-            if limit<=4_500_000 and len(data)<600000 and len(self.cache)<60:
+            if limit<=4_500_000 and len(data)<600000 and len(self.cache)<96:
                 self.cache[url,limit] = final,data
             return data
 
@@ -148,6 +160,20 @@ def entries(raw):
     page = Page(raw)
     text = raw.decode('utf-8','replace')
     links = page.links[:]
+    # Some provincial CMS templates expose a JSON array instead of HTML anchors.
+    # Parse only literal JSON. Do not evaluate expressions or render scripts.
+    marker = re.search(r'\bvar\s+articleList\s*=\s*(?=\[)',text)
+    if marker:
+        try:
+            articles,_ = json.JSONDecoder().raw_decode(text,marker.end())
+            for item in articles[:200]:
+                if not isinstance(item,dict) or not isinstance(item.get('urls'),str):
+                    continue
+                urls = json.loads(item['urls'])
+                if isinstance(urls,dict):
+                    links.append((item.get('title',''),urls.get('pc','')))
+        except (TypeError,ValueError,RecursionError):
+            pass
     for block in re.findall(r'<record>\s*<!\[CDATA\[(.*?)\]\]>',text,re.S|re.I)[:300]:
         links.extend(Page(block.encode('utf-8')).links)
     links.extend(re.findall(r"""["']doctitle["']\s*:\s*["']([^"'\n]{3,220})["']\s*,\s*["']docpuburl["']\s*:\s*["']([^"'\n]{1,700})["']""",text))
@@ -186,10 +212,15 @@ def discovery(config, fetch):
                     continue
                 if '>' in title:
                     continue
-                if not re.search(r'(?i)(?:\d{5,}|/art/|/content/|/post_|/20\d\d/|/20\d{4}/|/[0-9a-f]{24,}\.s?html|\.pdf$)',urlsplit(link).path):
+                if not re.search(r'(?i)(?:\d{5,}|/art/|/content/|/post_|/20\d\d/|/20\d{4}/|/[0-9a-f]{24,}\.s?html|\.pdf$)',urlsplit(link).path) and not (
+                        link.startswith('https://www.chengan.gov.cn/zfxxgk/bmView.jsp?') and public_file(link)):
                     continue
                 if link in seen or not public_file(link):
                     continue
+                if config.get('requireArticle') and not re.search(config['requireArticle'],urlsplit(link).path):
+                    continue
+                if link.startswith('https://www.chengan.gov.cn/zfxxgk/bmView.jsp?'):
+                    link = link.replace('&xxfl=0404&websiteid=910','&websiteid=910&xxfl=')
                 documents.add(link)
                 if re.search(config['notice'],title) and not re.search(config.get('ignore',r'(?!)'),title) and not re.search(r'招标|中标|采购|培训班|填报|启动|情况通报|部署|工作会议|开展.{0,10}调查工作',title):
                     found.setdefault(link,title[:90])

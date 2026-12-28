@@ -57,6 +57,12 @@ class Page(HTMLParser):
             self.meta[(a.get('name') or a.get('property') or '').lower()] = a.get('content') or ''
         if tag == 'a' and a.get('href'):
             self.anchor = (a['href'].strip(), a.get('title') or '', [])
+            literal = re.fullmatch(r"""jumpToDetail\(['"](\./[0-9]{6}/t[0-9]{8}_[0-9]+\.html)['"]\);?""",
+                                   a.get('onclick') or '')
+            if literal and a.get('title'):
+                self.links.append((clean(a['title'])[:240],literal[1]))
+        if tag == 'li' and a.get('data-title') and a.get('data-url'):
+            self.links.append((clean(a['data-title'])[:240],a['data-url'].strip()))
         if tag == 'table':
             if len(self.stack) >= 15:
                 raise Review('structure')

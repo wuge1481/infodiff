@@ -73,6 +73,12 @@
 
 天气以各预报来源和发布时间为准。游戏价格、折扣和官方动态以 Steam 原文为准。动态插画为项目生成的 SVG 和样式。个人上传图片仅由本浏览器使用，分享主题不会携带图片。
 
+## 工时与新番口碑
+
+- [工时榜](https://wuge1481.github.io/infodiff/#careers/hours)用国家统计局行业工资和《中国劳动统计年鉴》城镇就业人员调查周的工时作估算。数据台转载的八张表、年份和计算限制见[工时口径](docs/WORK.md)。官方地区公告、补充来源和审核标准见[各地薪酬](docs/PAY.md)。
+- [新番口碑](https://wuge1481.github.io/infodiff/#anime/ratings)展示 [AniList](https://docs.anilist.co/guide/terms-of-use) 的均分及评分分布人数、[Bangumi](https://github.com/bangumi/api) 的评分及人数，以及通过 [Jikan](https://jikan.moe/) 公开接口查询的 [MyAnimeList](https://myanimelist.net/) 评分与评分人数。Jikan 为非官方接口。只处理已播且对应本站季度样本的作品，资料不全会缺项。查看状态、条目页与采集时间可核对数据。三站用户可能重合，不能把评分人数加总当成独立观众。
+- 跨站映射参考 [bangumi-data 贡献者](https://github.com/bangumi-data/bangumi-data)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。本站抽取相关季度的作品 ID 对照，结合首播日期等筛选，不收录其完整数据库。MAL 按 AniList 返回的 MAL ID 核对。十进制换算、多站中位与分差由本站计算。旧值、无评分人数和未满足门槛的数据不参加排名。榜单不代表任何原站推荐。
+
 ## 更正
 
 可从 [共建入口](https://wuge1481.github.io/infodiff/#community) 提供原站地址、日期、站内位置和建议更正。涉及隐私或凭据时请按 [安全说明](SECURITY.md) 私下联系。

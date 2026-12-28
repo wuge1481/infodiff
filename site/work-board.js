@@ -1,14 +1,16 @@
-import {payState,payLink,payView} from './pay-history.js?v=38';
-import {historyView,historyAction,payHeader} from './work-history.js?v=38';
-import {esc,external,icon,matches} from './ui.js?v=38';
-import {atlasView,atlasAction} from './pay-atlas.js?v=38';
-import {regionView,sourceGuide} from './pay-regions.js?v=38';
-import {referenceAction} from './pay-reference.js?v=38';
-import {nationalRows as national} from './work-core.js?v=38';
-import {axes,describe,labels} from './work-paths.js?v=38';
-import {evidence,skills,types,routes,unitText,rate,incomeOrder} from './income-data.js?v=38';
+import {payState,payLink,payView} from './pay-history.js?v=39';
+import {hourView,hourAction} from './work-hours.js?v=39';
+export {offerInput} from './work-hours.js?v=39';
+import {historyView,historyAction,payHeader} from './work-history.js?v=39';
+import {esc,external,icon,matches} from './ui.js?v=39';
+import {atlasView,atlasAction} from './pay-atlas.js?v=39';
+import {regionView,sourceGuide} from './pay-regions.js?v=39';
+import {referenceAction} from './pay-reference.js?v=39';
+import {nationalRows as national} from './work-core.js?v=39';
+import {axes,describe,labels} from './work-paths.js?v=39';
+import {evidence,skills,types,routes,unitText,rate,incomeOrder} from './income-data.js?v=39';
 import {surveys,pdf,nationalURL,groups,facets,measures,careerMeasures,costs,sectors,units,
-  totalCount,pathCount,amount,cap,columnLabels,highLow,catalog,reportError,latestYear,wages,boardState,ranked,salaryRows,benefitRows,industryRows,industryValue} from './work-core.js?v=38';
+  totalCount,pathCount,amount,cap,columnLabels,highLow,catalog,reportError,latestYear,wages,boardState,ranked,salaryRows,benefitRows,industryRows,industryValue} from './work-core.js?v=39';
 
 
 const ncss='https://www.ncss.cn/';
@@ -25,7 +27,7 @@ const act=(action,key,label,extra='')=>`<button type="button" data-w-act="${acti
 const badge=text=>`<span class="w-tag">${esc(text)}</span>`;
 const link=(href,label)=>external(href,esc(label)+' '+icon('arrow',14));
 function tabs(links,active,view) {
-  const compact={atlas:"省榜",regions:"地区",salary:"薪酬",history:"历史",paths:"晋升",benefits:"福利",national:"全国",service:"公岗"};
+  const compact={atlas:"省榜",regions:"地区",salary:"薪酬",hours:"工时",history:"历史",paths:"晋升",benefits:"福利",national:"全国",service:"公岗"};
   return `<nav class="w-tabs" aria-label="${view==='income'?'报酬单位':'职业榜分类'}">${Object.entries(links).map(([k,label])=>
     `<a href="#${view}/${k}" aria-label="${label}" ${active===k?'aria-current="page"':''}>${compact[k]?`<span>${label}</span><span class="w-short">${compact[k]}</span>`:label}</a>`).join('')}</nav>`;
 }
@@ -78,7 +80,7 @@ function roleDetail(r,w,info) {
     ${info?profileBody(info):`<p class="w-note">该记录仅收录薪酬。${same?`<a href="#careers/gd/${same[0]}">另看同名职业的技能解读</a>，两份样本分开统计。`:'可查职业资格目录，结合用人单位的准入、班次和晋升要求判断。'}</p>`}
     <div class="w-sources">${otherTable||latestYear(w.source)!==2025?link(surveys[w.source][2],surveys[w.source][1]):page(r[7])}
       <a href="${esc(payLink({key:w.source,a:r[0],unit:w.unit}))}">查看历年薪酬 ${icon('arrow',14)}</a>
-      ${link(qualification,'中国政府网 · 职业资格指南')}<a href="#careers/${key}/${r[0]}">单项链接 ${icon('link',14)}</a></div>
+      ${link(qualification,'中国政府网 · 职业资格指南')}<a href="#careers/hours/jobs/${key}/${r[0]}">按工时试算 →</a><a href="#careers/${key}/${r[0]}">单项链接 ${icon('link',14)}</a></div>
   </div>`;
 }
 function range(r,max) {
@@ -261,7 +263,7 @@ function workPage(state) {
   if(w.tab==='history')w.pay??=payState(location.hash);
   const past=w.tab==='history'?payView(w.pay,q):null;
   const content=income?earning(w,q):tabs(facets,w.tab,'careers')+
-    (w.tab==='atlas'?atlasView(w,q):w.tab==='regions'?regionView(w,q):past?historyView(w,q,past):w.tab==='service'?publicJobs(q):['benefits','national'].includes(w.tab)?industries(w,q):salaryPage(w,q));
+    (w.tab==='hours'?hourView(w,q,location.hash):w.tab==='atlas'?atlasView(w,q):w.tab==='regions'?regionView(w,q):past?historyView(w,q,past):w.tab==='service'?publicJobs(q):['benefits','national'].includes(w.tab)?industries(w,q):salaryPage(w,q));
   return `<section class="work ${income?'income':''}">
     ${past?payHeader(past):hero(income,w.tab==='atlas'&&catalog?.yearbook)}${!income&&reportError?'<p class="warn">地区档案暂时不可用，已保留可用的调查表。</p>':''}${content}${safeguards(income)}
     <footer class="w-end"><span>公开版仅按所选公开条件排序。${!income&&catalog?'各地调查时间以逐年原表为准。':'资料核对至 2026.12。'}</span>
@@ -270,6 +272,11 @@ function workPage(state) {
 function workSearch(state) {
   if(!state.work)return;
   const w=state.work;
+  if(w.hours){
+    w.hours.page=0;
+    if(w.hours.focus)history.replaceState(null,'','#careers/hours/jobs/'+w.hours.source);
+    w.hours.focus=0;
+  }
   w.limit=cap;
   if(w.focus) {
     w.focus=0;
@@ -279,6 +286,7 @@ function workSearch(state) {
 function workAction(el,{state,render,notify,main,search}) {
   const w=state.work, {wAct:action,wKey:key,wField:field}=el.dataset;
   if(!w)return;
+  if(w.tab==='hours'&&action!=='find')return hourAction(el,{state,render,notify,main,search});
   if(w.tab==='atlas'&&(action==='atlas'||field?.startsWith('atlas-')))return atlasAction(el,{state,render,notify,main,search});
   if(w.tab==='history')return historyAction(el,{state,render,notify,main,search});
   if(w.tab==='regions'&&action==='ref')return referenceAction(el,{state,render,notify,main});
@@ -330,6 +338,6 @@ function workAction(el,{state,render,notify,main,search}) {
   }
 }
 
-export {installReports} from './pay-history.js?v=38';
+export {installReports} from './pay-history.js?v=39';
 export const reportFailure=()=>reportError;
 export {workPage,workAction,workSearch};

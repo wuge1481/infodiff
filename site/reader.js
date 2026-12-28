@@ -1,10 +1,10 @@
-import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=38';
-import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=38';
-import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=38';
-import {validCatalog} from './track-record.js?v=38';
-import {currentIndex} from './consensus.js?v=38';
-import {natureSources} from './nature.js?v=38';
-import {community} from './community.js?v=38';
+import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=39';
+import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=39';
+import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=39';
+import {validCatalog} from './track-record.js?v=39';
+import {currentIndex} from './consensus.js?v=39';
+import {natureSources} from './nature.js?v=39';
+import {community} from './community.js?v=39';
 
 export const research={pulse:'报道对照',changes:'上次以来',outside:'视野之外',timeline:'追踪',globe:'世界地图',annals:'历史今天'};
 export const personal={desk:'工作台',library:'稍后读',follow:'关注',subscriptions:'订阅',status:'运行状态',community:'共建'};
@@ -425,7 +425,7 @@ function eventCard(g,open=false){
   }
   async function wipe(){
     if(navigator.onLine===false)return notify('请联网后清除，以便恢复离线应用。');
-    if(!confirm('删除本站全部本机记录和密文，包括私人计划？请确认已备份并关闭其他本站标签页。此操作无法撤销。'))return;
+    if(!confirm('删除本站全部本机记录和密文，包括已学会标记、答题记录和私人计划？请先导出需要保留的学习进度，确认已备份并关闭其他本站标签页。此操作无法撤销。'))return;
     feedEpoch++;
     let ok=true;
     try{

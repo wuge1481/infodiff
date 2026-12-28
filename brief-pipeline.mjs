@@ -1,5 +1,6 @@
 // 只给编辑一份按编号组织的材料。复核不生成第二篇简报，不能新建来源或注入正文。
 import {buildDataIndex,resolveCitations} from './citations.mjs';
+import {topicFor} from './brief-language.mjs';
 
 const clean=(value,n=300)=>typeof value==='string'?value.replace(/\s+/gu,' ').trim().slice(0,n):'';
 const normalized=s=>s.normalize('NFKC').toLowerCase().replace(/[\p{P}\p{Z}\s]/gu,'');
@@ -18,11 +19,11 @@ function gather(news,hot){
   const urls=new Set(),byId=new Map(),groups=new Map();
   // 相同网址优先使用新闻编号。标题相同但网址不同的来源保留各自编号。
   const rows=index.sort((a,b)=>Number(b.id.startsWith('N'))-Number(a.id.startsWith('N')));
-  for(const {title,source,id,url} of rows){
+  for(const {title,titleZh,source,id,url} of rows){
     const key=address(url),name=clean(title,220),sig=normalized(name),label=clean(source,80);
     if(!sig||!label||urls.has(key))continue;
     urls.add(key);
-    byId.set(id,{id,title:name,source:label,url});
+    byId.set(id,{id,title:name,titleZh,source:label,url});
     if(!groups.has(sig))groups.set(sig,{title:name,refs:[]});
     groups.get(sig).refs.push({id,source:label});
   }
@@ -110,7 +111,8 @@ function auditDraft(draft,bundle,review,daily,category){
     const risk=ids.map(id=>review.flags.get(id)).find(Boolean);
     const cautious=!news.length||!!risk||mismatch;
     const first=bundle.byId.get(ids[0]);
-    const topic=clean(cautious?first.title:it.topic,80);
+    const heading=topicFor(it.topic,first,cautious);
+    const {topic}=heading;
     const key=normalized(topic),basis=ids.slice().sort().join('/');
     if(!key||topics.has(key)||coverage.has(basis))continue;
     const seen=new Set([key]);
@@ -122,7 +124,7 @@ function auditDraft(draft,bundle,review,daily,category){
     else if(overview)bodies.add(normalized(overview));
     topics.add(key);coverage.add(basis);
     const tags=[...new Set((Array.isArray(it.tags)?it.tags:[]).map(x=>clean(x,28)).filter(Boolean))].slice(0,3);
-    items.push({topic,category:category(cautious?topic:clean(it.category,48)||tags.join(' ')),overview,
+    items.push({...heading,category:category(cautious?topic:clean(it.category,48)||tags.join(' ')),overview,
       why:cautious?'':withoutEcho(it.why,seen,200),
       implication:cautious?'':withoutEcho(it.implication,seen,300),
       next:cautious?'':withoutEcho(it.next,seen,200),sources,

@@ -49,7 +49,7 @@ test('兼容旧收藏与成绩，排除无效进度和格式错误的本地分�
   assert.match(fresh, /已答 0\/1/);
 });
 
-test('小测拦截漏答、保存草稿，追加或重排题库后可复盘和重做，换周清空', t => {
+test('小测拦截漏答、保存草稿，增题不改已答试卷，重做保留原卷，换周另开新卷', t => {
   let now = today;
   t.mock.method(Date, 'now', () => now);
   const store = new Map();
@@ -85,7 +85,8 @@ test('小测拦截漏答、保存草稿，追加或重排题库后可复盘和�
   render();
   assert.match(html, /已答 1\/2/);
   assert.match(html, /value="1" data-learn-quiz="0" checked/);
-  assert.doesNotMatch(html, /新增题目/);
+  assert.doesNotMatch(html.split('id="learn-quiz"')[1].split('</section>')[0], /新增题目/);
+  assert.deepEqual(JSON.parse(store.get('infodiff-learn-quiz')).ids,['q-dns','q-test']);
   answer(1, 0);
   click('quiz-submit');
   assert.match(html, /本周成绩 <b>1 \/ 2/);
@@ -99,6 +100,11 @@ test('小测拦截漏答、保存草稿，追加或重排题库后可复盘和�
   answer(1, 0);
   assert.match(html, /已答 0\/3/);
   assert.match(notices.at(-1), /小测已换新/);
+  const saved=JSON.parse(store.get('infodiff-learn-history'));
+  assert.equal(saved.length,2);
+  assert.equal(saved[0].submitted,true);
+  assert.deepEqual(saved[0].answers,[1,0]);
+  assert.deepEqual(saved[1].answers,[1,null]);
   click('res', '进阶');
   assert.match(html, /这个难度没有匹配的资源/);
   assert.match(html, /data-learn-act="res" data-v="all"/);

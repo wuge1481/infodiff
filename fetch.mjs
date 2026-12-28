@@ -10,6 +10,7 @@ import {platformResult, redditBoard, trendRows, mergeHot} from "./hot-sources.mj
 import {communityItems, communityPlatforms} from "./community-rank.mjs";
 import {cnItems, cnPlatforms} from "./cn-rank.mjs";
 import { applyTranslation } from "./translation.mjs";
+import { retryHeadings, needsChinese } from "./brief-language.mjs";
 import { labBoards } from "./lab-rank.mjs";
 import { mediaBoards } from "./media-rank.mjs";
 import { benchBoards } from "./bench-rank.mjs";
@@ -571,7 +572,7 @@ async function translateOnce(text) {
   for (const fn of [translateGtx, translateMyMemory]) {
     try {
       const r = await fn(text);
-      if (r && r.length && r !== text) return r;
+      if (r && r.length && r !== text && (!needsChinese(text)||/\p{Script=Han}/u.test(r))) return r;
     } catch {
       // 尝试下一个端点
     }
@@ -620,7 +621,7 @@ async function polishTitles(categories, platforms) {
     const map = new Map(out.items.map(x => [Number(x && x.i), typeof x?.zh === "string" ? x.zh.trim() : ""]));
     batch.forEach((it, idx) => {
       const zh = map.get(idx) || "";
-      if (zh.length >= 2 && zh.length <= 300 && zh !== it.title) {
+      if (zh.length >= 2 && zh.length <= 300 && zh !== it.title && /\p{Script=Han}/u.test(zh)) {
         it.titleZh = zh;
         it.titleZhMethod = "ai";
         polished++;
@@ -715,7 +716,7 @@ const aiJson = generator.generate;
 
 // ---------------- AI 每日解读 (DeepSeek) ----------------
 function digestFingerprint(newsCategories, hotPlatforms) {
-  const parts = ["brief-v36-evidence",generator.review?"review":"single"];
+  const parts = ["brief-v39-localized",generator.review?"review":"single"];
   for (const c of newsCategories) for (const s of c.subs) if(!s.stale)
     for (const it of s.items.slice(0,5)) parts.push(it.source||s.name,it.title,it.url);
   for (const p of hotPlatforms) if(!p.stale)
@@ -1459,6 +1460,16 @@ async function main() {
     "weather.json": weather, "meta.json": meta,
   };
   await updateBrief("digest.json",today,categories,platforms);
+  // Count the actual headings separately from feed titles, including a reused same-day brief.
+  async function checkHeadings(file){
+    const brief=readJson(file);
+    if(!brief?.items?.length)return;
+    const result=await retryHeadings(brief,translateMany);
+    if(result.changed)writeFileSync(join(DATA_DIR,file),JSON.stringify(brief,null,2));
+    log(file+" 标题待译 "+result.missing+" 条");
+    return result.missing;
+  }
+  meta.translation.digestMissing=await checkHeadings("digest.json");
 
   log("== 每日总榜 ==");
   const bjHour = parseInt(bjNow.toLocaleString("en-GB", { timeZone: "Asia/Shanghai", hour: "2-digit", hour12: false }), 10);
@@ -1511,6 +1522,9 @@ async function main() {
       }
     }
 
+  }
+  meta.translation.dailyMissing=await checkHeadings("daily.json");
+  if (inNightly) {
     // 归档今天(回填已在每次运行时执行), 再生成周榜(让周榜看到完整一周材料)
     archiveHistory(boardDate, snapshots);
 

@@ -37,7 +37,7 @@ class Transfers(unittest.TestCase):
             data,second,stats = self.fetch_after(error)
             self.assertEqual(data,b'public')
             second.assert_called_once()
-            self.assertEqual(second.call_args.args[:3],(URL,4_500_000,14))
+            self.assertEqual(second.call_args.args[:3],(URL,4_500_000,9))
             self.assertEqual(stats,{kind:1,'retry_ok':1})
 
     def test_no_retry_after_http_rejection_or_bad_certificate(self):

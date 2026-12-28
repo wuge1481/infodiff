@@ -2,7 +2,7 @@
 
 免费、免登录的公开信息看板。日常使用从 [今日简报](https://wuge1481.github.io/infodiff/) 打开。项目自身坚持免费运营，不设广告、付费墙和用户画像。各服务商的流量、托管和模型调用仍可能收费。
 
-## v38 使用指南
+## v39 使用指南
 
 点顶部「全部」或按 `Ctrl / ⌘ + K` 打开 33 个栏目，输入「番剧」「小测」「学生 API」等词可直接跳转。「自定导航」可在今日解读后面置顶两个常用栏目，选择仅保存在当前浏览器。`/` 仍用于搜索当前页面。
 
@@ -10,6 +10,7 @@
 | --- | --- |
 | 比较薪酬、福利与发展 | [职业榜](https://wuge1481.github.io/infodiff/#careers) 按原调查分组，点开看五档年薪、技能和晋升难点。每次可对比三个岗位 |
 | 跟踪历年薪酬 | [薪酬历史](https://wuge1481.github.io/infodiff/#careers/history) 按调查表比较两个职业，查历史名次、年薪分布和同比，核对原表并下载 CSV |
+| 算上工时和通勤 | [行业工时榜](https://wuge1481.github.io/infodiff/#careers/hours) · [岗位试算](https://wuge1481.github.io/infodiff/#careers/hours/jobs) · [两份工作对比](https://wuge1481.github.io/infodiff/#careers/hours/compare) 可自己填工资、工时和通勤。详见[样本差异](docs/WORK.md) |
 | 查各地职业样本 | [地区与来源](https://wuge1481.github.io/infodiff/#careers/regions) 看哪些年份有数据、最近检查和待核公告。详见[自动更新与回补](docs/PAY.md) |
 | 查独立参考资料 | [北京技能岗位招聘年薪](https://wuge1481.github.io/infodiff/#careers/regions/bj) · [吉林地区工资](https://wuge1481.github.io/infodiff/#careers/regions/jl) · [上海技能人才工资](https://wuge1481.github.io/infodiff/#careers/regions/sh) 可切换年份、查原件和导出 |
 | 比较分行业工资 | [省份行业榜](https://wuge1481.github.io/infodiff/#careers/atlas) 比较内地 31 个省区市私营、非私营单位年平均工资，查看 2016 年以来的年度走势 |
@@ -25,7 +26,8 @@
 | 看信息差自己的 AI 排名 | [标准分 v2](https://wuge1481.github.io/infodiff/#airank/v2) 和[得票率 v1](https://wuge1481.github.io/infodiff/#airank/v1) 可切换。展开核对覆盖、原分与权重影响，也可[两两对比](https://wuge1481.github.io/infodiff/#airank/v2/compare)、看[观察名单](https://wuge1481.github.io/infodiff/#airank/v2/watch)和[人类偏好](https://wuge1481.github.io/infodiff/#airank/v2/preference) |
 | 找公开论文题录 | [Nature 论文库](https://wuge1481.github.io/infodiff/#papers) 按生命科学、材料科学、化学研究或期刊筛选。可搜标题、主题或 DOI，保存到稍后读 |
 | 在设备上选适合的模型 | 打开 [模型实验室](https://wuge1481.github.io/infodiff/#models)，尝试「16GB 中文写作」，调整权重和输入输出量，展开资料或勾选对比。[算法与局限](docs/MODELS.md) |
-| 计算机通识 | [通识](https://wuge1481.github.io/infodiff/#learn)：从 AI 到计算机基础（网络、安全、硬件、系统、编程、算法），10 个领域、每日一词、知识地图、学习路径、每周小测与资源库。小测可续答、逐题复盘。进度只记在本机。`fetch.mjs` 在本轮剩余额度内每周尝试补充概念和小测 |
+| 计算机通识 | [通识](https://wuge1481.github.io/infodiff/#learn)有每日一词、每日一题、知识地图、学习路径和每周小测。[全部题库](https://wuge1481.github.io/infodiff/#learn/bank)可按日期回看、补做、练错题、导出或合并本机进度。[选题和保存规则](docs/LEARN.md) |
+| 查新番口碑 | [口碑榜](https://wuge1481.github.io/infodiff/#anime/ratings)看 AniList、Bangumi、MyAnimeList 分数和评分人数，可切单站、多站中位或分歧，点分数回原作页面 |
 | 找免费额度和福利 | [AI 福利](https://wuge1481.github.io/infodiff/#perks)：国内平台的注册赠送、代金券、学生福利和即将到期活动，免费 API 的社区探测结果（全部通过、部分通过、未通过、暂无探测）。数据为公开社区索引，参与前请以官方页面为准 |
 | 看新番与放送日 | [新番时间线](https://wuge1481.github.io/infodiff/#anime)：上一季 / 本季 / 下一季的季度番表（AniList），下一话放送时刻与 Bangumi 中文周表，下一话按北京时间过滤已过时刻，中文周表沿用来源星期 |
 | 换主题、插画、四季 | 调色盘或页脚「外观与背景」打开预览。共 17 套风格，含经典版，支持季节、节能和主题文件。[图文说明](docs/APPEARANCE.md) |
@@ -142,7 +144,7 @@ infodiff/
 - 热搜默认列出前六个平台和当前平台。展开可查看全部，搜索始终覆盖所有平台。展开“来源与翻译状态”时再读取新闻和统计数据。问答入口在顶栏。
 - 打开网页会检查页面和数据版本，默认每 5 分钟、切回前台和恢复联网时复查。阅读设置可调整间隔或关闭。正在阅读或编辑时先提示更新。可转发[最新简报](https://wuge1481.github.io/infodiff/#digest)、[AI 总榜](https://wuge1481.github.io/infodiff/#airank)和[历年原榜最新一期](https://wuge1481.github.io/infodiff/#trends/archive/track=text&on=latest)。
 - 搜索按板块过滤，热搜跨平台检索。新闻收藏、已读、主题、自动刷新和服务配置沿用原有的 `infodiff-*` 键。
-- 修改静态资源时请同步更新 `sw.js` 的缓存版本、预缓存清单、`index.html`、`manifest.webmanifest` 及模块导入中的资源版本。当前为 v38。私人入口 `plan.html` 的版本也要一致。按需载入的 JSON 仍优先取网络数据。
+- 修改静态资源时请同步更新 `sw.js` 的缓存版本、预缓存清单、`index.html`、`manifest.webmanifest` 及模块导入中的资源版本。当前为 v39。私人入口 `plan.html` 的版本也要一致。按需载入的 JSON 仍优先取网络数据。
 - 发布前检查手机窄屏、日夜模式、归档切换与复制、来源打开、搜索及清空、收藏、天气和本机问答。保留主分支中定时任务新生成的数据。
 
 ## 本地预览

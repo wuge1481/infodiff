@@ -1,6 +1,7 @@
 // 新番时间线：季度番表（AniList）与每周放送日（AniList 下一话时间 + Bangumi 中文周表）。
 // 下一话换算为北京时间，中文周表保留来源星期。页面只做索引，跳转来源站查看详情。
-import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=38';
+import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=39';
+import {readScores,scoreLinks,scoreView,rankScores} from './anime-scores.js?v=39';
 
 const DAYS = ['', '周一', '周二', '周三', '周四', '周五', '周六', '周日'];
 const GENRES = {
@@ -47,7 +48,7 @@ function chineseTitles(days) {
 
 function quarterCard(it) {
   const href = safeUrl(it.siteUrl);
-  const score = Number.isFinite(it.score) && it.score > 0 ? (it.score / 10).toFixed(1) : '';
+  const score = it.scores?.find(r=>r.key==='ani'&&!r.stale)?.score.toFixed(1);
   const meta = [it.episodes ? `${it.episodes} 话` : '', it.statusLabel].filter(Boolean).join(' · ');
   const tags = [it.studio, ...it.genreLabels].filter(Boolean).join(' · ');
   const badges = `${it.formatLabel ? `<span class="anime-format">${esc(it.formatLabel)}</span>` : ''}${score ? `<span class="anime-score">★ ${esc(score)}</span>` : ''}`;
@@ -62,11 +63,13 @@ function quarterCard(it) {
       ${tags ? `<small class="anime-studio">${esc(tags)}</small>` : ''}
       ${it.synopsis ? `<span class="anime-desc">${esc(it.synopsis)}</span>` : ''}
     </span>`;
-  return href ? external(href, body, 'panel anime-card') : `<span class="panel anime-card">${body}</span>`;
+  return `<article class="panel as-card">${href ? external(href, body, 'anime-card') : `<span class="anime-card">${body}</span>`}
+    ${scoreLinks(it)}</article>`;
 }
 
 function weekItem(it) {
-  const inner = `${poster(it.cover)}<span><b>${esc(it.nameCn || it.title)}</b><small>${esc(it.slot.text)}</small></span>`;
+  const scores=it.scores.filter(r=>!r.stale).map(r=>r.label+' '+r.score.toFixed(r.key==='mal'?2:1)).join(' · ');
+  const inner = `${poster(it.cover)}<span><b>${esc(it.nameCn || it.title)}</b><small>${esc(it.slot.text)}</small>${scores?`<small>${esc(scores)}</small>`:''}</span>`;
   return `<li>${external(it.siteUrl, inner)}</li>`;
 }
 
@@ -74,7 +77,7 @@ function bangumiItem(it) {
   const name = it.nameCn || it.name || '';
   const sub = [
     it.nameCn && it.name && it.name !== it.nameCn ? it.name : '',
-    Number.isFinite(it.score) && it.score > 0 ? `★ ${it.score.toFixed(1)}` : '',
+    Number.isFinite(it.score) && it.score > 0 && it.score<=10 ? `★ ${it.score.toFixed(1)}${it.votes?' · '+it.votes+' 人评分':''}` : '',
     Number.isFinite(it.doing) ? `${it.doing} 人在看` : '',
   ].filter(Boolean).join(' · ');
   const inner = `<span><b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>`;
@@ -117,7 +120,7 @@ export function renderAnime(data, state, empty, now = Date.now()) {
   const days = rows(bangumi.days);
   const names = chineseTitles(days);
   const { query = '', filter = 'all', group } = state;
-  const activeDay = /^[1-7]$/.test(filter) ? Number(filter) : 0;
+  const activeDay = group!=='ratings'&&/^[1-7]$/.test(filter) ? Number(filter) : 0;
   const filtered = activeDay || query.trim();
   const updated = stamp(data.updatedAt);
   const header = `<h1>新番时间线</h1>
@@ -125,7 +128,7 @@ export function renderAnime(data, state, empty, now = Date.now()) {
 
   const catalog = new Map();
   const quarters = rows(data.quarters).map(q => {
-    const source = rows(q.items);
+    const source = rows(q.items).map(it=>({...it,quarter:q.key,old:!!q.stale,checked:q.checked||(!q.stale?data.today:'')}));
     for (const it of source) if (!q.stale || !catalog.has(it.id)) catalog.set(it.id, it);
     return { ...q, total: source.length, items: source.map(it => prepare(it, it.next)).filter(match) };
   });
@@ -133,7 +136,9 @@ export function renderAnime(data, state, empty, now = Date.now()) {
     const slot = upcoming(next, now, today);
     const airing = slot?.airing || (it.start ? `${it.start} 开播` : '');
     const genreLabels = rows(it.genres).map(g => Object.hasOwn(GENRES,g) ? GENRES[g] : g);
-    return { ...it, nameCn: names.get(`${it.start}/${it.titleNative}`), genreLabels, slot, airing };
+    const scores=readScores(it,data.ratings?.entries?.[it.id],data.today||today);
+    const nameCn=scores.find(r=>r.key==='bgm')?.name||names.get(`${it.start}/${it.titleNative}`);
+    return { ...it, nameCn, scores, genreLabels, slot, airing };
   }
   function match(it) {
     return (!activeDay || it.slot?.weekday === activeDay) &&
@@ -155,8 +160,10 @@ export function renderAnime(data, state, empty, now = Date.now()) {
   if (!hasQuarters && !schedule.size && !hasBgm) {
     return `${header}<div class="panel empty">新番数据暂时不可用<button class="more" data-retry>重新加载</button></div>`;
   }
-  const views = [['quarter','季度番表',qCount], ['next','下一话',next.length], ['bangumi','中文周表',bCount]];
-  const current = views.some(([key]) => group === key) ? group : views.find(([, , count]) => count)?.[0] || 'quarter';
+  const shows=[...catalog.values()].map(it=>prepare(it,it.next));
+  const board=group==='ratings'?scoreView(shows,quarters,state,match,poster,data):null;
+  const views = [['quarter','季度番表',qCount], ['ratings','口碑榜',board?.count??rankScores(shows).length], ['next','下一话',next.length], ['bangumi','中文周表',bCount]];
+  const current = views.some(([key]) => group === key) ? group : views.find(([key, , count]) => key!=='ratings'&&count)?.[0] || 'quarter';
   const filters = ['全部', ...DAYS.slice(1)].map((label,i) => chip('filter', i || 'all', label, activeDay === i));
   const degraded = [];
   if (rows(data.sources).some(s => s.id === 'anilist' && s.status !== 'ok')) degraded.push('AniList 部分季度沿用旧版或暂缺');
@@ -164,7 +171,9 @@ export function renderAnime(data, state, empty, now = Date.now()) {
   if (!hasBgm) degraded.push('Bangumi 中文周表暂不可用');
 
   let content;
-  if (current === 'quarter') {
+  if (board) {
+    content=board.html;
+  } else if (current === 'quarter') {
     const focus = quarters.find(q => q.key === data.focusKey && q.total) || quarters.find(q => q.total);
     content = filtered && !qCount ? empty() : quarters.filter(q => !filtered || q.items.length)
       .map(q => quarterSection(q, filtered || q === focus, filtered)).join('');
@@ -187,8 +196,8 @@ export function renderAnime(data, state, empty, now = Date.now()) {
     <nav class="chips anime-views" aria-label="选择番表" role="group">
       ${views.map(([key,label,count]) => chip('group', key, `${label} ${count}`, current === key)).join('')}
     </nav>
-    <nav class="chips anime-filters" aria-label="按放送日筛选" role="group">${filters.join('')}</nav>
+    ${board?'':`<nav class="chips anime-filters" aria-label="按放送日筛选" role="group">${filters.join('')}</nav>`}
     ${current === 'quarter' ? '<p class="anime-stats">AniList 每季热度前 50 部 · 选择星期仅显示已公布下一话时刻的作品</p>' : ''}
     ${content}
-    <p class="anime-sources">数据来源：${sources || 'AniList · Bangumi 番组计划'}<br>部分中文译名来自 Bangumi，具体放送安排以官方公告为准。</p>`;
+    <p class="anime-sources">数据来自 ${sources || 'AniList · Bangumi 番组计划'}<br>部分中文译名来自 Bangumi。跨站编号参考 ${external('https://github.com/bangumi-data/bangumi-data','bangumi-data 贡献者','anime-src')}（${external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0','anime-src')}），本站按首播日核对。放送安排以官方公告为准。</p>`;
 }

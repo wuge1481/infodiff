@@ -73,6 +73,13 @@ node serve.mjs
 | 跨日归档错位 | 检查 `archive.mjs`、`site/history/index.json` 和对应目录内的日期。北京时间 00:00 至 01:59 补跑的日榜可属于前一天，简报按生成日归档。用完整 Git 历史核验原件，`retro` 只补指定日期日榜 |
 | 工作流停滞或部署后仍是旧数据 | 分开查看抓取、校验、提交、上传和部署各步骤。推送冲突可能采用远端快照。核对分支、Pages 来源、权限和线上时间，再判断是否需要手动执行一次正常更新。勿反复触发付费调用 |
 
+## v39 新增检查
+
+- 题库和答卷说明见 [LEARN.md](LEARN.md)。排查进度先读旧键和浏览器写入提示，提醒备份。不要索取用户私有答卷，也不要清空网站存储。
+- 主站和[官方补充](PAY.md)分开记状态。在装好 `pay/requirements.txt` 的环境中运行 `python -B -m unittest discover -s pay -p "test_*.py"`。只提交审核后的增量，不拿本地网络结果覆盖生产记录。
+- 简报漏译检查 `brief-language.mjs`、`brief-pipeline.mjs` 和 `meta.translation`，原文证据不得被译文替代。新番外站无分时看 `anime.json` 的 `ratings` 和各源日期，避免把未知人数和未开播作品计入排名。
+- 换资源版本还要检查 CSS 中的底图链接和 `sw.js`。用新环境先在线打开首页，等待离线缓存就绪，关闭页面后断网，直接开 `#globe` 核验。
+
 ## 发布、回退和备份
 
 - 做小范围修改并补回归测试。再跑 `node check.mjs`，预览后核对 `git diff --check` 和 `git diff --stat origin/main`。提交前重新获取 main，按文件检查差异，尤其留意自动更新的 `site/data/` 和 `site/history/`。改数据结构时同步核对所有消费者及旧数据兼容性。

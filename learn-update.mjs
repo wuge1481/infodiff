@@ -85,6 +85,9 @@ export async function updateLearn({
 
   data.concepts.push(...addedC);
   data.quiz.push(...addedQ);
+  if(Array.isArray(data.rotation)){
+    data.rotation.push({since:today,concepts:addedC.map(item=>item.id),quiz:addedQ.map(item=>item.id)});
+  }
   data.updatedAt = today;
   writeFileSync(file + ".tmp", JSON.stringify(data, null, 2));
   renameSync(file + ".tmp", file);

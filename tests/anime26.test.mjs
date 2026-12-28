@@ -61,6 +61,7 @@ test('独立运行抓取脚本，跨年切季度，日期不补齐，空响应�
   const cwd = mkdtempSync(join(tmpdir(), 'infodiff-anime-'));
   t.after(() => rmSync(cwd, { recursive:true, force:true }));
   copyFileSync(new URL('../anime.mjs', import.meta.url), join(cwd, 'anime.mjs'));
+  copyFileSync(new URL('../anime-ratings.mjs', import.meta.url), join(cwd, 'anime-ratings.mjs'));
   mkdirSync(join(cwd, 'site/data'), { recursive:true });
   const file = join(cwd,'site/data/anime.json');
   writeFileSync(file, JSON.stringify(data));

@@ -1,8 +1,8 @@
-import {archive,wuhan2022} from './pay-series.js?v=38';
-import {wages,national} from './work-data.js?v=38';
-import {editionSource} from './pay-catalog.js?v=38';
-import {surveys,legacySurveys,nationalURL,percentile,roleSearch,catalog,useReports,columnLabels} from './work-core.js?v=38';
-import {matches} from './ui.js?v=38';
+import {archive,wuhan2022} from './pay-series.js?v=39';
+import {wages,national} from './work-data.js?v=39';
+import {editionSource} from './pay-catalog.js?v=39';
+import {surveys,legacySurveys,nationalURL,percentile,roleSearch,catalog,useReports,columnLabels} from './work-core.js?v=39';
+import {matches} from './ui.js?v=39';
 
 // 键为工资年度。链接为发布页或原表，末列是有独立地址的附件。
 const material={
@@ -121,9 +121,10 @@ function sourceAt(key,point) {
     return editionSource(regional.editions.get(year),point,regional.source);
   }
   const [label,web,file]=year===2025?legacySurveys[key].slice(1):material[key][year];
+  const copy=key==='cq'&&year===2024&&regional?.editions.get(year)?.url;
   const jump=url=>page?url.split('#')[0]+'#page='+page:url;
   return {title:label+(page?' · 第 '+page+' 页':'')+(seq?' · 序 '+seq:''),
-    url:file?web:jump(web),attachment:file?jump(file):''};
+    url:file?web:jump(web),attachment:file?jump(file):'',...(copy&&copy!==web?{reprint:copy}:{})};
 }
 
 function payState(hash='') {

@@ -1,7 +1,7 @@
-import {esc,external,icon} from './ui.js?v=38';
-import {saveFile} from './reader-store.js?v=38';
-import {amount,units,columnLabels,highLow,catalog,wages} from './work-core.js?v=38';
-import {seriesNames,dataset,payView,payState,payLink,olderWuhan,csv} from './pay-history.js?v=38';
+import {esc,external,icon} from './ui.js?v=39';
+import {saveFile} from './reader-store.js?v=39';
+import {amount,units,columnLabels,highLow,catalog,wages} from './work-core.js?v=39';
+import {seriesNames,dataset,payView,payState,payLink,olderWuhan,csv} from './pay-history.js?v=39';
 
 const d=(x,n=1)=>Number.isFinite(x)?(x>0?'+':'')+x.toFixed(n)+'%':'—';
 const select=(name,label,items,value)=>`<label class="w-select"><span>${label}</span>
@@ -10,7 +10,8 @@ const select=(name,label,items,value)=>`<label class="w-select"><span>${label}</
 const button=(key,label,attr='')=>`<button type="button" data-w-act="pay" data-w-key="${esc(key)}" ${attr}>${label}</button>`;
 const controls={p50:'P50 中位',p10:'P10 低位',p25:'P25 下四分位',p75:'P75 上四分位',p90:'P90 高位'};
 const choicesFor=key=>highLow(key)?{...controls,p10:'原表低位数',p90:'原表高位数'}:controls;
-const sourceLink=s=>s?external(s.url,esc(s.title)+' ↗')+(s.attachment?'　'+external(s.attachment,'原表附件 ↗'):''):'';
+const sourceLink=s=>s?external(s.url,esc(s.title)+' ↗')+(s.attachment?'　'+external(s.attachment,'原表附件 ↗'):'')+
+  (s.reprint?'　'+external(s.reprint,'官方转载 ↗'):''):'';
 const historyN=n=>n>1?n+' 年记录':'单年';
 function options(v,q) {
   const {cfg,mix,matched,list}=v;

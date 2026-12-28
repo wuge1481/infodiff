@@ -1,4 +1,4 @@
-import {esc, icon, matches, prefs} from './ui.js?v=38';
+import {esc, icon, matches, prefs} from './ui.js?v=39';
 
 // 与路由共用栏目名，子栏目也能从这里直达。帮助词只参与本机检索。
 const aliases={
@@ -6,8 +6,8 @@ const aliases={
   daily:'每日榜单 总榜', weekly:'每周', monthly:'每月', threads:'事件追踪',
   globe:'地图 国家', annals:'历史上的今天', changes:'最近变化', timeline:'时间线',
   airank:'AI 模型榜单 排行',trends:'AI 版本对比 走势 排名 历史 能力 价格 变化 趋势 历年原榜 半年 全年 Arena SWE-bench',benchmarks:'各平台评测 原榜',papers:'期刊 论文 DOI 自然 学科', models:'AI 对比 价格', perks:'优惠 免费 额度 学生 API',
-  careers:'薪酬 工资 职业榜 就业 晋升 稳定 福利 公务员 职位',income:'赚钱榜 收入 在校生 兼职 副业 实习 勤工 私人计划',
-  learn:'学习 知识 问答 小测 课程', anime:'动画 动漫 番剧 番组 放送 追番',
+  careers:'薪酬 工资 职业榜 工时 时薪 性价比 通勤 工作时间 就业 晋升 稳定 福利 公务员 职位',income:'赚钱榜 收入 在校生 兼职 副业 实习 勤工 私人计划',
+  learn:'学习 知识 问答 小测 题库 复习 每日一题 错题 课程', anime:'动画 动漫 番剧 番组 放送 追番 口碑榜 评分 Bangumi AniList MyAnimeList',
   github:'开源 发现', steam:'Steam 游戏 特惠', weather:'城市 气温',
   desk:'我的', library:'收藏 笔记 阅读', follow:'关键词', subscriptions:'RSS 订阅',
   status:'数据 来源 健康', community:'开源 反馈',

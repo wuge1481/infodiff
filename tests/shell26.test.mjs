@@ -41,7 +41,7 @@ test('入口、目录、学习、新番、福利资源全部进入同版离线�
     assert.ok(asset.endsWith('?v='+version),asset);
     assert.ok(existsSync(new URL('../site/'+asset.split('?')[0],import.meta.url)),asset);
   }
-  for (const file of ['index.html',...[...assets].filter(f=>f.includes('.js?')).map(f=>f.split('?')[0])]) {
+  for (const file of ['index.html',...[...assets].filter(f=>f.includes('.js?')||f.includes('.css?')).map(f=>f.split('?')[0])]) {
     for (const match of read(file).matchAll(/['"]\.\/([\w.-]+\?v=\d+)['"]/g)) assert.ok(assets.has(match[1]),match[1]);
   }
   for (const prefix of ['anime','perks','directory','learn']) {

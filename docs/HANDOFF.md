@@ -2,6 +2,16 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-28 · v39 题库复习、简报翻译、工时与新番口碑
+
+分支 `codex/v39-hours-sources` 基于 [4bcdc39](https://github.com/wuge1481/infodiff/commit/4bcdc39892cea7377e33c808fba64ac26b0654e0)。[协调记录](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8142544379)、[简报补充](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8142565703)和[题库补充](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8142943829)见 #4。线上提交与执行结果以后续留言为准。
+
+- [学习进度](LEARN.md)改为读取旧键、按题号留本机答题记录。`site/study-log.js` 负责校验和备份合并，`site/study-bank.js` 负责全部题库、单题复习与日期回看。公开 `learn.json` 增加 `rotation` 和 `questionSince`，`learn-update.mjs` 只追加新批次，保留旧 ID 及顺序。回退前导出进度，不清站点存储。
+- `citations.mjs` 原先漏传中文标题，谨慎模式会用原题覆盖中文。`brief-language.mjs` 独立处理展示标题，复用简报时也检查漏译。`meta.translation` 新增简报缺译计数。只订正核过新闻原文与译文的当期和 12 月 27 日标题，证据与风险标签保持原样。
+- [薪酬周检](PAY.md)在原工作流内扩至 67 个主渠道。`pay/backups.py` 区分同口径转载和检索线索，`pay/xining.py` 核验旧式 XLS。`routeVersion` 触发对应来源首轮检查。新表与主渠道状态分开，禁止用本地可读性覆盖部署机记录。[工时榜](WORK.md)只比较同年有资料的行业，岗位另做场景试算。更新工时请先核表号、排序、分母和调查年。
+- `anime-ratings.mjs` 在既有新番抓取内补齐 Bangumi、MyAnimeList 评分与人数。`site/anime-scores.js` 读取 `anime.json` 可选 `ratings` 和 AniList 分布人数。已播、唯一匹配、足够人数的新值才参与多站排名。见[来源说明](../SOURCES.md)。
+- 底图 CSS 请求和预缓存统一版本。已跑 `node check.mjs` 与 `pay` 的 Python 测试，Edge、Firefox 和 WebKit 复核核心交互，Edge 验冷启动离线地图。发布后需再核实 GitHub 真实可达性、评分覆盖和旧缓存升级。回退功能时保留已验证的新增档案和题号，入口、资源与 SW 同步升版本。勿回推旧抓取快照。
+
 ## 2026-12-27 · v38 北京、吉林、上海分组参考
 
 沿用 `codex/v37-regional-pay`，基于 [甘肃补录后的线上数据](https://github.com/wuge1481/infodiff/commit/fbf73c9cd1ed88371f750af4efa169cdae2854d9)。[协调记录](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8120661090)及后续 #4 留言记录本轮发布和复核结果。

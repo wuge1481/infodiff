@@ -2,6 +2,21 @@
 
 从[职业榜](https://wuge1481.github.io/infodiff/#careers)查看公开调查，也可以按[稳定与晋升](https://wuge1481.github.io/infodiff/#careers/paths)、[福利投入](https://wuge1481.github.io/infodiff/#careers/benefits)、[全国行业](https://wuge1481.github.io/infodiff/#careers/national)或[公共岗位](https://wuge1481.github.io/infodiff/#careers/service)查看。公开页面不使用读者身份、年龄、地理定位或私人计划。链接可指定公开的调查表和记录。
 
+## 工时性价比
+
+[行业榜](https://wuge1481.github.io/infodiff/#careers/hours)用同年城镇单位税前年平均工资除以全国城镇就业人员行业周均工时和 52 周。可按折合时薪、年薪、周工时或长工时比例排序。全国合计仅作参照，私营缺项不填零。每小时回报取到分后并列。私营和非私营共享行业工时，两项调查覆盖不同人群。调查周和原表的「48 小时以上」档无法判断某单位的日常排班、法定加班或时薪。
+
+工资取[国家统计局](https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html)及已核对的统计年鉴。工时取《中国劳动统计年鉴》城镇就业人员表，经中国劳动数据台查阅。列序为周均与长工时占比。
+
+| 调查年 | 行业 | 职业大类 |
+| --- | --- | --- |
+| 2024 | [2-28](https://dashboard.laodongqushi.com/yearbook/2025/2-28/) · [2-31](https://dashboard.laodongqushi.com/yearbook/2025/2-31/) | [2-25](https://dashboard.laodongqushi.com/yearbook/2025/2-25/) · [2-32](https://dashboard.laodongqushi.com/yearbook/2025/2-32/) |
+| 2023 | [1-60](https://dashboard.laodongqushi.com/yearbook/2024/1-60/) · [1-63](https://dashboard.laodongqushi.com/yearbook/2024/1-63/) | [1-57](https://dashboard.laodongqushi.com/yearbook/2024/1-57/) · [1-64](https://dashboard.laodongqushi.com/yearbook/2024/1-64/) |
+
+[岗位试算](https://wuge1481.github.io/infodiff/#careers/hours/jobs)用各调查表最新一期年薪中位数。仅广东原始职业代码支持按首位对应全国六大类工时。工资年和工时年分别标明。其他表统一假设每周 40、45、48、55 或 60 小时。缺少实际排班时，同一假设下的排序与年薪一致。
+
+把任意两行放进 [A/B 对比](https://wuge1481.github.io/infodiff/#careers/hours/compare)，或手填两份工作。每小时回报等于税前年薪 ÷〔（周工时 ＋ 每周到岗天数 × 每日往返分钟 ÷ 60）× 出勤周数〕。可换算 B 需要多少年薪才能达到 A 的每小时回报。请自行计入加班和休假，福利、税款和交通费用另算。输入仅在当前页面使用，离开后不保留。
+
 ## 查地区与行业
 
 [地区与来源](https://wuge1481.github.io/infodiff/#careers/regions)收录各地职业调查和更新状态。可按城市、职业或发布机构查找，点表名看最新一期，点年份格看历年。不同地区和调查年度分开排名。[省份行业榜](https://wuge1481.github.io/infodiff/#careers/atlas)覆盖内地 31 个省区市的城镇单位分行业年平均工资，首批为 2016 至 2025 年。选同一行业查省份，或选同一地区查行业，均可切换私营和非私营单位。

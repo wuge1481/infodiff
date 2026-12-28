@@ -1,5 +1,5 @@
-import { icon, esc, external, safeUrl, chip, matches, dayLabel, stamp } from './ui.js?v=38';
-import { panorama } from './landscape.js?v=38';
+import { icon, esc, external, safeUrl, chip, matches, dayLabel, stamp } from './ui.js?v=39';
+import { panorama } from './landscape.js?v=39';
 
 // 清除模型生成的内部编号，保留可核对的来源与全文链接。
 const clean = text => String(text ?? '').replace(/[（(]\s*[HN]\d+(?:[\s、,，]+[HN]\d+)*\s*[）)]/g,'');
@@ -28,6 +28,8 @@ function copyText(data, state) {
   return [`【每日信息差 · ${date}】`, dateWarning(data,state), summary, ...items.map((it,i) =>
     [`${i+1}. ${it.topic || it.title}`, clean(it.overview || it.development), it.why && '为什么重要　'+clean(it.why),
       it.implication && '可能影响　'+clean(it.implication), it.next && '后续关注　'+clean(it.next),
+      it.topicTranslation==='source' && '标题据首条来源翻译，原题见来源。',
+      it.topicTranslation==='pending' && '标题待译，暂列原文。',
       it.insufficient && '材料有限，请核对原文。',
       ...references(it).map(s=>`[${s.type} · ${s.source}] ${s.title} ${s.url}`)
     ].filter(Boolean).join('\n')
@@ -133,6 +135,7 @@ function story(it, index, state) {
   const more = info.length || it.events?.length;
   const body = `<div class="tags">
       <span class="topic-tag" data-topic="${esc(category(it).split('/')[0])}">${esc(category(it))}</span>
+      ${it.topicTranslation==='source'?'<small title="可在来源中核对原题">原题译文</small>':it.topicTranslation==='pending'?'<small class="warn">标题待译</small>':''}
       ${it.importance!=null ? `<small>重要性 ${esc(it.importance)}</small>`:''}
       ${(it.tags||[]).map(tag=>`<small># ${esc(tag)}</small>`).join('')}
     </div>

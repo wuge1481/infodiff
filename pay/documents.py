@@ -12,6 +12,9 @@ def parse_document(data, sections, body='', seed=None):
     proof = hashlib.sha256(data).hexdigest()
     if seed and proof != seed['proof']:
         raise Review('changed')
+    if sections and all(s.get('template')=='xining-pay' for s in sections):
+        from xining import extract
+        return extract(data,sections,body)
     if any(s.get('template')=='tj-pay' for s in sections) and not data.startswith(b'%PDF'):
         from tianjin import extract
         return extract(data,sections,body)

@@ -1,4 +1,4 @@
-import {routes,skills,types} from './income-data.js?v=38';
+import {routes,skills,types} from './income-data.js?v=39';
 
 // Private plans and AI connection settings never share a salt, key, format or storage slot.
 export const slot='infodiff-career-v1';
