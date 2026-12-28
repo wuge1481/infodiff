@@ -1,6 +1,6 @@
-import {accessProof,cloudLimit,sealProfile,unsealProfile} from './account-crypto.js?v=44';
-import {cleanProfile,mergeProfiles,sameProfile} from './account-data.js?v=44';
-import {endpoint} from './account-config.js?v=44';
+import {accessProof,cloudLimit,sealProfile,unsealProfile} from './account-crypto.js?v=45';
+import {cleanProfile,mergeProfiles,sameProfile} from './account-data.js?v=45';
+import {endpoint} from './account-config.js?v=45';
 
 function issue(code){
   return Object.assign(Error(({
@@ -9,6 +9,21 @@ function issue(code){
     413:'账号超出云端单份容量，请导出备份并整理。',429:'请求较频繁，请稍后同步。',
     507:'云端存储已满，改动仍在本机。'
   })[code]||'暂时无法连接账号服务，请稍后重试。'),{status:code});
+}
+// Only retry transient transport errors. An account rejection, limit or
+// incompatible revision needs a deliberate response, never a replayed write.
+export function temporaryFailure(error){
+  return [408,500,502,503,504,520,521,522,523,524].includes(error?.status);
+}
+export async function loginRead(lock,revision,call=api,onRetry){
+  try{return await call(lock,'read',revision)}
+  catch(error){
+    if(!temporaryFailure(error)||globalThis.navigator?.onLine===false)throw error;
+    onRetry?.();
+    await new Promise(resolve=>setTimeout(resolve,800));
+    if(globalThis.navigator?.onLine===false)throw error;
+    return call(lock,'read',revision);
+  }
 }
 export async function api(lock,action,revision,values,replace,origin=endpoint,send=fetch){
   if(!origin)throw Error('此站尚未配置云端同步，仍可以使用加密账号文件。');
@@ -27,7 +42,8 @@ export async function api(lock,action,revision,values,replace,origin=endpoint,se
   }catch{throw issue(503)}
   if(!response.ok)throw issue(response.status);
   if(!response.headers.get('Content-Type')?.includes('application/json'))throw issue(503);
-  const data=await response.json();
+  let data;
+  try{data=await response.json()}catch{throw issue(503)}
   if(!Number.isSafeInteger(data?.revision)||data.revision<0)throw issue(503);
   if(action!=='read'){
     if(data.revision!==(action==='delete'?0:revision+1))throw issue(503);
@@ -61,6 +77,14 @@ export async function connectProfile(lock,record,call=api){
   }
 }
 
+// The request used an earlier encrypted snapshot. A local edit made while it
+// was travelling must be compared to that snapshot, not the older cloud base.
+export function acceptReceipt(sent,latest,receipt){
+  if(latest.serial===sent.serial)return receipt;
+  if(latest.service!==sent.service||latest.rev!==sent.rev||!sameProfile(latest.base,sent.base))return null;
+  return {...receipt,serial:latest.serial,values:mergeProfiles(sent.values,latest.values,receipt.values)};
+}
+
 // A write based on an outdated revision cannot replace a more recent cloud copy.
 // Re-read on a version conflict, merging both sets of changes from their common base.
 export async function reconcile(lock,record,call=api){
@@ -74,7 +98,15 @@ export async function reconcile(lock,record,call=api){
       try{
         const result=await call(lock,'write',revision,next);
         revision=result.revision;
-      }catch(error){if(error.status===409)continue;throw error}
+      }catch(error){
+        if(error.status===409)continue;
+        if(!temporaryFailure(error))throw error;
+        // A missing response need not mean a lost write. Never replay the write
+        // here. Verify its revision and contents with the authenticated reader.
+        const seen=await call(lock,'read',revision);
+        if(seen.revision!==revision+1||!seen.values||!sameProfile(seen.values,next))throw error;
+        revision=seen.revision;
+      }
     }
     return {...record,base:next,values:next,rev:revision,checked:Date.now()};
   }

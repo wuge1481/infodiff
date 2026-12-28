@@ -1,23 +1,23 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v44';
+const CACHE = 'infodiff-reader-v45';
 const scope = self.registration.scope;
-const shell = ['./account.html?v=44','./account.css?v=44','./account-view.js?v=44','./account-api.js?v=44','./account-bridge.js?v=44','./account-config.js?v=44',
-  './account-file.js?v=44','./account-crypto.js?v=44','./account-data.js?v=44','./account-device.js?v=44','./account-scope.js?v=44','./account-session.js?v=44',
-  './plan.html?v=44','./plan.css?v=44','./plan.js?v=44','./plan-guide.js?v=44','./plan-store.js?v=44',
-  './study-today.js?v=44','./study-schedule.js?v=44','./study-log.js?v=44','./study-bank.js?v=44','./anime-scores.js?v=44','./hour-data.js?v=44','./work-hours.js?v=44','./work-hours.css?v=44',
-  './pay-atlas.js?v=44','./pay-atlas.css?v=44','./pay-catalog.js?v=44','./pay-reference.js?v=44','./pay-regions.js?v=44','./pay-regions.css?v=44','./comparable.js?v=44','./compare-board.js?v=44',
-  './pay-history.js?v=44','./pay-series.js?v=44','./work-history.js?v=44','./consensus-v2.js?v=44',
-  './work-core.js?v=44','./work-data.js?v=44','./income-data.js?v=44','./work-paths.js?v=44','./work-board.js?v=44','./work.css?v=44',
-  './updates.js?v=44','./series-updates.js?v=44','./history-panel.css?v=44','./history-panel.js?v=44','./history-archive.js?v=44',
-  './track-record.js?v=44','./trend-data.js?v=44','./trend-chart.js?v=44','./model-trends.js?v=44','./model-trends.css?v=44',
-  './index-board.css?v=44','./index-board.js?v=44','./consensus.js?v=44','./paper-library.js?v=44',
-  './reader.css?v=44','./reader.js?v=44','./reader-store.js?v=44','./signals.js?v=44','./land.svg?v=44','./community.js?v=44',
-  './model-lab.css?v=44','./model-lab.js?v=44','./model-metrics.js?v=44','./model-cards.js?v=44','./scenes.js?v=44',
-  './', './index.html', './styles.css?v=44', './app.js?v=44', './learn.js?v=44', './learn.css?v=44',
-  './anime.css?v=44', './perks.css?v=44', './directory.css?v=44', './directory.js?v=44',
-  './manifest.webmanifest?v=44', './icons/icon-192.png?v=44', './icons/icon-512.png?v=44',
-  './studio.css?v=44', './daylight.js?v=44', './appearance.js?v=44', './artwork.js?v=44', './cosmos.js?v=44',
-  './atlas.css?v=44', './atlas.js?v=44', './catalog.js?v=44', './ui.js?v=44', './brief.js?v=44', './data.js?v=44', './discover.js?v=44', './feeds.js?v=44', './nature.js?v=44', './assistant.js?v=44', './vault.js?v=44', './landscape.js?v=44', './steam.js?v=44', './perks.js?v=44', './anime.js?v=44'];
+const shell = ['./account.html?v=45','./account.css?v=45','./account-view.js?v=45','./account-api.js?v=45','./account-bridge.js?v=45','./account-config.js?v=45',
+  './account-file.js?v=45','./account-crypto.js?v=45','./account-data.js?v=45','./account-device.js?v=45','./account-scope.js?v=45','./account-session.js?v=45',
+  './plan.html?v=45','./plan.css?v=45','./plan.js?v=45','./plan-guide.js?v=45','./plan-store.js?v=45',
+  './study-today.js?v=45','./study-schedule.js?v=45','./study-log.js?v=45','./study-bank.js?v=45','./anime-scores.js?v=45','./hour-data.js?v=45','./work-hours.js?v=45','./work-hours.css?v=45',
+  './pay-atlas.js?v=45','./pay-atlas.css?v=45','./pay-catalog.js?v=45','./pay-reference.js?v=45','./pay-regions.js?v=45','./pay-regions.css?v=45','./comparable.js?v=45','./compare-board.js?v=45',
+  './pay-history.js?v=45','./pay-series.js?v=45','./work-history.js?v=45','./consensus-v2.js?v=45',
+  './work-core.js?v=45','./work-data.js?v=45','./income-data.js?v=45','./work-paths.js?v=45','./work-board.js?v=45','./work.css?v=45',
+  './updates.js?v=45','./series-updates.js?v=45','./history-panel.css?v=45','./history-panel.js?v=45','./history-archive.js?v=45',
+  './track-record.js?v=45','./trend-data.js?v=45','./trend-chart.js?v=45','./model-trends.js?v=45','./model-trends.css?v=45',
+  './index-board.css?v=45','./index-board.js?v=45','./consensus.js?v=45','./paper-library.js?v=45',
+  './reader.css?v=45','./reader.js?v=45','./reader-store.js?v=45','./signals.js?v=45','./land.svg?v=45','./community.js?v=45',
+  './model-lab.css?v=45','./model-lab.js?v=45','./model-metrics.js?v=45','./model-cards.js?v=45','./scenes.js?v=45',
+  './', './index.html', './styles.css?v=45', './app.js?v=45', './learn.js?v=45', './learn.css?v=45',
+  './anime.css?v=45', './perks.css?v=45', './directory.css?v=45', './directory.js?v=45',
+  './manifest.webmanifest?v=45', './icons/icon-192.png?v=45', './icons/icon-512.png?v=45',
+  './studio.css?v=45', './daylight.js?v=45', './appearance.js?v=45', './artwork.js?v=45', './cosmos.js?v=45',
+  './atlas.css?v=45', './atlas.js?v=45', './catalog.js?v=45', './ui.js?v=45', './brief.js?v=45', './data.js?v=45', './discover.js?v=45', './feeds.js?v=45', './nature.js?v=45', './assistant.js?v=45', './vault.js?v=45', './landscape.js?v=45', './steam.js?v=45', './perks.js?v=45', './anime.js?v=45'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。
@@ -155,7 +155,10 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET'||!request.url.startsWith(scope))return;
   const relative=request.url.slice(scope.length).split('#',1)[0];
   const [path,query='']=relative.split('?');
-  const auxiliary=request.mode==='navigate'&&(path==='plan.html'?planEntry:path==='account.html'?accountEntry:null);
+  // GitHub Pages also serves the account page without the .html suffix.
+  // Reuse the verified shell for both bookmarks, never for the account API.
+  const accountPage=path==='account.html'||path==='account';
+  const auxiliary=request.mode==='navigate'&&(path==='plan.html'?planEntry:accountPage?accountEntry:null);
   const home=request.mode==='navigate'&&(!path||path==='index.html');
   // Freshness probes always reach the network. Only bounded version keys update the offline copy.
   const data=dataFile(path)&&(!query||/^rev=[0-9a-f]{24}$/.test(query));

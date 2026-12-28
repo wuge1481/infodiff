@@ -1,10 +1,10 @@
-import {bindProfile,fields} from './account-scope.js?v=44';
-import {accountNumber,accessProof,freshId,unlockProfile} from './account-crypto.js?v=44';
-import {currentDevice,deviceState,deviceValid,makeDeviceKey,savedRecord,previousCopies,writeRecord,signOutDevice,removeRecord,useTicket,pulseKey} from './account-device.js?v=44';
-import {checkFile,backup,openFile,reconcileFile} from './account-file.js?v=44';
-import {api,reconcile,connectProfile} from './account-api.js?v=44';
-import {cleanProfile,mergeProfiles,sameProfile,guestSnapshot,counts} from './account-data.js?v=44';
-import {endpoint} from './account-config.js?v=44';
+import {bindProfile,fields} from './account-scope.js?v=45';
+import {accountNumber,accessProof,freshId,unlockProfile} from './account-crypto.js?v=45';
+import {currentDevice,deviceState,deviceValid,makeDeviceKey,savedRecord,previousCopies,writeRecord,signOutDevice,removeRecord,useTicket,pulseKey} from './account-device.js?v=45';
+import {checkFile,backup,openFile,reconcileFile} from './account-file.js?v=45';
+import {api,reconcile,connectProfile,loginRead,temporaryFailure,acceptReceipt} from './account-api.js?v=45';
+import {cleanProfile,mergeProfiles,sameProfile,guestSnapshot,counts} from './account-data.js?v=45';
+import {endpoint} from './account-config.js?v=45';
 
 const empty=()=>({serial:'',rev:0,checked:0,base:{},values:{},service:''});
 const conflict=()=>Error('另一个页面刚更新了账号，请重试。');
@@ -12,7 +12,7 @@ const locally=()=>Error('此浏览器还没有这个账号。请登录云端或�
 function bound(record){
   if(!endpoint||record.service!==endpoint)throw Error('云端服务地址尚未启用或已变更。保留本机副本，未向其他地址发送。');
 }
-export async function prepare({number,password,source,pack}){
+export async function prepare({number,password,source,pack,onRetry}){
   if(!['create','file','device','cloud'].includes(source))throw Error('请选择登录方式。');
   if(!globalThis.indexedDB||!globalThis.crypto?.subtle)throw Error('浏览器未提供本机加密存储，可返回使用游客模式。');
   const key=await makeDeviceKey();
@@ -34,7 +34,7 @@ export async function prepare({number,password,source,pack}){
   if(source==='cloud'){
     if(record.service)bound(record);
     if(record.shared)record={...record,shared:null,base:{},checked:0};
-    const remote=await api(lock,'read',record.rev);
+    const remote=await loginRead(lock,record.rev,api,onRetry);
     if(remote.values){
       record={...record,values:mergeProfiles(record.base,record.values,remote.values),base:remote.values};
     }
@@ -72,6 +72,7 @@ async function createSession(){
   const online=()=>!!(record.service&&!paused||linked);
   let values={...record.values},chain=Promise.resolve(),timer,checking=null,stopped=false;
   let queued=false,changed=0,persisted=0,warning='',cloudError='',busy=false;
+  let inFlight=null,retryTimer,retries=0;
   const status=()=>({id:lock.id,local:changed===persisted,pending:!sameProfile(record.base,values),
     service:record.service,file:!!linked,paused,rev:record.rev,checked:record.checked,trust:device.trust,
     counts:counts(values),plan:!!values['plan-copy'],busy,warning,cloudError});
@@ -117,19 +118,28 @@ async function createSession(){
   }
   function debounceSync(){
     clearTimeout(timer);
-    if(online()&&!stopped)timer=setTimeout(()=>sync().catch(()=>{}),2200);
+    if(online()&&!stopped)timer=setTimeout(()=>{
+      // A completed local save can wait for the online event. File sync
+      // still works offline, and a manual check remains available.
+      if(!stopped&&(linked||record.service&&!paused&&navigator.onLine!==false))sync().catch(()=>{});
+    },2200);
   }
   function dirty(){
     changed++;
     if(!queued){
       queued=true;
       queueMicrotask(()=>{
-        queued=false;
-        serial(commit).then(debounceSync).catch(()=>{});
+        queued=false;signal();
+        // During a slow request the main queue owns the network snapshot.
+        // A separate chain may persist edits locally until that request returns.
+        if(inFlight){
+          inFlight.tail=inFlight.tail.then(commit).catch(()=>{});
+        }else serial(commit).then(debounceSync).catch(()=>{});
       });
     }
   }
   const adapter={
+    status,
     get:k=>values[k]??null,
     set(k,value){
       if(stopped)return false;
@@ -138,26 +148,52 @@ async function createSession(){
     }
   };
   bindProfile(adapter);
+  async function syncCloud(){
+    const sent=record;
+    const writes={tail:Promise.resolve()};
+    inFlight=writes;
+    let result;
+    try{result=await reconcile(lock,sent)}
+    finally{
+      // Stop accepting concurrent commits before applying the reply.
+      inFlight=null;
+      await writes.tail;
+    }
+    // Another tab may have paused sync or advanced the common base.
+    const update=acceptReceipt(sent,record,result);
+    if(paused||!update)throw conflict();
+    return update;
+  }
+  function retryLater(error){
+    if(!record.service||paused||stopped||!temporaryFailure(error)||navigator.onLine===false||document.hidden)return;
+    const delay=[3000,12000][retries];
+    if(!delay)return;
+    retries++;
+    cloudError='暂时无法确认云端版本，'+delay/1000+' 秒后自动重试。';
+    retryTimer=setTimeout(()=>{
+      if(!document.hidden&&!stopped&&!paused&&navigator.onLine!==false)sync().catch(()=>{});
+    },delay);
+  }
   async function syncNow(){
-    clearTimeout(timer);
+    clearTimeout(timer);clearTimeout(retryTimer);
     await commit();
     if(!online())return;
     busy=true;signal();
     try{
       if(record.service)bound(record);
-      const seq=changed,snap=record.values;
       const update=linked?await reconcileFile(lock,record,linked,false,()=>deviceValid(device.epoch)):
-        await reconcile(lock,record);
-      cloudError='';
+        await syncCloud();
+      const seq=persisted,snap=record.values;
+      cloudError='';retries=0;
       if(update.rev===record.rev&&update.shared?.stamp===record.shared?.stamp&&sameProfile(update.values,record.values)&&sameProfile(update.base,record.base)){
         record.checked=update.checked;
-        return;
+      }else{
+        const next=await writeRecord(lock,update,device.epoch);
+        if(!next)throw conflict();
+        apply({...update,serial:next},snap,seq);announce();
       }
-      const next=await writeRecord(lock,update,device.epoch);
-      if(!next)throw conflict();
-      apply({...update,serial:next},snap,seq);announce();
-      if(seq!==changed)debounceSync();
-    }catch(error){cloudError=error.message;throw error}
+      if(seq!==changed||!sameProfile(record.base,values))debounceSync();
+    }catch(error){cloudError=error.message;retryLater(error);throw error}
     finally{busy=false;signal()}
   }
   function sync(){
@@ -186,7 +222,7 @@ async function createSession(){
     if(await accessProof(check)!==await accessProof(lock))throw Error('当前口令不正确。');
   }
   function stop(){
-    stopped=true;clearTimeout(timer);clearInterval(poll);
+    stopped=true;clearTimeout(timer);clearTimeout(retryTimer);clearInterval(poll);
     // Keep guest storage unreachable while the browser is leaving this session.
     bindProfile({get:()=>null,set:()=>false});
   }
@@ -245,6 +281,7 @@ async function createSession(){
       await commit();
       if(!record.service)throw Error('未绑定账号服务。');
       if(!pause)bound(record);
+      clearTimeout(retryTimer);retries=0;
       await remember(record,undefined,pause);
       if(!pause)await syncNow();
     }),

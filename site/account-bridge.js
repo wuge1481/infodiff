@@ -1,12 +1,12 @@
-import {prefs} from './ui.js?v=44';
-import {groups} from './account-scope.js?v=44';
+import {prefs} from './ui.js?v=45';
+import {groups,syncLabel} from './account-scope.js?v=45';
 
 const ticket='infodiff-account-active';
 const hasTicket=()=>{try{return !!(localStorage.getItem(ticket)||sessionStorage.getItem(ticket))}catch{return false}};
 export async function loadAccount(){
   if(window.top!==window.self||!hasTicket())return null;
   try{
-    const {startSession}=await import('./account-session.js?v=44');
+    const {startSession}=await import('./account-session.js?v=45');
     return await startSession();
   }catch{return {unavailable:true}}
 }
@@ -32,7 +32,10 @@ export function bindAccountPage(account,{state,reader,notify,render}){
   function indicator(){
     const s=account.status();
     if(button)button.textContent='我的账号';
-    if(label)label.textContent='账号与同步 · '+(s.warning?'本机未保存':s.cloudError?'等待同步':s.busy?'正在同步':s.paused?'已暂停':s.file?'共用文件':s.service?'自动同步':'本机加密')+' ↗';
+    const note=syncLabel(s);
+    if(label)label.textContent='账号与同步 · '+note+' ↗';
+    const lesson=document.querySelector('.lesson-intro [data-sync-state]');
+    if(lesson)lesson.textContent=note;
     if(s.warning||s.cloudError)warn(s.warning||s.cloudError);
     else if(needRefresh)warn('账号偏好已更新，重新打开页面即可应用。',location.href,'应用设置');
     else warn('');

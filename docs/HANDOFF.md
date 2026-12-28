@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-28 · v45 弱网下的本机保存和同步状态
+
+延续 v44，基于 `38f01da` 和正式数据 `0dc9231`，分支 `codex/v45-account-reconnect`。本次只调整前端与回归，不重发云端服务。见[账号中心](https://wuge1481.github.io/infodiff/account.html#learn)和[账号说明](ACCOUNT.md)。
+
+- `site/account-session.js` 在等待服务时单独提交本机加密改动。收到回复后核对基线和版本，再合并请求期间的操作。临时网络故障会短暂重试。拒绝登录、限流和容量错误不会触发快速重试。
+- `site/account-api.js` 对不确定的上传结果做只读确认。通识课与阅读设置区分本机保存、等待上传和云端确认。用虚构资料复测慢响应、上传中撤销、断网重连及两个浏览器同时编辑。对应测试在 `tests/account43.test.mjs`。
+- 旧缓存首次安装新版资源时，账号页可能短时显示上个版本。保留网站数据，稍后从看板返回账号页即可。不要要求用户清空浏览器、复制管理凭证或重新创建账号。回退时保留账号服务与数据，按新缓存版本发布。
+
 ## 2026-12-28 · v44 手机与电脑的可选云端同步
 
 基于 v43 正式数据 `788c211`，分支 `codex/v44-cloud-sync`。见[本轮协调](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8150931676)、[使用和部署](ACCOUNT.md)与[隐私说明](../PRIVACY.md)。

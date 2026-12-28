@@ -14,6 +14,17 @@ export const selected=name=>fields.includes(name);
 let scope=null;
 export const signedIn=()=>!!scope;
 export function bindProfile(adapter){scope=adapter}
+export function syncLabel(state=scope?.status?.()){
+  if(!state)return '';
+  if(state.warning)return '本机未保存';
+  if(!state.local)return '保存中';
+  if(state.paused)return '已暂停';
+  if(!state.service&&!state.file)return '本机加密';
+  if(state.busy)return '同步中';
+  if(state.pending)return '已存本机';
+  if(state.cloudError||!state.checked)return '待核对';
+  return state.file?'文件已同步':'已同步';
+}
 export const hasAccountField=name=>!!scope&&selected(name);
 export const profileRead=name=>scope?.get(name)??null;
 export const profileWrite=(name,value)=>!!scope&&selected(name)&&scope.set(name,value);

@@ -1,12 +1,12 @@
-import {returnPath} from './account-scope.js?v=44';
-import {esc} from './ui.js?v=44';
-import {displayNumber,accountNumber} from './account-crypto.js?v=44';
-import {endpoint} from './account-config.js?v=44';
-import {counts,guestSnapshot,planCopy,label} from './account-data.js?v=44';
-import {localIds,signOutDevice,pulseKey} from './account-device.js?v=44';
-import {readFile,supported,chooseFile} from './account-file.js?v=44';
-import {prepare,activate,startSession} from './account-session.js?v=44';
-import {saveFile} from './reader-store.js?v=44';
+import {returnPath} from './account-scope.js?v=45';
+import {esc} from './ui.js?v=45';
+import {displayNumber,accountNumber} from './account-crypto.js?v=45';
+import {endpoint} from './account-config.js?v=45';
+import {counts,guestSnapshot,planCopy,label} from './account-data.js?v=45';
+import {localIds,signOutDevice,pulseKey} from './account-device.js?v=45';
+import {readFile,supported,chooseFile} from './account-file.js?v=45';
+import {prepare,activate,startSession} from './account-session.js?v=45';
+import {saveFile} from './reader-store.js?v=45';
 
 const $=s=>document.querySelector(s),surface=$('#surface'),status=$('#feedback');
 const localServer=endpoint&&endpoint===location.origin;
@@ -204,13 +204,13 @@ async function submitForm(id){
       const source=tab==='device'?$('#method')?.value||'device':tab;
       const number=tab==='device'?accountNumber($('#loginId').value):'';
       const pack=tab==='file'?await readFile($('#fromFile').files[0]):undefined;
-      try{staged=await prepare({number,password,source,pack})}
+      try{staged=await prepare({number,password,source,pack,onRetry:()=>feedback('连接暂时中断，正在重新获取账号记录…')})}
       catch(error){
         if(source==='cloud'&&ids.includes(number)&&[401,503].includes(error.status))
           throw Error(error.message+' 此浏览器有同号记录，可选择「仅解锁本机副本」。若从未启用同步，请解锁后再连接'+remote+'。');
         throw error;
       }
-      preview();
+      feedback();preview();
       const attempt=++run;
       setTimeout(()=>{
         if(attempt===run&&staged&&!working&&!leaving){

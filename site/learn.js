@@ -1,10 +1,10 @@
-import { esc, matches, external } from './ui.js?v=44';
+import { esc, matches, external } from './ui.js?v=45';
 import { currentWeek as weekNo, currentPaper, readList, readStages, writeLearning, recordQuiz, recordPractice,
-  learningBackup, parseBackup, mergeBackup, markViewed } from './study-log.js?v=44';
-import { todaysLesson, recommendationBar, lessonTasks } from './study-today.js?v=44';
-import {signedIn,returnPath} from './account-scope.js?v=44';
-import { studyDay } from './study-schedule.js?v=44';
-import { renderBank, tagline, backupTools } from './study-bank.js?v=44';
+  learningBackup, parseBackup, mergeBackup, markViewed } from './study-log.js?v=45';
+import { todaysLesson, recommendationBar, lessonTasks } from './study-today.js?v=45';
+import {signedIn,returnPath,syncLabel} from './account-scope.js?v=45';
+import { studyDay } from './study-schedule.js?v=45';
+import { renderBank, tagline, backupTools } from './study-bank.js?v=45';
 
 // 「计算机通识」板块：每日一词 / 知识地图 / 学习路径 / 每周小测 / 资源库 / 进度。
 // 概念覆盖 AI 专题与计算机基础（网络、安全、硬件、编程、算法）。
@@ -251,7 +251,7 @@ export function renderLearn(data, state, empty) {
 
   const head = `<h1 id="learn" tabindex="-1">${esc(data.title || '计算机通识')}</h1>
   <div class="lesson-intro"><p class="note">${esc((data.intro || '').replace('进度只存在这台设备的浏览器里。',''))}</p>
-    <a class="account-link" href="./account.html${returnPath(globalThis.location?.hash||'#learn')}">${signedIn()?'我的账号':'游客 · 登录或迁移进度'} ↗</a></div>${tagline()}
+    <a class="account-link" href="./account.html${returnPath(globalThis.location?.hash||'#learn')}">${signedIn()?'我的账号 · <span data-sync-state>'+syncLabel()+'</span>':'游客 · 登录或迁移进度'} ↗</a></div>${tagline()}
   <div class="learn-progress panel">
     ${jump('learned', `已学会 <b>${learned.size}/${concepts.length}</b>`)}
     ${jump('saved', `收藏 <b>${saved.size}</b>`)}

@@ -154,3 +154,34 @@ test("首页与目录缓存版本不一致时只安装匹配的版本，两者�
     }
   }
 });
+
+test("离线账号短链接和完整链接共用已验证页面，不缓存同步请求", async () => {
+  const sw = await readFile(new URL('../site/sw.js',import.meta.url),'utf8');
+  const scope = base + '/infodiff/';
+  let handler;
+  const self = {registration:{scope},addEventListener(name,fn){ if(name==='fetch')handler=fn; }};
+  const matches=[];
+  const caches={open:async()=>({
+    async match(request){
+      matches.push(request.href);
+      return new Response('account');
+    }
+  })};
+  runInNewContext(sw,{self,caches,URL,Request,fetch(){throw Error('offline')}});
+  function visit(path,method='GET',mode='navigate'){
+    let result;
+    handler({request:{url:scope+path,method,mode},respondWith(p){result=p;}});
+    return result;
+  }
+  for(const page of ['account','account.html','account?from=bookmark']){
+    const answer=await visit(page);
+    assert.equal(await answer.text(),'account');
+  }
+  assert.equal(matches.length,3);
+  assert.equal(new Set(matches).size,1);
+  assert.match(matches[0].slice(scope.length),/^account\.html\?v=\d+$/);
+  assert.equal(visit('account','GET','cors'),undefined);
+  assert.equal(visit('account/other'),undefined);
+  assert.equal(visit('v1/account','POST','cors'),undefined);
+  assert.equal(matches.length,3);
+});

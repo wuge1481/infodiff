@@ -156,9 +156,9 @@ test('首次连接回包丢失后可安全重试，核对原账号并合并，�
 });
 
 import {backup,readFile,openFile,reconcileFile} from '../site/account-file.js';
-import {bindProfile,fields} from '../site/account-scope.js?v=44';
-import {readList,readLearning,writeLearning,journal} from '../site/study-log.js?v=44';
-import {prefs} from '../site/ui.js?v=44';
+import {bindProfile,fields} from '../site/account-scope.js?v=45';
+import {readList,readLearning,writeLearning,journal} from '../site/study-log.js?v=45';
+import {prefs} from '../site/ui.js?v=45';
 import {readFileSync} from 'node:fs';
 import {newLock,pack} from '../site/plan-store.js';
 import {endpoint} from '../site/account-config.js';
@@ -350,4 +350,71 @@ test('正式 Pages 入口只转发指定网站的账号请求，预览和其他�
   assert.deepEqual((await call('read',0)).values,values);
   assert.equal((await call('delete',1)).revision,0);
   assert.equal(calls,4);
+});
+
+import {loginRead,temporaryFailure,acceptReceipt} from '../site/account-api.js';
+import {syncLabel} from '../site/account-scope.js?v=45';
+
+test('弱网登录只重试一次只读检查，认证失败、限流或超出容量不重试',async()=>{
+  const sentinel={},events=[];
+  const attempt=async(key,action,rev)=>{
+    assert.equal(key,sentinel);
+    events.push([action,rev]);
+    if(events.length===1)throw Object.assign(Error(),{status:503});
+    return {revision:rev};
+  };
+  assert.deepEqual(await loginRead(sentinel,5,attempt),{revision:5});
+  assert.deepEqual(events,[['read',5],['read',5]]);
+  for(const status of [400,401,403,409,413,429,507]){
+    let calls=0;
+    const fn=async()=>{calls++;throw Object.assign(Error(),{status})};
+    await assert.rejects(loginRead(sentinel,3,fn),{status});
+    assert.equal(calls,1);
+    assert.equal(temporaryFailure({status}),false);
+  }
+  for(const status of [408,500,502,503,504,522,524])assert.ok(temporaryFailure({status}));
+});
+
+test('只有本机已保存且云端已核对时才显示已同步',()=>{
+  const s={service:true,local:true,checked:100};
+  assert.equal(syncLabel(s),'已同步');
+  for(const [fields,label] of [
+    [{local:false},'保存中'],[{warning:'失败'},'本机未保存'],[{pending:true},'已存本机'],
+    [{pending:true,busy:true},'同步中'],[{cloudError:'离线'},'待核对'],[{checked:0},'待核对'],
+    [{paused:true},'已暂停'],[{service:false},'本机加密'],[{service:false,file:true},'文件已同步']
+  ])assert.equal(syncLabel({...s,...fields}),label);
+});
+
+test('写入回执丢失后只读核对，期间本机新增和撤销都保留，其他标签的新基线不覆盖',async t=>{
+  const db=await localDB();t.after(()=>db.close());
+  const {call}=mock(db),lock=await unlockProfile(freshId(),secret);
+  const base={'learn-learned':'["a"]'};
+  await call(lock,'create',0,base);
+  const sent={serial:'s1',service,rev:1,base,values:{'learn-learned':'["a","b"]'}};
+  const newer={...sent,serial:'s2',values:{'learn-learned':'["a","c"]'}};
+  const events=[];
+  const receipt=await reconcile(lock,sent,async(key,action,...args)=>{
+    events.push(action);
+    const result=await call(key,action,...args);
+    if(action==='write')throw Object.assign(Error('超时'),{status:503});
+    return result;
+  });
+  assert.deepEqual(events,['read','write','read']);
+  assert.equal(receipt.rev,2);
+  const next=acceptReceipt(sent,newer,receipt);
+  assert.deepEqual(next.values,newer.values);
+  assert.equal(next.serial,'s2');assert.deepEqual(next.base,sent.values);
+  assert.equal(acceptReceipt(sent,{...newer,rev:3},receipt),null);
+  assert.equal(acceptReceipt(sent,{...newer,service:''},receipt),null);
+  assert.equal(acceptReceipt(sent,{...newer,base:{}},receipt),null);
+  assert.equal((await reconcile(lock,next,call)).rev,3);
+  assert.deepEqual((await call(lock,'read',0)).values,newer.values);
+  const unchanged={...sent,rev:3,base:newer.values};
+  let writes=0;
+  await assert.rejects(reconcile(lock,unchanged,(key,action,...args)=>{
+    if(action!=='write')return call(key,action,...args);
+    writes++;throw Object.assign(Error('未送达'),{status:503});
+  }),{status:503});
+  assert.equal(writes,1);
+  assert.deepEqual((await call(lock,'read',0)).values,newer.values);
 });
