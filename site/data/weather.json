@@ -3,10 +3,10 @@
     {
       "name": "北京",
       "current": {
-        "temp": 0,
-        "apparent": -5,
-        "humidity": 33,
-        "wind": 8,
+        "temp": -1,
+        "apparent": -6,
+        "humidity": 34,
+        "wind": 9,
         "code": 0,
         "text": "晴",
         "icon": "☀️"
@@ -37,7 +37,7 @@
           "icon": "☁️",
           "tmax": 2,
           "tmin": -7,
-          "precipProb": 4
+          "precipProb": 0
         },
         {
           "date": "2026-12-31",
@@ -46,7 +46,7 @@
           "icon": "☁️",
           "tmax": 2,
           "tmin": -11,
-          "precipProb": 2
+          "precipProb": 4
         },
         {
           "date": "2027-01-01",
@@ -55,7 +55,7 @@
           "icon": "☀️",
           "tmax": -4,
           "tmin": -14,
-          "precipProb": 0
+          "precipProb": 2
         },
         {
           "date": "2027-01-02",
@@ -81,13 +81,13 @@
     {
       "name": "上海",
       "current": {
-        "temp": 6,
-        "apparent": 3,
-        "humidity": 59,
-        "wind": 5,
-        "code": 1,
-        "text": "大部晴",
-        "icon": "🌤️"
+        "temp": 4,
+        "apparent": 1,
+        "humidity": 72,
+        "wind": 6,
+        "code": 0,
+        "text": "晴",
+        "icon": "☀️"
       },
       "daily": [
         {
@@ -115,7 +115,7 @@
           "icon": "☁️",
           "tmax": 14,
           "tmin": 4,
-          "precipProb": 18
+          "precipProb": 8
         },
         {
           "date": "2026-12-31",
@@ -124,7 +124,7 @@
           "icon": "🌦️",
           "tmax": 14,
           "tmin": 4,
-          "precipProb": 8
+          "precipProb": 24
         },
         {
           "date": "2027-01-01",
@@ -133,7 +133,7 @@
           "icon": "☁️",
           "tmax": 4,
           "tmin": -2,
-          "precipProb": 2
+          "precipProb": 3
         },
         {
           "date": "2027-01-02",
@@ -142,7 +142,7 @@
           "icon": "☁️",
           "tmax": 3,
           "tmin": -4,
-          "precipProb": 0
+          "precipProb": 2
         },
         {
           "date": "2027-01-03",
@@ -159,10 +159,10 @@
     {
       "name": "广州",
       "current": {
-        "temp": 14,
-        "apparent": 12,
-        "humidity": 49,
-        "wind": 2,
+        "temp": 11,
+        "apparent": 10,
+        "humidity": 62,
+        "wind": 3,
         "code": 0,
         "text": "晴",
         "icon": "☀️"
@@ -193,7 +193,7 @@
           "icon": "☁️",
           "tmax": 22,
           "tmin": 11,
-          "precipProb": 2
+          "precipProb": 0
         },
         {
           "date": "2026-12-31",
@@ -202,7 +202,7 @@
           "icon": "🌦️",
           "tmax": 24,
           "tmin": 17,
-          "precipProb": 21
+          "precipProb": 39
         },
         {
           "date": "2027-01-01",
@@ -211,7 +211,7 @@
           "icon": "☁️",
           "tmax": 17,
           "tmin": 13,
-          "precipProb": 4
+          "precipProb": 6
         },
         {
           "date": "2027-01-02",
@@ -220,7 +220,7 @@
           "icon": "🌦️",
           "tmax": 15,
           "tmin": 10,
-          "precipProb": 16
+          "precipProb": 24
         },
         {
           "date": "2027-01-03",
@@ -229,7 +229,7 @@
           "icon": "🌦️",
           "tmax": 15,
           "tmin": 10,
-          "precipProb": 9
+          "precipProb": 18
         }
       ],
       "stale": false
@@ -237,10 +237,10 @@
     {
       "name": "深圳",
       "current": {
-        "temp": 15,
-        "apparent": 13,
-        "humidity": 56,
-        "wind": 5,
+        "temp": 13,
+        "apparent": 11,
+        "humidity": 67,
+        "wind": 4,
         "code": 0,
         "text": "晴",
         "icon": "☀️"
@@ -262,7 +262,7 @@
           "icon": "☁️",
           "tmax": 22,
           "tmin": 10,
-          "precipProb": 2
+          "precipProb": 0
         },
         {
           "date": "2026-12-30",
@@ -271,7 +271,7 @@
           "icon": "🌫️",
           "tmax": 24,
           "tmin": 14,
-          "precipProb": 10
+          "precipProb": 0
         },
         {
           "date": "2026-12-31",
@@ -280,7 +280,7 @@
           "icon": "🌦️",
           "tmax": 25,
           "tmin": 18,
-          "precipProb": 24
+          "precipProb": 39
         },
         {
           "date": "2027-01-01",
@@ -289,7 +289,7 @@
           "icon": "☁️",
           "tmax": 19,
           "tmin": 13,
-          "precipProb": 6
+          "precipProb": 1
         },
         {
           "date": "2027-01-02",
@@ -298,7 +298,7 @@
           "icon": "☁️",
           "tmax": 17,
           "tmin": 11,
-          "precipProb": 11
+          "precipProb": 10
         },
         {
           "date": "2027-01-03",
@@ -307,11 +307,11 @@
           "icon": "☁️",
           "tmax": 18,
           "tmin": 10,
-          "precipProb": 8
+          "precipProb": 10
         }
       ],
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-28T09:30:42.539Z"
+  "updatedAt": "2026-12-28T11:23:00.772Z"
 }

@@ -1,18 +1,23 @@
 {
-  "updatedAt": "2026-12-28T09:31:19.781Z",
+  "updatedAt": "2026-12-28T11:23:42.170Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam 多款大作限时特价",
+        "topic": "Steam 多款游戏特价",
         "category": "折扣",
-        "overview": "Steam 特价列表中，《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《Sons Of The Forest》降价 73% 现价 ¥29.16（原价 ¥108）。此外《Grand Theft Auto V 增强版》降价 50% 现价 ¥74.5，《Stardew Valley》降价 40% 现价 ¥28.8，《博德之门3》与",
+        "overview": "Steam 特价包括《双人成行》降价 80% 现价 ¥39.6（原价 ¥198）、《Sons Of The Forest》降价 73% 现价 ¥29.16（原价 ¥108）、《博德之门3》降价 35% 现价 ¥174.2（原价 ¥268）、《Stardew Valley》降价 40% 现价 ¥28.8（原价 ¥48）、《艾尔登法环》降价 35% 现价 ¥193.7（原价 ¥298）、《Grand Theft Auto V 增强版》降价 ",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/1426210/"
+          },
+          {
+            "title": "Sons Of The Forest 降价 73% 现价 ¥29.16 原价 ¥108",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1326470/"
           },
           {
             "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
@@ -23,101 +28,96 @@
             "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/413150/"
-          },
-          {
-            "title": "Sons Of The Forest 降价 73% 现价 ¥29.16 原价 ¥108",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1326470/"
           }
         ]
       },
       {
-        "topic": "Steam 新品与即将推出游戏折扣",
+        "topic": "Steam 新品上架",
+        "category": "新品",
+        "overview": "Steam 新品包括《Planet Eater》降价 20% 现价 ¥24.8（原价 ¥31）、《凉州谣》、《竜になるつもりか？》降价 15% 现价 ¥23.8（原价 ¥28）、《Bound By Fate - Cursed Soulmates》、《Flywheel》降价 10% 现价 ¥13.5（原价 ¥15）、《PixPipeline》降价 40% 现价 ¥25.2（原价 ¥42）。",
+        "sources": [
+          {
+            "title": "Planet Eater 降价 20% 现价 ¥24.8 原价 ¥31",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5641230/"
+          },
+          {
+            "title": "凉州谣",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5679260/"
+          },
+          {
+            "title": "竜になるつもりか？ 降价 15% 现价 ¥23.8 原价 ¥28",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5692420/"
+          },
+          {
+            "title": "Bound By Fate - Cursed Soulmates",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/4374750/"
+          }
+        ]
+      },
+      {
+        "topic": "Steam 即将推出游戏",
+        "category": "新品",
+        "overview": "Steam 即将推出《Black Brew Simulator: Prologue》、《Kane TV: The Game》、《钞票大逃亡》、《Do the Dishes - Tidy Up the Restaurant》、《Loot Eater》、《Escalation: Storm the Fort》。",
+        "sources": [
+          {
+            "title": "Black Brew Simulator: Prologue",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5419050/"
+          },
+          {
+            "title": "Kane TV: The Game",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/2506200/"
+          },
+          {
+            "title": "钞票大逃亡",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5798150/"
+          },
+          {
+            "title": "Do the Dishes - Tidy Up the Restaurant",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5787260/"
+          }
+        ]
+      },
+      {
+        "topic": "《王国之心4》计划2027年发售",
+        "category": "动态",
+        "overview": "联合导演表示《Kingdom Hearts 4》将于2027年完成开发并发售。",
+        "sources": [
+          {
+            "title": "Kingdom Hearts 4 will finish development and launch in 2027, says co-director",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.eurogamer.net/kingdom-hearts-4-2027-gold-master-yasue"
+          }
+        ]
+      },
+      {
+        "topic": "腾讯游戏2026年成绩单",
+        "category": "动态",
+        "overview": "腾讯游戏2026年自研游戏爆了5款，仅《王者荣耀世界》失利。",
+        "sources": [
+          {
+            "title": "腾讯游戏2026年成绩单：自研游戏爆了5款，仅《王者荣耀世界》失利 - 36Kr",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9GTzJ4alVETVhHR0NQc2xKVTNyQzJwSE9mQ19NVmpJRjhDMm5lVEpuQlhadERYRFF3Tmk2TDBBcnRFWnNlOWVwUEpEV3lETkNn?oc=5"
+          }
+        ]
+      },
+      {
+        "topic": "Holiday Deals 促销即将换档",
         "category": "折扣",
-        "overview": "Steam 新品中《PixPipeline》降价 40% 现价 ¥25.2（原价 ¥42），《借光》降价 20% 现价 ¥22.4（原价 ¥28），《Horde Rider》降价 30% 现价 ¥15.4（原价 ¥22）。《阿斯特拉战术》和《Orbit Crisis》均降价 10%，《Dig Through a Mountain》降价 20%。",
+        "overview": "Holiday Deals 促销将在12月31日阵容变更前结束，具体优惠内容见链接。",
         "sources": [
           {
-            "title": "PixPipeline 降价 40% 现价 ¥25.2 原价 ¥42",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5084690/"
-          },
-          {
-            "title": "借光 降价 20% 现价 ¥22.4 原价 ¥28",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5783710/"
-          },
-          {
-            "title": "Horde Rider 降价 30% 现价 ¥15.4 原价 ¥22",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5794200/"
-          },
-          {
-            "title": "阿斯特拉战术 降价 10% 现价 ¥27.9 原价 ¥31",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5800290/"
-          }
-        ]
-      },
-      {
-        "topic": "《ARIA BLUE I. 夏音》公布发售日",
-        "category": "新品",
-        "overview": "青春奇幻视觉小说《ARIA BLUE I. 夏音》将于 2027 年 2 月 25 日登陆 Steam，首发支持简体中文与繁体中文。",
-        "sources": [
-          {
-            "title": "青春奇幻视觉小说《ARIA BLUE I. 夏音》将于2027年2月25日登陆Steam，首发支持简体中文与繁体中文",
+            "title": "Get set for a second helping of savings! Check out the Holiday Deals sale before the line-up changes on December 31st. See what's on offer: https://t.co/ornZAJByWW - X",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.gcores.com/articles/224113"
-          }
-        ]
-      },
-      {
-        "topic": "Steam 即将推出列表更新",
-        "category": "新品",
-        "overview": "Steam 即将推出列表新增《PineCut》《MasonsHaven Demo》《Frostline 霜线：雪原列车》《Whity Falls》等条目，其中《借光》与《PixPipeline》也出现在即将推出列表中并标注了折扣价。",
-        "sources": [
-          {
-            "title": "借光 降价 20% 现价 ¥22.4 原价 ¥28",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5783710/"
-          },
-          {
-            "title": "PixPipeline 降价 40% 现价 ¥25.2 原价 ¥42",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5084690/"
-          },
-          {
-            "title": "PineCut",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5128970/"
-          },
-          {
-            "title": "MasonsHaven Demo",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5842800/"
-          }
-        ]
-      },
-      {
-        "topic": "Switch2 可通过第三方客户端运行 Windows 游戏",
-        "category": "动态",
-        "overview": "有报道称第三方 Steam 客户端可让越狱的任天堂 Switch2 直接运行 Windows 游戏。",
-        "sources": [
-          {
-            "title": "第三方steam客户端让越狱的任天堂Switch2直接运行Windows游戏 - 驱动之家",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5OU2hDMDdPckFGaVN6blpGWUNCcVdnSE0wWllWdUdoRlhSeEJJS3ZzekppaVlDTjNGalJMV05kYXBCNE1haGw0RmUxanJTRG9kU2ZGcGs3M2s?oc=5"
-          }
-        ]
-      },
-      {
-        "topic": "女性向单机游戏允许玩家让男主消失",
-        "category": "动态",
-        "overview": "一款女性向单机游戏因可以让看不顺眼的男主消失而受到关注。",
-        "sources": [
-          {
-            "title": "这款女性向单机游戏，可以让看不顺眼的男主消失 - 白鲸出海",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBfeDE1a0RxTktDbTVZNzAzeUhGd0t6QWNSQmNlYl9oYzBjaElDZ1ZfcUdkU3JSbWg4UmpiLVJvazRKUXdZd0Mxa2xXQks?oc=5"
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4zVk5SQ1l6VnpYRV9QMUZzTW5ubHlRQWJHWV9TeVFxZHQ1bDlvRzJ3dHQ4dEZPZXQxSklBaWdONXNCMmFibE0ydDJ3T2xOWURPazdFOXNxRVVKNzZpT25BYg?oc=5"
           }
         ]
       }
@@ -133,6 +133,16 @@
       "original": 198,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
+    },
+    {
+      "name": "Sons Of The Forest",
+      "appid": 1326470,
+      "url": "https://store.steampowered.com/app/1326470/",
+      "discount": 73,
+      "price": 29.16,
+      "original": 108,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
     },
     {
       "name": "博德之门3",
@@ -155,14 +165,14 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
     },
     {
-      "name": "Sons Of The Forest",
-      "appid": 1326470,
-      "url": "https://store.steampowered.com/app/1326470/",
-      "discount": 73,
-      "price": 29.16,
-      "original": 108,
+      "name": "艾尔登法环",
+      "appid": 1245620,
+      "url": "https://store.steampowered.com/app/1245620/",
+      "discount": 35,
+      "price": 193.7,
+      "original": 298,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
     },
     {
       "name": "Grand Theft Auto V 增强版",
@@ -185,26 +195,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
     },
     {
-      "name": "Red Dead Redemption 2",
-      "appid": 1174180,
-      "url": "https://store.steampowered.com/app/1174180/",
-      "discount": 75,
-      "price": 69.75,
-      "original": 279,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
-    },
-    {
-      "name": "艾尔登法环",
-      "appid": 1245620,
-      "url": "https://store.steampowered.com/app/1245620/",
-      "discount": 35,
-      "price": 193.7,
-      "original": 298,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
-    },
-    {
       "name": "Raft",
       "appid": 648800,
       "url": "https://store.steampowered.com/app/648800/",
@@ -213,9 +203,69 @@
       "original": 77,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648800/capsule_616x353.jpg?t=1727184011"
+    },
+    {
+      "name": "Overcooked! 2",
+      "appid": 728880,
+      "url": "https://store.steampowered.com/app/728880/",
+      "discount": 75,
+      "price": 24.5,
+      "original": 98,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/9c4547eaf7c8588c2d6930457b404f943e4fb764/capsule_616x353_schinese.jpg?t=1797850430"
     }
   ],
   "newReleases": [
+    {
+      "name": "Planet Eater",
+      "appid": 5641230,
+      "url": "https://store.steampowered.com/app/5641230/",
+      "discount": 20,
+      "price": 24.8,
+      "original": 31,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5641230/8d61a07a03290f5550d48f7042afcf306c8ecc35/capsule_616x353.jpg?t=1798455697"
+    },
+    {
+      "name": "凉州谣",
+      "appid": 5679260,
+      "url": "https://store.steampowered.com/app/5679260/",
+      "discount": null,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5679260/6051cf24c126d7622c7e20871e8164836384d251/capsule_616x353_schinese.jpg?t=1798453226"
+    },
+    {
+      "name": "竜になるつもりか？",
+      "appid": 5692420,
+      "url": "https://store.steampowered.com/app/5692420/",
+      "discount": 15,
+      "price": 23.8,
+      "original": 28,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5692420/d7dc25dcb380beaadf92a9380382be6b69d97b49/capsule_616x353.jpg?t=1798451430"
+    },
+    {
+      "name": "Bound By Fate - Cursed Soulmates",
+      "appid": 4374750,
+      "url": "https://store.steampowered.com/app/4374750/",
+      "discount": null,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4374750/fe97ab55dc0223ce248ef66c2f4ea86a770c73bb/capsule_616x353.jpg?t=1798450469"
+    },
+    {
+      "name": "Flywheel",
+      "appid": 4350480,
+      "url": "https://store.steampowered.com/app/4350480/",
+      "discount": 10,
+      "price": 13.5,
+      "original": 15,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4350480/d4ed88fca64a303956f4faaaa41de2a28315d689/capsule_616x353.jpg?t=1798448895"
+    },
     {
       "name": "PixPipeline",
       "appid": 5084690,
@@ -235,6 +285,26 @@
       "original": 28,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5783710/3196bf6f7690e574eff8230459e0a4cb29505e07/capsule_616x353_schinese.jpg?t=1798448267"
+    },
+    {
+      "name": "退款模拟器",
+      "appid": 3954480,
+      "url": "https://store.steampowered.com/app/3954480/",
+      "discount": 20,
+      "price": 8,
+      "original": 10,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3954480/8032eefde6ae775a7ac37aac4565a33f300e661b/capsule_616x353_schinese.jpg?t=1798445925"
+    },
+    {
+      "name": "La Jolla",
+      "appid": 5791240,
+      "url": "https://store.steampowered.com/app/5791240/",
+      "discount": 20,
+      "price": 17.6,
+      "original": 22,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5791240/7100d40d88abf375c6e0e579d0b2593607ddcf7d/capsule_616x353.jpg?t=1798445006"
     },
     {
       "name": "Horde Rider",
@@ -257,6 +327,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5800290/9b61a15cc3c673f65048040968819eac6f2951e3/capsule_616x353.jpg?t=1798444834"
     },
     {
+      "name": "Backrooms: Trapped Inside",
+      "appid": 5782950,
+      "url": "https://store.steampowered.com/app/5782950/",
+      "discount": 20,
+      "price": 28,
+      "original": 35,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5782950/7de6ca5c30d6ff18d8361bea321936f0bec4cde9/capsule_616x353.jpg?t=1798443914"
+    },
+    {
       "name": "Orbit Crisis",
       "appid": 4703140,
       "url": "https://store.steampowered.com/app/4703140/",
@@ -267,6 +347,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4703140/e10523f8423a686483ef43ff460345c377794dbb/capsule_616x353.jpg?t=1798442031"
     },
     {
+      "name": "Angel Legion-DLC 性感沙滩D",
+      "appid": 5835680,
+      "url": "https://store.steampowered.com/app/5835680/",
+      "discount": null,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5835680/539fbe7c6a8e1ad4d5461c151f7d930364db2db6/capsule_616x353.jpg?t=1798441085"
+    },
+    {
       "name": "Dig Through a Mountain",
       "appid": 5672210,
       "url": "https://store.steampowered.com/app/5672210/",
@@ -275,6 +365,16 @@
       "original": 28,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5672210/94cce1f2a847c5ad1df0ec958f542f9c76c3ba21/capsule_616x353.jpg?t=1798442401"
+    },
+    {
+      "name": "天空街的优狄亚",
+      "appid": 4228670,
+      "url": "https://store.steampowered.com/app/4228670/",
+      "discount": 20,
+      "price": 26.4,
+      "original": 33,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4228670/285c6e9a68b787058837e81c09df947e8ebc5a90/capsule_616x353_schinese.jpg?t=1798439306"
     },
     {
       "name": "Coalescence",
@@ -315,188 +415,28 @@
       "original": 6,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5927360/347a8ce3e6f07972f5aa09f9843debc86a7ec96b/capsule_616x353.jpg?t=1798429514"
-    },
-    {
-      "name": "Cinder Vigil - Drake Boba",
-      "appid": 5927390,
-      "url": "https://store.steampowered.com/app/5927390/",
-      "discount": null,
-      "price": 12,
-      "original": 12,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5927390/8734a3f4d66e3411c3b395104a85af6ec2bba1f2/capsule_616x353.jpg?t=1798429513"
-    },
-    {
-      "name": "Dice Go Boom",
-      "appid": 5677710,
-      "url": "https://store.steampowered.com/app/5677710/",
-      "discount": 20,
-      "price": 20,
-      "original": 25,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677710/2eba93da840e57f79050ed95f0f0da3d6cb61fe9/capsule_616x353.jpg?t=1798428252"
-    },
-    {
-      "name": "蜃海 艺术设定集",
-      "appid": 3573950,
-      "url": "https://store.steampowered.com/app/3573950/",
-      "discount": null,
-      "price": 38,
-      "original": 38,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3573950/b1c1aacade9feed8faf2992d17a2a6d04da97448/capsule_616x353_schinese.jpg?t=1798426784"
-    },
-    {
-      "name": "蜃海",
-      "appid": 3222720,
-      "url": "https://store.steampowered.com/app/3222720/",
-      "discount": 10,
-      "price": 61.2,
-      "original": 68,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3222720/aff16d79866e82e9fd8903db745e3517fec2bd11/capsule_616x353_schinese.jpg?t=1798426757"
-    },
-    {
-      "name": "时尚购物中心物语 (Fashion Mall Story)",
-      "appid": 5282060,
-      "url": "https://store.steampowered.com/app/5282060/",
-      "discount": 10,
-      "price": 46.8,
-      "original": 52,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5282060/d45664ea022e22f559fde68a6b9e35e989bc43e4/capsule_616x353.jpg?t=1798426546"
-    },
-    {
-      "name": "国序总署：调查部",
-      "appid": 5659210,
-      "url": "https://store.steampowered.com/app/5659210/",
-      "discount": null,
-      "price": 0,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5659210/b9270d2d098a3b8b02ea8c0997cda570141bf9db/capsule_616x353_schinese.jpg?t=1798424622"
-    },
-    {
-      "name": "Burn Rate",
-      "appid": 5774210,
-      "url": "https://store.steampowered.com/app/5774210/",
-      "discount": null,
-      "price": 5,
-      "original": 5,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5774210/3ae2974d667fd284fd49dc22929d818958e8931d/capsule_616x353.jpg?t=1798422893"
-    },
-    {
-      "name": "It's Just a Rescue, Bro! — Idle Hell RPG",
-      "appid": 5053590,
-      "url": "https://store.steampowered.com/app/5053590/",
-      "discount": null,
-      "price": 25,
-      "original": 25,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5053590/4551ecda98fad1c5bcb5cfcb7b2b1d11db6bbfd1/capsule_616x353_schinese.jpg?t=1798420756"
-    },
-    {
-      "name": "雀力トレーナー",
-      "appid": 5684770,
-      "url": "https://store.steampowered.com/app/5684770/",
-      "discount": 10,
-      "price": 25.2,
-      "original": 28,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5684770/82d17ca2b27d8276dfa8be193c9e3f9a64ec2736/capsule_616x353.jpg?t=1798419303"
-    },
-    {
-      "name": "Fearground: Monster Carnival Tycoon",
-      "appid": 5764780,
-      "url": "https://store.steampowered.com/app/5764780/",
-      "discount": 30,
-      "price": 24.5,
-      "original": 35,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5764780/504e332fd5c63da849d5e918a935a4e6127313f3/capsule_616x353.jpg?t=1798415991"
     }
   ],
   "comingSoon": [
     {
-      "name": "借光",
-      "appid": 5783710,
-      "url": "https://store.steampowered.com/app/5783710/",
-      "discount": 20,
-      "price": 22.4,
-      "original": 28,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5783710/3196bf6f7690e574eff8230459e0a4cb29505e07/capsule_616x353_schinese.jpg?t=1798448267"
-    },
-    {
-      "name": "PixPipeline",
-      "appid": 5084690,
-      "url": "https://store.steampowered.com/app/5084690/",
-      "discount": 40,
-      "price": 25.2,
-      "original": 42,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5084690/4b0ee31906c9efe4aebe3e238a2b9941ed1c2421/capsule_616x353.jpg?t=1798448676"
-    },
-    {
-      "name": "PineCut",
-      "appid": 5128970,
-      "url": "https://store.steampowered.com/app/5128970/",
+      "name": "Black Brew Simulator: Prologue",
+      "appid": 5419050,
+      "url": "https://store.steampowered.com/app/5419050/",
       "discount": null,
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5128970/ed69273c9d7f8624a25d31c345c5cb4a5d5ac51a/capsule_616x353.jpg?t=1798347127"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5419050/71003658b5b1798732481dec4b34e6024a7158b2/capsule_616x353.jpg?t=1798390010"
     },
     {
-      "name": "MasonsHaven Demo",
-      "appid": 5842800,
-      "url": "https://store.steampowered.com/app/5842800/",
+      "name": "Kane TV: The Game",
+      "appid": 2506200,
+      "url": "https://store.steampowered.com/app/2506200/",
       "discount": null,
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5842800/97042678a0b8a4e401472d752e5d857b202e3bf9/capsule_616x353.jpg?t=1797997240"
-    },
-    {
-      "name": "Frostline 霜线：雪原列车",
-      "appid": 5843550,
-      "url": "https://store.steampowered.com/app/5843550/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5843550/abb50d0c6bc4cd69aad3107acc58204f8391469d/capsule_616x353_schinese.jpg?t=1798445549"
-    },
-    {
-      "name": "Whity Falls",
-      "appid": 5653360,
-      "url": "https://store.steampowered.com/app/5653360/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5653360/e7e5a4d37dd08f7d1652612151106806bbc25cbf/capsule_616x353.jpg?t=1797534107"
-    },
-    {
-      "name": "Sporefall",
-      "appid": 5679530,
-      "url": "https://store.steampowered.com/app/5679530/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5679530/c928eb943c723728211c1fb7df51d6e1968fa00f/capsule_616x353.jpg?t=1798059886"
-    },
-    {
-      "name": "RETROPULSE Lunar",
-      "appid": 5837260,
-      "url": "https://store.steampowered.com/app/5837260/",
-      "discount": 40,
-      "price": 7.8,
-      "original": 13,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5837260/80c12e139da1a1418edb5cb7a22d1c0d0da1c6e4/capsule_616x353.jpg?t=1798447365"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2506200/capsule_616x353.jpg?t=1798349906"
     },
     {
       "name": "钞票大逃亡",
@@ -509,17 +449,77 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5798150/315ae3a8e1a84e8eba09c52d0233949ff41704b0/capsule_616x353_schinese.jpg?t=1797858977"
     },
     {
-      "name": "Black Brew Simulator: Prologue",
-      "appid": 5419050,
-      "url": "https://store.steampowered.com/app/5419050/",
+      "name": "Do the Dishes - Tidy Up the Restaurant",
+      "appid": 5787260,
+      "url": "https://store.steampowered.com/app/5787260/",
       "discount": null,
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5419050/71003658b5b1798732481dec4b34e6024a7158b2/capsule_616x353.jpg?t=1798390010"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5787260/8cad8eb3cd343a07f4665ee6345229fcca4c64eb/capsule_616x353.jpg?t=1798452564"
+    },
+    {
+      "name": "Loot Eater",
+      "appid": 5715880,
+      "url": "https://store.steampowered.com/app/5715880/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5715880/771303247410ff8ab55bb3152eb4ca8965369739/capsule_616x353.jpg?t=1798451835"
+    },
+    {
+      "name": "Escalation: Storm the Fort",
+      "appid": 5792500,
+      "url": "https://store.steampowered.com/app/5792500/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5792500/1ac0a1973026c5392045feba3eb00d101b6f92f0/capsule_616x353.jpg?t=1797856511"
+    },
+    {
+      "name": "Feed All to a Black Hole",
+      "appid": 5572880,
+      "url": "https://store.steampowered.com/app/5572880/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5572880/84d8f3631a1cdffb72fb342af6a4db28a6c80671/capsule_616x353.jpg?t=1798224740"
+    },
+    {
+      "name": "艾尔登兄弟",
+      "appid": 3077940,
+      "url": "https://store.steampowered.com/app/3077940/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3077940/8c704149ee6f491205e48f7039b73fadccafc087/capsule_616x353.jpg?t=1798327688"
+    },
+    {
+      "name": "This Goes Where?! Demo",
+      "appid": 5302580,
+      "url": "https://store.steampowered.com/app/5302580/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5302580/6c5e870e73fc180e01b92ad80d063274f712be5f/capsule_616x353.jpg?t=1798298576"
+    },
+    {
+      "name": "噼啪碎碎砖",
+      "appid": 4085280,
+      "url": "https://store.steampowered.com/app/4085280/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4085280/215bb1e4ef91da19a62909846e1ae6559aaae77c/capsule_616x353_schinese.jpg?t=1798389880"
     }
   ],
   "myGames": null,
-  "fp": "4d66ea7c6b2ca8a9",
+  "fp": "792c2b78d9e90482",
   "note": ""
 }
