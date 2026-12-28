@@ -1,25 +1,27 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=42';
-import { renderTrends, initTrends } from './model-trends.js?v=42';
-import {archiveState,loadArchive} from './history-archive.js?v=42';
-import { trendState, loadTrends } from './trend-data.js?v=42';
-import { renderIndex, initIndex, indexState } from './index-board.js?v=42';
-import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=42';
-import { initModelLab, renderModelLab } from './model-lab.js?v=42';
-import { icon, esc, prefs } from './ui.js?v=42';
-import { initUpdates } from './updates.js?v=42';
-import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=42';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=42';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=42';
-import { renderDiscover } from './discover.js?v=42';
-import { renderSteam } from './steam.js?v=42';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=42';
-import { initStudio } from './appearance.js?v=42';
-import { initAssistant } from './assistant.js?v=42';
-import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=42';
-import { renderPerks } from './perks.js?v=42';
-import { initDirectory } from './directory.js?v=42';
-import { renderAnime } from './anime.js?v=42';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=43';
+import { renderTrends, initTrends } from './model-trends.js?v=43';
+import {archiveState,loadArchive} from './history-archive.js?v=43';
+import { trendState, loadTrends } from './trend-data.js?v=43';
+import { renderIndex, initIndex, indexState } from './index-board.js?v=43';
+import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=43';
+import { initModelLab, renderModelLab } from './model-lab.js?v=43';
+import { icon, esc, prefs } from './ui.js?v=43';
+import { initUpdates } from './updates.js?v=43';
+import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=43';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=43';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=43';
+import { renderDiscover } from './discover.js?v=43';
+import { renderSteam } from './steam.js?v=43';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=43';
+import { initStudio } from './appearance.js?v=43';
+import { initAssistant } from './assistant.js?v=43';
+import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=43';
+import { renderPerks } from './perks.js?v=43';
+import { initDirectory } from './directory.js?v=43';
+import { renderAnime } from './anime.js?v=43';
 
+import {loadAccount,bindAccountPage} from './account-bridge.js?v=43';
+const account=await loadAccount();
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
 const sections = [['digest','今日解读'],['pulse','信息差'],['news','新闻'],['hot','热搜'],['daily','榜单'],['airank','AI 榜'],['careers','职业'],['perks','AI 福利'],['anime','新番'],['learn','通识'],['github','发现'],['desk','我的']];
@@ -192,7 +194,7 @@ async function show(refresh=false,ready=null) {
   try {
     const readerView=Object.hasOwn(deskViews,state.view);
     if(readerView)await loadData(dependencies(state.view));
-    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=42'),
+    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=43'),
       key==='careers'?loader.load('pay-reports').catch(()=>null):null]):null;
     const data=work?work[0]:readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
       if (state.data.papers && !state.data.papers.partial) throw error;
@@ -524,6 +526,7 @@ function theme() {
 
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon,20));
 const reader=createReader({main,state,notify,render});
+bindAccountPage(account,{state,reader,notify,render});
 state.saved=reader.has;
 initIndex({main,state,render,notify});
 initTrends({main,state,render,show,notify});

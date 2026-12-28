@@ -9,8 +9,8 @@
   <meta name="description" content="每日信息差看板，汇集分类新闻、跨平台热搜、事件脉络、AI 简报和本地天气。">
   <title>每日信息差看板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%234359ee%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M8%2012%2024%207v6L8%2018zm0%209%2024-8v6L8%2027zm0%209%2017-6v6L11%2035z%22%2F%3E%3C%2Fsvg%3E">
-  <link rel="manifest" href="./manifest.webmanifest?v=42">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=42">
+  <link rel="manifest" href="./manifest.webmanifest?v=43">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=43">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="信息差">
@@ -29,23 +29,23 @@
       document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="./styles.css?v=42">
-  <link rel="stylesheet" id="editionCss" href="./atlas.css?v=42">
+  <link rel="stylesheet" href="./styles.css?v=43">
+  <link rel="stylesheet" id="editionCss" href="./atlas.css?v=43">
   <script>if (document.documentElement.dataset.edition==="classic") document.getElementById("editionCss").media="not all";</script>
-  <link rel="stylesheet" href="./studio.css?v=42">
-  <link rel="stylesheet" href="./reader.css?v=42">
-  <link rel="stylesheet" href="./model-lab.css?v=42">
-  <link rel="stylesheet" href="./learn.css?v=42">
-  <link rel="stylesheet" href="./perks.css?v=42">
-  <link rel="stylesheet" href="./anime.css?v=42">
-  <link rel="stylesheet" href="./directory.css?v=42">
-  <link rel="stylesheet" href="./index-board.css?v=42">
-  <link rel="stylesheet" href="./model-trends.css?v=42">
-  <link rel="stylesheet" href="./history-panel.css?v=42">
-  <link rel="stylesheet" href="./work.css?v=42">
-  <link rel="stylesheet" href="./pay-regions.css?v=42">
-  <link rel="stylesheet" href="./pay-atlas.css?v=42">
-  <link rel="stylesheet" href="./work-hours.css?v=42">
+  <link rel="stylesheet" href="./studio.css?v=43">
+  <link rel="stylesheet" href="./reader.css?v=43">
+  <link rel="stylesheet" href="./model-lab.css?v=43">
+  <link rel="stylesheet" href="./learn.css?v=43">
+  <link rel="stylesheet" href="./perks.css?v=43">
+  <link rel="stylesheet" href="./anime.css?v=43">
+  <link rel="stylesheet" href="./directory.css?v=43">
+  <link rel="stylesheet" href="./index-board.css?v=43">
+  <link rel="stylesheet" href="./model-trends.css?v=43">
+  <link rel="stylesheet" href="./history-panel.css?v=43">
+  <link rel="stylesheet" href="./work.css?v=43">
+  <link rel="stylesheet" href="./pay-regions.css?v=43">
+  <link rel="stylesheet" href="./pay-atlas.css?v=43">
+  <link rel="stylesheet" href="./work-hours.css?v=43">
 </head>
 <body>
   <a class="skip" href="#main" id="skipLink">跳到正文</a>
@@ -75,6 +75,7 @@
   <dialog id="directory" aria-labelledby="directoryTitle">
     <div class="dir-heading">
       <h2 id="directoryTitle">全部栏目</h2>
+      <a href="./account.html?v=43" class="account-link" data-account-link>账号</a>
       <button id="editSections" aria-pressed="false" aria-controls="dirPins">自定导航</button>
       <button data-icon="close" class="icon-btn" aria-label="关闭栏目"></button>
     </div>
@@ -91,6 +92,7 @@
     </div>
   </dialog>
   <dialog id="studio" aria-labelledby="studioTitle"></dialog>
+  <div id="accountNotice" class="wrap account-note" role="status" hidden><span></span> <a href="./account.html?v=43">查看账号</a></div>
   <main id="main" class="wrap" tabindex="-1"><div class="loading">正在读取简报…</div></main>
   <footer class="wrap">
     <span>每日信息差 · 公开信源聚合　<button id="editionText" class="more">切换界面</button></span>
@@ -122,6 +124,7 @@
         <h2>阅读设置</h2>
         <button type="button" class="icon-btn" data-icon="close" data-close aria-label="关闭设置"></button>
       </div>
+      <a href="./account.html?v=43" class="account-link account-settings" data-account-link>账号与同步 ↗</a>
       <label>自动刷新
         <select id="refreshSel">
           <option value="5" selected>每 5 分钟</option><option value="10">每 10 分钟</option>
@@ -175,6 +178,6 @@
     <a id="detailLink" class="solid" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
   </dialog>
   <div id="toast" role="status" hidden></div>
-  <script type="module" src="./app.js?v=42"></script>
+  <script type="module" src="./app.js?v=43"></script>
 </body>
 </html>

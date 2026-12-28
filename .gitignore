@@ -18,3 +18,15 @@ deploy.bat
 # 薪酬报告读取器的本地缓存
 __pycache__/
 *.pyc
+
+# 个人账号数据库、导出文件和本地部署配置
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+infodiff-account-*.json
+infodiff-private-plan*.json
+infodiff-plan-*.json
+infodiff-learning-*.json
+infodiff-reader-*.json
+worker/account.local.json

@@ -1,0 +1,38 @@
+{
+  "name": "infodiff-profiles-v1",
+  "main": "./account.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "SITE_ORIGIN": "https://wuge1481.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "SYNC_DB",
+      "database_name": "infodiff-profiles-v1",
+      "database_id": "REPLACE_WITH_YOUR_DEDICATED_D1_ID"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "LOGIN_RATE",
+      "namespace_id": "14814301",
+      "simple": {
+        "limit": 90,
+        "period": 60
+      }
+    },
+    {
+      "name": "NEW_RATE",
+      "namespace_id": "14814302",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ]
+}

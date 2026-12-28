@@ -1,7 +1,8 @@
-import {esc,matches} from './ui.js?v=42';
-import {dailyPicks,startOfWeek,hasProblem} from './study-log.js?v=42';
-import {reviewLink,dueText} from './study-today.js?v=42';
-import {dateName,intervals} from './study-schedule.js?v=42';
+import {esc,matches} from './ui.js?v=43';
+import {dailyPicks,startOfWeek,hasProblem} from './study-log.js?v=43';
+import {reviewLink,dueText} from './study-today.js?v=43';
+import {signedIn} from './account-scope.js?v=43';
+import {dateName,intervals} from './study-schedule.js?v=43';
 
 const status={new:'未做',right:'已答对',wrong:'答错待练',draft:'有草稿'};
 const date=ms=>new Date(ms+8*3600000).toISOString().slice(0,10);
@@ -10,13 +11,13 @@ const link=id=>'#learn/bank/'+encodeURIComponent(id);
 export const tagline=()=>hasProblem()?'<p class="study-alert" role="alert">浏览器未能完整读写进度。请在关闭页面前导出学习备份。</p>':'';
 export function backupTools(staged,note){
   return `<div class="study-backup">
-    <div><b>本机学习记录</b><p>只保存在这个网址和浏览器内。换设备、使用隐私窗口或清除网站数据前，请先导出。文件含学习进度和作答记录，请自行保管。</p></div>
+    <div><b>${signedIn()?'账号学习记录':'本机学习记录'}</b><p>${signedIn()?'仅导出当前账号下的学习进度。':'游客记录只在这个浏览器内。换浏览器前请导出，或登录并选择合并。'}学习备份是明文文件，请自行保管。 <a href="./account.html#learn/bank">账号与同步 ↗</a></p></div>
     <div class="study-actions">
       <button type="button" class="chip" data-learn-act="export">导出进度</button>
       <button type="button" class="chip" data-learn-act="import">导入备份</button>
       <input type="file" hidden data-study-file accept=".json,application/json" aria-label="选择学习备份">
     </div>
-    ${staged?`<div class="study-confirm">文件有 ${staged.learned.length} 个已学会标记、${staged.saved.length} 个收藏、${staged.sessions.length} 条答题记录。合并会保留本机记录。
+    ${staged?`<div class="study-confirm">文件有 ${staged.learned.length} 个已学会标记、${staged.saved.length} 个收藏、${staged.sessions.length} 条答题记录。会合并到${signedIn()?'当前账号':'本机游客记录'}。
       ${button('merge','','确认合并',false)} ${button('cancel-import','','取消',false)}</div>`:''}
     ${note?`<p role="status">${esc(note)}</p>`:''}
   </div>`;

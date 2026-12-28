@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#123e37">
+  <title>账号与同步 · 每日信息差</title>
+  <link rel="icon" href="./icons/icon-192.png?v=43">
+  <link rel="stylesheet" href="./account.css?v=43">
+</head>
+<body>
+  <header class="top"><a class="mark" href="./"><span aria-hidden="true"></span>每日信息差</a>
+    <a id="back" href="./#desk">← 返回看板</a></header>
+  <main>
+    <section id="intro">
+      <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+      <small id="badge">个人空间</small>
+      <h1 id="title">账号与同步</h1>
+      <p id="subtitle">从上次读到的地方，接着往下看。</p>
+      <div id="summary"></div>
+    </section>
+    <div id="feedback" role="status" tabindex="-1" hidden></div>
+    <div id="surface" aria-live="polite"><section class="box"><p>正在读取本机账号状态…</p></section></div>
+    <noscript>此功能需要浏览器启用 JavaScript 与本机加密存储。</noscript>
+    <footer><span>每日信息差 · 账号中心</span><a href="./#learn">通识课</a><a href="./#library">稍后读</a><a href="./plan.html">私人计划</a></footer>
+  </main>
+  <script type="module" src="./account-view.js?v=43"></script>
+</body>
+</html>

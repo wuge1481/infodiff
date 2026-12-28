@@ -1,0 +1,62 @@
+import {accessProof,cloudLimit,sealProfile,unsealProfile} from './account-crypto.js?v=43';
+import {cleanProfile,mergeProfiles,sameProfile} from './account-data.js?v=43';
+import {endpoint} from './account-config.js?v=43';
+
+function issue(code){
+  return Object.assign(Error(({
+    400:'同步请求格式不正确。请更新网站后再试。',401:'账号或口令不正确，或该账号已更改。请核对后重新登录。',
+    403:'此网站未获同步服务授权。',409:'另一台设备刚刚更新，请重试同步。',
+    413:'账号超出云端单份容量，请导出备份并整理。',429:'请求较频繁，请稍后同步。',
+    507:'云端存储已满，改动仍在本机。'
+  })[code]||'暂时无法连接账号服务，请稍后重试。'),{status:code});
+}
+export async function api(lock,action,revision,values,replace,origin=endpoint,send=fetch){
+  if(!origin)throw Error('此站尚未配置云端同步，仍可以使用加密账号文件。');
+  const proof=await accessProof(lock);
+  const body={action,revision,id:lock.id};
+  if(values){
+    body.box=await sealProfile(replace||lock,{v:1,values},'cloud',revision+1);
+    if(body.box.length>cloudLimit)throw issue(413);
+  }
+  if(replace)body.next=await accessProof(replace);
+  let response;
+  try{
+    response=await send(origin+'/v1/account',{method:'POST',credentials:'omit',redirect:'error',
+      referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(15000),
+      headers:{Authorization:'Bearer '+proof,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  }catch{throw issue(503)}
+  if(!response.ok)throw issue(response.status);
+  if(!response.headers.get('Content-Type')?.includes('application/json'))throw issue(503);
+  const data=await response.json();
+  if(!Number.isSafeInteger(data?.revision)||data.revision<0)throw issue(503);
+  if(action!=='read'){
+    if(data.revision!==(action==='delete'?0:revision+1))throw issue(503);
+    return {revision:data.revision};
+  }
+  if(data.revision<revision)throw Error('云端返回了较早的版本，已停止覆盖。');
+  if(data.revision===revision&&revision>0&&!data.box)return {revision};
+  if(!data.revision||typeof data.box!=='string'||data.box.length>cloudLimit)throw issue(503);
+  const remote=await unsealProfile(lock,data.box,'cloud',data.revision);
+  if(remote?.v!==1||!remote.values)throw Error('云端账号版本不兼容。');
+  return {revision:data.revision,values:cleanProfile(remote.values)};
+}
+
+// A write based on an outdated revision cannot replace a more recent cloud copy.
+// Re-read on a version conflict, merging both sets of changes from their common base.
+export async function reconcile(lock,record,call=api){
+  if(!record.service||!record.rev)throw Error('这是本机账号，请先连接同步服务。');
+  const {rev,base,values}=record;
+  for(let i=0;i<4;i++){
+    const remote=await call(lock,'read',rev);
+    const next=remote.values?mergeProfiles(base,values,remote.values):values;
+    let revision=remote.revision;
+    if(!sameProfile(next,remote.values||base)){
+      try{
+        const result=await call(lock,'write',revision,next);
+        revision=result.revision;
+      }catch(error){if(error.status===409)continue;throw error}
+    }
+    return {...record,base:next,values:next,rev:revision,checked:Date.now()};
+  }
+  throw issue(409);
+}

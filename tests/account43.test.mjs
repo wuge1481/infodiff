@@ -1,0 +1,238 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {localDB} from '../account-local.mjs';
+import {serveAccount} from '../worker/account.js';
+import {unlockProfile,accessProof,freshId,displayNumber,unsealProfile,sealProfile,resumeProfile} from '../site/account-crypto.js';
+import {api,reconcile} from '../site/account-api.js';
+import {cleanProfile,mergeProfiles,counts,guestSnapshot,planCopy} from '../site/account-data.js';
+import {makeDeviceKey} from '../site/account-device.js';
+const secret='sample-'+freshId();
+const origin='https://reader.example.org',service='https://sync.example.org';
+const rate={limit:async()=>({success:true})};
+function mock(db){
+  const env={SYNC_DB:db,SITE_ORIGIN:origin,NEW_RATE:rate,LOGIN_RATE:rate};
+  const calls=[];
+  const send=async(url,options)=>{
+    const request=new Request(url,options);request.headers.set('origin',origin);
+    calls.push(options);
+    return serveAccount(request,env);
+  };
+  const call=(lock,action,rev,values,replace)=>api(lock,action,rev,values,replace,service,send);
+  return {call,calls,env};
+}
+
+test('账号、设备票据和备份彼此隔离，错误口令、版本或用途不能解密',async()=>{
+  const id=freshId(),device=await makeDeviceKey(),lock=await unlockProfile(displayNumber(id),secret,device);
+  assert.equal(lock.key.extractable,false);assert.equal(lock.auth.extractable,false);
+  const proof=await accessProof(lock);
+  assert.ok(!JSON.stringify(lock.ticket).includes(proof));
+  const resume=await resumeProfile(lock.ticket,device);
+  assert.equal(proof,await accessProof(resume));
+  await assert.rejects(resumeProfile(lock.ticket,await makeDeviceKey()));
+  const data={history:'复习'.repeat(2800)};
+  const file=await sealProfile(lock,data,'file',1),again=await sealProfile(resume,data,'file',1);
+  assert.notEqual(file,again);
+  assert.deepEqual(await unsealProfile(lock,file,'file',1),data);
+  const wrong=await unlockProfile(id,secret+'x');
+  for(const [key,usage,version] of [[wrong,'file',1],[lock,'cloud',1],[lock,'file',2]])await assert.rejects(unsealProfile(key,file,usage,version));
+  await assert.rejects(unlockProfile(id,'too short'));
+});
+
+test('只选入指定资料。密钥、连接地址、计划原件、照片、聊天和扩展字段不可夹带',()=>{
+  const guest={
+    'infodiff-learn-learned':'["dns"]','infodiff-learn-learn-saved':'["topic"]',
+    'infodiff-provider':'hidden','infodiff-reader-v1':JSON.stringify({follows:['编程'],foo:'hidden',saved:[
+      {title:'a',url:'https://example.net',note:'note',extra:'hidden'},{title:'private',url:'https://example.net/?access_token=hidden'}]}),
+    'infodiff-key':'hidden','infodiff-worker':'hidden','infodiff-look':'{"name":"atlas","photo":"hidden","cover":"photo"}',
+    'infodiff-career-v1':'hidden','infodiff-wallpaper':'hidden','infodiff-chat':'hidden','infodiff-learn-wrong':'hidden'
+  };
+  const storage={getItem:k=>guest[k]};
+  const all=guestSnapshot(storage);
+  assert.doesNotMatch(JSON.stringify(all),/hidden/);
+  assert.equal(counts(all).learned,1);assert.equal(counts(all).saved,1);
+  assert.equal(counts(all).later,1);
+  assert.equal(guestSnapshot(storage,['settings'])['learn-learned'],undefined);
+  assert.throws(()=>planCopy('{"area":"unsuitable"}'));
+  assert.deepEqual(cleanProfile({bad:'no',provider:'no',worker:'no',key:'no'}),{});
+});
+
+test('三方合并传播主动取消的标记，保留两端的新内容和同一文章的两份笔记',()=>{
+  const book=note=>JSON.stringify({saved:[{url:'https://example.org/',title:'test',note}],follows:[],feeds:[]});
+  const base={'learn-learned':'["a","b"]','reader-v1':book('source')};
+  const l={'learn-learned':'["a","b","c"]','reader-v1':book('left')};
+  const r={'learn-learned':'["b","d"]','reader-v1':book('right')};
+  const next=mergeProfiles(base,l,r);
+  assert.deepEqual(JSON.parse(next['learn-learned']).sort(),['b','c','d']);
+  const note=JSON.parse(next['reader-v1']).saved[0].note;
+  assert.match(note,/left/);assert.match(note,/right/);
+  assert.deepEqual(mergeProfiles(next,next,next),next);
+});
+
+test('隔离账号服务支持创建、断网重联、并发合并、改口令和删除，数据库没有明文',async t=>{
+  const db=await localDB();t.after(()=>db.close());
+  const {call,calls,env}=mock(db);
+  const id=freshId(),a=await unlockProfile(id,secret),b=await unlockProfile(id,secret);
+  const base={'learn-learned':'["phishing"]'};
+  assert.equal((await call(a,'create',0,base)).revision,1);
+  const first=await call(b,'read',0);assert.deepEqual(first.values,base);
+  const device={rev:1,service,values:{...base,'learn-learned':'["phishing","dns"]'},base};
+  const left=await reconcile(a,device,call);assert.equal(left.rev,2);
+  let changed=false;
+  const race=async (lock,action,...args)=>{
+    if(!changed&&action==='write'){
+      changed=true;await call(a,'write',2,{...left.values,mode:'deep'});
+    }
+    return call(lock,action,...args);
+  };
+  const right=await reconcile(b,{...device,values:{...base,'learn-learned':'["phishing","token"]'}},race);
+  assert.equal(right.rev,4);
+  assert.equal(right.values.mode,'deep');
+  assert.deepEqual(JSON.parse(right.values['learn-learned']).sort(),['dns','phishing','token']);
+  assert.equal((await reconcile(b,right,call)).rev,4);
+  const replacement=await unlockProfile(id,secret+'-new');
+  await call(a,'rotate',4,right.values,replacement);
+  await assert.rejects(call(a,'read',0),{status:401});
+  assert.equal((await call(replacement,'read',0)).revision,5);
+  const row=await db.prepare('SELECT * FROM accounts_v1').bind().first();
+  assert.ok(!JSON.stringify(row).includes(await accessProof(replacement)));
+  for(const s of [secret,'phishing','learn-learned','deep']){
+    assert.ok(!JSON.stringify(row).includes(s));
+    assert.ok(!calls.some(c=>c.body.includes(s)));
+  }
+  assert.ok(calls.every(c=>c.credentials==='omit'&&c.cache==='no-store'&&c.redirect==='error'));
+  assert.equal((await serveAccount(new Request(service+'/v1/account',{method:'OPTIONS',headers:{Origin:origin}}),env)).status,204);
+  assert.equal((await serveAccount(new Request(service+'/v1/account',{method:'POST',headers:{Origin:'https://elsewhere.example.org'}}),env)).status,403);
+  const input=new Request(service+'/v1/account',calls[0]);input.headers.set('Origin',origin);
+  assert.equal((await serveAccount(input,{...env,LOGIN_RATE:{limit:async()=>({success:false})}})).status,429);
+  await assert.rejects(call(replacement,'delete',3),{status:409});
+  await call(replacement,'delete',5);
+  await assert.rejects(call(replacement,'read',0),{status:401});
+  assert.equal((await db.prepare('SELECT used FROM account_quota').bind().first()).used,0);
+});
+
+import {backup,readFile,openFile,reconcileFile} from '../site/account-file.js';
+import {bindProfile,fields} from '../site/account-scope.js?v=43';
+import {readList,readLearning,writeLearning,journal} from '../site/study-log.js?v=43';
+import {prefs} from '../site/ui.js?v=43';
+import {readFileSync} from 'node:fs';
+import {newLock,pack} from '../site/plan-store.js';
+import {endpoint} from '../site/account-config.js';
+
+test('登录后收藏、已学和推荐使用当前账号，没有记录时也不回落到游客旧键',async t=>{
+  const old=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  const guest=new Map([
+    ['infodiff-learn-learn-saved','["phishing"]'],['infodiff-theme','light'],
+    ['infodiff-learn-learned','["guest"]'],['infodiff-learn-recommendation','"rotate"']
+  ]);
+  const store={getItem:k=>guest.get(k)??null,setItem:(k,v)=>guest.set(k,v)};
+  Object.defineProperty(globalThis,'localStorage',{value:store,configurable:true});
+  t.after(()=>{bindProfile(null);if(old)Object.defineProperty(globalThis,'localStorage',old);else delete globalThis.localStorage});
+  assert.equal(readLearning('recommendation'),'rotate');
+  assert.deepEqual(readList('saved'),['phishing']);
+  const data={};
+  bindProfile({get:k=>data[k],set(k,v){data[k]=v;return true}});
+  assert.deepEqual(readList('saved'),[]);assert.deepEqual(readList('learned'),[]);
+  assert.equal(prefs.get('theme','system'),'system');
+  assert.ok(writeLearning('learned',['agent']));
+  assert.ok(writeLearning('recommendation','rotate'));
+  assert.ok(prefs.set('theme','dark'));
+  assert.equal(guest.get('infodiff-theme'),'light');
+  assert.equal(guest.get('infodiff-learn-learned'),'["guest"]');
+  const snap=guestSnapshot(store);
+  assert.equal(snap['learn-recommendation'],'"rotate"');
+  assert.equal(cleanProfile(data)['learn-recommendation'],'"rotate"');
+  assert.deepEqual(JSON.parse(mergeProfiles({},snap,data)['learn-learned']),['agent','guest']);
+  bindProfile(null);assert.deepEqual(readList('learned'),['guest']);
+});
+
+test('长期练习、路径、旧小测与草稿跨设备合并后仍可阅读，重复导入不增计',t=>{
+  const first={uid:'w1',week:125,at:75000000000,ids:['a','b'],answers:[2,null],submitted:false};
+  const second={...first,at:first.at+10,answers:[2,3],submitted:true};
+  const rows=Array.from({length:3500},(_,i)=>({uid:'p-'+i,week:126,at:80000000000+i,ids:['a'],answers:[i%4],submitted:true,practice:true}));
+  const a=cleanProfile({'learn-quiz':JSON.stringify(first),'learn-days':'{"120":{"concept":"a","question":"q"}}','learn-viewed':'{"a":120}'});
+  const b=cleanProfile({'learn-history':JSON.stringify([second,...rows]),'learn-quiz':'{"week":140,"score":3,"total":5}','learn-viewed':'{"a":125,"b":121}'});
+  const data=mergeProfiles({},a,b);
+  assert.equal(counts(data).sessions,3502);assert.equal(JSON.parse(data['learn-viewed']).a,125);
+  assert.equal(counts(mergeProfiles({},a,mergeProfiles({},b,data))).sessions,3502);
+  bindProfile({get:k=>data[k]});t.after(()=>bindProfile(null));
+  assert.equal(journal().length,3502);assert.equal(journal()[0].submitted,true);
+  assert.deepEqual(journal()[0].answers,[2,3]);
+  assert.equal(journal().at(-1).score,3);
+});
+
+test('私人计划只接受独立导出的密文，普通账号迁移不会携带原件或问答凭据',async()=>{
+  const plan=await pack({area:'sample-place',notes:'private note'},await newLock(secret+'-plan'));
+  assert.equal(planCopy(plan),plan);
+  assert.throws(()=>planCopy(JSON.stringify({...JSON.parse(plan),plain:'unsafe'})));
+  const profile=cleanProfile({'plan-copy':plan,'reader-v1':JSON.stringify({saved:[
+    {url:'https://public.example.org/post',title:'ok'},
+    ...['?client_secret=test','?%74oken=demo','#access_token=bad','#/cb?authorization=demo','?X-Amz-Signature=bad'].map(x=>({url:'https://public.example.org/'+x,title:'should-be-filtered'}))
+  ]})});
+  assert.equal(counts(profile).later,1);
+  assert.doesNotMatch(JSON.stringify(profile),/should-be-filtered|sample-place|private note/);
+  assert.ok(!fields.some(k=>/plan|credential|token|wallpaper|vault|chat/.test(k)));
+  const lock=await unlockProfile(freshId(),secret),file=await backup(lock,profile);
+  assert.ok(!file.includes(plan));
+  assert.deepEqual(await openFile(lock,await readFile(new Blob([file]))),profile);
+  const other=await unlockProfile(freshId(),secret);
+  await assert.rejects(openFile(other,JSON.parse(file)),/其他账号/);
+  await assert.rejects(readFile(new Blob([plan])),/加密账号文件/);
+});
+
+function fakeHandle(raw){
+  const f={raw,writes:0,aborts:0,permission:'granted',getFile:async()=>new Blob([f.raw]),queryPermission:async()=>f.permission,
+    async createWritable({mode}){
+      assert.equal(mode,'exclusive');
+      let next;
+      return {write:async value=>{next=value;f.onwrite?.()},abort:async()=>{f.aborts++},close:async()=>{f.raw=next;f.writes++}};
+    }};
+  return f;
+}
+test('共用文件只写已授权同账号，拒绝旧文件、并发替换和退出后写入',async()=>{
+  const lock=await unlockProfile(freshId(),secret);
+  const init={'learn-learned':'["a"]'},original=await backup(lock,init),file=fakeHandle(original);
+  const first=await reconcileFile(lock,{values:init,base:{}},file,true);
+  assert.equal(file.writes,0);
+  const second=await reconcileFile(lock,{...first,values:{'learn-learned':'["a","b"]'}},file);
+  assert.equal(file.writes,1);assert.ok(!file.raw.includes('learn-learned'));
+  const parallel=await reconcileFile(lock,{...first,values:{'learn-learned':'["c"]'}},file);
+  assert.deepEqual(JSON.parse(parallel.values['learn-learned']).sort(),['b','c']);
+  const latest=file.raw;
+  file.raw=original;
+  await assert.rejects(reconcileFile(lock,second,file),/停止写入/);
+  file.raw='{"unrelated":"keep"}';
+  await assert.rejects(reconcileFile(lock,second,file));
+  file.raw=latest;
+  const update={...parallel,values:{...parallel.values,theme:'dark'}};
+  file.permission='denied';
+  await assert.rejects(reconcileFile(lock,update,file),/授权/);
+  file.permission='granted';
+  await assert.rejects(reconcileFile(lock,update,file,false,async()=>false),/停止写入/);
+  file.onwrite=()=>{file.raw=original};
+  await assert.rejects(reconcileFile(lock,update,file),/停止写入/);
+  assert.equal(file.raw,original);assert.equal(file.aborts,2);assert.equal(file.writes,2);
+});
+
+test('部署入口与账号服务隔离，不缓存 POST，拒绝错误来源、额外字段与超限请求',async t=>{
+  const page=readFileSync(new URL('../site/account.html',import.meta.url),'utf8');
+  const sw=readFileSync(new URL('../site/sw.js',import.meta.url),'utf8');
+  assert.equal(endpoint,'');
+  assert.match(page,/default-src 'none'/);assert.match(page,/form-action 'none'/);
+  assert.doesNotMatch(page,/unsafe-inline|unsafe-eval|https:\s|\son\w+=|<iframe|<script[^>]*src="https:/i);
+  assert.match(sw,/request\.method!=='GET'/);
+  const db=await localDB();t.after(()=>db.close());
+  const {env}=mock(db);
+  const headers={Origin:origin,'Content-Type':'application/json',Authorization:'Bearer '+'a'.repeat(43)};
+  const body={id:freshId(),action:'create',revision:0,box:'A'.repeat(50)};
+  const send=(params,overrides={},more='')=>serveAccount(new Request(service+'/v1/account'+more,{method:'POST',headers,body:JSON.stringify(params)}),{...env,...overrides});
+  assert.equal((await send({...body,notes:'ignored'})).status,400);
+  assert.equal((await send({...body,box:'B'.repeat(1451800)})).status,400);
+  assert.equal((await send(body,{LOGIN_RATE:undefined})).status,503);
+  assert.equal((await send(body,{NEW_RATE:{limit:async()=>({success:false})}})).status,429);
+  assert.equal((await send(body,{},'?test=1')).status,403);
+  const created=await send(body);
+  assert.equal(created.status,201);assert.equal(created.headers.get('cache-control'),'no-store');
+  assert.equal(created.headers.get('access-control-allow-origin'),origin);
+  assert.equal((await send(body)).status,409);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM accounts_v1').bind().first()).n,1);
+});

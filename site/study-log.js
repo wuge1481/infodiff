@@ -1,4 +1,5 @@
 // Only these learning keys may be exported. Personal notes, site preferences and credentials stay out.
+import {hasAccountField,profileRead,profileWrite} from './account-scope.js?v=43';
 const prefix='infodiff-learn-';
 const volatile=new Map();
 const bad=new Set();
@@ -37,7 +38,8 @@ export const hasProblem=()=>!!volatile.size||!!bad.size;
 export function readLearning(key,fallback=null){
   if(volatile.has(key))return volatile.get(key);
   try{
-    const raw=localStorage.getItem(prefix+key);
+    const field='learn-'+key;
+    const raw=hasAccountField(field)?profileRead(field):localStorage.getItem(prefix+key);
     const value=raw?JSON.parse(raw):fallback;
     bad.delete(key);
     return value;
@@ -48,6 +50,7 @@ export function readLearning(key,fallback=null){
 }
 export function writeLearning(key,value){
   const text=JSON.stringify(value);
+  if(hasAccountField('learn-'+key))return profileWrite('learn-'+key,text);
   try{
     localStorage.setItem(prefix+key,text);
     if(localStorage.getItem(prefix+key)===text){
@@ -60,7 +63,7 @@ export function writeLearning(key,value){
 }
 export function readList(key){
   const raw=readLearning(key);
-  const legacy=raw==null&&key==='saved'?readLearning('learn-saved'):null;
+  const legacy=raw==null&&key==='saved'&&!hasAccountField('learn-saved')?readLearning('learn-saved'):null;
   return distinct(list(raw??legacy).filter(validId));
 }
 export function readStages(){

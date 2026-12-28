@@ -70,13 +70,16 @@ function timeAgo(iso) {
 }
 
 // 私密浏览或配额用尽时，保留本页会话中的操作。
+import {hasAccountField,profileRead,profileWrite} from './account-scope.js?v=43';
 const memory = new Map();
 const prefs = {
   get(name, fallback='') {
+    if(hasAccountField(name))return profileRead(name)??fallback;
     if (memory.has(name)) return memory.get(name);
     try { return localStorage.getItem('infodiff-'+name) ?? fallback; } catch { return fallback; }
   },
   set(name, value) {
+    if(hasAccountField(name))return profileWrite(name,value);
     memory.set(name, value);
     try {
       if (value === '') localStorage.removeItem('infodiff-'+name);

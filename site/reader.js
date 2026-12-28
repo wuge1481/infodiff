@@ -1,11 +1,11 @@
-import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=42';
-import {keyOf,entries,cluster,aligned,diff,outside,locate,mapEntries} from './signals.js?v=42';
-import {offlineCopy} from './data.js?v=42';
-import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=42';
-import {validCatalog} from './track-record.js?v=42';
-import {currentIndex} from './consensus.js?v=42';
-import {natureSources} from './nature.js?v=42';
-import {community} from './community.js?v=42';
+import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=43';
+import {keyOf,entries,cluster,aligned,diff,outside,locate,mapEntries} from './signals.js?v=43';
+import {offlineCopy} from './data.js?v=43';
+import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=43';
+import {validCatalog} from './track-record.js?v=43';
+import {currentIndex} from './consensus.js?v=43';
+import {natureSources} from './nature.js?v=43';
+import {community} from './community.js?v=43';
 
 export const research={pulse:'报道对照',changes:'上次以来',outside:'视野之外',timeline:'追踪',globe:'世界地图',annals:'历史今天'};
 export const personal={desk:'工作台',library:'稍后读',follow:'关注',subscriptions:'订阅',status:'运行状态',community:'共建'};
@@ -258,7 +258,7 @@ function eventCard(g,open=false){
     return `<details class="panel fx-box"><summary>阅读备份与隐私</summary>
       ${hint('阅读备份含关注词、收藏、已读、笔记、布局和订阅内容。文件未加密，请妥善保管。不会导出凭据或问答。导入后合并条目，同一链接保留本机笔记。')}
       <div class="fx-tabs">${act('backup','导出阅读备份')}<label class="fx-link">导入阅读备份<input data-import="backup" type="file" accept=".json" hidden></label></div>
-      ${hint('清除会移除本浏览器的本站偏好、封面、记录、旧密钥和密文、离线内容，并重载。其他设备、下载文件和服务商处的密钥不受影响。')}
+      ${hint('清除会移除本浏览器的本站偏好、封面、记录、旧密钥和密文、离线内容，并重载。云端账号、其他设备、下载文件和服务商处的密钥不受影响。')}
       ${act('wipe','清除本机全部站点记录')}</details>`;
   }
   function subscriptions(){
@@ -366,7 +366,7 @@ function eventCard(g,open=false){
     };
     const home=prefs.get('home')==='desk';
     return mast('我的  /  私人首页','工作台','按你喜欢的顺序阅读。拖动卡片或使用前移、后移，布局会自动保存。')+
-      `<div class="fx-tabs">${act('edit',editing?'完成布局':'调整布局')}${act('home',home?'恢复简报为首页':'设为我的首页')}
+      `<div class="fx-tabs"><a class="fx-link" href="./account.html#desk">账号与同步 ↗</a>${act('edit',editing?'完成布局':'调整布局')}${act('home',home?'恢复简报为首页':'设为我的首页')}
       ${act('layoutFile','导出布局')}<label class="fx-link">导入分享方案<input type="file" data-import="plan" accept=".json" hidden></label></div>
       ${editing?'<div class="fx-tabs">'+Object.keys(units).filter(k=>!layout.includes(k)).map(k=>act('add','＋ '+units[k],k)).join('')+act('defaults','恢复布局')+'</div>':''}
       <div class="fx-grid">${layout.map(widget).join('')}</div>`+privacy();
@@ -439,9 +439,12 @@ function eventCard(g,open=false){
   }
   async function wipe(){
     if(navigator.onLine===false)return notify('请联网后清除，以便恢复离线应用。');
-    if(!confirm('删除本站全部本机记录和密文，包括已学会标记、答题记录和私人计划？请先导出需要保留的学习进度，确认已备份并关闭其他本站标签页。此操作无法撤销。'))return;
+    if(!confirm('删除本站全部本机记录和密文，包括账号副本、未同步的改动、答题记录和私人计划？请先导出需要保留的学习进度，确认已备份并关闭其他本站标签页。此操作无法撤销。'))return;
     feedEpoch++;
     let ok=true;
+    if('indexedDB' in window){
+      try{const {signOutDevice}=await import('./account-device.js?v=43');await signOutDevice(true)}catch{ok=false}
+    }
     try{
       for(const k of Object.keys(localStorage))if(k.startsWith('infodiff-'))localStorage.removeItem(k);
       for(const k of Object.keys(sessionStorage))if(k.startsWith('infodiff-'))sessionStorage.removeItem(k);
@@ -577,5 +580,6 @@ function eventCard(g,open=false){
     render();
     if(fx==='area')main.querySelector('.fx-tabs [aria-pressed=true]')?.scrollIntoView({block:'nearest'});
   });
-  return {page,capture,reset,save,has:url=>book.saved.some(x=>x.url===url),count:()=>delta.get('digest')?.previous?delta.get('digest').added.length:null};
+  function restoreProfile(){book=loadBook();if(!editing)layout=cleanLayout(decode('desk',null))}
+  return {page,capture,reset,save,restoreProfile,has:url=>book.saved.some(x=>x.url===url),count:()=>delta.get('digest')?.previous?delta.get('digest').added.length:null};
 }

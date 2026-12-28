@@ -197,3 +197,17 @@ fieldset.learn-q { min-width:0; }
  .lesson-tally {font-size:.79rem;gap:4px 8px}
  .lesson-foot {font-size:.82rem}
 }
+
+.lesson-intro,.account-note:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+.lesson-intro {margin:10px 0}
+.lesson-intro .note {margin:0}
+a.account-link,.account-note a {color:var(--blue);font-size:.86rem;font-weight:600;text-decoration:none}
+a.account-link:hover,.account-note a:hover {text-decoration:underline}
+#directory a.account-link {padding:6px 9px;border-radius:11px;background:var(--tint);white-space:nowrap}
+.account-note:not([hidden]) {margin:12px auto 0;background:var(--tint);padding:12px 16px;border-radius:12px;font-size:.88rem;overflow-wrap:anywhere}
+.account-settings {display:block;margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--tint)}
+@media(max-width:470px) {
+ #directory .dir-heading {flex-wrap:wrap;gap:6px}
+ #directory .dir-heading h2 {font-size:1.05rem}
+ #directory .dir-heading a.account-link {font-size:.8rem}
+}

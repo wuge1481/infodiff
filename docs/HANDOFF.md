@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-28 · v43 可选全站账号与进度接续
+
+基于 v42 [a7e47c3](https://github.com/wuge1481/infodiff/commit/a7e47c37acc0aa791b71f2d19acdf7dbc0756d5a) 和正式数据 `a82df26`，同一分支 `codex/v42-study-account`。见[账号说明](ACCOUNT.md)与[隐私说明](../PRIVACY.md)。
+
+- `site/account*.js`、`account.html`、`account.css` 提供独立账号入口。学习、阅读和设置使用白名单，登录后不回落到游客旧键。旧进度需由用户在原浏览器选择合并。支持加密备份和授权共用文件。私人计划仅可手动加入导出的密文。
+- `account-local.mjs` 与 `account-local.cmd` 提供回环地址共享版。`worker/account.js`、`worker/account.sql`、`worker/account.example.json` 为独立服务，不连问答和社区。静态站默认不设云端地址。上线服务需单独验证授权、绑定和端到端真实请求，禁止用 Pages、公开文件或 Issue 保存账号资料。
+- `node check.mjs`、`tests/account43.test.mjs`、`tests/public-safety.test.mjs` 覆盖备份、错误口令、合并、服务端并发与发布拦截。隔离环境复测旧站迁移、跨浏览器、离线打开和退出。回退优先保留账号导出能力，升级缓存版本并保留数据库、浏览器资料和公共题库。
+
 ## 2026-12-28 · v42 持续增补、按进度推荐与错题复习
 
 基于 v41 正式数据 [e733c9b](https://github.com/wuge1481/infodiff/commit/e733c9b065ed8b8366ee844ae02d0b927e6690ab)。本轮分支 `codex/v42-study-account`，[协作留言](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8148120690)。账号服务独立验证，不影响学习页和公开题库发布。

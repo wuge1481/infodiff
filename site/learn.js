@@ -1,13 +1,14 @@
-import { esc, matches, external } from './ui.js?v=42';
+import { esc, matches, external } from './ui.js?v=43';
 import { currentWeek as weekNo, currentPaper, readList, readStages, writeLearning, recordQuiz, recordPractice,
-  learningBackup, parseBackup, mergeBackup, markViewed } from './study-log.js?v=42';
-import { todaysLesson, recommendationBar, lessonTasks } from './study-today.js?v=42';
-import { studyDay } from './study-schedule.js?v=42';
-import { renderBank, tagline, backupTools } from './study-bank.js?v=42';
+  learningBackup, parseBackup, mergeBackup, markViewed } from './study-log.js?v=43';
+import { todaysLesson, recommendationBar, lessonTasks } from './study-today.js?v=43';
+import {signedIn,returnPath} from './account-scope.js?v=43';
+import { studyDay } from './study-schedule.js?v=43';
+import { renderBank, tagline, backupTools } from './study-bank.js?v=43';
 
 // 「计算机通识」板块：每日一词 / 知识地图 / 学习路径 / 每周小测 / 资源库 / 进度。
 // 概念覆盖 AI 专题与计算机基础（网络、安全、硬件、编程、算法）。
-// 进度仅存本机。旧版周次、收藏、路径和已学会标记仍用原来的键读取。
+// 游客沿用旧键。登录后使用独立进度，首次合并由用户选择。
 
 const LEVELS = { 1: '入门', 2: '进阶', 3: '实战' };
 const PITFALLS = {
@@ -220,7 +221,7 @@ function renderPaths(data, ctx) {
   }).join('');
   return `<section class="panel block learn-block" id="learn-paths">
     <h2>学习路径 <small>勾选完成 ${done}/${total} 段</small></h2>
-    <p class="note">按自己的节奏来；勾选只记在这台设备上。</p>
+    <p class="note">路径进度记入${signedIn()?'当前账号':'本机游客记录'}，可以按自己的节奏学习。</p>
     <div class="learn-path-list">${cards}</div>
   </section>`;
 }
@@ -249,7 +250,8 @@ export function renderLearn(data, state, empty) {
   const jump = (id, label) => `<button class="learn-link" data-learn-act="jump" data-v="${id}">${label}</button>`;
 
   const head = `<h1 id="learn" tabindex="-1">${esc(data.title || '计算机通识')}</h1>
-  <p class="note">${esc(data.intro || '')}</p>${tagline()}
+  <div class="lesson-intro"><p class="note">${esc((data.intro || '').replace('进度只存在这台设备的浏览器里。',''))}</p>
+    <a class="account-link" href="./account.html${returnPath(globalThis.location?.hash||'#learn')}">${signedIn()?'我的账号':'游客 · 登录或迁移进度'} ↗</a></div>${tagline()}
   <div class="learn-progress panel">
     ${jump('learned', `已学会 <b>${learned.size}/${concepts.length}</b>`)}
     ${jump('saved', `收藏 <b>${saved.size}</b>`)}
@@ -356,6 +358,9 @@ export function initLearn({ main, state, render, notify = () => {} }) {
   }
 
   if(typeof window!=='undefined'){
+    window.addEventListener('infodiff-profile-changed',e=>{
+      if(state?.view==='learn'&&e.detail?.some(k=>k.startsWith('learn-')))refresh();
+    });
     window.addEventListener('storage',e=>{
       if(state?.view==='learn'&&(e.key===null||e.key.startsWith('infodiff-learn-')&&!['infodiff-learn-viewed','infodiff-learn-days'].includes(e.key)))refresh();
     });

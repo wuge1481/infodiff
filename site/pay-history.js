@@ -1,8 +1,8 @@
-import {archive,wuhan2022} from './pay-series.js?v=42';
-import {wages,national} from './work-data.js?v=42';
-import {editionSource} from './pay-catalog.js?v=42';
-import {surveys,legacySurveys,nationalURL,percentile,roleSearch,catalog,useReports,columnLabels} from './work-core.js?v=42';
-import {matches} from './ui.js?v=42';
+import {archive,wuhan2022} from './pay-series.js?v=43';
+import {wages,national} from './work-data.js?v=43';
+import {editionSource} from './pay-catalog.js?v=43';
+import {surveys,legacySurveys,nationalURL,percentile,roleSearch,catalog,useReports,columnLabels} from './work-core.js?v=43';
+import {matches} from './ui.js?v=43';
 
 // 键为工资年度。链接为发布页或原表，末列是有独立地址的附件。
 const material={

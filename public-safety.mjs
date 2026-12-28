@@ -5,7 +5,7 @@ import { gunzipSync } from "node:zlib";
 
 class PublicationError extends Error {}
 
-const privateFile = /^(?:\.env(?:\..*)?|\.dev\.vars(?:\..*)?|\.wrangler|\.git|\.npmrc|\.netrc|id_(?:rsa|dsa|ecdsa|ed25519)|credentials\.json|.*\.(?:pem|key|p12|pfx|jks))$/i;
+const privateFile = /^(?:\.env(?:\..*)?|\.dev\.vars(?:\..*)?|\.wrangler|\.git|\.npmrc|\.netrc|id_(?:rsa|dsa|ecdsa|ed25519)|credentials\.json|.*\.(?:pem|key|p12|pfx|jks|sqlite3?(?:-(?:wal|shm|journal))?))$/i;
 const credentialPatterns = [
   /-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----/,
   /\b(?:sk-[\w-]{20,}|AIza[\w-]{35}|(?:AKIA|ASIA)[A-Z0-9]{16}|gh[oprsu]_[\w-]{25,}|github_pat_[\w-]{40,}|hf_[\w-]{26,})/,
@@ -61,6 +61,10 @@ export function assertPublicSite(directory, env = {}) {
     }
     if (!stat.isFile()) throw new PublicationError("公开目录含链接或特殊文件，已阻止发布");
     const data = readFileSync(path);
+    if (data.subarray(0,16).toString('ascii')==='SQLite format 3\0')
+      throw new PublicationError("公开目录含私有数据库，已阻止发布");
+    if (/\.json$/i.test(path) && /"(?:format|type)"\s*:\s*"infodiff-(?:account|private-plan|reader|learning)"/.test(data.toString("utf8")))
+      throw new PublicationError("公开目录含私有备份，已阻止发布");
     if (path.endsWith(".json.gz")) {
       let plain;
       try { plain = gunzipSync(data, {maxOutputLength: 8 * 1024 * 1024}).toString("utf8"); }

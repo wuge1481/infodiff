@@ -1,0 +1,304 @@
+import {bindProfile,fields} from './account-scope.js?v=43';
+import {accountNumber,accessProof,freshId,unlockProfile} from './account-crypto.js?v=43';
+import {currentDevice,deviceState,deviceValid,makeDeviceKey,savedRecord,previousCopies,writeRecord,signOutDevice,removeRecord,useTicket,pulseKey} from './account-device.js?v=43';
+import {checkFile,backup,openFile,reconcileFile} from './account-file.js?v=43';
+import {api,reconcile} from './account-api.js?v=43';
+import {cleanProfile,mergeProfiles,sameProfile,guestSnapshot,counts} from './account-data.js?v=43';
+import {endpoint} from './account-config.js?v=43';
+
+const empty=()=>({serial:'',rev:0,checked:0,base:{},values:{},service:''});
+const conflict=()=>Error('另一个页面刚更新了账号，请重试。');
+const locally=()=>Error('此浏览器还没有这个账号。请登录云端或导入加密账号文件。');
+function bound(record){
+  if(!endpoint||record.service!==endpoint)throw Error('云端服务地址尚未启用或已变更。保留本机副本，未向其他地址发送。');
+}
+export async function prepare({number,password,source,pack}){
+  if(!['create','file','device','cloud'].includes(source))throw Error('请选择登录方式。');
+  if(!globalThis.indexedDB||!globalThis.crypto?.subtle)throw Error('浏览器未提供本机加密存储，可返回使用游客模式。');
+  const key=await makeDeviceKey();
+  const id=source==='create'?freshId():source==='file'?checkFile(pack):accountNumber(number);
+  const lock=await unlockProfile(id,password,key);
+  let prior;
+  try{prior=await savedRecord(lock)}
+  catch(error){
+    if(!error.localSerial||source!=='cloud')throw error;
+    // Continue only after the service and the new key have authenticated the cloud data.
+    prior={...empty(),serial:error.localSerial,keepPrevious:true};
+  }
+  let record=prior||empty();
+  if(source==='device'&&!prior)throw locally();
+  if(source==='file'){
+    const imported=await openFile(lock,pack);
+    record={...record,values:mergeProfiles({},imported,record.values)};
+  }
+  if(source==='cloud'){
+    if(record.service)bound(record);
+    if(record.shared)record={...record,shared:null,base:{},checked:0};
+    const remote=await api(lock,'read',record.rev);
+    if(remote.values){
+      record={...record,values:mergeProfiles(record.base,record.values,remote.values),base:remote.values};
+    }
+    record={...record,service:endpoint,shared:null,rev:remote.revision,checked:Date.now()};
+  }
+  if(source==='create'&&prior)throw conflict();
+  return {id,key,lock,record,source,summary:counts(record.values)};
+}
+export async function activate(pending,{include=[],trust=false,register=false}={}){
+  const {key,lock,source}=pending;
+  let record=pending.record;
+  if(include.length){
+    const local=guestSnapshot(localStorage,include);
+    record={...record,values:mergeProfiles({},local,record.values)};
+  }
+  if(register){
+    if(!endpoint||source!=='create'||record.rev)throw Error('请核对同步服务和账号。');
+    const remote=await api(lock,'create',0,record.values);
+    record={...record,base:record.values,service:endpoint,shared:null,rev:remote.revision,checked:Date.now()};
+    pending.record=record;
+  }
+  const serial=await writeRecord(lock,record);
+  if(!serial)throw conflict();
+  pending.record={...record,serial,keepPrevious:false};
+  await useTicket(lock,key,trust,!!record.service&&source!=='cloud'&&!register);
+}
+
+export function startSession(){return createSession()}
+async function createSession(){
+  const current=await currentDevice();
+  if(!current)return null;
+  const {lock,device}=current;
+  let record=await savedRecord(lock);
+  if(!record)throw locally();
+  let linked=device.link||null,paused=!!device.paused;
+  const online=()=>!!(record.service&&!paused||linked);
+  let values={...record.values},chain=Promise.resolve(),timer,checking=null,stopped=false;
+  let queued=false,changed=0,persisted=0,warning='',cloudError='',busy=false;
+  const status=()=>({id:lock.id,local:changed===persisted,pending:!sameProfile(record.base,values),
+    service:record.service,file:!!linked,paused,rev:record.rev,checked:record.checked,trust:device.trust,
+    counts:counts(values),plan:!!values['plan-copy'],busy,warning,cloudError});
+  const signal=()=>window.dispatchEvent(new CustomEvent('infodiff-account-status'));
+  const serial=task=>{
+    const job=chain.then(async()=>{
+      if(stopped)throw Error('登录已结束。');
+      return task();
+    });
+    chain=job.catch(()=>{});return job;
+  };
+  const announce=()=>{try{localStorage.setItem(pulseKey,'save-'+freshId())}catch{/* also check when visible */}};
+  function apply(saved,capture,sequence){
+    const adapted=changed===sequence?saved.values:mergeProfiles(capture,cleanProfile(values),saved.values);
+    const keys=fields.filter(k=>adapted[k]!==values[k]);
+    record=saved;values={...adapted};persisted=sequence;warning='';
+    if(keys.length)window.dispatchEvent(new CustomEvent('infodiff-profile-changed',{detail:keys}));
+    signal();
+  }
+  async function persist(){
+    for(let n=0;n<5;n++){
+      const seq=changed,snap=cleanProfile(values);
+      const latest=await savedRecord(lock);
+      if(!latest)throw locally();
+      const live=await deviceState(device.epoch);
+      if(!live)throw Error('登录已过期，请重新登录。');
+      linked=live.link||null;paused=!!live.paused;
+      const next=latest.serial===record.serial?snap:mergeProfiles(record.values,snap,latest.values);
+      if(sameProfile(next,latest.values)){
+        if(seq!==persisted||latest.serial!==record.serial)apply(latest,snap,seq);
+        return;
+      }
+      const update={...latest,values:next};
+      const id=await writeRecord(lock,update,device.epoch);
+      if(id===null)throw Error('设备已退出，请重新登录。');
+      if(!id)continue;
+      apply({...update,serial:id},snap,seq);announce();return;
+    }
+    throw conflict();
+  }
+  async function commit(){
+    try{await persist()}catch(error){warning=error.message;signal();throw error}
+  }
+  function debounceSync(){
+    clearTimeout(timer);
+    if(online()&&!stopped)timer=setTimeout(()=>sync().catch(()=>{}),2200);
+  }
+  function dirty(){
+    changed++;
+    if(!queued){
+      queued=true;
+      queueMicrotask(()=>{
+        queued=false;
+        serial(commit).then(debounceSync).catch(()=>{});
+      });
+    }
+  }
+  const adapter={
+    get:k=>values[k]??null,
+    set(k,value){
+      if(stopped)return false;
+      if(!value)delete values[k];else values[k]=value;
+      dirty();return !warning;
+    }
+  };
+  bindProfile(adapter);
+  async function syncNow(){
+    clearTimeout(timer);
+    await commit();
+    if(!online())return;
+    busy=true;signal();
+    try{
+      if(record.service)bound(record);
+      const seq=changed,snap=record.values;
+      const update=linked?await reconcileFile(lock,record,linked,false,()=>deviceValid(device.epoch)):
+        await reconcile(lock,record);
+      cloudError='';
+      if(update.rev===record.rev&&update.shared?.stamp===record.shared?.stamp&&sameProfile(update.values,record.values)&&sameProfile(update.base,record.base)){
+        record.checked=update.checked;
+        return;
+      }
+      const next=await writeRecord(lock,update,device.epoch);
+      if(!next)throw conflict();
+      apply({...update,serial:next},snap,seq);announce();
+      if(seq!==changed)debounceSync();
+    }catch(error){cloudError=error.message;throw error}
+    finally{busy=false;signal()}
+  }
+  function sync(){
+    if(checking)return checking;
+    checking=serial(syncNow).finally(()=>{checking=null});
+    return checking;
+  }
+  const remember=async(newRecord,handle,pause)=>{
+    const seq=changed,capture=record.values;
+    const id=await writeRecord(lock,newRecord,device.epoch,handle,pause);
+    if(!id)throw conflict();
+    if(handle!==undefined){linked=handle;cloudError=''}
+    if(pause!==undefined){paused=pause;cloudError=''}
+    apply({...newRecord,serial:id},capture,seq);announce();
+  };
+  async function modify(transform){
+    await serial(async()=>{
+      await commit();
+      const next=transform(record.values);
+      await remember({...record,values:cleanProfile(next)});
+    });
+    debounceSync();
+  }
+  async function verify(password){
+    const check=await unlockProfile(lock.id,password);
+    if(await accessProof(check)!==await accessProof(lock))throw Error('当前口令不正确。');
+  }
+  function stop(){
+    stopped=true;clearTimeout(timer);clearInterval(poll);
+    // Keep guest storage unreachable while the browser is leaving this session.
+    bindProfile({get:()=>null,set:()=>false});
+  }
+  async function checkDevice(){
+    if(stopped)return;
+    try{
+      if(!await deviceValid(device.epoch)){
+        stop();location.reload();return;
+      }
+      await serial(commit);
+    }catch{ /* Remain offline with an explicit local warning. */ }
+  }
+  const refresh=async()=>{
+    if(document.hidden||stopped)return;
+    await checkDevice();
+    if(!stopped&&(linked||record.service&&!paused&&navigator.onLine!==false))sync().catch(()=>{});
+  };
+  const poll=setInterval(()=>{if(!document.hidden&&!stopped)refresh()},120000);
+  window.addEventListener('storage',e=>{
+    if(stopped)return;
+    if(!e.key||e.key===pulseKey)checkDevice();
+  });
+  document.addEventListener('visibilitychange',refresh);
+  window.addEventListener('online',refresh);
+  window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+  window.addEventListener('beforeunload',e=>{
+    if(!stopped&&changed!==persisted){e.preventDefault();e.returnValue=''}
+  });
+  if(linked||record.service&&!paused&&navigator.onLine!==false)queueMicrotask(()=>sync().catch(()=>{}));
+  return {
+    status,sync,flush:()=>serial(commit),exportFile:()=>backup(lock,values),readPlan:()=>values['plan-copy'],
+    mergeGuest:include=>modify(v=>mergeProfiles({},guestSnapshot(localStorage,include),v)),
+    async importFile(pack,oldPassword){
+      const key=oldPassword?await unlockProfile(lock.id,oldPassword):lock;
+      const data=await openFile(key,pack);
+      return modify(v=>mergeProfiles({},data,v));
+    },
+    previous:()=>previousCopies(lock.id),
+    async recover(serial,password){
+      const old=await unlockProfile(lock.id,password);
+      const copy=await savedRecord(old,serial);
+      if(!copy)throw locally();
+      return modify(v=>mergeProfiles({},copy.values,v));
+    },
+    savePlan:copy=>modify(v=>({...v,'plan-copy':copy})),
+    pauseSync:pause=>serial(async()=>{
+      await commit();
+      if(!record.service)throw Error('未绑定账号服务。');
+      if(!pause)bound(record);
+      await remember(record,undefined,pause);
+      if(!pause)await syncNow();
+    }),
+    linkFile:handle=>serial(async()=>{
+      await commit();
+      if(record.service)throw Error('同一时间只能启用一种同步方式。');
+      const update=await reconcileFile(lock,record,handle,true,()=>deviceValid(device.epoch));
+      await remember(update,handle);
+    }),
+    unlinkFile:()=>serial(async()=>{
+      await commit();
+      if(!linked||record.service)throw Error('尚未关联文件。');
+      await remember({...record,checked:0},null);
+    }),
+    connect:()=>serial(async()=>{
+      await commit();
+      if(!endpoint||record.rev||linked)throw Error('请先核对同步服务。');
+      let remote;
+      try{remote=await api(lock,'create',0,record.values)}
+      catch(error){
+        if(error.status!==409)throw error;
+        const fresh=await api(lock,'read',0);
+        await remember({...record,values:mergeProfiles({},record.values,fresh.values),base:fresh.values,
+          service:endpoint,shared:null,rev:fresh.revision,checked:Date.now()});
+        debounceSync();return;
+      }
+      await remember({...record,base:record.values,service:endpoint,shared:null,rev:remote.revision,checked:Date.now()});
+    }),
+    async changePassword(password,replacement){
+      await serial(async()=>{
+        await verify(password);
+        if(password===replacement)throw Error('新旧口令不能相同。');
+        await commit();
+        if(paused)throw Error('请先恢复服务端同步再修改口令。');
+        if(linked)throw Error('请先同步并断开共用文件，改口令后重新导出。');
+        await syncNow();
+        const key=await makeDeviceKey();
+        const next=await unlockProfile(lock.id,replacement,key);
+        let update=record.shared?{...record,shared:null,base:{},checked:0}:record;
+        if(record.service){
+          const response=await api(lock,'rotate',record.rev,record.values,next);
+          update={...record,rev:response.revision,base:record.values,checked:Date.now()};
+        }
+        const saved=await writeRecord(next,update,device.epoch);
+        if(!saved)throw conflict();
+        await useTicket(next,key,device.trust);stop();
+      });
+    },
+    async logout(){
+      await serial(async()=>{await commit();await signOutDevice();stop()});
+    },
+    async remove(password,cloud){
+      await serial(async()=>{
+        await verify(password);await commit();
+        if(cloud){
+          if(paused)throw Error('请先恢复同步再删除服务端账号。');
+          bound(record);
+          await api(lock,'delete',record.rev);
+        }
+        if(!await removeRecord(lock,record.serial))throw conflict();
+        await signOutDevice();stop();
+      });
+    }
+  };
+}

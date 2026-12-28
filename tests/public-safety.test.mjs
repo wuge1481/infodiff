@@ -62,3 +62,19 @@ test("仅记录已知错误类型和 HTTP 状态，不附带敏感内容", () =>
   assert.equal(safeError(new Error("HTTP 403 simulated-content")), "操作失败，详细信息已隐藏");
   assert.equal(safeError(new SyntaxError("simulated-content")), "数据格式无效");
 });
+
+test("私有账号备份改名后和本机数据库都不得进入公开站点", t => {
+  const root=site(t),path=join(root,'history','renamed.json');
+  for(const body of [
+    {format:'infodiff-account',v:1,box:'synthetic-marker'},
+    {format:'infodiff-private-plan',v:1},
+    {type:'infodiff-learning',version:1},
+    {format:'infodiff-reader',version:1},
+  ]){
+    writeFileSync(path,JSON.stringify(body));
+    assert.throws(()=>assertPublicSite(root),e=>/私有/.test(safeError(e))&&!safeError(e).includes('synthetic-marker'));
+  }
+  writeFileSync(path,'{}');
+  writeFileSync(join(root,'accounts-v1.sqlite-wal'),'synthetic-marker');
+  assert.throws(()=>assertPublicSite(root),/私有/);
+});
