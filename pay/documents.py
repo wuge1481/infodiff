@@ -43,8 +43,13 @@ def parse_document(data, sections, body='', seed=None):
         if omit:
             config['omit'] = omit
         try:
-            parse = choose_extract if reader==choose_pdf and section.get('extract') else reader
-            year, rows = parse(tables, config, compact(body), seed['year'] if seed else None)
+            fixed = seed['year'] if seed else None
+            if config.get('template')=='wz-occupations':
+                from wenzhou import occupations
+                year, rows = occupations(tables, config, compact(body), fixed, reader==choose_pdf)
+            else:
+                parse = choose_extract if reader==choose_pdf and section.get('extract') else reader
+                year, rows = parse(tables, config, compact(body), fixed)
             entry = dict(key=key, year=year, rows=rows, sha256=proof, level=section['level'])
             if section.get('area'):
                 entry['area'] = section['area']

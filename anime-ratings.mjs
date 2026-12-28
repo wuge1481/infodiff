@@ -1,4 +1,5 @@
 // Only enrich the current seasonal selection. Do not crawl individual shows or store user data.
+import {loadMalSnapshot,recentSnapshot} from './mal-archive.mjs';
 const validId=n=>Number.isSafeInteger(n)&&n>0;
 const votes=n=>Number.isSafeInteger(n)&&n>0&&n<=100_000_000;
 const score=n=>Number.isFinite(n)&&n>0&&n<=10;
@@ -44,7 +45,8 @@ export function joinBangumi(items,subjects,mapping,today){
   for(const r of subjects){
     if(!validId(r?.id)||r.type!==2||r.nsfw||!dates.test(r.date)||!key(r.name))continue;
     const old=grouped.get(r.id);
-    if(!old||(!old.rating&&r.rating))grouped.set(r.id,r);
+    const complete=s=>score(s?.rating?.score)&&votes(s?.rating?.total);
+    if(!old||(!complete(old)&&complete(r)))grouped.set(r.id,r);
     unique(names,exactKey(r.name,r.date),r.id);
   }
   const out=new Map();
@@ -81,23 +83,30 @@ export function joinMal(items,shows,today){
   return out;
 }
 
-async function json(url){
-  const r=await fetch(url,{headers:{'User-Agent':agent,Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(12500)});
-  if(!r.ok||Number(r.headers.get('content-length'))>3500000)throw Error('HTTP '+r.status);
+async function readText(url,limit=3500000,accept='application/json'){
+  const r=await fetch(url,{headers:{'User-Agent':agent,Accept:accept},redirect:'error',signal:AbortSignal.timeout(18000)});
+  if(!r.ok||Number(r.headers.get('content-length'))>limit)throw Error('HTTP '+r.status);
   const chunks=[];let size=0;
   for await(const chunk of r.body){
-    if((size+=chunk.length)>3500000)throw Error('oversize');
+    if((size+=chunk.length)>limit)throw Error('oversize');
     chunks.push(chunk);
   }
-  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  return Buffer.concat(chunks).toString('utf8');
 }
+const json=async url=>JSON.parse(await readText(url));
 
 async function china(list,calendar,today,read,pause){
   const subjects=[],links=[];
   if(calendar?.status==='ok')for(const d of calendar.days)for(const t of d.items){
     subjects.push({id:t.id,type:2,date:t.airDate,name:t.name,name_cn:t.nameCn,rating:{total:t.votes,score:t.score}});
   }
-  const months=[...new Set(list.map(it=>it.start.slice(0,7)))].sort().reverse();
+  const counts=new Map();
+  for(const it of list){
+    const month=it.start.slice(0,7);
+    counts.set(month,(counts.get(month)||0)+1);
+  }
+  // Prioritize premiere months even when the API only serves a few pages.
+  const months=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||b.localeCompare(a));
   let errors=0,pages=0,mappingMiss=0;
   for(const m of months.slice(0,10)){
     const [year,month]=m.split('-').map(Number);
@@ -141,7 +150,26 @@ async function globalScores(list,quarters,today,read,pause){
   return {rows:joinMal(list,shows,today),pages,errors};
 }
 
-export async function collectRatings(data,previous,{read=json,pause=wait}={}){
+async function withBackup(list,quarters,today,read,pause,archive){
+  const primary=await globalScores(list,quarters,today,read,pause);
+  const missing=list.filter(it=>validId(it.idMal)&&!primary.rows.has(it.id));
+  if(!missing.length||!archive)return primary;
+  try{
+    const {rows,snapshot}=await archive(list,today,readText);
+    if(!recentSnapshot(snapshot,today))return primary;
+    const fallback=joinMal(list,rows,snapshot.date);
+    let count=0;
+    for(const [id,item] of fallback){
+      if(primary.rows.has(id))continue;
+      primary.rows.set(id,{...item,match:'snapshot'});
+      count++;
+    }
+    if(count)primary.snapshot={revision:snapshot.revision,date:snapshot.date,count};
+  }catch{/* Keep live results and existing dated records if the archive is down. */}
+  return primary;
+}
+
+export async function collectRatings(data,previous,{read=json,pause=wait,archive=read===json?loadMalSnapshot:null}={}){
   const today=data.today,all=new Map();
   for(const q of data.quarters)for(const it of q.items)if(!q.stale||!all.has(it.id))all.set(it.id,it);
   const list=[...all.values()].filter(it=>validId(it.id)&&dates.test(it.start)&&it.start<=today&&it.status!=='NOT_YET_RELEASED');
@@ -150,7 +178,8 @@ export async function collectRatings(data,previous,{read=json,pause=wait}={}){
   async function update(site,collect){
     const old=before[site];
     // The regular site refresh runs several times each day. Reuse a healthy daily result.
-    const sameDay=old?.checked===today&&old.status==='ok';
+    const sameDay=old?.checked===today&&(old.status==='ok'||site==='mal'&&old.status==='partial'&&
+      recentSnapshot(old.snapshot,today)&&old.snapshot.count>0);
     let result={rows:new Map(),errors:0,pages:0};
     if(!sameDay&&list.length)try{result=await collect()}catch{result.errors++}
     let retained=0;
@@ -163,26 +192,35 @@ export async function collectRatings(data,previous,{read=json,pause=wait}={}){
           (site!=='mal'||prior.id===it.idMal)&&score(prior.score)&&votes(prior.count)&&
           near(prior.asOf,today,14)&&prior.asOf<=today){
         row={...prior};
-        if(!sameDay||prior.stale||prior.asOf!==today){row.stale=true;retained++}
+        const archived=prior.match==='snapshot'&&site==='mal'&&recentSnapshot(old?.snapshot,today)&&prior.asOf===old.snapshot.date;
+        if(!sameDay||prior.stale||(prior.asOf!==today&&!archived)){row.stale=true;retained++}
         claimed.add(row.id);
       }
       if(!row)continue;
       (entries[id]??={start:it.start})[site]=row;
     }
-    if(sameDay)return {...old,retained};
+    if(sameDay){
+      const next={...old,retained};
+      if(old.snapshot){
+        const count=Object.values(entries).filter(e=>e.mal?.match==='snapshot'&&!e.mal.stale).length;
+        if(count)next.snapshot={...old.snapshot,count};
+        else delete next.snapshot;
+      }
+      return next;
+    }
     const status=!list.length?'empty':result.rows.size?(result.errors?'partial':'ok'):retained?'stale':result.errors?'error':'empty';
     return {status,checked:today,pages:result.pages,errors:result.errors,retained,
-      ...(site==='bgm'?{mappingMiss:result.mappingMiss||0}:{})};
+      ...(site==='bgm'?{mappingMiss:result.mappingMiss||0}:result.snapshot?{snapshot:result.snapshot}:{})};
   }
   const [bgm,mal]=await Promise.all([
     update('bgm',()=>china(list,data.bangumi,today,read,pause)),
-    update('mal',()=>globalScores(list,data.quarters,today,read,pause)),
+    update('mal',()=>withBackup(list,data.quarters,today,read,pause,archive)),
   ]);
   data.ratings={version:1,bgm,mal,entries};
   for(const site of platforms){
     const meta=data.ratings[site];
     const count=Object.values(entries).filter(row=>row[site]).length;
-    const name=site==='mal'?'MyAnimeList · Jikan':'Bangumi 评分';
-    data.sources.push({id:site+'Scores',name,home:site==='mal'?'https://jikan.moe/':'https://bgm.tv/',status:meta.status,count});
+    const name=site==='mal'?(meta.snapshot?'MyAnimeList · 含档案':'MyAnimeList · Jikan'):'Bangumi 评分';
+    data.sources.push({id:site+'Scores',name,home:site==='mal'?'https://myanimelist.net/':'https://bgm.tv/',status:meta.status,count});
   }
 }

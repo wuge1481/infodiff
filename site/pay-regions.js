@@ -1,7 +1,7 @@
-import {esc,external,icon,matches} from './ui.js?v=39';
-import {catalog,amount,wages,surveys,latestYear} from './work-core.js?v=39';
-import {dataset} from './pay-history.js?v=39';
-import {referenceEntry,referenceHit,referenceMenu,referenceView} from './pay-reference.js?v=39';
+import {esc,external,icon,matches} from './ui.js?v=40';
+import {catalog,amount,wages,surveys,latestYear} from './work-core.js?v=40';
+import {dataset} from './pay-history.js?v=40';
+import {referenceEntry,referenceHit,referenceMenu,referenceView} from './pay-reference.js?v=40';
 
 const issues={
   network:'连接失败',timeout:'读取超时',access:'站点限制访问',http:'请求失败',size:'文件大小异常',
@@ -55,16 +55,18 @@ function details(src){
 function routes(src){
   const list=src.alternates||[];
   if(!list.length)return '';
-  const open=list.filter(r=>r.state!=='failed'),hits=open.filter(r=>r.matches.length);
+  const open=list.filter(r=>r.state!=='failed'),hits=open.filter(r=>r.state==='hit');
   return `<details class="pr-queue pr-alternates" data-reading><summary>官方补充渠道 · ${open.length}/${list.length} 可读${hits.length?' · '+hits.length+' 路有匹配':''}</summary>
     ${list.map(r=>`<div>${external(r.url,esc(r.title)+' ↗')}
-      <small>${r.checked} · ${r.kind==='reprint'?'同口径转载核验':'补充公告'} · ${r.state==='failed'?esc(issues[r.issue]||'暂不可读'):r.state==='hit'?r.matches.length+' 条相关发布':'本次目录未匹配'}</small>
+      <small>${r.checked} · ${r.kind==='reprint'?'同口径转载核验':r.basis==='average'?'平均工资参考 · 不入职业榜':'补充公告'} · ${r.state==='failed'?esc(issues[r.issue]||'暂不可读'):r.state==='hit'?r.matches.length+' 条相关发布':'本次目录未匹配'}</small>
       ${r.state==='failed'&&r.matches.length?`<small>上次可读 ${esc(r.success)}</small>`:''}
       ${r.matches.map(m=>external(m.url,esc(m.label)+' ↗','pr-related')).join('')}</div>`).join('')}
-    <p>目录可读仅表示能检查公告。补充公告可能只覆盖一个城市，不能替代省级数据。转载通过调查范围、年份与分位数校验后才会入表。</p></details>`;
+    <p>目录可读仅表示能检查公告。省市分开统计，平均工资仅作参考。只有同口径转载通过范围、年份和分位数校验后才会入表。</p></details>`;
 }
 function scopeNote(key){
   if(key==='xining'||key==='xiningSmall')return '按发布说明中的实际工资年度标注。2025 年报告调查的是 2024 年工资，中类和小类分开。';
+  if(key==='wenzhou')return '全行业职业细类。2024、2025 年版分别调查 2023、2024 年工资，不含另列的重点产业表。';
+  if(key==='ningbo')return '分职业企业从业人员工资价位，按工资年度列出，不混入技能等级表。';
   if(key==='gs')return '2020 至 2025 年涉及多版职业分类，仅以同名职业对照。';
   if(key==='js')return '2025 年表中两处名称在原件已截断，保留原文。';
   if(key==='delta')return '仅限上海青浦、江苏吴江、浙江嘉善的制造业样本。';
@@ -121,6 +123,7 @@ function regionView(w,q=''){
   const backup=pool.filter(r=>r.src.alternates?.length);
   const readable=backup.filter(r=>r.src.alternates.some(a=>a.state!=='failed'));
   const hits=readable.filter(r=>r.src.alternates.some(a=>a.state==='hit'));
+  const occupationHits=hits.filter(r=>r.src.alternates.some(a=>a.state==='hit'&&a.basis!=='average'));
   const list=pool.filter(({src,groups})=>{
     if(w.scope==='tables'&&!groups.length)return false;
     if(w.scope==='gaps'&&src.state==='ok')return false;
@@ -153,7 +156,7 @@ function regionView(w,q=''){
     <div class="pr-tools">
       <div><h2>${q?'匹配的来源':'调查目录'} <small aria-live="polite">${list.length} 个</small></h2>
       <p>每周检查，读取失败后隔天重试。${active?'本地区':'全站'} ${active?pool.filter(r=>r.src.checked&&['ok','review'].includes(r.src.state)).length:checked} / ${pool.length} 个主渠道完整可读。工资年度以调查期为准。</p>
-      ${backup.length?`<p>另有 ${backup.length} 个来源接受补充检查，${readable.length} 个能读到备用目录，${hits.length} 个找到相关发布。补充结果单列。</p>`:''}</div>
+      ${backup.length?`<p>另有 ${backup.length} 个来源接受补充检查，${readable.length} 个能读到备用目录，${hits.length} 个找到相关发布，其中 ${occupationHits.length} 个涉及职业薪酬。平均工资仅作参考。</p>`:''}</div>
       <select data-w-field="scope" aria-label="筛选地区来源">${[['all','全部来源'],['tables','有职业数据'],['gaps','待核或异常'],['backup','有补充渠道'],['matches','补充有匹配']].map(([v,t])=>
         `<option value="${v}"${w.scope===v?' selected':''}>${t}</option>`).join('')}</select>
       <button type="button" class="w-find" data-w-act="find">${icon('search',15)} 搜索</button>

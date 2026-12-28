@@ -2,6 +2,15 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-28 · v40 补充来源与首轮上线复核
+
+同一分支 `codex/v39-hours-sources` 继续自 [v39 正式数据 06f41b1](https://github.com/wuge1481/infodiff/commit/06f41b124be1365c72806197a29bc61430ed5c36)。[首次部署](https://github.com/wuge1481/infodiff/actions/runs/52255493486)与离线回归均已通过。复现了旧版标签页覆盖学习标记，检查了新版保留进度、跨页同步、备份合并和离线首次打开地图。详情见[协调留言](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8144459511)。v40 上线实测和提交号见 #4 后续交接。
+
+- [薪酬周检](PAY.md)增加宁波、温州，保留原 29 组检查，分开显示人社公告与统计局平均数。`pay/wenzhou.py` 要求正文和调查期一致。`pay-reports.json` 留存历史表和机构原文，状态由 Actions 写入。本地跨网测试仅供排查。
+- Jikan 在首轮部署时无有效数据。`mal-archive.mjs` 校验公开档案版本，`anime-ratings.mjs` 仅填缺项，`site/anime-scores.js` 展示日期、人数和原站链接。抓取未获新版本时保留有期限的旧值，旧值不参排。
+- `brief-language.mjs` 处理快讯标记和连续要点。只改显示标题，保留证据与原始来源。`translation.mjs` 将无需翻译的中文和裸网址从缺译统计排除。
+- 回退时先保留新年度数据和本机学习记录。可单独关闭档案补充或暂停新增来源的解析，勿回推旧快照。同步检查离线缓存键和资源版本。
+
 ## 2026-12-28 · v39 题库复习、简报翻译、工时与新番口碑
 
 分支 `codex/v39-hours-sources` 基于 [4bcdc39](https://github.com/wuge1481/infodiff/commit/4bcdc39892cea7377e33c808fba64ac26b0654e0)。[协调记录](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8142544379)、[简报补充](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8142565703)和[题库补充](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8142943829)见 #4。线上提交与执行结果以后续留言为准。

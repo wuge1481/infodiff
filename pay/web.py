@@ -13,7 +13,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Requ
 from readers import Page, Review, compact
 from retry import failure, retry_https
 
-AGENT = 'Mozilla/5.0 (compatible; Infodiff/39; +https://github.com/wuge1481/infodiff)'
+AGENT = 'Mozilla/5.0 (compatible; Infodiff/40; +https://github.com/wuge1481/infodiff)'
 
 
 def origins(config):

@@ -1,7 +1,7 @@
 // 新番时间线：季度番表（AniList）与每周放送日（AniList 下一话时间 + Bangumi 中文周表）。
 // 下一话换算为北京时间，中文周表保留来源星期。页面只做索引，跳转来源站查看详情。
-import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=39';
-import {readScores,scoreLinks,scoreView,rankScores} from './anime-scores.js?v=39';
+import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=40';
+import {readScores,scoreLinks,scoreView,rankScores} from './anime-scores.js?v=40';
 
 const DAYS = ['', '周一', '周二', '周三', '周四', '周五', '周六', '周日'];
 const GENRES = {
@@ -68,7 +68,7 @@ function quarterCard(it) {
 }
 
 function weekItem(it) {
-  const scores=it.scores.filter(r=>!r.stale).map(r=>r.label+' '+r.score.toFixed(r.key==='mal'?2:1)).join(' · ');
+  const scores=it.scores.filter(r=>!r.stale).map(r=>r.label+' '+r.score.toFixed(r.key==='mal'?2:1)+(r.archived?' 档案 '+r.asOf.slice(5):'')).join(' · ');
   const inner = `${poster(it.cover)}<span><b>${esc(it.nameCn || it.title)}</b><small>${esc(it.slot.text)}</small>${scores?`<small>${esc(scores)}</small>`:''}</span>`;
   return `<li>${external(it.siteUrl, inner)}</li>`;
 }

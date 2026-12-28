@@ -308,7 +308,8 @@ def collect(configs, baseline, fetch, today, force=False):
             unchanged.update(checked=today.isoformat(),next=(today+DAY).isoformat(),
                              errors=['internal'],state='unavailable',pending=old.get('pending',[]))
             return unchanged,[]
-    with ThreadPoolExecutor(max_workers=7) as pool:
+    # Distinct hosts may overlap. Fetcher still serializes requests per origin.
+    with ThreadPoolExecutor(max_workers=10) as pool:
         updates = list(pool.map(work,configs))
     for record,extra in updates:
         tables.extend(extra)

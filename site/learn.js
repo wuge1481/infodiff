@@ -1,7 +1,7 @@
-import { esc, matches, external } from './ui.js?v=39';
+import { esc, matches, external } from './ui.js?v=40';
 import { currentWeek as weekNo, currentPaper, readList, readStages, writeLearning, recordQuiz, recordPractice,
-  learningBackup, parseBackup, mergeBackup } from './study-log.js?v=39';
-import { renderBank, tagline, backupTools } from './study-bank.js?v=39';
+  learningBackup, parseBackup, mergeBackup } from './study-log.js?v=40';
+import { renderBank, tagline, backupTools } from './study-bank.js?v=40';
 
 // 「计算机通识」板块：每日一词 / 知识地图 / 学习路径 / 每周小测 / 资源库 / 进度。
 // 概念覆盖 AI 专题与计算机基础（网络、安全、硬件、编程、算法）。

@@ -63,3 +63,19 @@ test('缺译留原题，保留产品名、完整字符，拒绝报错文字和�
   assert.equal(titles.done,0);
   assert.equal(item.titleZh,'');
 });
+
+test('只将真正的突发新闻前缀修成快讯，重用当天标题也纠正误译，保留原文证据',async()=>{
+  const title='BREAKING | Company releases new robot - More tools announced - Another line';
+  const titleZh='打破|这家公司发布新款机器人 - 宣布更多工具 - 还有一条';
+  const t=topicFor('',{title,titleZh},true);
+  assert.equal(t.topic,'快讯 · 这家公司发布新款机器人');
+  assert.equal(topicFor('',{title:'Breaking a speed record',titleZh:'打破世界速度纪录'},true).topic,'打破世界速度纪录');
+  const row={topic:titleZh,topicTranslation:'source',sources:[{title}]};
+  assert.deepEqual(await retryHeadings({items:[row]},assert.fail),{changed:true,missing:0});
+  assert.equal(row.topic,t.topic);
+  assert.equal(row.sources[0].title,title);
+  const hot=[{kind:'intl',items:[{title},{title:'中文 词组'},{title:'example.org'}]}];
+  const r=await applyTranslation({platforms:hot},{platforms:[{kind:'intl',items:[{title,titleZh}]}]},assert.fail);
+  assert.deepEqual(r.titles,{total:1,done:1,reused:1});
+  assert.ok(hot[0].items[0].titleZh.startsWith('快讯 · '));
+});

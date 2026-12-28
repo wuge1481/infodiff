@@ -1,10 +1,10 @@
-import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=39';
-import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=39';
-import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=39';
-import {validCatalog} from './track-record.js?v=39';
-import {currentIndex} from './consensus.js?v=39';
-import {natureSources} from './nature.js?v=39';
-import {community} from './community.js?v=39';
+import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=40';
+import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=40';
+import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=40';
+import {validCatalog} from './track-record.js?v=40';
+import {currentIndex} from './consensus.js?v=40';
+import {natureSources} from './nature.js?v=40';
+import {community} from './community.js?v=40';
 
 export const research={pulse:'报道对照',changes:'上次以来',outside:'视野之外',timeline:'追踪',globe:'世界地图',annals:'历史今天'};
 export const personal={desk:'工作台',library:'稍后读',follow:'关注',subscriptions:'订阅',status:'运行状态',community:'共建'};

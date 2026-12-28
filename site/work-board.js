@@ -1,16 +1,16 @@
-import {payState,payLink,payView} from './pay-history.js?v=39';
-import {hourView,hourAction} from './work-hours.js?v=39';
-export {offerInput} from './work-hours.js?v=39';
-import {historyView,historyAction,payHeader} from './work-history.js?v=39';
-import {esc,external,icon,matches} from './ui.js?v=39';
-import {atlasView,atlasAction} from './pay-atlas.js?v=39';
-import {regionView,sourceGuide} from './pay-regions.js?v=39';
-import {referenceAction} from './pay-reference.js?v=39';
-import {nationalRows as national} from './work-core.js?v=39';
-import {axes,describe,labels} from './work-paths.js?v=39';
-import {evidence,skills,types,routes,unitText,rate,incomeOrder} from './income-data.js?v=39';
+import {payState,payLink,payView} from './pay-history.js?v=40';
+import {hourView,hourAction} from './work-hours.js?v=40';
+export {offerInput} from './work-hours.js?v=40';
+import {historyView,historyAction,payHeader} from './work-history.js?v=40';
+import {esc,external,icon,matches} from './ui.js?v=40';
+import {atlasView,atlasAction} from './pay-atlas.js?v=40';
+import {regionView,sourceGuide} from './pay-regions.js?v=40';
+import {referenceAction} from './pay-reference.js?v=40';
+import {nationalRows as national} from './work-core.js?v=40';
+import {axes,describe,labels} from './work-paths.js?v=40';
+import {evidence,skills,types,routes,unitText,rate,incomeOrder} from './income-data.js?v=40';
 import {surveys,pdf,nationalURL,groups,facets,measures,careerMeasures,costs,sectors,units,
-  totalCount,pathCount,amount,cap,columnLabels,highLow,catalog,reportError,latestYear,wages,boardState,ranked,salaryRows,benefitRows,industryRows,industryValue} from './work-core.js?v=39';
+  totalCount,pathCount,amount,cap,columnLabels,highLow,catalog,reportError,latestYear,wages,boardState,ranked,salaryRows,benefitRows,industryRows,industryValue} from './work-core.js?v=40';
 
 
 const ncss='https://www.ncss.cn/';
@@ -338,6 +338,6 @@ function workAction(el,{state,render,notify,main,search}) {
   }
 }
 
-export {installReports} from './pay-history.js?v=39';
+export {installReports} from './pay-history.js?v=40';
 export const reportFailure=()=>reportError;
 export {workPage,workAction,workSearch};

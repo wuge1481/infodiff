@@ -1,7 +1,7 @@
-import {esc,external,matches} from './ui.js?v=39';
-import {national} from './work-data.js?v=39';
-import {catalog,wages,surveys,latestYear,groups,ranked,roleSearch} from './work-core.js?v=39';
-import {hoursByYear} from './hour-data.js?v=39';
+import {esc,external,matches} from './ui.js?v=40';
+import {national} from './work-data.js?v=40';
+import {catalog,wages,surveys,latestYear,groups,ranked,roleSearch} from './work-core.js?v=40';
+import {hoursByYear} from './hour-data.js?v=40';
 
 const modes={industry:'行业榜',jobs:'岗位试算',compare:'两份工作对比'};
 const sort={hourly:'折合时薪高',salary:'年工资高',hours:'周工时短',long:'长工时占比低'};

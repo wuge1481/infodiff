@@ -1,4 +1,4 @@
-import {chip,esc,external} from './ui.js?v=39';
+import {chip,esc,external} from './ui.js?v=40';
 
 const platforms={
   ani:['AniList','https://anilist.co/anime/'],
@@ -23,7 +23,9 @@ export function readScores(it,entry,today){
     if(key!=='ani'&&(!date(r.asOf)||r.asOf>today||r.asOf<it.start))continue;
     const [label,base]=platforms[key];
     const count=validId(r.count)&&r.count<=1e8?r.count:null;
-    out.push({key,label,href:base+r.id,score:r.score,count,stale:!!r.stale,asOf:date(r.asOf)?r.asOf:'',
+    const archived=key==='mal'&&r.match==='snapshot';
+    const stale=!!r.stale||archived&&Date.parse(today)-Date.parse(r.asOf)>7*86400000;
+    out.push({key,label,href:base+r.id,score:r.score,count,stale,archived,asOf:date(r.asOf)?r.asOf:'',
       name:key==='bgm'&&typeof r.name==='string'?r.name:''});
   }
   return out;
@@ -35,9 +37,9 @@ export function scoreLinks(it,minimum=0,used=null){
     const count=r.count?number(r.count)+' 人评分':'人数未公布';
     const hint=r.stale?'旧值':!r.count?'人数未知':r.count<minimum?'样本少':'';
     const active=used?.includes(r.key);
-    const title=[r.label+' '+r.score.toFixed(2)+' / 10',count,r.asOf&&'采集于 '+r.asOf,hint].filter(Boolean).join(' · ');
+    const title=[r.label+' '+r.score.toFixed(2)+' / 10',count,r.asOf&&(r.archived?'公开档案 ':'采集于 ')+r.asOf,hint].filter(Boolean).join(' · ');
     return external(r.href,`<span title="${esc(title)}"><span>${r.label} ↗</span><strong>${r.score.toFixed(r.key==='mal'?2:1)}</strong>
-      <small>${r.count?number(r.count)+' 人':'人数未知'}</small>${hint&&r.count?`<small>${hint}${r.stale&&r.asOf?' '+r.asOf:''}</small>`:''}</span>`,'as-one as-'+r.key+(active?' as-in':'')+(hint?' as-excluded':''));
+      <small>${r.count?number(r.count)+' 人':'人数未知'}</small>${r.archived&&!r.stale?`<small>档案 ${esc(r.asOf.slice(5))}</small>`:''}${hint&&r.count?`<small>${hint}${r.stale&&r.asOf?' '+r.asOf:''}</small>`:''}</span>`,'as-one as-'+r.key+(active?' as-in':'')+(hint?' as-excluded':''));
   }).join('')}</div>`;
 }
 
@@ -74,9 +76,13 @@ export function scoreView(items,quarters,state,match,poster,data){
   const ranks=rankScores(items,source,+min,key);
   const list=ranks.filter(({it})=>match(it));
   const any=Object.hasOwn(platforms,source);
+  const snapshot=data.ratings?.mal?.snapshot;
+  const copy=snapshot&&/^[a-f0-9]{40}$/.test(snapshot.revision)&&date(snapshot.date)
+    ?external('https://github.com/meesvandongen/anime-dataset/commit/'+snapshot.revision,esc(snapshot.date)+' 档案 ↗'):'';
   const errors={error:'暂时不可用',partial:'部分可用',stale:'沿用旧值',empty:'本期无匹配'};
   const status=['bgm','mal'].flatMap(k=>{
     const r=data.ratings?.[k];
+    if(k==='mal'&&copy)return 'MyAnimeList · '+snapshot.date+' 档案补充 '+Number(snapshot.count)+' 部';
     return r&&errors[r.status]?labels[k]+' '+errors[r.status]:[];
   }).join(' · ');
   const count=ranks.length;
@@ -88,7 +94,8 @@ export function scoreView(items,quarters,state,match,poster,data){
     <div class="chips" role="group" aria-label="各站最低评分人数">${choices(cutoffs,'category',min)}</div>
     <div class="chips" role="group" aria-label="季度筛选">${choices(season,'filter',key)}</div>
     <details data-reading><summary>怎么算分，为什么有些作品没有入榜？</summary>
-      <p>分数统一为十分制。AniList 的百分制均分除以 10，人数取评分分布总和。Bangumi 取评分人数，MyAnimeList 经 Jikan 读取。平台之间不合计人数，也不把热度或追番人数计入评分。</p>
+      <p>分数统一为十分制。AniList 的百分制均分除以 10，人数取评分分布总和。Bangumi 取评分人数，MyAnimeList 优先经 Jikan 读取。平台之间不合计人数，也不把热度或追番人数计入评分。</p>
+      ${copy?`<p>MyAnimeList 缺项取自 meesvandongen 的 ${copy}。标注的是整表提交日，条目约每周分批更新，实际评分可能更早。只用最近七天内发布的表，同站每部只计一次。</p>`:''}
       <p>按站逐一检查人数门槛，带底色的分数参与排序。缺分、旧值、未开播或无法确认同一季度作品时不参与。最多保留 14 天的跨站旧分供查看。分数保留两位，同分并列。搜索保留原排名。</p>
       <p>采集日 ${esc(data.today||'待更新')}。分数来自不同观众，样本和评分习惯会影响结果。${esc(status)}</p>
     </details>${status?`<p class="note">${esc(status)}</p>`:''}

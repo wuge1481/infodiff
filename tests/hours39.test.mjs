@@ -1,11 +1,11 @@
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {hoursByYear} from '../site/hour-data.js?v=39';
+import {hoursByYear} from '../site/hour-data.js?v=40';
 import {hourRank,hourState,hourView,industryHours,offerValue,roleHours} from '../site/work-hours.js';
-import {catalog,totalCount,wages} from '../site/work-core.js?v=39';
-import {installReports as useReports,sourceAt,dataset} from '../site/pay-history.js?v=39';
-import {archive} from '../site/pay-series.js?v=39';
+import {catalog,totalCount,wages} from '../site/work-core.js?v=40';
+import {installReports as useReports,sourceAt,dataset} from '../site/pay-history.js?v=40';
+import {archive} from '../site/pay-series.js?v=40';
 import {readCatalog} from '../site/pay-catalog.js';
 import {regionView} from '../site/pay-regions.js';
 const raw=JSON.parse(readFileSync(new URL('../site/data/pay-reports.json',import.meta.url)));
@@ -96,4 +96,44 @@ test('官方补充与主渠道状态分栏，跨域伪造的备用条目不能�
   assert.equal(page2024.reprint,mirror.url);
   assert.equal(catalog.entries.get('xiningSmall').editions.get(2024).rows.length,219);
   assert.equal(catalog.entries.get('xining').editions.get(2024).rows.length,60);
+});
+
+test('宁波、温州使用调查年和市级样本，工时试算按职业中位数，旧年可查',()=>{
+  useReports(raw);
+  for(const [key,year,n] of [['ningbo',2025,384],['wenzhou',2024,360],['wenzhou',2023,390]]){
+    const source=catalog.entries.get(key);
+    const table=source.editions.get(year);
+    assert.equal(source.source.province,'浙江');
+    assert.equal(table.rows.length,n);
+    assert.ok(table.url.startsWith(key==='ningbo'?'https://rsj.ningbo.gov.cn/':'https://hrss.wenzhou.gov.cn/'));
+    assert.equal(table.attachment,undefined);
+    assert.equal(table.published.slice(0,4),String(year+1));
+    for(const [i,r] of table.rows.entries())assert.equal(r[6],String(i+1));
+    const values=roleHours({...hourState(),source:key,schedule:'45'});
+    assert.equal(values.length,source.latest.rows.length);
+    assert.ok(values.every(v=>v.hours===45&&Number.isFinite(v.hourly)));
+    const medians=new Map(source.latest.lines.map(row=>[row.id,row.values[2]]));
+    assert.ok(values.every(v=>medians.get(v.id)===v.salary));
+  }
+  const edition=catalog.entries.get('wenzhou').editions.get(2024);
+  assert.equal(edition.rows[155][0],'其他交通运输、仓储物流和邮政业服务人员');
+  assert.equal(edition.rows[156][0],'前厅服务员');
+  assert.equal(edition.rows[156][3],50247);
+  assert.equal(edition.rows[156][7],17);
+  assert.ok(edition.rows.every(r=>!r[0].endsWith('员员')));
+});
+
+test('统计局平均工资可以查看原文，不能伪作同口径转载',()=>{
+  const copy=structuredClone(raw),src=copy.sources.find(r=>r.id==='dongguan');
+  src.routeVersion=40;
+  const route={title:'东莞市统计局 · 统计公报',url:'https://tjj.dg.gov.cn/tjzl/tjgb/',checked:'2026-12-28',
+    kind:'notice',basis:'average',state:'hit',matches:[{label:'东莞市平均工资',url:'https://tjj.dg.gov.cn/tjzl/tjgb/content/post_4556758.html'}]};
+  src.alternates=[route];
+  assert.ok(useReports(copy));
+  const html=regionView({region:src.id,scope:'matches'},'');
+  assert.match(html,/平均工资参考 · 不入职业榜/);
+  assert.match(html,/其中 0 个涉及职业薪酬/);
+  route.kind='reprint';
+  assert.throws(()=>readCatalog(copy),/补充渠道/);
+  assert.ok(useReports(raw));
 });

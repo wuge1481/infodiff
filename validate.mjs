@@ -174,6 +174,12 @@ if (anime) {
     for(const key of ['bgm','mal']){
       const meta=anime.ratings[key],used=new Set();
       check(['ok','partial','empty','stale','error'].includes(meta?.status)&&meta?.checked===anime.today,'评分采集状态异常 '+key);
+      let archived=0;
+      const snapshot=meta?.snapshot;
+      const editionAge=Date.parse(anime.today)-Date.parse(snapshot?.date);
+      if(snapshot)check(key==='mal'&&/^[a-f0-9]{40}$/.test(snapshot.revision)&&
+        /^\d{4}-\d\d-\d\d$/.test(snapshot.date)&&new Date(snapshot.date).toJSON()?.slice(0,10)===snapshot.date&&
+        editionAge>=0&&editionAge<=7*86400000&&Number.isInteger(snapshot.count)&&snapshot.count>0,'MAL 备用档案异常');
       for(const [id,row] of Object.entries(entries||{})){
         const it=shows.get(Number(id)),r=row?.[key];
         check(it&&it.start===row?.start&&it.start<=anime.today&&it.status!=='NOT_YET_RELEASED','跨站条目首播日异常 '+id);
@@ -182,8 +188,15 @@ if (anime) {
         used.add(r.id);
         check(Number.isFinite(r.score)&&r.score>0&&r.score<=10&&Number.isSafeInteger(r.count)&&r.count>0&&r.count<=1e8,'跨站评分或人数异常 '+id);
         const age=Date.parse(anime.today)-Date.parse(r.asOf);
-        check(/^\d{4}-\d\d-\d\d$/.test(r.asOf)&&r.asOf>=it?.start&&age>=0&&age<=14*86400000&&(!age||r.stale===true),'跨站评分日期异常 '+id);
+          const fromSnapshot=key==='mal'&&r.match==='snapshot'&&!r.stale;
+          if(fromSnapshot){
+            archived++;
+            check(snapshot?.date===r.asOf&&age<=7*86400000,'MAL 日期与快照不符 '+id);
+          }
+          check(/^\d{4}-\d\d-\d\d$/.test(r.asOf)&&r.asOf>=it?.start&&age>=0&&age<=14*86400000&&
+            (!age||r.stale===true||fromSnapshot),'跨站评分日期异常 '+id);
       }
+        check(archived===(snapshot?.count??0),'档案人数或作品数不符 '+key);
     }
   }
 }

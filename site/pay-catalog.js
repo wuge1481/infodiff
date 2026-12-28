@@ -1,5 +1,5 @@
 // Immutable 2025 reference tables remain available if the optional regional file is offline.
-import {wages as original,national} from './work-data.js?v=39';
+import {wages as original,national} from './work-data.js?v=40';
 
 const keyName=k=>typeof k==='string'&&/^[a-z][a-zA-Z0-9]{0,30}$/.test(k)&&
   !Object.hasOwn(Object.prototype,k)&&!['ns','np','whArchive','history','salary','hours','regions','atlas','service','paths','national','benefits'].includes(k);
@@ -20,6 +20,7 @@ function checkAlternates(src){
   requireValid(Array.isArray(routes)&&routes.length<=8&&Number.isInteger(src.routeVersion)&&
     routes.every(r=>text(r.title,60)&&official(r.url)&&date(r.checked)&&(!r.success||date(r.success))&&
       ['notice','reprint'].includes(r.kind)&&['hit','empty','failed'].includes(r.state)&&
+      (r.basis===undefined||r.kind==='notice'&&r.basis==='average')&&
       (!r.issue||safeIssue(r.issue))&&Array.isArray(r.matches)&&r.matches.length<=6&&
       (r.state==='failed'||(r.state==='hit')===!!r.matches.length)&&
       r.matches.every(x=>text(x.label,90)&&official(x.url)&&new URL(x.url).origin===new URL(r.url).origin)),
