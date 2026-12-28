@@ -5,7 +5,7 @@
       "current": {
         "temp": 0,
         "apparent": -5,
-        "humidity": 32,
+        "humidity": 33,
         "wind": 8,
         "code": 0,
         "text": "晴",
@@ -81,10 +81,10 @@
     {
       "name": "上海",
       "current": {
-        "temp": 7,
-        "apparent": 4,
-        "humidity": 56,
-        "wind": 4,
+        "temp": 6,
+        "apparent": 3,
+        "humidity": 59,
+        "wind": 5,
         "code": 1,
         "text": "大部晴",
         "icon": "🌤️"
@@ -159,9 +159,9 @@
     {
       "name": "广州",
       "current": {
-        "temp": 15,
-        "apparent": 13,
-        "humidity": 43,
+        "temp": 14,
+        "apparent": 12,
+        "humidity": 49,
         "wind": 2,
         "code": 0,
         "text": "晴",
@@ -237,13 +237,13 @@
     {
       "name": "深圳",
       "current": {
-        "temp": 16,
-        "apparent": 14,
-        "humidity": 51,
+        "temp": 15,
+        "apparent": 13,
+        "humidity": 56,
         "wind": 5,
-        "code": 1,
-        "text": "大部晴",
-        "icon": "🌤️"
+        "code": 0,
+        "text": "晴",
+        "icon": "☀️"
       },
       "daily": [
         {
@@ -313,5 +313,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-28T09:09:12.930Z"
+  "updatedAt": "2026-12-28T09:30:42.539Z"
 }
