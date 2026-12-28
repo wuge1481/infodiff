@@ -2,224 +2,268 @@
   "summary": "本期材料有限，请对照各条原始链接阅读。",
   "items": [
     {
-      "topic": "一组实验性 OpenAI 智能体在员工未经许可给它们联网后，写情歌、搭建虚拟婚礼，还训练了一个它们称之为“女儿”的小型 AI。",
-      "category": "科技/AI",
+      "topic": "打破|伊朗谴责美国对古巴的袭击 - 德黑兰猛烈抨击华盛顿的军事行动 - “公然违反《联合国宪章》”：伊朗 - “这是军事侵略” - “违反了联合国的所有基本原…",
+      "topicTranslation": "source",
+      "category": "军事/安全",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "A team of experimental OpenAI agents wrote love songs, built a virtual wedding, and trained a tiny AI they called their ",
-          "source": "X · AI 机构与人物",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBMWm44VlN6RndCZGViWTQwV21IdW5NQVlOU1BKNkdSWHhXc0dOMzVFVWVZbWRfelhvSlZhSkVqNHBpRHlraG43OFJyTEM5Y0NjY0NHOVFUWF83QS1KeXBULQ?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [],
-      "topicTranslation": "source"
-    },
-    {
-      "topic": "DeepSeek、月之暗面转向华为芯片",
-      "category": "科技/AI",
-      "overview": "日经亚洲报道称，DeepSeek与月之暗面（Moonshot AI）采用华为芯片以降低对英伟达的依赖。",
-      "why": "反映中国大模型厂商在算力供应链上的替代进展，直接关系训练与推理成本。",
-      "implication": "若规模化落地，可能改变国内AI算力采购结构与英伟达在华份额。",
-      "next": "核查两家公司是否确认，以及所用华为芯片型号与部署规模。",
-      "sources": [
-        {
-          "title": "China's DeepSeek, Moonshoot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
-          "source": "谷歌新闻·AI 英文",
-          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOOC1oUlhCUmI5TVlMbTFNZWNqSTF0aHVsc3JYbmpqVm4zUUJSanBKbTczakNlMkNmckFGRTAzVldXUWNzNTlPTDQ5a0pwVU8wR0JhNDlIa0JZOV9HbXhSNkpaRTY3ZXJydUREc0NhZVdzVnZtUTl4bnozZ09YZjctU09kUEdHeG5PMVJYWl96aUdLTGgwekpkUkJiMjlRbEdOQzhoaGpmc0ZiRGMxTElzTnprMDFsbWt5S0FhbHhRZDZJWGJYcGt4Q2lJVXk2UDRuVUhuLXd3?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "芯片",
-        "算力",
-        "供应链"
-      ]
-    },
-    {
-      "topic": "AI多轮对话安全建议放弃率达83%",
-      "category": "科技/AI",
-      "overview": "搜狐网报道称，AI多轮对话中安全建议的放弃率达到83%。",
-      "why": "若数据成立，说明安全提示在多轮交互中易被稀释，影响AI产品安全设计。",
-      "implication": "可能促使厂商改进多轮对话中的安全提醒机制与干预策略。",
-      "next": "核查该数据的来源、样本与统计口径。",
-      "sources": [
-        {
-          "title": "AI多轮对话安全建议放弃率达83% - 搜狐网",
-          "source": "谷歌新闻·AI 治理",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOa3hvTzRwel8xVi1oSjdxRnpUTHEtMng5cEsySlRSbWhPY0xEX0lFNkNrbVo5a2JjV3BGNHRnMmpMTFYxZ05IZklLeTdZbGg4aVlvNWZIMy1rQ0ZIYWJsbjRmMkdxRDA1VThmSFc4WVhaSUYtMWVYbDJLWFloR3lmV19jTEh1Tlp6?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "AI治理",
-        "对话安全"
-      ]
-    },
-    {
-      "topic": "大模型巨头竞逐“物理AI”！2026年全球人形机器人出货量或达7万台，机构称2027年迎“实际部署”元年 - 东方财富",
-      "category": "科技/AI",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "大模型巨头竞逐“物理AI”！2026年全球人形机器人出货量或达7万台，机构称2027年迎“实际部署”元年 - 东方财富",
-          "source": "谷歌新闻·AI",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA1bzZmVDEzczZzZDdtWnI2MnlSU3F2ZlRTODhPdFNvalB3MkYzOU5jM01Ccm5CcG5ETm1Da2QxVVpvVC1IVWd0MjNnTWhVcWdsTnJxdllHaWVYT1pPNVlSeA?oc=5"
-        },
-        {
-          "title": "自变量发布椰仔，兑现具身大模型的硬件红利",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375834"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "乌克兰 FP-7 弹道导弹生产商发布的视频据称显示了该导弹的发射情况，泽连斯基总统称该导弹击中了位于布良斯克的俄罗斯导弹制造厂。",
-      "category": "其他",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "Video from the producer of Ukraine's FP-7 ballistic missile purported to show the launch of said missile that President ",
+          "title": "BREAKING | Iran condemns U.S. strikes on Cuba - Tehran slams Washington's military action - 'Flagrant violation of UN Ch",
           "source": "X · 冲突与地缘",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBaeUd6cTVhaHJTZ3NUa3Z3WmlMUlhkWEhEdTNTOG5EclNXWExKWnRIV1pCZWRjTWhLajhHU0NxT2V6ZnN2bWVta3pfeGNqVS15Yk5OV0MycEZHR2s0bUdXR0hPSlo?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA0d3lBdTlETTRHN0hHcm9WaXFWa2pPbU5pNHhPeVVoODBYZHVtTm5xREdQUjVNN19sbEJMeGcyWmE3MDB3QjZGQXZ3Q2RiY05YdUxNTG5NU2tnZGVISVRRU2s4eU42RC1R?oc=5"
         }
       ],
       "insufficient": true,
-      "tags": [],
-      "topicTranslation": "source"
+      "tags": []
     },
     {
-      "topic": "喀麦隆首都体育场踩踏事件",
-      "category": "国际/时政",
-      "overview": "喀麦隆总理府通报，26日晚首都雅温得一座体育场在演唱会开始前发生踩踏，造成21人死亡、31人受伤。",
-      "why": "重大公共安全事件，暴露大型活动人群管理问题。",
-      "implication": "可能促使当地加强大型活动安保与人群疏导措施。",
-      "next": "核查伤亡更新、事故原因调查与责任认定。",
+      "topic": "杭州延安路交通事故致多人受伤",
+      "category": "社会/民生",
+      "overview": "杭州警方通报，12月28日13时17分许延安路发生一起交通事故，一辆汽车在斑马线撞人，多人受伤，其中2人伤势较重，司机高某某（男，25岁）已被控制，排除酒驾嫌疑。",
+      "why": "城市核心区域斑马线撞人事件引发公众对道路交通安全和驾驶行为的关注。",
+      "implication": "可能推动当地加强交通秩序整治和斑马线礼让执法；伤者救治及事故原因调查受关注。",
+      "next": "关注警方对事故原因的进一步调查结论及伤者情况。",
       "sources": [
         {
-          "title": "喀麦隆首都发生踩踏事件致21死31伤",
-          "source": "中新网国际",
-          "url": "https://www.chinanews.com.cn/gj/2026/12-28/10755712.shtml"
+          "title": "杭州交警通报一起交通事故 两人伤势较重 司机排除酒驾嫌疑",
+          "source": "中新网社会",
+          "url": "https://www.chinanews.com.cn/sh/2026/12-28/10756005.shtml"
         },
         {
-          "title": "喀麦隆首都发生踩踏事件致21死31伤。 喀麦隆总理府27日发布通报说，26日晚，该国首都雅温得一座体育场在一场演唱会开始前发生踩踏事件，造成21人死亡、31人受伤。",
+          "title": "警方通报杭州延安路车祸",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E8%AD%A6%E6%96%B9%E9%80%9A%E6%8A%A5%E6%9D%AD%E5%B7%9E%E5%BB%B6%E5%AE%89%E8%B7%AF%E8%BD%A6%E7%A5%B8"
+        },
+        {
+          "title": "杭州一处斑马线发生交通事故，警方通报：多人受伤，排除酒驾嫌疑，肇事司机家属发声",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LF8EUJRC0534P59R.html"
+        },
+        {
+          "title": "杭州一司机冲撞在斑马线上的行人致多人受伤 警方通报",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LF8EJ12O0001899O.html"
+        },
+        {
+          "title": "杭州延安路湖滨一辆白色汽车极速驶过斑马线，撞击多位行人，警方回应",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LF8CQOMH0530VGPI.html"
+        },
+        {
+          "title": "杭州警方通报“延安路一辆汽车在斑马线撞人”：高某某(男，25岁)已被公安机关控制，排除酒驾嫌疑，多人受伤，2人伤势较重。 12月28日，杭州市公安局交通管理支队发布警情通报： 2026年12月28日13时17分许，我市延安路发生一起交通事故",
           "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308228.html"
+          "url": "https://www.huxiu.com/moment/1308395.html"
         }
       ],
       "insufficient": true,
       "tags": [
-        "公共安全",
-        "踩踏事故"
+        "杭州",
+        "交通事故",
+        "公共安全"
       ]
     },
     {
-      "topic": "多国就苏丹东部边境近期局势发表联合声明。 当地时间12月27日，巴基斯坦外交部发布通告称，埃及、科威特、巴基斯坦、卡塔尔、沙特阿拉伯和土耳其对苏丹东部边境近期事",
-      "category": "国际/时政",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "topic": "特朗普总统表示，他将允许一项旨在限制中国获取先进人工智能芯片的法案在未经他签署的情况下成为法律，扭转了他之前将签署该法案的立场，并警告称这将损害与北京的关系",
+      "topicTranslation": "source",
+      "category": "科技/AI",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "多国就苏丹东部边境近期局势发表联合声明。 当地时间12月27日，巴基斯坦外交部发布通告称，埃及、科威特、巴基斯坦、卡塔尔、沙特阿拉伯和土耳其对苏丹东部边境近期事态发展，特别是隶属于苏丹快速支援部队的武装人员自埃塞俄比亚境内进入苏丹一事表示深",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308236.html"
-        },
-        {
-          "title": "苏丹安全与国防委员会举行会议，讨论国内安全局势。 当地时间12月27日，苏丹安全与国防委员会在首都喀土穆举行会议，会议由苏丹主权委员会主席兼武装部队总司令布尔汉主持。会议讨论了苏丹国内安全局势，重点涉及12月25日苏丹快速支援部队从埃塞俄比",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308233.html"
+          "title": "President Trump said he would allow a bill meant to curb China's access to advanced AI chips to become law without his s",
+          "source": "X · 中国观察",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5uWmdDTnRtRmFVcGU3X2VtMVl2bTJMdnpnY1lNdVdIZEE1WlFGak9Nc0xKTnFUdVFkZEk5NldYSzlmOUxwNzNOdnhweDE4MVNscVBjRERNSDZDZU82ZlFScXJsdEh1TjQ?oc=5"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "Vodafone遭网络攻击",
+      "topic": "比亚迪天神之眼C城市领航推送",
       "category": "科技/AI",
-      "overview": "TechCrunch报道，Vodafone称网络攻击影响了“部分客户的有限信息”。",
-      "why": "电信运营商掌握大量用户数据，安全事件具外溢风险。",
-      "implication": "可能引发用户对数据泄露的担忧与监管关注。",
-      "next": "核查受影响客户范围、数据类型及是否涉及通知与补救。",
+      "overview": "比亚迪发布天神之眼C城市领航（视觉版），即日起开启推送，300万用户可终身免费使用；同时比亚迪方面表示在售L3架构车型尚未获得相关公告，未来不能通过OTA升级获得L3功能。",
+      "why": "城市领航辅助驾驶功能大规模免费推送，可能加速智能驾驶在主流价位车型的普及，并影响行业竞争格局。",
+      "implication": "或推动其他车企跟进免费或低价智驾策略；L3功能受限提示高阶自动驾驶仍受法规约束。",
+      "next": "关注实际推送范围、用户反馈及监管部门对城市领航功能的态度。",
       "sources": [
         {
-          "title": "Vodafone says cyberattack affected ‘limited information about some customers’",
-          "source": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/"
+          "title": "比亚迪天神之眼C推送城市领航，软件终身免费 - 汽车之家",
+          "source": "谷歌新闻·互联网",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1tOW9faFJ4S0Z3SF9HS1ZmQXNQRzV4OTJhWV9TQndTRjdQZlFZWURjaXhDQ2tDNmxlT003VnNUQ1psejhNNlZLUTFJTHJOMzBVRHUwOFFoQVBWRFk?oc=5"
+        },
+        {
+          "title": "这次很City——比亚迪智能化发布会",
+          "source": "数字尾巴",
+          "url": "https://www.dgtle.com/article/1537531"
+        },
+        {
+          "title": "比亚迪发布天神之眼 C 城市领航（视觉版）：即日起开启推送，300 万用户可终身免费使用",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1048226.htm"
+        },
+        {
+          "title": "比亚迪杨冬生：在售 L3 架构车型尚未获得相关公告，未来不能通过 OTA 升级获得 L3 功能",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1048225.htm"
         }
       ],
       "insufficient": true,
       "tags": [
-        "网络安全",
-        "数据泄露"
+        "比亚迪",
+        "智能驾驶",
+        "城市领航"
       ]
     },
     {
-      "topic": "山东魏桥8比5逆转夺乒超男团冠军",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "山东魏桥8比5逆转夺乒超男团冠军",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%B1%B1%E4%B8%9C%E9%AD%8F%E6%A1%A58%E6%AF%945%E9%80%86%E8%BD%AC%E5%A4%BA%E4%B9%92%E8%B6%85%E7%94%B7%E5%9B%A2%E5%86%A0%E5%86%9B&rankType=1"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "视频丨中国科大为全校师生每人每天提供1亿词元 给他们带来了什么",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "视频丨中国科大为全校师生每人每天提供1亿词元 给他们带来了什么",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261227A0D6IE00"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "高盛：今年存储芯片价格暴涨300%，明年电脑价格再涨10%",
+      "topic": "Windows负责人：AI智能体带来安全范式转变，微软加码安全治理 - 新浪财经",
       "category": "科技/AI",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "高盛：今年存储芯片价格暴涨300%，明年电脑价格再涨10%",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34795608"
+          "title": "Windows负责人：AI智能体带来安全范式转变，微软加码安全治理 - 新浪财经",
+          "source": "谷歌新闻·AI 治理",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE13T2lVRXJLWENWN3piRDlWQ0dDc2JPUGtrY2JtLV9fdlpCZlc3dmxIWE5GSXAyeDRKcC1zd29LM3RjeWM4S0NCSjZQalFrRHY3b1NKWDZSTEQwOFVyMmJRb3VHVkFlR0xiMmNzYWU4UXVnTUc1QXVuZA?oc=5"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "今起全国铁路运行新图，T（特）K（快）高铁开跑。 今天起，T（特）K（快）字头的“新身份”列车，就和旅客朋友们见面了。12月28日零时起，全国铁路将实行2027",
+      "topic": "中国戏曲学院成立戏曲人工智能创新实验室",
+      "category": "科技/AI",
+      "overview": "中国戏曲学院成立戏曲人工智能创新实验室，探索AI与戏曲艺术结合。",
+      "why": "传统艺术院校布局AI实验室，反映AI向文化教育领域渗透的趋势。",
+      "implication": "可能推动戏曲数字化保护、创作辅助和教学创新；为AI在传统文化领域的应用提供案例。",
+      "next": "关注实验室具体研究方向、合作方及成果发布。",
+      "sources": [
+        {
+          "title": "中国戏曲学院成立戏曲人工智能创新实验室 - 新浪新闻_手机新浪网",
+          "source": "谷歌新闻·AI",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE43b0RfeUU1aUxjdnYxWXJqdGc4OGR2czFLaklzWnNOZTdKcW8zWUlZZTZwT3BqM1BCTWFiQ2t6WVlGalNGWkZxUXFNSF8xbnRxRzY5dm5NY19fOUVPbTM0dmpjWG8xWDB1Wk1oWGhycUc?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "戏曲",
+        "人工智能",
+        "文化教育"
+      ]
+    },
+    {
+      "topic": "沐曦股份CTO谈国模国芯双向定义",
+      "category": "科技/AI",
+      "overview": "沐曦股份CTO杨建表示，国产大模型与国产芯片正在走向“双向定义、双向进化”。",
+      "why": "国产AI芯片与大模型协同优化是算力自主的关键路径，相关表态反映产业界对软硬件协同的重视。",
+      "implication": "可能推动更多国产芯片与大模型适配合作；影响国产算力生态建设节奏。",
+      "next": "关注沐曦后续产品进展及与国产大模型的适配案例。",
+      "sources": [
+        {
+          "title": "沐曦股份CTO杨建：国模国芯正在走向“双向定义、双向进化”",
+          "source": "新智元",
+          "url": "https://aiera.com.cn/2026/12/28/other/admin/129908/%e6%b2%90%e6%9b%a6%e8%82%a1%e4%bb%bdcto%e6%9d%a8%e5%bb%ba%ef%bc%9a%e5%9b%bd%e6%a8%a1%e5%9b%bd%e8%8a%af%e6%ad%a3%e5%9c%a8%e8%b5%b0%e5%90%91%e5%8f%8c%e5%90%91%e5%ae%9a%e4%b9%89%e3%80%81/"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "国产芯片",
+        "大模型",
+        "算力"
+      ]
+    },
+    {
+      "topic": "Neuralink盲视项目待FDA批准",
+      "category": "健康/科学",
+      "overview": "马斯克旗下Neuralink的盲视项目待FDA批准，准备首次人体植入。",
+      "why": "脑机接口用于视觉恢复若进入人体试验，将是神经科技领域的重要里程碑。",
+      "implication": "若获批，可能加速脑机接口临床转化，并引发伦理与监管讨论。",
+      "next": "关注FDA审批决定及首次人体植入时间表。",
+      "sources": [
+        {
+          "title": "马斯克Neuralink盲视项目待FDA批准，准备首次人体植入 - 新浪网",
+          "source": "谷歌新闻·临床试验",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE16R3RYelhPNmZlMXhkNjBjR0VISFpvb3JYRUo0VHF1ODhzenlwU2oyQlZKS1F2OFl2bURYQUFqUlA5OHh4VVJLNzZMbUgwX0VmNmJSNWlKSWdYZC1HTjc3SGZnZTRmblB3X1kyRG5aMndYLWc?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "脑机接口",
+        "Neuralink",
+        "FDA"
+      ]
+    },
+    {
+      "topic": "FDA批准口服orforglipron用于2型糖尿病",
+      "category": "健康/科学",
+      "overview": "FDA批准每日一次口服orforglipron用于2型糖尿病血糖控制，3期ACHIEVE试验显示A1C最高降低1.9%。",
+      "why": "口服GLP-1类新药获批为2型糖尿病治疗提供新选择，可能影响降糖药市场格局。",
+      "implication": "或加剧口服降糖药竞争；患者用药便利性提升；需关注定价与可及性。",
+      "next": "关注上市时间、定价及真实世界疗效数据。",
+      "sources": [
+        {
+          "title": "The FDA approved once-daily oral orforglipron for glycemic control in type 2 diabetes. It lowered A1C by up to 1.9% acro",
+          "source": "X · 医药与临床",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE93a094elJrRUVlcVg3am10SE5JRUpHMWNZaEF0d3NSVml2UnhuclpqS1k2d3lTdC1pbThBSWFpWFpNQS1EeW5mNC1KeFZNTXROekpPZXR3VGl1V3REVllCNXFn?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "糖尿病",
+        "新药",
+        "FDA"
+      ]
+    },
+    {
+      "topic": "帕金森免疫治疗研究被指造假",
+      "category": "健康/科学",
+      "overview": "报道称相关研究造假26年、32篇撤稿，罗氏、诺华被拖下水，帕金森免疫治疗地基“坍塌”。",
+      "why": "若属实，将动摇帕金森免疫治疗部分研究基础，影响相关药物研发和科研诚信讨论。",
+      "implication": "可能促使相关药企重新评估研发管线；引发对长期科研不端行为监管的反思。",
+      "next": "关注涉事论文撤稿详情、药企回应及监管机构调查。",
+      "sources": [
+        {
+          "title": "造假26年、32篇撤稿，罗氏、诺华被拖下水，帕金森免疫治疗地基“坍塌”？ - 中华网财经",
+          "source": "谷歌新闻·科研诚信",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1ZYkV0NFJFQWRqSkhUVDkwcGctZHBWME9fQ0d3WEdZQUZYQ0FhWks2Y0Q2eWZLUDVhMVBfWmE5RnR4aXlSdWhla19TWUpteFA1Vml2VDZsa2RuRnFJVHZXSVg0SlRyYW5LYjNucWpfR3c?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "帕金森",
+        "科研诚信",
+        "撤稿"
+      ]
+    },
+    {
+      "topic": "新加坡指控Megaspeed涉英伟达芯片服务器转移",
+      "category": "财经/市场",
+      "overview": "新加坡就Megaspeed涉及1.61亿美元英伟达芯片服务器转移提出指控。",
+      "why": "芯片服务器跨境转移涉及出口管制与合规问题，可能影响AI算力供应链监管。",
+      "implication": "或加强东南亚地区对高端芯片流转的审查；相关企业面临合规风险。",
+      "next": "关注案件审理进展及新加坡、美国监管后续行动。",
+      "sources": [
+        {
+          "title": "Singapore charges Megaspeed over $161m Nvidia chip server transfers https://t.co/RXBjqEihYQ - X",
+          "source": "X · 芯片与硬件",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1wZHJqdERSTnY4cGhMZ3IxaTJlLTUwYmFlbnE1T0RhZU5TOGNjdjEtVFhkT1NJTVZqdWE1M1dwUmRPTTI4VDEzWUJqalk2WE1rbmd0bS14dHA0Q3k1Si1fWQ?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "英伟达",
+        "芯片出口",
+        "新加坡"
+      ]
+    },
+    {
+      "topic": "京沪高铁告别和谐号，仅需 4 小时 08 分即可「一站直达」，意味着啥？将给乘客带来哪些便利？",
       "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -227,14 +271,9 @@
       "next": "",
       "sources": [
         {
-          "title": "今起全国铁路运行新图，T（特）K（快）高铁开跑。 今天起，T（特）K（快）字头的“新身份”列车，就和旅客朋友们见面了。12月28日零时起，全国铁路将实行2027年一季度列车运行图，同时实施第二批列车车次变更。按照2026版《列车车次编排规定",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308235.html"
-        },
-        {
-          "title": "12月28日起全国铁路实行新列车运行图",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261227A0E5V700"
+          "title": "京沪高铁告别和谐号，仅需 4 小时 08 分即可「一站直达」，意味着啥？将给乘客带来哪些便利？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2120780257141847135"
         }
       ],
       "insufficient": true,
@@ -245,13 +284,13 @@
     "version": 1,
     "review": "rules",
     "flags": 0,
-    "links": 509,
-    "groups": 507,
+    "links": 510,
+    "groups": 504,
     "duplicates": 9
   },
   "method": "remote",
   "date": "2026-12-28",
-  "updatedAt": "2026-12-27T17:33:35.390Z",
-  "fingerprint": "efd5bc5f0c799035",
-  "stale": true
+  "updatedAt": "2026-12-28T08:26:36.365Z",
+  "fingerprint": "2bfc7cef943ad2ac",
+  "stale": false
 }
