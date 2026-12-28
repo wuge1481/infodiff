@@ -1,4 +1,4 @@
-import { safeUrl, matches } from './ui.js?v=40';
+import { safeUrl, matches } from './ui.js?v=41';
 
 // 只用公开标题和明确引用的链接。哈希用于本机比较，不把阅读记录提交给服务器。
 export function keyOf(value) {
@@ -150,6 +150,23 @@ export const regions=[
  ['拉美与加勒比',-62,-12,/巴西|拉美|拉丁美洲|智利|委内瑞拉|阿根廷|古巴|哥伦比亚|墨西哥|秘鲁|厄瓜多尔/],
  ['大洋洲',138,-26,/澳大利亚|新西兰|悉尼|澳洲|大洋洲|\bAustralia\b/i]
 ];
+// On a first offline visit a phone may have only the briefing, without the
+// full news list. Keep these references local to the map: one per topic,
+// never extra corroboration or an extra copy of a URL already present.
+export function mapEntries(data,rows=entries(data)){
+  if(rows.some(r=>r.channel==='news'))return rows;
+  const result=rows.slice(),seen=new Set(rows.map(r=>canonical(r.url)));
+  for(const item of data.digest?.items||[]){
+    if(typeof item?.topic!=='string'||!item.topic.trim()||!Array.isArray(item.sources))continue;
+    const first=item.sources.find(s=>safeUrl(s?.url));
+    const url=safeUrl(first?.url),key=canonical(url);
+    if(!key||seen.has(key))continue;
+    seen.add(key);
+    result.push({id:keyOf(key),channel:'digest',source:'简报',category:first.source||'',
+      title:item.topic.trim(),original:first.title||'',url,stale:!!data.digest.stale});
+  }
+  return result;
+}
 export function locate(rows){
   const result=regions.map(([name,lon,lat])=>({name,lon,lat,items:[]}));
   const rest={name:'未定位',items:[]};

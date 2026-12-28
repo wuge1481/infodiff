@@ -1,21 +1,21 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v40';
+const CACHE = 'infodiff-reader-v41';
 const scope = self.registration.scope;
-const shell = ['./plan.html?v=40','./plan.css?v=40','./plan.js?v=40','./plan-guide.js?v=40','./plan-store.js?v=40',
-  './study-log.js?v=40','./study-bank.js?v=40','./anime-scores.js?v=40','./hour-data.js?v=40','./work-hours.js?v=40','./work-hours.css?v=40',
-  './pay-atlas.js?v=40','./pay-atlas.css?v=40','./pay-catalog.js?v=40','./pay-reference.js?v=40','./pay-regions.js?v=40','./pay-regions.css?v=40','./comparable.js?v=40','./compare-board.js?v=40',
-  './pay-history.js?v=40','./pay-series.js?v=40','./work-history.js?v=40','./consensus-v2.js?v=40',
-  './work-core.js?v=40','./work-data.js?v=40','./income-data.js?v=40','./work-paths.js?v=40','./work-board.js?v=40','./work.css?v=40',
-  './updates.js?v=40','./series-updates.js?v=40','./history-panel.css?v=40','./history-panel.js?v=40','./history-archive.js?v=40',
-  './track-record.js?v=40','./trend-data.js?v=40','./trend-chart.js?v=40','./model-trends.js?v=40','./model-trends.css?v=40',
-  './index-board.css?v=40','./index-board.js?v=40','./consensus.js?v=40','./paper-library.js?v=40',
-  './reader.css?v=40','./reader.js?v=40','./reader-store.js?v=40','./signals.js?v=40','./land.svg?v=40','./community.js?v=40',
-  './model-lab.css?v=40','./model-lab.js?v=40','./model-metrics.js?v=40','./model-cards.js?v=40','./scenes.js?v=40',
-  './', './index.html', './styles.css?v=40', './app.js?v=40', './learn.js?v=40', './learn.css?v=40',
-  './anime.css?v=40', './perks.css?v=40', './directory.css?v=40', './directory.js?v=40',
-  './manifest.webmanifest?v=40', './icons/icon-192.png?v=40', './icons/icon-512.png?v=40',
-  './studio.css?v=40', './daylight.js?v=40', './appearance.js?v=40', './artwork.js?v=40', './cosmos.js?v=40',
-  './atlas.css?v=40', './atlas.js?v=40', './catalog.js?v=40', './ui.js?v=40', './brief.js?v=40', './data.js?v=40', './discover.js?v=40', './feeds.js?v=40', './nature.js?v=40', './assistant.js?v=40', './vault.js?v=40', './landscape.js?v=40', './steam.js?v=40', './perks.js?v=40', './anime.js?v=40'];
+const shell = ['./plan.html?v=41','./plan.css?v=41','./plan.js?v=41','./plan-guide.js?v=41','./plan-store.js?v=41',
+  './study-log.js?v=41','./study-bank.js?v=41','./anime-scores.js?v=41','./hour-data.js?v=41','./work-hours.js?v=41','./work-hours.css?v=41',
+  './pay-atlas.js?v=41','./pay-atlas.css?v=41','./pay-catalog.js?v=41','./pay-reference.js?v=41','./pay-regions.js?v=41','./pay-regions.css?v=41','./comparable.js?v=41','./compare-board.js?v=41',
+  './pay-history.js?v=41','./pay-series.js?v=41','./work-history.js?v=41','./consensus-v2.js?v=41',
+  './work-core.js?v=41','./work-data.js?v=41','./income-data.js?v=41','./work-paths.js?v=41','./work-board.js?v=41','./work.css?v=41',
+  './updates.js?v=41','./series-updates.js?v=41','./history-panel.css?v=41','./history-panel.js?v=41','./history-archive.js?v=41',
+  './track-record.js?v=41','./trend-data.js?v=41','./trend-chart.js?v=41','./model-trends.js?v=41','./model-trends.css?v=41',
+  './index-board.css?v=41','./index-board.js?v=41','./consensus.js?v=41','./paper-library.js?v=41',
+  './reader.css?v=41','./reader.js?v=41','./reader-store.js?v=41','./signals.js?v=41','./land.svg?v=41','./community.js?v=41',
+  './model-lab.css?v=41','./model-lab.js?v=41','./model-metrics.js?v=41','./model-cards.js?v=41','./scenes.js?v=41',
+  './', './index.html', './styles.css?v=41', './app.js?v=41', './learn.js?v=41', './learn.css?v=41',
+  './anime.css?v=41', './perks.css?v=41', './directory.css?v=41', './directory.js?v=41',
+  './manifest.webmanifest?v=41', './icons/icon-192.png?v=41', './icons/icon-512.png?v=41',
+  './studio.css?v=41', './daylight.js?v=41', './appearance.js?v=41', './artwork.js?v=41', './cosmos.js?v=41',
+  './atlas.css?v=41', './atlas.js?v=41', './catalog.js?v=41', './ui.js?v=41', './brief.js?v=41', './data.js?v=41', './discover.js?v=41', './feeds.js?v=41', './nature.js?v=41', './assistant.js?v=41', './vault.js?v=41', './landscape.js?v=41', './steam.js?v=41', './perks.js?v=41', './anime.js?v=41'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。

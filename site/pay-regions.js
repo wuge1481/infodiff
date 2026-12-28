@@ -1,7 +1,7 @@
-import {esc,external,icon,matches} from './ui.js?v=40';
-import {catalog,amount,wages,surveys,latestYear} from './work-core.js?v=40';
-import {dataset} from './pay-history.js?v=40';
-import {referenceEntry,referenceHit,referenceMenu,referenceView} from './pay-reference.js?v=40';
+import {esc,external,icon,matches} from './ui.js?v=41';
+import {catalog,amount,wages,surveys,latestYear} from './work-core.js?v=41';
+import {dataset} from './pay-history.js?v=41';
+import {referenceEntry,referenceHit,referenceMenu,referenceView} from './pay-reference.js?v=41';
 
 const issues={
   network:'连接失败',timeout:'读取超时',access:'站点限制访问',http:'请求失败',size:'文件大小异常',
@@ -92,6 +92,19 @@ function series(g,years,q){
     ${matchesHere.length>5?`<small>另有 ${matchesHere.length-5} 项，进入本表检索</small>`:''}
     </div>`;
 }
+function alternateState(src){
+  if(!src.alternates?.length||src.state!=='unavailable')return '';
+  return src.alternates.some(r=>r.state!=='failed')?'secondary':'blocked';
+}
+function industryReference(src){
+  if(!['unavailable','partial'].includes(src.state))return '';
+  const areas=src.province==='川渝'?['四川','重庆']:src.province==='长三角'?['上海','江苏','浙江']:[src.province];
+  const links=areas.map(place=>catalog.byProvince.find(p=>p.province===place)).filter(Boolean);
+  if(!links.length)return '';
+  const year=catalog.yearbook.last;
+  return `<div class="pr-context"><small>国家统计局 · ${year} 年省级行业均值，另作参考</small>
+    ${links.map(a=>`<a href="#careers/atlas/${a.id}/0/non/${year}/sectors/value/cn">${esc(a.province)}各行业年平均工资 →</a>`).join('')}</div>`;
+}
 function publication(row,years,q){
   const {src,groups}=row;
   return `<article class="pr-card">
@@ -100,6 +113,7 @@ function publication(row,years,q){
     ${src.references?.length?`<details class="pr-queue"><summary>相关原文 · 单独参考</summary>
       ${src.references.map(r=>`<div>${external(r.url,esc(r.title)+' ↗')}<small>${esc(r.note)}</small></div>`).join('')}</details>`:''}
     ${details(src)}${routes(src)}
+    ${industryReference(src)}
     <div class="pr-bottom">${external(src.home,esc(src.issuer)+' · 目录 ↗')}<small>${timing(src)}</small></div>
   </article>`;
 }
@@ -124,10 +138,12 @@ function regionView(w,q=''){
   const readable=backup.filter(r=>r.src.alternates.some(a=>a.state!=='failed'));
   const hits=readable.filter(r=>r.src.alternates.some(a=>a.state==='hit'));
   const occupationHits=hits.filter(r=>r.src.alternates.some(a=>a.state==='hit'&&a.basis!=='average'));
+  const countScope=scope=>backup.filter(r=>alternateState(r.src)===scope).length;
   const list=pool.filter(({src,groups})=>{
     if(w.scope==='tables'&&!groups.length)return false;
     if(w.scope==='gaps'&&src.state==='ok')return false;
     if(w.scope==='backup'&&!src.alternates?.length)return false;
+    if(['secondary','blocked'].includes(w.scope)&&alternateState(src)!==w.scope)return false;
     if(w.scope==='matches'&&!src.alternates?.some(a=>a.state==='hit'))return false;
     if(q&&src.alternates?.some(a=>matches(q,a.title,a.matches.map(m=>m.label))))return true;
     return !q||referenceHit(src,q)||matches(q,src.province,src.place,src.issuer)||src.references?.some(r=>matches(q,r.title))||groups.some(g=>matches(q,g.title)||wages[g.key].some(r=>matches(q,r[1])));
@@ -157,7 +173,8 @@ function regionView(w,q=''){
       <div><h2>${q?'匹配的来源':'调查目录'} <small aria-live="polite">${list.length} 个</small></h2>
       <p>每周检查，读取失败后隔天重试。${active?'本地区':'全站'} ${active?pool.filter(r=>r.src.checked&&['ok','review'].includes(r.src.state)).length:checked} / ${pool.length} 个主渠道完整可读。工资年度以调查期为准。</p>
       ${backup.length?`<p>另有 ${backup.length} 个来源接受补充检查，${readable.length} 个能读到备用目录，${hits.length} 个找到相关发布，其中 ${occupationHits.length} 个涉及职业薪酬。平均工资仅作参考。</p>`:''}</div>
-      <select data-w-field="scope" aria-label="筛选地区来源">${[['all','全部来源'],['tables','有职业数据'],['gaps','待核或异常'],['backup','有补充渠道'],['matches','补充有匹配']].map(([v,t])=>
+      <select data-w-field="scope" aria-label="筛选地区来源">${[['all','全部来源'],['tables','有职业数据'],['gaps','待核或异常'],['backup','有补充渠道'],['matches','补充有匹配'],
+        ['secondary','仅补充目录可读 · '+countScope('secondary')],['blocked','主补均不可读 · '+countScope('blocked')]].map(([v,t])=>
         `<option value="${v}"${w.scope===v?' selected':''}>${t}</option>`).join('')}</select>
       <button type="button" class="w-find" data-w-act="find">${icon('search',15)} 搜索</button>
     </div>

@@ -1,11 +1,11 @@
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {hoursByYear} from '../site/hour-data.js?v=40';
+import {hoursByYear} from '../site/hour-data.js?v=41';
 import {hourRank,hourState,hourView,industryHours,offerValue,roleHours} from '../site/work-hours.js';
-import {catalog,totalCount,wages} from '../site/work-core.js?v=40';
-import {installReports as useReports,sourceAt,dataset} from '../site/pay-history.js?v=40';
-import {archive} from '../site/pay-series.js?v=40';
+import {catalog,totalCount,wages} from '../site/work-core.js?v=41';
+import {installReports as useReports,sourceAt,dataset} from '../site/pay-history.js?v=41';
+import {archive} from '../site/pay-series.js?v=41';
 import {readCatalog} from '../site/pay-catalog.js';
 import {regionView} from '../site/pay-regions.js';
 const raw=JSON.parse(readFileSync(new URL('../site/data/pay-reports.json',import.meta.url)));
@@ -136,4 +136,28 @@ test('统计局平均工资可以查看原文，不能伪作同口径转载',()=
   route.kind='reprint';
   assert.throws(()=>readCatalog(copy),/补充渠道/);
   assert.ok(useReports(raw));
+});
+
+test('主目录不可用时单列仅补充可读和均未读取，省级行业参考不冒充城市调查',()=>{
+  const copy=structuredClone(raw);
+  for(const [i,src] of copy.sources.filter(s=>s.alternates?.length).entries()){
+    src.state=i%3===0?'partial':'unavailable';
+    for(const r of src.alternates){
+      r.matches=[];r.state=i%3===1?'empty':'failed';
+    }
+  }
+  assert.ok(useReports(copy));
+  for(const scope of ['secondary','blocked']){
+    const html=regionView({scope},'');
+    const expected=copy.sources.filter(s=>s.alternates?.length&&s.state==='unavailable'&&
+      s.alternates.some(r=>r.state==='empty')===(scope==='secondary'));
+    const cards=html.split('<article class="pr-card">').slice(1);
+    assert.equal(cards.length,expected.length);
+    assert.ok(cards.every(h=>h.includes('国家统计局')&&h.includes('年省级行业均值')&&h.includes('年平均工资 →')));
+  }
+  const scq=copy.sources.find(s=>s.id==='scq');
+  const area=regionView({scope:'all',region:scq.id},'');
+  assert.match(area,/四川各行业年平均工资/);
+  assert.match(area,/重庆各行业年平均工资/);
+  useReports(raw);
 });

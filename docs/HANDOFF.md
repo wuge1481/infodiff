@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-28 · v41 首次阅读与离线地图复核
+
+基于 [v40 数据 05e8a8e](https://github.com/wuge1481/infodiff/commit/05e8a8ebf17f0bce41a5dd0ba60e7e6ab6b420ac)。[v40 正式抓取](https://github.com/wuge1481/infodiff/actions/runs/52262040350)中，原 29 组有 26 组主目录不可达、3 组部分可读。按组计 77 条补充检查可读 21 条，合并重复地址后是 69 个目录中 19 个可读。20 组能查补充目录，4 组命中 2 份不同省级公告。七条可自动验表的转载均未读到。保留既有表及核过的新增资料。新番按每站至少 100 票计，多站有 101 部，其中 87 部有三站。简报 11 条、日榜 10 条无缺译。以上为一次实测，后续数据会变。
+
+- Firefox 在断网模式下可直接拒绝页面的数据请求。`site/data.js` 在网络异常时只读本版缓存中的本站公开 JSON。若应用首次安装晚于请求，待相同作用域的服务工作线程就绪后补存原始数据，保留已有副本。网络探针和外部地址不参与，强制读取新版本时拒绝缓存值。`tests/offline41.test.mjs` 覆盖相关边界。
+- `site/reader.js` 与 `site/signals.js` 可在新闻列表缺失时用已读简报的标题和有效来源绘图，标注部分数据与离线副本。该分支只供地图使用，不增加新闻证据。测试时只访问窄屏简报首页一次，等待安装完成后关闭页面、断网、第一次打开 `#globe`。另测读过完整地图、退出浏览器并停用预览服务器后重新打开。使用保留站点数据的独立测试配置。
+- 地区与来源可筛选主目录不可用时的两种补充状态，按省份链接年鉴行业均值。省市、联合调查和平均工资仍独立。未改动抓取计划、密钥或问答服务。局部回退时保留数据和学习记录，统一更新缓存版本。
+
 ## 2026-12-28 · v40 补充来源与首轮上线复核
 
 同一分支 `codex/v39-hours-sources` 继续自 [v39 正式数据 06f41b1](https://github.com/wuge1481/infodiff/commit/06f41b124be1365c72806197a29bc61430ed5c36)。[首次部署](https://github.com/wuge1481/infodiff/actions/runs/52255493486)与离线回归均已通过。复现了旧版标签页覆盖学习标记，检查了新版保留进度、跨页同步、备份合并和离线首次打开地图。详情见[协调留言](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8144459511)。v40 上线实测和提交号见 #4 后续交接。

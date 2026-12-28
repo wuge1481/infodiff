@@ -1,10 +1,11 @@
-import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=40';
-import {keyOf,entries,cluster,aligned,diff,outside,locate} from './signals.js?v=40';
-import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=40';
-import {validCatalog} from './track-record.js?v=40';
-import {currentIndex} from './consensus.js?v=40';
-import {natureSources} from './nature.js?v=40';
-import {community} from './community.js?v=40';
+import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=41';
+import {keyOf,entries,cluster,aligned,diff,outside,locate,mapEntries} from './signals.js?v=41';
+import {offlineCopy} from './data.js?v=41';
+import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=41';
+import {validCatalog} from './track-record.js?v=41';
+import {currentIndex} from './consensus.js?v=41';
+import {natureSources} from './nature.js?v=41';
+import {community} from './community.js?v=41';
 
 export const research={pulse:'报道对照',changes:'上次以来',outside:'视野之外',timeline:'追踪',globe:'世界地图',annals:'历史今天'};
 export const personal={desk:'工作台',library:'稍后读',follow:'关注',subscriptions:'订阅',status:'运行状态',community:'共建'};
@@ -62,7 +63,7 @@ export function createReader({main,state,notify,render}){
   }
   function base(){
     const {news,hot,digest}=state.data;
-    if(cache.news!==news||cache.hot!==hot||cache.digest!==digest){
+    if(!cache.rows||cache.news!==news||cache.hot!==hot||cache.digest!==digest){
       const rows=entries(state.data);
       cache={news,hot,digest,rows,groups:cluster(state.data,rows)};
       timelineCache.clear();
@@ -185,10 +186,23 @@ function eventCard(g,open=false){
       (cards||'')+`<section class="panel fx-box"><h2>近期存档 · ${events.length}</h2>${events.length?axis(events.slice(0,more)):hint('没有找到匹配的事件。')}${events.length>more?act('more','更早的记录'):''}</section>`;
   }
   function globe(){
-    const groups=locate(base().rows.filter(r=>qmatch(query(),r)));
-    const chosen=groups.find(g=>g.name===area)||groups.filter(g=>g.lon!=null).sort((a,b)=>b.items.length-a.items.length)[0];
+    const rows=mapEntries(state.data,base().rows);
+    const channels=new Set(rows.map(r=>r.channel));
+    const names=[['news','新闻'],['hot','热搜'],['digest','简报']].filter(([key])=>channels.has(key));
+    const cached=names.some(([key])=>offlineCopy(state.data[key]));
+    const limited=!channels.has('news')||!channels.has('hot');
+    const available=names.map(([k,label])=>label+(offlineCopy(state.data[k])?'副本':'')).join('、');
+    const date=channels.has('digest')?state.data.digest?.date:'';
+    const info=!rows.length?'暂时没有可定位的内容。联网打开一次地图后可离线回看。':
+      cached||limited?'当前使用'+available+(date?'（简报日期 '+date+'）':'')+'。'+
+        (limited?'只展示已读取的内容。':'')+(cached?'联网后可更新，原文链接需联网打开。':''):'';
+    const groups=locate(rows.filter(r=>qmatch(query(),r)));
+    const chosen=groups.find(g=>g.name===area)||
+      groups.filter(g=>g.lon!=null&&g.items.length).sort((a,b)=>b.items.length-a.items.length)[0]||
+      groups.find(g=>g.items.length)||groups.at(-1);
     const pins=groups.filter(g=>g.lon!=null&&g.items.length).map(g=>act('area',g.items.length,g.name,`aria-label="${g.name} ${g.items.length} 条" aria-pressed="${g===chosen}" title="${g.name}" style="left:${(g.lon+180)/3.6}%;top:${(85-g.lat)/1.48}%"`)).join('');
     return mast('信息差  /  世界','热点在哪里','按标题中的地名粗分，圆点为区域示意。一条新闻可能涉及多个地区。')+
+      (info?hint(info):'')+
       `<div class="panel fx-geo"><div class="fx-map">${pins}</div><small>Natural Earth · 陆地轮廓，不表示行政区划</small></div>`+
       tabs(groups.map(g=>[g.name,g.name+' '+g.items.length]),chosen.name,'area')+'<h2>'+esc(chosen.name)+'</h2>'+feed(chosen.items);
   }

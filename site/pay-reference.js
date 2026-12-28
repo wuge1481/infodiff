@@ -1,6 +1,6 @@
-import {esc,external,icon,matches} from './ui.js?v=40';
-import {saveFile} from './reader-store.js?v=40';
-import {catalog,ranked} from './work-core.js?v=40';
+import {esc,external,icon,matches} from './ui.js?v=41';
+import {saveFile} from './reader-store.js?v=41';
+import {catalog,ranked} from './work-core.js?v=41';
 
 const sections={
   offers:['技能岗位招聘年薪','截至当年 6 月底的招聘月薪乘 12，不含股权激励或分红。紧缺程度来自官方目录，录用条件和实际收入可能不同。'],

@@ -37,20 +37,83 @@ function createLoader(readJson) {
 }
 let revision='',freshOnly=false,readOffline=false;
 const usedOffline=()=>readOffline;
+const copies=new WeakSet();
+export const offlineCopy=data=>copies.has(data);
 function setRevision(value,strict=false) {
   freshOnly=strict;
   if(strict)readOffline=false;
   revision=/^[0-9a-f]{24}$/.test(value)?value:'';
 }
+// A browser in offline mode can reject a page fetch before a service worker
+// receives it. Use only this edition's public JSON cache, never an arbitrary
+// URL, version probe, private file, external subscription or stale application.
+const edition=new URL(import.meta.url).searchParams.get('v');
+const directory=new URL('./',import.meta.url);
+const offlineKey=/^\d{1,8}$/.test(edition)?'infodiff-reader-v'+edition:'';
+function publicPath(path){
+  return offlineKey&&/^\.\/(?:data|history)\/(?:\d{4}-\d\d-\d\d\/)?[\w-]+\.json$/.test(path)
+    ?new URL(path,directory).href:'';
+}
+function usable(res,url){
+  if(!res?.ok||res.redirected||!res.headers.get('content-type')?.includes('json'))return false;
+  if(!res.url)return true;
+  const target=new URL(res.url);
+  target.search='';
+  return target.href===url;
+}
+async function previousFile(url){
+  if(!url)return null;
+  try{
+    const response=await globalThis.caches.match(url,{cacheName:offlineKey});
+    return usable(response,url)?response:null;
+  }catch{return null}
+}
+
+// Requests on a first visit may finish before the worker claims the page.
+// Keep the parsed public JSON without downloading it again. Fill gaps
+// only, so a slow installation cannot replace a newer or migrated snapshot.
+async function keepFirstView(worker,url,record){
+  let stop;
+  try{
+    const snapshot=JSON.stringify(record);
+    const reg=await Promise.race([worker.ready,new Promise(r=>{stop=setTimeout(r,30000)})]);
+    if(reg?.scope!==directory.href||reg.active?.scriptURL!==new URL('sw.js',directory).href)return;
+    const storage=globalThis.caches;
+    if(!await storage.has(offlineKey))return;
+    const cache=await storage.open(offlineKey);
+    if(await cache.match(url))return;
+    await cache.put(url,new Response(snapshot,{headers:{'Content-Type':'application/json'}}));
+  }catch{/* Offline storage is optional. Keep this visit usable. */}
+  finally{clearTimeout(stop)}
+}
 async function readJson(path) {
+  const url=publicPath(path),strict=freshOnly;
+  let initial;
+  if(url)try{
+    const worker=globalThis.navigator?.serviceWorker;
+    if(worker&&!worker.controller)initial=worker;
+  }catch{/* Browser privacy settings may block storage. */}
   if(revision&&/^\.\/(data|history)\//.test(path))path+='?rev='+revision;
-  const res=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(15000)});
-  if (!res.ok) throw new Error(String(res.status));
-  if(res.headers.get('X-Infodiff-Offline')) {
-    readOffline=true;
-    if(freshOnly)throw Error('暂时只能读取上次数据');
+  let res,local=false;
+  try{
+    res=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(15000)});
+  }catch(error){
+    res=await previousFile(url);
+    if(!res)throw error;
+    local=true;
   }
-  return res.json();
+  if (!res.ok) throw new Error(String(res.status));
+  const cached=local||res.headers.get('X-Infodiff-Offline');
+  if(cached) {
+    readOffline=true;
+    if(strict||freshOnly)throw Error('暂时只能读取上次数据');
+  }
+  const data=await res.json();
+  if(data&&typeof data==='object'){
+    if(cached)copies.add(data);
+    else if(initial&&usable(res,url))void keepFirstView(initial,url,data);
+  }
+  return data;
 }
 
 export { createLoader, readJson, setRevision, usedOffline };

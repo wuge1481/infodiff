@@ -2,7 +2,9 @@
 
 免费、免登录的公开信息看板。日常使用从 [今日简报](https://wuge1481.github.io/infodiff/) 打开。项目自身坚持免费运营，不设广告、付费墙和用户画像。各服务商的流量、托管和模型调用仍可能收费。
 
-## v40 使用指南
+## v41 使用指南
+
+[新闻地图](https://wuge1481.github.io/infodiff/#globe)可以离线查看。先联网打开需要的页面，等浏览器安装离线资源并保留已读内容。只看过简报时，地图会标明资料范围。首次从未联网打开、隐私模式结束或清除网站数据后，浏览器可能没有副本。
 
 [各地薪酬](https://wuge1481.github.io/infodiff/#careers/regions)可分别查看人社局调查、同口径转载和统计局平均工资，新增[宁波](https://wuge1481.github.io/infodiff/#careers/ningbo)和[温州](https://wuge1481.github.io/infodiff/#careers/history/wenzhou)。[新番口碑](https://wuge1481.github.io/infodiff/#anime/ratings)在缺少实时分时会标出 MyAnimeList 公开档案日期。
 
@@ -146,7 +148,7 @@ infodiff/
 - 热搜默认列出前六个平台和当前平台。展开可查看全部，搜索始终覆盖所有平台。展开“来源与翻译状态”时再读取新闻和统计数据。问答入口在顶栏。
 - 打开网页会检查页面和数据版本，默认每 5 分钟、切回前台和恢复联网时复查。阅读设置可调整间隔或关闭。正在阅读或编辑时先提示更新。可转发[最新简报](https://wuge1481.github.io/infodiff/#digest)、[AI 总榜](https://wuge1481.github.io/infodiff/#airank)和[历年原榜最新一期](https://wuge1481.github.io/infodiff/#trends/archive/track=text&on=latest)。
 - 搜索按板块过滤，热搜跨平台检索。新闻收藏、已读、主题、自动刷新和服务配置沿用原有的 `infodiff-*` 键。
-- 修改静态资源时请同步更新 `sw.js` 的缓存版本、预缓存清单、`index.html`、`manifest.webmanifest` 及模块导入中的资源版本。当前为 v40。私人入口 `plan.html` 的版本也要一致。按需载入的 JSON 仍优先取网络数据。
+- 修改静态资源时请同步更新 `sw.js` 的缓存版本、预缓存清单、`index.html`、`manifest.webmanifest` 及模块导入中的资源版本。当前为 v41。私人入口 `plan.html` 的版本也要一致。按需载入的 JSON 仍优先取网络数据。
 - 发布前检查手机窄屏、日夜模式、归档切换与复制、来源打开、搜索及清空、收藏、天气和本机问答。保留主分支中定时任务新生成的数据。
 
 ## 本地预览
