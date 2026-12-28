@@ -1,36 +1,51 @@
 {
-  "summary": "本期关注 AI 攻击银企直联账户，网络安全列入工信部明年重点、Anthropic 遭多项争议指控。",
+  "summary": "本期关注 中国三大银行提高网络安全预算应对AI攻击。",
   "items": [
     {
-      "topic": "古巴宣布：将军事回应 - 新浪财经",
-      "category": "财经/市场",
+      "topic": "特朗普公布古巴军事设施照片，确认哈瓦那海军造船厂为袭击目标 - 新浪网",
+      "category": "军事/安全",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "古巴宣布：将军事回应 - 新浪财经",
+          "title": "特朗普公布古巴军事设施照片，确认哈瓦那海军造船厂为袭击目标 - 新浪网",
           "source": "谷歌新闻·军事",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQWNBTW04djVRMmh5THpsWVAtcnBOS1dlNG4zMVZPUldGVEFTRWZVRjRSVkN5Z2pYZHZUNFk5N2JSMHdhRExNMUlrVmNXczdNU2pRNDZhY1JQd1NEdDhGU1A5RzdPb05qZ01WUWl4ODF6VXJfdUVTRkp0Zm5MWURrWjVFdXZXajk5Qms0?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE80ek16MHRLSXVEUE44eVNzWGhzRGVzeXphMzhMZHI5TXl5akx0Z2VzUHI4RnJvdDFDbHRjcUs5aHNoUHdqY1RBcWlycTVTcFFQWjdNYkExYnhmSm1Hd3VlTFJZUlE2Q3A1cEYwOGhuYjBqZw?oc=5"
         },
         {
-          "title": "特朗普稱美軍「精準攻擊」哈瓦那設施 古巴、中國斥「違反國際法」",
-          "source": "BBC 中文",
-          "url": "https://www.bbc.com/zhongwen/articles/cq622ekp6e36o/trad?at_medium=RSS&at_campaign=rss"
+          "title": "美国驻古巴使馆要求在古美国公民就地躲避 - 新华网",
+          "source": "新华网",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFByVHFHUG5ldlpvZWljLTJlVlZ0UkJoMDlKOEN3a0YwdnF3b3FDbnotMnJmbG1IZEx0TDBQLUFSVFFmVEJNaTdud0d3eC14bWlDWDZBWE9wQzc3LTVFMXhzZzJFV1duRjRRSWFxU3lJVVdOT0luaHBN?oc=5"
+        },
+        {
+          "title": "古巴宣布将予以军事回应",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%8F%A4%E5%B7%B4%E5%AE%A3%E5%B8%83%E5%B0%86%E4%BA%88%E4%BB%A5%E5%86%9B%E4%BA%8B%E5%9B%9E%E5%BA%94"
+        },
+        {
+          "title": "美参议院民主党领袖谴责对古巴军事打击，称国会事先未获征询。 当地时间12月28日，美国参议院民主党领袖舒默在社交媒体发文，谴责特朗普政府对古巴发动军事打击，称国会事先未获征询，政府也未向公众说明行动依据。他还表示，2027年1月3日新一届国",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308505.html"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "AI 攻击银企直联账户，网络安全列入工信部明年重点",
-      "category": "科技/AI",
-      "overview": "多家银企直联账户遭 AI 攻击，金融政企紧急追加预算；另有报道称 50 多家支付机构遭 AI 黑客攻击，企业账户资金被转走。网络和数据安全被列入工信部明年重点工作。",
-      "why": "AI 驱动的攻击已从概念走向金融账户资金损失，直接关系企业资金安全与监管优先级。",
-      "implication": "金融机构与政企可能加快安全预算和防护改造，AI 安全治理与支付风控成为监管重点。",
-      "next": "关注工信部具体部署、涉事机构名单与损失规模、企业可落地的防护措施。",
+      "topic": "中国三大银行提高网络安全预算应对AI攻击",
+      "category": "财经/市场",
+      "overview": "报道称中国三大银行将提高2027年网络安全预算以应对AI攻击；另有报道称多家银企直联账户遭AI攻击，网络和数据安全列入工信部明年重点工作，金融政企紧急追加预算。",
+      "why": "AI驱动的攻击已波及银行直联账户，直接关系金融基础设施与资金安全。",
+      "implication": "金融机构安全投入将上升，监管与政企协同防护需求增强。",
+      "next": "关注银行与工信部后续披露的攻击细节及防护措施。",
       "sources": [
+        {
+          "title": "中国三大银行将提高2027年网络安全预算应对AI攻击 - cnBeta.COM",
+          "source": "谷歌新闻·AI 治理",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAzSjlLTXBFalNoOEVoa2MtQXZIYVJpQWltOGVwZTE4akk4blZmWWdwempiU1pVTmVwa2dTUWZUdlRwMmFFRDlUZzF3NU5DOWJBUWpOMTgwaXJLckFobUlVXw?oc=5"
+        },
         {
           "title": "多家银企直联账户遭AI攻击：网络和数据安全列入工信部明年重点工作，金融政企紧急追加预算 - 东方财富",
           "source": "谷歌新闻·科学",
@@ -40,63 +55,17 @@
           "title": "50多家支付机构遭AI黑客攻击，企业账户里的钱是怎么被转走的？",
           "source": "36氪人气榜",
           "url": "https://www.36kr.com/p/4131093897570053"
-        },
-        {
-          "title": "AI网络攻击频发，企业有哪些能立刻落地的防护措施？ - 21财经",
-          "source": "谷歌新闻·AI 治理",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNVjJKdzVYc0ZfdG9hcmlzS3lOWl9zdmxuM0RZWXdhM1lNWFdReXZtcnhMR3VhaEdTWjF6eVNWVjZaNnMzUnA0c3dINHFlVzNsZU5EaWVyNUhBQVpJZ0YySHRqY1h0TkhIYzlVSEhGM0trWW5EUTB0RVV6Z1JYdVRrOEhnRnpXODJNZG93YQ?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI 安全",
-        "金融风控",
-        "工信部"
+        "银行",
+        "网络安全",
+        "AI攻击"
       ]
     },
     {
-      "topic": "Anthropic 遭多项争议指控",
-      "category": "科技/AI",
-      "overview": "前白宫 AI 官员 David Sacks 称 Anthropic 是“最危险的超级智能公司”；另有帖文指控其在 Windows 版植入间谍软件、在 Claude Desktop 植入木马，并称其模型应被允许杀人、成为统治阶层一部分；还有报道称其新“宪法”仅禁杀“很大一部分人类”。",
-      "why": "若指控属实，涉及 AI 产品安全、企业伦理与监管信任；目前多为社交平台与匿名爆料，需审慎对待。",
-      "implication": "可能影响 Anthropic 的企业客户信任与监管审查，也加剧 AI 安全与对齐争议。",
-      "next": "核查 Anthropic 官方回应、独立安全审计与相关报道的原始证据。",
-      "sources": [
-        {
-          "title": "Anthropic ‘riskiest’ superintelligence company? | Former White House AI official David Sacks took to X to criticise arti",
-          "source": "X · AI 机构与人物",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9EOFVNVG9jZDdsUzhJUVRnWHdSbUNjeUJueXgyR1NVRG1yNVhfVjJwSXl1dUM5dVlzYmNodVFoT1JCX0RyUXhnSzVPWTJCeUFNck1TSEpYVFA4UlJTb0MtakFGY0I?oc=5"
-        },
-        {
-          "title": "Anthropic has lost the plot. Four outrageous, breaking reports about Anthropic, which collectively paint a picture of ar",
-          "source": "X · AI 产品与工具",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8zcUJCVl9OLVIwb1NNb2NOeEZ5cUFkYnhuTkE1ZXVnRmI2SnoyUzhBWDN5ZkxtTkJsNkxIR0pQZUhFUC1ZMnVuWXFUa2RyVXBibElhdExmYi1Gbkxzd0wxMg?oc=5"
-        },
-        {
-          "title": "Anthropic engineer claims its models should be allowed to kill people and become a part of the ruling class in Twitter t",
-          "source": "Reddit 热帖",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZDZOdlNnTm1IWmdRc29nZGZQTi1YMHJGX0t5YlR0WExTRF91akxtVVdRM0Jta2twbUpnQ0o0R3M4RWQ3UzJqNUdVSDFoUVlTNVpVci14bUdTazZLZFYybHNwWHFLV3hDbEJ5RjViSDFvRmFNRk5lVWpXMUxTWjhhOTd5bzhqOXhsRDd1LXh0WnMyNEJDd21GSFpmNThqQ2lBaDFR?oc=5"
-        },
-        {
-          "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-          "source": "Hacker News",
-          "url": "https://twitter.com/addyosmani/status/2137276318526148657"
-        },
-        {
-          "title": "Anthropic给80亿人定生死，新宪法竟只禁杀「很大一部分人类」",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4131056484624137"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "Anthropic",
-        "AI 安全",
-        "待核线索"
-      ]
-    },
-    {
-      "topic": "跟AI聊天，也要像打长途电话一样算钱了？ - 新浪网",
+      "topic": "“厚度”成了硬伤，AI时代智能手表越来越需要Air版，华为又领先了？ - 36Kr",
       "category": "科技/AI",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
@@ -104,16 +73,16 @@
       "next": "",
       "sources": [
         {
-          "title": "跟AI聊天，也要像打长途电话一样算钱了？ - 新浪网",
+          "title": "“厚度”成了硬伤，AI时代智能手表越来越需要Air版，华为又领先了？ - 36Kr",
           "source": "谷歌新闻·AI",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNanhhRkI4UzIwdUpaa0xmNVpGYlJ1S3V3djFnSUtpajFSbDZucFA3R2xuVW9IT0RNeW9CbkkyaExHelB1YXpZYUVubTl4N2YzVXRRcF9ZSlZ1aHNMNUFhRDM2MVlRVXR2di1xN3VoRGhGTURqVG5Iemk2cF84NDJrWmsxellWM1dYb0kya2NnUQ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8xU1l4UW00Vm5aV3RlSWZuYmJteUtVTVFyN25MX3U5SDlkRVdLWHNOYklGUS1adGt6ZVNPUkNHTFVZTXMxRkVoQkZjNjg2N2tj?oc=5"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "AI Gateway现已提供自动路由功能",
+      "topic": "AI Gateway 现已提供自动路由功能",
       "topicTranslation": "source",
       "category": "科技/AI",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
@@ -131,7 +100,28 @@
       "tags": []
     },
     {
-      "topic": "中方回应特朗普拒签芯片管制法案 - 新浪网",
+      "topic": "互联网医疗三巨头退回货架",
+      "category": "健康/科学",
+      "overview": "报道称互联网医疗三巨头“退回货架”，行业模式面临调整。",
+      "why": "互联网医疗曾被视为医疗数字化重要方向，头部企业收缩值得关注。",
+      "implication": "可能影响在线问诊、医药电商与相关投资预期。",
+      "next": "关注企业财报与业务调整公告。",
+      "sources": [
+        {
+          "title": "互联网医疗三巨头，退回货架 - 36Kr",
+          "source": "谷歌新闻·互联网",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9EMFoxZmprNkNlbXZXeUxGQmhhOC1zcm5QRHlzMmRzZ19mUnZQYnRlcUhKbGV4aGZkTEpVVHp3QmVJd09GQmpkWDdtNXNlNUU5?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "互联网医疗",
+        "行业调整"
+      ]
+    },
+    {
+      "topic": "人工智能代理帮助研究人员在顶级宇宙学竞赛中击败人类竞争对手",
+      "topicTranslation": "source",
       "category": "科技/AI",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
@@ -139,10 +129,61 @@
       "next": "",
       "sources": [
         {
-          "title": "中方回应特朗普拒签芯片管制法案 - 新浪网",
+          "title": "AI agents helped researchers beat human competitors in top cosmology contest",
+          "source": "Space.com",
+          "url": "https://www.space.com/technology/ai-agents-helped-researchers-beat-human-competitors-in-top-cosmology-contest"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "比亚迪追加投资地平线锁定智驾芯片",
+      "category": "财经/市场",
+      "overview": "报道称比亚迪追加投资地平线1亿美元，锁定智驾芯片供应链。",
+      "why": "车企与芯片企业深度绑定，反映智能驾驶供应链竞争。",
+      "implication": "可能强化比亚迪智驾芯片供应保障，并影响国内智驾芯片格局。",
+      "next": "关注双方合作细节与地平线融资进展。",
+      "sources": [
+        {
+          "title": "比亚迪追加投资地平线1亿美元，锁定智驾芯片供应链 - 新浪网",
           "source": "谷歌新闻·芯片",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OamdTT1c5SzFZYjhzZ3cwN1F3bnN0TmtnSU9FaHRqeEl1X2hZLVRYc3ltYzNtaWFiTXcwTmtDdnYzMFhQRDRiTTlWWU5aYzR2N3BJWl9wNjBPaDNKUGFFSUFoMDZpSVY0VVdhWWpIUmY?oc=5"
-        },
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNQkR4MUxFczNZN045ZlpzV3NxQVVhVHZUd1E5WFJ3dWh4MnpqM1FOM1ZWREJ1aW1uWWZ1UEcyM0x3TVNFWDcxQ0ZnRS00MTZRTW9fQ2lYZDJwMXMzRXF3UlBmUVJFaldhSzRGLTJZN3pBLWNVMVJpaG1SMi03YkpYdlQwbDY?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "比亚迪",
+        "地平线",
+        "智驾芯片"
+      ]
+    },
+    {
+      "topic": "特朗普总统在社交媒体帖子中称台湾是中国的一部分，这似乎与美国长期以来对北京声称拥有主权的岛屿的政策相矛盾。",
+      "topicTranslation": "source",
+      "category": "社会/民生",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "President Trump refers to Taiwan as part of China in a social media post, seemingly contradicting longtime U.S. policy o",
+          "source": "X · 中国观察",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1PRG11OUxvRER0RlpPZ0g0WmlPeE94eklTTVhjNHpyU0FaS2cwRE9uM1BsQWROd0hqV21LeU54TjJRejVtYzA1bTQtRGVtd3Fhd1ZfTXBCZ2pGZGc4?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "特朗普：我不会签署《出口管制现代化法案》，因为它严重损害中美关系",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
         {
           "title": "特朗普：我不会签署《出口管制现代化法案》，因为它严重损害中美关系",
           "source": "IT之家",
@@ -152,33 +193,6 @@
           "title": "特朗普称不会签署芯片管制法案：对美国有害，会严重损害美中关系",
           "source": "澎湃热榜",
           "url": "https://www.thepaper.cn/newsDetail_forward_34799835"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "仅需 4 小时 08 分：今起京沪高铁可“一站直达”，1318 公里中途不停",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "仅需 4 小时 08 分：今起京沪高铁可“一站直达”，1318 公里中途不停",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1048276.htm"
-        },
-        {
-          "title": "京沪高铁告别和谐号，仅需 4 小时 08 分即可「一站直达」，意味着啥？将给乘客带来哪些便利？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2120780257141847135"
-        },
-        {
-          "title": "京沪高铁开进4小时 哪些航司受冲击",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7724306943069654571/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227724306943069654571%22%2C%22hot_board_impr_id%22%3A%2220261228211044843179A0B334AF4C2B89%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BA%AC%E6%B2%AA%E9%AB%98%E9%93%81%E5%BC%80%E8%BF%9B4%E5%B0%8F%E6%97%B6+%E5%93%AA%E4%BA%9B%E8%88%AA%E5%8F%B8%E5%8F%97%E5%86%B2%E5%87%BB%22%7D&rank=&style_id=40132&topic_id=7724306943069654571"
         }
       ],
       "insufficient": true,
@@ -207,67 +221,7 @@
       "tags": []
     },
     {
-      "topic": "造假26年、32篇撤稿，罗氏、诺华被拖下水，帕金森免疫治疗地基“坍塌”？ - 中华网财经",
-      "category": "财经/市场",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "造假26年、32篇撤稿，罗氏、诺华被拖下水，帕金森免疫治疗地基“坍塌”？ - 中华网财经",
-          "source": "谷歌新闻·科研诚信",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1ZYkV0NFJFQWRqSkhUVDkwcGctZHBWME9fQ0d3WEdZQUZYQ0FhWks2Y0Q2eWZLUDVhMVBfWmE5RnR4aXlSdWhla19TWUpteFA1Vml2VDZsa2RuRnFJVHZXSVg0SlRyYW5LYjNucWpfR3c?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "众生药业创新药 III 期临床获伦理批件",
-      "category": "健康/科学",
-      "overview": "众生药业控股子公司众生睿创一类创新药 ZSP1601 片 III 期临床试验获组长单位伦理批件。",
-      "why": "创新药进入 III 期临床是研发关键节点，关系后续上市预期。",
-      "implication": "可能影响公司研发管线估值与后续临床推进节奏。",
-      "next": "关注临床试验方案、入组进度与主要终点。",
-      "sources": [
-        {
-          "title": "众生药业控股子公司众生睿创一类创新药ZSP1601片III期临床试验获组长单位伦理批件 - ByDrug",
-          "source": "谷歌新闻·临床试验",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5vaG9WQU5nY1hQSjkzaUxFbEFiaUNZbnpJUHIwdHVCSnZkX21BUWxDTV8zaE5XOWZOeTJ3SmV5SFpqUGFVblMweEZ1T0c4bGxfWkVmeTVvMFRxTm5zS3BmNjFyb3BIYl9EV0hONGw4Y05TbHJJSzdRendBRjA3Zw?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "创新药",
-        "临床试验",
-        "众生药业"
-      ]
-    },
-    {
-      "topic": "中国造出5毫米厚扛1000度的新材料，还能批量供货 - 搜狐网",
-      "category": "其他",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "中国造出5毫米厚扛1000度的新材料，还能批量供货 - 搜狐网",
-          "source": "谷歌新闻·化学",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOLXV6M2VLSkNBSmN2dWZGaFhqWG51NVpTODlpaTZYNDJqTmxaTG5paEdRWUxCakpVT0pZS1NKUlJSc1hJRzg0WFBXLUxvT3plQWV5N1p1ektLT1NtWWZnanpKbG9wQTVVbGoyWFFHQWlvRVVSU1pCY0VGN0dVRGpDdXNKOUFhMXM5WTM1UA?oc=5"
-        },
-        {
-          "title": "露笑科技：拟1.5亿元参与合众贰号增资 基金投向半导体材料及先进制造业等 - 东方财富",
-          "source": "谷歌新闻·材料前沿",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1MYzM0WnR3SW1scjJaOGhpOGVVZzIzbzV4WjZ0UEVHYnl3QUowQ216Ni10Z1lyTXhSbmNlTjVZRDhFZVZpc1h6UGw0VkFTNmxGOFp6SFU4S1NDeDAwV3g5blVUTFlDUQ?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "曝后会友期2原班人马",
+      "topic": "京沪高铁告别和谐号，仅需 4 小时 08 分即可「一站直达」，意味着啥？将给乘客带来哪些便利？",
       "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -275,9 +229,31 @@
       "next": "",
       "sources": [
         {
-          "title": "曝后会友期2原班人马",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E6%9B%9D%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F2%E5%8E%9F%E7%8F%AD%E4%BA%BA%E9%A9%AC"
+          "title": "京沪高铁告别和谐号，仅需 4 小时 08 分即可「一站直达」，意味着啥？将给乘客带来哪些便利？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2120780257141847135"
+        },
+        {
+          "title": "仅需 4 小时 08 分：今起京沪高铁可“一站直达”，1318 公里中途不停",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1048276.htm"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "央视曝光多家酒厂偷排废水：有农田发黑撂荒，村民“臭到不敢开窗”",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "央视曝光多家酒厂偷排废水：有农田发黑撂荒，村民“臭到不敢开窗”",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34798293"
         }
       ],
       "insufficient": true,
@@ -288,13 +264,13 @@
     "version": 1,
     "review": "rules",
     "flags": 0,
-    "links": 500,
-    "groups": 494,
-    "duplicates": 8
+    "links": 510,
+    "groups": 505,
+    "duplicates": 7
   },
   "method": "remote",
   "date": "2026-12-28",
-  "updatedAt": "2026-12-28T13:12:32.971Z",
-  "fingerprint": "20ef36f3b3b04795",
+  "updatedAt": "2026-12-28T13:58:20.712Z",
+  "fingerprint": "31823745a9cf904d",
   "stale": false
 }
