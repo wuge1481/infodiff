@@ -47,6 +47,30 @@ function privateValues(env) {
 
 export const containsCredential=content=>credentialPatterns.some(re=>re.test(content));
 
+// 在选稿及调用翻译服务前隔离整条外部输入，不能通过删除参数来猜测公开链接。
+// 上游异常可能被单个采集器捕获。命中本轮实际配置时记住它，在采集器外终止整轮。
+export function sourceScreen(env = {}) {
+  const secrets = privateValues(env);
+  let unsafe = false, skipped = 0;
+  return {
+    accept(item) {
+      const text = JSON.stringify(item);
+      if (!text) return false;
+      if (secrets.some(value => text.includes(value))) {
+        unsafe = true;
+        return false;
+      }
+      if (!containsCredential(text)) return true;
+      skipped++;
+      return false;
+    },
+    check() {
+      if (unsafe) throw new PublicationError("采集内容含疑似凭据，已阻止发布，请在本地排查");
+      return skipped;
+    }
+  };
+}
+
 export function assertPublicSite(directory, env = {}) {
   const secrets = privateValues(env);
   const checkText = content => secrets.some(value => content.includes(value)) || containsCredential(content);

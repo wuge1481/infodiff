@@ -102,7 +102,7 @@ export function geekParkPosts(text,now=Date.now()){
   }
   return posts;
 }
-function readList(text,attempt,now,index) {
+function readList(text,attempt,now,index,accept) {
   const {url,domain,format,publisher,dated}=attempt;
   let rows;
   if(format==='wallstreet') rows=wallstreet(text);
@@ -112,7 +112,7 @@ function readList(text,attempt,now,index) {
   let newestOld='';
   const list=rows.filter(it=>{
     if(fromDomain(it.url,'fiercepharma.com')&&/^\/(resource|sponsored|premium)\//i.test(new URL(it.url).pathname)) return false;
-    if(it.url===url||seen.has(it.url)) return false;
+    if(it.url===url||seen.has(it.url)||!accept(it)) return false;
     if(publisher&&!fromDomain(it.url,publisher))return false;
     if((publisher||dated)&&(!it.publishedAt||!it.url.startsWith('https://')))return false;
     if(attempt.journalCode&&natureRecord(it.url)?.code!==attempt.journalCode)return false;
@@ -153,13 +153,13 @@ function channels(feed) {
   return attempts;
 }
 
-export async function readFeed(feed,readText,now=Date.now()) {
+export async function readFeed(feed,readText,now=Date.now(),accept=()=>true) {
   const attempts=channels(feed);
   const report={name:feed.name,url:attempts[0].home||attempts[0].url,via:attempts[0].via,count:0};
   const read=async attempt=>{
     const text=await readText(attempt.url,{timeoutMs:10000,encoding:attempt.encoding});
     const index=attempt.format==='mdn-firefox'?await readText(attempt.home,{timeoutMs:10000}):null;
-    return readList(text,attempt,now,index);
+    return readList(text,attempt,now,index,accept);
   };
   for(const [index,attempt] of attempts.entries()) {
     let message;
@@ -300,7 +300,7 @@ export function journalReader(readText,{clock=Date.now,sleep=ms=>new Promise(r=>
 }
 
 // 只在同一索引后续已恢复时补取先前受限的查询。总共最多五路，每路补取一次。
-async function recoverSearch(groups,readText,now,log) {
+async function recoverSearch(groups,read,log) {
   const failed=[];
   let eligible=0;
   for(const {sub,results} of groups) {
@@ -311,17 +311,18 @@ async function recoverSearch(groups,readText,now,log) {
     }
   }
   for(const {feed,results,i} of failed.slice(0,Math.min(5,eligible))) {
-    const fresh=await readFeed(feed,readText,now);
+    const fresh=await read(feed);
     if(!fresh.report.count) break;
     results[i]=fresh;
     log('索引恢复后补取 '+feed.name+' '+fresh.report.count+' 条');
   }
 }
 
-export async function collectNews(categories,{readText,limit,delay=0,log=()=>{},warn=()=>{},sharedReader,onPapers,journalRead}) {
+export async function collectNews(categories,{readText,limit,delay=0,log=()=>{},warn=()=>{},sharedReader,onPapers,journalRead,accept}) {
   const reader=journalRead??journalReader(sharedReader??(delay?pacedReader(readText):readText));
   const output=[],groups=[];
   const now=Date.now();
+  const read=feed=>readFeed(feed,reader,now,accept);
   for(const {id,name,icon,subs} of categories) {
     const dest={id,name,icon,subs:[]};
     output.push(dest);
@@ -330,13 +331,13 @@ export async function collectNews(categories,{readText,limit,delay=0,log=()=>{},
       // 限制每批请求数，保留配置顺序。单源异常不阻塞其余分类。
       for(let i=0;i<sub.feeds.length;i+=3) {
         const chunk=sub.feeds.slice(i,i+3);
-        results.push(...await Promise.all(chunk.map(f=>readFeed(f,reader,now))));
+        results.push(...await Promise.all(chunk.map(read)));
         if(delay) await new Promise(resolve=>setTimeout(resolve,delay));
       }
       groups.push({sub,results,dest});
     }
   }
-  await recoverSearch(groups,reader,now,log);
+  await recoverSearch(groups,read,log);
   for(const {sub,results,dest} of groups) {
     if(onPapers) for(const {report,items} of results) {
       if(items.some(item=>natureRecord(item.url)))onPapers(report,items);

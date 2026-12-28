@@ -2,6 +2,13 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-28 · v45 发布跟进
+
+`codex/v45-public-input` 基于 `f8aefc8`。[本次协调](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8152305864)。两轮正式抓取在提交数据前停止，旧站点继续服务。用相同的硬件订阅响应对比，发现一条外部新闻的链接会触发检查。隔离后由同批安全候选递补，仍选入 18 条新闻。
+
+- `fetch.mjs`、`rss.mjs`、`public-safety.mjs` 在翻译和简报前检查新闻、热榜与补查题录。仅记录被隔离的候选数量。若检出本轮实际配置，仍须停止发布。保留对完整公开目录、压缩档和历史文件的最终检查。
+- `node --test tests/public-safety.test.mjs tests/continuity.test.mjs` 覆盖补位、真实配置拦截和离线演练。无需递增缓存版本，本次只修复采集流程。回退时不要绕过最终检查，也不要手工推送未验收的数据。
+
 ## 2026-12-28 · v45 弱网下的本机保存和同步状态
 
 延续 v44，基于 `38f01da` 和正式数据 `0dc9231`，分支 `codex/v45-account-reconnect`。本次只调整前端与回归，不重发云端服务。见[账号中心](https://wuge1481.github.io/infodiff/account.html#learn)和[账号说明](ACCOUNT.md)。

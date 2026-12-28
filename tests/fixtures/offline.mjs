@@ -12,7 +12,8 @@ globalThis.setTimeout = (fn, ms, ...args) => timer(fn, ms < 10000 ? 0 : ms, ...a
 const models = [];
 globalThis.fetch = async (url, options = {}) => {
   if (['rules','success'].includes(process.env.DRILL) && String(url)==='https://openai.com/news/rss.xml') {
-    return new Response('<rss><channel><item><title>开源软件可持续性研讨会发布日程</title><link>https://offline.invalid/item</link><description>新日程</description></item></channel></rss>');
+    const blocked='<item><title>隔离测试专用样本</title><link>https://offline.invalid/bad?token='+'q'.repeat(30)+'</link></item>';
+    return new Response('<rss><channel>'+blocked+'<item><title>开源软件可持续性研讨会发布日程</title><link>https://offline.invalid/item</link><description>新日程</description></item></channel></rss>');
   }
   if (process.env.DRILL === 'no-key' && String(url) === 'https://openrouter.ai/api/v1/models') {
     const prices = [{}, {prompt:'0',completion:'0'}, {prompt:'0.000000001',completion:'0'}, {prompt:'-1',completion:''}];

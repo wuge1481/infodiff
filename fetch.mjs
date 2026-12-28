@@ -19,7 +19,7 @@ import { referenceBoards, referenceKeys } from "./reference-rank.mjs";
 import { AIRANK_VERSION, fetchModelRank, hasRankings, vendorMeta, exactModel } from "./model-rank.mjs";
 import { refreshHistory } from "./model-history.mjs";
 import { fetchSteam } from "./steam.mjs";
-import { assertPublicSite, safeError } from "./public-safety.mjs";
+import { assertPublicSite, safeError, sourceScreen } from "./public-safety.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync } from "node:fs";
@@ -250,8 +250,8 @@ const readChannel = pacedReader(readFeedText);
 
 // ---------------- 热搜 ----------------
 let tophubFailures = 0;
-async function fetchHotPlatform(p) {
-  const mk=(rows,extra)=>platformResult(p,rows,OPTIONS.perHotMax,extra);
+async function fetchHotPlatform(p,accept) {
+  const mk=(rows,extra)=>platformResult(p,rows.filter(accept),OPTIONS.perHotMax,extra);
   // 聚合源优先 (tophub, 免登录)；连续失败 2 次后本轮熔断跳过，避免重复请求拖慢任务
   if (p.tophub && tophubFailures < 2) {
     try {
@@ -632,8 +632,8 @@ async function polishTitles(categories, platforms) {
 }
 
 // ---------------- 新闻抓取 ----------------
-function fetchNews(journals,journalRead) {
-  return collectNews(CATEGORIES,{journalRead,limit:OPTIONS.perSubMax,delay:OPTIONS.requestDelayMs,log,warn,
+function fetchNews(journals,journalRead,accept) {
+  return collectNews(CATEGORIES,{journalRead,accept,limit:OPTIONS.perSubMax,delay:OPTIONS.requestDelayMs,log,warn,
     onPapers:(report,items)=>{if (items[0]?.via?.startsWith("Crossref ")||items[0]?.via?.startsWith("Europe PMC ")) journals.set(report.name,items);}});
 }
 
@@ -1403,11 +1403,19 @@ async function main() {
   log("开始抓取…");
 
   log("== 新闻 ==");
+  const screen=sourceScreen(process.env);
   const oldNews = readJson("news.json");
   const journals=new Map(),journalRead=journalReader(readChannel);
-  const [news,topics]=await Promise.all([fetchNews(journals,journalRead),fetchTopics(journalRead,warn)]);
+  const [news,topics]=await Promise.all([fetchNews(journals,journalRead,screen.accept),fetchTopics(journalRead,warn)]);
   const categories = mergeNews(news, oldNews);
   await fillJournals(journals,journalRead,warn);
+  // 跨刊和补查题录有各自的入口。全部被隔离的渠道沿用上次题录与原时间。
+  for (const group of [journals,topics]) for (const [name,rows] of group) {
+    const safe=rows.filter(screen.accept);
+    if (rows.length && !safe.length) group.delete(name);
+    else group.set(name,safe);
+  }
+  screen.check();
   const papers=makePapers(journals,topics,readJson("papers.json"));
   log("期刊题录 "+papers.items.length+" 条，未更新入口 "+papers.status.filter(s=>s.stale).length+" 个");
   const newsCount = categories.reduce(
@@ -1417,12 +1425,14 @@ async function main() {
   tophubFailures = 0;
   let platforms = [];
   for (const p of HOT_PLATFORMS) {
-    platforms.push(await fetchHotPlatform(p));
+    platforms.push(await fetchHotPlatform(p,screen.accept));
     await sleep(OPTIONS.requestDelayMs);
   }
   for(const p of platforms) {
     if(p.alternate) log("热搜备用 "+p.name+" "+p.items.length+" 条");
   }
+  const skipped=screen.check();
+  if (skipped) warn("入库前隔离外部候选 "+skipped+" 条，未用于翻译和简报");
   const oldHot = readJson("hot.json");
   platforms = mergeHot(platforms, oldHot);
 

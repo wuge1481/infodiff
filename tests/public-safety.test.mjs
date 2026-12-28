@@ -4,7 +4,8 @@ import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
-import { assertPublicSite, safeError } from "../public-safety.mjs";
+import { assertPublicSite, safeError, sourceScreen, containsCredential } from "../public-safety.mjs";
+import { collectNews } from "../rss.mjs";
 
 function site(t) {
   const dir = mkdtempSync(join(tmpdir(), "infodiff-safety-"));
@@ -77,4 +78,38 @@ test("私有账号备份改名后和本机数据库都不得进入公开站点",
   writeFileSync(path,'{}');
   writeFileSync(join(root,'accounts-v1.sqlite-wal'),'synthetic-marker');
   assert.throws(()=>assertPublicSite(root),/私有/);
+});
+
+test('外部疑似凭据整条隔离，安全新闻补位，快照与日志中均无原条目', async t=>{
+  const guard=sourceScreen(), root=site(t);
+  const sample='sk-'+'hardware-industry-news-2026';
+  const privateUrl='https://example.org/'+sample;
+  assert.ok(containsCredential(privateUrl));
+  const candidate=(name,url,body='')=>'<item><title>'+name+'</title><link>'+url+'</link><description>'+body+'</description></item>';
+  const source='<rss><channel>'+
+    candidate('拦截甲',privateUrl)+candidate('拦截乙','https://example.org/b','Bearer '+'Y'.repeat(25))+
+    candidate('公开行业资讯','https://example.org/a')+candidate('行业解读','https://example.org/c')+
+    '</channel></rss>';
+  const messages=[],log=m=>messages.push(m);
+  const feeds=[{name:'技术',url:'https://example.org/rss'}];
+  const news=await collectNews([{id:'demo',subs:[{id:'tech',feeds}]}],
+    {accept:guard.accept,readText:async()=>source,limit:2,log,warn:log});
+  const group=news[0].subs[0];
+  assert.deepEqual(group.items.map(i=>i.title),['公开行业资讯','行业解读']);
+  assert.equal(group.sources[0].count,2);
+  assert.equal(group.sources[0].kept,2);
+  assert.equal(guard.check(),2);
+  assert.doesNotMatch(JSON.stringify([messages,news]),/拦截甲|拦截乙|hardware-industry|Y{25}/);
+  const file=join(root,'news.json');
+  writeFileSync(file,JSON.stringify(news));
+  assert.doesNotThrow(()=>assertPublicSite(root));
+  writeFileSync(file,JSON.stringify({url:privateUrl}));
+  assert.throws(()=>assertPublicSite(root),/已阻止发布/);
+});
+
+test('外部条目命中真实配置时，即使已被过滤也必须停止，不泄露命中值', ()=>{
+  const marker='demo-private-value?=',guard=sourceScreen({REDDIT_CLIENT_SECRET:marker});
+  assert.equal(guard.accept({url:'https://example.org/?q='+encodeURIComponent(marker)}),false);
+  assert.equal(guard.accept({title:'公开资料'}),true);
+  assert.throws(guard.check,e=>/已阻止发布/.test(safeError(e))&&!/demo-private/.test(safeError(e)));
 });
