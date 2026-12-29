@@ -115,6 +115,7 @@ test('备份拒绝敏感内容和目录穿越，自动轮换不删除手动备�
   for (let i=0;i<9;i++) backup(site,folder,true);
   assert.equal(readdirSync(folder).length,8);
   const records=readBackup(manual);
+  assert.equal(JSON.parse(records.find(item=>item.path==='data/steam.json').content).myGames,null);
   assert.throws(()=>writeData([...records,{path:'data/../../unsafe.json',content:'{}'}],dir));
   assert.equal(existsSync(join(dir,'unsafe.json')),false);
   writeFileSync(join(site,'data','secret.json'),JSON.stringify({apiKey:'x'.repeat(30)}));
@@ -151,7 +152,7 @@ test('备份、恢复以及重新装载页面时不改写已发布的快照元�
   original.release={shell:46,data:'b'.repeat(24)};
   const archived=JSON.stringify(original)+'\n';
   writeFileSync(meta,archived);
-  writeFileSync(join(site,'index.html'),'<script src="./app.js?v=47"></script>');
+  writeFileSync(join(site,'index.html'),'<script src="./app.js?v=48"></script>');
   writeFileSync(join(site,'data','ci-probe.json'),archived);
   command(home,['backup']);
   const backups=join(home,'backups');

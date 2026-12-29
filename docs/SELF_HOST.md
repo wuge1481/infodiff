@@ -103,7 +103,7 @@ docker compose exec reader node self-host.mjs backup
 
 ## 备份和迁移
 
-刷新替换数据前自动保留上一版，最多七份。手动备份不自动清理。备份文件只包含 `data/` 与 `history/` 中的公开 JSON，单份解压上限 128 MiB。包含 SHA-256 完整性检查，不能据此信任陌生人提供的文件。请另外保留可信版本的源码、私下保存的配置与凭据。浏览器收藏、阅读偏好和问答记录不在服务器备份里。备份、恢复与导出默认清除旧版 Steam 个人库。只有明确设置 `PUBLISH_STEAM_LIBRARY=true` 才会保留这部分，已生成的旧备份须另外保管。
+刷新替换数据前自动保留上一版，最多七份。手动备份不自动清理。备份文件只包含 `data/` 与 `history/` 中的公开 JSON，单份解压上限 128 MiB。包含 SHA-256 完整性检查，不能据此信任陌生人提供的文件。请另外保留可信版本的源码、私下保存的配置与凭据。浏览器收藏、阅读偏好和问答记录不在服务器备份里。备份、恢复与导出都会清除旧版 Steam 个人库。旧开关不再生效，已生成的旧备份须另外保管。正式站的[私人游戏库](STEAM_PRIVATE.md)仅供已绑定账号在线查看，不会复制到自托管数据。
 
 恢复演练建议先执行 `node self-host.mjs backup`，然后在新终端把 `INFODIFF_HOME` 指向另一个空目录，运行 `node self-host.mjs restore "完整备份文件名"`，用另一个端口执行 `node self-host.mjs serve` 检查简报、历史和站点版本。也可用 `node --test tests/self-host.test.mjs` 自动演练刷新失败、恢复、导出和本机访问。请把至少一份备份保存在另一台设备。
 

@@ -1,10 +1,10 @@
-import {bindProfile,fields} from './account-scope.js?v=47';
-import {accountNumber,accessProof,freshId,unlockProfile} from './account-crypto.js?v=47';
-import {currentDevice,deviceState,deviceValid,makeDeviceKey,savedRecord,previousCopies,writeRecord,signOutDevice,removeRecord,useTicket,pulseKey} from './account-device.js?v=47';
-import {checkFile,backup,openFile,reconcileFile} from './account-file.js?v=47';
-import {api,reconcile,connectProfile,loginRead,temporaryFailure,acceptReceipt} from './account-api.js?v=47';
-import {cleanProfile,mergeProfiles,sameProfile,guestSnapshot,counts} from './account-data.js?v=47';
-import {endpoint} from './account-config.js?v=47';
+import {bindProfile,fields} from './account-scope.js?v=48';
+import {accountNumber,accessProof,freshId,unlockProfile} from './account-crypto.js?v=48';
+import {currentDevice,deviceState,deviceValid,makeDeviceKey,savedRecord,previousCopies,writeRecord,signOutDevice,removeRecord,useTicket,pulseKey} from './account-device.js?v=48';
+import {checkFile,backup,openFile,reconcileFile} from './account-file.js?v=48';
+import {api,reconcile,connectProfile,loginRead,temporaryFailure,acceptReceipt} from './account-api.js?v=48';
+import {cleanProfile,mergeProfiles,sameProfile,guestSnapshot,counts} from './account-data.js?v=48';
+import {cloudOrigin,endpoint} from './account-config.js?v=48';
 
 const empty=()=>({serial:'',rev:0,checked:0,base:{},values:{},service:''});
 const conflict=()=>Error('另一个页面刚更新了账号，请重试。');
@@ -240,8 +240,17 @@ async function createSession(){
     const check=await unlockProfile(lock.id,password);
     if(await accessProof(check)!==await accessProof(lock))throw Error('当前口令不正确。');
   }
+  async function steam(){
+    bound(record);
+    if(endpoint!==cloudOrigin||stopped||paused||linked)throw Error('请在正式站登录并开启账号同步。');
+    const {steamAccess}=await import('./account-steam.js?v=48');
+    return steamAccess(lock,async()=>{
+      const state=await deviceState(device.epoch);
+      return !stopped&&!paused&&!linked&&state?.id===lock.id&&!state.paused&&!state.link&&record.service===endpoint;
+    });
+  }
   function stop(){
-    stopped=true;clearTimeout(timer);clearTimeout(retryTimer);clearInterval(poll);
+    stopped=true;window.dispatchEvent(new Event('infodiff-account-stop'));clearTimeout(timer);clearTimeout(retryTimer);clearInterval(poll);
     // Keep guest storage unreachable while the browser is leaving this session.
     bindProfile({get:()=>null,set:()=>false});
   }
@@ -281,10 +290,17 @@ async function createSession(){
   });
   if(linked||record.service&&!paused&&navigator.onLine!==false)queueMicrotask(()=>sync().catch(()=>{}));
   return {
+    async steamState(){return (await steam()).state()},
+    async steamRead(){return (await steam()).read()},
+    steamBind:text=>serial(async()=>{await commit();return (await steam()).bind(text)}),
+    steamOff:password=>serial(async()=>{
+      await verify(password);await commit();await (await steam()).disconnect();
+      try{localStorage.setItem(pulseKey,'library-off-'+freshId())}catch{/* readers also recheck online */}
+    }),
     async authorizeScreen(invite){
       bound(record);
       if(stopped||paused||linked)throw Error('请先恢复账号同步。');
-      const {scanScreen}=await import('./account-screen.js?v=47');
+      const {scanScreen}=await import('./account-screen.js?v=48');
       return scanScreen(invite,lock,device,async()=>{
         const active=await deviceState(device.epoch);
         return !stopped&&!!active&&!active.paused&&!active.link&&record.service===endpoint;
@@ -293,7 +309,7 @@ async function createSession(){
     async pairing(){
       bound(record);
       if(lock.linked||stopped||paused||linked)throw Error('请先用口令登录云端账号并开启同步。');
-      const {ownerPair}=await import('./account-pair.js?v=47');
+      const {ownerPair}=await import('./account-pair.js?v=48');
       return ownerPair(lock,device,async()=>{
         const active=await deviceState(device.epoch);
         return !stopped&&!!active&&!active.paused&&!active.link&&record.service===endpoint;
@@ -352,7 +368,8 @@ async function createSession(){
         const next=await unlockProfile(lock.id,replacement,key);
         let update=record.shared?{...record,shared:null,base:{},checked:0}:record;
         if(record.service){
-          const response=await api(lock,'rotate',record.rev,record.values,next);
+          const rewrap=endpoint===cloudOrigin?await (await steam()).rewrap(next):undefined;
+          const response=await api(lock,'rotate',record.rev,record.values,next,endpoint,fetch,rewrap);
           update={...record,rev:response.revision,base:record.values,checked:Date.now()};
         }
         const saved=await writeRecord(next,update,device.epoch);
@@ -364,7 +381,7 @@ async function createSession(){
       await serial(async()=>{
         await commit();
         if(lock.linked&&navigator.onLine!==false){
-          const leave=import('./account-pair.js?v=47').then(m=>m.leavePair(lock)).catch(()=>{});
+          const leave=import('./account-pair.js?v=48').then(m=>m.leavePair(lock)).catch(()=>{});
           await Promise.race([leave,new Promise(resolve=>setTimeout(resolve,2000))]);
         }
         await signOutDevice(false,device.epoch);stop();

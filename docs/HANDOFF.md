@@ -2,6 +2,12 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-29 · v48 公开商店与私人游戏库分离
+
+- 分支 `codex/v48-private-library`，数据基线 `8f2742e`，[协调留言](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8177241900)。先关闭旧公开变量并复核正式快照。商店和游戏简报保留。公开抓取、旧版缓存读取和自托管导出统一过滤个人库。旧 Git 历史及站外副本不在本次变更内。
+- [绑定、维护和回退](STEAM_PRIVATE.md)。私人库复用更新工作流，独立投递密文，账号服务新增单份专用记录。先升级数据库和账号服务，再发新版。不要把真实绑定文件用于测试或交接。
+- 本地 `node check.mjs` 421 项、薪酬 Python 47 项通过。用虚构数据验证 Edge、Firefox、WebKit 的绑定、扫码跨端、搜索、更新、撤销、改密和断开。线上复核见 #4 后续交接。首次实际绑定由本人在自己的浏览器完成。
+
 ## 2026-12-29 · v47 手机确认电脑、独立运行和职业准入
 
 分支 `codex/v47-device-careers` 基于 `b57798d`。[协调扫码和职业](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8174856511) · [补充接管方案](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8175302460) · [账号说明](ACCOUNT.md) · [中断与接管](CONTINUITY.md) · [职业口径](WORK.md#专业与门槛)。正式部署结果与提交见 [#4](https://github.com/wuge1481/infodiff/issues/4)。

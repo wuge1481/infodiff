@@ -53,8 +53,7 @@ function drill(t, mode, expose = false) {
     }
   }
   const library = read('site/data/steam.json').myGames;
-  if (mode === 'success') assert.ok(library?.error, '同意公开时尝试请求游戏库，模拟离线后提供提示');
-  else assert.equal(library, null, '默认不公开个人库，也不沿用上一轮游戏列表');
+  assert.equal(library,null,'旧版公开变量也不能启用个人库，不能沿用上期列表');
   const calls = read('model-calls.json');
   if (mode === 'no-key' || mode === 'rules') assert.deepEqual(calls,[]);
   else assert.deepEqual([...new Set(calls)],['https://api.deepseek.com/chat/completions']);

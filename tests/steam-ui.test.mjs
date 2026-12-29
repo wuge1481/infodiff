@@ -30,10 +30,10 @@ test('价格待定、免费、限免有明确区别，折扣与原价不误报',
   for (const text of ['−50%','¥74.5','<s>¥149</s>','loading="lazy"','noopener noreferrer']) assert.ok(sale.includes(text));
 });
 
-test('只有简报或游戏库时可独立加载，支持来源和动态检索',async()=>{
+test('商店和简报独立显示，旧个人库不会出现在访客界面或搜索中',async()=>{
   const brief = {items:[{topic:'夏日特卖',sources:[{source:'编辑部',title:'一览'}]},{topic:'春季活动'}]};
   const mine = {games:[{...game,news:[{title:'周末更新'}]},{name:'无动态游戏'}]};
-  for (const data of [{brief},{myGames:mine},{newReleases:[game]}]) {
+  for (const data of [{brief},{brief,myGames:mine},{newReleases:[game]}]) {
     const loader = createLoader(async()=>data);
     assert.equal(await loader.load('steam'),data);
     assert.doesNotMatch(render(data),/游戏数据暂不可用/);
@@ -41,9 +41,10 @@ test('只有简报或游戏库时可独立加载，支持来源和动态检索',
   const text = render({brief},'编辑部');
   assert.match(text,/夏日特卖/);
   assert.doesNotMatch(text,/春季活动/);
-  assert.match(render({myGames:mine},'周末'),/周末更新/);
-  assert.doesNotMatch(render({myGames:mine},'周末'),/无动态游戏/);
-  assert.match(render({myGames:mine}),/近期无官方动态/);
+  for (const query of ['','周末','夏日冒险']){
+    assert.doesNotMatch(render({brief,myGames:mine},query,'mine'),/周末更新|夏日冒险|我的游戏|无动态游戏/);
+  }
+  await assert.rejects(createLoader(async()=>({myGames:mine})).load('steam'));
   await assert.rejects(createLoader(async()=>({})).load('steam'));
 });
 

@@ -1,4 +1,4 @@
-// Steam 是可选信源。商店栏目、游戏库和 AI 简报分别降级。
+// 公开抓取只处理商店和游戏简报。
 import { createHash } from "node:crypto";
 import { beijingDate } from "./archive.mjs";
 
@@ -45,46 +45,6 @@ function storeItems(items, field, limit) {
   return [...games.values()];
 }
 
-// 公开 JSON 不存 Steam ID、请求地址或上游异常。切换账号时不沿用前一个账号的结果。
-async function ownedGames(read, steamId, apiKey) {
-  if (!steamId) return null;
-  try {
-    // Steam Web API 支持请求头鉴权。凭据只用于此请求，不进入 URL 或后续跳转。
-    const owned = await read(
-      `https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?steamid=${encodeURIComponent(steamId)}&include_appinfo=1&include_played_free_games=1&format=json`,
-      { timeoutMs: 30000, redirect: "error", headers: apiKey ? {"x-webapi-key": apiKey} : {} }
-    );
-    const list = owned?.response?.games;
-    if (!Array.isArray(list) && owned?.response?.game_count !== 0) throw new Error();
-    const top = (list || []).filter(g => Number.isSafeInteger(g?.appid) && g.appid > 0)
-      .sort((a,b) => (b.playtime_forever || 0) - (a.playtime_forever || 0)).slice(0,10);
-    const games = [];
-    for (const g of top) {
-      const appid = g.appid;
-      let name = g.name;
-      if (!name) {
-        try {
-          const d = await read(`https://store.steampowered.com/api/appdetails?appids=${appid}&filters=basic&cc=cn&l=schinese`, {timeoutMs:20000});
-          name = d[appid]?.data?.name;
-        } catch { /* 使用应用编号 */ }
-      }
-      let news = [];
-      try {
-        const n = await read(`https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=${appid}&count=3&maxlength=180`, {timeoutMs:20000});
-        news = (n.appnews?.newsitems || []).filter(x => x?.title).slice(0,3).map(x => ({
-          title: String(x.title).slice(0,120),
-          url: String(x.url || `https://store.steampowered.com/news/app/${appid}`),
-          date: releaseText(Number(x.date)),
-        }));
-      } catch { /* 单个游戏动态失败仍保留其余条目 */ }
-      games.push({appid, name:String(name || appid).slice(0,80), playtime:+((g.playtime_forever || 0) / 60).toFixed(1), news});
-    }
-    return {games};
-  } catch {
-    return {games:[], error:"暂时无法读取游戏库，请检查接口权限和资料可见性"};
-  }
-}
-
 function gameSources(categories, store) {
   const sources = [];
   for (const cat of categories) {
@@ -125,7 +85,7 @@ async function gameBrief(sources, generate) {
   return items.length ? {summary:String(brief.summary || "").slice(0,300), items} : null;
 }
 
-export async function fetchSteam({read, generate, steamId, steamKey, categories = [], previous, now = new Date()}) {
+export async function fetchSteam({read, generate, categories = [], previous, now = new Date()}) {
   const data = {updatedAt:now.toISOString(), stale:false, brief:null};
   const fresh = {};
   const notes = [];
@@ -148,7 +108,7 @@ export async function fetchSteam({read, generate, steamId, steamKey, categories 
   }
   const hasFresh = Object.keys(fresh).length > 0;
   if (!hasFresh) data.updatedAt = previous?.updatedAt || null;
-  data.myGames = await ownedGames(read, steamId, steamKey);
+  data.myGames = null; // 保留旧格式，永久隔离私人库。
   // 只按实际送入模型的当天材料复用。过期的折扣和游戏库都不进入新简报。
   const sources = gameSources(categories, hasFresh ? fresh : data);
   const day = beijingDate(now);

@@ -1,13 +1,13 @@
-import {returnPath} from './account-scope.js?v=47';
-import {esc} from './ui.js?v=47';
-import {icon} from './pair-ui.js?v=47';
-import {displayNumber,accountNumber} from './account-crypto.js?v=47';
-import {endpoint} from './account-config.js?v=47';
-import {counts,guestSnapshot,planCopy,label} from './account-data.js?v=47';
-import {localIds,signOutDevice,pulseKey} from './account-device.js?v=47';
-import {readFile,supported,chooseFile} from './account-file.js?v=47';
-import {prepare,activate,startSession} from './account-session.js?v=47';
-import {saveFile} from './reader-store.js?v=47';
+import {returnPath} from './account-scope.js?v=48';
+import {esc} from './ui.js?v=48';
+import {icon} from './pair-ui.js?v=48';
+import {displayNumber,accountNumber} from './account-crypto.js?v=48';
+import {endpoint,cloudOrigin} from './account-config.js?v=48';
+import {counts,guestSnapshot,planCopy,label} from './account-data.js?v=48';
+import {localIds,signOutDevice,pulseKey} from './account-device.js?v=48';
+import {readFile,supported,chooseFile} from './account-file.js?v=48';
+import {prepare,activate,startSession} from './account-session.js?v=48';
+import {saveFile} from './reader-store.js?v=48';
 
 const $=s=>document.querySelector(s),surface=$('#surface'),status=$('#feedback');
 const localServer=endpoint&&endpoint===location.origin&&location.protocol==='http:';
@@ -74,6 +74,7 @@ function showLogin(mode=tab){
   const last=ids.length===1?displayNumber(ids[0]):'';
   surface.innerHTML=`<section class="box">
     ${standby?'<p class="caution">这里是独立自托管站，账号库与原站分开。仅在你信任并核对过的域名使用。可从原站导出的加密文件恢复，连接前先备份。</p>':''}
+    ${location.hash==='#steam'&&endpoint===cloudOrigin?'<p class="tint">首次绑定私人游戏库请用本站账号口令登录。已绑定的账号可扫码登录。</p>':''}
     <div class="switch" role="group" aria-label="账号操作">${tabs}</div>
     ${allowPair&&tab==='device'?'<div class="pair-routes"><button type="button" class="pair-scan" data-act="screen">'+icon('pc')+'用手机确认登录<span>在这台电脑显示二维码</span></button><a class="pair-scan" href="./pair.html">'+icon('scan')+'扫一扫登录<span>用这台手机扫描电脑</span></a></div>':''}
     ${endpoint&&!localServer&&!fromFile?'<p class="'+(create?'tint':'sub')+'">'+(create?'另一台设备已有云端账号？点上方「登录」即可接续。':'手动登录请用每日信息差分配的 32 位账号和独立口令，无需邮箱或 Cloudflare 密码。')+'</p>':''}
@@ -141,6 +142,54 @@ function pairPanel(s){
     <div class="pair-bar"><span>仅给自己的设备授权</span>${button('devices','扫码设备')}</div>
   </section>`;
 }
+async function steamSettings(slot,after=''){
+  if(!slot||!session)return;
+  const own=++steamVersion;
+  const signed=session.status(),wanted=location.hash==='#steam';
+  if(!wanted&&!after){
+    slot.hidden=false;
+    slot.innerHTML='<details><summary>私人游戏库</summary><p>仅已绑定的账号可在线查看，不进入公开快照和个人备份。</p><div class="actions"><a href="#steam">绑定或管理游戏库 →</a></div></details>';
+    return;
+  }
+  slot.hidden=false;
+  slot.innerHTML='<h2>私人游戏库</h2><p role="status">正在核对账号…</p>';
+  slot.scrollIntoView({block:'center'});
+  let content;
+  if(!signed.service||signed.paused||signed.file){
+    content='<p>请先将账号连接到正式站并恢复同步。只解锁本机副本时不能查看私人游戏库。</p>';
+  }else try{
+    const state=await session.steamState();
+    if(state.bound){
+      content=`<p class="tint">${after==='bound'?'绑定成功。文件已经用过，可以从本机移除。':'仅当前账号及其有效授权设备可见。'}</p>
+        <p>${state.stamp?'上次更新于 '+esc(dateText(state.stamp)):'首次更新尚未完成。'} 游戏列表单独加密，不写入离线包或账号导出文件。</p>
+        <div class="actions"><a class="primary" id="openGames" href="./games.html">打开我的游戏库 →</a></div>
+        ${signed.paired?'<p class="sub">管理绑定需使用口令登录的设备。</p>':`<details class="sub"><summary class="danger">停止更新并移除游戏库</summary>
+          <p>此操作清除服务端当前游戏库和绑定。要重新启用，需要维护者重新配置并签发新文件。不会删除 Steam 里的游戏。</p>
+          <form id="steamOffForm">${secret('steamPass','当前网站口令')}${submit('移除私人游戏库')}</form></details>`}`;
+    }else if(signed.paired){
+      content='<p>此账号还没有绑定游戏库。首次绑定请在用本站口令登录的设备上完成。</p>';
+    }else{
+      content=`${after==='off'?'<p class="tint">游戏库已移除，私人更新已停止。</p>':''}
+        <p>请先核对要绑定的账号。启用后，登录同一账号的电脑和手机都能查看，包括通过扫码授权的设备。</p>
+        <form id="steamBindForm">
+          ${file('steamLink','选择专用绑定文件 Steam-Link.json')}
+          <p>只选自己保管的文件。请勿上传账号备份或输入 Steam 密钥。</p>
+          ${check('steamAgree','绑定到当前账号 · 尾号 '+esc(signed.id.slice(-8)),'一个文件只能成功绑定一次。')}
+          ${submit('确认绑定我的游戏库')}
+        </form>`;
+    }
+  }catch{
+    content='<p class="caution">暂时无法核对绑定状态，请检查登录和连接。已绑定的设备无需重复选文件。</p><div class="actions">'+button('steam-retry','重新核对')+'</div>';
+  }
+  if(!slot.isConnected||own!==steamVersion)return;
+  slot.innerHTML='<h2>私人游戏库</h2>'+content;
+  if(after==='bound')slot.querySelector('#openGames')?.focus({preventScroll:true});
+  slot.scrollIntoView({block:'center'});
+}
+let steamVersion=0;
+window.addEventListener('hashchange',()=>{
+  if(session&&$('#steam'))void steamSettings($('#steam'));
+});
 function showAccount(){
   if(!session)return;
   const s=session.status();
@@ -160,6 +209,7 @@ function showAccount(){
     ${!s.service&&!s.file&&endpoint?`<details class="sub" ${localServer?'':'open'}><summary>连接${remote}</summary><p>将本账号已有内容和以后新增的学习、阅读及设置加密同步。这个账号若已在服务端存在，将核对口令后合并。</p>
       <div class="actions">${button('connect','确认连接并同步','primary')}</div></details>`:''}
   </section>
+  ${endpoint===cloudOrigin?'<section class="box" hidden id="steam"></section>':''}
   <section class="box"><h2>补充本机游客记录</h2><p>旧浏览器里还有记录时，在那边登录同一账号即可选择合并。</p>
     <form id="mergeForm">${sections('merge-',false)}${exclude}${submit('合并已选内容')}</form></section>
   </div>
@@ -186,7 +236,7 @@ function showAccount(){
       <form id="rotateForm">${secret('oldPass','当前口令')}${secret('newPass','新口令','new-password')}${secret('againPass','再次输入','new-password')}${submit('确认更换')}</form>
     </details>
     <details><summary class="danger">删除账号或本机副本</summary>
-      <p class="caution">请先导出备份。删除不能撤销，不影响游客记录、独立私人计划或其他设备已有的本地文件。</p>
+      <p class="caution">请先导出备份。删除云端账号也会移除它绑定的私人游戏库。删除不能撤销，不影响游客记录、独立私人计划或其他设备已有的本地文件。</p>
       <form id="deleteForm">
       ${s.service&&!s.paused?check('deleteOnline','同时删除服务端账号','不勾选时只移除此浏览器的加密副本。'):''}
       <label class="field">输入账号末 8 位以确认<input type="text" id="suffix" autocomplete="off" required maxlength="8"></label>
@@ -197,6 +247,7 @@ function showAccount(){
     <p>问答密钥、聊天、服务地址和自选照片只留在当前设备。请勿在笔记、订阅或其他字段中填写密钥或敏感身份资料。</p></section>
   </div>`;
   statusLine();
+  void steamSettings($('#steam'));
 }
 
 function go(){
@@ -253,6 +304,19 @@ async function submitForm(id){
     case 'previousForm':
       await session.recover($('#previous').value,$('#previousPass').value);
       showAccount();return '已合并改口令前的本机进度。';
+    case 'steamBindForm':{
+      if(!$('#steamAgree').checked)throw Error('请先核对目标账号并勾选确认。');
+      const picker=$('#steamLink'),item=picker.files?.[0];
+      picker.value='';
+      if(!item||item.size>512)throw Error('请选择专用绑定文件 Steam-Link.json。');
+      await session.steamBind(await item.text());
+      return steamSettings($('#steam'),'bound');
+    }
+    case 'steamOffForm':{
+      if(!confirm('确认停止私人更新并删除已保存的游戏库？原绑定文件无法复用。'))return;
+      await session.steamOff($('#steamPass').value);
+      return steamSettings($('#steam'),'off');
+    }
     case 'planForm':{
       const item=$('#planFile').files[0];
       if(!item||item.size>36000)throw Error('请选择私人计划导出的加密文件。');
@@ -288,15 +352,16 @@ async function action(name){
     await signOutDevice();return go();
   }
   if(name==='screen'&&allowPair&&!session){
-    const {showScreen}=await import('./pair-desktop.js?v=47');
+    const {showScreen}=await import('./pair-desktop.js?v=48');
     showScreen(go);return;
   }
   if(!session)return;
   const s=session.status();
   switch(name){
+    case 'steam-retry':return steamSettings($('#steam'));
     case 'pair':case 'devices':{
       if(!allowPair||s.paired||s.paused||!s.service)return;
-      const {showPairing}=await import('./account-pair-host.js?v=47');
+      const {showPairing}=await import('./account-pair-host.js?v=48');
       showPairing(session,name==='devices');return;
     }
     case 'logout':

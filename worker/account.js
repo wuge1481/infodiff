@@ -1,3 +1,4 @@
+import {steamRequest,rotateWithSteam} from './account-steam.js';
 // Independent encrypted profile store. No analytics, cookies, request logs or third-party calls.
 import {pairRequest} from './account-pair.js';
 import {screenActions,screenRequest} from './account-screen.js';
@@ -51,6 +52,10 @@ export async function serveAccount(req,env){
     const {action,id,revision,box,next}=request;
     const hash=await verifier(auth.slice(7));
     const stmt=(sql,...params)=>env.SYNC_DB.prepare(sql).bind(...params);
+    if(typeof action==='string'&&action.startsWith('steam-')){
+      return await steamRequest(request,hash,stmt,reply,verifier,async()=>
+        (await env.NEW_RATE.limit({key:'steam-bind:'+ip})).success);
+    }
     if(typeof action==='string'&&action.startsWith('pair-')){
       if(JSON.stringify(request).length>1024)return reply(400);
       if(screenActions.has(action))return await screenRequest(request,hash,stmt,reply,async group=>
@@ -62,7 +67,7 @@ export async function serveAccount(req,env){
     const writes=action==='create'||action==='write'||action==='rotate';
     if(writes&&(typeof box!=='string'||box.length<40||box.length>1450000||!/^[A-Za-z0-9_-]+$/.test(box)))return reply(400);
     if(action==='rotate'&&(typeof next!=='string'||!token.test(next)))return reply(400);
-    const expected=['action','id','revision',...(writes?['box']:[]),...(action==='rotate'?['next']:[])];
+    const expected=['action','id','revision',...(writes?['box']:[]),...(action==='rotate'?['next','rewrap']:[])];
     if(Object.keys(request).some(k=>!expected.includes(k)))return reply(400);
     if(action==='create'){
       if(revision!==0)return reply(400);
@@ -86,11 +91,14 @@ export async function serveAccount(req,env){
     }
     if(!['write','rotate','delete'].includes(action))return reply(400);
     if(!revision||current.rev!==revision)return reply(409);
+    if(action==='rotate'&&Object.hasOwn(request,'rewrap'))
+      return await rotateWithSteam(env.SYNC_DB,request,hash,await verifier(next),reply);
     const update=action==='delete'?
       stmt('DELETE FROM accounts_v1 WHERE id=? AND proof=? AND rev=? RETURNING rev',id,hash,revision):
       action==='rotate'?
-        stmt('UPDATE accounts_v1 SET box=?,rev=rev+1,proof=? WHERE id=? AND proof=? AND rev=? RETURNING rev',
-          box,await verifier(next),id,hash,revision):
+        stmt(`UPDATE accounts_v1 SET box=?,rev=rev+1,proof=? WHERE id=? AND proof=? AND rev=?
+          AND NOT EXISTS(SELECT 1 FROM steam_private_v1 WHERE owner=?) RETURNING rev`,
+          box,await verifier(next),id,hash,revision,id):
         stmt('UPDATE accounts_v1 SET box=?,rev=rev+1 WHERE '+where+' AND rev=? RETURNING rev',
           box,...authArgs(),revision);
     // D1 changes can include accounting triggers. Only the returned profile row proves the revision matched.

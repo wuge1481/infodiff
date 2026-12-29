@@ -105,3 +105,20 @@ END;
 CREATE TRIGGER IF NOT EXISTS screen_remove_v1 AFTER DELETE ON accounts_v1 BEGIN
   DELETE FROM login_screens_v1 WHERE owner=OLD.id;
 END;
+
+-- v48. One independent encrypted feed. Only verifiers, a wrapped browser
+-- key and the latest ciphertext are kept. Nothing is allocated per visitor.
+CREATE TABLE IF NOT EXISTS steam_private_v1 (
+  slot INTEGER PRIMARY KEY CHECK(slot=1),
+  ingress TEXT NOT NULL CHECK(length(ingress)=64),
+  key_tag TEXT NOT NULL CHECK(length(key_tag)=64),
+  claim TEXT CHECK(length(claim)=64),
+  deadline INTEGER NOT NULL CHECK(deadline>0),
+  owner TEXT UNIQUE REFERENCES accounts_v1(id) ON DELETE CASCADE,
+  wrapped TEXT NOT NULL CHECK(length(wrapped) BETWEEN 80 AND 256),
+  stamp INTEGER NOT NULL DEFAULT 0,
+  payload TEXT CHECK(length(payload) BETWEEN 48 AND 1320000),
+  CHECK((owner IS NULL AND claim IS NOT NULL) OR
+        (owner IS NOT NULL AND claim IS NULL)),
+  CHECK((payload IS NULL AND stamp=0) OR (payload IS NOT NULL AND stamp>0))
+);

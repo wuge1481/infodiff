@@ -5,7 +5,7 @@ import { gunzipSync } from "node:zlib";
 
 class PublicationError extends Error {}
 
-const privateFile = /^(?:\.env(?:\..*)?|\.dev\.vars(?:\..*)?|\.wrangler|\.git|\.npmrc|\.netrc|id_(?:rsa|dsa|ecdsa|ed25519)|credentials\.json|.*\.(?:pem|key|p12|pfx|jks|sqlite3?(?:-(?:wal|shm|journal))?))$/i;
+const privateFile = /^(?:\.env(?:\..*)?|\.dev\.vars(?:\..*)?|\.wrangler|\.git|\.npmrc|\.netrc|Steam-Link\.json|install\.sql|id_(?:rsa|dsa|ecdsa|ed25519)|credentials\.json|.*\.(?:pem|key|p12|pfx|jks|sqlite3?(?:-(?:wal|shm|journal))?))$/i;
 const credentialPatterns = [
   /-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----/,
   /\b(?:sk-[\w-]{20,}|AIza[\w-]{35}|(?:AKIA|ASIA)[A-Z0-9]{16}|gh[oprsu]_[\w-]{25,}|github_pat_[\w-]{40,}|hf_[\w-]{26,})/,
@@ -30,6 +30,7 @@ function privateValues(env) {
     values.add(JSON.stringify(value).slice(1, -1));
   }
   for (const name of ["AI_API_KEY", "DEEPSEEK_API_KEY", "STEAM_API_KEY", "STEAM_ID",
+    "LIBRARY_UPLOAD", "LIBRARY_CONTENT", "INFODIFF_LIBRARY_UPLOAD", "INFODIFF_LIBRARY_CONTENT",
     "REDDIT_CLIENT_ID", "REDDIT_CLIENT_SECRET", "REDDIT_COOKIE", "ZHIHU_COOKIE",
     "WORKER_ACCESS_TOKEN", "PROXY_TOKEN", "AI_PROXY_TOKEN", "CLOUDFLARE_API_TOKEN", "GITHUB_TOKEN"]) add(env[name]);
   if (env.REDDIT_CLIENT_ID && env.REDDIT_CLIENT_SECRET) {
@@ -71,7 +72,15 @@ export function sourceScreen(env = {}) {
   };
 }
 
-export function assertPublicSite(directory, env = {}) {
+export function assertPublicSite(directory,env={}){
+  inspect(directory,env,false);
+}
+// Only the archive reader may accept a pre-v48 Steam file as INPUT. It
+// removes myGames before copying. All destinations use assertPublicSite.
+export function assertSnapshotSource(directory,env={}){
+  inspect(directory,env,true);
+}
+function inspect(directory,env,historicalInput) {
   const secrets = privateValues(env);
   const checkText = content => secrets.some(value => content.includes(value)) || containsCredential(content);
   function visit(path) {
@@ -87,13 +96,19 @@ export function assertPublicSite(directory, env = {}) {
     const data = readFileSync(path);
     if (data.subarray(0,16).toString('ascii')==='SQLite format 3\0')
       throw new PublicationError("公开目录含私有数据库，已阻止发布");
-    if (/\.json$/i.test(path) && /"(?:format|type)"\s*:\s*"infodiff-(?:account|private-plan|reader|learning)"/.test(data.toString("utf8")))
+    if (/"(?:format|type)"\s*:\s*"infodiff-(?:account|private-plan|reader|learning|steam-link)"/.test(data.toString("utf8")))
       throw new PublicationError("公开目录含私有备份，已阻止发布");
+    if (/[\\/]steam\.json$/i.test(path)) {
+      let record;
+      try { record=JSON.parse(data.toString("utf8")); }
+      catch { throw new PublicationError("公开商店数据格式错误，已阻止发布"); }
+      if (!historicalInput&&record?.myGames!=null) throw new PublicationError("公开商店混入私人库，已阻止发布");
+    }
     if (path.endsWith(".json.gz")) {
       let plain;
       try { plain = gunzipSync(data, {maxOutputLength: 8 * 1024 * 1024}).toString("utf8"); }
       catch { throw new PublicationError("公开目录含无效或过大的压缩分卷，已阻止发布"); }
-      if (checkText(plain)) throw new PublicationError("公开目录含疑似凭据，已阻止发布，请在本地排查");
+      if (checkText(plain)||/"format"\s*:\s*"infodiff-steam-link"/.test(plain)) throw new PublicationError("公开目录含疑似凭据，已阻止发布，请在本地排查");
     }
     if (checkText(data.toString("utf8"))) {
       throw new PublicationError("公开目录含疑似凭据，已阻止发布，请在本地排查");

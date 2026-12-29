@@ -1,6 +1,6 @@
-import {accessProof,cloudLimit,sealProfile,unsealProfile} from './account-crypto.js?v=47';
-import {cleanProfile,mergeProfiles,sameProfile} from './account-data.js?v=47';
-import {endpoint} from './account-config.js?v=47';
+import {accessProof,cloudLimit,sealProfile,unsealProfile} from './account-crypto.js?v=48';
+import {cleanProfile,mergeProfiles,sameProfile} from './account-data.js?v=48';
+import {endpoint} from './account-config.js?v=48';
 
 function issue(code){
   return Object.assign(Error(({
@@ -26,7 +26,7 @@ export async function loginRead(lock,revision,call=api,onRetry){
     return call(lock,'read',revision);
   }
 }
-export async function api(lock,action,revision,values,replace,origin=endpoint,send=fetch){
+export async function api(lock,action,revision,values,replace,origin=endpoint,send=fetch,rewrap){
   if(!origin)throw Error('此站尚未配置云端同步，仍可以使用加密账号文件。');
   const proof=await accessProof(lock);
   const body={action,revision,id:lock.id};
@@ -35,6 +35,7 @@ export async function api(lock,action,revision,values,replace,origin=endpoint,se
     if(body.box.length>cloudLimit)throw issue(413);
   }
   if(replace)body.next=await accessProof(replace);
+  if(action==='rotate'&&rewrap)body.rewrap=rewrap;
   let response;
   try{
     response=await send(origin+'/v1/account',{method:'POST',credentials:'omit',redirect:'error',

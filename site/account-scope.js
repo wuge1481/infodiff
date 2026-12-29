@@ -7,7 +7,7 @@ export const groups={
 };
 export function returnPath(hash){
   if(/^#learn(?:\/(?:daily|map|paths|res|quiz|card\/[\w-]{1,80}|bank(?:\/[\w-]{1,80}(?:\/review)?)?))?$/.test(hash))return hash;
-  return ['#desk','#library','#digest','#careers','#follow','#subscriptions'].includes(hash)?hash:'#desk';
+  return ['#desk','#library','#steam','#digest','#careers','#follow','#subscriptions'].includes(hash)?hash:'#desk';
 }
 export const fields=Object.values(groups).flat();
 export const selected=name=>fields.includes(name);

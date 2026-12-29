@@ -214,7 +214,7 @@ node serve.mjs      # 启动预览, 打开 http://127.0.0.1:8787
 ### 维护和部署
 
 - 自动生成每日简报时可从 GitHub Actions Secrets 读取模型密钥，未配置时生成规则简报。将仓库写权限仅授予可信维护者，开启账号双重验证，限制主分支和工作流变更。发布目录经过敏感信息检查，仍须人工审查提交。请勿将真实密钥、Cookie、个人标识或完整错误输出贴入代码、Issue 或截图。参考 [GitHub Actions 安全实践](https://docs.github.com/en/actions/reference/security/secure-use)。
-- Steam 商店与简报无需公开个人游戏库。只有确认接受公开游戏名、时长和动态后，才将 Actions 仓库变量 `PUBLISH_STEAM_LIBRARY` 设为 `true`，并通过 Secrets 设置 `STEAM_ID` 和 `STEAM_API_KEY`。关闭后下次抓取清空当前展示，既有历史和他人副本仍可能保留。
+- [Steam 商店与游戏简报](https://wuge1481.github.io/infodiff/#steam)对所有人开放。个人游戏库已从公开数据移除，旧开关不再生效。正式站支持[专用文件一次绑定、同账号跨端查看](docs/STEAM_PRIVATE.md)，不影响公开站点独立运行。
 - 可选 Cloudflare 代理须单独部署 [worker/worker.js](worker/worker.js)。在 Worker Secrets 中设置模型凭据和不同的 `WORKER_ACCESS_TOKEN`（至少 32 位安全随机可见字符）。仅在可信设备的阅读设置填写代理 HTTPS 根地址与独立令牌。不要将令牌放进公开页面或分享链接。只允许可信的 `ALLOW_ORIGIN`，多个来源用英文逗号分隔。旧 Worker 需要独立更新，发布 Pages 不会替换 Worker。
 - OpenAI 可切换问答（可选）：在 Worker Secrets 使用独立项目的 `OPENAI_API_KEY`，不要替换 DeepSeek 或 Kimi 密钥。三档共用此密钥，均使用 Responses API、Standard 速度、不留存响应。完整部署为先更新独立 Worker，再更新 Pages；旧版 Worker 仍可用 Luna。三档均手动选，自动模式绝不调用 OpenAI，新连接不恢复高价档；失败回本机检索，不自动换付费服务。未配置密钥不显示三档。此功能不改变定时采集，不在 GitHub Pages、前端或浏览器存储模型密钥。
   - Luna（`gpt-6-luna`）：`none`，最多 600 输出 token，标准输入/输出每百万 token $0.10/$0.50。

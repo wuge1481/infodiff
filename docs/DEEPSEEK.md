@@ -2,6 +2,8 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [更新与部署](https://github.com/wuge1481/infodiff/actions/workflows/update.yml) · [线上数据时间](https://wuge1481.github.io/infodiff/data/meta.json) · [待办](https://github.com/wuge1481/infodiff/issues) · [交接记录](HANDOFF.md)
 
+**Steam 隐私。** 公开任务只保留商店与简报，旧开关需保持关闭。私人库独立更新失败时先看任务报告中的阶段，再查[维护说明](STEAM_PRIVATE.md)。回滚前保留公开过滤、v48 账号服务及表。不要索取绑定文件、用户账号、游戏清单或私密日志。
+
 **排队与冲突。** 更新任务启动时取分支最新快照，避免沿用排队前的旧数据。若抓取期间另有提交，推送会停止，避免不同版本的代码与旧数据一起部署。请核对最新任务的提交、数据时间和来源明细，若无成功的后续任务，在 main 上重新执行更新工作流。不要强推。
 
 职业和收入数据为独立的公开资料，见[口径与维护](WORK.md)。更新页面版本时一起检查 `site/plan.html` 和 `site/sw.js`。不要把私人计划接入问答、普通阅读备份或采集任务。优先以空白浏览器和虚构内容复测。

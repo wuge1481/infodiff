@@ -24,6 +24,27 @@ concurrency:
   cancel-in-progress: false   # 排队等待而非取消: 避免推送/手动运行挤掉定时任务
 
 jobs:
+  private-library:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: 私人库独立更新
+        run: node ops/steam-private.mjs
+        env:
+          STEAM_ID: ${{ secrets.STEAM_ID }}
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          LIBRARY_UPLOAD: ${{ secrets.INFODIFF_LIBRARY_UPLOAD }}
+          LIBRARY_CONTENT: ${{ secrets.INFODIFF_LIBRARY_CONTENT }}
+
   update:
     permissions:
       contents: write
@@ -50,9 +71,6 @@ jobs:
           AI_CALL_LIMIT: ${{ vars.AI_CALL_LIMIT }}
           AI_MODEL: ${{ secrets.AI_MODEL }}
           AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
-          PUBLISH_STEAM_LIBRARY: ${{ vars.PUBLISH_STEAM_LIBRARY }}
-          STEAM_ID: ${{ secrets.STEAM_ID }}
-          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
           FORCE_NIGHTLY: ${{ github.event.inputs.nightly }}
           RETRO_DAILY: ${{ github.event.inputs.retro }}
       - name: AI 福利数据（免费额度与活动）

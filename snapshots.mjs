@@ -3,7 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { gzipSync, gunzipSync } from 'node:zlib';
-import { assertPublicSite } from './public-safety.mjs';
+import { assertSnapshotSource } from './public-safety.mjs';
 
 const format = 'infodiff-data-v1';
 const maxSize = 128 * 1024 * 1024;
@@ -11,10 +11,10 @@ const allowedPath = /^(?:data|history(?:\/\d{4}-\d\d-\d\d)?)\/[a-zA-Z0-9][a-zA-Z
 const automatic = /^auto-\d{17}-[0-9a-f]{12}\.json\.gz$/;
 const digest = value=>createHash('sha256').update(value).digest('hex');
 
-// 迁移旧版本也遵守当前部署的公开选择，导出和恢复不能重新打开个人库。
+// 恢复旧快照也要丢弃历史个人库，包括仍设置旧发布变量的环境。
 function cleanData(path, content) {
   const data=JSON.parse(content);
-  if (path.endsWith('/steam.json') && process.env.PUBLISH_STEAM_LIBRARY!=='true' && data?.myGames!=null) {
+  if (path.toLowerCase().endsWith('/steam.json') && data?.myGames!=null) {
     return JSON.stringify({...data,myGames:null},null,2);
   }
   return content;
@@ -58,7 +58,7 @@ export function writeData(entries,site) {
 }
 
 export function backup(site,folder,auto=false) {
-  assertPublicSite(site,process.env);
+  assertSnapshotSource(site,process.env);
   const files=dataFiles(site);
   const body=JSON.stringify({format,files,sha256:digest(JSON.stringify(files))});
   if (Buffer.byteLength(body)>maxSize) throw new Error('备份过大');

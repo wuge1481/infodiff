@@ -11,7 +11,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = re.compile(
     r"(^|/)(?:\.git|\.env[^/]*|\.wrangler|node_modules|\.dev\.vars|"
-    r"account\.local\.json|[^/]*\.(?:sqlite[^/]*|key|pem|log|pfx|exe))(/|$)", re.I)
+    r"account\.local\.json|Steam-Link\.json|install\.sql|[^/]*\.(?:sqlite[^/]*|key|pem|log|pfx|exe))(/|$)", re.I)
 PATTERN = re.compile(r"(?:data|history|series)/[a-z0-9_/-]+\.json(?:\.gz)?$")
 
 
@@ -47,6 +47,7 @@ cd /d "%~dp0infodiff" || exit /b 1
     clear = ["AI_BASE_URL", "AI_API_KEY", "AI_MODEL", "DEEPSEEK_API_KEY", "LOCAL_AI",
              "LOCAL_AI_PORT", "LOCAL_AI_MODEL", "ZHIHU_COOKIE", "REDDIT_CLIENT_ID",
              "REDDIT_CLIENT_SECRET", "PUBLISH_STEAM_LIBRARY", "STEAM_ID", "STEAM_API_KEY",
+             "LIBRARY_UPLOAD", "LIBRARY_CONTENT", "INFODIFF_LIBRARY_UPLOAD", "INFODIFF_LIBRARY_CONTENT",
              "FORCE_NIGHTLY", "INFODIFF_SCHEDULE"]
     preamble += "".join('set "'+name+'="\n' for name in clear)
     preamble += 'set "AI_CALL_LIMIT=0"\n'
@@ -72,9 +73,12 @@ def verify_public(z):
         ensure(path.startswith('infodiff/') and '..' not in path.split('/') and not FORBIDDEN.search(path),
                '归档含非公开文件，请先复核')
         ensure((z.getinfo(path).external_attr >> 16) & 0o170000 != 0o120000, '拒绝链接文件')
+        if z.getinfo(path).file_size < 2048:
+            ensure(not re.search(rb'"format"\s*:\s*"infodiff-steam-link"', z.read(path)), '归档含私人绑定文件')
     site = 'infodiff/site/'
     data = json.loads(z.read(site+'data/meta.json'))
     index = json.loads(z.read(site+'data/offline.json'))
+    ensure(json.loads(z.read(site+'data/steam.json')).get('myGames') is None, '请先清除旧快照中的私人游戏库')
     ver = data['release']['shell']
     ensure(index['shell'] == ver and index['release'] == data['release']['data']
            and index['updatedAt'] == data['updatedAt']

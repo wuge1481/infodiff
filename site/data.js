@@ -1,8 +1,8 @@
-import {rescueFile} from './rescue-store.js?v=47';
+import {rescueFile} from './rescue-store.js?v=48';
 // 同一路径的并发请求共享一个 Promise。手动刷新开始后，旧响应不再写入新一轮缓存。
 const checks = {
   'pay-reports': d=>d.version===1&&Array.isArray(d.sources)&&Array.isArray(d.tables),
-  steam: d=>[d.specials,d.newReleases,d.comingSoon,d.brief?.items,d.myGames?.games].some(Array.isArray),
+  steam: d=>[d.specials,d.newReleases,d.comingSoon,d.brief?.items].some(Array.isArray),
   journal: d=>Array.isArray(d.status)&&Array.isArray(d.past)&&Array.isArray(d.calendar),
   papers: d=>Array.isArray(d.items)&&typeof d.updatedAt==='string'&&Array.isArray(d.status)&&
     d.status.every(s=>typeof s?.name==='string'&&Number.isInteger(s.count)&&typeof s.stale==='boolean'),
@@ -123,6 +123,7 @@ async function readJson(path) {
     data=await saved.json();local=true;readOffline=true;
   }
   if(data&&typeof data==='object'){
+    if(path.split('?')[0]==='./data/steam.json'&&data.myGames!=null)data={...data,myGames:null};
     if(cached||local)copies.add(data);
     else if(initial&&usable(res,url))void keepFirstView(initial,url,data);
   }

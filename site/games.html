@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN" inert>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://infodiff-sync.pages.dev; worker-src 'self'; object-src 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#103e3b">
+  <script src="./standalone.js?v=48"></script>
+  <title>私人游戏库 · 每日信息差</title>
+  <link rel="icon" href="./icons/icon-192.png?v=48">
+  <link rel="stylesheet" href="./account.css?v=48">
+  <link rel="stylesheet" href="./games.css?v=48">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="./#steam"><span aria-hidden="true"></span>返回 Steam 商店</a>
+    <a href="./account.html#steam">账号与绑定</a>
+  </header>
+  <main>
+    <section id="gate" class="box" aria-labelledby="gate-title">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="31" height="31" stroke="currentColor" fill="none" stroke-width="1.7"><rect x="4" y="10" width="16" height="12" rx="4"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v4"/></svg>
+      </div>
+      <h1 id="gate-title">私人游戏库</h1>
+      <p id="gate-info" role="status">正在核对登录状态…</p>
+      <div class="actions">
+        <button id="resume" class="primary" type="button" hidden>重新查看</button>
+        <a href="./account.html#steam">打开账号中心</a>
+      </div>
+    </section>
+    <section id="room" hidden aria-label="我的游戏库"></section>
+    <noscript>请在支持浏览器加密的设备上启用 JavaScript。</noscript>
+  </main>
+  <footer><span>仅在本页解密 · 切到后台自动隐藏</span><a href="./#steam">回到商店与简报 ↑</a></footer>
+  <script type="module" src="./games.js?v=48"></script>
+</body>
+</html>

@@ -1715,15 +1715,12 @@ async function main() {
   }
 
   log("== Steam 游戏 ==");
-  // 仅设置账号和密钥不代表同意将游戏名单与时长写入公开站点和 Git 历史。
-  const publishLibrary = process.env.PUBLISH_STEAM_LIBRARY === "true";
+  // 商店抓取进程不接触私人库及其凭据。
   const oldSteam = readJson("steam.json");
   let steam;
   try {
     steam = await fetchSteam({
       read: fetchJSON, generate: generator.enabled ? aiJson : null,
-      steamId: publishLibrary ? process.env.STEAM_ID?.trim() : "",
-      steamKey: publishLibrary ? process.env.STEAM_API_KEY?.trim() : "",
       categories, previous: oldSteam,
     });
     if (steam.note) warn(steam.note);

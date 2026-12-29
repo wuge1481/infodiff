@@ -1,5 +1,29 @@
-// Steam 商店、游戏简报和个人动态可以独立使用。
-import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=47';
+import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=48';
+
+// While browsing the public board we only request a yes/no access check.
+// The isolated games page is the only place that decrypts the collection.
+export function privateEntrance(account){
+  let verified=0,known=false,pending;
+  return async slot=>{
+    if(!slot||!account?.steamState)return;
+    const status=account.status();
+    if(!status.service||status.paused||status.file||status.expires<=Date.now())return;
+    if(Date.now()-verified>30000){
+      try{
+        pending??=account.steamState();
+        known=(await pending).bound;verified=Date.now();
+      }catch{known=false}
+      finally{pending=null}
+    }
+    if(!slot.isConnected||!known)return;
+    slot.innerHTML=`<a class="panel steam-door" href="./games.html">
+      <span>${icon('lock',18)} 我的游戏库</span><small>仅本账号可见</small>${icon('right',18)}
+    </a>`;
+    slot.hidden=false;
+  };
+}
+
+// 只用公开字段。旧离线包即便带有个人库，也绝不从这里展示。
 
 const shelves = [
   ['specials', '今日特价', 'flame'],
@@ -67,26 +91,11 @@ function briefHtml(brief, query, onlyBrief) {
   </details>`;
 }
 
-function library(games, query) {
-  return games.map(g=>{
-    const news = rows(g.news).filter(n=>matches(query,'我的游戏',g.name,n.title,n.date));
-    if (!news.length && !matches(query,'我的游戏',g.name)) return '';
-    return `<article class="panel project">
-      <h3>${esc(g.name)}</h3>
-      ${Number.isFinite(g.playtime) ? `<small>已玩 ${g.playtime} 小时</small>` : ''}
-      ${news.length ? `<ul class="hot-list compact">${news.map(n=>`<li>${external(n.url,esc(n.title))}<small>${esc(n.date)}</small></li>`).join('')}</ul>`
-        : '<p class="note">近期无官方动态</p>'}
-    </article>`;
-  }).join('');
-}
-
 export function renderSteam(data, state, empty) {
   data ??= {};
   const {query,filter='all'} = state;
-  const games = rows(data.myGames?.games);
   const groups = shelves.filter(([key])=>rows(data[key]).length);
   const filters = [['all','全部'],...groups];
-  if (games.length) filters.push(['mine','我的游戏']);
   const active = filters.some(([key])=>key===filter) ? filter : 'all';
   const all = active === 'all';
   const brief = all ? briefHtml(data.brief,query,filters.length === 1) : '';
@@ -99,22 +108,20 @@ export function renderSteam(data, state, empty) {
       <div class="deal-grid">${results.map(g=>dealCard(g,key==='comingSoon')).join('')}</div>
     </section>`;
   }).join('');
-  const mine = all || active==='mine' ? library(games,query) : '';
   const updated = stamp(data.updatedAt);
   // 旧数据的 note 可能包含内部配置提示，只展示面向读者的栏目状态。
   const notes = String(data.note||'').split('，').filter(s=>/^(?:特价|新品|即将推出)(?:沿用旧版|暂无数据)$|^游戏简报暂不可用$/.test(s));
   if (data.stale && !notes.some(s=>s.includes('沿用旧版'))) notes.push('部分数据沿用旧版');
-  if (data.myGames?.error) notes.push('游戏库暂不可用');
   return `<header class="game-banner">
       <h1>Steam 游戏</h1>
       <p>国区人民币${updated ? ' · '+esc(updated)+' 更新' : ''}</p>
       <span class="controller" aria-hidden="true">${gamepad}</span>
     </header>
+    <div id="steam-private" hidden></div>
     ${notes.length ? `<p class="note">${esc(notes.join(' · '))}</p>` : ''}
     ${filters.length > 1 ? `<div class="chips game-filters" role="group" aria-label="游戏分类">
       ${filters.map(([key,label])=>chip('filter',key,label,active===key)).join('')}</div>` : ''}
     ${brief}${cards}
-    ${mine ? `<section class="shelf"><h2>${icon('list')}我的游戏动态</h2><div class="project-grid">${mine}</div></section>` : ''}
-    ${brief || cards || mine ? '<p class="note">数据来自 Steam，价格和发售日期以商店页面为准。</p>'
+    ${brief || cards ? '<p class="note">数据来自 Steam，价格和发售日期以商店页面为准。</p>'
       : query ? empty() : '<div class="panel empty">游戏数据暂不可用<button class="more" data-retry>重新加载</button></div>'}`;
 }

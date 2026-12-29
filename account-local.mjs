@@ -13,9 +13,17 @@ export async function localDB(file=':memory:'){
   const {DatabaseSync}=await import('node:sqlite');
   const database=new DatabaseSync(file);
   database.exec(readFileSync(new URL('./worker/account.sql',import.meta.url),'utf8'));
-  return {close:()=>database.close(),prepare(sql){
+  return {close:()=>database.close(),async batch(jobs){
+    database.exec('BEGIN IMMEDIATE');
+    try{
+      const rows=jobs.map(job=>({results:job.rows()}));
+      database.exec('COMMIT');
+      return rows;
+    }catch(e){database.exec('ROLLBACK');throw e}
+  },prepare(sql){
     const query=database.prepare(sql);
     return {bind:(...params)=>({
+      rows:()=>query.all(...params),
       first:async()=>query.get(...params)??null,
       all:async()=>({results:query.all(...params)}),
       run:async()=>({meta:query.run(...params)})

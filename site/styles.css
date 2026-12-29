@@ -703,3 +703,10 @@ a.anime-card:hover {transform:translateY(-2px);border-color:var(--blue)}
 .brief-process {margin:18px 0 10px;color:var(--soft);font-size:.86rem;line-height:1.7}
 .brief-process summary {display:inline-flex;align-items:center;gap:8px;color:var(--blue);min-height:42px;cursor:pointer;font-weight:600}
 .brief-process p {margin-top:6px}
+
+.steam-door{display:flex;align-items:center;gap:9px 15px;padding:14px 20px;margin:16px 0 0;color:var(--ink);text-decoration:none;flex-wrap:wrap}
+.steam-door span{display:flex;align-items:center;gap:9px;font-weight:650}
+.steam-door svg,.steam-door:hover{color:var(--blue)}
+.steam-door small{font-size:.8rem;color:var(--muted)}
+.steam-door>svg{margin-left:auto}
+@media(max-width:440px){.steam-door{padding:13px 14px;gap:8px}}
