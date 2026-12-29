@@ -1,23 +1,45 @@
 {
-  "updatedAt": "2026-12-29T10:55:21.846Z",
+  "updatedAt": "2026-12-29T11:09:47.114Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam 多款游戏特价促销",
+        "topic": "Steam 多款大作开启特价",
         "category": "折扣",
-        "overview": "Steam 上多款游戏正在降价促销，其中《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《博德之门3》降价 35% 现价 ¥174.2（原价 ¥268），《艾尔登法环》降价 35% 现价 ¥193.7（原价 ¥298）。",
+        "overview": "Steam 特价列表中，双人成行降价 80% 现价 ¥39.6（原价 ¥198），博德之门3 降价 35% 现价 ¥174.2（原价 ¥268），Grand Theft Auto V 增强版降价 50% 现价 ¥74.5（原价 ¥149）。",
         "sources": [
+          {
+            "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1426210/"
+          },
           {
             "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/1086940/"
           },
           {
-            "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
+            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
             "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1426210/"
+            "url": "https://store.steampowered.com/app/3240220/"
+          }
+        ]
+      },
+      {
+        "topic": "Steam 更多游戏折扣",
+        "category": "折扣",
+        "overview": "Stardew Valley 降价 40% 现价 ¥28.8（原价 ¥48），Sons Of The Forest 降价 73% 现价 ¥29.16（原价 ¥108），艾尔登法环降价 35% 现价 ¥193.7（原价 ¥298）。",
+        "sources": [
+          {
+            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/413150/"
+          },
+          {
+            "title": "Sons Of The Forest 降价 73% 现价 ¥29.16 原价 ¥108",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1326470/"
           },
           {
             "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
@@ -27,9 +49,31 @@
         ]
       },
       {
+        "topic": "Steam 合作与生存类折扣",
+        "category": "折扣",
+        "overview": "双影奇境降价 40% 现价 ¥118.8（原价 ¥198），Raft 降价 33% 现价 ¥51.59（原价 ¥77），Overcooked! 2 降价 75% 现价 ¥24.5（原价 ¥98）。",
+        "sources": [
+          {
+            "title": "双影奇境 降价 40% 现价 ¥118.8 原价 ¥198",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/2001120/"
+          },
+          {
+            "title": "Raft 降价 33% 现价 ¥51.59 原价 ¥77",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/648800/"
+          },
+          {
+            "title": "Overcooked! 2 降价 75% 现价 ¥24.5 原价 ¥98",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/728880/"
+          }
+        ]
+      },
+      {
         "topic": "Steam 新品上架",
         "category": "新品",
-        "overview": "Steam 新品区上架多款游戏，包括《Escalation: Storm the Fort》降价 33% 现价 ¥23.45（原价 ¥35）和《CIRCLE》降价 10% 现价 ¥4.5（原价 ¥5）。",
+        "overview": "Steam 新品包括 Escalation: Storm the Fort（降价 33% 现价 ¥23.45，原价 ¥35）、CIRCLE（降价 10% 现价 ¥4.5，原价 ¥5）、Night Study: Korean Ghost Stories（降价 15% 现价 ¥21.25，原价 ¥25）。",
         "sources": [
           {
             "title": "Escalation: Storm the Fort 降价 33% 现价 ¥23.45 原价 ¥35",
@@ -40,35 +84,45 @@
             "title": "CIRCLE 降价 10% 现价 ¥4.5 原价 ¥5",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/5810010/"
+          },
+          {
+            "title": "Night Study: Korean Ghost Stories 降价 15% 现价 ¥21.25 原价 ¥25",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5464180/"
           }
         ]
       },
       {
-        "topic": "Steam 即将推出游戏",
+        "topic": "Steam 新品与即将推出",
         "category": "新品",
-        "overview": "Steam 即将推出区列出《Delivery Survivors》《No More BzZz》《种了一颗星球》等多款游戏。",
+        "overview": "Steam 新品还有 Dome Sweet Dome（降价 10% 现价 ¥19.8，原价 ¥22）、SK:Frenemy、Bus Driving Game: Hamanodai City Bus（降价 10% 现价 ¥63，原价 ¥70）；即将推出 Delivery Survivors、No More BzZz（降价 15% 现价 ¥26.35，原价 ¥31）等。",
         "sources": [
+          {
+            "title": "Dome Sweet Dome 降价 10% 现价 ¥19.8 原价 ¥22",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5804740/"
+          },
+          {
+            "title": "SK:Frenemy",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5692520/"
+          },
+          {
+            "title": "Bus Driving Game: Hamanodai City Bus 降价 10% 现价 ¥63 原价 ¥70",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5817030/"
+          },
           {
             "title": "Delivery Survivors",
             "source": "Steam 即将推出",
             "url": "https://store.steampowered.com/app/4033640/"
-          },
-          {
-            "title": "No More BzZz",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5695060/"
-          },
-          {
-            "title": "种了一颗星球",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5450050/"
           }
         ]
       },
       {
         "topic": "《原子之心：The CUBE》首支实机公布",
         "category": "动态",
-        "overview": "《原子之心：The CUBE》公布首支实机画面，Mundfish 联合创始人谈及《原子之心》的视觉特色。",
+        "overview": "《原子之心：The CUBE》首支实机画面公布，Mundfish 联合创始人谈及《原子之心》的视觉特色。",
         "sources": [
           {
             "title": "《原子之心：The CUBE》首支实机公布，Mundfish联合创始人谈《原子之心》的视觉特色",
@@ -76,32 +130,10 @@
             "url": "https://www.gcores.com/videos/224163"
           }
         ]
-      },
-      {
-        "topic": "《SuperMarket Mess!》登陆 Nintendo Switch 2",
-        "category": "动态",
-        "overview": "《SuperMarket Mess!》在 Nintendo Switch 2 上展示实机玩法，主打记忆购物清单的玩法。",
-        "sources": [
-          {
-            "title": "Grab a cart and give your memory a workout 🛒 SuperMarket Mess! on Nintendo Switch 2 is all about remembering where everything goes, and @nintendo_hall_ shows it in action in this gameplay video. How good is your shopping-list memory? https://t.co/d3V - X",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBxbWRUeEhTN1pjODlmTk5aWnlOMUQyWDJhbWRqWi1BaldUNndYWGlYcGJzTW9WcC1nX2o1bXVpaDdUbG4wa1ZiT2ZuWjRsaGp5Mzg1bDdxdkJQZnFQX2FxMDc2N2s?oc=5"
-          }
-        ]
       }
     ]
   },
   "specials": [
-    {
-      "name": "博德之门3",
-      "appid": 1086940,
-      "url": "https://store.steampowered.com/app/1086940/",
-      "discount": 35,
-      "price": 174.2,
-      "original": 268,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
-    },
     {
       "name": "双人成行",
       "appid": 1426210,
@@ -111,6 +143,16 @@
       "original": 198,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
+    },
+    {
+      "name": "博德之门3",
+      "appid": 1086940,
+      "url": "https://store.steampowered.com/app/1086940/",
+      "discount": 35,
+      "price": 174.2,
+      "original": 268,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
     },
     {
       "name": "Grand Theft Auto V 增强版",
@@ -133,16 +175,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
     },
     {
-      "name": "艾尔登法环",
-      "appid": 1245620,
-      "url": "https://store.steampowered.com/app/1245620/",
-      "discount": 35,
-      "price": 193.7,
-      "original": 298,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
-    },
-    {
       "name": "Sons Of The Forest",
       "appid": 1326470,
       "url": "https://store.steampowered.com/app/1326470/",
@@ -153,14 +185,14 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
     },
     {
-      "name": "Raft",
-      "appid": 648800,
-      "url": "https://store.steampowered.com/app/648800/",
-      "discount": 33,
-      "price": 51.59,
-      "original": 77,
+      "name": "艾尔登法环",
+      "appid": 1245620,
+      "url": "https://store.steampowered.com/app/1245620/",
+      "discount": 35,
+      "price": 193.7,
+      "original": 298,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648800/capsule_616x353.jpg?t=1727184011"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
     },
     {
       "name": "双影奇境",
@@ -171,6 +203,16 @@
       "original": 198,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
+    },
+    {
+      "name": "Raft",
+      "appid": 648800,
+      "url": "https://store.steampowered.com/app/648800/",
+      "discount": 33,
+      "price": 51.59,
+      "original": 77,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648800/capsule_616x353.jpg?t=1727184011"
     },
     {
       "name": "Overcooked! 2",
@@ -400,11 +442,11 @@
       "name": "No More BzZz",
       "appid": 5695060,
       "url": "https://store.steampowered.com/app/5695060/",
-      "discount": null,
-      "price": null,
-      "original": null,
+      "discount": 15,
+      "price": 26.35,
+      "original": 31,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5695060/2b7f15204518e2fde30a4c1cbbeb79444488822c/capsule_616x353.jpg?t=1798437336"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5695060/2b7f15204518e2fde30a4c1cbbeb79444488822c/capsule_616x353.jpg?t=1798541644"
     },
     {
       "name": "种了一颗星球",
@@ -488,6 +530,6 @@
     }
   ],
   "myGames": null,
-  "fp": "3b6b06a80ac3a141",
+  "fp": "695bfe3c697dbe29",
   "note": ""
 }

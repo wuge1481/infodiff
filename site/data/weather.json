@@ -6,7 +6,7 @@
         "temp": 0,
         "apparent": -5,
         "humidity": 33,
-        "wind": 6,
+        "wind": 5,
         "code": 0,
         "text": "晴",
         "icon": "☀️"
@@ -82,8 +82,8 @@
       "name": "上海",
       "current": {
         "temp": 5,
-        "apparent": 3,
-        "humidity": 82,
+        "apparent": 2,
+        "humidity": 83,
         "wind": 9,
         "code": 3,
         "text": "阴",
@@ -115,7 +115,7 @@
           "icon": "🌦️",
           "tmax": 11,
           "tmin": 3,
-          "precipProb": 37
+          "precipProb": 16
         },
         {
           "date": "2027-01-01",
@@ -160,7 +160,7 @@
       "name": "广州",
       "current": {
         "temp": 16,
-        "apparent": 16,
+        "apparent": 15,
         "humidity": 70,
         "wind": 2,
         "code": 3,
@@ -175,7 +175,7 @@
           "icon": "☁️",
           "tmax": 17,
           "tmin": 9,
-          "precipProb": 0
+          "precipProb": 2
         },
         {
           "date": "2026-12-30",
@@ -193,7 +193,7 @@
           "icon": "🌦️",
           "tmax": 24,
           "tmin": 16,
-          "precipProb": 38
+          "precipProb": 47
         },
         {
           "date": "2027-01-01",
@@ -202,7 +202,7 @@
           "icon": "☁️",
           "tmax": 16,
           "tmin": 13,
-          "precipProb": 2
+          "precipProb": 0
         },
         {
           "date": "2027-01-02",
@@ -211,7 +211,7 @@
           "icon": "☁️",
           "tmax": 16,
           "tmin": 10,
-          "precipProb": 10
+          "precipProb": 4
         },
         {
           "date": "2027-01-03",
@@ -220,7 +220,7 @@
           "icon": "☁️",
           "tmax": 16,
           "tmin": 8,
-          "precipProb": 8
+          "precipProb": 6
         },
         {
           "date": "2027-01-04",
@@ -229,7 +229,7 @@
           "icon": "☁️",
           "tmax": 18,
           "tmin": 10,
-          "precipProb": 9
+          "precipProb": 8
         }
       ],
       "stale": false
@@ -239,7 +239,7 @@
       "current": {
         "temp": 17,
         "apparent": 18,
-        "humidity": 78,
+        "humidity": 79,
         "wind": 2,
         "code": 1,
         "text": "大部晴",
@@ -271,7 +271,7 @@
           "icon": "🌦️",
           "tmax": 25,
           "tmin": 17,
-          "precipProb": 15
+          "precipProb": 22
         },
         {
           "date": "2027-01-01",
@@ -280,7 +280,7 @@
           "icon": "☁️",
           "tmax": 18,
           "tmin": 13,
-          "precipProb": 4
+          "precipProb": 2
         },
         {
           "date": "2027-01-02",
@@ -313,5 +313,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-29T10:54:52.084Z"
+  "updatedAt": "2026-12-29T11:09:15.558Z"
 }
