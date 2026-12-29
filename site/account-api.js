@@ -1,6 +1,6 @@
-import {accessProof,cloudLimit,sealProfile,unsealProfile} from './account-crypto.js?v=48';
-import {cleanProfile,mergeProfiles,sameProfile} from './account-data.js?v=48';
-import {endpoint} from './account-config.js?v=48';
+import {accessProof,cloudLimit,sealProfile,unsealProfile} from './account-crypto.js?v=49';
+import {cleanProfile,mergeProfiles,sameProfile} from './account-data.js?v=49';
+import {endpoint} from './account-config.js?v=49';
 
 function issue(code){
   return Object.assign(Error(({

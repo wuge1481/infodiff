@@ -18,7 +18,7 @@ import { fetchTopics, fillJournals, makePapers } from "./papers.mjs";
 import { referenceBoards, referenceKeys } from "./reference-rank.mjs";
 import { AIRANK_VERSION, fetchModelRank, hasRankings, vendorMeta, exactModel } from "./model-rank.mjs";
 import { refreshHistory } from "./model-history.mjs";
-import { fetchSteam } from "./steam.mjs";
+import { fetchSteam, gameWriter } from "./steam.mjs";
 import { assertPublicSite, safeError, sourceScreen } from "./public-safety.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -1720,11 +1720,11 @@ async function main() {
   let steam;
   try {
     steam = await fetchSteam({
-      read: fetchJSON, generate: generator.enabled ? aiJson : null,
+      read: fetchJSON, generate: gameWriter(generator),
       categories, previous: oldSteam,
     });
     if (steam.note) warn(steam.note);
-    log(`Steam 数据已更新 (特价 ${steam.specials.length}, 新品 ${steam.newReleases.length}, 即将推出 ${steam.comingSoon.length}, 简报 ${steam.brief?.items?.length || 0} 条)`);
+    log(`Steam 数据已更新 (特价 ${steam.specials.length}, 新品 ${steam.newReleases.length}, 即将推出 ${steam.comingSoon.length}, 简报 ${(steam.brief || steam.sourceBrief)?.items?.length || 0} 条)`);
   } catch (e) {
     warn(`Steam 抓取失败: ${safeError(e)}`);
     // 即使整轮 Steam 失败也不沿用上一轮个人库。

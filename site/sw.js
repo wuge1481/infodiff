@@ -1,29 +1,29 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v48';
+const CACHE = 'infodiff-reader-v49';
 const scope = self.registration.scope;
-const shell = ['./games.html?v=48','./games.css?v=48','./games.js?v=48','./account-steam.js?v=48','./steam-box.js?v=48',
-  './standalone.js?v=48','./rescue-store.js?v=48','./rescue-panel.js?v=48','./account.html?v=48','./account.css?v=48','./account-view.js?v=48','./account-api.js?v=48','./account-bridge.js?v=48','./account-config.js?v=48',
-  './account-file.js?v=48','./account-crypto.js?v=48','./account-data.js?v=48','./account-device.js?v=48','./account-scope.js?v=48','./account-session.js?v=48',
-  './account-pair.js?v=48','./account-pair-host.js?v=48','./pair.css?v=48','./pair.html?v=48',
-  './account-screen.js?v=48','./screen.html?v=48','./pair-desktop.js?v=48','./pair-confirm.js?v=48',
-  './pair-entry.js?v=48','./pair-phone.js?v=48','./pair-camera.js?v=48','./pair-ui.js?v=48',
-  './vendor/qr-encode.js?v=48','./vendor/qr-read.js?v=48',
-  './plan.html?v=48','./plan.css?v=48','./plan.js?v=48','./plan-guide.js?v=48','./plan-store.js?v=48',
-  './study-today.js?v=48','./study-schedule.js?v=48','./study-log.js?v=48','./study-bank.js?v=48','./anime-scores.js?v=48','./hour-data.js?v=48','./work-hours.js?v=48','./work-hours.css?v=48',
-  './pay-atlas.js?v=48','./pay-atlas.css?v=48','./pay-catalog.js?v=48','./pay-reference.js?v=48','./pay-regions.js?v=48','./pay-regions.css?v=48','./comparable.js?v=48','./compare-board.js?v=48',
-  './pay-history.js?v=48','./pay-series.js?v=48','./work-history.js?v=48','./consensus-v2.js?v=48',
-  './career-guide.js?v=48','./career-paths.js?v=48','./career-references.js?v=48',
-  './work-core.js?v=48','./work-data.js?v=48','./income-data.js?v=48','./work-paths.js?v=48','./work-board.js?v=48','./work.css?v=48',
-  './updates.js?v=48','./series-updates.js?v=48','./history-panel.css?v=48','./history-panel.js?v=48','./history-archive.js?v=48',
-  './track-record.js?v=48','./trend-data.js?v=48','./trend-chart.js?v=48','./model-trends.js?v=48','./model-trends.css?v=48',
-  './index-board.css?v=48','./index-board.js?v=48','./consensus.js?v=48','./paper-library.js?v=48',
-  './reader.css?v=48','./reader.js?v=48','./reader-store.js?v=48','./signals.js?v=48','./land.svg?v=48','./community.js?v=48',
-  './model-lab.css?v=48','./model-lab.js?v=48','./model-metrics.js?v=48','./model-cards.js?v=48','./scenes.js?v=48',
-  './', './index.html', './styles.css?v=48', './app.js?v=48', './learn.js?v=48', './learn.css?v=48',
-  './anime.css?v=48', './perks.css?v=48', './directory.css?v=48', './directory.js?v=48',
-  './manifest.webmanifest?v=48', './icons/icon-192.png?v=48', './icons/icon-512.png?v=48',
-  './studio.css?v=48', './daylight.js?v=48', './appearance.js?v=48', './artwork.js?v=48', './cosmos.js?v=48',
-  './atlas.css?v=48', './atlas.js?v=48', './catalog.js?v=48', './ui.js?v=48', './brief.js?v=48', './data.js?v=48', './discover.js?v=48', './feeds.js?v=48', './nature.js?v=48', './assistant.js?v=48', './vault.js?v=48', './landscape.js?v=48', './steam.js?v=48', './perks.js?v=48', './anime.js?v=48'];
+const shell = ['./games.html?v=49','./games.css?v=49','./games.js?v=49','./account-steam.js?v=49','./steam-box.js?v=49',
+  './standalone.js?v=49','./rescue-store.js?v=49','./rescue-panel.js?v=49','./account.html?v=49','./account.css?v=49','./account-view.js?v=49','./account-api.js?v=49','./account-bridge.js?v=49','./account-config.js?v=49',
+  './account-file.js?v=49','./account-crypto.js?v=49','./account-data.js?v=49','./account-device.js?v=49','./account-scope.js?v=49','./account-session.js?v=49',
+  './account-pair.js?v=49','./account-pair-host.js?v=49','./pair.css?v=49','./pair.html?v=49',
+  './account-screen.js?v=49','./screen.html?v=49','./pair-desktop.js?v=49','./pair-confirm.js?v=49',
+  './pair-entry.js?v=49','./pair-phone.js?v=49','./pair-camera.js?v=49','./pair-ui.js?v=49',
+  './vendor/qr-encode.js?v=49','./vendor/qr-read.js?v=49',
+  './plan.html?v=49','./plan.css?v=49','./plan.js?v=49','./plan-guide.js?v=49','./plan-store.js?v=49',
+  './study-today.js?v=49','./study-schedule.js?v=49','./study-log.js?v=49','./study-bank.js?v=49','./anime-scores.js?v=49','./hour-data.js?v=49','./work-hours.js?v=49','./work-hours.css?v=49',
+  './pay-atlas.js?v=49','./pay-atlas.css?v=49','./pay-catalog.js?v=49','./pay-reference.js?v=49','./pay-regions.js?v=49','./pay-regions.css?v=49','./comparable.js?v=49','./compare-board.js?v=49',
+  './pay-history.js?v=49','./pay-series.js?v=49','./work-history.js?v=49','./consensus-v2.js?v=49',
+  './career-guide.js?v=49','./career-paths.js?v=49','./career-references.js?v=49',
+  './work-core.js?v=49','./work-data.js?v=49','./income-data.js?v=49','./work-paths.js?v=49','./work-board.js?v=49','./work.css?v=49',
+  './updates.js?v=49','./series-updates.js?v=49','./history-panel.css?v=49','./history-panel.js?v=49','./history-archive.js?v=49',
+  './track-record.js?v=49','./trend-data.js?v=49','./trend-chart.js?v=49','./model-trends.js?v=49','./model-trends.css?v=49',
+  './index-board.css?v=49','./index-board.js?v=49','./consensus.js?v=49','./paper-library.js?v=49',
+  './reader.css?v=49','./reader.js?v=49','./reader-store.js?v=49','./signals.js?v=49','./land.svg?v=49','./community.js?v=49',
+  './model-lab.css?v=49','./model-lab.js?v=49','./model-metrics.js?v=49','./model-cards.js?v=49','./scenes.js?v=49',
+  './', './index.html', './styles.css?v=49', './app.js?v=49', './learn.js?v=49', './learn.css?v=49',
+  './anime.css?v=49', './perks.css?v=49', './directory.css?v=49', './directory.js?v=49',
+  './manifest.webmanifest?v=49', './icons/icon-192.png?v=49', './icons/icon-512.png?v=49',
+  './studio.css?v=49', './daylight.js?v=49', './appearance.js?v=49', './artwork.js?v=49', './cosmos.js?v=49',
+  './atlas.css?v=49', './atlas.js?v=49', './catalog.js?v=49', './ui.js?v=49', './brief.js?v=49', './data.js?v=49', './discover.js?v=49', './feeds.js?v=49', './nature.js?v=49', './assistant.js?v=49', './vault.js?v=49', './landscape.js?v=49', './steam.js?v=49', './steam-facts.js?v=49', './perks.js?v=49', './anime.js?v=49'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。

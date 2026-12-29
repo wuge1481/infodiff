@@ -1,6 +1,13 @@
 // 公开抓取只处理商店和游戏简报。
 import { createHash } from "node:crypto";
 import { beijingDate } from "./archive.mjs";
+import { sourceBrief } from "./site/steam-facts.js";
+
+// 同一轮多个模型请求均失败时立即采用公开材料，下轮自动重试。
+export function gameWriter(generator){
+  const {calls,failed}=generator.stats;
+  return generator.enabled&&!(calls>=2&&failed===calls)?generator.generate:null;
+}
 
 const sections = [
   ["specials", "specials", "特价", 30],
@@ -118,7 +125,12 @@ export async function fetchSteam({read, generate, categories = [], previous, now
   } else if (generate && sources.length >= 5 && hasFresh) {
     try { data.brief = await gameBrief(sources,generate); }
     catch { /* 模型故障不得中断商店数据写入 */ }
-    if (!data.brief) notes.push("游戏简报暂不可用");
+  }
+  // 快报与模型结果分别存放，避免复用规则摘录而跳过下一轮重试。
+  if (!data.brief) {
+    data.sourceBrief = sourceBrief(hasFresh ? {...fresh,updatedAt:data.updatedAt} : data, hasFresh ? categories : []);
+    if (data.sourceBrief) notes.push("游戏简报采用公开来源直读");
+    else notes.push("游戏简报暂不可用");
   }
   data.note = notes.join("，");
   return data;

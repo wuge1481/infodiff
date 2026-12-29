@@ -1,6 +1,6 @@
-import {replayV2} from './consensus-v2.js?v=48';
-import {ballots,rankPool} from './consensus.js?v=48';
-import {newBook,takeSnapshot,validCatalog,validBook,summarize,dateOK,shaOK} from './track-record.js?v=48';
+import {replayV2} from './consensus-v2.js?v=49';
+import {ballots,rankPool} from './consensus.js?v=49';
+import {newBook,takeSnapshot,validCatalog,validBook,summarize,dateOK,shaOK} from './track-record.js?v=49';
 
 const modes={rank:'排名变化',score:'能力变化',price:'价格走势',compare:'版本对比'};
 const periods={7:'7 天',30:'30 天',90:'90 天',all:'全部',custom:'自选'};

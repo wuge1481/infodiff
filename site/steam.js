@@ -1,4 +1,5 @@
-import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=48';
+import {sourceBrief} from './steam-facts.js?v=49';
+import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=49';
 
 // While browsing the public board we only request a yes/no access check.
 // The isolated games page is the only place that decrypts the collection.
@@ -76,9 +77,12 @@ function briefHtml(brief, query, onlyBrief) {
     rows(it.sources).flatMap(s=>[s.source,s.title])));
   const summary = brief?.summary && matches(query,brief.summary) ? brief.summary : '';
   if (!items.length && !summary) return '';
+  const direct=brief.method==='sources';
+  const time=direct?stamp(brief.asOf):'';
+  const kind=direct?'来源直读':'AI 整理';
   return `<details class="game-brief panel"${query || onlyBrief ? ' open' : ''}>
-    <summary>${icon('sparkle')}<strong>游戏简报</strong><small>AI 整理${items.length ? ' · '+items.length+' 条' : ''}</small>${icon('down')}</summary>
-    ${summary ? `<p>${esc(summary)}</p>` : ''}
+    <summary>${icon('sparkle')}<strong>游戏简报</strong><small>${kind}${items.length ? ' · '+items.length+' 条' : ''}</small>${icon('down')}</summary>
+    ${summary || time ? `<p>${time?'资料时间 '+esc(time)+' · ':''}${esc(summary)}</p>` : ''}
     ${items.map(it=>{
       const sources = rows(it.sources);
       return `<article>
@@ -98,7 +102,9 @@ export function renderSteam(data, state, empty) {
   const filters = [['all','全部'],...groups];
   const active = filters.some(([key])=>key===filter) ? filter : 'all';
   const all = active === 'all';
-  const brief = all ? briefHtml(data.brief,query,filters.length === 1) : '';
+  const digest = data.brief?.items?.length || data.brief?.summary ? data.brief :
+    data.sourceBrief?.items?.length ? data.sourceBrief : sourceBrief(data);
+  const brief = all ? briefHtml(digest,query,filters.length === 1) : '';
   const cards = groups.map(([key,name,symbol])=>{
     if (!all && active!==key) return '';
     const results = rows(data[key]).filter(g=>matches(query,name,g.name,g.release,priceText(g),g.appid));
@@ -110,7 +116,7 @@ export function renderSteam(data, state, empty) {
   }).join('');
   const updated = stamp(data.updatedAt);
   // 旧数据的 note 可能包含内部配置提示，只展示面向读者的栏目状态。
-  const notes = String(data.note||'').split('，').filter(s=>/^(?:特价|新品|即将推出)(?:沿用旧版|暂无数据)$|^游戏简报暂不可用$/.test(s));
+  const notes = String(data.note||'').split('，').filter(s=>!(digest&&s==='游戏简报暂不可用')).filter(s=>/^(?:特价|新品|即将推出)(?:沿用旧版|暂无数据)$|^游戏简报暂不可用$/.test(s));
   if (data.stale && !notes.some(s=>s.includes('沿用旧版'))) notes.push('部分数据沿用旧版');
   return `<header class="game-banner">
       <h1>Steam 游戏</h1>

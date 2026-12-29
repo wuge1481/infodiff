@@ -1,10 +1,10 @@
-import {newScreen} from './account-screen.js?v=48';
-import {pairDialog,popupTitle,btn,draw} from './account-pair-host.js?v=48';
-import {countdown,timePill,digits,safeMessage,spinner} from './pair-ui.js?v=48';
-import {makeDeviceKey,deviceGeneration,currentDevice} from './account-device.js?v=48';
-import {signInLinked} from './account-session.js?v=48';
-import {leavePair} from './account-pair.js?v=48';
-import {esc} from './ui.js?v=48';
+import {newScreen} from './account-screen.js?v=49';
+import {pairDialog,popupTitle,btn,draw} from './account-pair-host.js?v=49';
+import {countdown,timePill,digits,safeMessage,spinner} from './pair-ui.js?v=49';
+import {makeDeviceKey,deviceGeneration,currentDevice} from './account-device.js?v=49';
+import {signInLinked} from './account-session.js?v=49';
+import {leavePair} from './account-pair.js?v=49';
+import {esc} from './ui.js?v=49';
 
 export function showScreen(onLogin){
   const dialog=pairDialog();
@@ -41,7 +41,7 @@ export function showScreen(onLogin){
     try{
       if(!isSecureContext||window.self!==window.top||await currentDevice())throw Error('请在新电脑的独立账号页开始登录。');
       const [epoch,{default:qr},screen]=await Promise.all([deviceGeneration(),
-        import('./vendor/qr-encode.js?v=48'),newScreen(trust)]);
+        import('./vendor/qr-encode.js?v=49'),newScreen(trust)]);
       if(!active(f))return;
       f.screen=screen;
       f.clock=countdown(()=>fail(f,Error('二维码已过期。请在这台电脑上重新生成。')));

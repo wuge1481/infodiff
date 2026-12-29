@@ -1,26 +1,26 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=48';
-import { renderTrends, initTrends } from './model-trends.js?v=48';
-import {archiveState,loadArchive} from './history-archive.js?v=48';
-import { trendState, loadTrends } from './trend-data.js?v=48';
-import { renderIndex, initIndex, indexState } from './index-board.js?v=48';
-import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=48';
-import { initModelLab, renderModelLab } from './model-lab.js?v=48';
-import { icon, esc, prefs } from './ui.js?v=48';
-import { initUpdates } from './updates.js?v=48';
-import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=48';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=48';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=48';
-import { renderDiscover } from './discover.js?v=48';
-import { renderSteam, privateEntrance } from './steam.js?v=48';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=48';
-import { initStudio } from './appearance.js?v=48';
-import { initAssistant } from './assistant.js?v=48';
-import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=48';
-import { renderPerks } from './perks.js?v=48';
-import { initDirectory } from './directory.js?v=48';
-import { renderAnime } from './anime.js?v=48';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=49';
+import { renderTrends, initTrends } from './model-trends.js?v=49';
+import {archiveState,loadArchive} from './history-archive.js?v=49';
+import { trendState, loadTrends } from './trend-data.js?v=49';
+import { renderIndex, initIndex, indexState } from './index-board.js?v=49';
+import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=49';
+import { initModelLab, renderModelLab } from './model-lab.js?v=49';
+import { icon, esc, prefs } from './ui.js?v=49';
+import { initUpdates } from './updates.js?v=49';
+import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=49';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=49';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=49';
+import { renderDiscover } from './discover.js?v=49';
+import { renderSteam, privateEntrance } from './steam.js?v=49';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=49';
+import { initStudio } from './appearance.js?v=49';
+import { initAssistant } from './assistant.js?v=49';
+import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=49';
+import { renderPerks } from './perks.js?v=49';
+import { initDirectory } from './directory.js?v=49';
+import { renderAnime } from './anime.js?v=49';
 
-import {loadAccount,bindAccountPage} from './account-bridge.js?v=48';
+import {loadAccount,bindAccountPage} from './account-bridge.js?v=49';
 if(window.self===window.top){
 const account=await loadAccount();
 const steamEntrance=privateEntrance(account);
@@ -197,7 +197,7 @@ async function show(refresh=false,ready=null) {
   try {
     const readerView=Object.hasOwn(deskViews,state.view);
     if(readerView)await loadData(dependencies(state.view));
-    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=48'),
+    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=49'),
       key==='careers'?loader.load('pay-reports').catch(()=>null):null]):null;
     const data=work?work[0]:readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
       if (state.data.papers && !state.data.papers.partial) throw error;

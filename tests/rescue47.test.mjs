@@ -115,7 +115,7 @@ test('自托管接管仅认运维明确配置的独立 HTTPS 来源，单独的 
       });
     r.once('error',reject);r.end(opts.body);
   });
-  const conf=await send('/account-config.js?v=48');
+  const conf=await send('/account-config.js?v=49');
   assert.equal(conf.status,200);assert.equal(conf.headers.get('cache-control'),'no-store');
   const source=await conf.text();assert.ok(source.includes(addr)&&!source.includes('pages.dev'));
   assert.equal((await send('/',{}, {host:'other.example.org'})).status,403);
@@ -154,14 +154,14 @@ test('旧档案配新网页时，离线清单采用页面版本并保留数据�
     writeFileSync(join(dir,'data',key+'.json'),'{}');
   writeFileSync(join(dir,'history','index.json'),'{}');
   writeFileSync(join(dir,'series','catalog.json'),'{}');
-  writeFileSync(join(dir,'index.html'),'<script src="./app.js?v=48"></script>');
+  writeFileSync(join(dir,'index.html'),'<script src="./app.js?v=49"></script>');
   const meta=join(dir,'data','meta.json'),previous={updatedAt:'2026-12-01T01:02:03Z',
     release:{shell:46,data:'89ab'.repeat(6)}};
   const archived=JSON.stringify(previous)+'\n';
   writeFileSync(meta,archived);
   const map=offlineMap(dir);
   assert.equal(readFileSync(meta,'utf8'),archived);
-  assert.equal(map.shell,48);
+  assert.equal(map.shell,49);
   assert.equal(map.release,previous.release.data);
   assert.equal(map.updatedAt,previous.updatedAt);
   assert.ok(!map.files.some(row=>row.path.endsWith('ci-probe.json')));

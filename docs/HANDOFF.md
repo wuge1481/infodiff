@@ -2,6 +2,11 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-29 · v49 游戏简报中断保护
+
+- 同一轮 `codex/v48-private-library`。v48 代码 `0b6ca4d`、数据 `c346e1d`。[正式更新](https://github.com/wuge1481/infodiff/actions/runs/52472317774)的商店数据完整，私人更新独立成功，但本轮四次模型请求都失败，公开游戏简报为空。
+- v49 为同一轮发布复核的修正。`steam.mjs` 与 `site/steam-facts.js` 在模型不可用时整理带来源的游戏简报，与模型结果分开，保留原时间并允许后续重试。只改公共简报与静态缓存，不变更账号服务、数据库结构、凭据或定时计划。详见[维护手册](STEAM_PRIVATE.md)以及 #4 的实测结果。
+
 ## 2026-12-29 · v48 公开商店与私人游戏库分离
 
 - 分支 `codex/v48-private-library`，数据基线 `8f2742e`，[协调留言](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8177241900)。先关闭旧公开变量并复核正式快照。商店和游戏简报保留。公开抓取、旧版缓存读取和自托管导出统一过滤个人库。旧 Git 历史及站外副本不在本次变更内。

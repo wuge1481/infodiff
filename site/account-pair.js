@@ -1,7 +1,7 @@
 // The invitation contains an ephemeral public key and a random channel secret.
 // Its fragment is consumed immediately. No identity or account credential in the QR.
-import {freshId,accessProof,wrapForPhone,openOnPhone} from './account-crypto.js?v=48';
-import {endpoint} from './account-config.js?v=48';
+import {freshId,accessProof,wrapForPhone,openOnPhone} from './account-crypto.js?v=49';
+import {endpoint} from './account-config.js?v=49';
 const text=s=>new TextEncoder().encode(s);
 const random=n=>crypto.getRandomValues(new Uint8Array(n));
 const curve={name:'ECDH',namedCurve:'P-256'};

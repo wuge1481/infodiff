@@ -57,3 +57,21 @@ test('异常链接不可点击，状态信息不泄露内部配置或原始错�
   assert.match(html,/沿用旧版/);
   assert.match(render({specials:[]}),/data-retry/);
 });
+
+test('公开简报在模型失效或旧快照没有摘要时仍可读，直读与模型结果不混标',async()=>{
+  const data={updatedAt:'2026-12-29T01:00:00Z',note:'游戏简报暂不可用',
+    specials:[{name:'月球旅行',appid:3,price:38,original:76,discount:50,url:'javascript:abc'}],
+    myGames:{games:[{appid:99,name:'不可公开',playtime:500}]}};
+  const h=render(data);
+  assert.match(h,/游戏简报.*来源直读/);
+  assert.match(h,/资料时间.*09:00/);
+  assert.match(h,/store.steampowered.com\/app\/3\//);
+  assert.doesNotMatch(h,/AI 整理|javascript:|游戏简报暂不可用|不可公开/);
+  const brief={items:[{topic:'正常简报',overview:'正文',sources:[]}]};
+  const sourceBrief={method:'sources',items:[{topic:'新作预告',overview:'<img>',sources:[]}]};
+  assert.match(render({sourceBrief}),/新作预告/);
+  assert.match(render({sourceBrief}),/&lt;img&gt;/);
+  assert.doesNotMatch(render({...data,sourceBrief,brief}),/来源直读|新作预告/);
+  assert.match(render({...data,sourceBrief,brief}),/AI 整理/);
+  assert.doesNotMatch(render(data,'','specials'),/游戏简报暂不可用/);
+});

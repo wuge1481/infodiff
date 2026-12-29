@@ -117,3 +117,47 @@ test("即使传入旧配置或抓取失败，公开任务也不请求或保留�
     assert.ok(calls[0].startsWith('https://store.steampowered.com/api/featuredcategories/'));
   }
 });
+
+test("模型中断只从本轮有效栏目和游戏报道整理直读，保留原始时间和出处，不继承旧价或私人记录",async()=>{
+  const previous=await load({generate:brief});
+  previous.myGames={games:[{name:"私人项目",playtime:17}]};
+  const items=[
+    {title:"原文",titleZh:"测试作品发布新版本",summaryZh:"开发团队公布了下一次更新的计划和主要内容",source:"游戏甲",url:"https://example.net/a"},
+    {title:"广告消息不该出现",summary:"这是一条被使用的广告消息不该出现",source:"游戏乙",url:"https://example.net/b"},
+    {title:"危险地址内容",summary:"这条链接故意没有使用可点击的网址",source:"游戏丙",url:"javascript:void(0)"},
+  ];
+  const sub={id:"esports",name:"赛事",items};
+  const categories=[{name:"公开",subs:[sub,{...sub,stale:true}]}];
+  const d=await load({read:async()=>({new_releases:{items:[game(9,{final_price:5000})]}}),
+    previous,categories,generate:offline});
+  const b=d.sourceBrief;
+  assert.equal(d.brief,null);assert.ok(d.stale);assert.equal(d.myGames,null);
+  assert.equal(b.method,"sources");assert.equal(b.asOf,d.updatedAt);
+  assert.ok(b.items.length===2&&b.items.every(i=>i.sources.length>0));
+  assert.match(b.items[0].overview,/游戏9.*¥50/);
+  assert.equal(b.items[1].topic,items[0].titleZh);
+  assert.equal(b.items[1].sources[0].url,items[0].url);
+  assert.doesNotMatch(JSON.stringify(b),/游戏1|私人项目|广告消息|危险地址|javascript:|playtime|¥74/);
+});
+
+test("未启用模型仍有简报，来源直读不会占用 AI 复用标记，恢复后用新结果",async()=>{
+  const d=await load({});
+  assert.equal(d.sourceBrief.items.length,3);
+  assert.match(d.sourceBrief.items[0].overview,/降价 50%/);
+  assert.doesNotMatch(d.sourceBrief.items[2].overview,/¥0|免费/);
+  const news=await load({generate:brief,previous:d});
+  assert.ok(news.brief?.items.length);assert.ok(!news.sourceBrief);
+  const cached=await load({read:offline,previous:d,now:later});
+  assert.equal(cached.sourceBrief.asOf,d.updatedAt);
+  assert.equal((await load({read:offline})).sourceBrief,null);
+});
+
+test("同轮此前模型调用全失败时使用直读，只有一次失败或已恢复则不阻止调用",async()=>{
+  const {gameWriter}=await import('../steam.mjs');
+  const config=(calls,failed,enabled=true)=>({generate:brief,stats:{calls,failed},enabled});
+  assert.equal(gameWriter(config(3,3)),null);
+  assert.equal(gameWriter(config(0,0,false)),null);
+  assert.equal(gameWriter(config(1,1)),brief);
+  assert.equal(gameWriter(config(2,1)),brief);
+  assert.equal(gameWriter(config(0,0)),brief);
+});
