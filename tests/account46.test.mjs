@@ -5,6 +5,7 @@ import {serveAccount} from '../worker/account.js';
 import {freshId,unlockProfile,accessProof,resumeProfile,unsealProfile} from '../site/account-crypto.js';
 import {makeDeviceKey} from '../site/account-device.js';
 import {api} from '../site/account-api.js';
+import {newScreen,readScreen,scanScreen} from '../site/account-screen.js';
 import {createInvitation,readInvitation,phonePair,ownerPair,pairingAPI,leavePair} from '../site/account-pair.js';
 
 const origin='https://reader.example.org',service='https://sync.example.org',base=origin+'/infodiff/pair.html';
@@ -50,7 +51,7 @@ async function fixture(t){
     await host.approve(peer);
     return (await mobile.receive()).envelope;
   };
-  return {env,host,owner,id,start,phone,direct,accept,pair,db,values,sent,invalidate:()=>{valid=false}};
+  return {env,host,owner,key,id,start,phone,direct,accept,pair,db,values,sent,invalidate:()=>{valid=false}};
 }
 
 test('扫码接续只授予本设备读写权限，旧账号与设备票据可继续解密，撤销只影响所选设备',async t=>{
@@ -302,4 +303,145 @@ test('扫码票据与旧版口令票据分开存放，优先使用浏览器内�
   assert.equal(storedLogin().raw,'stale');
   tab.clear();
   assert.equal(storedLogin(),null);
+});
+
+const screenBase=origin+'/infodiff/screen.html';
+const openScreen=async(f,trust=false)=>{
+  const pc=await newScreen(trust,f.pair,screenBase);
+  const {remaining}=await pc.start();
+  assert.ok(remaining>0&&remaining<=180000);
+  const scan=(lock=f.owner,key=f.key,check=async()=>true)=>scanScreen(
+    readScreen(pc.url,screenBase),lock,{key},check,f.pair);
+  const match=async mobile=>{
+    const first=await pc.watch();
+    assert.equal(first.trust,trust);
+    assert.equal(first.envelope,null);
+    assert.equal(await pc.match(first),mobile.code);
+    await pc.ready();
+    assert.equal((await mobile.report()).ready,true);
+  };
+  const accept=async(mobile,key)=>{
+    await mobile.approve();
+    const state=await pc.watch();
+    assert.equal(state.envelope.length,102);
+    const next=await pc.open(state.envelope,key);
+    assert.equal((await mobile.report()).connected,true);
+    await assert.rejects(pc.watch(),withStatus(410));
+    return next;
+  };
+  return {pc,scan,match,accept};
+};
+
+test('反向扫码需原机核对，电脑只获独立读写授权，重复领取不延期',async t=>{
+  const f=await fixture(t),{pc,scan,match}=await openScreen(f);
+  assert.ok(!pc.url.includes(f.id)&&!pc.url.includes(ownerPass));
+  assert.equal((await pc.watch()).phone,null);
+  const mobile=await scan();
+  await mobile.bind();
+  assert.equal((await mobile.report()).ready,false);
+  await assert.rejects(mobile.approve(),withStatus(410));
+  await match(mobile);
+  await mobile.approve();
+  await mobile.approve();
+  const state=await pc.watch();
+  assert.equal(state.envelope.length,102);
+  assert.ok(!JSON.stringify(state).includes(f.id));
+  const key=await makeDeviceKey();
+  const device=await pc.open(state.envelope,key);
+  const again=await pc.open(state.envelope,key);
+  assert.equal(device.ticket.expires,again.ticket.expires);
+  assert.equal(device.id,f.id);
+  assert.ok(device.linked);
+  assert.notEqual(await accessProof(device),await accessProof(f.owner));
+  assert.equal((await mobile.report()).connected,true);
+  assert.deepEqual((await f.direct(device,'read')).values,f.values);
+  await f.direct(device,'write',1,{...f.values,theme:'light'});
+  assert.equal((await f.direct(f.owner,'read')).values.theme,'light');
+  await assert.rejects(f.direct(device,'delete',2),withStatus(401));
+  await assert.rejects(f.pair('pair-reset',{id:f.id},await accessProof(device)),withStatus(401));
+  await assert.rejects(f.pair('pair-watch',{room:pc.room},await accessProof(f.owner)),withStatus(410));
+  assert.ok(!f.sent.join('').includes(ownerPass));
+  await f.host.revoke(pc.room);
+  await assert.rejects(f.direct(device,'read'),withStatus(401));
+  await assert.rejects(pc.open(state.envelope,key),withStatus(410));
+});
+
+test('旧扫码手机仅首次核验，不保留主权限，电脑不自动继承确认权且不晚于手机到期',async t=>{
+  const f=await fixture(t),offer=await f.start(),phone=await f.phone(offer);
+  const key=await makeDeviceKey(),lock=await phone.open(await f.accept(offer,phone),key);
+  const a=await openScreen(f,true),mobile=await a.scan(lock,key);
+  await assert.rejects(mobile.bind(),withStatus(428));
+  assert.equal((await a.pc.watch()).phone,null);
+  await assert.rejects(mobile.enable('unrelated-'+freshId()),/不符/);
+  await assert.rejects(mobile.bind(),withStatus(428));
+  await mobile.enable(ownerPass);
+  assert.equal((await mobile.bind()).until,lock.ticket.expires);
+  await a.match(mobile);
+  const k2=await makeDeviceKey(),computer=await a.accept(mobile,k2);
+  assert.equal(computer.ticket.expires,lock.ticket.expires);
+  assert.deepEqual((await f.direct(computer,'read')).values,f.values);
+  assert.notEqual(await accessProof(computer),await accessProof(lock));
+  await assert.rejects(f.direct(lock,'delete',1),withStatus(401));
+  await assert.rejects(f.pair('pair-list',{id:f.id},await accessProof(lock)),withStatus(401));
+  const b=await openScreen(f);
+  await assert.rejects((await b.scan(computer,k2)).bind(),withStatus(428));
+  const back=await b.scan(await resumeProfile(lock.ticket,key),key);
+  await back.bind();
+  await b.match(back);
+  await back.approve();
+  await f.host.revoke(offer.room);
+  await assert.rejects(b.pc.watch(),withStatus(410));
+  assert.equal((await f.host.list()).length,1);
+  await f.host.reset();
+  await assert.rejects(f.direct(computer,'read'),withStatus(401));
+  assert.ok(!f.sent.join('').includes(ownerPass));
+});
+
+test('反向扫码区分来源、方向和时长，换码、取消、过期和切号均阻断旧请求',async t=>{
+  const f=await fixture(t),a=await openScreen(f);
+  assert.throws(()=>readScreen(a.pc.url.replace('reader.example.org','other.example.org'),screenBase));
+  assert.throws(()=>readScreen(a.pc.url.replace('#20.','#1.'),screenBase));
+  const changed=readScreen(a.pc.url.replace('#20.','#21.'),screenBase);
+  await assert.rejects((await scanScreen(changed,f.owner,{key:f.key},async()=>true,f.pair)).bind(),withStatus(410));
+  await assert.rejects(phonePair(changed,true,f.pair));
+  const first=await a.scan();
+  await first.bind();
+  await first.bind();
+  await assert.rejects((await a.scan()).bind(),withStatus(410));
+  await first.deny();
+  await assert.rejects(a.pc.watch(),withStatus(410));
+  const b=await openScreen(f),phone=await b.scan();
+  await phone.bind();
+  await b.pc.stop();
+  await assert.rejects(phone.report(),withStatus(410));
+  const c=await openScreen(f);
+  let current=true;
+  const scanned=await c.scan(f.owner,f.key,async()=>current);
+  await scanned.bind();
+  await c.match(scanned);
+  current=false;
+  await assert.rejects(scanned.approve(),/改变/);
+  current=true;
+  await scanned.approve();
+  const {envelope}=await c.pc.watch();
+  await f.db.prepare('UPDATE login_screens_v1 SET expires=? WHERE room=?').bind(Date.now()-1,c.pc.room).run();
+  await assert.rejects(c.pc.open(envelope,await makeDeviceKey()),withStatus(410));
+  assert.deepEqual(await f.host.list(),[]);
+});
+
+test('一键退出覆盖双向待领取授权，口令轮换也会停止反向登录',async t=>{
+  const f=await fixture(t);
+  for(const op of ['reset','rotate']){
+    const s=await openScreen(f),m=await s.scan();
+    await m.bind();
+    await s.match(m);
+    await m.approve();
+    const {envelope}=await s.pc.watch();
+    if(op==='reset')await f.host.reset();
+    else{
+      const next=await unlockProfile(f.id,'new-'+freshId());
+      await f.direct(f.owner,'rotate',1,f.values,next);
+    }
+    await assert.rejects(s.pc.open(envelope,await makeDeviceKey()),withStatus(410));
+  }
 });

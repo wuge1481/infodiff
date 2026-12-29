@@ -1,18 +1,19 @@
-import {returnPath} from './account-scope.js?v=46';
-import {esc} from './ui.js?v=46';
-import {icon} from './pair-ui.js?v=46';
-import {displayNumber,accountNumber} from './account-crypto.js?v=46';
-import {endpoint} from './account-config.js?v=46';
-import {counts,guestSnapshot,planCopy,label} from './account-data.js?v=46';
-import {localIds,signOutDevice,pulseKey} from './account-device.js?v=46';
-import {readFile,supported,chooseFile} from './account-file.js?v=46';
-import {prepare,activate,startSession} from './account-session.js?v=46';
-import {saveFile} from './reader-store.js?v=46';
+import {returnPath} from './account-scope.js?v=47';
+import {esc} from './ui.js?v=47';
+import {icon} from './pair-ui.js?v=47';
+import {displayNumber,accountNumber} from './account-crypto.js?v=47';
+import {endpoint} from './account-config.js?v=47';
+import {counts,guestSnapshot,planCopy,label} from './account-data.js?v=47';
+import {localIds,signOutDevice,pulseKey} from './account-device.js?v=47';
+import {readFile,supported,chooseFile} from './account-file.js?v=47';
+import {prepare,activate,startSession} from './account-session.js?v=47';
+import {saveFile} from './reader-store.js?v=47';
 
 const $=s=>document.querySelector(s),surface=$('#surface'),status=$('#feedback');
-const localServer=endpoint&&endpoint===location.origin;
+const localServer=endpoint&&endpoint===location.origin&&location.protocol==='http:';
+const standby=endpoint===location.origin&&location.protocol==='https:';
 const allowPair=!!endpoint&&!localServer&&location.protocol==='https:';
-const remote=localServer?'本机共享服务':'云端';
+const remote=localServer?'本机共享服务':standby?'自托管服务':'云端';
 const back='./'+returnPath(location.hash);
 $('#back').href=back;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -59,7 +60,7 @@ function guidance(){
     <ol class="info">
       <li><b>01　先在有进度的浏览器打开</b>创建账号并勾选要带走的游客记录。已有账号可登录后合并。${endpoint?'要自动接续，请勾选「启用'+remote+'同步」，或登录后点「连接'+remote+'」。':''}</li>
       <li><b>02　记好账号和独立口令</b>系统分配随机账号，无需手机号和邮箱。请用密码管理器保存两者。忘记口令无法重置。</li>
-      <li><b>03　在另一个浏览器继续</b>${allowPair?'在已登录的电脑上点「手机扫码登录」。用手机扫描后，在电脑核对数字并确认。也可以使用同一账号和口令登录。':endpoint?'在「登录」选择「'+remote+'」，输入同一编号和口令。请勿再创建第二个账号。':'选「导出加密账号」，把文件带到新浏览器，点「从文件恢复」并输入口令。文件是导出时的副本。'}</li>
+      <li><b>03　在另一个浏览器继续</b>${allowPair?'新电脑点「用手机确认登录」，已登录的手机到账号中心扫一扫。若手机还没登录，在已登录的电脑点「手机扫码登录」，扫码后由电脑确认。两边的数字必须相同。':endpoint?'在「登录」选择「'+remote+'」，输入同一编号和口令。请勿再创建第二个账号。':'选「导出加密账号」，把文件带到新浏览器，点「从文件恢复」并输入口令。文件是导出时的副本。'}</li>
     </ol>
     <p class="tint">${localServer?'本服务只供这台电脑的浏览器使用。请一直使用同一条 127.0.0.1 地址。':endpoint?'同步时学习、阅读与偏好会在本机加密。只有登录并启用同步才会传输。':'当前是本机加密账号。此站尚未连接云服务。' + (supported()?'电脑上可以手动授权共用一份加密文件。':'换浏览器时请用加密文件迁移。')}</p>
     <p class="sub">无需创建账号也能继续在<a href="${back}">游客模式</a>使用全部公开功能。</p></section>`;
@@ -72,8 +73,9 @@ function showLogin(mode=tab){
   const tabs=options.map(([id,name])=>`<button type="button" data-tab="${id}" aria-pressed="${tab===id}">${name}</button>`).join('');
   const last=ids.length===1?displayNumber(ids[0]):'';
   surface.innerHTML=`<section class="box">
+    ${standby?'<p class="caution">这里是独立自托管站，账号库与原站分开。仅在你信任并核对过的域名使用。可从原站导出的加密文件恢复，连接前先备份。</p>':''}
     <div class="switch" role="group" aria-label="账号操作">${tabs}</div>
-    ${allowPair&&tab==='device'?'<a class="pair-scan" href="./pair.html">'+icon('scan')+'扫一扫登录<span>免输编号和口令</span></a>':''}
+    ${allowPair&&tab==='device'?'<div class="pair-routes"><button type="button" class="pair-scan" data-act="screen">'+icon('pc')+'用手机确认登录<span>在这台电脑显示二维码</span></button><a class="pair-scan" href="./pair.html">'+icon('scan')+'扫一扫登录<span>用这台手机扫描电脑</span></a></div>':''}
     ${endpoint&&!localServer&&!fromFile?'<p class="'+(create?'tint':'sub')+'">'+(create?'另一台设备已有云端账号？点上方「登录」即可接续。':'手动登录请用每日信息差分配的 32 位账号和独立口令，无需邮箱或 Cloudflare 密码。')+'</p>':''}
     <form id="loginForm">
       ${create?'<h2>设置独立口令</h2><p>下一步会生成一个随机账号。请使用长且唯一的口令，不要复用私人计划或其他网站的密码。</p>':
@@ -130,9 +132,10 @@ function statusLine(){
 }
 function pairPanel(s){
   if(!allowPair||!s.service)return '';
-  if(s.paired)return `<div class="pair-note">${icon('phone')} 扫码设备 · ${esc(s.deviceTag)}<br>授权至 ${dateText(s.expires)}。管理设备、修改口令或删除账号时，请在原设备上操作。</div>`;
+  const scan=s.paused?'':'<a class="pair-scan" href="./screen.html">'+icon('scan')+'扫一扫 · 确认新电脑<span>仅给自己的电脑授权</span></a>';
+  if(s.paired)return scan+`<div class="pair-note">${icon('phone')} 扫码设备 · ${esc(s.deviceTag)}<br>授权至 ${dateText(s.expires)}。首次确认新电脑时需在本机核验一次口令。管理设备、修改口令或删除账号时，请在原设备上操作。</div>`;
   if(s.paused)return '<p class="sub">恢复同步后可为手机扫码登录或管理扫码设备。</p>';
-  return `<section class="pair-launch">
+  return scan+`<section class="pair-launch">
     <button type="button" data-act="pair" class="pair-open"><span class="pair-tile">${icon('qr')}</span>
       <span><strong>手机扫码登录</strong><small>同步这个账号的学习、阅读和偏好</small></span><span aria-hidden="true">›</span></button>
     <div class="pair-bar"><span>仅给自己的设备授权</span>${button('devices','扫码设备')}</div>
@@ -219,7 +222,7 @@ async function submitForm(id){
       const pack=tab==='file'?await readFile($('#fromFile').files[0]):undefined;
       try{staged=await prepare({number,password,source,pack,onRetry:()=>feedback('连接暂时中断，正在重新获取账号记录…')})}
       catch(error){
-        if(source==='cloud'&&ids.includes(number)&&[401,503].includes(error.status))
+        if(source==='cloud'&&ids.includes(number)&&[401,402,403,408,429,500,502,503,504,507].includes(error.status))
           throw Error(error.message+' 此浏览器有同号记录，可选择「仅解锁本机副本」。若从未启用同步，请解锁后再连接'+remote+'。');
         throw error;
       }
@@ -284,12 +287,16 @@ async function action(name){
   if(name==='unlock-again'){
     await signOutDevice();return go();
   }
+  if(name==='screen'&&allowPair&&!session){
+    const {showScreen}=await import('./pair-desktop.js?v=47');
+    showScreen(go);return;
+  }
   if(!session)return;
   const s=session.status();
   switch(name){
     case 'pair':case 'devices':{
       if(!allowPair||s.paired||s.paused||!s.service)return;
-      const {showPairing}=await import('./account-pair-host.js?v=46');
+      const {showPairing}=await import('./account-pair-host.js?v=47');
       showPairing(session,name==='devices');return;
     }
     case 'logout':

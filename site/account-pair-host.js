@@ -1,14 +1,14 @@
-import {createInvitation} from './account-pair.js?v=46';
-import {countdown,timePill,digits,safeMessage,icon,spinner} from './pair-ui.js?v=46';
-import {esc} from './ui.js?v=46';
+import {createInvitation} from './account-pair.js?v=47';
+import {countdown,timePill,digits,safeMessage,icon,spinner} from './pair-ui.js?v=47';
+import {esc} from './ui.js?v=47';
 
-const btn=(act,label,cls='')=>`<button type="button" data-pair="`+act+`" class="`+cls+`">`+label+'</button>';
-const popupTitle=(iconId,title)=>`<div class="pair-heading"><span class="pair-tile">`+icon(iconId)+
+export const btn=(act,label,cls='')=>`<button type="button" data-pair="`+act+`" class="`+cls+`">`+label+'</button>';
+export const popupTitle=(iconId,title)=>`<div class="pair-heading"><span class="pair-tile">`+icon(iconId)+
   '</span><h2 id="pair-title" tabindex="-1">'+title+'</h2></div>';
 const date=ms=>new Date(ms).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
 const renew=()=>btn('new','重新生成二维码','primary');
 const close=()=>btn('close','关闭');
-function draw(canvas,qr,url){
+export function draw(canvas,qr,url){
   const code=qr(0,'M');
   code.addData(url,'Byte');code.make();
   const cells=code.getModuleCount(),size=8*(cells+8);
@@ -21,7 +21,7 @@ function draw(canvas,qr,url){
   }
 }
 
-export function showPairing(session,devices=false){
+export function pairDialog(){
   if(document.querySelector('#pair-dialog'))return;
   const dialog=document.createElement('dialog');
   dialog.id='pair-dialog';
@@ -30,6 +30,12 @@ export function showPairing(session,devices=false){
     '设备登录</span><button type="button" data-pair="close" aria-label="关闭" class="pair-close">'+icon('close')+
     '</button></div><div class="pair-body"></div><p class="pair-net" role="status" data-reconnect></p>';
   document.body.append(dialog);
+  return dialog;
+}
+
+export function showPairing(session,devices=false){
+  const dialog=pairDialog();
+  if(!dialog)return;
   const body=dialog.querySelector('.pair-body');
   let job=null;
   const active=f=>job===f&&!f.clock?.signal.aborted;
@@ -102,7 +108,7 @@ export function showPairing(session,devices=false){
     const f={};job=f;
     show(popupTitle('qr','正在准备二维码')+'<p>核对云端账号与本机进度…</p>'+spinner);
     try{
-      const [api,{default:qr}]=await Promise.all([session.pairing(),import('./vendor/qr-encode.js?v=46')]);
+      const [api,{default:qr}]=await Promise.all([session.pairing(),import('./vendor/qr-encode.js?v=47')]);
       if(!active(f))return;
       f.api=api;
       await session.sync();
@@ -164,9 +170,10 @@ export function showPairing(session,devices=false){
         '<li><span><strong>设备 · '+room.slice(-4)+'</strong><small>'+date(created)+' 授权<br>'+date(expires)+' 到期</small></span>'+
         btn('forget-'+i,'退出设备','danger')+'</li>').join(''):'<li>目前没有有效的扫码授权。</li>';
       show(popupTitle('phone','扫码设备')+
-        '<p>这里只列出扫码登录的授权。可在手机账号页核对设备尾号。</p><ul class="device-list">'+content+'</ul>'+
+        '<p>这里只列出扫码登录的授权。在对方账号页核对尾号。若手机丢失，请一并退出它曾批准的电脑。</p><ul class="device-list">'+content+'</ul>'+
         '<p class="pair-foot">退出设备会停止它访问云端。离线设备下次联网核对时退出，已保存的本地副本不会被远程抹除。</p>'+
-        '<div class="pair-actions">'+(rows.length<8?btn('new','生成二维码','primary'):'')+close()+'</div>');
+        '<div class="pair-actions">'+(rows.length<8?btn('new','生成二维码','primary'):'')+
+        (rows.length?btn('reset','退出全部扫码设备','danger'):'')+close()+'</div>');
     }catch(e){error(f,e)}
   }
   async function revoke(f,button,index){
@@ -179,6 +186,11 @@ export function showPairing(session,devices=false){
       if(active(f))await list();
     }catch(e){error(f,e)}
   }
+  async function reset(f,button){
+    if(!f?.rows?.length||!active(f)||!confirm('退出这个账号的全部扫码设备并取消待确认二维码？口令登录不受影响。已下载到设备的副本不能远程抹除。'))return;
+    button.disabled=true;
+    try{await f.api.reset();if(active(f))await list()}catch(e){error(f,e)}
+  }
   function stop(){end();if(dialog.open)dialog.close()}
   dialog.addEventListener('click',e=>{
     const b=e.target.closest('button'),act=b?.dataset.pair;
@@ -186,6 +198,7 @@ export function showPairing(session,devices=false){
     else if(act==='new')start();
     else if(act==='devices')list();
     else if(act==='accept')approve(job);
+    else if(act==='reset')reset(job,b);
     else if(act==='revoke-current')revoke(job,b);
     else if(act?.startsWith('forget-'))revoke(job,b,Number(act.slice(7)));
   });

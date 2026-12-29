@@ -1,5 +1,6 @@
 // Independent encrypted profile store. No analytics, cookies, request logs or third-party calls.
 import {pairRequest} from './account-pair.js';
+import {screenActions,screenRequest} from './account-screen.js';
 const maxBody=1451000;
 const token=/^[A-Za-z0-9_-]{43}$/;
 async function verifier(proof){
@@ -25,6 +26,7 @@ export async function serveAccount(req,env){
   const url=new URL(req.url);
   const allowed=!!origin&&origin===env.SITE_ORIGIN&&origin!=='null';
   const headers={
+    'X-Frame-Options':'DENY','Cross-Origin-Resource-Policy':'same-origin',
     'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',
     'Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",
     'Referrer-Policy':'no-referrer','Vary':'Origin',
@@ -51,6 +53,8 @@ export async function serveAccount(req,env){
     const stmt=(sql,...params)=>env.SYNC_DB.prepare(sql).bind(...params);
     if(typeof action==='string'&&action.startsWith('pair-')){
       if(JSON.stringify(request).length>1024)return reply(400);
+      if(screenActions.has(action))return await screenRequest(request,hash,stmt,reply,async group=>
+        (await env.NEW_RATE.limit({key:group==='pool'?group:group+':'+ip})).success,verifier);
       return await pairRequest(request,hash,stmt,reply,async()=>
         (await env.NEW_RATE.limit({key:'pair:'+ip})).success);
     }

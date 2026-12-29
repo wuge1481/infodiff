@@ -39,6 +39,10 @@ async function serve(req, res, root) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "no-referrer");
   res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
+  res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
+  const camera=/^\/(?:pair|screen)\.html(?:\?|$)/.test(req.url)?"(self)":"()";
+  res.setHeader("Permissions-Policy", "camera="+camera+", microphone=(), geolocation=(), payment=(), usb=()");
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.setHeader("Allow", "GET, HEAD");
     return fail(res, 405);
@@ -46,7 +50,7 @@ async function serve(req, res, root) {
   const path = decodeURIComponent(req.url.split("?", 1)[0]);
   if (!path.startsWith("/") || /[\\:\0]/.test(path)) return fail(res, 400);
   if (path.split("/").includes("..")) return fail(res, 403);
-  const file = await realpath(join(root, path === "/" ? "index.html" : path));
+  const file = await realpath(join(root, path === "/" ? "index.html" : path === "/account" ? "account.html" : path));
   if (!file.startsWith(root + sep)) return fail(res, 403);
   const info = await stat(file);
   if (!info.isFile()) return fail(res, 404);

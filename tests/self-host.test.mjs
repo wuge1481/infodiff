@@ -23,10 +23,10 @@ function fixture(t) {
   t.after(()=>rmSync(dir,{recursive:true,force:true,maxRetries:3}));
   const source=join(dir,'repo'), site=join(source,'site');
   mkdirSync(join(site,'data'),{recursive:true});
-  for (const name of ['self-host.mjs','serve.mjs','snapshots.mjs','public-safety.mjs','validate.mjs']) {
+  for (const name of ['self-host.mjs','weekly-series.mjs','offline-index.mjs','serve.mjs','snapshots.mjs','public-safety.mjs','validate.mjs']) {
     copyFileSync(new URL('../'+name,import.meta.url),join(source,name));
   }
-  for (const name of ['pay-catalog.js','work-data.js','data/pay-reports.json']) {
+  for (const name of ['series-updates.js','track-record.js','consensus.js','rescue-store.js','pay-catalog.js','work-data.js','data/pay-reports.json']) {
     copyFileSync(new URL('../site/'+name,import.meta.url),join(site,name));
   }
   cpSync(new URL('../site/icons',import.meta.url),join(site,'icons'),{recursive:true});
@@ -63,6 +63,8 @@ test('在临时副本执行刷新、回滚、异机恢复、静态导出与本�
   command(first,['refresh']);
   for (const name of ['anime','perks']) assert.ok(existsSync(join(live,'data',name+'.json')));
   assert.equal(read(live),2);
+  // A minimal archive without history can still start, but must never advertise a complete set.
+  assert.equal(existsSync(join(live,'data','offline.json')),false);
   assert.equal(read(site),1);
   assert.ok(existsSync(join(live,'data','extra.json')));
   const pay=join(live,'data','pay-reports.json');
@@ -117,4 +119,26 @@ test('备份拒绝敏感内容和目录穿越，自动轮换不删除手动备�
   assert.equal(existsSync(join(dir,'unsafe.json')),false);
   writeFileSync(join(site,'data','secret.json'),JSON.stringify({apiKey:'x'.repeat(30)}));
   assert.throws(()=>backup(site,folder),/阻止发布/);
+});
+
+test('先启动本机账号也可在默认目录首次恢复公开服务，独立数据库不会进入导出',t=>{
+  const {dir,source}=fixture(t);
+  const user=join(dir,'isolated-user'),home=join(user,'.infodiff'),dump=join(dir,'out');
+  mkdirSync(join(home,'standby'),{recursive:true});
+  writeFileSync(join(home,'accounts-v1.sqlite'),'local-only');
+  writeFileSync(join(home,'standby','profiles.sqlite'),'second-only');
+  const run=()=>spawnSync(process.execPath,['--input-type=module','-e',[
+    "import {homedir} from 'node:os'",
+    "import {main} from './self-host.mjs'",
+    'if(homedir()!==process.env.HOME)process.exit(90)',
+    "await main('export',process.env.OUT)"
+  ].join(';')],{cwd:source,env:{HOME:user,USERPROFILE:user,OUT:dump},encoding:'utf8',timeout:20000,windowsHide:true});
+  writeFileSync(join(home,'unrelated'),'keep');
+  assert.match(run().stderr,/需要专用空目录/);
+  rmSync(join(home,'unrelated'));
+  const result=run();assert.equal(result.status,0,result.stderr);
+  assert.ok(existsSync(join(dump,'index.html')));
+  assert.ok(!readdirSync(dump,{recursive:true}).some(f=>/sqlite|standby|account-quota/i.test(f)));
+  assert.equal(readFileSync(join(home,'accounts-v1.sqlite'),'utf8'),'local-only');
+  assert.equal(readFileSync(join(home,'standby','profiles.sqlite'),'utf8'),'second-only');
 });

@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,renameSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {realpathSync} from 'node:fs';
+import {stampOffline} from './offline-index.mjs';
 import {weeklySeries,stampRelease} from './weekly-series.mjs';
 import {assertPublicSite} from './public-safety.mjs';
 
@@ -83,6 +84,8 @@ if(process.argv[1]&&existsSync(process.argv[1])&&pathToFileURL(realpathSync.nati
     updatePay(join(root,'..'));
     weeklySeries(root);
     stampRelease(root);
+    const map=stampOffline(root);
+    console.log('离线公开数据',map.files.length,'份');
   })
     .catch(()=>{console.error('派生索引构建或公开文件校验失败');process.exitCode=1});
 }

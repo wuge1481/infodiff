@@ -1,7 +1,8 @@
-import {esc,external,matches} from './ui.js?v=46';
-import {national} from './work-data.js?v=46';
-import {catalog,wages,surveys,latestYear,groups,ranked,roleSearch} from './work-core.js?v=46';
-import {hoursByYear} from './hour-data.js?v=46';
+import {esc,external,matches} from './ui.js?v=47';
+import {national} from './work-data.js?v=47';
+import {careerEntry,careerDetail} from './career-guide.js?v=47';
+import {catalog,wages,surveys,latestYear,groups,ranked,roleSearch} from './work-core.js?v=47';
+import {hoursByYear} from './hour-data.js?v=47';
 
 const modes={industry:'行业榜',jobs:'岗位试算',compare:'两份工作对比'};
 const sort={hourly:'折合时薪高',salary:'年工资高',hours:'周工时短',long:'长工时占比低'};
@@ -50,7 +51,7 @@ export function hourRank(h,q=''){
   const score=r=>by==='hourly'?Math.round(r.hourly*100):r[by];
   return ranked(rows,score,['hours','long'].includes(by),r=>r.salary).filter(({row})=>{
     if(jobs&&h.focus&&!q)return row.id===h.focus;
-    return jobs&&h.source==='gd'?roleSearch(row.role,q):matches(q,row.name);
+    return jobs?roleSearch(row.role,q,h.source):matches(q,row.name);
   });
 }
 function examples(){
@@ -137,11 +138,12 @@ function board(h,q){
       const tag=tagFor(h,r);
       return `<article class="hc-row"><span class="hc-rank">${rank}</span>
         <div class="hc-name"><b>${jobs?`<a href="#careers/${esc(h.source)}/${r.id}">${esc(r.name)}</a>`:esc(r.name)}</b>
-        <span>${r.group?esc(groups[r.group])+' · ':''}${jobs?'年薪中位':'年均'} ${money(r.salary)} 元</span></div>
+        <span>${r.group?esc(groups[r.group])+' · ':''}${jobs?'年薪中位':'年均'} ${money(r.salary)} 元${jobs?' · '+careerEntry(r.name).kind:''}</span></div>
         <div class="hc-rate"><b>${r.hourly.toFixed(2)}</b> 元/时<i style="width:${(100*r.hourly/max).toFixed(1)}%"></i></div>
         <div class="hc-time">${useRef?'周均':'假设'} ${r.hours.toFixed(1)} 小时<span>${r.long==null?'统一情景':'长工时 '+pct(r.long)}</span></div>
         <div class="hc-add">${['A','B'].map((v,i)=>btn('pick-'+i+'-'+r.id,'放入 '+v,`aria-pressed="${h.choices[i].tag===tag}" aria-label="将${esc(r.name)}放入 ${v}"`)).join('')}</div></article>`;
     }).join('')||'<div class="w-empty">没有匹配项，可切换工资表或搜索关键词。</div>'}
+    ${jobs&&h.focus&&!q&&list.length===1?'<div class="w-detail">'+careerDetail(list[0].row.name)+'</div>':''}
     ${last?`<div class="w-pages">${btn('prev','上一页',h.page?'':'disabled')}<span>${h.page+1} / ${last+1}</span>${btn('next','下一页',h.page===last?'disabled':'')}</div>`:''}
     ${sources(h)}`;
 }

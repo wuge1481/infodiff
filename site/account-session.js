@@ -1,10 +1,10 @@
-import {bindProfile,fields} from './account-scope.js?v=46';
-import {accountNumber,accessProof,freshId,unlockProfile} from './account-crypto.js?v=46';
-import {currentDevice,deviceState,deviceValid,makeDeviceKey,savedRecord,previousCopies,writeRecord,signOutDevice,removeRecord,useTicket,pulseKey} from './account-device.js?v=46';
-import {checkFile,backup,openFile,reconcileFile} from './account-file.js?v=46';
-import {api,reconcile,connectProfile,loginRead,temporaryFailure,acceptReceipt} from './account-api.js?v=46';
-import {cleanProfile,mergeProfiles,sameProfile,guestSnapshot,counts} from './account-data.js?v=46';
-import {endpoint} from './account-config.js?v=46';
+import {bindProfile,fields} from './account-scope.js?v=47';
+import {accountNumber,accessProof,freshId,unlockProfile} from './account-crypto.js?v=47';
+import {currentDevice,deviceState,deviceValid,makeDeviceKey,savedRecord,previousCopies,writeRecord,signOutDevice,removeRecord,useTicket,pulseKey} from './account-device.js?v=47';
+import {checkFile,backup,openFile,reconcileFile} from './account-file.js?v=47';
+import {api,reconcile,connectProfile,loginRead,temporaryFailure,acceptReceipt} from './account-api.js?v=47';
+import {cleanProfile,mergeProfiles,sameProfile,guestSnapshot,counts} from './account-data.js?v=47';
+import {endpoint} from './account-config.js?v=47';
 
 const empty=()=>({serial:'',rev:0,checked:0,base:{},values:{},service:''});
 const conflict=()=>Error('另一个页面刚更新了账号，请重试。');
@@ -281,10 +281,19 @@ async function createSession(){
   });
   if(linked||record.service&&!paused&&navigator.onLine!==false)queueMicrotask(()=>sync().catch(()=>{}));
   return {
+    async authorizeScreen(invite){
+      bound(record);
+      if(stopped||paused||linked)throw Error('请先恢复账号同步。');
+      const {scanScreen}=await import('./account-screen.js?v=47');
+      return scanScreen(invite,lock,device,async()=>{
+        const active=await deviceState(device.epoch);
+        return !stopped&&!!active&&!active.paused&&!active.link&&record.service===endpoint;
+      });
+    },
     async pairing(){
       bound(record);
       if(lock.linked||stopped||paused||linked)throw Error('请先用口令登录云端账号并开启同步。');
-      const {ownerPair}=await import('./account-pair.js?v=46');
+      const {ownerPair}=await import('./account-pair.js?v=47');
       return ownerPair(lock,device,async()=>{
         const active=await deviceState(device.epoch);
         return !stopped&&!!active&&!active.paused&&!active.link&&record.service===endpoint;
@@ -355,7 +364,7 @@ async function createSession(){
       await serial(async()=>{
         await commit();
         if(lock.linked&&navigator.onLine!==false){
-          const leave=import('./account-pair.js?v=46').then(m=>m.leavePair(lock)).catch(()=>{});
+          const leave=import('./account-pair.js?v=47').then(m=>m.leavePair(lock)).catch(()=>{});
           await Promise.race([leave,new Promise(resolve=>setTimeout(resolve,2000))]);
         }
         await signOutDevice(false,device.epoch);stop();

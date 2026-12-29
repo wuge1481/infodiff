@@ -2,6 +2,8 @@
 
 一个可运行的副本只需要仓库源码、公开的 `site/` 快照和 Node.js 22。没有 Git、协作助手或模型账号也可以阅读和定时更新。新闻和天气仍需访问各自的网络来源。完全断网时请保留本地快照。
 
+账号、离线公开包、服务商不可用和跨设备接管见[中断与接管指南](CONTINUITY.md)。需要已有本机共享账号和更新后的资料在同一地址使用时，运行 `node account-local.mjs --current`。它在启动前检查同一 `INFODIFF_HOME` 的公开工作区，账号数据库仍保存在用户目录中。默认 `node account-local.mjs` 始终用随包快照，不需要联网。普通 `self-host.mjs` 只提供公开站点和浏览器本机账号。
+
 ## 第一次启动
 
 在仓库根目录运行下列命令，Windows PowerShell 与 Linux 相同。

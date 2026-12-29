@@ -1,5 +1,15 @@
 # 职业榜、赚钱榜和私人计划
 
+## 专业与门槛
+
+[按专业找岗位](https://wuge1481.github.io/infodiff/#careers/majors)覆盖当前职业工资表，展开可选调查表。薪酬详情、同表比较、工时单项、薪酬历史和公共岗位共用同一份说明。专业筛选仅作用于当前页面，不读取用户身份或私人计划。同名只合并导航入口，工资、排名、行业层级和年份各按各表独立处理。
+
+- v47 首次整理时，当期 8,612 条工资记录中有 1,425 个原始职业名称，统一字符、空格和标点后 1,419 项。历年表还包含另外 48 个原始名称。历史独有名称在相应历史表查阅。目录将选任与细分项置后，专业方向来自编辑归纳，不是调查对象的毕业专业统计或就业承诺。
+- `site/career-paths.js` 是逐项核对的名称表，`career-guide.js` 处理专名、别称、筛选与展示，`career-references.js` 维护依据。新增名称先看样本定义与实际职责，找到适用的官方依据后归类。若只有宽泛合并项，保留分支说明。没有匹配的未来名称不会自动套用资质。用 `node --test tests/careers47.test.mjs` 核对。
+- 执业准入、部分任务核证、单位偏好和建议学习方向应分别表述。职业类别面向中国内地就业场景，跨地区按实际招聘目录、专业代码及学历认可核实。具体招聘只代表该批次。比如[海航 2025 年飞行学员招聘](https://jysd.bigc.edu.cn/campus/view/id/868064)提供非飞行专业改学的历史样本。新版[驾驶员审定规则](https://xxgk.mot.gov.cn/2020/jigou/fgs/202612/t20261216_4229980.html)和[体检合格证规则](https://xxgk.mot.gov.cn/jigou/fgs/202612/t20261216_4229981.html)施行时间不同，维护时按日期更新链接与提示。
+
+## 公开工资表
+
 从[职业榜](https://wuge1481.github.io/infodiff/#careers)查看公开调查，也可以按[稳定与晋升](https://wuge1481.github.io/infodiff/#careers/paths)、[福利投入](https://wuge1481.github.io/infodiff/#careers/benefits)、[全国行业](https://wuge1481.github.io/infodiff/#careers/national)或[公共岗位](https://wuge1481.github.io/infodiff/#careers/service)查看。公开页面不使用读者身份、年龄、地理定位或私人计划。链接可指定公开的调查表和记录。
 
 ## 工时性价比

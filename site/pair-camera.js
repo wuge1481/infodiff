@@ -37,7 +37,7 @@ export async function readCamera(video,signal){
           }catch{detector=null}
         }
         if(!detector||++tries%6===0){
-          if(!globalThis.jsQR)await import('./vendor/qr-read.js?v=46');
+          if(!globalThis.jsQR)await import('./vendor/qr-read.js?v=47');
           const pixels=ctx.getImageData(0,0,size,size);
           const qr=globalThis.jsQR(pixels.data,size,size,{inversionAttempts:'dontInvert'});
           if(qr?.data)return qr.data;

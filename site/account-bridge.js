@@ -1,11 +1,11 @@
-import {prefs} from './ui.js?v=46';
-import {groups,syncLabel,storedLogin} from './account-scope.js?v=46';
+import {prefs} from './ui.js?v=47';
+import {groups,syncLabel,storedLogin,loginSlots} from './account-scope.js?v=47';
 
 const hasTicket=()=>{try{return !!storedLogin()}catch{return false}};
 export async function loadAccount(){
   if(window.top!==window.self||!hasTicket())return null;
   try{
-    const {startSession}=await import('./account-session.js?v=46');
+    const {startSession}=await import('./account-session.js?v=47');
     return await startSession();
   }catch{return {unavailable:true}}
 }
@@ -21,7 +21,7 @@ export function bindAccountPage(account,{state,reader,notify,render}){
   if(!account||account.unavailable){
     if(account?.unavailable)warn('账号暂时未解锁，当前是本机游客记录。');
     window.addEventListener('pageshow',e=>{if(e.persisted&&hasTicket())location.reload()});
-    window.addEventListener('storage',e=>{if(e.key===ticket&&e.newValue)warn('这个浏览器已登录账号，当前标签仍是游客。','./account.html','打开账号')});
+    window.addEventListener('storage',e=>{if(Object.values(loginSlots).includes(e.key)&&e.newValue&&hasTicket())warn('这个浏览器已登录账号，当前标签仍是游客。','./account.html','打开账号')});
     return;
   }
   // Never show a restored copy of a signed-in page before rechecking its ticket.

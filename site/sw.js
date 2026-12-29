@@ -1,33 +1,35 @@
 // 仅管理本看板目录下的静态资源，避免影响同一域名下的其他项目。
-const CACHE = 'infodiff-reader-v46';
+const CACHE = 'infodiff-reader-v47';
 const scope = self.registration.scope;
-const shell = ['./account.html?v=46','./account.css?v=46','./account-view.js?v=46','./account-api.js?v=46','./account-bridge.js?v=46','./account-config.js?v=46',
-  './account-file.js?v=46','./account-crypto.js?v=46','./account-data.js?v=46','./account-device.js?v=46','./account-scope.js?v=46','./account-session.js?v=46',
-  './account-pair.js?v=46','./account-pair-host.js?v=46','./pair.css?v=46','./pair.html?v=46',
-  './pair-entry.js?v=46','./pair-phone.js?v=46','./pair-camera.js?v=46','./pair-ui.js?v=46',
-  './vendor/qr-encode.js?v=46','./vendor/qr-read.js?v=46',
-  './plan.html?v=46','./plan.css?v=46','./plan.js?v=46','./plan-guide.js?v=46','./plan-store.js?v=46',
-  './study-today.js?v=46','./study-schedule.js?v=46','./study-log.js?v=46','./study-bank.js?v=46','./anime-scores.js?v=46','./hour-data.js?v=46','./work-hours.js?v=46','./work-hours.css?v=46',
-  './pay-atlas.js?v=46','./pay-atlas.css?v=46','./pay-catalog.js?v=46','./pay-reference.js?v=46','./pay-regions.js?v=46','./pay-regions.css?v=46','./comparable.js?v=46','./compare-board.js?v=46',
-  './pay-history.js?v=46','./pay-series.js?v=46','./work-history.js?v=46','./consensus-v2.js?v=46',
-  './work-core.js?v=46','./work-data.js?v=46','./income-data.js?v=46','./work-paths.js?v=46','./work-board.js?v=46','./work.css?v=46',
-  './updates.js?v=46','./series-updates.js?v=46','./history-panel.css?v=46','./history-panel.js?v=46','./history-archive.js?v=46',
-  './track-record.js?v=46','./trend-data.js?v=46','./trend-chart.js?v=46','./model-trends.js?v=46','./model-trends.css?v=46',
-  './index-board.css?v=46','./index-board.js?v=46','./consensus.js?v=46','./paper-library.js?v=46',
-  './reader.css?v=46','./reader.js?v=46','./reader-store.js?v=46','./signals.js?v=46','./land.svg?v=46','./community.js?v=46',
-  './model-lab.css?v=46','./model-lab.js?v=46','./model-metrics.js?v=46','./model-cards.js?v=46','./scenes.js?v=46',
-  './', './index.html', './styles.css?v=46', './app.js?v=46', './learn.js?v=46', './learn.css?v=46',
-  './anime.css?v=46', './perks.css?v=46', './directory.css?v=46', './directory.js?v=46',
-  './manifest.webmanifest?v=46', './icons/icon-192.png?v=46', './icons/icon-512.png?v=46',
-  './studio.css?v=46', './daylight.js?v=46', './appearance.js?v=46', './artwork.js?v=46', './cosmos.js?v=46',
-  './atlas.css?v=46', './atlas.js?v=46', './catalog.js?v=46', './ui.js?v=46', './brief.js?v=46', './data.js?v=46', './discover.js?v=46', './feeds.js?v=46', './nature.js?v=46', './assistant.js?v=46', './vault.js?v=46', './landscape.js?v=46', './steam.js?v=46', './perks.js?v=46', './anime.js?v=46'];
+const shell = ['./standalone.js?v=47','./rescue-store.js?v=47','./rescue-panel.js?v=47','./account.html?v=47','./account.css?v=47','./account-view.js?v=47','./account-api.js?v=47','./account-bridge.js?v=47','./account-config.js?v=47',
+  './account-file.js?v=47','./account-crypto.js?v=47','./account-data.js?v=47','./account-device.js?v=47','./account-scope.js?v=47','./account-session.js?v=47',
+  './account-pair.js?v=47','./account-pair-host.js?v=47','./pair.css?v=47','./pair.html?v=47',
+  './account-screen.js?v=47','./screen.html?v=47','./pair-desktop.js?v=47','./pair-confirm.js?v=47',
+  './pair-entry.js?v=47','./pair-phone.js?v=47','./pair-camera.js?v=47','./pair-ui.js?v=47',
+  './vendor/qr-encode.js?v=47','./vendor/qr-read.js?v=47',
+  './plan.html?v=47','./plan.css?v=47','./plan.js?v=47','./plan-guide.js?v=47','./plan-store.js?v=47',
+  './study-today.js?v=47','./study-schedule.js?v=47','./study-log.js?v=47','./study-bank.js?v=47','./anime-scores.js?v=47','./hour-data.js?v=47','./work-hours.js?v=47','./work-hours.css?v=47',
+  './pay-atlas.js?v=47','./pay-atlas.css?v=47','./pay-catalog.js?v=47','./pay-reference.js?v=47','./pay-regions.js?v=47','./pay-regions.css?v=47','./comparable.js?v=47','./compare-board.js?v=47',
+  './pay-history.js?v=47','./pay-series.js?v=47','./work-history.js?v=47','./consensus-v2.js?v=47',
+  './career-guide.js?v=47','./career-paths.js?v=47','./career-references.js?v=47',
+  './work-core.js?v=47','./work-data.js?v=47','./income-data.js?v=47','./work-paths.js?v=47','./work-board.js?v=47','./work.css?v=47',
+  './updates.js?v=47','./series-updates.js?v=47','./history-panel.css?v=47','./history-panel.js?v=47','./history-archive.js?v=47',
+  './track-record.js?v=47','./trend-data.js?v=47','./trend-chart.js?v=47','./model-trends.js?v=47','./model-trends.css?v=47',
+  './index-board.css?v=47','./index-board.js?v=47','./consensus.js?v=47','./paper-library.js?v=47',
+  './reader.css?v=47','./reader.js?v=47','./reader-store.js?v=47','./signals.js?v=47','./land.svg?v=47','./community.js?v=47',
+  './model-lab.css?v=47','./model-lab.js?v=47','./model-metrics.js?v=47','./model-cards.js?v=47','./scenes.js?v=47',
+  './', './index.html', './styles.css?v=47', './app.js?v=47', './learn.js?v=47', './learn.css?v=47',
+  './anime.css?v=47', './perks.css?v=47', './directory.css?v=47', './directory.js?v=47',
+  './manifest.webmanifest?v=47', './icons/icon-192.png?v=47', './icons/icon-512.png?v=47',
+  './studio.css?v=47', './daylight.js?v=47', './appearance.js?v=47', './artwork.js?v=47', './cosmos.js?v=47',
+  './atlas.css?v=47', './atlas.js?v=47', './catalog.js?v=47', './ui.js?v=47', './brief.js?v=47', './data.js?v=47', './discover.js?v=47', './feeds.js?v=47', './nature.js?v=47', './assistant.js?v=47', './vault.js?v=47', './landscape.js?v=47', './steam.js?v=47', './perks.js?v=47', './anime.js?v=47'];
 
 // CDN 可能分开缓存目录首页和 index.html。只预缓存与本版入口一致的页面，
 // 否则旧版密钥处理逻辑可能在网络缓存过期后仍然离线生效。
 async function installShell() {
   legacy=await legacyWindow().catch(()=>undefined);
   const request=path=>new Request(new URL(path,scope),{cache:'reload',redirect:'error'});
-  const assets=shell.filter(path=>path!=='./' && path!=='./index.html' && path!==planEntry && path!==accountEntry && path!==pairEntry);
+  const assets=shell.filter(path=>path!=='./' && path!=='./index.html' && path!==planEntry && path!==accountEntry && path!==pairEntry && path!==screenEntry);
   const entry=assets.find(path=>path.startsWith('./app.js?v='));
   for (const path of ['./index.html','./']) {
     const page=await fetch(request(path)).catch(()=>null);
@@ -41,11 +43,15 @@ async function installShell() {
     const pair=await fetch(request(pairEntry));
     if(!pair.ok||!(await pair.clone().text()).includes('src="./pair-phone.js?v='+installed+'"'))
       throw new Error('扫码页版本尚未同步，稍后重试');
+    const screen=await fetch(request(screenEntry));
+    if(!screen.ok||!(await screen.clone().text()).includes('src="./pair-confirm.js?v='+installed+'"'))
+      throw new Error('确认页版本尚未同步，稍后重试');
     const cache=await caches.open(CACHE);
     await cache.addAll(assets.map(request));
     await cache.put(request(planEntry),plan);
     await cache.put(request(accountEntry),account);
     await cache.put(request(pairEntry),pair);
+    await cache.put(request(screenEntry),screen);
     await cache.put(request('./index.html'),page.clone());
     await cache.put(request('./'),page);
     return self.skipWaiting();
@@ -59,6 +65,7 @@ self.addEventListener('install', event=>{
 const pageNumber=html=>Number(html.match(/src="\.\/app\.js\?v=(\d+)"/)?.[1]);
 const installed=Number(CACHE.match(/v(\d+)$/)[1]);
 const accountEntry=shell.find(path=>path.startsWith('./account.html?v='));
+const screenEntry=shell.find(path=>path.startsWith('./screen.html?v='));
 const pairEntry=shell.find(path=>path.startsWith('./pair.html?v='));
 const planEntry=shell.find(path=>path.startsWith('./plan.html?v='));
 const volume=path=>/^series\/[a-z0-9-]+-[a-f0-9]{12}\.json\.gz$/.test(path);
@@ -123,6 +130,23 @@ self.addEventListener('activate', event=>{
   })());
 });
 
+// Self-check the actual installed shell. This reads cache keys only, never
+// account state, network resources or document fragments.
+self.addEventListener('message',event=>{
+  if(event.data!=='infodiff-shell-check-v1'||!event.ports?.[0]||
+     !event.source?.url?.startsWith(scope))return;
+  const port=event.ports[0];
+  event.waitUntil((async()=>{
+    try{
+      const cache=await caches.open(CACHE);
+      const urls=new Set((await cache.keys()).map(r=>r.url));
+      const ok=shell.every(path=>urls.has(new URL(path,scope).href));
+      port.postMessage({version:installed,ok,count:shell.length});
+    }catch{port.postMessage({ok:false})}
+    finally{port.close()}
+  })());
+});
+
 async function entry(cache,request) {
   try {
     const target=new URL('index.html',scope);
@@ -133,6 +157,16 @@ async function entry(cache,request) {
   } catch { /* fall through to the installed, version-matched document */ }
   return await cache.match(new URL('index.html',scope))||Response.error();
 }
+async function savedCopy(url,rolling) {
+  try {
+    const info=await caches.match(new URL('data/offline.json',scope),{cacheName:'infodiff-rescue-v1'});
+    if(!info)return;
+    const {cache,at}=await info.json();
+    const recent=Number(rolling?.headers?.get('X-Infodiff-Saved'));
+    if(recent>at)return rolling;
+    if(/^infodiff-rescue-set-[a-f0-9]{32}$/.test(cache))return caches.match(url,{cacheName:cache});
+  } catch { /* no verified download yet */ }
+}
 async function content(cache,request,path) {
   const canonical=new URL(path,scope);
   const binary=volume(path);
@@ -142,14 +176,27 @@ async function content(cache,request,path) {
   }
   let response;
   try {
-    response=await fetch(request);
+    response=await fetch(request,{redirect:'error'});
     const type=response.headers.get('content-type')||'';
-    if(response.ok&&(type.includes('json')||binary&&!type.includes('html'))) {
-      await cache.put(canonical,response.clone()).catch(()=>{});
+    if(response.ok&&!response.redirected&&(type.includes('json')||binary&&!type.includes('html'))) {
+      // Keep a proxy's HTML, partial responses and broken JSON out of the
+      // rolling cache. A verified download is never updated on this path.
+      if(!binary){
+        const value=await response.clone().json();
+        if(!value||typeof value!=='object')throw Error('invalid public data');
+      }
+      if(binary)await cache.put(canonical,response.clone()).catch(()=>{});
+      else{
+        const headers=new Headers(response.headers);
+        headers.delete('content-length');headers.delete('content-encoding');
+        headers.set('X-Infodiff-Saved',String(Date.now()));
+        await cache.put(canonical,new Response(response.clone().body,{headers})).catch(()=>{});
+      }
       return response;
     }
   } catch { /* offline */ }
-  const hit=await cache.match(canonical);
+  const rolling=await cache.match(canonical);
+  const hit=await savedCopy(canonical,rolling)||rolling;
   if(!hit)return response||Response.error();
   if(binary)return hit;
   const headers=new Headers(hit.headers);
@@ -166,7 +213,7 @@ self.addEventListener('fetch',event=>{
   // GitHub Pages also serves the account page without the .html suffix.
   // Reuse the verified shell for both bookmarks, never for the account API.
   const accountPage=path==='account.html'||path==='account';
-  const auxiliary=request.mode==='navigate'&&(path==='plan.html'?planEntry:accountPage?accountEntry:path==='pair.html'?pairEntry:null);
+  const auxiliary=request.mode==='navigate'&&(path==='plan.html'?planEntry:accountPage?accountEntry:path==='pair.html'?pairEntry:path==='screen.html'?screenEntry:null);
   const home=request.mode==='navigate'&&(!path||path==='index.html');
   // Freshness probes always reach the network. Only bounded version keys update the offline copy.
   const data=dataFile(path)&&(!query||/^rev=[0-9a-f]{24}$/.test(query));

@@ -1,8 +1,8 @@
-import {archive,wuhan2022} from './pay-series.js?v=46';
-import {wages,national} from './work-data.js?v=46';
-import {editionSource} from './pay-catalog.js?v=46';
-import {surveys,legacySurveys,nationalURL,percentile,roleSearch,catalog,useReports,columnLabels} from './work-core.js?v=46';
-import {matches} from './ui.js?v=46';
+import {archive,wuhan2022} from './pay-series.js?v=47';
+import {wages,national} from './work-data.js?v=47';
+import {editionSource} from './pay-catalog.js?v=47';
+import {surveys,legacySurveys,nationalURL,percentile,roleSearch,catalog,useReports,columnLabels} from './work-core.js?v=47';
+import {matches} from './ui.js?v=47';
 
 // 键为工资年度。链接为发布页或原表，末列是有独立地址的附件。
 const material={
@@ -152,7 +152,7 @@ function payView(cfg,q='') {
   const {key,metric}=cfg;
   const {list,roles,common,mix,axis}=dataset(key);
   const col=mix?0:positions[metric];
-  const matched=list.filter(r=>key==='gd'?roleSearch(r.raw,q):matches(q,r.name));
+  const matched=list.filter(r=>mix?matches(q,r.name):roleSearch([r.id,r.name],q,key));
   const lines=[cfg.a,cfg.b].filter(id=>roles.has(id)).map(id=>{
     const row=roles.get(id);
     const points=axis.map(year=>{

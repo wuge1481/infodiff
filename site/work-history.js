@@ -1,7 +1,8 @@
-import {esc,external,icon} from './ui.js?v=46';
-import {saveFile} from './reader-store.js?v=46';
-import {amount,units,columnLabels,highLow,catalog,wages} from './work-core.js?v=46';
-import {seriesNames,dataset,payView,payState,payLink,olderWuhan,csv} from './pay-history.js?v=46';
+import {esc,external,icon} from './ui.js?v=47';
+import {saveFile} from './reader-store.js?v=47';
+import {careerDetail} from './career-guide.js?v=47';
+import {amount,units,columnLabels,highLow,catalog,wages} from './work-core.js?v=47';
+import {seriesNames,dataset,payView,payState,payLink,olderWuhan,csv} from './pay-history.js?v=47';
 
 const d=(x,n=1)=>Number.isFinite(x)?(x>0?'+':'')+x.toFixed(n)+'%':'—';
 const select=(name,label,items,value)=>`<label class="w-select"><span>${label}</span>
@@ -134,6 +135,8 @@ function historyView(w,q,v=payView(w.pay,q)) {
       <p>按工资年度展示。${seriesNames[cfg.key]}共 ${list.length} 项，${multiple} 项有多个年度。${mix?'各行业取平均工资，含单列合计。':highLow(cfg.key)?'原表只标明低位数和高位数，未指定两端的百分位。':'各职业取五个年薪分位数。'}</p></div>
       <a href="#careers/${mix?'national':cfg.key==='whArchive'?'wh':cfg.key+(current?'/'+cfg.a:'')}">返回当期榜 ${icon('arrow',14)}</a></div>
     ${options(v,q)}
+    ${!mix&&lines.length?'<details class="cg-history"><summary>所选职业的专业与准入要求</summary>'+
+      lines.map(row=>'<h3>'+esc(row.name)+'</h3>'+careerDetail(row.name,{method:false})).join('')+'</details>':''}
     ${mix&&catalog?`<div class="ph-regional"><a href="#careers/atlas/cn/${cfg.a}/${cfg.key==='ns'?'non':'private'}/${cfg.year}/areas/value/cn">比较这一行业在各省份的工资 ↗</a></div>`:''}
     ${entry?`<div class="ph-regional"><a href="#careers/regions/${entry.source.id}">查看${entry.source.place}的来源与更新状态 ↗</a>
       <span>${entry.latest.level.endsWith('同名摘录')?'只收录能与职业'+entry.latest.level.slice(0,2)+'名称逐字匹配的岗位。':cfg.key==='delta'?'仅限上海青浦、江苏吴江、浙江嘉善的制造业样本。':cfg.key==='gs'?'甘肃各年职业分类版本和样本可能不同。':cfg.key==='js'?'2025 年原表部分名称截断，保留原文。':''}仅在同一调查、同一分类层级内匹配同名职业。</span></div>`:''}

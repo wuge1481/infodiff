@@ -103,3 +103,18 @@ html:has(#pair-dialog[open]){overflow:hidden}
   [data-mode=camera] .pair-view{grid-row:1/4;grid-column:1;margin:0}
 }
 @media(prefers-reduced-motion:reduce){.pair-wait i{animation:none}}
+
+.pair-routes{display:grid;gap:9px;margin:18px 0}
+.pair-routes .pair-scan{margin:0;font-weight:650}
+.pair-routes a.pair-scan{background:var(--panel);color:var(--ink)}
+.pair-routes a.pair-scan:hover{background:var(--tint)}
+#verify-screen .field{text-align:left;margin-top:18px}
+#verify-screen .field input{font-size:1rem}
+.pair-paper[data-mode=match] .pair-note{text-align:left}
+.pair-page[data-screen] .pair-actions{flex-wrap:wrap}
+@media(max-width:480px){
+  .pair-routes [data-act=screen]{order:2}
+  .pair-routes a.pair-scan{background:var(--tint);color:var(--brand)}
+  .pair-routes [data-act=screen]{background:var(--panel);color:var(--ink)}
+  .pair-routes .pair-scan span{margin-left:28px}
+}

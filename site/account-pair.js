@@ -1,7 +1,7 @@
 // The invitation contains an ephemeral public key and a random channel secret.
 // Its fragment is consumed immediately. No identity or account credential in the QR.
-import {freshId,accessProof,wrapForPhone,openOnPhone} from './account-crypto.js?v=46';
-import {endpoint} from './account-config.js?v=46';
+import {freshId,accessProof,wrapForPhone,openOnPhone} from './account-crypto.js?v=47';
+import {endpoint} from './account-config.js?v=47';
 const text=s=>new TextEncoder().encode(s);
 const random=n=>crypto.getRandomValues(new Uint8Array(n));
 const curve={name:'ECDH',namedCurve:'P-256'};
@@ -17,7 +17,8 @@ const decode=s=>{
 const digest=s=>crypto.subtle.digest('SHA-256',text(s));
 const hash=async s=>Array.from(new Uint8Array(await digest(s)),b=>b.toString(16).padStart(2,'0')).join('');
 const pairURL=()=>new URL('./pair.html',location.href).href;
-const secretFor=async({room,nonce,host})=>encode(await digest(domain+'scan/'+room+'/'+nonce+'/'+host));
+const scope=invite=>invite.reverse?'infodiff/pair/v2/screen/'+(invite.trust?'30d/':'tab/'):domain;
+const secretFor=async invite=>encode(await digest(scope(invite)+'scan/'+invite.room+'/'+invite.nonce+'/'+invite.host));
 async function ephemeral(){
   if(!globalThis.crypto?.subtle)throw Error('此浏览器不能安全配对。请更新浏览器，或使用账号和口令登录。');
   const {privateKey,publicKey}=await crypto.subtle.generateKey(curve,false,['deriveBits']);
@@ -25,16 +26,18 @@ async function ephemeral(){
 }
 export function readInvitation(value,expected=pairURL()){
   if(typeof value!=='string'||!value.startsWith(expected+'#')||value.length>512)throw fail();
-  const parts=value.slice(expected.length).match(/^#1\.([0-9a-f]{32})\.([\w-]{43})\.(B[\w-]{86})$/);
+  const parts=value.slice(expected.length).match(/^#(1|2[01])\.([0-9a-f]{32})\.([\w-]{43})\.(B[\w-]{86})$/);
   if(!parts)throw fail();
-  const [,room,nonce,host]=parts;
+  const [,kind,room,nonce,host]=parts;
   if(decode(nonce).length!==32||decode(host).length!==65)throw fail();
-  return {room,nonce,host};
+  return kind==='1'?{room,nonce,host}:{room,nonce,host,reverse:true,trust:kind==='21'};
 }
-export async function createInvitation(base=pairURL()){
+export async function createInvitation(base=pairURL(),screenTrust){
   const keys=await ephemeral(),invite={room:freshId(),nonce:encode(random(32)),host:keys.point};
   const {room,nonce,host}=invite;
-  return {room,scan:await hash(await secretFor(invite)),url:base+'#1.'+room+'.'+nonce+'.'+host,
+  if(typeof screenTrust==='boolean')Object.assign(invite,{reverse:true,trust:screenTrust});
+  const kind=invite.reverse?'2'+Number(invite.trust):'1';
+  return {room,scan:await hash(await secretFor(invite)),url:base+'#'+kind+'.'+room+'.'+nonce+'.'+host,
     async match({phone,receipt,trust}){
       const peer=await channel(invite,phone,trust,keys.privateKey,phone);
       if(await hash(peer.receipt)!==receipt)throw fail();
@@ -46,19 +49,21 @@ export async function joinInvitation(invite,trust=false){
   const peer=await channel(invite,keys.point,trust,keys.privateKey,invite.host);
   return {peer,scan:await secretFor(invite),claim:{room:invite.room,phone:keys.point,trust,receipt:await hash(peer.receipt)}};
 }
-async function channel({room,nonce,host},phone,trust,privateKey,point){
+async function channel(invite,phone,trust,privateKey,point){
+  const {room,nonce,host,reverse=false}=invite;
+  if(reverse&&trust!==invite.trust)throw fail();
   if(typeof trust!=='boolean'||typeof phone!=='string'||!/^B[\w-]{86}$/.test(phone)||host===phone)throw fail();
   const salt=decode(nonce);
   const other=await crypto.subtle.importKey('raw',decode(point),curve,false,[]);
   const shared=new Uint8Array(await crypto.subtle.deriveBits({name:'ECDH',public:other},privateKey,256));
   const master=await crypto.subtle.importKey('raw',shared,'HKDF',false,['deriveKey','deriveBits']);
   shared.fill(0);
-  const label=domain+[room,host,phone,trust?'30d':'tab'].join('/');
+  const label=scope(invite)+[room,host,phone,trust?'30d':'tab'].join('/');
   const params=use=>({name:'HKDF',hash:'SHA-256',salt,info:text(label+'/'+use)});
   const derive=(use,n=256)=>crypto.subtle.deriveBits(params(use),master,n);
   const transport=await crypto.subtle.deriveKey(params('wrap'),master,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
   const digits=new DataView(await derive('compare',32)).getUint32(0)%1000000;
-  return {room,trust,transport,context:text(label),hash,code:String(digits).padStart(6,'0'),
+  return {room,trust,reverse,transport,context:text(label),hash,code:String(digits).padStart(6,'0'),
     receipt:encode(await derive('receipt')),
     authKey:()=>crypto.subtle.deriveKey(params('device'),master,{name:'HMAC',hash:'SHA-256',length:256},false,['sign']),
     authBytes:async()=>new Uint8Array(await derive('device'))};
@@ -71,6 +76,8 @@ export function pairError(status){
     403:'请从每日信息差正式站扫码。',
     409:'可用的扫码设备名额已满，请先移除不再使用的设备。',
     410:'此码已失效、被使用或已取消。请在原设备重新生成二维码。',
+    423:'账号已有待确认的扫码，请先关闭之前的二维码，或等三分钟后重试。',
+    428:'请在本机用账号口令核验一次。',
     429:'操作较频繁，请稍后重新扫码。'
   })[status]||'暂时连不上同步服务，请检查网络。'),{status});
 }
@@ -109,6 +116,7 @@ export async function ownerPair(lock,device,check,call=pairingAPI()){
     list:async opt=>(await owner('pair-list',{},opt)).devices,
     cancel:room=>call('pair-cancel',{id,room},proof,{keepalive:true}),
     revoke:room=>owner('pair-revoke',{room}),
+    reset:()=>owner('pair-reset'),
     async approve(peer,opt){
       if(!await check())throw Error('原设备已退出。');
       const {envelope,grant}=await wrapForPhone(lock.ticket,device.key,peer);
@@ -117,6 +125,7 @@ export async function ownerPair(lock,device,check,call=pairingAPI()){
   };
 }
 export async function phonePair(invite,trust,call=pairingAPI()){
+  if(invite.reverse)throw fail();
   const {peer,claim,scan}=await joinInvitation(invite,trust);
   const room=peer.room;
   return {

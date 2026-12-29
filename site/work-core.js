@@ -1,7 +1,8 @@
-import {readCatalog} from './pay-catalog.js?v=46';
-import {wages as original,benefits,national} from './work-data.js?v=46';
-import {describe,profiles} from './work-paths.js?v=46';
-import {matches} from './ui.js?v=46';
+import {careerEntry} from './career-guide.js?v=47';
+import {readCatalog} from './pay-catalog.js?v=47';
+import {wages as original,benefits,national} from './work-data.js?v=47';
+import {describe,profiles} from './work-paths.js?v=47';
+import {matches} from './ui.js?v=47';
 
 export const pdf='https://imgbdb3.bendibao.com/szbdb/202611/06/20261106104431_76998.pdf';
 export const nationalURL='https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html';
@@ -50,7 +51,7 @@ export function useReports(raw){
   return true;
 }
 export const groups=['全部类别','单位负责人','专业技术','办事人员','社会与生活服务','农业生产','生产制造'];
-export const facets={salary:'薪酬分布',hours:'工时性价比',history:'薪酬历史',regions:'地区与来源',atlas:'省份行业榜',paths:'稳定与晋升',benefits:'福利投入',national:'全国行业',service:'公共岗位'};
+export const facets={salary:'薪酬分布',majors:'专业与门槛',hours:'工时性价比',history:'薪酬历史',regions:'地区与来源',atlas:'省份行业榜',paths:'稳定与晋升',benefits:'福利投入',national:'全国行业',service:'公共岗位'};
 export const measures={p50:'薪资中位',p90:'高位 P90',p10:'低位 P10',p75:'上四分位',p25:'下四分位'};
 export const careerMeasures={steady:'稳定线索多',growth:'成长通道多',gates:'冲高门槛少',p90:'高位 P90',p50:'薪资中位'};
 export const costs={2:'福利费用',4:'保险费用',6:'住房费用',3:'教育经费',5:'劳动保护'};
@@ -87,9 +88,15 @@ export function ranked(list,value,asc=false,tie=()=>0) {
   });
 }
 const indexes={p10:2,p25:3,p50:4,p75:5,p90:6};
-export function roleSearch(row,q) {
+export function roleSearch(row,q,source='gd') {
+  if(!q)return true;
+  const guide=careerEntry(row[1]);
+  // Keep partial job-title searches specific. A full major or familiar
+  // alias also works here. The directory supports loose subject matching.
+  const terms=guide.majors.split('、').includes(q.trim())?guide.majors:guide.aliases;
+  if(source!=='gd')return matches(q,row[1],terms);
   const info=describe(row[0]);
-  return matches(q,row[1],info?Object.values(info).slice(3):[],row[0]===2154?'AI 算法 人工智能':'',
+  return matches(q,row[1],terms,info?Object.values(info).slice(3):[],row[0]===2154?'AI 算法 人工智能':'',
     row[0]===2054?'程序员 开发 前端 后端':'',row[0]===2157?'芯片 IC':'');
 }
 export function salaryRows(w,q='') {
@@ -104,7 +111,7 @@ export function salaryRows(w,q='') {
   const value=row=>Object.hasOwn(indexes,w.sort)?row[indexes[w.sort]]:describe(row[0])[w.sort].length;
   const rankedRows=ranked(list,value,w.sort==='gates',row=>row[4]);
   return rankedRows.filter(({row})=>(!w.focus||q||w.focus===row[0])&&
-    (w.source==='gd'?roleSearch(row,q):matches(q,row[1])));
+    roleSearch(row,q,w.source));
 }
 export function benefitRows(w,q='') {
   return ranked(benefits,row=>row[+w.cost]).filter(({row})=>matches(q,row[0]));

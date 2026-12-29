@@ -1,6 +1,6 @@
-import {esc,external,icon,matches} from './ui.js?v=46';
-import {format} from './trend-data.js?v=46';
-import {atName,credit,eventLedger,evidence,leadersOverTime,ranked,sources,standings} from './history-archive.js?v=46';
+import {esc,external,icon,matches} from './ui.js?v=47';
+import {format} from './trend-data.js?v=47';
+import {atName,credit,eventLedger,evidence,leadersOverTime,ranked,sources,standings} from './history-archive.js?v=47';
 
 const money=n=>format('price','input',n);
 const marker=i=>`<span class="tr-token tr-${i}">${i?'B':'A'}</span>`;

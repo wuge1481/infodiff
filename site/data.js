@@ -1,3 +1,4 @@
+import {rescueFile} from './rescue-store.js?v=47';
 // 同一路径的并发请求共享一个 Promise。手动刷新开始后，旧响应不再写入新一轮缓存。
 const checks = {
   'pay-reports': d=>d.version===1&&Array.isArray(d.sources)&&Array.isArray(d.tables),
@@ -65,7 +66,8 @@ async function previousFile(url){
   if(!url)return null;
   try{
     const response=await globalThis.caches.match(url,{cacheName:offlineKey});
-    return usable(response,url)?response:null;
+    if(usable(response,url))return response;
+    return await rescueFile(url)||null;
   }catch{return null}
 }
 
@@ -102,15 +104,26 @@ async function readJson(path) {
     if(!res)throw error;
     local=true;
   }
+  if(!local&&url&&(!res.ok||res.redirected||res.headers?.get?.('content-type')?.includes('html'))){
+    const saved=await rescueFile(url);
+    if(saved){res=saved;local=true}
+  }
   if (!res.ok) throw new Error(String(res.status));
   const cached=local||res.headers.get('X-Infodiff-Offline');
   if(cached) {
     readOffline=true;
     if(strict||freshOnly)throw Error('暂时只能读取上次数据');
   }
-  const data=await res.json();
+  let data;
+  try{data=await res.json()}
+  catch(error){
+    if(cached||strict||freshOnly||!url)throw error;
+    const saved=await rescueFile(url);
+    if(!saved)throw error;
+    data=await saved.json();local=true;readOffline=true;
+  }
   if(data&&typeof data==='object'){
-    if(cached)copies.add(data);
+    if(cached||local)copies.add(data);
     else if(initial&&usable(res,url))void keepFirstView(initial,url,data);
   }
   return data;

@@ -1,16 +1,17 @@
-import {payState,payLink,payView} from './pay-history.js?v=46';
-import {hourView,hourAction} from './work-hours.js?v=46';
-export {offerInput} from './work-hours.js?v=46';
-import {historyView,historyAction,payHeader} from './work-history.js?v=46';
-import {esc,external,icon,matches} from './ui.js?v=46';
-import {atlasView,atlasAction} from './pay-atlas.js?v=46';
-import {regionView,sourceGuide} from './pay-regions.js?v=46';
-import {referenceAction} from './pay-reference.js?v=46';
-import {nationalRows as national} from './work-core.js?v=46';
-import {axes,describe,labels} from './work-paths.js?v=46';
-import {evidence,skills,types,routes,unitText,rate,incomeOrder} from './income-data.js?v=46';
+import {careerEntry,careerDetail,careerDirectory,careerMethod,gates,matchCareers} from './career-guide.js?v=47';
+import {payState,payLink,payView} from './pay-history.js?v=47';
+import {hourView,hourAction} from './work-hours.js?v=47';
+export {offerInput} from './work-hours.js?v=47';
+import {historyView,historyAction,payHeader} from './work-history.js?v=47';
+import {esc,external,icon,matches} from './ui.js?v=47';
+import {atlasView,atlasAction} from './pay-atlas.js?v=47';
+import {regionView,sourceGuide} from './pay-regions.js?v=47';
+import {referenceAction} from './pay-reference.js?v=47';
+import {nationalRows as national} from './work-core.js?v=47';
+import {axes,describe,labels} from './work-paths.js?v=47';
+import {evidence,skills,types,routes,unitText,rate,incomeOrder} from './income-data.js?v=47';
 import {surveys,pdf,nationalURL,groups,facets,measures,careerMeasures,costs,sectors,units,
-  totalCount,pathCount,amount,cap,columnLabels,highLow,catalog,reportError,latestYear,wages,boardState,ranked,salaryRows,benefitRows,industryRows,industryValue} from './work-core.js?v=46';
+  totalCount,pathCount,amount,cap,columnLabels,highLow,catalog,reportError,latestYear,wages,boardState,ranked,salaryRows,benefitRows,industryRows,industryValue} from './work-core.js?v=47';
 
 
 const ncss='https://www.ncss.cn/';
@@ -27,7 +28,7 @@ const act=(action,key,label,extra='')=>`<button type="button" data-w-act="${acti
 const badge=text=>`<span class="w-tag">${esc(text)}</span>`;
 const link=(href,label)=>external(href,esc(label)+' '+icon('arrow',14));
 function tabs(links,active,view) {
-  const compact={atlas:"省榜",regions:"地区",salary:"薪酬",hours:"工时",history:"历史",paths:"晋升",benefits:"福利",national:"全国",service:"公岗"};
+  const compact={majors:"专业",atlas:"省榜",regions:"地区",salary:"薪酬",hours:"工时",history:"历史",paths:"晋升",benefits:"福利",national:"全国",service:"公岗"};
   return `<nav class="w-tabs" aria-label="${view==='income'?'报酬单位':'职业榜分类'}">${Object.entries(links).map(([k,label])=>
     `<a href="#${view}/${k}" aria-label="${label}" ${active===k?'aria-current="page"':''}>${compact[k]?`<span>${label}</span><span class="w-short">${compact[k]}</span>`:label}</a>`).join('')}</nav>`;
 }
@@ -42,7 +43,7 @@ function hero(income,atlas) {
     </g></svg>
     <div class="w-lead"><div class="w-eyebrow"><i></i>公开版 <span> / </span> ${income?'2026 公开案例':atlas?'国家统计局 · '+atlas.years[0]+'–'+atlas.last:'企业工资调查 · 各表按年度查看'}</div>
       <h1>${income?'赚钱榜':atlas?'省份行业榜':'职业榜'}</h1>
-      <p>${income?'看公开报价、出勤条件和第一份能交出去的作品。':atlas?'对照城镇单位年平均工资，比较同一行业在不同地区的变化。':'看薪酬分布，也看技能、晋升路径和岗位责任。'}</p>
+      <p>${income?'看公开报价、出勤条件和第一份能交出去的作品。':atlas?'对照城镇单位年平均工资，比较同一行业在不同地区的变化。':'从专业找方向，查准入条件，再看薪酬、工时和晋升。'}</p>
     </div>
     <div class="w-facts">${stats.map(([value,label])=>`<div><strong>${value}</strong><span>${label}</span></div>`).join('')}</div>
   </header>`;
@@ -77,10 +78,11 @@ function roleDetail(r,w,info) {
   return `<div class="w-detail" id="wd-${r[0]}">
     <div class="w-note">${esc(surveys[w.source][0])} · ${latestYear(w.source)} 年 · ${units[w.unit]} · 仅限本调查样本</div>
     ${moneyBox(r,w)}
-    ${info?profileBody(info):`<p class="w-note">该记录仅收录薪酬。${same?`<a href="#careers/gd/${same[0]}">另看同名职业的技能解读</a>，两份样本分开统计。`:'可查职业资格目录，结合用人单位的准入、班次和晋升要求判断。'}</p>`}
+    ${careerDetail(r[1])}
+    ${info?profileBody(info):`<p class="w-note">${same?`<a href="#careers/gd/${same[0]}">另看同名职业的技能解读</a>，两份样本分开统计。`:'具体学历、班次和晋升要求请对照招聘公告。'}</p>`}
     <div class="w-sources">${otherTable||latestYear(w.source)!==2025?link(surveys[w.source][2],surveys[w.source][1]):page(r[7])}
       <a href="${esc(payLink({key:w.source,a:r[0],unit:w.unit}))}">查看历年薪酬 ${icon('arrow',14)}</a>
-      ${link(qualification,'中国政府网 · 职业资格指南')}<a href="#careers/hours/jobs/${key}/${r[0]}">按工时试算 →</a><a href="#careers/${key}/${r[0]}">单项链接 ${icon('link',14)}</a></div>
+      ${link(qualification,'中国政府网 · 职业资格指南')}<a href="#careers/hours/jobs/${w.source}/${r[0]}">按工时试算 →</a><a href="#careers/${key}/${r[0]}">单项链接 ${icon('link',14)}</a></div>
   </div>`;
 }
 function range(r,max) {
@@ -104,7 +106,7 @@ function salaryRow({row:r,rank},w,max) {
   const note=paths?info.skills:w.source==='gd'?[groups[Math.floor(id/1000)],r[8]?.includes('S')&&'数字',r[8]?.includes('L')&&'绿色',info&&'有解读'].filter(Boolean).join(' · '):surveys[w.source][0];
   return `<article class="w-row ${open?'is-open':''}">
     ${act('open',id,`<span class="w-rank ${rank<4?'top':''}">${count(rank)}</span>
-      <span class="w-job"><b>${esc(name)}</b><small>${esc(note)}</small></span>${nums}<span class="w-chevron" aria-hidden="true">${open?'−':'+'}</span>`,
+      <span class="w-job"><b>${esc(name)}</b><small>${esc(note)} · ${careerEntry(name).kind}</small></span>${nums}<span class="w-chevron" aria-hidden="true">${open?'−':'+'}</span>`,
       `class="w-grid" aria-expanded="${open}" ${open?`aria-controls="wd-${id}"`:''}`)}
     ${act('pick',id,checked?'已选':'对比',`class="w-pick" aria-label="对比 ${esc(name)}" aria-pressed="${checked}"`)}
     ${open?roleDetail(r,w,info):''}</article>`;
@@ -119,6 +121,7 @@ function comparison(w) {
       `<div class="w-scroll" tabindex="0" role="region" aria-label="横向对比"><table><thead><tr><th>${units[w.unit]}</th>
       ${rows.map(r=>`<th scope="col">${esc(r[1])}${act('pick',r[0],'×',`aria-label="移除 ${esc(r[1])}"`)}</th>`).join('')}</tr></thead>
       <tbody>${columnLabels(w.source).map((p,i)=>line(p,r=>amount(r[i+2],w.unit))).join('')}
+      ${line('专业方向',r=>careerEntry(r[1]).majors)}${line('准入类型',r=>careerEntry(r[1]).kind)}${line('入行条件',r=>careerEntry(r[1]).gate)}
       ${w.source==='gd'?Object.entries({skills:'技能',route:'晋升',hurdle:'门槛',role:'职责'}).map(([k,v])=>line(v,r=>describe(r[0])?.[k]||'暂无解读')).join(''):''}
       </tbody></table></div>`}
   </section>`;
@@ -141,6 +144,43 @@ function reference() {
     <p>管理岗位中位数从员工岗 7.80 万、基层 9.60 万、中层 14.52 万到高层 21.60 万。专业技术岗位初级职称 9.32 万、中级 13.70 万、高级 19.16 万。</p>
     <p>这是不同群体的同年对照。个人晋升的年限和涨薪幅度需要另向单位核实。 ${page(8,'职级及工龄')}</p></details>`;
 }
+function majorPage(w,q) {
+  const data=careerDirectory(wages,surveys,catalog);
+  const {major='',gate=''}=w;
+  const list=matchCareers(data,w,q),pages=Math.ceil(list.length/cap);
+  const start=Math.max(0,Math.min(w.limit,pages*cap)-cap);
+  const filters=opt('major',{'':'全部专业',...Object.fromEntries(data.terms.map(v=>[v,v]))},major,'专业方向')+
+    opt('gate',{'':'全部类型',...gates},gate,'入行门槛');
+  const examples=['计算机科学与技术','会计学','工商管理','法学','市场营销','临床医学','飞行技术'];
+  const pilot=major&&!gate&&!q&&major!=='飞行技术'&&wages.gd.find(r=>careerEntry(r[1]).key==='pilot');
+  const sample=examples.filter(v=>data.terms.includes(v)).map(term=>
+    act('major',term,esc(term),'aria-pressed="'+(major===term)+'"')).join('');
+  const items=list.slice(start,start+cap).map(({name,info,tables})=>{
+    const links=tables.map(({source,id,label})=>'<a href="#careers/'+esc(source)+'/'+id+'">'+
+      esc(label)+' · '+latestYear(source)+' 年 '+icon('arrow',13)+'</a>');
+    const single=tables.length===1;
+    return '<details class="cg-row"><summary><span class="cg-type cg-'+info.type+'">'+info.kind+'</span>'+
+      '<span><strong>'+esc(name)+'</strong><small>'+esc(info.majors)+'</small></span>'+
+      '<span class="cg-total">'+tables.length+' 份调查</span><i aria-hidden="true"></i></summary>'+
+      careerDetail(name,{method:false})+'<div class="cg-pay"><b>'+(single?'查看薪酬与工时':'选择调查表查看薪酬与工时')+
+      '</b><div class="w-sources">'+links.join('')+'</div></div></details>';
+  }).join('');
+  return '<section class="w-panel cg-directory"><div class="cg-intro"><div><h2>从专业出发，看看能做什么</h2>'+
+    '<p>共 '+data.rows.length+' 个当期职业名称。专业供探索，报考以招聘条件为准。同名岗位分地区查看薪酬。</p></div>'+
+    '<span>'+data.terms.length+' 个专业与方向</span></div>'+
+    '<div class="cg-examples">'+sample+'</div><div class="w-filters">'+filters+
+    act('find','',icon('search',16)+'搜索职业或专业','class="w-find"')+
+    '<span role="status">'+list.length+' 个职业名称</span></div>'+
+    (q||major||gate?'<div class="w-filtered">'+esc([major,gates[gate],q].filter(Boolean).join(' · '))+
+      act('reset','','重置筛选 ×')+'</div>':'')+
+    (pilot?'<p class="cg-alternative">还可单独核对跨专业机会。<a href="#careers/gd/'+pilot[0]+'">看民航招飞的往期例子 →</a></p>':'')+
+    careerMethod()+'<div class="cg-list">'+(items||empty())+'</div>'+
+    (pages>1?'<div class="w-pages">'+act('prev','','上一页',start===0?'disabled':'')+opt('limit',
+      Object.fromEntries(Array.from({length:pages},(_,i)=>[(i+1)*cap,(i+1)+' / '+pages])),start+cap,'页')+
+      act('next','','下一页',start+cap>=list.length?'disabled':'')+'</div>':'')+
+    '<p class="w-foot">选任类和需细分的岗位排在后面，组内按原表顺序展示。公共岗位另见 <a href="#careers/service">公务员、事业单位与国企 →</a></p></section>';
+}
+
 function salaryPage(w,q) {
   const paths=w.tab==='paths', survey=surveys[w.source];
   const otherEdges=highLow(w.source);
@@ -158,7 +198,7 @@ function salaryPage(w,q) {
   return `${paths?'':sourceGuide(w.source)}<div class="w-panel ${paths?'w-paths':''}">${tools(w,q,list.length,'项',filters)}
     <div class="w-info"><div><b>${paths?'广东 · 岗位解读':esc(survey[0])}</b> · ${latestYear(w.source)} 年 · ${units[w.unit]}<p>${paths?
       '按特征项数比较，展开看判断依据。无法据此预测裁员或晋升概率。':
-      otherEdges?'低位、高位按原表列示，未明确具体百分位。':'低位 P10 · 高位 P90。点开看五档薪酬，可选 3 项对比。'}</p></div>
+      otherEdges?'低位、高位按原表列示，未明确具体百分位。':'低位 P10 · 高位 P90。点开看专业、准入与五档薪酬，可选 3 项对比。'}</p></div>
       ${link(survey[2],'查看原表')}</div>
     ${comparison(w)}
     <div class="w-joblist"><div class="w-grid w-caption"><span>#</span><span>职业</span>${bar}<span></span></div>
@@ -199,11 +239,11 @@ function publicJobs(q) {
     ['事业单位','从公开招聘目录区分管理、专业技术和工勤技能岗位。按岗位查专业、资格证及实践要求。','专业技术岗要区分取得职称和实际聘任。关注岗位空缺、评聘规则和经费来源。','参与公共服务、技术评审或项目管理。向单位确认岗位性质、聘期、续聘标准和绩效构成。','公开招聘公告样本','https://jshrss.jiangsu.gov.cn/art/2026/3/18/art_93343_11743861.html'],
     ['国有企业','区分企业所属行业和岗位，查看单位官网招聘条件。可从研发、运行、设备和财务等职能入手。','问清专业和管理两条路径是否开放、内部竞聘条件、薪级结构与异地调动安排。','岗位权限来自单位授权。核对签约主体、直签或派遣、班次、固定薪资、企业年金和补贴的适用条件。','中国就业网 · 入职攻略',protection]
   ];
-  const filtered=entries.filter(item=>matches(q,...item.slice(0,4)));
+  const filtered=entries.filter(item=>matches(q,...item.slice(0,4),careerEntry(item[0]).search));
   return `<div class="w-panel"><div class="w-info"><div><h2>公共服务和国企怎么选？</h2>
     <p>企业工资调查不能推算公务员或事业单位的收入，也无法单独识别全部国企。这里按用途并列，工资、稳定度留待具体岗位核验。</p></div></div>
     ${tools({},q,filtered.length,'类','')}<div class="w-public">${filtered.map(([name,entry,path,scope,title,url])=>
-      `<article><h3>${name}</h3><dl>${detailLine('怎么进',entry)}${detailLine('怎么升',path)}${detailLine('权责与保障',scope)}</dl>${link(url,title)}</article>`).join('')||empty()}</div></div>`;
+      `<article><h3>${name}</h3>${careerDetail(name,{compact:true,method:false})}<dl>${detailLine('怎么进',entry)}${detailLine('怎么升',path)}${detailLine('权责与保障',scope)}</dl>${link(url,title)}</article>`).join('')||empty()}</div></div>`;
 }
 function earnRow({row,rank},w) {
   const r=row,open=w.opened.has(r.id);
@@ -263,7 +303,7 @@ function workPage(state) {
   if(w.tab==='history')w.pay??=payState(location.hash);
   const past=w.tab==='history'?payView(w.pay,q):null;
   const content=income?earning(w,q):tabs(facets,w.tab,'careers')+
-    (w.tab==='hours'?hourView(w,q,location.hash):w.tab==='atlas'?atlasView(w,q):w.tab==='regions'?regionView(w,q):past?historyView(w,q,past):w.tab==='service'?publicJobs(q):['benefits','national'].includes(w.tab)?industries(w,q):salaryPage(w,q));
+    (w.tab==='majors'?majorPage(w,q):w.tab==='hours'?hourView(w,q,location.hash):w.tab==='atlas'?atlasView(w,q):w.tab==='regions'?regionView(w,q):past?historyView(w,q,past):w.tab==='service'?publicJobs(q):['benefits','national'].includes(w.tab)?industries(w,q):salaryPage(w,q));
   return `<section class="work ${income?'income':''}">
     ${past?payHeader(past):hero(income,w.tab==='atlas'&&catalog?.yearbook)}${!income&&reportError?'<p class="warn">地区档案暂时不可用，已保留可用的调查表。</p>':''}${content}${safeguards(income)}
     <footer class="w-end"><span>公开版仅按所选公开条件排序。${!income&&catalog?'各地调查时间以逐年原表为准。':'资料核对至 2026.12。'}</span>
@@ -302,7 +342,7 @@ function workAction(el,{state,render,notify,main,search}) {
   if(action==='compare')return jump('.w-compare');
   let pageChange=false;
   if(field) {
-    if(!['group','sort','min','limit','order','sector','unit','type','cost','source','scope'].includes(field))return;
+    if(!['major','gate','group','sort','min','limit','order','sector','unit','type','cost','source','scope'].includes(field))return;
     w[field]=['min','limit'].includes(field)?Number(el.value):el.value;
     if(field==='source'){
       w.group='0';w.picked=[];w.opened.clear();
@@ -310,6 +350,10 @@ function workAction(el,{state,render,notify,main,search}) {
     }
     if(field!=='unit'&&field!=='limit')workSearch(state);
     if(field==='limit')pageChange=true;
+  } else if(action==='major'&&w.tab==='majors') {
+    state.query=search.value='';
+    w.major=w.major===key?'':key;
+    workSearch(state);
   } else if(action==='open') {
     if(w.opened.has(id))w.opened.delete(id);
     else w.opened.add(id);
@@ -338,6 +382,6 @@ function workAction(el,{state,render,notify,main,search}) {
   }
 }
 
-export {installReports} from './pay-history.js?v=46';
+export {installReports} from './pay-history.js?v=47';
 export const reportFailure=()=>reportError;
 export {workPage,workAction,workSearch};

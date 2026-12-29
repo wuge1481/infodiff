@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" inert>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,10 +7,11 @@
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#123e37">
+  <script src="./standalone.js?v=47"></script>
   <title>账号与同步 · 每日信息差</title>
-  <link rel="icon" href="./icons/icon-192.png?v=46">
-  <link rel="stylesheet" href="./account.css?v=46">
-  <link rel="stylesheet" href="./pair.css?v=46">
+  <link rel="icon" href="./icons/icon-192.png?v=47">
+  <link rel="stylesheet" href="./account.css?v=47">
+  <link rel="stylesheet" href="./pair.css?v=47">
 </head>
 <body>
   <header class="top"><a class="mark" href="./"><span aria-hidden="true"></span>每日信息差</a>
@@ -25,9 +26,43 @@
     </section>
     <div id="feedback" role="status" tabindex="-1" hidden></div>
     <div id="surface" aria-live="polite"><section class="box"><p>正在读取本机账号状态…</p></section></div>
+    <section class="box rescue" id="offline" aria-labelledby="rescue-title">
+      <div class="rescue-head"><div><small>本机保障</small><h2 id="rescue-title" tabindex="-1">离线与应急</h2></div>
+        <span id="pack-state">检查中</span></div>
+      <p>提前在常用浏览器保存公开数据。断网或主站暂不可用时，仍能从原网址阅读最近保存的内容。</p>
+      <div class="rescue-grid">
+        <div class="rescue-copy">
+          <h3>公开离线包</h3>
+          <p id="pack-when">包括新闻、历史回看、AI 榜、职业薪酬、通识课与新番。外站图片和原文需要联网。</p>
+          <progress hidden id="pack-progress" max="1" value="0" aria-label="离线包进度"></progress>
+          <p id="pack-result" role="status" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" id="pack-save" disabled class="primary">保存离线包</button>
+            <button type="button" id="pack-test" hidden>离线自检</button>
+            <button type="button" id="pack-cancel" hidden>取消</button>
+            <button type="button" id="pack-remove" hidden>移除</button>
+          </div>
+        </div>
+        <div class="rescue-personal">
+          <h3>个人记录另外备份</h3>
+          <p>登录后点「导出加密账号」，把文件存到浏览器以外。恢复需要独立口令。游客进度、未备份的私人计划和密钥不在公开包内。</p>
+          <div class="actions"><button type="button" id="rescue-account">查看账号操作</button></div>
+        </div>
+      </div>
+      <details><summary>服务中断时怎么用</summary>
+        <ol class="info">
+          <li><b>账号服务暂停</b>已登录时照常使用，本机加密保存，恢复联网后自动重试。若要停止重试可暂停同步。已退出时可用口令「仅解锁本机副本」。</li>
+          <li><b>换到另一台设备</b>用「从文件恢复」打开加密账号。两边各有新内容时，先各自导出，再在「备份与隐私」里合并。同一个文件不能代替口令。</li>
+          <li><b>主站或数据源中断</b>用原浏览器打开原网址。离线数据只到保存时，原文、外部订阅、在线问答、扫码和跨设备云同步需要对应服务。</li>
+          <li><b>主站长期停用</b>浏览器可能回收缓存。请另存独立版和账号备份。可在项目目录运行 <code>node account-local.mjs</code>，打开本机账号页从文件恢复。</li>
+        </ol>
+        <p class="sub">在公用设备上请勿保留登录。清理浏览器、隐私模式和换浏览器都可能导致这里的本机副本不可用。</p>
+      </details>
+    </section>
     <noscript>此功能需要浏览器启用 JavaScript 与本机加密存储。</noscript>
     <footer><span>每日信息差 · 账号中心</span><a href="./#learn">通识课</a><a href="./#library">稍后读</a><a href="./plan.html">私人计划</a></footer>
   </main>
-  <script type="module" src="./account-view.js?v=46"></script>
+  <script type="module" src="./account-view.js?v=47"></script>
+  <script type="module" src="./rescue-panel.js?v=47"></script>
 </body>
 </html>

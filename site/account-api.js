@@ -1,10 +1,11 @@
-import {accessProof,cloudLimit,sealProfile,unsealProfile} from './account-crypto.js?v=46';
-import {cleanProfile,mergeProfiles,sameProfile} from './account-data.js?v=46';
-import {endpoint} from './account-config.js?v=46';
+import {accessProof,cloudLimit,sealProfile,unsealProfile} from './account-crypto.js?v=47';
+import {cleanProfile,mergeProfiles,sameProfile} from './account-data.js?v=47';
+import {endpoint} from './account-config.js?v=47';
 
 function issue(code){
   return Object.assign(Error(({
     400:'同步请求格式不正确。请更新网站后再试。',401:'账号或口令不正确，或该账号已更改。请核对后重新登录。',
+    402:'账号服务要求付费，已保留本机记录。可导出加密账号，本站不会自动付费。',
     403:'此网站未获同步服务授权。',409:'另一台设备刚刚更新，请重试同步。',
     413:'账号超出云端单份容量，请导出备份并整理。',429:'请求较频繁，请稍后同步。',
     507:'云端存储已满，改动仍在本机。'
@@ -40,6 +41,8 @@ export async function api(lock,action,revision,values,replace,origin=endpoint,se
       referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(15000),
       headers:{Authorization:'Bearer '+proof,'Content-Type':'application/json'},body:JSON.stringify(body)});
   }catch{throw issue(503)}
+  // A hosting provider's sign-in page must not look like revocation.
+  if(response.status===401&&!response.headers.get('Content-Type')?.includes('application/json'))throw issue(503);
   if(!response.ok)throw issue(response.status);
   if(!response.headers.get('Content-Type')?.includes('application/json'))throw issue(503);
   let data;

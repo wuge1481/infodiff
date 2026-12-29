@@ -1,11 +1,11 @@
-import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=46';
-import {keyOf,entries,cluster,aligned,diff,outside,locate,mapEntries} from './signals.js?v=46';
-import {offlineCopy} from './data.js?v=46';
-import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=46';
-import {validCatalog} from './track-record.js?v=46';
-import {currentIndex} from './consensus.js?v=46';
-import {natureSources} from './nature.js?v=46';
-import {community} from './community.js?v=46';
+import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=47';
+import {keyOf,entries,cluster,aligned,diff,outside,locate,mapEntries} from './signals.js?v=47';
+import {offlineCopy} from './data.js?v=47';
+import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=47';
+import {validCatalog} from './track-record.js?v=47';
+import {currentIndex} from './consensus.js?v=47';
+import {natureSources} from './nature.js?v=47';
+import {community} from './community.js?v=47';
 
 export const research={pulse:'报道对照',changes:'上次以来',outside:'视野之外',timeline:'追踪',globe:'世界地图',annals:'历史今天'};
 export const personal={desk:'工作台',library:'稍后读',follow:'关注',subscriptions:'订阅',status:'运行状态',community:'共建'};
@@ -327,6 +327,7 @@ function eventCard(g,open=false){
       }
     }
     return mast('我的  /  运行','站点运行状态','快照时间 '+(stamp(d.meta?.updatedAt)||'未知')+' · 北京时间。新闻和热搜参考近 13 轮数量。论文库和 AI 榜显示各入口本期状态。',stat(records.length,'检查项'))+
+      '<div class="fx-tabs"><a class="fx-link" href="./account.html#offline">离线包与应急恢复 ↗</a></div>'+
       (age>12?none('数据超过 12 小时未更新，请检查网络或自动任务。'):'')+
       alertGroups.join('')+
       `<div class="fx-pair"><section class="panel fx-box"><h2>数据新鲜度</h2>
@@ -366,7 +367,7 @@ function eventCard(g,open=false){
     };
     const home=prefs.get('home')==='desk';
     return mast('我的  /  私人首页','工作台','按你喜欢的顺序阅读。拖动卡片或使用前移、后移，布局会自动保存。')+
-      `<div class="fx-tabs"><a class="fx-link" href="./account.html#desk">账号与同步 ↗</a>${act('edit',editing?'完成布局':'调整布局')}${act('home',home?'恢复简报为首页':'设为我的首页')}
+      `<div class="fx-tabs"><a class="fx-link" href="./account.html#desk">账号与同步 ↗</a><a class="fx-link" href="./account.html#offline">离线与应急 ↗</a>${act('edit',editing?'完成布局':'调整布局')}${act('home',home?'恢复简报为首页':'设为我的首页')}
       ${act('layoutFile','导出布局')}<label class="fx-link">导入分享方案<input type="file" data-import="plan" accept=".json" hidden></label></div>
       ${editing?'<div class="fx-tabs">'+Object.keys(units).filter(k=>!layout.includes(k)).map(k=>act('add','＋ '+units[k],k)).join('')+act('defaults','恢复布局')+'</div>':''}
       <div class="fx-grid">${layout.map(widget).join('')}</div>`+privacy();
@@ -443,7 +444,7 @@ function eventCard(g,open=false){
     feedEpoch++;
     let ok=true;
     if('indexedDB' in window){
-      try{const {signOutDevice}=await import('./account-device.js?v=46');await signOutDevice(true)}catch{ok=false}
+      try{const {signOutDevice}=await import('./account-device.js?v=47');await signOutDevice(true)}catch{ok=false}
     }
     try{
       for(const k of Object.keys(localStorage))if(k.startsWith('infodiff-'))localStorage.removeItem(k);
@@ -454,7 +455,7 @@ function eventCard(g,open=false){
         const reg=await navigator.serviceWorker.getRegistration();
         if(reg?.scope===new URL('./',location.href).href)await reg.unregister();
       }
-      if('caches'in window)for(const k of await caches.keys())if(/^infodiff-(reader-)?v\d+$/.test(k))await caches.delete(k);
+      if('caches'in window)for(const k of await caches.keys())if(/^infodiff-(?:(?:reader-)?v\d+|rescue-v1|rescue-set-[a-f0-9]{32})$/.test(k))await caches.delete(k);
     }catch{ok=false}
     if(!ok)alert('部分数据未能清除，请在浏览器设置中清理本站存储。');
     location.reload();

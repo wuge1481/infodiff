@@ -115,7 +115,7 @@ function stampRelease(site) {
   const hash=createHash('sha256');
   const folder=join(site,'data');
   for(const file of readdirSync(folder).sort()) {
-    if(file.endsWith('.json')&&file!=='meta.json'&&!/^series-.+-\d{4}\.json$/.test(file))
+    if(file.endsWith('.json')&&file!=='meta.json'&&file!=='offline.json'&&!/^series-.+-\d{4}\.json$/.test(file))
       hash.update(file).update(readFileSync(join(folder,file)));
   }
   const history=join(site,'history','index.json');

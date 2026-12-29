@@ -1,26 +1,27 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=46';
-import { renderTrends, initTrends } from './model-trends.js?v=46';
-import {archiveState,loadArchive} from './history-archive.js?v=46';
-import { trendState, loadTrends } from './trend-data.js?v=46';
-import { renderIndex, initIndex, indexState } from './index-board.js?v=46';
-import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=46';
-import { initModelLab, renderModelLab } from './model-lab.js?v=46';
-import { icon, esc, prefs } from './ui.js?v=46';
-import { initUpdates } from './updates.js?v=46';
-import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=46';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=46';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=46';
-import { renderDiscover } from './discover.js?v=46';
-import { renderSteam } from './steam.js?v=46';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=46';
-import { initStudio } from './appearance.js?v=46';
-import { initAssistant } from './assistant.js?v=46';
-import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=46';
-import { renderPerks } from './perks.js?v=46';
-import { initDirectory } from './directory.js?v=46';
-import { renderAnime } from './anime.js?v=46';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=47';
+import { renderTrends, initTrends } from './model-trends.js?v=47';
+import {archiveState,loadArchive} from './history-archive.js?v=47';
+import { trendState, loadTrends } from './trend-data.js?v=47';
+import { renderIndex, initIndex, indexState } from './index-board.js?v=47';
+import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=47';
+import { initModelLab, renderModelLab } from './model-lab.js?v=47';
+import { icon, esc, prefs } from './ui.js?v=47';
+import { initUpdates } from './updates.js?v=47';
+import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=47';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=47';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=47';
+import { renderDiscover } from './discover.js?v=47';
+import { renderSteam } from './steam.js?v=47';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=47';
+import { initStudio } from './appearance.js?v=47';
+import { initAssistant } from './assistant.js?v=47';
+import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=47';
+import { renderPerks } from './perks.js?v=47';
+import { initDirectory } from './directory.js?v=47';
+import { renderAnime } from './anime.js?v=47';
 
-import {loadAccount,bindAccountPage} from './account-bridge.js?v=46';
+import {loadAccount,bindAccountPage} from './account-bridge.js?v=47';
+if(window.self===window.top){
 const account=await loadAccount();
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
@@ -194,7 +195,7 @@ async function show(refresh=false,ready=null) {
   try {
     const readerView=Object.hasOwn(deskViews,state.view);
     if(readerView)await loadData(dependencies(state.view));
-    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=46'),
+    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=47'),
       key==='careers'?loader.load('pay-reports').catch(()=>null):null]):null;
     const data=work?work[0]:readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
       if (state.data.papers && !state.data.papers.partial) throw error;
@@ -289,7 +290,7 @@ function route() {
   if(page==='news'&&param&&param.length<=600){
     try{state.newsSource=decodeURIComponent(param).trim().slice(0,100).replace(/^X · AI 官方与大佬$/,'X · AI 机构与人物')}catch{/* 无效来源链接回到全部 */}
   }
-  search.placeholder=({careers:param==='atlas'?'搜索当前榜单中的省份或行业':param==='regions'?'搜地区、职业或人社部门':'搜岗位、行业或技能',income:'搜技能或赚钱途径',learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',trends:'筛选型号或厂商',benchmarks:'搜索评测',papers:'搜索论文',perks:'搜索平台、额度或活动',anime:'搜索番名、类型或制作公司'})[state.view] || '搜索当前板块';
+  search.placeholder=({careers:param==='majors'?'搜索职业、专业或门槛':param==='atlas'?'搜索当前榜单中的省份或行业':param==='regions'?'搜地区、职业或人社部门':'搜岗位、行业或技能',income:'搜技能或赚钱途径',learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',trends:'筛选型号或厂商',benchmarks:'搜索评测',papers:'搜索论文',perks:'搜索平台、额度或活动',anime:'搜索番名、类型或制作公司'})[state.view] || '搜索当前板块';
   closeSearch();
   window.scrollTo(0,0);
   const loading=show(),expected=ticket;
@@ -536,3 +537,4 @@ initLearn({main,state,render,notify});
 initNewsReport(main);
 initStudio({state,render,theme,notify});
 updates.start().catch(()=>{}).then(route);
+}

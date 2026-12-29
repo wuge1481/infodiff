@@ -48,6 +48,7 @@ test("模拟 PWA 安装，核对入口、模块和图标都在预缓存内", asy
   assert.ok(version, "缺少缓存版本");
   const check = (path, parent) => {
     const url = new URL(path, parent);
+    url.hash=''; // A fragment is never part of the HTTP request or Cache API key.
     assert.ok(files.has(url.href), `未预缓存 ${url.href}`);
     if (url.searchParams.has("v")) assert.equal(url.searchParams.get("v"), version, path);
   };
@@ -113,9 +114,10 @@ test("首页与目录缓存版本不一致时只安装匹配的版本，两者�
   const current = await readFile(new URL('../site/index.html',import.meta.url),'utf8');
   const account = await readFile(new URL('../site/account.html',import.meta.url),'utf8');
   const plan = await readFile(new URL('../site/plan.html',import.meta.url),'utf8');
+  const screen = await readFile(new URL('../site/screen.html',import.meta.url),'utf8');
   const pair = await readFile(new URL('../site/pair.html',import.meta.url),'utf8');
   const old = current.replace(/app\.js\?v=\d+/, 'app.js?v=0');
-  for (const good of ['/index.html','/',null,'mixed-plan','mixed-account','mixed-pair']) {
+  for (const good of ['/index.html','/',null,'mixed-plan','mixed-account','mixed-pair','mixed-screen']) {
     let install, pending, activated=false;
     const pages=new Map();
     const self={
@@ -131,6 +133,7 @@ test("首页与目录缓存版本不一致时只安装匹配的版本，两者�
     })};
     const mock=async r=>{
       const path=new URL(r.url).pathname;
+      if(path==='/screen.html')return new Response(good==='mixed-screen'?old:screen);
       if(path==='/pair.html')return new Response(good==='mixed-pair'?old:pair);
       if(path==='/plan.html')return new Response(good==='mixed-plan'?old:plan);
       if(path==='/account.html')return new Response(good==='mixed-account'?old:account);
@@ -139,7 +142,7 @@ test("首页与目录缓存版本不一致时只安装匹配的版本，两者�
     runInNewContext(sw,{self,caches,URL,Request,fetch:mock});
     install({waitUntil(p){pending=p;}});
     if (good?.startsWith('mixed-')) {
-      await assert.rejects(pending,good==='mixed-account'?/账号页版本/:good==='mixed-pair'?/扫码页版本/:/私人页版本/);
+      await assert.rejects(pending,good==='mixed-account'?/账号页版本/:good==='mixed-pair'?/扫码页版本/:good==='mixed-screen'?/确认页版本/:/私人页版本/);
       assert.equal(activated,false);
       assert.equal(pages.size,0);
     } else if (good) {
@@ -147,6 +150,7 @@ test("首页与目录缓存版本不一致时只安装匹配的版本，两者�
       assert.equal(pages.get('/plan.html'),plan);
       assert.equal(pages.get('/account.html'),account);
       assert.equal(pages.get('/pair.html'),pair);
+      assert.equal(pages.get('/screen.html'),screen);
       assert.equal(pages.get('/'),current);
       assert.equal(pages.get('/index.html'),current);
       assert.equal(activated,true);
@@ -187,4 +191,18 @@ test("离线账号短链接和完整链接共用已验证页面，不缓存同�
   assert.equal(visit('account/other'),undefined);
   assert.equal(visit('v1/account','POST','cors'),undefined);
   assert.equal(matches.length,3);
+});
+
+test('本机和自托管站点支持旧账号书签，扫码相机只在两个入口允许',async()=>{
+  const short=await fetch(base+'/account?from=bookmark');
+  assert.equal(short.status,200);
+  assert.equal(await short.text(),await (await fetch(base+'/account.html')).text());
+  for(const path of ['/account','/','/plan.html','/screen.html?v=47','/pair.html']){
+    const r=await fetch(base+path);
+    assert.equal(r.headers.get('x-frame-options'),'DENY');
+    assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'none'/);
+    const header=r.headers.get('permissions-policy');
+    assert.ok(header.includes(/screen|pair/.test(path)?'camera=(self)':'camera=()'));
+    assert.ok(header.includes('microphone=()'));
+  }
 });

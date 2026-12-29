@@ -128,18 +128,24 @@ async function fromGrant(id,material,ticket){
   return {id,key,auth,ticket,linked:true};
 }
 export async function wrapForPhone(ticket,deviceKey,peer){
-  if(!ticket||ticket.kind)throw Error('请在使用口令登录的设备上授权。');
+  const relay=ticket?.kind==='qr'&&peer.reverse===true;
+  if(!ticket||ticket.kind&&!relay||relay&&ticket.expires<=Date.now())throw Error('请在使用口令登录的设备上授权。');
   const id=accountNumber(ticket.id);
   const seed=await readTicket(ticket,deviceKey);
   const payload=new Uint8Array(48);
   try{
-    if(seed.length!==32)throw Error('请重新登录。');
-    const root=await crypto.subtle.importKey('raw',seed,'HKDF',false,['deriveBits']);
-    const key=new Uint8Array(await crypto.subtle.deriveBits({
-      name:'HKDF',hash:'SHA-256',salt:text(tag+id),info:text(tag+'content')
-    },root,256));
+    if(seed.length!==(relay?64:32))throw Error('请重新登录。');
     payload.set(id.match(/../g).map(hex=>parseInt(hex,16)));
-    payload.set(key,16);key.fill(0);
+    if(relay){
+      // Relay only the content key. The new device has its own authenticator.
+      payload.set(seed.subarray(0,32),16);
+    }else{
+      const root=await crypto.subtle.importKey('raw',seed,'HKDF',false,['deriveBits']);
+      const key=new Uint8Array(await crypto.subtle.deriveBits({
+        name:'HKDF',hash:'SHA-256',salt:text(tag+id),info:text(tag+'content')
+      },root,256));
+      payload.set(key,16);key.fill(0);
+    }
     const iv=random(12);
     const sealed=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:peer.context},peer.transport,payload);
     const bytes=new Uint8Array(76);bytes.set(iv);bytes.set(new Uint8Array(sealed),12);
@@ -164,7 +170,8 @@ export async function openOnPhone(envelope,peer,deviceKey,finish){
     const lock=await fromGrant(id,material,ticket);
     const {created,expires}=await finish(lock);
     if(!Number.isSafeInteger(created)||!Number.isSafeInteger(expires)||expires<=Date.now()||
-      expires-created!==(peer.trust?30:1)*86400000)throw Error('请核对设备时间并重新扫码。');
+      created>=expires||expires-created>(peer.trust?30:1)*86400000||
+      !peer.reverse&&expires-created!==(peer.trust?30:1)*86400000)throw Error('请核对设备时间并重新扫码。');
     ticket.expires=expires;
     const wrapped=await crypto.subtle.encrypt({name:'AES-GCM',iv,
       additionalData:text(qrPurpose(id,room,expires))},deviceKey,material);

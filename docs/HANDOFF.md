@@ -2,6 +2,16 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-29 · v47 手机确认电脑、独立运行和职业准入
+
+分支 `codex/v47-device-careers` 基于 `b57798d`。[协调扫码和职业](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8174856511) · [补充接管方案](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8175302460) · [账号说明](ACCOUNT.md) · [中断与接管](CONTINUITY.md) · [职业口径](WORK.md#专业与门槛)。正式部署结果与提交见 [#4](https://github.com/wuge1481/infodiff/issues/4)。
+
+- 电脑未登录可显示短时码。手机在已登录的账号中心点「扫一扫 · 确认新电脑」，核对两端数字后在手机确认。口令登录可直接确认，旧扫码登录首次需在手机核验一次独立口令。权限只在该扫码授权内有效。新电脑不会自动继承批准、改密或管理权限。保留电脑确认手机、单设备撤销，增设全部撤销。已完成的授权分别管理。
+- `worker/account.sql` 从 `-- v47.` 起是增量。先核对专用库，执行两表、两索引、四触发器，再更新私有账号 Worker，最后发布页面。保留 v46 接口。账号网关、问答及社区服务、抓取频率未变。页面阻止被嵌入后启动私人功能。二维码不作截图或日志留存。用虚构资料验证，完成后清除测试账号。
+- `extras.mjs` 随已有流程生成 `data/offline.json`。浏览器在账号页 `#offline` 主动保存，先检查网页缓存，再逐项校验公开数据，失败保持旧包。更新静态版本后核对五个 HTML 入口及 Service Worker。个人资料需另导出加密账号，离线包不含用户记录。`ops/rescue-kit.py` 只打包已发布提交。`standby.mjs` 默认关闭，仅用于另行授权的独立 HTTPS 部署，无生产库迁移。
+- 专业页 `#careers/majors` 收录当期归一后 1,419 项、348 个专业与方向，46 份核对资料。职业说明也覆盖历史独有名称与三类公共岗位。筛选不改变原表名次。专业为参考方向，招飞样本按批次查看，不据此承诺报考资格。
+- 本机用虚构账号验证双向扫码、口令核验与重复确认、拒绝、授权失效、同步和导出恢复。模拟账号服务 402、503 和静态服务停止，Edge 断网及 WebKit 关站后访问未打开过的栏目，校验失败保留旧包。自托管接管使用本机模拟反代与 SQLite 演练。未操作真实个人记录，未在公网部署备用服务，未测试实体手机摄像头及各类内嵌浏览器。
+
 ## 2026-12-29 · v46 电脑确认、手机扫码接续
 
 分支 `codex/v46-qr-signin` 基于 `99d4fcd`。[协调记录](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8173871006) · [账号中心](https://wuge1481.github.io/infodiff/account.html) · [电脑和手机共用的扫码入口](https://wuge1481.github.io/infodiff/pair.html) · [使用、撤销与部署](ACCOUNT.md#扫码登录)。

@@ -9,6 +9,8 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { realpath } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createPreviewServer } from './serve.mjs';
+import { stampRelease } from './weekly-series.mjs';
+import { stampOffline } from './offline-index.mjs';
 import { backup, dataFiles, readBackup, writeData } from './snapshots.mjs';
 import { assertPublicSite, safeError } from './public-safety.mjs';
 
@@ -38,7 +40,15 @@ function workspace() {
   if (home===root || home===bundled || home.startsWith(bundled+sep)) throw new Error('工作区必须在站点目录之外');
   const marker=join(home,'.infodiff-v1');
   if (!existsSync(marker)) {
-    if (readdirSync(home).length) throw new Error('首次启动需要专用空目录');
+    // The account-only launcher can be used before the first public
+    // workspace is initialized. Never adopt an unrelated non-empty path.
+    const known=name=>{
+      if(process.env.INFODIFF_HOME)return false;
+      const stat=lstatSync(join(home,name));
+      return name==='standby'?stat.isDirectory():
+        /^accounts-v1\.sqlite(?:-journal|-shm|-wal)?$/.test(name)&&stat.isFile();
+    };
+    if (!readdirSync(home).every(known)) throw new Error('首次启动需要专用空目录');
     writeFileSync(marker,'infodiff-runtime\n',{flag:'wx'});
   }
   if (!lstatSync(marker).isFile() || readFileSync(marker,'utf8')!=='infodiff-runtime\n') throw new Error('工作区标志不符');
@@ -125,8 +135,19 @@ async function update(mode,argument) {
         catch { console.warn(label+'未更新，请检查相关信源'); }
       }
     }
+    // Rebuild the offline index after restores and when optional collectors
+    // failed. Old backups may predate this release or the offline manifest.
     assertPublicSite(site,process.env);
     await run(work,'validate.mjs');
+    stampRelease(site);
+    try { stampOffline(site); }
+    catch {
+      // A legacy archive may not include all mandatory sections. Never
+      // serve an earlier manifest against the newly restored files.
+      rmSync(join(site,'data','offline.json'),{force:true});
+      console.warn('此快照无法生成完整离线清单，已保留校验通过的公开栏目。');
+    }
+    assertPublicSite(site,process.env);
     if (mode==='export') {
       const output=resolve(argument);
       // 只允许写入新的独立目录。避免把运行区、站点源码、任意现有文件当作导出目标。
@@ -171,6 +192,10 @@ function scheduleRefresh(schedule) {
     scheduleRefresh(schedule);
   },Math.max(1,at-Date.now()));
 }
+
+// Explicitly selectable by either account server. Rebuild the public
+// interface from this release and validate the snapshot before serving it.
+export const preparePublic=()=>update('serve');
 
 export async function main(mode='start',argument) {
   if (!['start','serve','refresh','backup','restore','export'].includes(mode)) {

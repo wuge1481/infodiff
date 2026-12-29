@@ -61,3 +61,47 @@ CREATE TRIGGER IF NOT EXISTS pair_remove_v1 AFTER DELETE ON accounts_v1 BEGIN
   DELETE FROM login_pairs_v1 WHERE owner=OLD.id;
   DELETE FROM login_devices_v1 WHERE owner=OLD.id;
 END;
+
+-- v47. A screen has no account until a signed-in browser scans it. The
+-- receiving tab keeps a separate secret that is never included in the QR.
+CREATE TABLE IF NOT EXISTS login_screens_v1 (
+  room TEXT PRIMARY KEY NOT NULL CHECK(length(room)=32),
+  poll_hash TEXT NOT NULL CHECK(length(poll_hash)=64),
+  scan_hash TEXT NOT NULL CHECK(length(scan_hash)=64),
+  trusted INTEGER NOT NULL CHECK(trusted IN (0,1)),
+  expires INTEGER NOT NULL,
+  owner TEXT UNIQUE REFERENCES accounts_v1(id) ON DELETE CASCADE,
+  issuer TEXT CHECK(length(issuer) IN (0,32)),
+  issuer_end INTEGER,
+  phone TEXT CHECK(length(phone)=87),
+  receipt TEXT CHECK(length(receipt)=64),
+  ready INTEGER NOT NULL DEFAULT 0 CHECK(ready IN (0,1)),
+  grant_hash TEXT CHECK(length(grant_hash)=64),
+  envelope TEXT CHECK(length(envelope)=102),
+  accepted INTEGER
+);
+CREATE INDEX IF NOT EXISTS screen_expiry_v1 ON login_screens_v1(expires);
+CREATE INDEX IF NOT EXISTS screen_issuer_v1 ON login_screens_v1(issuer);
+-- A verified QR device can confirm a screen while its own grant remains
+-- active. It never gets the owner's password-derived service credential.
+CREATE TABLE IF NOT EXISTS login_signers_v1 (
+  room TEXT PRIMARY KEY NOT NULL REFERENCES login_devices_v1(room) ON DELETE CASCADE
+);
+CREATE TRIGGER IF NOT EXISTS screen_accept_v1 AFTER UPDATE OF accepted ON login_screens_v1
+WHEN OLD.accepted IS NULL AND NEW.accepted IS NOT NULL BEGIN
+  INSERT INTO login_devices_v1(room,owner,grant_hash,created,expires)
+    VALUES(NEW.room,NEW.owner,NEW.grant_hash,NEW.accepted,
+      MIN(NEW.issuer_end,NEW.accepted + CASE NEW.trusted WHEN 1 THEN 2592000000 ELSE 86400000 END));
+  DELETE FROM login_screens_v1 WHERE room=NEW.room;
+END;
+CREATE TRIGGER IF NOT EXISTS screen_stop_v1 AFTER DELETE ON login_devices_v1 BEGIN
+  DELETE FROM login_signers_v1 WHERE room=OLD.room;
+  DELETE FROM login_screens_v1 WHERE issuer=OLD.room;
+END;
+CREATE TRIGGER IF NOT EXISTS screen_rotate_v1 AFTER UPDATE OF proof ON accounts_v1
+WHEN NEW.proof<>OLD.proof BEGIN
+  DELETE FROM login_screens_v1 WHERE owner=NEW.id;
+END;
+CREATE TRIGGER IF NOT EXISTS screen_remove_v1 AFTER DELETE ON accounts_v1 BEGIN
+  DELETE FROM login_screens_v1 WHERE owner=OLD.id;
+END;

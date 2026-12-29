@@ -1,7 +1,8 @@
-import {slot,cleanPlan,newLock,pack,unpack,idleMs,maxFile} from './plan-store.js?v=46';
-import {tracks,trackIndex,shortlist,estimate} from './plan-guide.js?v=46';
-import {skills,types,rate} from './income-data.js?v=46';
+import {slot,cleanPlan,newLock,pack,unpack,idleMs,maxFile} from './plan-store.js?v=47';
+import {tracks,trackIndex,shortlist,estimate} from './plan-guide.js?v=47';
+import {skills,types,rate} from './income-data.js?v=47';
 
+if(window.self===window.top){
 const $=id=>document.getElementById(id);
 const root=$('workspace'),gate=$('gate');
 const status=(message,bad=false)=>{$('status').textContent=message;$('status').classList.toggle('warning',bad);};
@@ -331,3 +332,4 @@ root.addEventListener('click',event=>{
   else if(btn.id==='stop')lock('临时内容已清空。');
 });
 lock();
+}

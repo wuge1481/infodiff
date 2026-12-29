@@ -8,6 +8,14 @@
 
 账号功能见[迁移和维护](ACCOUNT.md)。发布时加查 `site/account.html` 的脚本版本和缓存。账号服务单独部署，常规抓取和离线回归不需要用户口令、账号库或云端授权。正式站在用户选择后经专用 Pages 入口连接私有 Worker 与 D1。账号服务地址、账号页的连接许可和 `worker/account-pages/wrangler.jsonc` 中的生产地址应一致。网页代码部署不会发布这两个服务。服务异常时保留本机解锁和导出入口，勿重建已有账号库、清理用户数据或将流量转向其他服务。保持游客模式可用。勿把本机数据库、账号文件及本机 Worker 配置放进 `site/` 或提交到 Git。
 
+## v47 故障接管
+
+无需等待 Codex、Gemini 或任一模型。准备好本机仓库、最新通过自检的整站包与[中断与接管指南](CONTINUITY.md)。原站不可用时先运行 `node check.mjs` 和 `node account-local.mjs` 验证公开快照。账号网关、静态托管、数据流程和问答分别检查。备用服务必须明确配置，严禁把生产账号库作为公共备份。
+
+- 变更静态版本时同步核对 `index.html`、`account.html`、`screen.html`、`pair.html`、`plan.html` 和 `sw.js`。增量更新由 `extras.mjs` 在数据完成后写入离线清单，检查 `data/meta.json` 和 `data/offline.json` 的版本、数据标识和时间。清单不包含自身。
+- 口令登录和两种扫码都要测试。运行 `node --test tests/account46.test.mjs tests/rescue47.test.mjs tests/careers47.test.mjs`。再用临时账号完整核对旧授权手机首次验证、重新确认、双向同步、撤销和离线恢复。测试结束删除临时账号，勿使用或记录用户账号。
+- 新增职业按[逐项归类规则](WORK.md#专业与门槛)人工审阅。新名称先保留「先细分岗位」，不要根据薪资、专业关键词自动推断法律准入。
+
 ## 给新会话的接手指令
 
 > 请独立维护 wuge1481/infodiff。Codex 和 Gemini 可能长期不可用。先读 AGENTS.md、docs/DEEPSEEK.md、docs/HANDOFF.md 和 docs/COLLABORATION.md，核对远端 main、最近部署、Issues 和未合并 PR。从最新 main 新建 dsh/ 分支，先跑 node check.mjs，再复现和修复问题。你可以独立处理前端、数据、定时任务、代理和发布验证。按仓库权限和用户授权操作，保留定时生成的数据。报告改动、测试、发布状态、仍需处理的风险和回退方法。

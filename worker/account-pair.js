@@ -47,7 +47,8 @@ export async function pairRequest(q,hash,stmt,reply,newInvitation,now=Date.now()
     // and device proof. The accept trigger creates at most one grant.
     await stmt(`UPDATE login_pairs_v1 SET accepted=?
       WHERE room=? AND owner=? AND grant_hash=? AND expires>? AND envelope IS NOT NULL
-        AND accepted IS NULL`,now,room,id,hash,now).run();
+        AND accepted IS NULL AND (SELECT COUNT(*) FROM login_devices_v1 WHERE owner=? AND expires>?)<?`,
+      now,room,id,hash,now,id,now,maximum).run();
     const r=await stmt(`SELECT created,expires FROM login_devices_v1
       WHERE room=? AND owner=? AND grant_hash=? AND expires>?`,room,id,hash,now).first();
     // A lost HTTP reply must not extend the grant on a retry.
@@ -65,6 +66,7 @@ export async function pairRequest(q,hash,stmt,reply,newInvitation,now=Date.now()
     if(!await newInvitation())return reply(429);
     await stmt('DELETE FROM login_pairs_v1 WHERE expires<=?',now).run();
     await stmt('DELETE FROM login_devices_v1 WHERE expires<=?',now).run();
+    if(await stmt('SELECT 1 FROM login_screens_v1 WHERE (owner=? OR room=?) AND expires>?',id,room,now).first())return reply(423);
     const row=await stmt(`INSERT INTO login_pairs_v1(room,owner,scan_hash,expires)
       SELECT ?,id,?,? FROM accounts_v1 WHERE id=? AND proof=? AND
         (SELECT COUNT(*) FROM login_devices_v1 WHERE owner=? AND expires>?)<? AND
@@ -103,6 +105,7 @@ export async function pairRequest(q,hash,stmt,reply,newInvitation,now=Date.now()
     if(!keys(['room','id']))return reply(400);
     await stmt('DELETE FROM login_pairs_v1 WHERE owner=? AND room=? AND '+ownerCheck,id,room,id,hash).run();
     if(action==='pair-revoke'){
+      await stmt('DELETE FROM login_screens_v1 WHERE owner=? AND room=? AND '+ownerCheck,id,room,id,hash).run();
       await stmt('DELETE FROM login_devices_v1 WHERE owner=? AND room=? AND '+ownerCheck,id,room,id,hash).run();
     }
     return reply();

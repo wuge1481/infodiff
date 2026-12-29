@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {checkPayUpdate} from '../pay-update.mjs';
-import {readCatalog,areaOrder} from '../site/pay-catalog.js?v=46';
-import {catalog,useReports} from '../site/work-core.js?v=46';
-import {atlasState,atlasLink,atlasView,atlasRows,atlasCSV} from '../site/pay-atlas.js?v=46';
+import {readCatalog,areaOrder} from '../site/pay-catalog.js?v=47';
+import {catalog,useReports} from '../site/work-core.js?v=47';
+import {atlasState,atlasLink,atlasView,atlasRows,atlasCSV} from '../site/pay-atlas.js?v=47';
 
 const raw=JSON.parse(readFileSync(new URL('../site/data/pay-reports.json',import.meta.url)));
 const copy=()=>structuredClone(raw);
