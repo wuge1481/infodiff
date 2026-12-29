@@ -1,36 +1,51 @@
 {
-  "summary": "本期材料有限，请对照各条原始链接阅读。",
+  "summary": "本期关注 Anthropic 承认 Claude 桌面版检测代码越界，引发全球抵制。",
   "items": [
     {
-      "topic": "公安部刑侦局：银企直联遭AI攻击，请企事业单位立即排查安全风险 - 36Kr",
-      "category": "科技/AI",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "topic": "外交部发言人就美国对古巴发动打击答记者问",
+      "category": "国际/时政",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "公安部刑侦局：银企直联遭AI攻击，请企事业单位立即排查安全风险 - 36Kr",
-          "source": "谷歌新闻·AI",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9JeDB6SWRINXVCV1FjVi11UGUxRGxWVVFvWU9vSnFRZU5Kcks1OVNWOUt5ZW5naDg1Z2lyR09GbmxxUWpncWNmRUFzMnFvX1NfcG1nNlVPd3g?oc=5"
+          "title": "外交部发言人就美国对古巴发动打击答记者问",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34803616"
         },
         {
-          "title": "AI安全支出变刚性 网安厂商收订单企业客户付现金 - 同花顺财经",
-          "source": "谷歌新闻·AI 治理",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE43U083YzRONjFYRUtCSWhaY0xpVnpwNThtSlNNTjhUZkhXdE82YjdvZFI4Vlk5eEFCSzBYX2NoVkpGUWN5eFlNaXNqUUFFVGRnblFDVkc3MThiOWtsdW1WWA?oc=5"
+          "title": "古巴宣布与美国断交，要求美外交人员立即撤离",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34804350"
+        },
+        {
+          "title": "中方：美方应立即停止对古巴军事行动",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7724634381142347290/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227724634381142347290%22%2C%22hot_board_impr_id%22%3A%22202612291729201E0A3A316AAF6E7FB0F9%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E6%96%B9%EF%BC%9A%E7%BE%8E%E6%96%B9%E5%BA%94%E7%AB%8B%E5%8D%B3%E5%81%9C%E6%AD%A2%E5%AF%B9%E5%8F%A4%E5%B7%B4%E5%86%9B%E4%BA%8B%E8%A1%8C%E5%8A%A8%22%7D&rank=&style_id=40132&topic_id=7724634381142347290"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "Claude被曝偷偷扫描用户电脑",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "topic": "Anthropic 承认 Claude 桌面版检测代码越界，引发全球抵制",
+      "category": "科技/AI",
+      "overview": "Anthropic 承认 Claude 桌面版存在越界检测代码并已停用 Umber Finch；相关讨论称其扫描用户电脑，抵制声浪扩大。",
+      "why": "AI 助手本地权限边界与用户隐私信任问题被推到台前，可能影响企业采购与个人使用。",
+      "implication": "或推动 AI 客户端权限透明化、合规审查及竞品替代。",
+      "next": "核查官方说明、检测代码范围及是否有监管介入。",
       "sources": [
+        {
+          "title": "Anthropic 承认 Claude 桌面版检测代码越界，已停用 Umber Finch",
+          "source": "开源中国",
+          "url": "https://www.oschina.net/news/504629/anthropic-removes-test-code-to-catch-resellers"
+        },
+        {
+          "title": "A global boycott of Anthropic is gaining momentum. Here's what you need to know. #MediaUnlocked - X",
+          "source": "X · AI 机构与人物",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0yNXFhMEVsR2hrMC1YWVZWR2pBQXduQ1BaRHZZUWM4UXBKX3ZsRXZxbHU2dWtOcDU0RGJ2OXVRczUxQWoxQXJHN3BBSGlZUkhsUEdjcl82SXotUVJHX1JRVA?oc=5"
+        },
         {
           "title": "Claude被曝偷偷扫描用户电脑",
           "source": "B站热门",
@@ -47,64 +62,20 @@
           "url": "https://www.geekpark.net/news/376057"
         },
         {
-          "title": "Check if Claude Desktop's hidden device check ran on your computer",
-          "source": "Hacker News",
-          "url": "https://github.com/LayoutXML/Umber-Finch-check"
-        },
-        {
-          "title": "Claude Desktop Caught Gathering Information About Users’ Computers: They could even see if your laptop was plugged in.",
-          "source": "Lemmy 科技热议",
-          "url": "https://lemmy.world/post/56347994"
-        },
-        {
-          "title": "A/ 在其 claude desktop 中植入过木马模块: umber-finch.bin",
-          "source": "V2EX 热榜",
-          "url": "https://www.v2ex.com/t/1268337"
+          "title": "Claude Desktop quietly ran hidden system checks on users' PCs",
+          "source": "Reddit 热帖",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbHdFcnBHdUt2WWZtNDRuZUZZRU1DRVFIdWZPVEk3am81RU85UWlxSTMtYjZ4UWkxMXJFRDdYZld3MmhHQUU0b1VaWnNNX3hwYnJhd09VdF9NVjNQOWQzSW9KcEVpMi1rLUhlV19FTjBHLVhUY0I0aXR6OGZZREluSlA2WVJ3YWxnYzZFcmdINUVBdEVJTGVpSTVXYk5qSkpveVNJ?oc=5"
         }
       ],
-      "insufficient": true,
-      "tags": []
+      "insufficient": false,
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "隐私"
+      ]
     },
     {
-      "topic": "特朗普称美军已对古巴发动精确打击",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "特朗普称美军已对古巴发动精确打击",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34802212"
-        },
-        {
-          "title": "古巴宣布与美国断交，要求美外交人员立即撤离",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34804350"
-        },
-        {
-          "title": "外交部发言人就美国对古巴发动打击答记者问",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34803616"
-        },
-        {
-          "title": "王毅：反对美国对古巴使用武力",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%8E%8B%E6%AF%85%EF%BC%9A%E5%8F%8D%E5%AF%B9%E7%BE%8E%E5%9B%BD%E5%AF%B9%E5%8F%A4%E5%B7%B4%E4%BD%BF%E7%94%A8%E6%AD%A6%E5%8A%9B&rankType=1"
-        },
-        {
-          "title": "中方：美方应立即停止对古巴军事行动",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E6%96%B9%EF%BC%9A%E7%BE%8E%E6%96%B9%E5%BA%94%E7%AB%8B%E5%8D%B3%E5%81%9C%E6%AD%A2%E5%AF%B9%E5%8F%A4%E5%B7%B4%E5%86%9B%E4%BA%8B%E8%A1%8C%E5%8A%A8&sa=fyb_news"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "中国摩尔线程推出用于人工智能模型训练的新芯片",
-      "topicTranslation": "source",
+      "topic": "网络安全概念掀涨停潮！AI入侵事件频发，机构建议关注这些产业主线丨行业风口 - 21财经",
       "category": "科技/AI",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
@@ -112,9 +83,98 @@
       "next": "",
       "sources": [
         {
-          "title": "China's Moore Threads unveil new chips for AI model training https://t.co/zuU7dpQCCr - X",
-          "source": "X · 中国观察",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0tWDlTLVVZWUxGY1N5em93UHc4aVh0bjBhQkZHcmJIT2x0VXlfaHRwLWNxZHRpY2Q3UDlMRHRUeEl3VUtyNXk2bEgyc3dkMC1yNUQwdFM5cmdrTHk0cmpIZg?oc=5"
+          "title": "网络安全概念掀涨停潮！AI入侵事件频发，机构建议关注这些产业主线丨行业风口 - 21财经",
+          "source": "谷歌新闻·AI 治理",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWW4yV3JuMTZLMmZ5ZkdYTGFJUHBaRWw0ZUFqYUFpSlVHeDdKbGU1NkZNM0FFd0d3N0pielVoRlBWbGRyQUJORTYxejF0R2xvRlg0dzRNcmI1aGZSd1F3SXI2NWFzQWFuXzY5MU5oUEYtT1RsejBQejFXdTJtc3N1SlFURWhDYTNKeVU4dHVvNA?oc=5"
+        },
+        {
+          "title": "榕基软件 网安概念与不到百分之一的收入占比 主业扭亏的真实门槛 - 同花顺财经",
+          "source": "谷歌新闻·互联网",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBlU1NDamVOd0NmeGpPdVlPMTlCeEJOakt6MjN4bjA2d2ZBLW02VVUzekhtd1Z5YUk2dUxzQ3Jrc3FoR0M3M3ZlWWQ0VlgxNDlkX2RSQ1ItU2ZUWDJjSmR1aA?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "警方回应网传南大碎尸案告破",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "警方回应网传南大碎尸案告破",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E8%AD%A6%E6%96%B9%E5%9B%9E%E5%BA%94%E7%BD%91%E4%BC%A0%E5%8D%97%E5%A4%A7%E7%A2%8E%E5%B0%B8%E6%A1%88%E5%91%8A%E7%A0%B4"
+        },
+        {
+          "title": "警方回应“南大碎尸案”疑似告破",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E8%AD%A6%E6%96%B9%E5%9B%9E%E5%BA%94%E2%80%9C%E5%8D%97%E5%A4%A7%E7%A2%8E%E5%B0%B8%E6%A1%88%E2%80%9D%E7%96%91%E4%BC%BC%E5%91%8A%E7%A0%B4&sa=fyb_news"
+        },
+        {
+          "title": "南大碎尸案疑凶91岁已落网？律师回应",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E5%8D%97%E5%A4%A7%E7%A2%8E%E5%B0%B8%E6%A1%88%E7%96%91%E5%87%B691%E5%B2%81%E5%B7%B2%E8%90%BD%E7%BD%91%EF%BC%9F%E5%BE%8B%E5%B8%88%E5%9B%9E%E5%BA%94&sa=fyb_news"
+        },
+        {
+          "title": "网传「南大碎尸案」疑告破，91 岁男子被捕，警方称以官方通报为准，有哪些已证实信息？这类悬案侦破难在哪？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2121283716538557485"
+        },
+        {
+          "title": "南大碎尸案",
+          "source": "谷歌趋势",
+          "url": "https://trends.google.com/trends/explore?date=now%201-d&geo=US&q=%E5%8D%97%E5%A4%A7%E7%A2%8E%E5%B0%B8%E6%A1%88"
+        },
+        {
+          "title": "网传“南大碎尸案”已破案",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28385516&topic_name=%E7%BD%91%E4%BC%A0%E2%80%9C%E5%8D%97%E5%A4%A7%E7%A2%8E%E5%B0%B8%E6%A1%88%E2%80%9D%E5%B7%B2%E7%A0%B4%E6%A1%88"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "鸿茅药酒案当事人谭秦东去世",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "鸿茅药酒案当事人谭秦东去世",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E6%A1%88%E5%BD%93%E4%BA%8B%E4%BA%BA%E8%B0%AD%E7%A7%A6%E4%B8%9C%E5%8E%BB%E4%B8%96"
+        },
+        {
+          "title": "谭秦东医生去世了",
+          "source": "V2EX 热榜",
+          "url": "https://www.v2ex.com/t/1268479"
+        },
+        {
+          "title": "痛心！41岁谭秦东医生去世，妻子含泪发文，母亲病倒，与病魔已抗争三年",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LFB4IIID0556KO5F.html"
+        },
+        {
+          "title": "鸿茅药酒多个线上官方店铺，紧急下架商品链接。 12月29日，“鸿茅药酒事件”当事人谭秦东医生的妻子刘璇发文，谭秦东因病去世，不举行追悼会，丧事从简。 在该消息发出不久后，鸿茅多个线上官方店铺紧急下架了商品链接，其中抖音平台的鸿茅官方旗舰店原",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308687.html"
+        },
+        {
+          "title": "“鸿茅药酒事件”当事人谭秦东离世",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28385514&topic_name=%E2%80%9C%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E4%BA%8B%E4%BB%B6%E2%80%9D%E5%BD%93%E4%BA%8B%E4%BA%BA%E8%B0%AD%E7%A7%A6%E4%B8%9C%E7%A6%BB%E4%B8%96"
+        },
+        {
+          "title": "鸿茅药酒事件后谭秦东找工作碰壁",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E4%BA%8B%E4%BB%B6%E5%90%8E%E8%B0%AD%E7%A7%A6%E4%B8%9C%E6%89%BE%E5%B7%A5%E4%BD%9C%E7%A2%B0%E5%A3%81"
         }
       ],
       "insufficient": true,
@@ -143,48 +203,64 @@
       "tags": []
     },
     {
-      "topic": "智元发布具身偶像机器人NORA",
-      "category": "科技/AI",
-      "overview": "智元机器人发布超拟人机器人NORA，称定位“全球首个具身偶像”，机身174厘米、49公斤、103个自由度；同期上纬新材称个人机器人已批量交付。",
-      "why": "人形机器人从工业场景向拟人化消费场景延伸，量产与交付信息值得跟踪。",
-      "implication": "具身智能商业化路径分化，交付规模与真实使用场景是验证重点。",
-      "next": "关注量产数量、售价与海外拓展计划。",
-      "sources": [
-        {
-          "title": "上纬新材披露机器人业务进展：个人机器人已实现批量交付，明年将继续拓展海外市场 - 东方财富",
-          "source": "谷歌新闻·财经",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB3RjBGdEtRazZBUHNvdlNERzJRV0Zab3BERTZ0Z1pzN2pyUlBJQ2hUbnQ5ZldiN1N2UDdvbHNJUzdqS3oyTUh0RGJydHhzbUYxeGhiYkJMdmlEU1p3X05VLWNLbFVJQQ?oc=5"
-        },
-        {
-          "title": "智元机器人正式发布首个“具身偶像”。 12月29日下午，智元正式发布超拟人高阶智能机器人NORA（中文名：诺拉），定位“全球首个具身偶像”。据介绍，NORA以“为全拟人而生”为核心理念，在174厘米、49公斤的纤细机身内集成103个自由度，",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308648.html"
-        },
-        {
-          "title": "抖音将治理「同质化 AI 短剧」；华为高管称下一目标是手机出货 2 亿；智元预热「具身偶像」机器人 NORA",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/375977"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "人形机器人",
-        "具身智能",
-        "量产"
-      ]
-    },
-    {
-      "topic": "上海医药：玛巴洛沙韦片获药品注册证书 - 东方财富",
-      "category": "其他",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "topic": "96GB 超大显存！摩尔线程 MTT S180 全功能显卡发布，3A 游戏大作全部畅玩",
+      "category": "文娱/体育",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "上海医药：玛巴洛沙韦片获药品注册证书 - 东方财富",
-          "source": "谷歌新闻·医药",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBJMm9PQnBUOTRNWDZrMHJnbk1NMlpQdUZMOXktZG9wY0Q0WGVRM2xvYXRXQ1NxbFZDV1I5d3NlMTh4MVZ1a2xvOFlIS29VUlI3UUVpTUpPRHF2OFFGUm5Bd0Z4aw?oc=5"
+          "title": "96GB 超大显存！摩尔线程 MTT S180 全功能显卡发布，3A 游戏大作全部畅玩",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1048936.htm"
+        },
+        {
+          "title": "摩尔线程 MTT X500 高性能专业显卡发布：192GB 超大显存，全球首创超级多屏互联",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1048942.htm"
+        },
+        {
+          "title": "摩尔线程发布国产显卡S180",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28385510&topic_name=%E6%91%A9%E5%B0%94%E7%BA%BF%E7%A8%8B%E5%8F%91%E5%B8%83%E5%9B%BD%E4%BA%A7%E6%98%BE%E5%8D%A1S180"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "丹凤教体局通报“疑似学生欺负教师”事件：一学生课堂睡觉不服批评，和两名同学让老师不要上报并追缠至讲台角落",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "丹凤教体局通报“疑似学生欺负教师”事件：一学生课堂睡觉不服批评，和两名同学让老师不要上报并追缠至讲台角落",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34807163"
+        },
+        {
+          "title": "官方通报网传疑似学生欺负教师",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28385501&topic_name=%E5%AE%98%E6%96%B9%E9%80%9A%E6%8A%A5%E7%BD%91%E4%BC%A0%E7%96%91%E4%BC%BC%E5%AD%A6%E7%94%9F%E6%AC%BA%E8%B4%9F%E6%95%99%E5%B8%88"
+        },
+        {
+          "title": "媒体评女教师遭多名男生围堵",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7724628428632100378/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227724628428632100378%22%2C%22hot_board_impr_id%22%3A%22202612291729201E0A3A316AAF6E7FB0F9%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%AA%92%E4%BD%93%E8%AF%84%E5%A5%B3%E6%95%99%E5%B8%88%E9%81%AD%E5%A4%9A%E5%90%8D%E7%94%B7%E7%94%9F%E5%9B%B4%E5%A0%B5%22%7D&rank=&style_id=40132&topic_id=7724628428632100378"
+        },
+        {
+          "title": "多名学生追缠教师至讲台角落，涉事主学生被记过处分，其他学生接受批评教育，这样的处分力度适当吗？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2121206178407641647"
+        },
+        {
+          "title": "陕西一中学女老师疑被多名学生霸凌",
+          "source": "虎扑热帖",
+          "url": "https://bbs.hupu.com/644990033.html"
         }
       ],
       "insufficient": true,
@@ -210,20 +286,46 @@
         },
         {
           "title": "总台羊年春晚分会场发布",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261229A0D11A00"
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7724628112427716122/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227724628112427716122%22%2C%22hot_board_impr_id%22%3A%22202612291729201E0A3A316AAF6E7FB0F9%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%80%BB%E5%8F%B0%E7%BE%8A%E5%B9%B4%E6%98%A5%E6%99%9A%E5%88%86%E4%BC%9A%E5%9C%BA%E5%8F%91%E5%B8%83%22%7D&rank=&style_id=40132&topic_id=7724628112427716122"
         },
         {
-          "title": "太原南昌广州敦煌羊年春晚分会场。 2027年春节联欢晚会》分会场分别为：山西太原、江西南昌、广东广州、甘肃敦煌。有你的家乡吗？你最推荐这些城市的什么？一起期待新春！",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308652.html"
+          "title": "总台羊年春晚分会场发布",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261229A0D11A00"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "鸿茅药酒案当事人谭秦东医生去世",
+      "topic": "2025 年全国农业及相关产业增加值占 GDP 比重 14.98%",
+      "category": "财经/市场",
+      "overview": "国家统计局数据显示，2025 年全国农业及相关产业增加值为 209870 亿元，占 GDP 比重 14.98%。",
+      "why": "反映农业及相关产业在国民经济中的体量。",
+      "implication": "为农业政策与投资提供统计依据。",
+      "next": "查阅统计局分产业明细与同比变化。",
+      "sources": [
+        {
+          "title": "2025年全国农业及相关产业增加值占GDP比重为14.98% - 新华网",
+          "source": "新华网",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOUGxYUDZQcG1YeGxyalBNbnJuRDB1X29NUkZrSVF6Y3k5WlZaTkNwMDB1dWw4aWFPRTBJTHBlZllDVXpDWUZyU0VpenZFVHltTDJELUtzYS1NaDV1aVpBVDZTek94RjlQd0RwWjkzQ1JvV1g0a2w0dWxaZjdNNW9JMHN3?oc=5"
+        },
+        {
+          "title": "2025年全国农业及相关产业增加值占GDP比重为14.98%。 国家统计局12月29日发布数据显示，经核算，2025年全国农业及相关产业增加值为209870亿元，占国内生产总值（GDP）的比重为14.98%。分三次产业看，农业及相关产业增加",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308685.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "农业",
+        "GDP",
+        "统计"
+      ]
+    },
+    {
+      "topic": "多国年度字词陆续揭晓：一字一词，读懂这一年",
       "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -231,85 +333,26 @@
       "next": "",
       "sources": [
         {
-          "title": "鸿茅药酒案当事人谭秦东医生去世",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E6%A1%88%E5%BD%93%E4%BA%8B%E4%BA%BA%E8%B0%AD%E7%A7%A6%E4%B8%9C%E5%8C%BB%E7%94%9F%E5%8E%BB%E4%B8%96"
-        },
-        {
-          "title": "“鸿茅药酒事件”当事人谭秦东去世",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E2%80%9C%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E4%BA%8B%E4%BB%B6%E2%80%9D%E5%BD%93%E4%BA%8B%E4%BA%BA%E8%B0%AD%E7%A7%A6%E4%B8%9C%E5%8E%BB%E4%B8%96&sa=fyb_news"
-        },
-        {
-          "title": "鸿茅药酒案当事人谭秦东去世",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E6%A1%88%E5%BD%93%E4%BA%8B%E4%BA%BA%E8%B0%AD%E7%A7%A6%E4%B8%9C%E5%8E%BB%E4%B8%96"
-        },
-        {
-          "title": "“鸿茅药酒事件”当事人、谭秦东医生因病去世，年仅47岁，2024年因病提前退休",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LFAVK2N605561G0D.html"
-        },
-        {
-          "title": "“鸿茅药酒事件”当事人谭秦东离世",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28385514&topic_name=%E2%80%9C%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E4%BA%8B%E4%BB%B6%E2%80%9D%E5%BD%93%E4%BA%8B%E4%BA%BA%E8%B0%AD%E7%A7%A6%E4%B8%9C%E7%A6%BB%E4%B8%96"
+          "title": "多国年度字词陆续揭晓：一字一词，读懂这一年",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261229A0B6HE00"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "灵活就业保障进入“提质”关键期｜界面预言家 - Jiemian.com",
-      "category": "社会/民生",
+      "topic": "【切掉书脊，拆下封面——人工智能的繁荣不应透支未来的知识生产】卢盈瑾：人工智能创造的新财富，应当为新一轮研究与创作提供经济支持。",
+      "category": "科技/AI",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "灵活就业保障进入“提质”关键期｜界面预言家 - Jiemian.com",
-          "source": "谷歌新闻·社保就业",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE90NGRiSkNTa0RhTmVDWVNpcklJVzhqRkZhUkxIdThPMFcwMElYNTZvbmVDaTBsUnZxNkhKUkVLbEQwVFFuOW9hRV9qeU51emR5X3RPVXRCeEE?oc=5"
-        },
-        {
-          "title": "多措并举做实民生保障",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%A4%9A%E6%8E%AA%E5%B9%B6%E4%B8%BE%E5%81%9A%E5%AE%9E%E6%B0%91%E7%94%9F%E4%BF%9D%E9%9A%9C"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "降幅或超14℃！多地将迎“断崖式”降温",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "降幅或超14℃！多地将迎“断崖式”降温",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261229A0A1Y900"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "大额存单为何升温",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "大额存单为何升温",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261229A049YW00"
+          "title": "【切掉书脊，拆下封面——人工智能的繁荣不应透支未来的知识生产】卢盈瑾：人工智能创造的新财富，应当为新一轮研究与创作提供经济支持。以知识生产的退步换取知识传播的进步，绝不是知识经济的进步。https://t.co/uxX9sQZEO9 - X",
+          "source": "X · 中文 AI 圈",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB3WmtiX1NnbkZDV3BCenNJQXhOMFJrcjh2Q3g2cDVHU3MwZ2l6eXd4ZlhpQzdMVUxTVWRXU0VCbjNhQWZ1NXU2MVZXeW9ldGFQZnZtTUhlOEc5TTR1MFl3?oc=5"
         }
       ],
       "insufficient": true,
@@ -321,12 +364,12 @@
     "review": "rules",
     "flags": 0,
     "links": 510,
-    "groups": 507,
+    "groups": 504,
     "duplicates": 9
   },
   "method": "remote",
   "date": "2026-12-29",
-  "updatedAt": "2026-12-29T08:06:48.822Z",
-  "fingerprint": "e55a0cf14d8b6131",
+  "updatedAt": "2026-12-29T09:31:39.845Z",
+  "fingerprint": "5be06f7e4bbc7394",
   "stale": false
 }
