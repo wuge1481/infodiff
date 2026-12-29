@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-29T09:31:40.070Z",
+  "updatedAt": "2026-12-29T10:55:21.846Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam多款游戏特价促销",
+        "topic": "Steam 多款游戏特价促销",
         "category": "折扣",
-        "overview": "Steam特价列表中，《双人成行》降价80%现价¥39.6（原价¥198），《Red Dead Redemption 2》降价75%现价¥69.75（原价¥279），《Grand Theft Auto V 增强版》降价50%现价¥74.5（原价¥149）。此外《博德之门3》《艾尔登法环》均降价35%，现价分别为¥174.2和¥193.7。",
+        "overview": "Steam 上多款游戏正在降价促销，其中《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《博德之门3》降价 35% 现价 ¥174.2（原价 ¥268），《艾尔登法环》降价 35% 现价 ¥193.7（原价 ¥298）。",
         "sources": [
           {
             "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
@@ -20,11 +20,6 @@
             "url": "https://store.steampowered.com/app/1426210/"
           },
           {
-            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
-          },
-          {
             "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/1245620/"
@@ -32,47 +27,27 @@
         ]
       },
       {
-        "topic": "Steam新品上架",
+        "topic": "Steam 新品上架",
         "category": "新品",
-        "overview": "Steam新品区有《Night Study: Korean Ghost Stories》降价15%现价¥21.25（原价¥25）、《Dome Sweet Dome》降价10%现价¥19.8（原价¥22）、《Bus Driving Game: Hamanodai City Bus》降价10%现价¥63（原价¥70）、《挂机三国志》降价20%现价¥17.6（原价¥22），以及《Kynterra》现价¥39。",
+        "overview": "Steam 新品区上架多款游戏，包括《Escalation: Storm the Fort》降价 33% 现价 ¥23.45（原价 ¥35）和《CIRCLE》降价 10% 现价 ¥4.5（原价 ¥5）。",
         "sources": [
           {
-            "title": "Night Study: Korean Ghost Stories 降价 15% 现价 ¥21.25 原价 ¥25",
+            "title": "Escalation: Storm the Fort 降价 33% 现价 ¥23.45 原价 ¥35",
             "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5464180/"
+            "url": "https://store.steampowered.com/app/5792500/"
           },
           {
-            "title": "Dome Sweet Dome 降价 10% 现价 ¥19.8 原价 ¥22",
+            "title": "CIRCLE 降价 10% 现价 ¥4.5 原价 ¥5",
             "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5804740/"
-          },
-          {
-            "title": "Bus Driving Game: Hamanodai City Bus 降价 10% 现价 ¥63 原价 ¥70",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5817030/"
-          },
-          {
-            "title": "Kynterra 现价 ¥39",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5795360/"
+            "url": "https://store.steampowered.com/app/5810010/"
           }
         ]
       },
       {
-        "topic": "Steam即将推出游戏",
+        "topic": "Steam 即将推出游戏",
         "category": "新品",
-        "overview": "Steam即将推出列表包括《Build the Tower: Paris 1889》《Yokai Koi-Koi Soundtrack》《Delivery Survivors》《No More BzZz》《Reflex Blitz》和《种了一颗星球》。",
+        "overview": "Steam 即将推出区列出《Delivery Survivors》《No More BzZz》《种了一颗星球》等多款游戏。",
         "sources": [
-          {
-            "title": "Build the Tower: Paris 1889",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/4303740/"
-          },
-          {
-            "title": "Yokai Koi-Koi Soundtrack",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5850260/"
-          },
           {
             "title": "Delivery Survivors",
             "source": "Steam 即将推出",
@@ -82,42 +57,35 @@
             "title": "No More BzZz",
             "source": "Steam 即将推出",
             "url": "https://store.steampowered.com/app/5695060/"
-          }
-        ]
-      },
-      {
-        "topic": "《羊了个羊》公司治理纠纷",
-        "category": "瓜",
-        "overview": "报道称《羊了个羊》公司治理纠纷引发关注，但该纠纷不影响游戏。",
-        "sources": [
+          },
           {
-            "title": "“羊了个羊”：不影响游戏 公司治理纠纷引发关注 - 中华网娱乐",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBHWVAzRGdGbW5rSElyTElfU0hTandIcFZxOTNoZlVoUnpoUUpOZ0JUQ0YteEt4NmRReFdPZGhNTVRKb0hRSVlvX2ZUOU5zM25HdDZvY05hcDc3S3VJcUZ5Z08zVHhXV1JtbnFhRzBWX3lIdEtZ?oc=5"
+            "title": "种了一颗星球",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5450050/"
           }
         ]
       },
       {
-        "topic": "《Ghost of Yōtei》主题节日饮品",
+        "topic": "《原子之心：The CUBE》首支实机公布",
         "category": "动态",
-        "overview": "X上发布了一条受《Ghost of Yōtei》世界启发的节日饮品宣传内容，称其为假日游戏时光带来清爽收尾。",
+        "overview": "《原子之心：The CUBE》公布首支实机画面，Mundfish 联合创始人谈及《原子之心》的视觉特色。",
         "sources": [
           {
-            "title": "A quiet moment before the next journey. ❄️ Inspired by the world of Ghost of Yōtei, this festive brew brings a refreshing finish to your holiday gaming session. - X",
+            "title": "《原子之心：The CUBE》首支实机公布，Mundfish联合创始人谈《原子之心》的视觉特色",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1PNlpYYXJFS3ZHRDFZMHNIYno4b3k5Ml9EOWRHak1sMHBSMUJCWTAxdW9ZcXdmX3pKbHBoQVRHV0RPenhDSjFnUUdiTTVWMTVxM0MwZlJLZURTdDF5SUotSUJ1YW9rM00?oc=5"
+            "url": "https://www.gcores.com/videos/224163"
           }
         ]
       },
       {
-        "topic": "宫本茂谈游戏行业",
+        "topic": "《SuperMarket Mess!》登陆 Nintendo Switch 2",
         "category": "动态",
-        "overview": "前PlayStation负责人表示，在游戏行业中“条条大路”都通向任天堂的宫本茂。",
+        "overview": "《SuperMarket Mess!》在 Nintendo Switch 2 上展示实机玩法，主打记忆购物清单的玩法。",
         "sources": [
           {
-            "title": "In gaming, \"all roads lead\" from Nintendo's Shigeru Miyamoto, says ex-PlayStation boss",
+            "title": "Grab a cart and give your memory a workout 🛒 SuperMarket Mess! on Nintendo Switch 2 is all about remembering where everything goes, and @nintendo_hall_ shows it in action in this gameplay video. How good is your shopping-list memory? https://t.co/d3V - X",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.gamesradar.com/platforms/nintendo/in-gaming-all-roads-lead-from-nintendos-shigeru-miyamoto-says-ex-playstation-boss-an-inspiration-to-everybody-in-the-industry/"
+            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBxbWRUeEhTN1pjODlmTk5aWnlOMUQyWDJhbWRqWi1BaldUNndYWGlYcGJzTW9WcC1nX2o1bXVpaDdUbG4wa1ZiT2ZuWjRsaGp5Mzg1bDdxdkJQZnFQX2FxMDc2N2s?oc=5"
           }
         ]
       }
@@ -145,16 +113,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
     },
     {
-      "name": "Stardew Valley",
-      "appid": 413150,
-      "url": "https://store.steampowered.com/app/413150/",
-      "discount": 40,
-      "price": 28.8,
-      "original": 48,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
-    },
-    {
       "name": "Grand Theft Auto V 增强版",
       "appid": 3240220,
       "url": "https://store.steampowered.com/app/3240220/",
@@ -165,24 +123,14 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
     },
     {
-      "name": "Raft",
-      "appid": 648800,
-      "url": "https://store.steampowered.com/app/648800/",
-      "discount": 33,
-      "price": 51.59,
-      "original": 77,
+      "name": "Stardew Valley",
+      "appid": 413150,
+      "url": "https://store.steampowered.com/app/413150/",
+      "discount": 40,
+      "price": 28.8,
+      "original": 48,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648800/capsule_616x353.jpg?t=1727184011"
-    },
-    {
-      "name": "Sons Of The Forest",
-      "appid": 1326470,
-      "url": "https://store.steampowered.com/app/1326470/",
-      "discount": 73,
-      "price": 29.16,
-      "original": 108,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
     },
     {
       "name": "艾尔登法环",
@@ -195,6 +143,26 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
     },
     {
+      "name": "Sons Of The Forest",
+      "appid": 1326470,
+      "url": "https://store.steampowered.com/app/1326470/",
+      "discount": 73,
+      "price": 29.16,
+      "original": 108,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
+    },
+    {
+      "name": "Raft",
+      "appid": 648800,
+      "url": "https://store.steampowered.com/app/648800/",
+      "discount": 33,
+      "price": 51.59,
+      "original": 77,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648800/capsule_616x353.jpg?t=1727184011"
+    },
+    {
       "name": "双影奇境",
       "appid": 2001120,
       "url": "https://store.steampowered.com/app/2001120/",
@@ -205,17 +173,37 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
     },
     {
-      "name": "Red Dead Redemption 2",
-      "appid": 1174180,
-      "url": "https://store.steampowered.com/app/1174180/",
+      "name": "Overcooked! 2",
+      "appid": 728880,
+      "url": "https://store.steampowered.com/app/728880/",
       "discount": 75,
-      "price": 69.75,
-      "original": 279,
+      "price": 24.5,
+      "original": 98,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/9c4547eaf7c8588c2d6930457b404f943e4fb764/capsule_616x353_schinese.jpg?t=1797850430"
     }
   ],
   "newReleases": [
+    {
+      "name": "Escalation: Storm the Fort",
+      "appid": 5792500,
+      "url": "https://store.steampowered.com/app/5792500/",
+      "discount": 33,
+      "price": 23.45,
+      "original": 35,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5792500/1ac0a1973026c5392045feba3eb00d101b6f92f0/capsule_616x353.jpg?t=1798538266"
+    },
+    {
+      "name": "CIRCLE",
+      "appid": 5810010,
+      "url": "https://store.steampowered.com/app/5810010/",
+      "discount": 10,
+      "price": 4.5,
+      "original": 5,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5810010/1c3e51b67f2e78f24e3e96d4f6e268248a5e9657/capsule_616x353.jpg?t=1798536078"
+    },
     {
       "name": "Night Study: Korean Ghost Stories",
       "appid": 5464180,
@@ -395,49 +383,9 @@
       "original": 19,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5783190/f675dec00190dae7c38070c7f9b1ead5c6d93949/capsule_616x353.jpg?t=1798521494"
-    },
-    {
-      "name": "Slagmarken: Hidden Ranks",
-      "appid": 5799360,
-      "url": "https://store.steampowered.com/app/5799360/",
-      "discount": null,
-      "price": 0,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5799360/bf0817a09f9c7f6ef225e9b900a32b720ff792f2/capsule_616x353.jpg?t=1798508632"
-    },
-    {
-      "name": "ガッチャ！サバイバー",
-      "appid": 4560870,
-      "url": "https://store.steampowered.com/app/4560870/",
-      "discount": 20,
-      "price": 24.8,
-      "original": 31,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4560870/3b4d936e88ac60ab187067cb5a2b5d1c370d69c3/capsule_616x353.jpg?t=1798509068"
     }
   ],
   "comingSoon": [
-    {
-      "name": "Build the Tower: Paris 1889",
-      "appid": 4303740,
-      "url": "https://store.steampowered.com/app/4303740/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4303740/2de4dad3fc0cfc9d63e433c9db3b31e049e6653d/capsule_616x353.jpg?t=1798382624"
-    },
-    {
-      "name": "Yokai Koi-Koi Soundtrack",
-      "appid": 5850260,
-      "url": "https://store.steampowered.com/app/5850260/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5850260/2b9def6fa228bd7e1a676f8ad3b99b9a78b46d4c/capsule_616x353_schinese.jpg?t=1798278724"
-    },
     {
       "name": "Delivery Survivors",
       "appid": 4033640,
@@ -459,16 +407,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5695060/2b7f15204518e2fde30a4c1cbbeb79444488822c/capsule_616x353.jpg?t=1798437336"
     },
     {
-      "name": "Reflex Blitz",
-      "appid": 4179320,
-      "url": "https://store.steampowered.com/app/4179320/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4179320/8985de11b9e5ec62421eac36334e4bdbb7d57989/capsule_616x353.jpg?t=1797956274"
-    },
-    {
       "name": "种了一颗星球",
       "appid": 5450050,
       "url": "https://store.steampowered.com/app/5450050/",
@@ -477,6 +415,16 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5450050/0a1a257a878a90e632566fb303f652c13e193845/capsule_616x353_schinese.jpg?t=1798442322"
+    },
+    {
+      "name": "Reflex Blitz",
+      "appid": 4179320,
+      "url": "https://store.steampowered.com/app/4179320/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4179320/8985de11b9e5ec62421eac36334e4bdbb7d57989/capsule_616x353.jpg?t=1797956274"
     },
     {
       "name": "Kurs & Chaos",
@@ -517,9 +465,29 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4482970/5e251dd08a2e20392503134af9a9a87a07dcc672/capsule_616x353_schinese.jpg?t=1798023329"
+    },
+    {
+      "name": "Parsecs",
+      "appid": 5779650,
+      "url": "https://store.steampowered.com/app/5779650/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5779650/f81f1ddef41584beabd6d26f78b18be5b05bfaae/capsule_616x353.jpg?t=1797343497"
+    },
+    {
+      "name": "リサイクルショップ回向",
+      "appid": 5110300,
+      "url": "https://store.steampowered.com/app/5110300/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5110300/f981cf14cde6beafc22639172638e44f5133246e/capsule_616x353.jpg?t=1797382907"
     }
   ],
   "myGames": null,
-  "fp": "21f3602d52f83808",
+  "fp": "3b6b06a80ac3a141",
   "note": ""
 }
