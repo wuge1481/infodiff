@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-29T04:51:25.660Z",
+  "updatedAt": "2026-12-29T06:14:29.276Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam 多款大作特价",
+        "topic": "Steam多款大作限时特价",
         "category": "折扣",
-        "overview": "Steam 特价列表中，《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《赛博朋克 2077》降价 70% 现价 ¥89.4（原价 ¥298）。",
+        "overview": "Steam 特价列表中多款游戏降价，其中《双人成行》降价80%现价¥39.6（原价¥198），《Red Dead Redemption 2》降价75%现价¥69.75（原价¥279），《赛博朋克2077》降价70%现价¥89.4（原价¥298）。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -27,90 +27,63 @@
         ]
       },
       {
-        "topic": "Steam 特价中档折扣游戏",
-        "category": "折扣",
-        "overview": "《Grand Theft Auto V 增强版》降价 50% 现价 ¥74.5（原价 ¥149），《Stardew Valley》降价 40% 现价 ¥28.8（原价 ¥48），《博德之门3》与《艾尔登法环》均降价 35%，现价分别为 ¥174.2 和 ¥193.7。",
-        "sources": [
-          {
-            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1086940/"
-          },
-          {
-            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/413150/"
-          },
-          {
-            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
-          },
-          {
-            "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1245620/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam 新品上架与折扣",
+        "topic": "Steam新品与降价新品",
         "category": "新品",
-        "overview": "Steam 新品包括《Ekoman》（降价 25%，现价 ¥37.5）、《Seam of the Abyss》（降价 40%，现价 ¥21）、《万古仙途》（降价 10%，现价 ¥9）和《ティア表人狼》（降价 25%，现价 ¥14.25）。",
+        "overview": "Steam 新品列表包含《Sloth Sledding Extreme》现价¥42.96、《Hearthrealm Idle》、《天尊传奇》等；其中《Ekoman》降价25%现价¥37.5（原价¥50），《Seam of the Abyss》降价40%现价¥21（原价¥35）。",
         "sources": [
+          {
+            "title": "Sloth Sledding Extreme 现价 ¥42.96",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5662810/"
+          },
+          {
+            "title": "Hearthrealm Idle",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5684440/"
+          },
           {
             "title": "Ekoman 降价 25% 现价 ¥37.5 原价 ¥50",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/4074400/"
           },
           {
-            "title": "万古仙途 降价 10% 现价 ¥9 原价 ¥10",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5117110/"
-          },
-          {
             "title": "Seam of the Abyss 降价 40% 现价 ¥21 原价 ¥35",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/5771360/"
-          },
-          {
-            "title": "ティア表人狼 降价 25% 现价 ¥14.25 原价 ¥19",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5783190/"
           }
         ]
       },
       {
-        "topic": "Steam 即将推出游戏",
+        "topic": "Steam即将推出游戏",
         "category": "新品",
-        "overview": "Steam 即将推出列表包含《Sloth Sledding Extreme》《Count Your Sheep》《Handle With Karma》《月光小队》《Quintward - 魔石五子棋》等作品。",
+        "overview": "Steam 即将推出列表包括《Handle With Karma》、《20 turns or everyone dies Soundtrack》、《月光小队》、《Quintward - 魔石五子棋》、《Build the Tower: Paris 1889》和《Yokai Koi-Koi Soundtrack》。",
         "sources": [
-          {
-            "title": "Sloth Sledding Extreme",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5662810/"
-          },
-          {
-            "title": "Count Your Sheep",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5808580/"
-          },
           {
             "title": "Handle With Karma",
             "source": "Steam 即将推出",
             "url": "https://store.steampowered.com/app/5796290/"
           },
           {
+            "title": "20 turns or everyone dies Soundtrack",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5870810/"
+          },
+          {
             "title": "月光小队",
             "source": "Steam 即将推出",
             "url": "https://store.steampowered.com/app/5822370/"
+          },
+          {
+            "title": "Quintward - 魔石五子棋",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5816960/"
           }
         ]
       },
       {
-        "topic": "悬疑恋爱互动影游首曝",
+        "topic": "《NOIA-伊始之梦与终焉之境》首曝PV",
         "category": "新品",
-        "overview": "悬疑恋爱二次元互动影游《NOIA-伊始之梦与终焉之境》首曝 PV。",
+        "overview": "悬疑恋爱二次元互动影游《NOIA-伊始之梦与终焉之境》首次曝光PV。",
         "sources": [
           {
             "title": "悬疑恋爱二次元互动影游《NOIA-伊始之梦与终焉之境》首曝PV",
@@ -120,14 +93,26 @@
         ]
       },
       {
-        "topic": "台北游戏展阵容公开",
+        "topic": "台北游戏展主要阵容公开",
         "category": "动态",
-        "overview": "卡普空、任天堂、NEOWIZ 等厂商公开台北游戏展主要阵容。",
+        "overview": "卡普空、任天堂、NEOWIZ等厂商公开了台北游戏展的主要参展阵容。",
         "sources": [
           {
             "title": "卡普空、任天堂、NEOWIZ等公开台北游戏展主要阵容 - 게임메카",
             "source": "社会学科/赛事 / 新游 / 行业",
             "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9wSXV4VUxqY1pyT3E4RjdsVWNENHNTUVhpUWJZYmZ3NmNQMmNSenpBdDNMNDlmQV85NnkzWmRCWDc5d1lmT29TQzRLRXVzY1RDTWFJTFJhWlk5MW1y?oc=5"
+          }
+        ]
+      },
+      {
+        "topic": "摩尔线程MTT S180登场",
+        "category": "动态",
+        "overview": "摩尔线程MTT S180登场，材料称其96GB显存为世界第一，并称可畅玩3A游戏大作。",
+        "sources": [
+          {
+            "title": "国产显卡96GB显存世界第一！摩尔线程MTT S180登场，3A游戏大作全部畅玩 - 同花顺财经",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5qWEFHajBKSGhEQlRLMFpieHhIX2N2OHFVVUlFZEhEbEQtYk4ybjlLUlFDV09MM0lQXzNHMHVVOXU2MmlDUXlET2kyZnRmM01WNTR6bTA2Zm9nek50VndwYktn?oc=5"
           }
         ]
       }
@@ -185,16 +170,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
     },
     {
-      "name": "Red Dead Redemption 2",
-      "appid": 1174180,
-      "url": "https://store.steampowered.com/app/1174180/",
-      "discount": 75,
-      "price": 69.75,
-      "original": 279,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
-    },
-    {
       "name": "Sons Of The Forest",
       "appid": 1326470,
       "url": "https://store.steampowered.com/app/1326470/",
@@ -203,6 +178,16 @@
       "original": 108,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
+    },
+    {
+      "name": "Red Dead Redemption 2",
+      "appid": 1174180,
+      "url": "https://store.steampowered.com/app/1174180/",
+      "discount": 75,
+      "price": 69.75,
+      "original": 279,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
     },
     {
       "name": "双影奇境",
@@ -226,6 +211,26 @@
     }
   ],
   "newReleases": [
+    {
+      "name": "Sloth Sledding Extreme",
+      "appid": 5662810,
+      "url": "https://store.steampowered.com/app/5662810/",
+      "discount": null,
+      "price": 42.96,
+      "original": 42.96,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5662810/df461fb1c69892fa250722ec1f0e4324fe2efc8b/capsule_616x353.jpg?t=1798520426"
+    },
+    {
+      "name": "Hearthrealm Idle",
+      "appid": 5684440,
+      "url": "https://store.steampowered.com/app/5684440/",
+      "discount": null,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5684440/3bc513faedb034ee404c789a376b71efdee68f24/capsule_616x353.jpg?t=1798520139"
+    },
     {
       "name": "Ekoman",
       "appid": 4074400,
@@ -267,6 +272,26 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5673080/9277b96617eaa0ac388a174105ff2bccefe2b994/capsule_616x353_schinese.jpg?t=1798513670"
     },
     {
+      "name": "Lost Cat Showa Town",
+      "appid": 5117710,
+      "url": "https://store.steampowered.com/app/5117710/",
+      "discount": 15,
+      "price": 12.75,
+      "original": 15,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5117710/6c190d4dcf0af69405fa17bdb7203b0e51ea7682/capsule_616x353.jpg?t=1798512662"
+    },
+    {
+      "name": "Wok Battle",
+      "appid": 5822120,
+      "url": "https://store.steampowered.com/app/5822120/",
+      "discount": 20,
+      "price": 28,
+      "original": 35,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5822120/ecac76c2cb6cbe2308c1f31a8a294914627feb0a/capsule_616x353.jpg?t=1798511744"
+    },
+    {
       "name": "ティア表人狼",
       "appid": 5783190,
       "url": "https://store.steampowered.com/app/5783190/",
@@ -274,7 +299,7 @@
       "price": 14.25,
       "original": 19,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5783190/f675dec00190dae7c38070c7f9b1ead5c6d93949/capsule_616x353.jpg?t=1798509970"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5783190/f675dec00190dae7c38070c7f9b1ead5c6d93949/capsule_616x353.jpg?t=1798521494"
     },
     {
       "name": "Slagmarken: Hidden Ranks",
@@ -287,6 +312,26 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5799360/bf0817a09f9c7f6ef225e9b900a32b720ff792f2/capsule_616x353.jpg?t=1798508632"
     },
     {
+      "name": "ガッチャ！サバイバー",
+      "appid": 4560870,
+      "url": "https://store.steampowered.com/app/4560870/",
+      "discount": 20,
+      "price": 24.8,
+      "original": 31,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4560870/3b4d936e88ac60ab187067cb5a2b5d1c370d69c3/capsule_616x353.jpg?t=1798509068"
+    },
+    {
+      "name": "Oaktop: Board & Card Games",
+      "appid": 5638800,
+      "url": "https://store.steampowered.com/app/5638800/",
+      "discount": 15,
+      "price": 41.65,
+      "original": 49,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5638800/26d3b2cc6a9debcef46da030ffb1047eb5e3947b/capsule_616x353.jpg?t=1798505287"
+    },
+    {
       "name": "Carry Crew",
       "appid": 5603020,
       "url": "https://store.steampowered.com/app/5603020/",
@@ -294,7 +339,7 @@
       "price": 22.5,
       "original": 25,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5603020/d878ca67b4f669d2ab4bac0b5de7463751510915/capsule_616x353.jpg?t=1798504841"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5603020/d878ca67b4f669d2ab4bac0b5de7463751510915/capsule_616x353.jpg?t=1798521805"
     },
     {
       "name": "Super-duper NetHack",
@@ -327,6 +372,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2967820/81dbc75c6c190e967ba94f9f50f393f949a5872e/capsule_616x353.jpg?t=1798499183"
     },
     {
+      "name": "Cinder Vigil - Lion Tuan",
+      "appid": 5927380,
+      "url": "https://store.steampowered.com/app/5927380/",
+      "discount": null,
+      "price": 12,
+      "original": 12,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5927380/2ea74e201f4f09671ac0d9c09639348f42fd9bfd/capsule_616x353.jpg?t=1798498403"
+    },
+    {
       "name": "Menacetide",
       "appid": 4095500,
       "url": "https://store.steampowered.com/app/4095500/",
@@ -355,99 +410,9 @@
       "original": 13,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5685280/4efd9bd2333e72be642c13afacc34f3b2f781991/capsule_616x353.jpg?t=1798492474"
-    },
-    {
-      "name": "消灭百亿蚊子",
-      "appid": 5803840,
-      "url": "https://store.steampowered.com/app/5803840/",
-      "discount": 10,
-      "price": 11.7,
-      "original": 13,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5803840/050df754cc94545524c04d81620b19d54aba0688/capsule_616x353_schinese.jpg?t=1798492260"
-    },
-    {
-      "name": "CubeRPG",
-      "appid": 4900680,
-      "url": "https://store.steampowered.com/app/4900680/",
-      "discount": 10,
-      "price": 65.7,
-      "original": 73,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4900680/1ea8e17d866d05552a574b9d55e10d5f2cd3ea06/capsule_616x353.jpg?t=1798489981"
-    },
-    {
-      "name": "EVERYONE SAYS B",
-      "appid": 5308370,
-      "url": "https://store.steampowered.com/app/5308370/",
-      "discount": 40,
-      "price": 3,
-      "original": 5,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5308370/a0cdf9170dd43b356c6d67ae56a6dd4ebd60cce9/capsule_616x353.jpg?t=1798493979"
-    },
-    {
-      "name": "Tactical Tile Breaker Incremental",
-      "appid": 5073470,
-      "url": "https://store.steampowered.com/app/5073470/",
-      "discount": 38,
-      "price": 14.7,
-      "original": 23.72,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5073470/26f80d6ee82612a5c9d583ec20696aa3ef34cd1f/capsule_616x353.jpg?t=1798486376"
-    },
-    {
-      "name": "Mutant Farm",
-      "appid": 5478930,
-      "url": "https://store.steampowered.com/app/5478930/",
-      "discount": null,
-      "price": 15,
-      "original": 15,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5478930/24f890540b90104a7a6ab9b07585ac5f5b1ebfb8/capsule_616x353.jpg?t=1798505462"
-    },
-    {
-      "name": "Absorber 2",
-      "appid": 3660370,
-      "url": "https://store.steampowered.com/app/3660370/",
-      "discount": 10,
-      "price": 19.8,
-      "original": 22,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3660370/c2d4c59051daba29741a71fec1e2523fdf87ad80/capsule_616x353.jpg?t=1798485558"
-    },
-    {
-      "name": "Look-Book-Worm!",
-      "appid": 5117530,
-      "url": "https://store.steampowered.com/app/5117530/",
-      "discount": 15,
-      "price": 12.75,
-      "original": 15,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5117530/5dd49f4813997ec6c44758b38117d36df3fb214f/capsule_616x353.jpg?t=1798484778"
     }
   ],
   "comingSoon": [
-    {
-      "name": "Sloth Sledding Extreme",
-      "appid": 5662810,
-      "url": "https://store.steampowered.com/app/5662810/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5662810/df461fb1c69892fa250722ec1f0e4324fe2efc8b/capsule_616x353.jpg?t=1797274623"
-    },
-    {
-      "name": "Count Your Sheep",
-      "appid": 5808580,
-      "url": "https://store.steampowered.com/app/5808580/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5808580/8e1fc7620ee2c236704eec5dab7604b2405b99a5/capsule_616x353.jpg?t=1798391187"
-    },
     {
       "name": "Handle With Karma",
       "appid": 5796290,
@@ -527,9 +492,29 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5695060/2b7f15204518e2fde30a4c1cbbeb79444488822c/capsule_616x353.jpg?t=1798437336"
+    },
+    {
+      "name": "Reflex Blitz",
+      "appid": 4179320,
+      "url": "https://store.steampowered.com/app/4179320/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4179320/8985de11b9e5ec62421eac36334e4bdbb7d57989/capsule_616x353.jpg?t=1797956274"
+    },
+    {
+      "name": "种了一颗星球",
+      "appid": 5450050,
+      "url": "https://store.steampowered.com/app/5450050/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5450050/0a1a257a878a90e632566fb303f652c13e193845/capsule_616x353_schinese.jpg?t=1798442322"
     }
   ],
   "myGames": null,
-  "fp": "9a4561e5accc8ece",
+  "fp": "da9927c23524b328",
   "note": ""
 }
