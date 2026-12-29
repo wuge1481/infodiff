@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-29T06:14:29.276Z",
+  "updatedAt": "2026-12-29T06:24:48.893Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam多款大作限时特价",
+        "topic": "Steam多款大作开启特价",
         "category": "折扣",
-        "overview": "Steam 特价列表中多款游戏降价，其中《双人成行》降价80%现价¥39.6（原价¥198），《Red Dead Redemption 2》降价75%现价¥69.75（原价¥279），《赛博朋克2077》降价70%现价¥89.4（原价¥298）。",
+        "overview": "Steam特价列表中《双人成行》现价¥39.6（原价¥198）、《博德之门3》现价¥174.2（原价¥268）、《艾尔登法环》现价¥193.7（原价¥298）、《赛博朋克2077》现价¥89.4（原价¥298）、《Red Dead Redemption 2》现价¥69.75（原价¥279）等多款游戏降价。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -15,22 +15,32 @@
             "url": "https://store.steampowered.com/app/1426210/"
           },
           {
+            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1086940/"
+          },
+          {
+            "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1245620/"
+          },
+          {
             "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/1174180/"
-          },
-          {
-            "title": "赛博朋克 2077 降价 70% 现价 ¥89.4 原价 ¥298",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1091500/"
           }
         ]
       },
       {
-        "topic": "Steam新品与降价新品",
+        "topic": "Steam新品上架与折扣",
         "category": "新品",
-        "overview": "Steam 新品列表包含《Sloth Sledding Extreme》现价¥42.96、《Hearthrealm Idle》、《天尊传奇》等；其中《Ekoman》降价25%现价¥37.5（原价¥50），《Seam of the Abyss》降价40%现价¥21（原价¥35）。",
+        "overview": "Steam新品包括《Santa Needs You!》现价¥17.6（原价¥22）、《Ekoman》现价¥37.5（原价¥50）、《万古仙途》现价¥9（原价¥10）、《Seam of the Abyss》现价¥21（原价¥35）等，另有《Sloth Sledding Extreme》现价¥42.96及《Hearthrealm Idle》。",
         "sources": [
+          {
+            "title": "Santa Needs You! 降价 20% 现价 ¥17.6 原价 ¥22",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5806490/"
+          },
           {
             "title": "Sloth Sledding Extreme 现价 ¥42.96",
             "source": "Steam 新品",
@@ -45,18 +55,13 @@
             "title": "Ekoman 降价 25% 现价 ¥37.5 原价 ¥50",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/4074400/"
-          },
-          {
-            "title": "Seam of the Abyss 降价 40% 现价 ¥21 原价 ¥35",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5771360/"
           }
         ]
       },
       {
         "topic": "Steam即将推出游戏",
         "category": "新品",
-        "overview": "Steam 即将推出列表包括《Handle With Karma》、《20 turns or everyone dies Soundtrack》、《月光小队》、《Quintward - 魔石五子棋》、《Build the Tower: Paris 1889》和《Yokai Koi-Koi Soundtrack》。",
+        "overview": "Steam即将推出列表包含《Handle With Karma》《20 turns or everyone dies Soundtrack》《月光小队》《Quintward - 魔石五子棋》《Build the Tower: Paris 1889》《Yokai Koi-Koi Soundtrack》。",
         "sources": [
           {
             "title": "Handle With Karma",
@@ -81,9 +86,9 @@
         ]
       },
       {
-        "topic": "《NOIA-伊始之梦与终焉之境》首曝PV",
+        "topic": "悬疑恋爱互动影游首曝PV",
         "category": "新品",
-        "overview": "悬疑恋爱二次元互动影游《NOIA-伊始之梦与终焉之境》首次曝光PV。",
+        "overview": "悬疑恋爱二次元互动影游《NOIA-伊始之梦与终焉之境》首曝PV。",
         "sources": [
           {
             "title": "悬疑恋爱二次元互动影游《NOIA-伊始之梦与终焉之境》首曝PV",
@@ -95,7 +100,7 @@
       {
         "topic": "台北游戏展主要阵容公开",
         "category": "动态",
-        "overview": "卡普空、任天堂、NEOWIZ等厂商公开了台北游戏展的主要参展阵容。",
+        "overview": "卡普空、任天堂、NEOWIZ等厂商公开台北游戏展主要阵容。",
         "sources": [
           {
             "title": "卡普空、任天堂、NEOWIZ等公开台北游戏展主要阵容 - 게임메카",
@@ -107,7 +112,7 @@
       {
         "topic": "摩尔线程MTT S180登场",
         "category": "动态",
-        "overview": "摩尔线程MTT S180登场，材料称其96GB显存为世界第一，并称可畅玩3A游戏大作。",
+        "overview": "摩尔线程MTT S180登场，报道称其96GB显存为世界第一，可畅玩3A游戏大作。",
         "sources": [
           {
             "title": "国产显卡96GB显存世界第一！摩尔线程MTT S180登场，3A游戏大作全部畅玩 - 同花顺财经",
@@ -211,6 +216,16 @@
     }
   ],
   "newReleases": [
+    {
+      "name": "Santa Needs You!",
+      "appid": 5806490,
+      "url": "https://store.steampowered.com/app/5806490/",
+      "discount": 20,
+      "price": 17.6,
+      "original": 22,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5806490/a857b19ab56ead794549cb803938023b4bf1e109/capsule_616x353.jpg?t=1798522225"
+    },
     {
       "name": "Sloth Sledding Extreme",
       "appid": 5662810,
@@ -400,16 +415,6 @@
       "original": 22,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5686660/ea8b7bff87a632d90ebfbb5cb6a4e8c7197be65d/capsule_616x353.jpg?t=1798493624"
-    },
-    {
-      "name": "GLOOPRESS",
-      "appid": 5685280,
-      "url": "https://store.steampowered.com/app/5685280/",
-      "discount": 25,
-      "price": 9.75,
-      "original": 13,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5685280/4efd9bd2333e72be642c13afacc34f3b2f781991/capsule_616x353.jpg?t=1798492474"
     }
   ],
   "comingSoon": [
@@ -515,6 +520,6 @@
     }
   ],
   "myGames": null,
-  "fp": "da9927c23524b328",
+  "fp": "f95587c7d39d1f5c",
   "note": ""
 }

@@ -161,7 +161,7 @@
       "current": {
         "temp": 19,
         "apparent": 18,
-        "humidity": 48,
+        "humidity": 47,
         "wind": 5,
         "code": 0,
         "text": "晴",
@@ -237,13 +237,13 @@
     {
       "name": "深圳",
       "current": {
-        "temp": 21,
+        "temp": 22,
         "apparent": 22,
         "humidity": 53,
         "wind": 6,
-        "code": 0,
-        "text": "晴",
-        "icon": "☀️"
+        "code": 1,
+        "text": "大部晴",
+        "icon": "🌤️"
       },
       "daily": [
         {
@@ -313,5 +313,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-29T06:14:05.625Z"
+  "updatedAt": "2026-12-29T06:24:28.418Z"
 }
