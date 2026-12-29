@@ -1,7 +1,113 @@
 {
-  "updatedAt": "2026-12-29T07:34:54.310Z",
+  "updatedAt": "2026-12-29T08:06:49.083Z",
   "stale": false,
-  "brief": null,
+  "brief": {
+    "summary": "游戏圈速览",
+    "items": [
+      {
+        "topic": "Steam多款游戏特价促销",
+        "category": "折扣",
+        "overview": "Steam特价列表中，《双人成行》降价80%现价¥39.6（原价¥198），《Red Dead Redemption 2》降价75%现价¥69.75（原价¥279），《Sons Of The Forest》降价73%现价¥29.16（原价¥108）。另有《博德之门3》《艾尔登法环》均降价35%，《Stardew Valley》《双影奇境》均降价40%。",
+        "sources": [
+          {
+            "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1426210/"
+          },
+          {
+            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1086940/"
+          },
+          {
+            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/413150/"
+          },
+          {
+            "title": "Sons Of The Forest 降价 73% 现价 ¥29.16 原价 ¥108",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1326470/"
+          }
+        ]
+      },
+      {
+        "topic": "Steam新品上架及折扣",
+        "category": "新品",
+        "overview": "Steam新品包括《Santa Needs You!》降价20%现价¥17.6（原价¥22）、《Ekoman》降价25%现价¥37.5（原价¥50）、《Seam of the Abyss》降价40%现价¥21（原价¥35）、《万古仙途》降价10%现价¥9（原价¥10）。此外《Sloth Sledding Extreme》现价¥42.96，《Hearthrealm Idle》上架。",
+        "sources": [
+          {
+            "title": "Santa Needs You! 降价 20% 现价 ¥17.6 原价 ¥22",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5806490/"
+          },
+          {
+            "title": "Sloth Sledding Extreme 现价 ¥42.96",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5662810/"
+          },
+          {
+            "title": "Hearthrealm Idle",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5684440/"
+          },
+          {
+            "title": "Ekoman 降价 25% 现价 ¥37.5 原价 ¥50",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/4074400/"
+          }
+        ]
+      },
+      {
+        "topic": "悬疑恋爱二次元互动影游首曝PV",
+        "category": "新品",
+        "overview": "悬疑恋爱二次元互动影游《NOIA-伊始之梦与终焉之境》首曝PV。",
+        "sources": [
+          {
+            "title": "悬疑恋爱二次元互动影游《NOIA-伊始之梦与终焉之境》首曝PV",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.gcores.com/articles/224147"
+          }
+        ]
+      },
+      {
+        "topic": "卡普空、任天堂、NEOWIZ等公开台北游戏展阵容",
+        "category": "动态",
+        "overview": "卡普空、任天堂、NEOWIZ等厂商公开台北游戏展主要阵容。",
+        "sources": [
+          {
+            "title": "卡普空、任天堂、NEOWIZ等公开台北游戏展主要阵容 - 게임메카",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9wSXV4VUxqY1pyT3E4RjdsVWNENHNTUVhpUWJZYmZ3NmNQMmNSenpBdDNMNDlmQV85NnkzWmRCWDc5d1lmT29TQzRLRXVzY1RDTWFJTFJhWlk5MW1y?oc=5"
+          }
+        ]
+      },
+      {
+        "topic": "D&D 2026年发布内容评述",
+        "category": "动态",
+        "overview": "有文章评述D&D 2026年发布内容，讨论5.5e新时代的承诺与问题。",
+        "sources": [
+          {
+            "title": "D&D’s 2026 Releases Review: The Promise and Problems of 5.5e’s New Era",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.polygon.com/dnd-dungeons-dragons-2026-releases-review-new-era/"
+          }
+        ]
+      },
+      {
+        "topic": "视频博主免费直播现象分析",
+        "category": "动态",
+        "overview": "有文章分析从电竞到NBA为何都在让视频博主免费直播。",
+        "sources": [
+          {
+            "title": "从电竞到NBA，为何都在让视频博主免费直播？ - 36Kr",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5HV2Uwd0RMNm96aC1aTXBZeGlqeEVPWHp1RjVfVGR0eV9SMFlzQUhiVkR5NXFqNTlTdlZ1dHkxb3RHMUtJSEJ2VXdEbndIYVU?oc=5"
+          }
+        ]
+      }
+    ]
+  },
   "specials": [
     {
       "name": "双人成行",
@@ -14,16 +120,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
     },
     {
-      "name": "Stardew Valley",
-      "appid": 413150,
-      "url": "https://store.steampowered.com/app/413150/",
-      "discount": 40,
-      "price": 28.8,
-      "original": 48,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
-    },
-    {
       "name": "博德之门3",
       "appid": 1086940,
       "url": "https://store.steampowered.com/app/1086940/",
@@ -32,6 +128,16 @@
       "original": 268,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
+    },
+    {
+      "name": "Stardew Valley",
+      "appid": 413150,
+      "url": "https://store.steampowered.com/app/413150/",
+      "discount": 40,
+      "price": 28.8,
+      "original": 48,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
     },
     {
       "name": "Grand Theft Auto V 增强版",
@@ -54,6 +160,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
     },
     {
+      "name": "Raft",
+      "appid": 648800,
+      "url": "https://store.steampowered.com/app/648800/",
+      "discount": 33,
+      "price": 51.59,
+      "original": 77,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648800/capsule_616x353.jpg?t=1727184011"
+    },
+    {
       "name": "艾尔登法环",
       "appid": 1245620,
       "url": "https://store.steampowered.com/app/1245620/",
@@ -72,16 +188,6 @@
       "original": 198,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
-    },
-    {
-      "name": "Raft",
-      "appid": 648800,
-      "url": "https://store.steampowered.com/app/648800/",
-      "discount": 33,
-      "price": 51.59,
-      "original": 77,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648800/capsule_616x353.jpg?t=1727184011"
     },
     {
       "name": "Red Dead Redemption 2",
@@ -325,7 +431,7 @@
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5816960/de8411454e543356bdcf5465792713b8d8843921/capsule_616x353.jpg?t=1798291720"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5816960/de8411454e543356bdcf5465792713b8d8843921/capsule_616x353.jpg?t=1798531362"
     },
     {
       "name": "Build the Tower: Paris 1889",
@@ -391,14 +497,14 @@
       "name": "挂机三国志 - 汉室薪火·开发者支持包",
       "appid": 5802180,
       "url": "https://store.steampowered.com/app/5802180/",
-      "discount": null,
-      "price": null,
-      "original": null,
+      "discount": 20,
+      "price": 9.6,
+      "original": 12,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5802180/7de7deaed9d09944f0cbaec50f7a0b0c04f3c963/capsule_616x353.jpg?t=1798076943"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5802180/7de7deaed9d09944f0cbaec50f7a0b0c04f3c963/capsule_616x353.jpg?t=1798531534"
     }
   ],
   "myGames": null,
-  "fp": "b6649049f8b8112e",
-  "note": "游戏简报暂不可用"
+  "fp": "dc762247e19ad4c7",
+  "note": ""
 }

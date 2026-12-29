@@ -2,8 +2,29 @@
   "summary": "本期材料有限，请对照各条原始链接阅读。",
   "items": [
     {
-      "topic": "美国对古巴发动空袭",
-      "topicTranslation": "source",
+      "topic": "公安部刑侦局：银企直联遭AI攻击，请企事业单位立即排查安全风险 - 36Kr",
+      "category": "科技/AI",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "公安部刑侦局：银企直联遭AI攻击，请企事业单位立即排查安全风险 - 36Kr",
+          "source": "谷歌新闻·AI",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9JeDB6SWRINXVCV1FjVi11UGUxRGxWVVFvWU9vSnFRZU5Kcks1OVNWOUt5ZW5naDg1Z2lyR09GbmxxUWpncWNmRUFzMnFvX1NfcG1nNlVPd3g?oc=5"
+        },
+        {
+          "title": "AI安全支出变刚性 网安厂商收订单企业客户付现金 - 同花顺财经",
+          "source": "谷歌新闻·AI 治理",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE43U083YzRONjFYRUtCSWhaY0xpVnpwNThtSlNNTjhUZkhXdE82YjdvZFI4Vlk5eEFCSzBYX2NoVkpGUWN5eFlNaXNqUUFFVGRnblFDVkc3MThiOWtsdW1WWA?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "Claude被曝偷偷扫描用户电脑",
       "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -11,22 +32,10 @@
       "next": "",
       "sources": [
         {
-          "title": "US launches airstrikes on Cuba",
-          "source": "Hacker News",
-          "url": "https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "突发：Claude被全网抵制，暗藏扫描器监控用户，Anthropic承认了",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
+          "title": "Claude被曝偷偷扫描用户电脑",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=Claude%E8%A2%AB%E6%9B%9D%E5%81%B7%E5%81%B7%E6%89%AB%E6%8F%8F%E7%94%A8%E6%88%B7%E7%94%B5%E8%84%91"
+        },
         {
           "title": "突发：Claude被全网抵制，暗藏扫描器监控用户，Anthropic承认了",
           "source": "36氪人气榜",
@@ -38,16 +47,6 @@
           "url": "https://www.geekpark.net/news/376057"
         },
         {
-          "title": "Claude被曝偷偷扫描用户电脑",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=Claude%E8%A2%AB%E6%9B%9D%E5%81%B7%E5%81%B7%E6%89%AB%E6%8F%8F%E7%94%A8%E6%88%B7%E7%94%B5%E8%84%91"
-        },
-        {
-          "title": "A/ 在其 claude desktop 中植入过木马模块: umber-finch.bin",
-          "source": "V2EX 热榜",
-          "url": "https://www.v2ex.com/t/1268337"
-        },
-        {
           "title": "Check if Claude Desktop's hidden device check ran on your computer",
           "source": "Hacker News",
           "url": "https://github.com/LayoutXML/Umber-Finch-check"
@@ -56,101 +55,18 @@
           "title": "Claude Desktop Caught Gathering Information About Users’ Computers: They could even see if your laptop was plugged in.",
           "source": "Lemmy 科技热议",
           "url": "https://lemmy.world/post/56347994"
+        },
+        {
+          "title": "A/ 在其 claude desktop 中植入过木马模块: umber-finch.bin",
+          "source": "V2EX 热榜",
+          "url": "https://www.v2ex.com/t/1268337"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "韩国云服务行业发生大范围黑客入侵，Kakao继NHN、NAVER后遭袭",
-      "category": "科技/AI",
-      "overview": "继NHN、NAVER之后，Kakao也遭黑客攻击，韩国云服务行业出现大范围入侵事件。",
-      "why": "云服务集中遭袭可能波及大量企业客户与个人数据，暴露供应链安全短板。",
-      "implication": "韩国云服务商或加速安全投入，企业客户面临数据泄露与业务中断风险。",
-      "next": "关注受影响范围、数据泄露规模及韩国监管部门的调查进展。",
-      "sources": [
-        {
-          "title": "继NHN、NAVER之后，Kakao也遭袭……韩国云服务行业发生大范围黑客入侵事件 - 매일경제",
-          "source": "谷歌新闻·软件与云",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5WaHh0ck5CUFFtLVZhbWREeXhvNDlyazlDQjhFYzg2UUdjZ0NsRDF2OXQxT1ZObzBVS3N3b0pNRlkzeVRkYjVyUW9iaw?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "韩国",
-        "云服务",
-        "黑客入侵"
-      ]
-    },
-    {
-      "topic": "美国将长鑫存储移出“涉军企业”名单",
-      "category": "财经/市场",
-      "overview": "美国国防部将长鑫存储从“中国军方企业”名单移除，美光股价下跌。",
-      "why": "名单调整可能缓解长鑫存储的供应链与融资限制，影响存储芯片竞争格局。",
-      "implication": "国产存储厂商外部环境边际改善，但美方政策仍具不确定性。",
-      "next": "关注美方调整认定的原因、长鑫存储供应链与客户反应。",
-      "sources": [
-        {
-          "title": "长鑫被移出美“涉军名单”，美光跌了 - 观察者网",
-          "source": "观察者网",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFByX2c0S0Zpdy04N0NlN0JqSmFKZEE3OEprNmRHbkR4Mzc3a1BTNkhQN2p6eVFJT29ydEYwaG1rVzd0am9XSUdKdkVKVHlwTW9JMjFUdkFYSF9uUzZEMnRaUzBuWFU?oc=5"
-        },
-        {
-          "title": "美国将长鑫存储从“涉军企业”名单移除",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1048838.htm"
-        },
-        {
-          "title": "美国国防部将长鑫存储移出「中国军方企业」名单，美国为何调整认定？对长鑫存储有何影响？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2121171585008789415"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "长鑫存储",
-        "芯片",
-        "涉军名单"
-      ]
-    },
-    {
-      "topic": "摩尔线程发布推理GPU T1000、超节点C32及“庐山”国产化工程",
-      "category": "科技/AI",
-      "overview": "摩尔线程发布推理GPU T1000及超节点C32，并官宣全国产化“庐山”工程，覆盖芯片设计到智算集群全链条；同时发布96GB显存MTT S180显卡。",
-      "why": "国产GPU与全链条国产化布局推进，可能影响AI算力供给与国产替代节奏。",
-      "implication": "国产算力生态竞争加剧，但性能与生态适配仍需验证。",
-      "next": "关注实际性能评测、客户落地及供应链国产化进展。",
-      "sources": [
-        {
-          "title": "摩尔线程发布推理GPU T1000及超节点C32，性能比肩PRO 5XXX - 新浪网",
-          "source": "谷歌新闻·芯片",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9MWTJYTkxhTnVILU1ZQ2RCSFB3YkhDbUl5NFhpaWVhdmlLeUVlLUIxZjNob3NkcHlmNW9Xa1pmSmVSUWFzSGg0NVhVclRiSmM1LXdoM2pMQmxKVFl0VFJuUXlybXBvQ0I2bV8wRWNXTHNYY082RVBzOFZySG0yR1k?oc=5"
-        },
-        {
-          "title": "摩尔线程，官宣“庐山”工程！ 摩尔线程在MDC 2026上宣布全国产化“庐山”工程，贯穿芯片设计、晶圆制造、封装测试、模组与加速卡、整机服务器、超节点及智算集群，打通先进算力全链条国产化。 据悉，公司早在2023年已启动供应链国产化布局，并",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308619.html"
-        },
-        {
-          "title": "96GB 超大显存！摩尔线程 MTT S180 全功能显卡发布，3A 游戏大作全部畅玩",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1048936.htm"
-        },
-        {
-          "title": "摩尔线程发布国产显卡S180",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28385510&topic_name=%E6%91%A9%E5%B0%94%E7%BA%BF%E7%A8%8B%E5%8F%91%E5%B8%83%E5%9B%BD%E4%BA%A7%E6%98%BE%E5%8D%A1S180"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "摩尔线程",
-        "GPU",
-        "国产化"
-      ]
-    },
-    {
-      "topic": "“鸿茅药酒事件”当事人谭秦东因病去世，终年47岁。",
+      "topic": "特朗普称美军已对古巴发动精确打击",
       "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -158,90 +74,36 @@
       "next": "",
       "sources": [
         {
-          "title": "“鸿茅药酒事件”当事人谭秦东因病去世，终年47岁。 12月29日，谭秦东妻子刘璇在“谭秦东医生”微博账号发布讣告：2026年12月上旬，谭秦东因心衰引发全身多器官衰竭，在ICU重症监护室治疗了半个多月；2026年12月28日凌晨1点30分，",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1308624.html"
+          "title": "特朗普称美军已对古巴发动精确打击",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34802212"
         },
         {
-          "title": "“鸿茅药酒事件”当事人谭秦东去世",
+          "title": "古巴宣布与美国断交，要求美外交人员立即撤离",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34804350"
+        },
+        {
+          "title": "外交部发言人就美国对古巴发动打击答记者问",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34803616"
+        },
+        {
+          "title": "王毅：反对美国对古巴使用武力",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E7%8E%8B%E6%AF%85%EF%BC%9A%E5%8F%8D%E5%AF%B9%E7%BE%8E%E5%9B%BD%E5%AF%B9%E5%8F%A4%E5%B7%B4%E4%BD%BF%E7%94%A8%E6%AD%A6%E5%8A%9B&rankType=1"
+        },
+        {
+          "title": "中方：美方应立即停止对古巴军事行动",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E2%80%9C%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E4%BA%8B%E4%BB%B6%E2%80%9D%E5%BD%93%E4%BA%8B%E4%BA%BA%E8%B0%AD%E7%A7%A6%E4%B8%9C%E5%8E%BB%E4%B8%96&sa=fyb_news"
-        },
-        {
-          "title": "鸿茅药酒案当事人谭秦东医生去世",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E6%A1%88%E5%BD%93%E4%BA%8B%E4%BA%BA%E8%B0%AD%E7%A7%A6%E4%B8%9C%E5%8C%BB%E7%94%9F%E5%8E%BB%E4%B8%96"
-        },
-        {
-          "title": "谭秦东去世",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E8%B0%AD%E7%A7%A6%E4%B8%9C%E5%8E%BB%E4%B8%96"
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E6%96%B9%EF%BC%9A%E7%BE%8E%E6%96%B9%E5%BA%94%E7%AB%8B%E5%8D%B3%E5%81%9C%E6%AD%A2%E5%AF%B9%E5%8F%A4%E5%B7%B4%E5%86%9B%E4%BA%8B%E8%A1%8C%E5%8A%A8&sa=fyb_news"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "国内首曝 AI 盗款案，企业一夜被划走数百万，除了拔网线还能怎么办",
-      "category": "科技/AI",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "国内首曝 AI 盗款案，企业一夜被划走数百万，除了拔网线还能怎么办",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4132485093123588"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "清华大学团队揭示大模型“共谋协助”风险",
-      "category": "科技/AI",
-      "overview": "清华大学团队在《自然·通讯》发表文章，揭示大模型“共谋协助”风险。",
-      "why": "多模型协同场景下的共谋风险可能影响AI治理与安全评估框架。",
-      "implication": "AI安全研究需纳入多智能体交互风险，监管或关注模型间协作边界。",
-      "next": "关注论文具体机制、复现实验及行业安全评估标准更新。",
-      "sources": [
-        {
-          "title": "成果｜清华大学团队在《自然·通讯》发表文章，揭示大模型 “共谋协助”风险",
-          "source": "新智元",
-          "url": "https://aiera.com.cn/2026/12/29/other/admin/130131/%e6%88%90%e6%9e%9c%ef%bd%9c%e6%b8%85%e5%8d%8e%e5%a4%a7%e5%ad%a6%e5%9b%a2%e9%98%9f%e5%9c%a8%e3%80%8a%e8%87%aa%e7%84%b6%c2%b7%e9%80%9a%e8%ae%af%e3%80%8b%e5%8f%91%e8%a1%a8%e6%96%87%e7%ab%a0%ef%bc%8c/"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "大模型",
-        "AI安全",
-        "共谋"
-      ]
-    },
-    {
-      "topic": "三大行计划新增网络安全支出10%~15%，金融科技板块冲高",
-      "category": "财经/市场",
-      "overview": "报道称三大行计划新增网络安全支出10%~15%，金融科技板块冲高，金融科技ETF指数涨超2%。",
-      "why": "银行安全支出增加反映金融IT重要性提升，可能带动相关产业链需求。",
-      "implication": "金融IT与网络安全厂商或受益于银行安全预算扩张。",
-      "next": "核实三大行预算计划细节及金融科技板块持续性。",
-      "sources": [
-        {
-          "title": "AI安全概念火热！三大行计划新增网络安全支出10%~15%，金融科技板块冲高，金融科技ETF汇添富(159103)指数涨超2%！金融IT重要性提升 - 东方财富",
-          "source": "谷歌新闻·AI 治理",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9vTnpYUFJwczc2ZE1SbnU5UlpQV3R5VDFfSnZTT0pHYWo0V0w1S1JUYnNTd25KMVRIb1RtR3l2Sk9NeHBXc3BONUI1dDF1ZnVZemUteFR2SkpCRURqRnNvTlZsaEQ5dw?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "银行",
-        "网络安全",
-        "金融科技"
-      ]
-    },
-    {
-      "topic": "#TechToday | OpenAI Codex让你无需Mac即可通过ChatGPT构建并测试iPhone应用：操作方法",
+      "topic": "中国摩尔线程推出用于人工智能模型训练的新芯片",
       "topicTranslation": "source",
       "category": "科技/AI",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
@@ -250,55 +112,208 @@
       "next": "",
       "sources": [
         {
-          "title": "#TechToday | OpenAI Codex lets you build and test iPhone apps through ChatGPT without a Mac: Here’s how https://t.co/hUp",
-          "source": "X · AI 机构与人物",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBBMU1xY3A2cXh3ZnJiYk1LbkJtQUJVSUdBYjM1U1ZZV29pbXBZWXhfbnVKRWZzcGhIZ0ZwSXMtU2MxNXFqRUVYVlliNG9CWmVPblNqVFZjdThQbEFBY2xwbDJhMDk3Zw?oc=5"
+          "title": "China's Moore Threads unveil new chips for AI model training https://t.co/zuU7dpQCCr - X",
+          "source": "X · 中国观察",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0tWDlTLVVZWUxGY1N5em93UHc4aVh0bjBhQkZHcmJIT2x0VXlfaHRwLWNxZHRpY2Q3UDlMRHRUeEl3VUtyNXk2bEgyc3dkMC1yNUQwdFM5cmdrTHk0cmpIZg?oc=5"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "全球视频生成开源生态迎来王牌基模",
-      "category": "科技/AI",
-      "overview": "智东西报道全球视频生成开源生态等来一款王牌基模。",
-      "why": "开源视频生成基模可能降低内容创作门槛并加剧模型竞争。",
-      "implication": "视频生成应用与版权、内容治理问题或同步升温。",
-      "next": "关注模型名称、开源协议、性能评测及社区采用情况。",
+      "topic": "美国国防部将长鑫存储移出「中国军方企业」名单，美国为何调整认定？对长鑫存储有何影响？",
+      "category": "财经/市场",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
       "sources": [
         {
-          "title": "全球视频生成开源生态，终于等来一款王牌基模 - 智东西",
-          "source": "谷歌新闻·开源动态",
-          "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5paXZrV2MwR20yWjQ0YkwtaExFekxGU0xQZTYxejRmRXZxYWZWbVQxSkkxQTNrenF2MDdubGRKc0k1c2lBV1E?oc=5"
+          "title": "美国国防部将长鑫存储移出「中国军方企业」名单，美国为何调整认定？对长鑫存储有何影响？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2121171585008789415"
+        },
+        {
+          "title": "美国将长鑫存储从“涉军企业”名单移除",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1048838.htm"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "智元发布具身偶像机器人NORA",
+      "category": "科技/AI",
+      "overview": "智元机器人发布超拟人机器人NORA，称定位“全球首个具身偶像”，机身174厘米、49公斤、103个自由度；同期上纬新材称个人机器人已批量交付。",
+      "why": "人形机器人从工业场景向拟人化消费场景延伸，量产与交付信息值得跟踪。",
+      "implication": "具身智能商业化路径分化，交付规模与真实使用场景是验证重点。",
+      "next": "关注量产数量、售价与海外拓展计划。",
+      "sources": [
+        {
+          "title": "上纬新材披露机器人业务进展：个人机器人已实现批量交付，明年将继续拓展海外市场 - 东方财富",
+          "source": "谷歌新闻·财经",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB3RjBGdEtRazZBUHNvdlNERzJRV0Zab3BERTZ0Z1pzN2pyUlBJQ2hUbnQ5ZldiN1N2UDdvbHNJUzdqS3oyTUh0RGJydHhzbUYxeGhiYkJMdmlEU1p3X05VLWNLbFVJQQ?oc=5"
+        },
+        {
+          "title": "智元机器人正式发布首个“具身偶像”。 12月29日下午，智元正式发布超拟人高阶智能机器人NORA（中文名：诺拉），定位“全球首个具身偶像”。据介绍，NORA以“为全拟人而生”为核心理念，在174厘米、49公斤的纤细机身内集成103个自由度，",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308648.html"
+        },
+        {
+          "title": "抖音将治理「同质化 AI 短剧」；华为高管称下一目标是手机出货 2 亿；智元预热「具身偶像」机器人 NORA",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/375977"
         }
       ],
       "insufficient": true,
       "tags": [
-        "视频生成",
-        "开源",
-        "基模"
+        "人形机器人",
+        "具身智能",
+        "量产"
       ]
     },
     {
-      "topic": "英国数百万电视机2038年后停机，类似“千年虫”软件埋伏",
-      "category": "科技/AI",
-      "overview": "联合早报报道，类似“千年虫”软件埋伏导致英国数百万电视机2038年后停机。",
-      "why": "时间戳/软件兼容问题可能影响大量消费电子设备，暴露长期维护风险。",
-      "implication": "设备厂商需提前排查固件时间处理，消费者或面临设备更换。",
-      "next": "关注受影响品牌型号、厂商修复方案及监管提示。",
+      "topic": "上海医药：玛巴洛沙韦片获药品注册证书 - 东方财富",
+      "category": "其他",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
       "sources": [
         {
-          "title": "类似“千年虫”软件埋伏 英国数百万电视机2038年后停机 - 联合早报",
-          "source": "谷歌新闻·互联网",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9PQzFTbmtCRTdWckwxLUREb2VUbTRJU1R6N1dYdGw4a0NZMnEzUkl0em5iamstRlJhOTh4M24taktMNmZSdy1yMHRodkxwMG5uY3YxdzNoTlR6cFhmNzUxXy1lMnAyd3BtR0Rn?oc=5"
+          "title": "上海医药：玛巴洛沙韦片获药品注册证书 - 东方财富",
+          "source": "谷歌新闻·医药",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBJMm9PQnBUOTRNWDZrMHJnbk1NMlpQdUZMOXktZG9wY0Q0WGVRM2xvYXRXQ1NxbFZDV1I5d3NlMTh4MVZ1a2xvOFlIS29VUlI3UUVpTUpPRHF2OFFGUm5Bd0Z4aw?oc=5"
         }
       ],
       "insufficient": true,
-      "tags": [
-        "电视机",
-        "千年虫",
-        "软件兼容"
-      ]
+      "tags": []
+    },
+    {
+      "topic": "2027春晚分会场发布",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "2027春晚分会场发布",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=2027%E6%98%A5%E6%99%9A%E5%88%86%E4%BC%9A%E5%9C%BA%E5%8F%91%E5%B8%83"
+        },
+        {
+          "title": "羊年春晚分会场官宣",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E7%BE%8A%E5%B9%B4%E6%98%A5%E6%99%9A%E5%88%86%E4%BC%9A%E5%9C%BA%E5%AE%98%E5%AE%A3&sa=fyb_news"
+        },
+        {
+          "title": "总台羊年春晚分会场发布",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261229A0D11A00"
+        },
+        {
+          "title": "太原南昌广州敦煌羊年春晚分会场。 2027年春节联欢晚会》分会场分别为：山西太原、江西南昌、广东广州、甘肃敦煌。有你的家乡吗？你最推荐这些城市的什么？一起期待新春！",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1308652.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "鸿茅药酒案当事人谭秦东医生去世",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "鸿茅药酒案当事人谭秦东医生去世",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E6%A1%88%E5%BD%93%E4%BA%8B%E4%BA%BA%E8%B0%AD%E7%A7%A6%E4%B8%9C%E5%8C%BB%E7%94%9F%E5%8E%BB%E4%B8%96"
+        },
+        {
+          "title": "“鸿茅药酒事件”当事人谭秦东去世",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E2%80%9C%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E4%BA%8B%E4%BB%B6%E2%80%9D%E5%BD%93%E4%BA%8B%E4%BA%BA%E8%B0%AD%E7%A7%A6%E4%B8%9C%E5%8E%BB%E4%B8%96&sa=fyb_news"
+        },
+        {
+          "title": "鸿茅药酒案当事人谭秦东去世",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E6%A1%88%E5%BD%93%E4%BA%8B%E4%BA%BA%E8%B0%AD%E7%A7%A6%E4%B8%9C%E5%8E%BB%E4%B8%96"
+        },
+        {
+          "title": "“鸿茅药酒事件”当事人、谭秦东医生因病去世，年仅47岁，2024年因病提前退休",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LFAVK2N605561G0D.html"
+        },
+        {
+          "title": "“鸿茅药酒事件”当事人谭秦东离世",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28385514&topic_name=%E2%80%9C%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E4%BA%8B%E4%BB%B6%E2%80%9D%E5%BD%93%E4%BA%8B%E4%BA%BA%E8%B0%AD%E7%A7%A6%E4%B8%9C%E7%A6%BB%E4%B8%96"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "灵活就业保障进入“提质”关键期｜界面预言家 - Jiemian.com",
+      "category": "社会/民生",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "灵活就业保障进入“提质”关键期｜界面预言家 - Jiemian.com",
+          "source": "谷歌新闻·社保就业",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE90NGRiSkNTa0RhTmVDWVNpcklJVzhqRkZhUkxIdThPMFcwMElYNTZvbmVDaTBsUnZxNkhKUkVLbEQwVFFuOW9hRV9qeU51emR5X3RPVXRCeEE?oc=5"
+        },
+        {
+          "title": "多措并举做实民生保障",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E5%A4%9A%E6%8E%AA%E5%B9%B6%E4%B8%BE%E5%81%9A%E5%AE%9E%E6%B0%91%E7%94%9F%E4%BF%9D%E9%9A%9C"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "降幅或超14℃！多地将迎“断崖式”降温",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "降幅或超14℃！多地将迎“断崖式”降温",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261229A0A1Y900"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "大额存单为何升温",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "大额存单为何升温",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20261229A049YW00"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
     }
   ],
   "process": {
@@ -306,12 +321,12 @@
     "review": "rules",
     "flags": 0,
     "links": 510,
-    "groups": 508,
+    "groups": 507,
     "duplicates": 9
   },
   "method": "remote",
   "date": "2026-12-29",
-  "updatedAt": "2026-12-29T06:56:50.122Z",
-  "fingerprint": "ecc1135b4ce26da7",
-  "stale": true
+  "updatedAt": "2026-12-29T08:06:48.822Z",
+  "fingerprint": "e55a0cf14d8b6131",
+  "stale": false
 }
