@@ -25,6 +25,14 @@ function read(name) {
   catch (e) { errors.push(`无法读取 ${name}: ${safeError(e)}`); return null; }
 }
 
+// Pre-v50 self-hosted backups may predate this optional module.
+if(existsSync(join(DATA,'hardware.json'))){
+  try{
+    const {assertHardware}=await import('./hardware-update.mjs');
+    assertHardware(read('hardware.json'));
+  }catch{errors.push('硬件报价或评分档案校验失败');}
+}
+
 try {
   const {readCatalog}=await import('./site/pay-catalog.js');
   const reports=read('pay-reports.json');

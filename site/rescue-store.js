@@ -4,7 +4,7 @@ export const indexPath='data/offline.json';
 export const pointerStore='infodiff-rescue-v1';
 export const maxBytes=160*1024*1024;
 const root=new URL('./',import.meta.url);
-const filePattern=/^(?:data\/(?:meta|airank|ai-history(?:-\d{4}-\d\d)?|anime|daily|digest|dshplugins|github|hot|journal|learn|monthly|news|papers|pay-reports|perks|series-updates|series-[a-z0-9-]+-\d{4}|steam|threads|weather|weekly)\.json|history\/(?:index|\d{4}-\d\d-\d\d\/(?:daily|digest|hot|meta|news|weather))\.json|series\/(?:catalog\.json|[a-z0-9-]+-[a-f0-9]{12}\.json\.gz))$/;
+const filePattern=/^(?:data\/(?:meta|hardware|airank|ai-history(?:-\d{4}-\d\d)?|anime|daily|digest|dshplugins|github|hot|journal|learn|monthly|news|papers|pay-reports|perks|series-updates|series-[a-z0-9-]+-\d{4}|steam|threads|weather|weekly)\.json|history\/(?:index|\d{4}-\d\d-\d\d\/(?:daily|digest|hot|meta|news|weather))\.json|series\/(?:catalog\.json|[a-z0-9-]+-[a-f0-9]{12}\.json\.gz))$/;
 export const rescuePath=path=>typeof path==='string'&&path.length<=150&&filePattern.test(path);
 const required=['data/meta.json','data/news.json','data/hot.json','data/digest.json','data/airank.json',
   'data/pay-reports.json','data/learn.json','data/anime.json','history/index.json','series/catalog.json'];

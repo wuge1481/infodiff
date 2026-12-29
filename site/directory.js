@@ -1,4 +1,5 @@
-import {esc, icon, matches, prefs} from './ui.js?v=49';
+import {shortSections,sectionFor,compactOrder} from './hubs.js?v=50';
+import {esc, icon, matches, prefs} from './ui.js?v=50';
 
 // 与路由共用栏目名，子栏目也能从这里直达。帮助词只参与本机检索。
 const aliases={
@@ -8,6 +9,9 @@ const aliases={
   airank:'AI 模型榜单 排行',trends:'AI 版本对比 走势 排名 历史 能力 价格 变化 趋势 历年原榜 半年 全年 Arena SWE-bench',benchmarks:'各平台评测 原榜',papers:'期刊 论文 DOI 自然 学科', models:'AI 对比 价格', perks:'优惠 免费 额度 学生 API',
   careers:'薪酬 工资 职业榜 工时 时薪 性价比 通勤 工作时间 就业 晋升 稳定 福利 公务员 职位',income:'赚钱榜 收入 在校生 兼职 副业 实习 勤工 私人计划',
   learn:'学习 知识 问答 小测 题库 复习 每日一题 错题 课程', anime:'动画 动漫 番剧 番组 放送 追番 口碑榜 评分 Bangumi AniList MyAnimeList',
+  hardware:'硬件 排行 性能 评测 处理器 CPU GPU 显卡 SSD 内存 报价 显示器 鼠标 鼠标垫 键盘 耳机 笔记本 手机 配件',
+  'hardware/value':'性价比 预算 百元', 'hardware/build':'模拟装机 配置单 组装 电脑 搭配 兼容',
+  'hardware/market':'设备行情 硬件价格 大盘 折价 溢价 价格走势',rankings:'榜单 导航',tools:'工具箱',
   github:'开源 发现', steam:'Steam 游戏 特惠', weather:'城市 气温',
   desk:'我的', library:'收藏 笔记 阅读', follow:'关键词', subscriptions:'RSS 订阅',
   status:'数据 来源 健康', community:'开源 反馈',
@@ -49,9 +53,10 @@ export function initDirectory({sections,boards,research,personal,tools,modelView
   const groups=[
     ['今日与榜单','calendar',{digest:'今日解读',news:'分类新闻',papers:'Nature 论文',hot:'全网热搜',...boards}],
     ['探索信息差','globe',research],
+    ['硬件与选购','chip',{hardware:'硬件性能榜','hardware/value':'性价比榜','hardware/market':'价格行情','hardware/build':'模拟装机'}],
     ['AI 与学习','sparkle',{...modelViews,perks:'AI 福利',learn:'计算机通识'}],
     ['职业与收入','list',{careers:'职业榜',income:'赚钱榜'}],
-    ['发现','grid',{anime:'新番时间线',github:tools.github,plugins:tools.plugins,weather:tools.weather,steam:tools.steam}],
+    ['发现','grid',{rankings:'全部榜单',tools:'工具总览',anime:'新番时间线',github:tools.github,plugins:tools.plugins,weather:tools.weather,steam:tools.steam}],
     ['我的','bookmark',personal],
   ];
   const editor=document.querySelector('#dirPins'), toggle=document.querySelector('#editSections');
@@ -64,11 +69,21 @@ export function initDirectory({sections,boards,research,personal,tools,modelView
     link.append(text);
     return [id,link];
   }));
-  let links, active;
+  const shortLabels=new Map(shortSections),compact=document.querySelector('#compactNav');
+  let brief=prefs.get('nav-layout',state.classic?'full':'compact')!=='full';
+  compact.checked=brief;
+  let links,active=0,selected='digest';
   function reorder() {
-    links=pinnedOrder(sections,pins).map(id=>byId.get(id));
-    for (const link of links) nav.insertBefore(link,button);
-    active=Math.max(0,links.findIndex(link=>link.hasAttribute('aria-current')));
+    const order=brief?compactOrder(sections,pins):pinnedOrder(sections,pins);
+    nav.classList.toggle('compact',brief);
+    for(const [id,name] of sections){
+      const link=byId.get(id);
+      link.firstElementChild.textContent=brief&&shortLabels.has(id)?shortLabels.get(id):name;
+      if(!order.includes(id))link.remove();
+    }
+    links=order.map(id=>byId.get(id));
+    for(const link of links)nav.insertBefore(link,button);
+    active=Math.max(0,links.indexOf(byId.get(selected)));
   }
   reorder();
   let lastLayout='';
@@ -96,7 +111,9 @@ export function initDirectory({sections,boards,research,personal,tools,modelView
   observer.observe(button);
   document.fonts?.ready.then(refresh);
   function setActive(section) {
-    active=Math.max(0,links.indexOf(byId.get(section)));
+    selected=section;
+    const target=brief&&!pins.includes(section)?sectionFor(state.view):section;
+    active=Math.max(0,links.indexOf(byId.get(target)));
     links.forEach((link,i)=>{
       if (i===active) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
@@ -131,7 +148,14 @@ export function initDirectory({sections,boards,research,personal,tools,modelView
     saved=prefs.set('nav-pins',JSON.stringify(pins));
     updatePins();
     reorder();
-    refresh();
+    setActive(selected);
+  };
+  compact.onchange=()=>{
+    brief=compact.checked;
+    saved=prefs.set('nav-layout',brief?'compact':'full');
+    reorder();
+    setActive(selected);
+    updatePins();
   };
   function editing(on) {
     toggle.textContent=on?'完成':'自定导航';
@@ -175,5 +199,5 @@ export function initDirectory({sections,boards,research,personal,tools,modelView
     e.preventDefault();
     open(true);
   });
-  return {setActive};
+  return {setActive,open,compact:()=>brief};
 }

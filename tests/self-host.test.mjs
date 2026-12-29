@@ -152,7 +152,7 @@ test('备份、恢复以及重新装载页面时不改写已发布的快照元�
   original.release={shell:46,data:'b'.repeat(24)};
   const archived=JSON.stringify(original)+'\n';
   writeFileSync(meta,archived);
-  writeFileSync(join(site,'index.html'),'<script src="./app.js?v=49"></script>');
+  writeFileSync(join(site,'index.html'),'<script src="./app.js?v=50"></script>');
   writeFileSync(join(site,'data','ci-probe.json'),archived);
   command(home,['backup']);
   const backups=join(home,'backups');

@@ -1,4 +1,4 @@
-import {currentPack,loadMap,reclaimStage,removePack,savePack,verifyPack,validateMap} from './rescue-store.js?v=49';
+import {currentPack,loadMap,reclaimStage,removePack,savePack,verifyPack,validateMap} from './rescue-store.js?v=50';
 
 const root=new URL('./',import.meta.url);
 const edition=Number(new URL(import.meta.url).searchParams.get('v'));

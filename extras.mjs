@@ -79,10 +79,14 @@ export async function buildExtras(dir=root,query=fetch){
   return result;
 }
 if(process.argv[1]&&existsSync(process.argv[1])&&pathToFileURL(realpathSync.native(process.argv[1])).href===import.meta.url){
-  buildExtras().then(x=>{
+  buildExtras().then(async x=>{
     console.log('近期归档',x.past.length,'历史事件',x.today.items.length,'来源状态',x.status.length);
     updatePay(join(root,'..'));
     weeklySeries(root);
+    try{
+      const {updateHardware}=await import('./hardware-update.mjs');
+      await updateHardware(root);
+    }catch{console.warn('硬件行情本轮不可用，沿用上次通过校验的报价');}
     stampRelease(root);
     const map=stampOffline(root);
     console.log('离线公开数据',map.files.length,'份');

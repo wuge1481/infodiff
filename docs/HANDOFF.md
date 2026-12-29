@@ -2,6 +2,14 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-29 · v50 硬件选购、装机与精简导航
+
+- 从已整理的 `origin/main` 数据提交 `8c58973` 新建 `codex/v50-hardware`。[开工留言](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8180615893)。**已有仓库请从当前主线重新同步，保留尚未提交的代码差异并单独复核。不要把整理前的提交、旧数据目录或旧部署包合回来。** 保护规则已恢复。最终代码提交、正式抓取和发布结果见 [#4](https://github.com/wuge1481/infodiff/issues/4)。
+- 访客入口 [榜单](https://wuge1481.github.io/infodiff/#rankings) · [工具](https://wuge1481.github.io/infodiff/#tools) · [硬件](https://wuge1481.github.io/infodiff/#hardware) · [模拟装机](https://wuge1481.github.io/infodiff/#hardware/build)。精简导航默认五组，可在「全部 → 自定导航」切换。保留旧路由、样式、商店和游戏简报。硬件资源按需读取，清单只在当前标签页，请导出后再刷新。
+- `hardware-sources.mjs` 和 `hardware-update.mjs` 由原有 `extras.mjs` 调用。首批有 16 类商品，评测分与单项参数分开，三种报价各自留存。来源、采样、历史版本、回补、统计和故障接管见[硬件说明](HARDWARE.md)。评测表和原榜分路中断时下一轮一起重试。不要把缺少依据的折溢价、装机兼容性或商家实际成交价视为已验证。
+- 正式站按需核价由 `price-worker/` 独立部署，缓存 15 分钟。无账号绑定，不读清单，服务或单款缺失继续显示带日期的定时快照。主线发布不会重发该服务。未调整账号服务和问答服务。
+- 本地已验证静态资源、离线清单、Edge / Firefox / WebKit 访客查榜、装机导出和导入、切换导航及停服后重新打开。浏览器核价回归含受控的变价和失败场景。上线另测真实核价。未逐件验证实物、运费、商家库存、登录优惠、厂商 BIOS 支持或所有真机。
+
 ## 2026-12-29 · v49 游戏简报中断保护
 
 - 同一轮 `codex/v48-private-library`。v48 代码 `0b6ca4d`、数据 `c346e1d`。[正式更新](https://github.com/wuge1481/infodiff/actions/runs/52472317774)的商店数据完整，私人更新独立成功，但本轮四次模型请求都失败，公开游戏简报为空。

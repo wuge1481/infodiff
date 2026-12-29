@@ -1,4 +1,5 @@
 const icons = {
+  chip:'M5 5h14v14H5zM9 9h6v6H9zM8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3',
   lock:'M7 10h10q2 0 2 2v7q0 2-2 2H7q-2 0-2-2v-7q0-2 2-2M8 10V7a4 4 0 0 1 8 0v3M12 14v3',
   globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20Z',
   grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -70,7 +71,7 @@ function timeAgo(iso) {
 }
 
 // 私密浏览或配额用尽时，保留本页会话中的操作。
-import {hasAccountField,profileRead,profileWrite} from './account-scope.js?v=49';
+import {hasAccountField,profileRead,profileWrite} from './account-scope.js?v=50';
 const memory = new Map();
 const prefs = {
   get(name, fallback='') {

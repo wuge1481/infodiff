@@ -1,37 +1,41 @@
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=49';
-import { renderTrends, initTrends } from './model-trends.js?v=49';
-import {archiveState,loadArchive} from './history-archive.js?v=49';
-import { trendState, loadTrends } from './trend-data.js?v=49';
-import { renderIndex, initIndex, indexState } from './index-board.js?v=49';
-import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=49';
-import { initModelLab, renderModelLab } from './model-lab.js?v=49';
-import { icon, esc, prefs } from './ui.js?v=49';
-import { initUpdates } from './updates.js?v=49';
-import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=49';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=49';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=49';
-import { renderDiscover } from './discover.js?v=49';
-import { renderSteam, privateEntrance } from './steam.js?v=49';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=49';
-import { initStudio } from './appearance.js?v=49';
-import { initAssistant } from './assistant.js?v=49';
-import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=49';
-import { renderPerks } from './perks.js?v=49';
-import { initDirectory } from './directory.js?v=49';
-import { renderAnime } from './anime.js?v=49';
+import {hubPage} from './hubs.js?v=50';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=50';
+import { renderTrends, initTrends } from './model-trends.js?v=50';
+import {archiveState,loadArchive} from './history-archive.js?v=50';
+import { trendState, loadTrends } from './trend-data.js?v=50';
+import { renderIndex, initIndex, indexState } from './index-board.js?v=50';
+import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=50';
+import { initModelLab, renderModelLab } from './model-lab.js?v=50';
+import { icon, esc, prefs } from './ui.js?v=50';
+import { initUpdates } from './updates.js?v=50';
+import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=50';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=50';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=50';
+import { renderDiscover } from './discover.js?v=50';
+import { renderSteam, privateEntrance } from './steam.js?v=50';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=50';
+import { initStudio } from './appearance.js?v=50';
+import { initAssistant } from './assistant.js?v=50';
+import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=50';
+import { renderPerks } from './perks.js?v=50';
+import { initDirectory } from './directory.js?v=50';
+import { renderAnime } from './anime.js?v=50';
 
-import {loadAccount,bindAccountPage} from './account-bridge.js?v=49';
+import {loadAccount,bindAccountPage} from './account-bridge.js?v=50';
 if(window.self===window.top){
 const account=await loadAccount();
 const steamEntrance=privateEntrance(account);
 const $ = id=>document.querySelector(id);
 const main=$('#main'), search=$('#search');
-const sections = [['digest','今日解读'],['pulse','信息差'],['news','新闻'],['hot','热搜'],['daily','榜单'],['airank','AI 榜'],['careers','职业'],['perks','AI 福利'],['anime','新番'],['learn','通识'],['github','发现'],['desk','我的']];
+const sections = [['digest','今日解读'],['pulse','信息差'],['news','新闻'],['hot','热搜'],['daily','榜单'],['airank','AI 榜'],['hardware','硬件'],['careers','职业'],['perks','AI 福利'],['anime','新番'],['learn','通识'],['github','发现'],['desk','我的'],['rankings','全部榜单'],['tools','工具']];
 const boards = {daily:'日榜',weekly:'周榜',monthly:'月榜',threads:'事件脉络'};
 const tools = {github:'GitHub 项目',plugins:'DSH 插件',airank:'AI 模型',weather:'天气',steam:'游戏'};
 const workViews={careers:'职业榜',income:'赚钱榜'};
 const workPage=(module,state)=>module.workPage(state);
+const hubs=['rankings','tools'];
 const renderers = {
+  rankings:hubPage,tools:hubPage,
+  hardware:({module,book},state)=>module.page(book,state.query),
   careers:workPage, income:workPage,
   learn:renderLearn, perks:renderPerks, anime:renderAnime,
   trends:renderTrends,models:renderModelLab,...Object.fromEntries(Object.keys(deskViews).map(k=>[k,()=>reader.page()])),
@@ -75,7 +79,9 @@ function navigation() {
   const section=Object.hasOwn(research,v)?'pulse':Object.hasOwn(personal,v)?'desk':
     Object.hasOwn(workViews,v)?'careers':Object.hasOwn(modelViews,v)?'airank':Object.hasOwn(newsViews,v)?'news':Object.hasOwn(boards,v)?'daily':Object.hasOwn(tools,v)?'github':v;
   directory.setActive(section);
-  const group=({careers:workViews,daily:boards,github:tools,airank:modelViews,news:newsViews,pulse:research,desk:personal})[section];
+  let group=({careers:workViews,daily:boards,github:tools,airank:modelViews,news:newsViews,pulse:research,desk:personal})[section];
+  if(directory.compact()&&section==='news')group={...newsViews,hot:'热搜',pulse:'报道对照',globe:'世界地图',timeline:'追踪'};
+  if(directory.compact()&&v==='hot')group={...newsViews,hot:'热搜',pulse:'报道对照',globe:'世界地图',timeline:'追踪'};
   const privatePlan=section==='careers'?`<a href="./plan.html" class="w-private">${icon('lock',17)}我的私人计划</a>`:'';
   return group?`<nav class="subnav" aria-label="子板块">${Object.entries(group).map(([key,label])=>
     `<a href="#${key}" ${key===state.view?'aria-current="page"':''}>${label}</a>`).join('')}${privatePlan}</nav>`:'';
@@ -128,6 +134,8 @@ function render() {
   const match=state.view==='benchmarks'&&state.query?
     `<div class="ix-target">筛选「${esc(state.query)}」<button data-clear>显示全部</button></div>`:'';
   main.innerHTML=tabs+match+body;
+  if(state.view==='hardware')data.module.mount({book:data.book,main,render,notify,search,state});
+  main.querySelector('[data-open-directory]')?.addEventListener('click',()=>directory.open(true));
   if(state.view==='steam')void steamEntrance(main.querySelector('#steam-private'));
   if (!state.classic) {
     const heading=main.querySelector(':scope > h1');
@@ -197,9 +205,10 @@ async function show(refresh=false,ready=null) {
   try {
     const readerView=Object.hasOwn(deskViews,state.view);
     if(readerView)await loadData(dependencies(state.view));
-    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=49'),
+    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=50'),
       key==='careers'?loader.load('pay-reports').catch(()=>null):null]):null;
-    const data=work?work[0]:readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
+    const hardware=key==='hardware'?await Promise.all([import('./hardware.js?v=50'),loader.load('hardware')]):null;
+    const data=hardware?{module:hardware[0],book:hardware[1]}:hubs.includes(key)?{}:work?work[0]:readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
       if (state.data.papers && !state.data.papers.partial) throw error;
       return loader.load('news').then(newsPapers);
     }):await loader.load(Object.hasOwn(modelViews,key)?'airank':key);
@@ -292,7 +301,7 @@ function route() {
   if(page==='news'&&param&&param.length<=600){
     try{state.newsSource=decodeURIComponent(param).trim().slice(0,100).replace(/^X · AI 官方与大佬$/,'X · AI 机构与人物')}catch{/* 无效来源链接回到全部 */}
   }
-  search.placeholder=({careers:param==='majors'?'搜索职业、专业或门槛':param==='atlas'?'搜索当前榜单中的省份或行业':param==='regions'?'搜地区、职业或人社部门':'搜岗位、行业或技能',income:'搜技能或赚钱途径',learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',trends:'筛选型号或厂商',benchmarks:'搜索评测',papers:'搜索论文',perks:'搜索平台、额度或活动',anime:'搜索番名、类型或制作公司'})[state.view] || '搜索当前板块';
+  search.placeholder=({hardware:'搜型号、品牌或规格',rankings:'查找榜单',tools:'查找工具',careers:param==='majors'?'搜索职业、专业或门槛':param==='atlas'?'搜索当前榜单中的省份或行业':param==='regions'?'搜地区、职业或人社部门':'搜岗位、行业或技能',income:'搜技能或赚钱途径',learn:'搜索概念或资源',models:'搜索模型或机构',pulse:'搜索话题、来源',timeline:'搜索往期事件',library:'搜索标题或笔记',hot:'搜索所有平台',steam:'搜索游戏',airank:'搜索模型',trends:'筛选型号或厂商',benchmarks:'搜索评测',papers:'搜索论文',perks:'搜索平台、额度或活动',anime:'搜索番名、类型或制作公司'})[state.view] || '搜索当前板块';
   closeSearch();
   window.scrollTo(0,0);
   const loading=show(),expected=ticket;

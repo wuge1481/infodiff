@@ -2,7 +2,11 @@
 
 免费、免登录的公开信息看板。日常使用从 [今日简报](https://wuge1481.github.io/infodiff/) 打开。项目自身坚持免费运营，不设广告、付费墙和用户画像。各服务商的流量、托管和模型调用仍可能收费。
 
-## v47 使用指南
+## v50 使用指南
+
+**选购硬件。** [性能榜](https://wuge1481.github.io/infodiff/#hardware)看评测分或单项规格，[性价比榜](https://wuge1481.github.io/infodiff/#hardware/value)看每百元所得，[价格大盘](https://wuge1481.github.io/infodiff/#hardware/market)看同款涨跌，[模拟装机](https://wuge1481.github.io/infodiff/#hardware/build)可以按预算配一台电脑、核对兼容性并导出清单。访客直接可用。选定品类再点「现在核价」，查看各个型号的报价时间。折溢价按同一商品和渠道的历史价计算。[数据来源、限制与装机方法](docs/HARDWARE.md)
+
+**找回原来的栏目。** 新版导航按「今日、资讯、[榜单](https://wuge1481.github.io/infodiff/#rankings)、[工具](https://wuge1481.github.io/infodiff/#tools)、我的」分组。「全部」里可以搜索原有功能，点「自定导航」可置顶两个常用入口或切回原来的导航。
 
 **手机已登录时，让新电脑显示二维码。** 新电脑在[账号中心](https://wuge1481.github.io/infodiff/account.html)点「用手机确认登录」，已登录的手机在账号中心点「扫一扫 · 确认新电脑」。两端数字一致后在手机确认。扫码登录的手机首次授权要在手机核验一次本站口令，免输编号。只为面前自己的设备确认。[双向扫码与撤销](docs/ACCOUNT.md#扫码登录)
 

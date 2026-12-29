@@ -7,11 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f7fb">
   <meta name="description" content="每日信息差看板，汇集分类新闻、跨平台热搜、事件脉络、AI 简报和本地天气。">
-  <script src="./standalone.js?v=49"></script>
+  <script src="./standalone.js?v=50"></script>
   <title>每日信息差看板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%234359ee%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M8%2012%2024%207v6L8%2018zm0%209%2024-8v6L8%2027zm0%209%2017-6v6L11%2035z%22%2F%3E%3C%2Fsvg%3E">
-  <link rel="manifest" href="./manifest.webmanifest?v=49">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=49">
+  <link rel="manifest" href="./manifest.webmanifest?v=50">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=50">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="信息差">
@@ -30,23 +30,24 @@
       document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="./styles.css?v=49">
-  <link rel="stylesheet" id="editionCss" href="./atlas.css?v=49">
+  <link rel="stylesheet" href="./styles.css?v=50">
+  <link rel="stylesheet" id="editionCss" href="./atlas.css?v=50">
   <script>if (document.documentElement.dataset.edition==="classic") document.getElementById("editionCss").media="not all";</script>
-  <link rel="stylesheet" href="./studio.css?v=49">
-  <link rel="stylesheet" href="./reader.css?v=49">
-  <link rel="stylesheet" href="./model-lab.css?v=49">
-  <link rel="stylesheet" href="./learn.css?v=49">
-  <link rel="stylesheet" href="./perks.css?v=49">
-  <link rel="stylesheet" href="./anime.css?v=49">
-  <link rel="stylesheet" href="./directory.css?v=49">
-  <link rel="stylesheet" href="./index-board.css?v=49">
-  <link rel="stylesheet" href="./model-trends.css?v=49">
-  <link rel="stylesheet" href="./history-panel.css?v=49">
-  <link rel="stylesheet" href="./work.css?v=49">
-  <link rel="stylesheet" href="./pay-regions.css?v=49">
-  <link rel="stylesheet" href="./pay-atlas.css?v=49">
-  <link rel="stylesheet" href="./work-hours.css?v=49">
+  <link rel="stylesheet" href="./studio.css?v=50">
+  <link rel="stylesheet" href="./reader.css?v=50">
+  <link rel="stylesheet" href="./model-lab.css?v=50">
+  <link rel="stylesheet" href="./learn.css?v=50">
+  <link rel="stylesheet" href="./perks.css?v=50">
+  <link rel="stylesheet" href="./anime.css?v=50">
+  <link rel="stylesheet" href="./directory.css?v=50">
+  <link rel="stylesheet" href="./hardware.css?v=50">
+  <link rel="stylesheet" href="./index-board.css?v=50">
+  <link rel="stylesheet" href="./model-trends.css?v=50">
+  <link rel="stylesheet" href="./history-panel.css?v=50">
+  <link rel="stylesheet" href="./work.css?v=50">
+  <link rel="stylesheet" href="./pay-regions.css?v=50">
+  <link rel="stylesheet" href="./pay-atlas.css?v=50">
+  <link rel="stylesheet" href="./work-hours.css?v=50">
 </head>
 <body>
   <a class="skip" href="#main" id="skipLink">跳到正文</a>
@@ -76,24 +77,25 @@
   <dialog id="directory" aria-labelledby="directoryTitle">
     <div class="dir-heading">
       <h2 id="directoryTitle">全部栏目</h2>
-      <a href="./account.html?v=49" class="account-link" data-account-link>账号</a>
+      <a href="./account.html?v=50" class="account-link" data-account-link>账号</a>
       <button id="editSections" aria-pressed="false" aria-controls="dirPins">自定导航</button>
       <button data-icon="close" class="icon-btn" aria-label="关闭栏目"></button>
     </div>
     <div class="dir-search">
       <span data-icon="search"></span>
-      <input id="findSection" maxlength="60" type="search" placeholder="找栏目，如 新番、模型、天气" aria-label="搜索栏目" autocomplete="off">
+      <input id="findSection" maxlength="60" type="search" placeholder="搜索栏目，如 装机、模型、天气" aria-label="搜索栏目" autocomplete="off">
       <kbd>↵</kbd>
     </div>
     <div id="dirList"></div>
     <div id="dirPins" hidden>
-      <p>选最多两个常用栏目，排在「今日解读」后面。再次点击可取消。</p>
+      <label class="dir-view"><input id="compactNav" type="checkbox">精简导航 · 今日 / 资讯 / 榜单 / 工具 / 我的</label>
+      <p>可置顶两个常用栏目。取消勾选即可恢复原有长导航。</p>
       <div></div>
       <p role="status"></p>
     </div>
   </dialog>
   <dialog id="studio" aria-labelledby="studioTitle"></dialog>
-  <div id="accountNotice" class="wrap account-note" role="status" hidden><span></span> <a href="./account.html?v=49">查看账号</a></div>
+  <div id="accountNotice" class="wrap account-note" role="status" hidden><span></span> <a href="./account.html?v=50">查看账号</a></div>
   <main id="main" class="wrap" tabindex="-1"><div class="loading">正在读取简报…</div></main>
   <footer class="wrap">
     <span>每日信息差 · 公开信源聚合　<button id="editionText" class="more">切换界面</button></span>
@@ -125,8 +127,8 @@
         <h2>阅读设置</h2>
         <button type="button" class="icon-btn" data-icon="close" data-close aria-label="关闭设置"></button>
       </div>
-      <a href="./account.html?v=49" class="account-link account-settings" data-account-link>账号与同步 ↗</a>
-      <a href="./account.html?v=49#offline" class="account-link">离线与应急 ↗</a>
+      <a href="./account.html?v=50" class="account-link account-settings" data-account-link>账号与同步 ↗</a>
+      <a href="./account.html?v=50#offline" class="account-link">离线与应急 ↗</a>
       <label>自动刷新
         <select id="refreshSel">
           <option value="5" selected>每 5 分钟</option><option value="10">每 10 分钟</option>
@@ -180,6 +182,6 @@
     <a id="detailLink" class="solid" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
   </dialog>
   <div id="toast" role="status" hidden></div>
-  <script type="module" src="./app.js?v=49"></script>
+  <script type="module" src="./app.js?v=50"></script>
 </body>
 </html>

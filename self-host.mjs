@@ -95,7 +95,7 @@ function stage(work, entries) {
   });
   writeData(entries,site);
   // 旧版工作区和备份可能早于新栏目。只补缺失的公开种子，保留已有进度和快照。
-  for (const name of ['learn.json','perks.json','anime.json','pay-reports.json']) {
+  for (const name of ['learn.json','perks.json','anime.json','pay-reports.json','hardware.json']) {
     const seed=join(bundled,'data',name), target=join(site,'data',name);
     if (!existsSync(target) && existsSync(seed)) copyFileSync(seed,target);
   }

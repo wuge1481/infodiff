@@ -1,8 +1,8 @@
-import {esc,external,matches} from './ui.js?v=49';
-import {national} from './work-data.js?v=49';
-import {careerEntry,careerDetail} from './career-guide.js?v=49';
-import {catalog,wages,surveys,latestYear,groups,ranked,roleSearch} from './work-core.js?v=49';
-import {hoursByYear} from './hour-data.js?v=49';
+import {esc,external,matches} from './ui.js?v=50';
+import {national} from './work-data.js?v=50';
+import {careerEntry,careerDetail} from './career-guide.js?v=50';
+import {catalog,wages,surveys,latestYear,groups,ranked,roleSearch} from './work-core.js?v=50';
+import {hoursByYear} from './hour-data.js?v=50';
 
 const modes={industry:'行业榜',jobs:'岗位试算',compare:'两份工作对比'};
 const sort={hourly:'折合时薪高',salary:'年工资高',hours:'周工时短',long:'长工时占比低'};

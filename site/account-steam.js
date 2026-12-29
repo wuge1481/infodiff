@@ -1,6 +1,6 @@
-import {accessProof} from './account-crypto.js?v=49';
-import {cloudOrigin} from './account-config.js?v=49';
-import {inviteProof,readInvite,openInvite,wrapFeed,unwrapFeed,openLibrary} from './steam-box.js?v=49';
+import {accessProof} from './account-crypto.js?v=50';
+import {cloudOrigin} from './account-config.js?v=50';
+import {inviteProof,readInvite,openInvite,wrapFeed,unwrapFeed,openLibrary} from './steam-box.js?v=50';
 
 const unavailable=()=>Error('私人游戏库暂时无法连接，请稍后重试。');
 const denied=()=>Error('当前账号无法使用此绑定文件。请核对账号、首次绑定状态和有效期。');
