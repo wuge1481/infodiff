@@ -1,5 +1,5 @@
-import {esc} from './ui.js?v=45';
-import {format,byDays} from './trend-data.js?v=45';
+import {esc} from './ui.js?v=46';
+import {format,byDays} from './trend-data.js?v=46';
 
 const finite=Number.isFinite;
 const short=date=>date.slice(5).replace('-','/');

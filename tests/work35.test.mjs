@@ -206,7 +206,7 @@ async function upgrade({old=33,path='#airank',hidden=false,miss=false,changed=fa
   const self={registration:{scope,active:{}},skipWaiting(){},addEventListener:(event,fn)=>{hooks[event]=fn;},
     clients:{claim:async()=>{},matchAll:async()=>many?[client,{...client,id:'two'}]:[client],
       get:async()=>changed?{...client,url:scope+'#library'}:client}};
-  const fetch=async request=>new Response(read(request.url.includes('plan.html')?'plan.html':request.url.includes('account.html')?'account.html':'index.html'));
+  const fetch=async request=>new Response(read(request.url.includes('plan.html')?'plan.html':request.url.includes('account.html')?'account.html':request.url.includes('pair.html')?'pair.html':'index.html'));
   runInNewContext(worker,{self,fetch,caches,URL,Request,Response,Headers,AbortSignal});
   for(const event of ['install','activate','activate']) {
     let done;
@@ -218,6 +218,8 @@ async function upgrade({old=33,path='#airank',hidden=false,miss=false,changed=fa
   assert.equal(await (await res).text(),read('plan.html'));
   hooks.fetch({request:{url:scope+'account.html',mode:'navigate',method:'GET'},respondWith(p){res=p;}});
   assert.equal(await (await res).text(),read('account.html'));
+  hooks.fetch({request:{url:scope+'pair.html#test',mode:'navigate',method:'GET'},respondWith(p){res=p;}});
+  assert.equal(await (await res).text(),read('pair.html'));
   return visited;
 }
 test('只有明确命中旧入口的可见阅读页才自动切换，保留栏目、子路径和参数且只跳一次',async()=>{

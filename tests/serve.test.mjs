@@ -113,8 +113,9 @@ test("首页与目录缓存版本不一致时只安装匹配的版本，两者�
   const current = await readFile(new URL('../site/index.html',import.meta.url),'utf8');
   const account = await readFile(new URL('../site/account.html',import.meta.url),'utf8');
   const plan = await readFile(new URL('../site/plan.html',import.meta.url),'utf8');
+  const pair = await readFile(new URL('../site/pair.html',import.meta.url),'utf8');
   const old = current.replace(/app\.js\?v=\d+/, 'app.js?v=0');
-  for (const good of ['/index.html','/',null,'mixed-plan','mixed-account']) {
+  for (const good of ['/index.html','/',null,'mixed-plan','mixed-account','mixed-pair']) {
     let install, pending, activated=false;
     const pages=new Map();
     const self={
@@ -130,6 +131,7 @@ test("首页与目录缓存版本不一致时只安装匹配的版本，两者�
     })};
     const mock=async r=>{
       const path=new URL(r.url).pathname;
+      if(path==='/pair.html')return new Response(good==='mixed-pair'?old:pair);
       if(path==='/plan.html')return new Response(good==='mixed-plan'?old:plan);
       if(path==='/account.html')return new Response(good==='mixed-account'?old:account);
       return new Response(good?.startsWith('mixed-')||path===good?current:old);
@@ -137,13 +139,14 @@ test("首页与目录缓存版本不一致时只安装匹配的版本，两者�
     runInNewContext(sw,{self,caches,URL,Request,fetch:mock});
     install({waitUntil(p){pending=p;}});
     if (good?.startsWith('mixed-')) {
-      await assert.rejects(pending,good==='mixed-account'?/账号页版本/:/私人页版本/);
+      await assert.rejects(pending,good==='mixed-account'?/账号页版本/:good==='mixed-pair'?/扫码页版本/:/私人页版本/);
       assert.equal(activated,false);
       assert.equal(pages.size,0);
     } else if (good) {
       await pending;
       assert.equal(pages.get('/plan.html'),plan);
       assert.equal(pages.get('/account.html'),account);
+      assert.equal(pages.get('/pair.html'),pair);
       assert.equal(pages.get('/'),current);
       assert.equal(pages.get('/index.html'),current);
       assert.equal(activated,true);

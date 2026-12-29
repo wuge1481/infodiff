@@ -11,6 +11,16 @@ export function returnPath(hash){
 }
 export const fields=Object.values(groups).flat();
 export const selected=name=>fields.includes(name);
+// Keep QR tickets separate so a v45 page cannot clear an unfamiliar ticket
+// while a new offline shell is installing.
+export const loginSlots=Object.freeze({owner:'infodiff-account-active',paired:'infodiff-account-paired'});
+export function storedLogin(){
+  for(const storage of [localStorage,sessionStorage])for(const key of Object.values(loginSlots)){
+    const raw=storage.getItem(key);
+    if(raw)return {storage,key,raw};
+  }
+  return null;
+}
 let scope=null;
 export const signedIn=()=>!!scope;
 export function bindProfile(adapter){scope=adapter}

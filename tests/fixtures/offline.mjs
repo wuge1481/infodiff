@@ -6,6 +6,14 @@ import { writeFileSync } from 'node:fs';
 if (!['success','unavailable','no-key','rules'].includes(process.env.DRILL)) throw new Error('仅由接管演练启动');
 childProcess.execSync = childProcess.execFileSync = () => { throw new Error('无 Git 历史'); };
 syncBuiltinESMExports();
+// 演练要核验新日榜。白天不会生成日榜，凌晨又会查找不存在的昨日快照。
+// 只在离线子进程模拟北京时间 21:30，保留耗时统计和传入日期的真实行为。
+const Clock=Date;
+const offset=Clock.parse('2026-05-20T13:30:00Z')-Clock.now();
+globalThis.Date=class extends Clock {
+  static now(){return Clock.now()+offset}
+  constructor(...args){super(...(args.length?args:[Clock.now()+offset]))}
+};
 const timer = globalThis.setTimeout;
 globalThis.setTimeout = (fn, ms, ...args) => timer(fn, ms < 10000 ? 0 : ms, ...args);
 

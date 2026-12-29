@@ -1,5 +1,5 @@
 // The browser creates a random account number. It is public and doubles as a
-// unique salt. Neither an unlock phrase nor an encryption key crosses the API.
+// unique salt. The service never receives a phrase or a plaintext content key.
 const encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
 const text=s=>encoder.encode(s);
 const random=n=>crypto.getRandomValues(new Uint8Array(n));
@@ -43,12 +43,24 @@ export async function unlockProfile(number,password,deviceKey){
     return lock;
   }finally{secret.fill(0)}
 }
+async function readTicket(ticket,deviceKey){
+  const id=accountNumber(ticket.id);
+  const use=ticket.kind==='qr'?qrPurpose(id,ticket.room,ticket.expires):tag+'resume/'+id;
+  return new Uint8Array(await crypto.subtle.decrypt({
+    name:'AES-GCM',iv:decode(ticket.iv),additionalData:text(use)
+  },deviceKey,decode(ticket.box)));
+}
 export async function resumeProfile(ticket,deviceKey){
   const id=accountNumber(ticket.id);
-  const secret=new Uint8Array(await crypto.subtle.decrypt({
-    name:'AES-GCM',iv:decode(ticket.iv),additionalData:text(tag+'resume/'+id)
-  },deviceKey,decode(ticket.box)));
-  try{return await fromSeed(id,secret)}finally{secret.fill(0)}
+  const secret=await readTicket(ticket,deviceKey);
+  try{
+    if(ticket.kind==='qr'){
+      if(secret.length!==64||!Number.isSafeInteger(ticket.expires)||ticket.expires<=Date.now())throw Error('扫码授权已过期。');
+      return await fromGrant(id,secret,ticket);
+    }
+    if(secret.length!==32)throw Error('登录状态无效。');
+    return {...await fromSeed(id,secret),ticket};
+  }finally{secret.fill(0)}
 }
 async function fromSeed(id,secret){
   const master=await crypto.subtle.importKey('raw',secret,'HKDF',false,['deriveKey']);
@@ -105,4 +117,58 @@ export async function unsealProfile(lock,box,purpose,revision){
   if(opened[0]>1||opened.length>profileLimit+1)throw Error('不支持这个账号版本。');
   const raw=opened[0]===1?await transform(opened.subarray(1),new DecompressionStream('gzip')):opened.subarray(1);
   return JSON.parse(decoder.decode(raw));
+}
+
+// A linked device receives only the existing content key and its own independent
+// authenticator. Never export the account seed, password or owner access proof.
+const qrPurpose=(id,room,expires)=>tag+'linked/'+id+'/'+room+'/'+expires;
+async function fromGrant(id,material,ticket){
+  const key=await crypto.subtle.importKey('raw',material.subarray(0,32),'AES-GCM',false,['encrypt','decrypt']);
+  const auth=await crypto.subtle.importKey('raw',material.subarray(32),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  return {id,key,auth,ticket,linked:true};
+}
+export async function wrapForPhone(ticket,deviceKey,peer){
+  if(!ticket||ticket.kind)throw Error('请在使用口令登录的设备上授权。');
+  const id=accountNumber(ticket.id);
+  const seed=await readTicket(ticket,deviceKey);
+  const payload=new Uint8Array(48);
+  try{
+    if(seed.length!==32)throw Error('请重新登录。');
+    const root=await crypto.subtle.importKey('raw',seed,'HKDF',false,['deriveBits']);
+    const key=new Uint8Array(await crypto.subtle.deriveBits({
+      name:'HKDF',hash:'SHA-256',salt:text(tag+id),info:text(tag+'content')
+    },root,256));
+    payload.set(id.match(/../g).map(hex=>parseInt(hex,16)));
+    payload.set(key,16);key.fill(0);
+    const iv=random(12);
+    const sealed=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:peer.context},peer.transport,payload);
+    const bytes=new Uint8Array(76);bytes.set(iv);bytes.set(new Uint8Array(sealed),12);
+    const auth=await peer.authKey();
+    return {envelope:encode(bytes),grant:await peer.hash(await accessProof({id,auth}))};
+  }finally{seed.fill(0);payload.fill(0)}
+}
+export async function openOnPhone(envelope,peer,deviceKey,finish){
+  if(typeof envelope!=='string'||envelope.length!==102)throw Error('请重新扫码。');
+  const bytes=decode(envelope);
+  const opened=new Uint8Array(await crypto.subtle.decrypt({
+    name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:peer.context
+  },peer.transport,bytes.subarray(12)));
+  const material=new Uint8Array(64);
+  try{
+    if(opened.length!==48)throw Error('授权数据格式不正确。');
+    const id=Array.from(opened.subarray(0,16),b=>b.toString(16).padStart(2,'0')).join('');
+    material.set(opened.subarray(16));
+    const raw=await peer.authBytes();
+    material.set(raw,32);raw.fill(0);
+    const room=peer.room,iv=random(12),ticket={id,kind:'qr',room,iv:encode(iv)};
+    const lock=await fromGrant(id,material,ticket);
+    const {created,expires}=await finish(lock);
+    if(!Number.isSafeInteger(created)||!Number.isSafeInteger(expires)||expires<=Date.now()||
+      expires-created!==(peer.trust?30:1)*86400000)throw Error('请核对设备时间并重新扫码。');
+    ticket.expires=expires;
+    const wrapped=await crypto.subtle.encrypt({name:'AES-GCM',iv,
+      additionalData:text(qrPurpose(id,room,expires))},deviceKey,material);
+    ticket.box=encode(new Uint8Array(wrapped));
+    return lock;
+  }finally{opened.fill(0);material.fill(0)}
 }

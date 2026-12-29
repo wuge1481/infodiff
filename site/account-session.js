@@ -1,10 +1,10 @@
-import {bindProfile,fields} from './account-scope.js?v=45';
-import {accountNumber,accessProof,freshId,unlockProfile} from './account-crypto.js?v=45';
-import {currentDevice,deviceState,deviceValid,makeDeviceKey,savedRecord,previousCopies,writeRecord,signOutDevice,removeRecord,useTicket,pulseKey} from './account-device.js?v=45';
-import {checkFile,backup,openFile,reconcileFile} from './account-file.js?v=45';
-import {api,reconcile,connectProfile,loginRead,temporaryFailure,acceptReceipt} from './account-api.js?v=45';
-import {cleanProfile,mergeProfiles,sameProfile,guestSnapshot,counts} from './account-data.js?v=45';
-import {endpoint} from './account-config.js?v=45';
+import {bindProfile,fields} from './account-scope.js?v=46';
+import {accountNumber,accessProof,freshId,unlockProfile} from './account-crypto.js?v=46';
+import {currentDevice,deviceState,deviceValid,makeDeviceKey,savedRecord,previousCopies,writeRecord,signOutDevice,removeRecord,useTicket,pulseKey} from './account-device.js?v=46';
+import {checkFile,backup,openFile,reconcileFile} from './account-file.js?v=46';
+import {api,reconcile,connectProfile,loginRead,temporaryFailure,acceptReceipt} from './account-api.js?v=46';
+import {cleanProfile,mergeProfiles,sameProfile,guestSnapshot,counts} from './account-data.js?v=46';
+import {endpoint} from './account-config.js?v=46';
 
 const empty=()=>({serial:'',rev:0,checked:0,base:{},values:{},service:''});
 const conflict=()=>Error('另一个页面刚更新了账号，请重试。');
@@ -18,6 +18,16 @@ export async function prepare({number,password,source,pack,onRetry}){
   const key=await makeDeviceKey();
   const id=source==='create'?freshId():source==='file'?checkFile(pack):accountNumber(number);
   const lock=await unlockProfile(id,password,key);
+  return openAccount(lock,key,source,pack,onRetry);
+}
+export async function signInLinked(lock,key,trust,expected,onRetry){
+  if(!lock.linked||!endpoint||!lock.ticket?.room||typeof expected!=='string')throw Error('请重新扫码。');
+  const pending=await openAccount(lock,key,'cloud',null,onRetry);
+  // Never opt a phone's guest library into a session just because it opened a link.
+  await activate(pending,{trust,expected});
+}
+async function openAccount(lock,key,source,pack,onRetry){
+  const id=lock.id;
   let prior;
   try{prior=await savedRecord(lock)}
   catch(error){
@@ -43,7 +53,7 @@ export async function prepare({number,password,source,pack,onRetry}){
   if(source==='create'&&prior)throw conflict();
   return {id,key,lock,record,source,summary:counts(record.values)};
 }
-export async function activate(pending,{include=[],trust=false,register=false}={}){
+export async function activate(pending,{include=[],trust=false,register=false,expected}={}){
   const {key,lock,source}=pending;
   let record=pending.record;
   if(include.length){
@@ -58,7 +68,7 @@ export async function activate(pending,{include=[],trust=false,register=false}={
   const serial=await writeRecord(lock,record);
   if(!serial)throw conflict();
   pending.record={...record,serial,keepPrevious:false};
-  await useTicket(lock,key,trust,!!record.service&&source!=='cloud'&&!register);
+  await useTicket(lock,key,trust,!!record.service&&source!=='cloud'&&!register,expected);
 }
 
 export function startSession(){return createSession()}
@@ -73,7 +83,7 @@ async function createSession(){
   let values={...record.values},chain=Promise.resolve(),timer,checking=null,stopped=false;
   let queued=false,changed=0,persisted=0,warning='',cloudError='',busy=false;
   let inFlight=null,retryTimer,retries=0;
-  const status=()=>({id:lock.id,local:changed===persisted,pending:!sameProfile(record.base,values),
+  const status=()=>({id:lock.id,paired:!!lock.linked,deviceTag:lock.linked?lock.ticket.room.slice(-4):'',expires:device.expires,local:changed===persisted,pending:!sameProfile(record.base,values),
     service:record.service,file:!!linked,paused,rev:record.rev,checked:record.checked,trust:device.trust,
     counts:counts(values),plan:!!values['plan-copy'],busy,warning,cloudError});
   const signal=()=>window.dispatchEvent(new CustomEvent('infodiff-account-status'));
@@ -193,7 +203,16 @@ async function createSession(){
         apply({...update,serial:next},snap,seq);announce();
       }
       if(seq!==changed||!sameProfile(record.base,values))debounceSync();
-    }catch(error){cloudError=error.message;retryLater(error);throw error}
+    }catch(error){
+      if(lock.linked&&error?.status===401){
+        // The owner revoked this device or changed the password. Keep an
+        // encrypted local copy of unsent work, but invalidate the login.
+        await commit().catch(()=>{});
+        await signOutDevice(false,device.epoch);
+        stop();location.reload();
+      }
+      cloudError=error.message;retryLater(error);throw error;
+    }
     finally{busy=false;signal()}
   }
   function sync(){
@@ -262,6 +281,15 @@ async function createSession(){
   });
   if(linked||record.service&&!paused&&navigator.onLine!==false)queueMicrotask(()=>sync().catch(()=>{}));
   return {
+    async pairing(){
+      bound(record);
+      if(lock.linked||stopped||paused||linked)throw Error('请先用口令登录云端账号并开启同步。');
+      const {ownerPair}=await import('./account-pair.js?v=46');
+      return ownerPair(lock,device,async()=>{
+        const active=await deviceState(device.epoch);
+        return !stopped&&!!active&&!active.paused&&!active.link&&record.service===endpoint;
+      });
+    },
     status,sync,flush:()=>serial(commit),exportFile:()=>backup(lock,values),readPlan:()=>values['plan-copy'],
     mergeGuest:include=>modify(v=>mergeProfiles({},guestSnapshot(localStorage,include),v)),
     async importFile(pack,oldPassword){
@@ -324,7 +352,14 @@ async function createSession(){
       });
     },
     async logout(){
-      await serial(async()=>{await commit();await signOutDevice();stop()});
+      await serial(async()=>{
+        await commit();
+        if(lock.linked&&navigator.onLine!==false){
+          const leave=import('./account-pair.js?v=46').then(m=>m.leavePair(lock)).catch(()=>{});
+          await Promise.race([leave,new Promise(resolve=>setTimeout(resolve,2000))]);
+        }
+        await signOutDevice(false,device.epoch);stop();
+      });
     },
     async remove(password,cloud){
       await serial(async()=>{

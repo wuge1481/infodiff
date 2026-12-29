@@ -1,9 +1,10 @@
 // Profiles are encrypted at rest. The only unlock ticket in web storage is
 // wrapped for one non-extractable device key, which is revoked on sign out.
-import {freshId,resumeProfile,sealProfile,unsealProfile} from './account-crypto.js?v=45';
-import {cleanProfile} from './account-data.js?v=45';
+import {freshId,resumeProfile,sealProfile,unsealProfile} from './account-crypto.js?v=46';
+import {cleanProfile} from './account-data.js?v=46';
+import {loginSlots,storedLogin} from './account-scope.js?v=46';
 const dbName='infodiff-accounts-1',storeName='vault';
-export const activeKey='infodiff-account-active',pulseKey='infodiff-account-update';
+export const activeKey=loginSlots.owner,pulseKey='infodiff-account-update';
 let handle;
 function openStore(){
   if(handle)return handle;
@@ -37,33 +38,54 @@ const get=key=>atomic('readonly',(s,done)=>{
 });
 export const makeDeviceKey=()=>crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 function removeTickets(){
-  sessionStorage.removeItem(activeKey);
-  localStorage.removeItem(activeKey);
+  for(const key of Object.values(loginSlots)){
+    sessionStorage.removeItem(key);localStorage.removeItem(key);
+  }
 }
-export async function signOutDevice(wipe=false){
-  await atomic('readwrite',s=>wipe?s.clear():s.delete('device'));
+export const deviceGeneration=async()=>(await get('device'))?.epoch||'';
+export async function signOutDevice(wipe=false,expected){
+  const removed=await atomic('readwrite',(s,done)=>{
+    const current=s.get('device');
+    current.onsuccess=()=>{
+      if(expected!==undefined&&current.result?.epoch!==expected)return done(false);
+      if(wipe)s.clear();else s.delete('device');
+      done(true);
+    };
+  });
+  if(!removed)return;
   removeTickets();
   localStorage.setItem(pulseKey,'out-'+freshId());
 }
-export async function useTicket(lock,key,trust,paused=false){
+export async function useTicket(lock,key,trust,paused=false,expected){
   const ticket=JSON.stringify(lock.ticket),storage=trust?localStorage:sessionStorage;
   if(!lock.ticket||ticket.length>512)throw Error('登录状态无效。');
   const life=(trust?30:1)*86400000;
-  const epoch=freshId(),device={id:lock.id,key,epoch,expires:Date.now()+life,trust:!!trust,paused};
-  removeTickets();
-  await atomic('readwrite',s=>s.put(device,'device'));
+  const expires=Math.min(Date.now()+life,lock.linked?lock.ticket.expires:Infinity);
+  const epoch=freshId(),device={id:lock.id,key,epoch,expires,trust:!!trust,paused};
+  const stored=await atomic('readwrite',(s,done)=>{
+    const current=s.get('device');
+    current.onsuccess=()=>{
+      if(expected!==undefined&&(current.result?.epoch||'')!==expected)return done(false);
+      s.put(device,'device');done(true);
+    };
+  });
+  if(!stored)throw Error('另一标签页刚刚切换了账号，已停止登录。');
   try{
-    storage.setItem(activeKey,ticket);
-    if(storage.getItem(activeKey)!==ticket)throw Error();
+    const slot=lock.linked?loginSlots.paired:activeKey;
+    removeTickets();storage.setItem(slot,ticket);
+    if(storage.getItem(slot)!==ticket)throw Error();
     localStorage.setItem(pulseKey,'in-'+epoch);
   }catch{
-    await atomic('readwrite',s=>s.delete('device'));
+    await atomic('readwrite',s=>{
+      const current=s.get('device');
+      current.onsuccess=()=>{if(current.result?.epoch===epoch)s.delete('device')};
+    });
     throw Error('无法记住账号，本机加密副本仍保留。');
   }
   return device;
 }
 export async function currentDevice(){
-  const raw=localStorage.getItem(activeKey)||sessionStorage.getItem(activeKey);
+  const {storage,key,raw}=storedLogin()||{};
   if(!raw||raw.length>512)return null;
   const device=await get('device');
   if(!device||device.expires<=Date.now()){
@@ -71,15 +93,13 @@ export async function currentDevice(){
       const latest=s.get('device');
       latest.onsuccess=()=>{if(latest.result?.epoch===device.epoch)s.delete('device')};
     });
-    if(sessionStorage.getItem(activeKey)===raw)sessionStorage.removeItem(activeKey);
-    if(localStorage.getItem(activeKey)===raw)localStorage.removeItem(activeKey);
+    if(storage.getItem(key)===raw)storage.removeItem(key);
     return null;
   }
   let lock;
   try{lock=await resumeProfile(JSON.parse(raw),device.key)}
   catch{
-    if(sessionStorage.getItem(activeKey)===raw)sessionStorage.removeItem(activeKey);
-    if(localStorage.getItem(activeKey)===raw)localStorage.removeItem(activeKey);
+    if(storage.getItem(key)===raw)storage.removeItem(key);
     return null;
   }
   return {lock,device};

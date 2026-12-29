@@ -17,6 +17,7 @@ export async function localDB(file=':memory:'){
     const query=database.prepare(sql);
     return {bind:(...params)=>({
       first:async()=>query.get(...params)??null,
+      all:async()=>({results:query.all(...params)}),
       run:async()=>({meta:query.run(...params)})
     })};
   }};

@@ -2,6 +2,16 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-29 · v46 电脑确认、手机扫码接续
+
+分支 `codex/v46-qr-signin` 基于 `99d4fcd`。[协调记录](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8173871006) · [账号中心](https://wuge1481.github.io/infodiff/account.html) · [电脑和手机共用的扫码入口](https://wuge1481.github.io/infodiff/pair.html) · [使用、撤销与部署](ACCOUNT.md#扫码登录)。
+
+- 已开启云端同步的口令登录设备可发码。手机可用站内相机或系统相机，双方核对 6 位数字后由原设备确认。二维码 3 分钟有效。手机只获得该设备的限时读写授权。保留旧账号、原编号口令、本机副本和游客入口。扫码不会自动合并手机游客记录。
+- `worker/account.sql` 末尾是增量结构，先应用到原账号专用 D1，再部署同一个私有账号 Worker，最后发布主站。沿用现有 Pages 入口、来源、限流和日志配置，无需改问答或社区服务。授权失效、撤销和本地副本的区别见 [隐私说明](../PRIVACY.md)。禁发有效二维码、凭证、核对码或账号信息。
+- `site/pair-entry.js` 处理系统相机复用标签页的情况。`site/account-scope.js` 分开存放扫码和口令票据，防止旧页误清理。慢网首次更新时，扫码成功页等旧离线缓存退出再跳转。改页面时一并更新 `pair.html`、`pair.css`、模块版本和 `sw.js`。第三方库在 `site/vendor/`。
+- 先跑 `node check.mjs` 和 `python -B -X utf8 -m unittest discover -s pay -p "test_*.py" -q`。配对、数据库升级与旧版兼容回归在 `tests/account46.test.mjs` 等文件。离线演练的子进程固定到北京时间 21 点半，以便白天也会生成检查所需的日榜，未改正式时段。
+- 用虚构账号在本机 Workers 运行环境和隔离浏览器验证。包括模拟相机读码、WebKit 手机视口、Firefox 网络回执丢失、取消与撤销、双向同步，以及从 v45 缓存慢速升级。尚未实测实体手机镜头。发布与线上复核结果见 [#4](https://github.com/wuge1481/infodiff/issues/4)。
+
 ## 2026-12-28 · v45 发布跟进
 
 `codex/v45-public-input` 基于 `f8aefc8`。[本次协调](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8152305864)。两轮正式抓取在提交数据前停止，旧站点继续服务。用相同的硬件订阅响应对比，发现一条外部新闻的链接会触发检查。隔离后由同批安全候选递补，仍选入 18 条新闻。

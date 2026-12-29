@@ -1,10 +1,10 @@
-import { esc, matches, external } from './ui.js?v=45';
+import { esc, matches, external } from './ui.js?v=46';
 import { currentWeek as weekNo, currentPaper, readList, readStages, writeLearning, recordQuiz, recordPractice,
-  learningBackup, parseBackup, mergeBackup, markViewed } from './study-log.js?v=45';
-import { todaysLesson, recommendationBar, lessonTasks } from './study-today.js?v=45';
-import {signedIn,returnPath,syncLabel} from './account-scope.js?v=45';
-import { studyDay } from './study-schedule.js?v=45';
-import { renderBank, tagline, backupTools } from './study-bank.js?v=45';
+  learningBackup, parseBackup, mergeBackup, markViewed } from './study-log.js?v=46';
+import { todaysLesson, recommendationBar, lessonTasks } from './study-today.js?v=46';
+import {signedIn,returnPath,syncLabel} from './account-scope.js?v=46';
+import { studyDay } from './study-schedule.js?v=46';
+import { renderBank, tagline, backupTools } from './study-bank.js?v=46';
 
 // 「计算机通识」板块：每日一词 / 知识地图 / 学习路径 / 每周小测 / 资源库 / 进度。
 // 概念覆盖 AI 专题与计算机基础（网络、安全、硬件、编程、算法）。

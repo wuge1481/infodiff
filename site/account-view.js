@@ -1,15 +1,17 @@
-import {returnPath} from './account-scope.js?v=45';
-import {esc} from './ui.js?v=45';
-import {displayNumber,accountNumber} from './account-crypto.js?v=45';
-import {endpoint} from './account-config.js?v=45';
-import {counts,guestSnapshot,planCopy,label} from './account-data.js?v=45';
-import {localIds,signOutDevice,pulseKey} from './account-device.js?v=45';
-import {readFile,supported,chooseFile} from './account-file.js?v=45';
-import {prepare,activate,startSession} from './account-session.js?v=45';
-import {saveFile} from './reader-store.js?v=45';
+import {returnPath} from './account-scope.js?v=46';
+import {esc} from './ui.js?v=46';
+import {icon} from './pair-ui.js?v=46';
+import {displayNumber,accountNumber} from './account-crypto.js?v=46';
+import {endpoint} from './account-config.js?v=46';
+import {counts,guestSnapshot,planCopy,label} from './account-data.js?v=46';
+import {localIds,signOutDevice,pulseKey} from './account-device.js?v=46';
+import {readFile,supported,chooseFile} from './account-file.js?v=46';
+import {prepare,activate,startSession} from './account-session.js?v=46';
+import {saveFile} from './reader-store.js?v=46';
 
 const $=s=>document.querySelector(s),surface=$('#surface'),status=$('#feedback');
 const localServer=endpoint&&endpoint===location.origin;
+const allowPair=!!endpoint&&!localServer&&location.protocol==='https:';
 const remote=localServer?'本机共享服务':'云端';
 const back='./'+returnPath(location.hash);
 $('#back').href=back;
@@ -57,7 +59,7 @@ function guidance(){
     <ol class="info">
       <li><b>01　先在有进度的浏览器打开</b>创建账号并勾选要带走的游客记录。已有账号可登录后合并。${endpoint?'要自动接续，请勾选「启用'+remote+'同步」，或登录后点「连接'+remote+'」。':''}</li>
       <li><b>02　记好账号和独立口令</b>系统分配随机账号，无需手机号和邮箱。请用密码管理器保存两者。忘记口令无法重置。</li>
-      <li><b>03　在另一个浏览器继续</b>${endpoint?'在「登录」选择「'+remote+'」，输入同一编号和口令。请勿再创建第二个账号。':'选「导出加密账号」，把文件带到新浏览器，点「从文件恢复」并输入口令。文件是导出时的副本。'}</li>
+      <li><b>03　在另一个浏览器继续</b>${allowPair?'在已登录的电脑上点「手机扫码登录」。用手机扫描后，在电脑核对数字并确认。也可以使用同一账号和口令登录。':endpoint?'在「登录」选择「'+remote+'」，输入同一编号和口令。请勿再创建第二个账号。':'选「导出加密账号」，把文件带到新浏览器，点「从文件恢复」并输入口令。文件是导出时的副本。'}</li>
     </ol>
     <p class="tint">${localServer?'本服务只供这台电脑的浏览器使用。请一直使用同一条 127.0.0.1 地址。':endpoint?'同步时学习、阅读与偏好会在本机加密。只有登录并启用同步才会传输。':'当前是本机加密账号。此站尚未连接云服务。' + (supported()?'电脑上可以手动授权共用一份加密文件。':'换浏览器时请用加密文件迁移。')}</p>
     <p class="sub">无需创建账号也能继续在<a href="${back}">游客模式</a>使用全部公开功能。</p></section>`;
@@ -71,7 +73,8 @@ function showLogin(mode=tab){
   const last=ids.length===1?displayNumber(ids[0]):'';
   surface.innerHTML=`<section class="box">
     <div class="switch" role="group" aria-label="账号操作">${tabs}</div>
-    ${endpoint&&!localServer&&!fromFile?'<p class="tint">'+(create?'另一台设备已有云端账号？点上方「登录」即可接续。':'请使用每日信息差分配的 32 位账号和独立口令。这里无需输入邮箱或 Cloudflare 密码。')+'</p>':''}
+    ${allowPair&&tab==='device'?'<a class="pair-scan" href="./pair.html">'+icon('scan')+'扫一扫登录<span>免输编号和口令</span></a>':''}
+    ${endpoint&&!localServer&&!fromFile?'<p class="'+(create?'tint':'sub')+'">'+(create?'另一台设备已有云端账号？点上方「登录」即可接续。':'手动登录请用每日信息差分配的 32 位账号和独立口令，无需邮箱或 Cloudflare 密码。')+'</p>':''}
     <form id="loginForm">
       ${create?'<h2>设置独立口令</h2><p>下一步会生成一个随机账号。请使用长且唯一的口令，不要复用私人计划或其他网站的密码。</p>':
         fromFile?file('fromFile','加密账号文件')+'<p>请选择账号中心导出的 JSON 文件。原有同账号记录将保留，确认前不会写入。</p>':
@@ -125,6 +128,16 @@ function statusLine(){
   const line=$('#syncState');line.textContent=desc;line.className=s.warning||s.cloudError?'caution':'tint';
   intro('我的账号','在这里接续学习，迁移收藏，管理账号和本机副本。',s.file?'共用文件 · 已登录':s.service?remote+' · 已登录':'本机加密 · 已登录',s.counts);
 }
+function pairPanel(s){
+  if(!allowPair||!s.service)return '';
+  if(s.paired)return `<div class="pair-note">${icon('phone')} 扫码设备 · ${esc(s.deviceTag)}<br>授权至 ${dateText(s.expires)}。管理设备、修改口令或删除账号时，请在原设备上操作。</div>`;
+  if(s.paused)return '<p class="sub">恢复同步后可为手机扫码登录或管理扫码设备。</p>';
+  return `<section class="pair-launch">
+    <button type="button" data-act="pair" class="pair-open"><span class="pair-tile">${icon('qr')}</span>
+      <span><strong>手机扫码登录</strong><small>同步这个账号的学习、阅读和偏好</small></span><span aria-hidden="true">›</span></button>
+    <div class="pair-bar"><span>仅给自己的设备授权</span>${button('devices','扫码设备')}</div>
+  </section>`;
+}
 function showAccount(){
   if(!session)return;
   const s=session.status();
@@ -133,7 +146,7 @@ function showAccount(){
     <div class="bar"><h2>账号编号</h2>${button('logout','退出登录')}</div>${accountId(s.id)}
     <p class="sub">${s.trust?'这台设备可保持登录 30 天。':'限本标签页，刷新可继续使用。关闭标签页后需重新登录。'}</p>
     <p id="syncState" role="status"></p>
-    ${s.service&&!localServer?'<p class="sub">在另一台设备打开本站的账号中心，选择「登录 → 云端」，输入上方编号和账号口令。切换前请确认已同步。</p>':''}
+    ${pairPanel(s)}
     <div class="actions"><a class="primary" href="${back}">继续使用 →</a>${(s.service||s.file)&&!s.paused?button('sync','立即同步'):''}${s.service?button(s.paused?'resume':'pause',s.paused?'恢复同步':'暂停同步'):''}${button('download','导出加密账号')}</div>
     ${!s.service&&supported()?`<details id="linkFile" class="sub" ${s.file?'open':''}><summary>${s.file?'正在共用加密文件':'多浏览器共用加密文件'}</summary>
       <p>先「导出加密账号」，在另一浏览器用同一份文件恢复。两边都在此选择这份文件并允许读写。仅限这个账号。</p>
@@ -165,7 +178,7 @@ function showAccount(){
       <div class="actions" id="planActions" hidden>${button('plan-download','下载计划密文')}${button('plan-remove','移除密文','danger')}</div>
       <form id="planForm">${file('planFile','选择计划的加密文件')}${submit(s.plan?'确认替换副本':'添加密文副本')}</form>
     </details>
-    <details><summary>更换账号口令</summary>
+    ${s.paired?'':`<details><summary>更换账号口令</summary>
       <p>旧备份仍使用原口令。请在修改后重新导出，其他设备需重新登录。</p>
       <form id="rotateForm">${secret('oldPass','当前口令')}${secret('newPass','新口令','new-password')}${secret('againPass','再次输入','new-password')}${submit('确认更换')}</form>
     </details>
@@ -175,7 +188,7 @@ function showAccount(){
       ${s.service&&!s.paused?check('deleteOnline','同时删除服务端账号','不勾选时只移除此浏览器的加密副本。'):''}
       <label class="field">输入账号末 8 位以确认<input type="text" id="suffix" autocomplete="off" required maxlength="8"></label>
       ${secret('deletePass','当前口令')}${submit('检查并删除')}</form>
-    </details>
+    </details>`}
   </section>
   <section class="box"><h3>同步范围</h3><p>学习记录和推荐、收藏、笔记、关注、公开订阅、已读、导航、主题、昼夜偏好与模型选型条件。</p>
     <p>问答密钥、聊天、服务地址和自选照片只留在当前设备。请勿在笔记、订阅或其他字段中填写密钥或敏感身份资料。</p></section>
@@ -274,6 +287,11 @@ async function action(name){
   if(!session)return;
   const s=session.status();
   switch(name){
+    case 'pair':case 'devices':{
+      if(!allowPair||s.paired||s.paused||!s.service)return;
+      const {showPairing}=await import('./account-pair-host.js?v=46');
+      showPairing(session,name==='devices');return;
+    }
     case 'logout':
       if((s.file||s.service&&!s.paused)&&(s.pending||!s.local)){
         try{await session.sync()}catch{

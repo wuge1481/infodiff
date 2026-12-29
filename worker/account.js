@@ -1,4 +1,5 @@
 // Independent encrypted profile store. No analytics, cookies, request logs or third-party calls.
+import {pairRequest} from './account-pair.js';
 const maxBody=1451000;
 const token=/^[A-Za-z0-9_-]{43}$/;
 async function verifier(proof){
@@ -46,25 +47,36 @@ export async function serveAccount(req,env){
     const request=await payload(req);
     if(!request||typeof request!=='object'||Array.isArray(request))return reply(400);
     const {action,id,revision,box,next}=request;
+    const hash=await verifier(auth.slice(7));
+    const stmt=(sql,...params)=>env.SYNC_DB.prepare(sql).bind(...params);
+    if(typeof action==='string'&&action.startsWith('pair-')){
+      if(JSON.stringify(request).length>1024)return reply(400);
+      return await pairRequest(request,hash,stmt,reply,async()=>
+        (await env.NEW_RATE.limit({key:'pair:'+ip})).success);
+    }
     if(typeof id!=='string'||!/^[0-9a-f]{32}$/.test(id)||!Number.isSafeInteger(revision)||revision<0||revision>1e12)return reply(400);
     const writes=action==='create'||action==='write'||action==='rotate';
     if(writes&&(typeof box!=='string'||box.length<40||box.length>1450000||!/^[A-Za-z0-9_-]+$/.test(box)))return reply(400);
     if(action==='rotate'&&(typeof next!=='string'||!token.test(next)))return reply(400);
     const expected=['action','id','revision',...(writes?['box']:[]),...(action==='rotate'?['next']:[])];
     if(Object.keys(request).some(k=>!expected.includes(k)))return reply(400);
-    const hash=await verifier(auth.slice(7));
-    const stmt=(sql,...params)=>env.SYNC_DB.prepare(sql).bind(...params);
     if(action==='create'){
       if(revision!==0)return reply(400);
       if(!(await env.NEW_RATE.limit({key:ip})).success||!(await env.NEW_RATE.limit({key:'all'})).success)return reply(429);
       const created=await stmt('INSERT INTO accounts_v1 (id,proof,rev,box) VALUES (?,?,1,?) ON CONFLICT(id) DO NOTHING RETURNING rev',id,hash,box).first();
       return created?.rev===1?reply(201,{revision:1}):reply(409);
     }
-    const current=await stmt('SELECT rev FROM accounts_v1 WHERE id=? AND proof=?',id,hash).first();
+    // Device credentials can only read and write. Check expiry and revocation
+    // in the actual content query too, including the optimistic update.
+    const sync=action==='read'||action==='write';
+    const where=sync?`id=? AND (proof=? OR EXISTS(SELECT 1 FROM login_devices_v1
+      WHERE owner=accounts_v1.id AND grant_hash=? AND expires>?))`:'id=? AND proof=?';
+    const authArgs=()=>sync?[id,hash,hash,Date.now()]:[id,hash];
+    const current=await stmt('SELECT rev FROM accounts_v1 WHERE '+where,...authArgs()).first();
     if(!current)return reply(401);
     if(action==='read'){
       if(revision===current.rev)return reply(200,{revision});
-      const row=await stmt('SELECT rev,box FROM accounts_v1 WHERE id=? AND proof=?',id,hash).first();
+      const row=await stmt('SELECT rev,box FROM accounts_v1 WHERE '+where,...authArgs()).first();
       if(!row)return reply(401);
       return reply(200,{revision:row.rev,box:row.box});
     }
@@ -72,8 +84,11 @@ export async function serveAccount(req,env){
     if(!revision||current.rev!==revision)return reply(409);
     const update=action==='delete'?
       stmt('DELETE FROM accounts_v1 WHERE id=? AND proof=? AND rev=? RETURNING rev',id,hash,revision):
-      stmt('UPDATE accounts_v1 SET box=?,rev=rev+1,proof=? WHERE id=? AND proof=? AND rev=? RETURNING rev',
-        box,action==='rotate'?await verifier(next):hash,id,hash,revision);
+      action==='rotate'?
+        stmt('UPDATE accounts_v1 SET box=?,rev=rev+1,proof=? WHERE id=? AND proof=? AND rev=? RETURNING rev',
+          box,await verifier(next),id,hash,revision):
+        stmt('UPDATE accounts_v1 SET box=?,rev=rev+1 WHERE '+where+' AND rev=? RETURNING rev',
+          box,...authArgs(),revision);
     // D1 changes can include accounting triggers. Only the returned profile row proves the revision matched.
     const result=await update.first();
     if(result?.rev!==(action==='delete'?revision:revision+1))return reply(409);
