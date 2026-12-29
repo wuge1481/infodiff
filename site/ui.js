@@ -71,7 +71,7 @@ function timeAgo(iso) {
 }
 
 // 私密浏览或配额用尽时，保留本页会话中的操作。
-import {hasAccountField,profileRead,profileWrite} from './account-scope.js?v=50';
+import {hasAccountField,profileRead,profileWrite} from './account-scope.js?v=51';
 const memory = new Map();
 const prefs = {
   get(name, fallback='') {

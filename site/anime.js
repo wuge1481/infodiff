@@ -1,7 +1,7 @@
 // 新番时间线：季度番表（AniList）与每周放送日（AniList 下一话时间 + Bangumi 中文周表）。
 // 下一话换算为北京时间，中文周表保留来源星期。页面只做索引，跳转来源站查看详情。
-import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=50';
-import {readScores,scoreLinks,scoreView,rankScores} from './anime-scores.js?v=50';
+import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=51';
+import {readScores,scoreLinks,scoreView,rankScores} from './anime-scores.js?v=51';
 
 const DAYS = ['', '周一', '周二', '周三', '周四', '周五', '周六', '周日'];
 const GENRES = {

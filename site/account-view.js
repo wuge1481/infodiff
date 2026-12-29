@@ -1,13 +1,13 @@
-import {returnPath} from './account-scope.js?v=50';
-import {esc} from './ui.js?v=50';
-import {icon} from './pair-ui.js?v=50';
-import {displayNumber,accountNumber} from './account-crypto.js?v=50';
-import {endpoint,cloudOrigin} from './account-config.js?v=50';
-import {counts,guestSnapshot,planCopy,label} from './account-data.js?v=50';
-import {localIds,signOutDevice,pulseKey} from './account-device.js?v=50';
-import {readFile,supported,chooseFile} from './account-file.js?v=50';
-import {prepare,activate,startSession} from './account-session.js?v=50';
-import {saveFile} from './reader-store.js?v=50';
+import {returnPath} from './account-scope.js?v=51';
+import {esc} from './ui.js?v=51';
+import {icon} from './pair-ui.js?v=51';
+import {displayNumber,accountNumber} from './account-crypto.js?v=51';
+import {endpoint,cloudOrigin} from './account-config.js?v=51';
+import {counts,guestSnapshot,planCopy,label} from './account-data.js?v=51';
+import {localIds,signOutDevice,pulseKey} from './account-device.js?v=51';
+import {readFile,supported,chooseFile} from './account-file.js?v=51';
+import {prepare,activate,startSession} from './account-session.js?v=51';
+import {saveFile} from './reader-store.js?v=51';
 
 const $=s=>document.querySelector(s),surface=$('#surface'),status=$('#feedback');
 const localServer=endpoint&&endpoint===location.origin&&location.protocol==='http:';
@@ -352,7 +352,7 @@ async function action(name){
     await signOutDevice();return go();
   }
   if(name==='screen'&&allowPair&&!session){
-    const {showScreen}=await import('./pair-desktop.js?v=50');
+    const {showScreen}=await import('./pair-desktop.js?v=51');
     showScreen(go);return;
   }
   if(!session)return;
@@ -361,7 +361,7 @@ async function action(name){
     case 'steam-retry':return steamSettings($('#steam'));
     case 'pair':case 'devices':{
       if(!allowPair||s.paired||s.paused||!s.service)return;
-      const {showPairing}=await import('./account-pair-host.js?v=50');
+      const {showPairing}=await import('./account-pair-host.js?v=51');
       showPairing(session,name==='devices');return;
     }
     case 'logout':

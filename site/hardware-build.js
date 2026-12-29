@@ -1,6 +1,12 @@
-import {available,channels,localDay,marketRow,names,sourceOf} from './hardware-core.js?v=50';
+import {available,channels,localDay,marketRow,names,sourceOf} from './hardware-core.js?v=51';
 
 export const slots=['cpu','mb','gpu','ram','ssd','hdd','cooler','psu','case','monitor','mouse','keyboard','headset','pad'];
+// An external drive may be budgeted as an accessory, but cannot fill the
+// ordinary desktop's internal boot-drive requirement.
+const drive=k=>k==='hdd'||k==='ssd';
+export const externalDrive=row=>drive(row?.kind)&&
+  /原装移动|移动(?:式)?(?:机械|固态)?(?:硬盘|存储|SSD|HDD)|外置|外接|便携(?:式)?(?:硬盘|固态|存储)|\b(?:EXTERNAL|PORTABLE)\b/i.test(row.name||'');
+export const missingPart=k=>k==='ssd'?'内置系统盘（固态或机械）':names[k];
 export const required=['cpu','mb','ram','ssd','cooler','psu','case'];
 export const essentials=slots.slice(0,9);
 export const maxQty=k=>['ram','ssd','hdd','monitor'].includes(k)?4:1;
@@ -52,6 +58,10 @@ export function decodeBuild(value,items){
       byId.get(p.id)?.kind!==k||!Object.hasOwn(channels,p.market)||!Number.isInteger(p.qty)||!number(p.qty,maxQty(k))||
       p.price!==undefined&&!money(p.price)||p.url!==undefined&&(!p.url||productURL(p.url)!==p.url)||
       p.market==='jd'&&!/^[1-9]\d{5,14}$/.test(p.sku)||p.market!=='jd'&&(p.sku||byId.get(p.id).source!==p.market))throw invalid();
+    if(p.url){
+      const linked=parseOffer(p.url,items)?.found;
+      if(linked&&linked.id!==p.id)throw invalid();
+    }
     const part={id:p.id,market:p.market,qty:p.qty};
     if(p.market==='jd')part.sku=p.sku;
     if(p.price)part.price=p.price;
@@ -107,7 +117,8 @@ export function checkBuild(lines){
       verify.push('主板可能大于机箱标称板型，购买前请查机箱兼容清单。');
     else verify.push('核对主板规格、机箱板型和散热器高度。');
   }
-  if(find('ssd')||find('hdd'))verify.push('请确认存储接口、盘位和共享通道限制。');
+  if(lines.some(l=>externalDrive(l.row)))verify.push('移动硬盘按外设计价。请另外核实内置系统盘和外接接口。');
+  if(lines.some(l=>drive(l.kind)&&!externalDrive(l.row)))verify.push('请确认存储接口、盘位和共享通道限制。');
   return {errors,verify,checked};
 }
 export function totals(build,items,day=localDay()){
@@ -120,10 +131,12 @@ export function totals(build,items,day=localDay()){
     const valid=!!current&&available(current,day)&&(p.market!=='jd'||current.jd?.sku===p.sku);
     const quote=p.price??(valid?current.price:null);
     const subtotal=quote?Math.round(p.qty*quote*100)/100:null;
-    if(subtotal){sum+=Math.round(subtotal*100);if(essentials.includes(kind))unit+=Math.round(subtotal*100);}
-    lines.push({...p,kind,row:base,live:valid?current:null,quote,subtotal,link:p.url||(valid?sourceOf(current):'')});
+    const accessory=!essentials.includes(kind)||externalDrive(base);
+    if(subtotal){sum+=Math.round(subtotal*100);if(!accessory)unit+=Math.round(subtotal*100);}
+    lines.push({...p,kind,row:base,accessory,live:valid?current:null,quote,subtotal,link:p.url||(valid?sourceOf(current):'')});
   }
-  const missing=required.filter(k=>!build.parts[k]&&!(k==='ssd'&&build.parts.hdd));
+  const systemDisk=lines.some(l=>drive(l.kind)&&l.row&&!l.accessory);
+  const missing=required.filter(k=>k==='ssd'?!systemDisk:!build.parts[k]);
   return {lines,sum:sum/100,unit:unit/100,remaining:Math.round(build.budget*100-sum)/100,
     unknown:lines.filter(x=>!x.quote).length,missing,mixed:new Set(lines.map(x=>x.price?'manual':x.market)).size>1,
     ...checkBuild(lines)};
@@ -133,7 +146,7 @@ export function draftText(build,items,day=localDay()){
   return ['装机清单 · '+day,...list.lines.map(l=>names[l.kind]+'　'+(l.row?.name||'待核对')+' × '+l.qty+'　'+
     (l.quote?'¥'+l.subtotal+'（'+(l.price?'自填':channels[l.market])+'）':'待核价')+(l.link?'\n'+l.link:'')),
     '已知小计 ¥'+list.sum+'　预算 ¥'+build.budget+(list.unknown?'　另有 '+list.unknown+' 项待核价':''),
-    ...(list.missing.length?['尚缺 '+list.missing.map(k=>names[k]).join('、')]:[]),...list.errors,...list.verify,
+    ...(list.missing.length?['尚缺 '+list.missing.map(missingPart).join('、')]:[]),...list.errors,...list.verify,
     '参考报价未计运费、装机费或补税，确认型号、保修及结算价后再购买。'].join('\n');
 }
 
@@ -156,7 +169,7 @@ export function suggest(data,budget,focus='games',day=localDay()){
     (x.attrs.vram||0)>=8);
   const boards=pool('mb',x=>x.attrs.socket&&x.attrs.ddr?.length&&x.attrs.board!=='EATX');
   const memory=pool('ram',x=>x.attrs.gb>=16&&!x.attrs.mobile&&!x.attrs.ecc&&x.attrs.speed>=2666);
-  const ssds=pool('ssd',x=>x.attrs.gb>=500&&x.attrs.read>=1500);
+  const ssds=pool('ssd',x=>!externalDrive(x)&&x.attrs.gb>=500&&x.attrs.read>=1500);
   const boxes=pool('case',x=>!/ITX|迷你|MINI|小机箱|办公|商运/i.test(x.name)&&x.price>=95);
   const psus=pool('psu',x=>x.attrs.watt>=450&&/ATX ?3|金牌|白金|铜牌|80PLUS/i.test(x.name+' '+x.spec));
   const coolers=pool('cooler',x=>/双塔|单塔|风冷|CR1000/i.test(x.name)&&!/专用/.test(x.name));

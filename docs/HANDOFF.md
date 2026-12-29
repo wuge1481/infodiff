@@ -2,6 +2,12 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2026-12-29 · v50 上线复核与装机修正（资源版本 51）
+
+- `codex/v50-hardware` 首版 [e1a7144](https://github.com/wuge1481/infodiff/commit/e1a71442ebf52e1bead31c6d629915fb187ad9c3)，数据 [1ab0118](https://github.com/wuge1481/infodiff/commit/1ab011819f75d26beaa558243b64c17be3cb0618)。[发布和更新](https://github.com/wuge1481/infodiff/actions/runs/52504370844)、[离线回归](https://github.com/wuge1481/infodiff/actions/runs/52504370729)成功。正式抓取 1,324 款，三种浏览器访客查榜、核价、装机和公开商店均正常。实测 144 个线上文件与发布版本一致。
+- 同轮手动装机复核发现外接机械硬盘可能使系统误判已有内置系统盘。修正外接存储的检查、预算分类和选件筛选。导入时拦截可识别的错配链接。核价显示各来源分项，京东价不增加款数，单件未核到时明确显示沿用快照。已保存的 v50 清单仍可导入，计价按新口径重算。
+- 无需重发 Worker 或修改数据格式。本轮修正后的最终提交与线上复核见 [#4](https://github.com/wuge1481/infodiff/issues/4)。
+
 ## 2026-12-29 · v50 硬件选购、装机与精简导航
 
 - 从已整理的 `origin/main` 数据提交 `8c58973` 新建 `codex/v50-hardware`。[开工留言](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8180615893)。**已有仓库请从当前主线重新同步，保留尚未提交的代码差异并单独复核。不要把整理前的提交、旧数据目录或旧部署包合回来。** 保护规则已恢复。最终代码提交、正式抓取和发布结果见 [#4](https://github.com/wuge1481/infodiff/issues/4)。

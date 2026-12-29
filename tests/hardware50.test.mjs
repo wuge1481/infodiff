@@ -6,7 +6,7 @@ import * as update from '../hardware-update.mjs';
 import * as h from '../site/hardware-core.js';
 import * as b from '../site/hardware-build.js';
 import * as live from '../site/hardware-live.js';
-import {route} from '../site/hardware.js';
+import {route,quoteSummary} from '../site/hardware.js';
 import {chart,method,detail} from '../site/hardware-view.js';
 import {compactOrder,sectionFor,hubGroups} from '../site/hubs.js';
 
@@ -347,6 +347,50 @@ test('装机按分币合计，检查内存条数、插槽、显卡限长、电�
   const later=b.totals(build,items,'2026-12-11');
   assert.equal(later.sum,140.1);assert.equal(later.unknown,4);
   assert.match(b.draftText(build,items,'2026-12-11'),/待核价/);
+});
+test('外接硬盘可作为外设计价，不能单独满足内置系统盘要求',()=>{
+  const mobile=row('hdd',1,510,{gb:4096},{name:'示例 4TB 原装移动'});
+  const portable=row('ssd',2,460,{gb:1024},{name:'示例 Portable SSD'});
+  const internal=row('hdd',3,300,{gb:1024},{name:'示例 台式机 1TB'});
+  const nvme=row('ssd',4,330,{gb:1024},{name:'示例 M.2 1TB'});
+  const book=[mobile,portable,internal,nvme];
+  const build=b.emptyBuild();
+  assert.equal(b.externalDrive(portable),true);
+  assert.equal(b.externalDrive(internal),false);
+  assert.equal(b.externalDrive({...mobile,kind:'phone'}),false);
+  build.parts.hdd=b.chosen(mobile,2);
+  const first=b.totals(build,book,day);
+  assert.equal(first.unit,0);assert.equal(first.sum,1020);
+  assert.equal(first.lines[0].accessory,true);
+  assert.ok(first.missing.includes('ssd'));
+  assert.match(b.draftText(build,book,day),/内置系统盘/);
+  build.parts.ssd=b.chosen(nvme);
+  const both=b.totals(build,book,day);
+  assert.equal(both.unit,330);assert.equal(both.sum,1350);
+  assert.ok(!both.missing.includes('ssd'));
+  build.parts.hdd=b.chosen(internal);delete build.parts.ssd;
+  assert.ok(!b.totals(build,book,day).missing.includes('ssd'));
+});
+test('导入的购物链接若已明确指向另一型号则拒绝',()=>{
+  const x=zol(20220,1000),y=zol(20221,2450,'22222222');
+  const config=b.emptyBuild(),items=[x,y];
+  const check=()=>b.decodeBuild(JSON.stringify(config),items);
+  config.parts.gpu=b.chosen(x);
+  config.parts.gpu.url=h.sourceOf(h.marketRow(x,'jd'));
+  assert.deepEqual(check(),config);
+  config.parts.gpu.url=h.sourceOf(h.marketRow(y,'jd'));
+  assert.throws(check);
+  config.parts.gpu.url=h.sourceOf(y);
+  assert.throws(check);
+});
+test('核价小计与合计一致，京东同号商品不重复计数',()=>{
+  const s=quoteSummary({channel:72,zol:47,jd:11},'channel');
+  assert.match(s,/已核对 119 款/);
+  assert.match(s,/渠道未税价 72 款/);
+  assert.match(s,/ZOL 参考价 47 款/);
+  assert.match(s,/其中 11 款/);
+  assert.doesNotMatch(s,/未匹配/);
+  assert.match(quoteSummary({channel:1,zol:0,jd:0},'jd'),/当前渠道未匹配/);
 });
 test('核价只在正式站明确触发，网络请求与个人偏好、账户、粘贴内容无关',async()=>{
   const d=data(),at=Date.now(),origin={origin:'https://wuge1481.github.io',pathname:'/infodiff/'};

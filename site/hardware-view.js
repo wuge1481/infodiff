@@ -1,7 +1,7 @@
-import {esc,icon,external} from './ui.js?v=50';
+import {esc,icon,external} from './ui.js?v=51';
 import {names,channels,groups,metrics,metricInfo,benchMetric,initialMarket,available,
-  marketRow,sourceOf,scoreURL,localDay,priceStats,rank,marketSummary,matchesOffer,daysBetween,channelsFor,scoreHistory,otherQuote} from './hardware-core.js?v=50';
-import {slots,essentials,maxQty,totals} from './hardware-build.js?v=50';
+  marketRow,sourceOf,scoreURL,localDay,priceStats,rank,marketSummary,matchesOffer,daysBetween,channelsFor,scoreHistory,otherQuote} from './hardware-core.js?v=51';
+import {slots,essentials,maxQty,totals} from './hardware-build.js?v=51';
 export const money=n=>Number.isFinite(n)?'¥'+n.toLocaleString('zh-CN',{maximumFractionDigits:2}):'待核价';
 export const fmt=(n,digits=1)=>Number.isFinite(n)?n.toLocaleString('zh-CN',{maximumFractionDigits:digits}):'—';
 export const pct=p=>p==null?'—':(p>0?'+':'')+p.toFixed(2)+'%';

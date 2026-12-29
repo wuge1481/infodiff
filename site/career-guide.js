@@ -1,6 +1,6 @@
-import {routes,titles} from './career-paths.js?v=50';
-import {references} from './career-references.js?v=50';
-import {esc,external,icon,matches} from './ui.js?v=50';
+import {routes,titles} from './career-paths.js?v=51';
+import {references} from './career-references.js?v=51';
+import {esc,external,icon,matches} from './ui.js?v=51';
 
 export const gates={
   P:'执业准入',C:'按任务核证',T:'专项训练',S:'技能与作品',R:'学科与研究',M:'选任与经历',G:'先细分岗位'

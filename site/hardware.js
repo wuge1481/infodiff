@@ -1,9 +1,9 @@
-import {esc,icon} from './ui.js?v=50';
-import {readable,names,channels,metrics,initialMarket,channelsFor,supported,available,marketRow,rank,marketSummary,localDay} from './hardware-core.js?v=50';
-import {fetchQuotes,liveAllowed,overlay,ttl} from './hardware-live.js?v=50';
-import {emptyBuild,totals,suggest,slots,chosen,draftText,decodeBuild,parseOffer,productURL,maxQty} from './hardware-build.js?v=50';
-import {PAGE_SIZE,modes,link,act,top,summary,standings,marketList,rail,compareStrip,comparison,method,detail} from './hardware-view.js?v=50';
-import {pickerOptions,picker,buildPage,budgetSummary,pastePart,editPrice,identified} from './hardware-parts.js?v=50';
+import {esc,icon} from './ui.js?v=51';
+import {readable,names,channels,metrics,initialMarket,channelsFor,supported,available,marketRow,rank,marketSummary,localDay} from './hardware-core.js?v=51';
+import {fetchQuotes,liveAllowed,overlay,ttl} from './hardware-live.js?v=51';
+import {emptyBuild,totals,suggest,slots,chosen,draftText,decodeBuild,parseOffer,productURL,maxQty} from './hardware-build.js?v=51';
+import {PAGE_SIZE,modes,link,act,top,summary,standings,marketList,rail,compareStrip,comparison,method,detail} from './hardware-view.js?v=51';
+import {pickerOptions,picker,buildPage,budgetSummary,pastePart,editPrice,identified} from './hardware-parts.js?v=51';
 
 const filters=()=>({brand:'',socket:'',ddr:'',floor:'',year:'',limit:0,offset:0,priced:false,comparable:false});
 const s={mode:'performance',kind:'gpu',metric:'rasterization',market:'channel',query:'',compare:[],route:'',
@@ -12,23 +12,31 @@ let results=[],market=null,current;
 const validated=new WeakSet();
 const packets=new Map(),errors=new Set(),checking=new Set();
 const priceClock=stamp=>new Date(stamp+28800000).toISOString().slice(11,16);
-const liveButton=(kind,small=false)=>{
+export function quoteSummary(count,market){
+  const total=count.channel+count.zol;
+  const parts=['channel','zol'].filter(k=>count[k]).map(k=>channels[k]+' '+count[k]+' 款');
+  // JD quotes belong to ZOL rows. They must not increase the model count.
+  if(count.jd)parts.push('其中 '+count.jd+' 款有同编号京东价');
+  if(market&&!count[market])parts.push('当前渠道未匹配');
+  return '已核对 '+total+' 款（'+parts.join('，')+'）';
+}
+const liveButton=(kind,small=false,offer=null)=>{
   if(!liveAllowed(globalThis.location))return '';
   if(kind==='all')return '<span class="hw-live-note">选择品类后可核价</span>';
   if(!supported(kind))return '';
   const waiting=checking.has(kind),cached=Date.now()-packets.get(kind)?.at<ttl;
   const count=current?.coverage.get(kind),result=count&&(count.channel+count.zol);
-  const text=waiting?'正在核价':errors.has(kind)?'重试核价':cached&&result?'已核 '+priceClock(count.at):small?'核'+names[kind]+'价':'现在核价';
+  const done=small&&!offer?.checked?'该款沿用快照':result?'已核 '+priceClock(count.at):'';
+  const text=waiting?'正在核价':errors.has(kind)?'重试核价':cached&&result?done:small?'核'+names[kind]+'价':'现在核价';
   return act('live',icon('refresh',14)+text,kind,'hw-button hw-live',
-    (waiting?'disabled ':'')+`title="只查询${names[kind]}品类，结果缓存 15 分钟"`);
+    (waiting?'disabled ':'')+(small&&cached&&result&&!offer?.checked?'data-cached-only ':'')+`title="只查询${names[kind]}品类，结果缓存 15 分钟"`);
 };
 function receipt(){
   if(s.mode==='build'||s.kind==='all'||!liveAllowed(globalThis.location))return '';
   if(errors.has(s.kind))return '<p class="hw-receipt" role="status">本次未取得可核实的报价，保留原有快照。请稍后再试。</p>';
   const info=current.coverage.get(s.kind);
   if(!info)return '';
-  const n=info[s.market]||0;
-  return `<p class="hw-receipt" role="status">${priceClock(info.at)} 核查 · ${channels[s.market]}${n?'已核对 '+n+' 款':'未匹配到新报价'}，其余沿用定时快照。缓存 15 分钟，价格日期以来源为准。</p>`;
+  return `<p class="hw-receipt" role="status">${priceClock(info.at)} 核查 · ${quoteSummary(info,s.market)}。其余沿用定时快照。缓存 15 分钟，价格日期以来源为准。</p>`;
 }
 
 export function route(hash,book){
@@ -274,7 +282,9 @@ export function mount({book:snapshot,main,render,notify,search,state}){
         if(prior&&Date.now()-prior.at<ttl){
           const count=current.coverage.get(kind);
           const n=count?count.channel+count.zol:0;
-          return alert(n?priceClock(prior.at)+' 已核对 '+n+' 款，15 分钟后可重查':'核价未匹配，新数据到达后可重查');
+          const left=Math.max(1,Math.ceil((prior.at+ttl-Date.now())/60000));
+          if(s.mode==='build'&&button.hasAttribute('data-cached-only'))return alert('本件未匹配，沿用定时快照。约 '+left+' 分钟后可重查。');
+          return alert(n?priceClock(prior.at)+' '+names[kind]+'已核对 '+n+' 款，约 '+left+' 分钟后可重查':'核价未匹配，新数据到达后可重查');
         }
         checking.add(kind);errors.delete(kind);button.disabled=true;button.textContent='正在核价';
         let message;
@@ -371,12 +381,13 @@ export function mount({book:snapshot,main,render,notify,search,state}){
         const budget=checkPrice(field('budget'));
         if(!budget)return;
         const b=totals(s.draft,book.items);
-        if(b.lines.some(l=>!l.quote&&!slots.slice(0,9).includes(l.kind)))return alert('请先核对外设的价格');
+        if(b.lines.some(l=>l.accessory&&l.kind==='ssd'))return alert('固态硬盘位选了移动硬盘。请先移除，再为主机试配内置固态硬盘。');
+        if(b.lines.some(l=>l.accessory&&!l.quote))return alert('请先核对外设的价格');
         const left=Math.round((budget-b.sum+b.unit)*100)/100;
         const next=suggest(book,left,s.focus);
         if(!next)return alert('预算内没有满足初检的组合，请提高预算或手动选件。');
         next.budget=budget;
-        for(const k of slots.slice(9))if(s.draft.parts[k])next.parts[k]=s.draft.parts[k];
+        for(const {kind,accessory} of b.lines)if(accessory)next.parts[kind]=s.draft.parts[kind];
         changed(next);redraw();return notify('已试配主机，请查看兼容性初检');
       }
       case 'import':return root.querySelector('[data-hw-file]').click();

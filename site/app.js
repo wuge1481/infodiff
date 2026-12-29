@@ -1,27 +1,27 @@
-import {hubPage} from './hubs.js?v=50';
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=50';
-import { renderTrends, initTrends } from './model-trends.js?v=50';
-import {archiveState,loadArchive} from './history-archive.js?v=50';
-import { trendState, loadTrends } from './trend-data.js?v=50';
-import { renderIndex, initIndex, indexState } from './index-board.js?v=50';
-import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=50';
-import { initModelLab, renderModelLab } from './model-lab.js?v=50';
-import { icon, esc, prefs } from './ui.js?v=50';
-import { initUpdates } from './updates.js?v=50';
-import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=50';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=50';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=50';
-import { renderDiscover } from './discover.js?v=50';
-import { renderSteam, privateEntrance } from './steam.js?v=50';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=50';
-import { initStudio } from './appearance.js?v=50';
-import { initAssistant } from './assistant.js?v=50';
-import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=50';
-import { renderPerks } from './perks.js?v=50';
-import { initDirectory } from './directory.js?v=50';
-import { renderAnime } from './anime.js?v=50';
+import {hubPage} from './hubs.js?v=51';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=51';
+import { renderTrends, initTrends } from './model-trends.js?v=51';
+import {archiveState,loadArchive} from './history-archive.js?v=51';
+import { trendState, loadTrends } from './trend-data.js?v=51';
+import { renderIndex, initIndex, indexState } from './index-board.js?v=51';
+import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=51';
+import { initModelLab, renderModelLab } from './model-lab.js?v=51';
+import { icon, esc, prefs } from './ui.js?v=51';
+import { initUpdates } from './updates.js?v=51';
+import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=51';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=51';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=51';
+import { renderDiscover } from './discover.js?v=51';
+import { renderSteam, privateEntrance } from './steam.js?v=51';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=51';
+import { initStudio } from './appearance.js?v=51';
+import { initAssistant } from './assistant.js?v=51';
+import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=51';
+import { renderPerks } from './perks.js?v=51';
+import { initDirectory } from './directory.js?v=51';
+import { renderAnime } from './anime.js?v=51';
 
-import {loadAccount,bindAccountPage} from './account-bridge.js?v=50';
+import {loadAccount,bindAccountPage} from './account-bridge.js?v=51';
 if(window.self===window.top){
 const account=await loadAccount();
 const steamEntrance=privateEntrance(account);
@@ -205,9 +205,9 @@ async function show(refresh=false,ready=null) {
   try {
     const readerView=Object.hasOwn(deskViews,state.view);
     if(readerView)await loadData(dependencies(state.view));
-    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=50'),
+    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=51'),
       key==='careers'?loader.load('pay-reports').catch(()=>null):null]):null;
-    const hardware=key==='hardware'?await Promise.all([import('./hardware.js?v=50'),loader.load('hardware')]):null;
+    const hardware=key==='hardware'?await Promise.all([import('./hardware.js?v=51'),loader.load('hardware')]):null;
     const data=hardware?{module:hardware[0],book:hardware[1]}:hubs.includes(key)?{}:work?work[0]:readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
       if (state.data.papers && !state.data.papers.partial) throw error;
       return loader.load('news').then(newsPapers);

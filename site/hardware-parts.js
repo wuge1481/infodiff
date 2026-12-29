@@ -1,20 +1,20 @@
-import {esc,icon} from './ui.js?v=50';
-import {names,channels,available,marketRow,sourceOf,channelsFor,matchesOffer,metrics,metricInfo,rank} from './hardware-core.js?v=50';
-import {slots,essentials,maxQty,totals} from './hardware-build.js?v=50';
-import {money,fmt,partTitle,priceTag,jump,act,glyph,specs,select,finder,link,addButton,queryLinks} from './hardware-view.js?v=50';
+import {esc,icon} from './ui.js?v=51';
+import {names,channels,available,marketRow,sourceOf,channelsFor,matchesOffer,metrics,metricInfo,rank} from './hardware-core.js?v=51';
+import {slots,essentials,maxQty,totals,externalDrive,missingPart} from './hardware-build.js?v=51';
+import {money,fmt,partTitle,priceTag,jump,act,glyph,specs,select,finder,link,addButton,queryLinks} from './hardware-view.js?v=51';
 
 export const presets={games:'游戏优先',work:'多核创作',study:'办公学习'};
 export const limitNum=(field,label,v)=>`<label class="hw-number">${label}<input data-hw-field="${field}" type="number" min="0.01" max="999999" inputmode="decimal" step=".01" required value="${v||''}"></label>`;
 function slotRow(kind,line,liveButton){
   const p=line;
-  const label=names[kind],logo=`<span class="hw-slot-name">${glyph(kind,20)}${label}</span>`;
+  const label=externalDrive(p?.row)?'移动硬盘':names[kind],logo=`<span class="hw-slot-name">${glyph(kind,20)}${label}</span>`;
   if(!p)return `<li>${logo}${act('pick',glyph('plus',15)+'选择'+label,kind,'hw-placeholder')}</li>`;
   return `<li class="has-part">
     ${logo}
     <div class="hw-part-name">${act('edit',`<strong>${esc(partTitle(p.row)||'暂缺型号')}</strong>`,kind,'hw-model')}
       <small>${p.price?'手动报价':channels[p.market]}${!p.price&&p.live?.date?' · '+p.live.date:''}${p.row?' · '+specs(p.row,3):''}</small>
       <div class="hw-links">${p.link?jump(p.link,p.url?'自选链接':p.market==='jd'?'京东商品':'报价页'):''}
-        ${p.live?act('offer','比价',p.id,'hw-text',`data-market="${p.market}"`):''}${act('edit','修改单价 / 链接',kind,'hw-text')}${p.price?'':liveButton(kind,true)}</div>
+        ${p.live?act('offer','比价',p.id,'hw-text',`data-market="${p.market}"`):''}${act('edit','修改单价 / 链接',kind,'hw-text')}${p.price?'':liveButton(kind,true,p.live)}</div>
     </div>
     <div class="hw-cost"><b>${money(p.subtotal)}</b>
       ${maxQty(kind)>1?select('qty-'+kind,label+'数量',Array.from({length:maxQty(kind)},(_,i)=>[String(i+1),'× '+(i+1)]),String(p.qty)):
@@ -38,6 +38,7 @@ const notes=(title,rows,style)=>!rows.length?'':`<div class="hw-check-group ${st
   <ul>${rows.map(msg=>`<li>${esc(msg)}</li>`).join('')}</ul></div>`;
 export function buildPage(book,s,liveButton=()=> ''){
   const b=totals(s.draft,book.items),disabled=!b.lines.length?'disabled':'',row=kind=>slotRow(kind,b.lines.find(l=>l.kind===kind),liveButton);
+  const unitSlot=k=>essentials.includes(k)&&!b.lines.some(l=>l.kind===k&&l.accessory);
   return `<div class="hw-layout hw-building">
     <div class="hw-stack">
       <section class="hw-card hw-presets">
@@ -48,8 +49,8 @@ export function buildPage(book,s,liveButton=()=> ''){
         <p>按渠道报价试配，办公学习优先核显。会替换主机并保留外设，支持撤销。也可直接在下方手选。</p>
       </section>
       <section class="hw-card hw-parts"><div class="hw-pair"><h2>主机配件</h2>${act('paste',icon('link',15)+'粘贴商品链接','','hw-text')}</div>
-        <ol>${essentials.map(row).join('')}</ol></section>
-      <section class="hw-card hw-parts"><h2>显示与外设</h2><ol>${slots.filter(x=>!essentials.includes(x)).map(row).join('')}</ol></section>
+        <ol>${essentials.filter(unitSlot).map(row).join('')}</ol></section>
+      <section class="hw-card hw-parts"><h2>显示与外设</h2><ol>${slots.filter(x=>!unitSlot(x)).map(row).join('')}</ol></section>
     </div>
     <aside class="hw-rail">${budgetSummary(s,b)}
       <section class="hw-card hw-save">
@@ -63,7 +64,7 @@ export function buildPage(book,s,liveButton=()=> ''){
       </section>
       <section class="hw-card hw-checks"><h2>兼容性初检</h2>
         ${notes('需要调整',b.errors,'is-up')}
-        ${b.missing.length?`<p>还需选择 ${b.missing.map(k=>names[k]).join('、')}。</p>`:''}
+        ${b.missing.length?`<p>还需选择 ${b.missing.map(missingPart).join('、')}。</p>`:''}
         ${notes('已核对',b.checked,'is-down')}${notes('购买前核实',b.verify,'')}
         <p>仅检查有可靠参数的项目，不能保证整机兼容。</p>
       </section>
@@ -85,6 +86,7 @@ export function picker(book,s,p){
   const attrs=k=>book.items.find(x=>x.id===s.draft.parts[k]?.id)?.attrs||{};
   const filtered=row=>{
     if(!fit)return true;
+    if(externalDrive(row))return false;
     const a=row.attrs,mb=attrs('mb'),cpu=attrs('cpu'),ram=attrs('ram');
     const socket=kind==='cpu'?mb.socket:cpu.socket;
     if(['cpu','mb'].includes(kind)){
@@ -105,12 +107,13 @@ export function picker(book,s,p){
       ${axes.length?select('pick-axis','选件指标',axes.map(k=>[k,metricInfo[k][0]]),metric):''}
       ${select('pick-order','选件排序',axes.length?choices:choices.slice(0,2),axes.length?by:by==='expensive'?by:'cheap')}</div>
     ${['cpu','mb','ram'].includes(kind)?`<label class="hw-tick"><input type="checkbox" data-hw-field="fit" ${fit?'checked':''}>隐藏已知插槽或内存代际冲突项</label>`:''}
+    ${['ssd','hdd'].includes(kind)?`<label class="hw-tick"><input type="checkbox" data-hw-field="fit" ${fit?'checked':''}>隐藏移动硬盘 · 外接存储不计作内置系统盘</label>`:''}
     <p>${rows.length} 款 · ${axes.length?'比较'+metricInfo[metric][0]+'时，缺少指标的型号排在末尾。':'这组商品暂时只能按单价排序。'}${market==='channel'?'渠道价格未含税。':''}</p>
     </div>
     <ol class="hw-candidates">${rows.slice(0,count).map(x=>{
       const r=mapped.get(x.id);
       return `<li><div><strong>${esc(partTitle(x))}</strong>
-        <small>${specs(x,6)}</small>
+        <small>${externalDrive(x)?'外接存储 · ':''}${specs(x,6)}</small>
         <div class="hw-links">${jump(sourceOf(x),x.source==='jd'?'京东':'来源')}${r?`<span>${fmt(r.score)} 分 · ${fmt(val(x),2)} 分 / 百元</span>`:''}</div></div>
         <div><b>${money(x.price)}</b>${priceTag(x)}</div>
         ${addButton(x,false,s.draft.parts[kind]?'换用':'选择')}</li>`;

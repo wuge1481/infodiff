@@ -1,6 +1,6 @@
-import { esc, matches, icon, external, stamp, prefs } from './ui.js?v=50';
-import { localModels } from './catalog.js?v=50';
-import { architecture, renderLandscape } from './discover.js?v=50';
+import { esc, matches, icon, external, stamp, prefs } from './ui.js?v=51';
+import { localModels } from './catalog.js?v=51';
+import { architecture, renderLandscape } from './discover.js?v=51';
 
 const TOP_DIFF_BOARDS = ['intelligence', 'arenaText', 'arenaWebdev', 'benchlm'];
 const DIFF_KEY = 'airank-prev-v1';
