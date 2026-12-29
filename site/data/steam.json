@@ -1,96 +1,7 @@
 {
-  "updatedAt": "2026-12-29T06:56:50.306Z",
+  "updatedAt": "2026-12-29T07:34:54.310Z",
   "stale": false,
-  "brief": {
-    "summary": "游戏圈速览",
-    "items": [
-      {
-        "topic": "Steam多款大作限时特价",
-        "category": "折扣",
-        "overview": "Steam开启多款游戏促销，其中《双人成行》降价80%现价¥39.6（原价¥198），《Red Dead Redemption 2》降价75%现价¥69.75（原价¥279），《赛博朋克2077》降价70%现价¥89.4（原价¥298）。",
-        "sources": [
-          {
-            "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1426210/"
-          },
-          {
-            "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1174180/"
-          },
-          {
-            "title": "赛博朋克 2077 降价 70% 现价 ¥89.4 原价 ¥298",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1091500/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam新品与即将推出游戏",
-        "category": "新品",
-        "overview": "Steam上架多款新品，包括《Santa Needs You!》降价20%现价¥17.6（原价¥22）、《Ekoman》降价25%现价¥37.5（原价¥50）等；另有《月光小队》《Delivery Survivors》等即将推出。",
-        "sources": [
-          {
-            "title": "Santa Needs You! 降价 20% 现价 ¥17.6 原价 ¥22",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5806490/"
-          },
-          {
-            "title": "Ekoman 降价 25% 现价 ¥37.5 原价 ¥50",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/4074400/"
-          },
-          {
-            "title": "月光小队",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5822370/"
-          },
-          {
-            "title": "Delivery Survivors",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/4033640/"
-          }
-        ]
-      },
-      {
-        "topic": "《NOIA-伊始之梦与终焉之境》首曝PV",
-        "category": "新品",
-        "overview": "悬疑恋爱二次元互动影游《NOIA-伊始之梦与终焉之境》首次公开PV。",
-        "sources": [
-          {
-            "title": "悬疑恋爱二次元互动影游《NOIA-伊始之梦与终焉之境》首曝PV",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.gcores.com/articles/224147"
-          }
-        ]
-      },
-      {
-        "topic": "卡普空、任天堂等公开台北游戏展阵容",
-        "category": "动态",
-        "overview": "卡普空、任天堂、NEOWIZ等厂商公开了台北游戏展的主要参展阵容。",
-        "sources": [
-          {
-            "title": "卡普空、任天堂、NEOWIZ等公开台北游戏展主要阵容 - 게임메카",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9wSXV4VUxqY1pyT3E4RjdsVWNENHNTUVhpUWJZYmZ3NmNQMmNSenpBdDNMNDlmQV85NnkzWmRCWDc5d1lmT29TQzRLRXVzY1RDTWFJTFJhWlk5MW1y?oc=5"
-          }
-        ]
-      },
-      {
-        "topic": "《Final Fantasy Tactics: Ivalice Chronicles》2027年新内容",
-        "category": "动态",
-        "overview": "《Final Fantasy Tactics: Ivalice Chronicles》团队将于2027年公布新内容。",
-        "sources": [
-          {
-            "title": "Final Fantasy Tactics: Ivalice Chronicles Team To Unveil New Content In 2027 https://t.co/BPympYdQXO - X",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBsWnhjX0hqNEFBNEU4QllCQmNFWjFWMXBycHNPeTc3R3dVbi01bWg1SnJ2SUVwSWdNRjM4Z1dkTlhXb1lVV1hpVy1jMHA1bzZXZHJiS2NkNU4zRHZZSUN2UkFXdw?oc=5"
-          }
-        ]
-      }
-    ]
-  },
+  "brief": null,
   "specials": [
     {
       "name": "双人成行",
@@ -103,16 +14,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
     },
     {
-      "name": "博德之门3",
-      "appid": 1086940,
-      "url": "https://store.steampowered.com/app/1086940/",
-      "discount": 35,
-      "price": 174.2,
-      "original": 268,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
-    },
-    {
       "name": "Stardew Valley",
       "appid": 413150,
       "url": "https://store.steampowered.com/app/413150/",
@@ -121,6 +22,16 @@
       "original": 48,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
+    },
+    {
+      "name": "博德之门3",
+      "appid": 1086940,
+      "url": "https://store.steampowered.com/app/1086940/",
+      "discount": 35,
+      "price": 174.2,
+      "original": 268,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
     },
     {
       "name": "Grand Theft Auto V 增强版",
@@ -133,16 +44,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
     },
     {
-      "name": "艾尔登法环",
-      "appid": 1245620,
-      "url": "https://store.steampowered.com/app/1245620/",
-      "discount": 35,
-      "price": 193.7,
-      "original": 298,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
-    },
-    {
       "name": "Sons Of The Forest",
       "appid": 1326470,
       "url": "https://store.steampowered.com/app/1326470/",
@@ -151,6 +52,16 @@
       "original": 108,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
+    },
+    {
+      "name": "艾尔登法环",
+      "appid": 1245620,
+      "url": "https://store.steampowered.com/app/1245620/",
+      "discount": 35,
+      "price": 193.7,
+      "original": 298,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
     },
     {
       "name": "双影奇境",
@@ -163,6 +74,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
     },
     {
+      "name": "Raft",
+      "appid": 648800,
+      "url": "https://store.steampowered.com/app/648800/",
+      "discount": 33,
+      "price": 51.59,
+      "original": 77,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648800/capsule_616x353.jpg?t=1727184011"
+    },
+    {
       "name": "Red Dead Redemption 2",
       "appid": 1174180,
       "url": "https://store.steampowered.com/app/1174180/",
@@ -171,16 +92,6 @@
       "original": 279,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
-    },
-    {
-      "name": "赛博朋克 2077",
-      "appid": 1091500,
-      "url": "https://store.steampowered.com/app/1091500/",
-      "discount": 70,
-      "price": 89.4,
-      "original": 298,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/35f6cb011ffac4df86e325596f0c2a4294dd1633/capsule_616x353_schinese.jpg?t=1794474878"
     }
   ],
   "newReleases": [
@@ -417,16 +328,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5816960/de8411454e543356bdcf5465792713b8d8843921/capsule_616x353.jpg?t=1798291720"
     },
     {
-      "name": "Yokai Koi-Koi Soundtrack",
-      "appid": 5850260,
-      "url": "https://store.steampowered.com/app/5850260/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5850260/2b9def6fa228bd7e1a676f8ad3b99b9a78b46d4c/capsule_616x353_schinese.jpg?t=1798278724"
-    },
-    {
       "name": "Build the Tower: Paris 1889",
       "appid": 4303740,
       "url": "https://store.steampowered.com/app/4303740/",
@@ -435,6 +336,16 @@
       "original": null,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4303740/2de4dad3fc0cfc9d63e433c9db3b31e049e6653d/capsule_616x353.jpg?t=1798382624"
+    },
+    {
+      "name": "Yokai Koi-Koi Soundtrack",
+      "appid": 5850260,
+      "url": "https://store.steampowered.com/app/5850260/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5850260/2b9def6fa228bd7e1a676f8ad3b99b9a78b46d4c/capsule_616x353_schinese.jpg?t=1798278724"
     },
     {
       "name": "Delivery Survivors",
@@ -488,6 +399,6 @@
     }
   ],
   "myGames": null,
-  "fp": "67c7f3c11d0d3390",
-  "note": ""
+  "fp": "b6649049f8b8112e",
+  "note": "游戏简报暂不可用"
 }
