@@ -19,7 +19,12 @@ export function offlineMap(site){
     }
   }
   const meta=JSON.parse(readFileSync(join(site,'data/meta.json'),'utf8'));
-  const map={version:1,shell:meta.release?.shell,release:meta.release?.data,updatedAt:meta.updatedAt,files};
+  // An older data archive can run under a newer reader. Inspect the
+  // deployed entry for the cache edition without rewriting the archive.
+  const entry=readFileSync(join(site,'index.html'),'utf8');
+  const shell=Number(entry.match(/src="\.\/app\.js\?v=(\d+)"/)?.[1]);
+  const release=meta.release?.data??createHash('sha256').update(JSON.stringify(files)).digest('hex').slice(0,24);
+  const map={version:1,shell,release,updatedAt:meta.updatedAt,files};
   validateMap(map);
   return map;
 }

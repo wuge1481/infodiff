@@ -142,3 +142,25 @@ test('先启动本机账号也可在默认目录首次恢复公开服务，独�
   assert.equal(readFileSync(join(home,'accounts-v1.sqlite'),'utf8'),'local-only');
   assert.equal(readFileSync(join(home,'standby','profiles.sqlite'),'utf8'),'second-only');
 });
+
+test('备份、恢复以及重新装载页面时不改写已发布的快照元数据',t=>{
+  const {dir,site,command}=fixture(t);
+  const home=join(dir,'public'),out=join(dir,'export');
+  const meta=join(site,'data','meta.json');
+  const original=JSON.parse(readFileSync(meta,'utf8'));
+  original.release={shell:46,data:'b'.repeat(24)};
+  const archived=JSON.stringify(original)+'\n';
+  writeFileSync(meta,archived);
+  writeFileSync(join(site,'index.html'),'<script src="./app.js?v=47"></script>');
+  writeFileSync(join(site,'data','ci-probe.json'),archived);
+  command(home,['backup']);
+  const backups=join(home,'backups');
+  const saved=join(backups,readdirSync(backups).find(f=>f.startsWith('manual-')));
+  writeFileSync(join(site,'data','ci-probe.json'),'{}');
+  command(home,['restore',saved]);
+  command(home,['export',out]);
+  for(const path of [join(home,'current'),out]){
+    for(const file of ['meta.json','ci-probe.json'])
+      assert.equal(readFileSync(join(path,'data',file),'utf8'),archived);
+  }
+});

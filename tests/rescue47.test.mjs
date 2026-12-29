@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
-import {readFileSync,readdirSync} from 'node:fs';
+import {mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {request} from 'node:http';
@@ -143,4 +144,28 @@ test('第三方停服、付费页或登录拦截不会被误判为同步成功�
   for(const status of [200,401,502])await assert.rejects(read(async()=>new Response('host sign-in',{status})),e=>e.status===503||e.status===502);
   await assert.rejects(read(async()=>new Response('payment required',{status:402})),e=>e.status===402&&/付费/.test(e.message));
   await assert.rejects(read(async()=>Response.json({},{status:401})),e=>e.status===401);
+});
+
+test('旧档案配新网页时，离线清单采用页面版本并保留数据来源，兼容没有 release 的档案',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'infodiff-edition-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true,maxRetries:3}));
+  for(const folder of ['data','history','series'])mkdirSync(join(dir,folder));
+  for(const key of ['news','hot','digest','airank','pay-reports','learn','anime','ci-probe'])
+    writeFileSync(join(dir,'data',key+'.json'),'{}');
+  writeFileSync(join(dir,'history','index.json'),'{}');
+  writeFileSync(join(dir,'series','catalog.json'),'{}');
+  writeFileSync(join(dir,'index.html'),'<script src="./app.js?v=47"></script>');
+  const meta=join(dir,'data','meta.json'),previous={updatedAt:'2026-12-01T01:02:03Z',
+    release:{shell:46,data:'89ab'.repeat(6)}};
+  const archived=JSON.stringify(previous)+'\n';
+  writeFileSync(meta,archived);
+  const map=offlineMap(dir);
+  assert.equal(readFileSync(meta,'utf8'),archived);
+  assert.equal(map.shell,47);
+  assert.equal(map.release,previous.release.data);
+  assert.equal(map.updatedAt,previous.updatedAt);
+  assert.ok(!map.files.some(row=>row.path.endsWith('ci-probe.json')));
+  delete previous.release;
+  writeFileSync(meta,JSON.stringify(previous));
+  assert.match(offlineMap(dir).release,/^[a-f0-9]{24}$/);
 });

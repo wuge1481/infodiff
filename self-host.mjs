@@ -139,7 +139,10 @@ async function update(mode,argument) {
     // failed. Old backups may predate this release or the offline manifest.
     assertPublicSite(site,process.env);
     await run(work,'validate.mjs');
-    stampRelease(site);
+    // A restart, restore or static export must keep the original snapshot
+    // byte-for-byte, including its source edition and publication timestamp.
+    // Only a real refresh publishes a new release signal.
+    if(mode==='refresh')stampRelease(site);
     try { stampOffline(site); }
     catch {
       // A legacy archive may not include all mandatory sections. Never
