@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T13:58:35.798Z",
+  "updatedAt": "2026-12-29T00:07:31.852Z",
   "domestic": [
     {
       "id": "cn-02",
@@ -59,21 +59,6 @@
       "student": "",
       "requirement": "移动云账号注册与实名认证",
       "note": "聚合 300+ 模型；官方规则明确同时支持政企用户与个人互联网用户领取体验（核实于 2026-12-12）。",
-      "verifiedAt": "2026-12-12",
-      "hasStudent": false
-    },
-    {
-      "id": "cn-30",
-      "name": "InceptionLabs",
-      "url": "https://inceptionlabs.ai/",
-      "benefit": "1000万 Tokens 免费计划（Mercury 3 发布期活动最高曾达 1 亿 Tokens）",
-      "validity": "即将停服：官方宣布将于 2026年12月28日 正式关停直连 Mercury API 与控制台，所有免费额度随停服失效",
-      "expiresAt": "2026-12-28",
-      "status": "ending",
-      "referral": "",
-      "student": "",
-      "requirement": "注册账号，无需绑定信用卡",
-      "note": "提供 Mercury 2 / 2.5 / 3 / Voice / Decide 等 Diffusion LLM 推理接口，兼容 OpenAI API； 请于 2026-12-28 前完成迁移（核实于 2026-12-12）。",
       "verifiedAt": "2026-12-12",
       "hasStudent": false
     },
@@ -645,6 +630,21 @@
       "requirement": "需通过蚂蚁数字科技统一登录（cloudauth.cloud.alipay.com）注册并进入控制台创建 API Key（含 Token Plan API Key 与按量付费 API Key 两种）",
       "note": "蚂蚁集团旗下企业级 MaaS 平台，聚合 141 款模型（16 家厂商）。统一 Base URL https://maas-api.antdigital.com/v1，兼容 OpenAI 与 Anthropic 协议（支持 Claude Code、OpenCode、Qwen Code、OpenClaw 等）；Token Plan 另提供探索版 ¥29/月（3,750 Credits）至规模版 ¥1,289/月（200,000 Credits），按模型倍率计费（以 qwen3.7-plus 为 1x 基准）。 因邀请活动已过期且免费版 1,000 Credits 实测消耗较快不太耐用，已下调排名，仅建议轻度尝鲜（更新于 2026-12-24）。",
       "verifiedAt": "",
+      "hasStudent": false
+    },
+    {
+      "id": "cn-30",
+      "name": "InceptionLabs",
+      "url": "https://inceptionlabs.ai/",
+      "benefit": "1000万 Tokens 免费计划（Mercury 3 发布期活动最高曾达 1 亿 Tokens）",
+      "validity": "即将停服：官方宣布将于 2026年12月28日 正式关停直连 Mercury API 与控制台，所有免费额度随停服失效",
+      "expiresAt": "2026-12-28",
+      "status": "expired",
+      "referral": "",
+      "student": "",
+      "requirement": "注册账号，无需绑定信用卡",
+      "note": "提供 Mercury 2 / 2.5 / 3 / Voice / Decide 等 Diffusion LLM 推理接口，兼容 OpenAI API； 请于 2026-12-28 前完成迁移（核实于 2026-12-12）。",
+      "verifiedAt": "2026-12-12",
       "hasStudent": false
     }
   ],
