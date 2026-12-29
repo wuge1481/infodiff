@@ -1,13 +1,25 @@
 {
-  "updatedAt": "2026-12-29T00:07:26.800Z",
+  "updatedAt": "2026-12-29T00:21:01.639Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam多款大作限时折扣",
+        "topic": "Steam 冬季特卖：《In Falsus》限时 8 折",
         "category": "折扣",
-        "overview": "Steam特价活动中，《双人成行》降价80%现价¥39.6（原价¥198），《Red Dead Redemption 2》降价75%现价¥69.75（原价¥279），《赛博朋克 2077》降价70%现价¥89.4（原价¥298）。",
+        "overview": "《In Falsus》在 Steam 冬季特卖期间降价 20%，活动持续至 2027 年 1 月 4 日 10:00 PT。",
+        "sources": [
+          {
+            "title": "As part of the Steam Winter Sale, In Falsus is available at a 20% discount until January 4, 2027 at 10:00 PT! A vast record of music gameplay challenges, and an intricate narrative journey, await. Play In Falsus now on Steam: https://t.co/n9Xa5UuVqJ #infalsus - X",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBCelpfQ1ZYb1pzLXQxSlduSEdjMzJUVWw4YnpMNFFwR0dXQm00eGRnUlVDTEsyMUFsM3RFaVFkdjhrUjZ6Umw4M0RqSDBzck1HSUJpdGI5TkZGdFphZU02amNB?oc=5"
+          }
+        ]
+      },
+      {
+        "topic": "Steam 多款游戏大幅降价",
+        "category": "折扣",
+        "overview": "《双人成行》降价 80% 至 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 至 ¥69.75（原价 ¥279），《赛博朋克 2077》降价 70% 至 ¥89.4（原价 ¥298）。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -27,9 +39,9 @@
         ]
       },
       {
-        "topic": "Steam新品促销",
-        "category": "折扣",
-        "overview": "Steam新品《EVERYONE SAYS B》降价40%现价¥3（原价¥5），《Menacetide》降价50%现价¥11（原价¥22），《Tactical Tile Breaker Incremental》降价38%现价¥14.7（原价¥23.72）。",
+        "topic": "Steam 新品上架与首发折扣",
+        "category": "新品",
+        "overview": "《Menacetide》现价 ¥11（原价 ¥22，降价 50%），《EVERYONE SAYS B》现价 ¥3（原价 ¥5，降价 40%），《消灭百亿蚊子》现价 ¥11.7（原价 ¥13，降价 10%）。",
         "sources": [
           {
             "title": "Menacetide 降价 50% 现价 ¥11 原价 ¥22",
@@ -37,33 +49,21 @@
             "url": "https://store.steampowered.com/app/4095500/"
           },
           {
+            "title": "消灭百亿蚊子 降价 10% 现价 ¥11.7 原价 ¥13",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5803840/"
+          },
+          {
             "title": "EVERYONE SAYS B 降价 40% 现价 ¥3 原价 ¥5",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/5308370/"
-          },
-          {
-            "title": "Tactical Tile Breaker Incremental 降价 38% 现价 ¥14.7 原价 ¥23.72",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5073470/"
           }
         ]
       },
       {
-        "topic": "RAIDOU Remastered多平台售价",
-        "category": "折扣",
-        "overview": "《RAIDOU Remastered: The Mystery of the Soulless Army》在Gamebillet售价$21.71，US eShop、Xbox及Amazon售价$24.99。",
-        "sources": [
-          {
-            "title": "RAIDOU Remastered: The Mystery of the Soulless Army (Steam) is $21.71 on Gamebillet https://t.co/0MhBw6npd4 $24.99 US eShop https://t.co/8N4eafslcn $24.99 Xbox https://t.co/RSp68RqQb7 Switch 2 KC/Switch/PS5 $24.99 Amazon https://t.co/zfyI6WooLV - X",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE12WlVwSGZXY0xpbjVRaVB2eDN2WVM3NnZFM3dBRFZOTlR2ZFlEdGYxSDBwUl9aN3FOSHVfb3RieXI2eXJpTmEwMUV3cnRSU3NsY0xpQUJUeXVybzJY?oc=5"
-          }
-        ]
-      },
-      {
-        "topic": "Warhounds Xbox版本容量缩减",
+        "topic": "《Warhounds》Xbox 版容量缩减",
         "category": "动态",
-        "overview": "《Warhounds》Xbox版本容量从100GB缩减至18GB。",
+        "overview": "《Warhounds》的 Xbox 版本容量从 100GB 缩减至 18GB。",
         "sources": [
           {
             "title": "Warhounds，Xbox版本容量从100GB缩减至18GB - 게임메카",
@@ -73,41 +73,14 @@
         ]
       },
       {
-        "topic": "Tabletop Simulator开发者回应AI争议",
-        "category": "瓜",
-        "overview": "Tabletop Simulator开发者承认使用“AI辅助编程”，但否认使用AI生成美术，此前社区对此存在怀疑。",
+        "topic": "《羊了个羊》创始人谈开发周期",
+        "category": "动态",
+        "overview": "《羊了个羊》创始人称，该游戏用 3 个月做出。",
         "sources": [
           {
-            "title": "Tabletop Simulator dev uses 'AI-assisted programming' but denies use of AI-generated art following community suspicions",
+            "title": "羊了个羊创始人称3个月做出游戏 - 新浪网",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.pcgamer.com/gaming-industry/game-development/tabletop-simulator-dev-uses-ai-assisted-programming-but-denies-use-of-ai-generated-art-following-community-suspicions/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam多款游戏即将推出",
-        "category": "新品",
-        "overview": "Steam即将推出《Carry Crew》《Nobody Told The Gnomes》《ガッチャ！サバイバー》《Afterlight: Wild Paper Autobattler》《Project: Summer Ice Bowling Online》《ティア表人狼》等游戏。",
-        "sources": [
-          {
-            "title": "Carry Crew",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5603020/"
-          },
-          {
-            "title": "Nobody Told The Gnomes",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5109910/"
-          },
-          {
-            "title": "ガッチャ！サバイバー",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/4560870/"
-          },
-          {
-            "title": "Afterlight: Wild Paper Autobattler",
-            "source": "Steam 即将推出",
-            "url": "https://store.steampowered.com/app/5819330/"
+            "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBqSkYxcjZ4UldPSERaMG41QUVKdnBvempNUHdydzVUR0tVUjZsVlFob1h6Um9FTWpqdHdUT3pWTDNHakloSlpONFRuOTlXTlQ2QWpnaVM4RS11VUtTZElRSThrYUhGV3BUUGJmZThKMmxheXl3VnhBS1NtM0tVVTA?oc=5"
           }
         ]
       }
@@ -155,6 +128,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
     },
     {
+      "name": "Grand Theft Auto V 增强版",
+      "appid": 3240220,
+      "url": "https://store.steampowered.com/app/3240220/",
+      "discount": 50,
+      "price": 74.5,
+      "original": 149,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
+    },
+    {
       "name": "艾尔登法环",
       "appid": 1245620,
       "url": "https://store.steampowered.com/app/1245620/",
@@ -173,16 +156,6 @@
       "original": 279,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
-    },
-    {
-      "name": "Grand Theft Auto V 增强版",
-      "appid": 3240220,
-      "url": "https://store.steampowered.com/app/3240220/",
-      "discount": 50,
-      "price": 74.5,
-      "original": 149,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
     },
     {
       "name": "双影奇境",
@@ -206,6 +179,16 @@
     }
   ],
   "newReleases": [
+    {
+      "name": "Super-duper NetHack",
+      "appid": 5716070,
+      "url": "https://store.steampowered.com/app/5716070/",
+      "discount": null,
+      "price": 7,
+      "original": 7,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5716070/b85c18fdb2662c8ad657beded1808d6d6c9e69eb/capsule_616x353.jpg?t=1798501893"
+    },
     {
       "name": "Menacetide",
       "appid": 4095500,
@@ -395,16 +378,6 @@
       "original": 42,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4568480/201adb2ddf05b97ac45a8090f2b77efed8cae315/capsule_616x353.jpg?t=1798480225"
-    },
-    {
-      "name": "A Game About Stealing RAM",
-      "appid": 5652780,
-      "url": "https://store.steampowered.com/app/5652780/",
-      "discount": 15,
-      "price": 21.25,
-      "original": 25,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5652780/c85afcd9c8b13751c1a7323fdcb86f1c0b172870/capsule_616x353.jpg?t=1798480129"
     }
   ],
   "comingSoon": [
@@ -510,6 +483,6 @@
     }
   ],
   "myGames": null,
-  "fp": "11796ec3c721aae9",
+  "fp": "532e818e3eaa408b",
   "note": ""
 }
