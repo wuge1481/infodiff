@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T11:09:51.485Z",
+  "updatedAt": "2026-12-29T13:01:58.542Z",
   "domestic": [
     {
       "id": "cn-02",
@@ -654,9 +654,9 @@
       "name": "Cloudflare Workers AI",
       "status": "ok",
       "statusRaw": "Operational",
-      "freeModels": 25,
+      "freeModels": 24,
       "probe": {
-        "ok": 25,
+        "ok": 24,
         "failing": 0,
         "untested": 0
       },
@@ -1283,29 +1283,6 @@
     },
     {
       "id": "gl-23",
-      "name": "OpenCode Zen",
-      "status": "down",
-      "statusRaw": "Degraded",
-      "freeModels": 20,
-      "probe": {
-        "ok": 0,
-        "failing": 9,
-        "untested": 11
-      },
-      "maxContext": 4194304,
-      "sum": "OpenCode Zen provides no-card API access to coding and reasoning models for terminal-first AI workflows.",
-      "detail": "",
-      "models": [],
-      "country": "",
-      "flag": "",
-      "url": "https://opencode.ai/auth",
-      "baseUrl": "https://opencode.ai/zen/v1",
-      "sources": [
-        "freellm"
-      ]
-    },
-    {
-      "id": "gl-24",
       "name": "Mistral AI",
       "status": "down",
       "statusRaw": "Degraded",
@@ -1323,6 +1300,29 @@
       "flag": "",
       "url": "https://console.mistral.ai/api-keys",
       "baseUrl": "https://api.mistral.ai/v1",
+      "sources": [
+        "freellm"
+      ]
+    },
+    {
+      "id": "gl-24",
+      "name": "OpenCode Zen",
+      "status": "down",
+      "statusRaw": "Degraded",
+      "freeModels": 9,
+      "probe": {
+        "ok": 0,
+        "failing": 2,
+        "untested": 7
+      },
+      "maxContext": 1048576,
+      "sum": "OpenCode Zen provides no-card API access to coding and reasoning models for terminal-first AI workflows.",
+      "detail": "",
+      "models": [],
+      "country": "",
+      "flag": "",
+      "url": "https://opencode.ai/auth",
+      "baseUrl": "https://opencode.ai/zen/v1",
       "sources": [
         "freellm"
       ]
@@ -1355,29 +1355,6 @@
         "mnfst"
       ],
       "directoryUrl": "https://open.bigmodel.cn/usercenter/apikeys"
-    },
-    {
-      "id": "gl-26",
-      "name": "Ollama Cloud",
-      "status": "down",
-      "statusRaw": "Degraded",
-      "freeModels": 2,
-      "probe": {
-        "ok": 0,
-        "failing": 2,
-        "untested": 0
-      },
-      "maxContext": 1000000,
-      "sum": "Ollama Cloud — run Llama, Qwen, Gemma via Ollama API in the cloud.",
-      "detail": "",
-      "models": [],
-      "country": "",
-      "flag": "",
-      "url": "https://ollama.com/settings/keys",
-      "baseUrl": "https://ollama.com/v1",
-      "sources": [
-        "freellm"
-      ]
     }
   ],
   "sources": [
@@ -1392,9 +1369,9 @@
       "id": "freellm",
       "name": "freellm.net 免费 LLM API 状态目录",
       "home": "https://github.com/open-free-llm-api/awesome-freellm-apis",
-      "count": 21,
+      "count": 20,
       "status": "ok",
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-29",
       "dashboard": "https://freellm.net/free-llm-api-status"
     },
     {
