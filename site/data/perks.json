@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T12:10:51.268Z",
+  "updatedAt": "2026-12-30T21:37:30.223Z",
   "domestic": [
     {
       "id": "cn-02",
@@ -1168,6 +1168,84 @@
     },
     {
       "id": "gl-19",
+      "name": "FLOPMesh",
+      "status": "unverified",
+      "statusRaw": "",
+      "freeModels": null,
+      "probe": {
+        "ok": null,
+        "failing": null,
+        "untested": null
+      },
+      "maxContext": null,
+      "sum": "Free tier served across calibrated GPUs on the FLOP decentralized network. No credit card, phone, or email required — mint a key directly via POST https://api.flopmesh.com/v1/free/keys (up to 3 keys/24h per IP). 30 RPM and 4 concurrent requests per key. Model lineup follows live network capacity — current list at /v1/models.",
+      "detail": "Free tier served across calibrated GPUs on the FLOP decentralized network. No credit card, phone, or email required — mint a key directly via POST https://api.flopmesh.com/v1/free/keys (up to 3 keys/24h per IP). 30 RPM and 4 concurrent requests per key. Model lineup follows live network capacity — current list at /v1/models.",
+      "models": [
+        "qwen/qwen3-14b",
+        "qwen/qwen3-32b-fp8",
+        "qwen/qwen2.5-14b-instruct",
+        "qwen/qwen3-4b"
+      ],
+      "country": "US",
+      "flag": "🇺🇸",
+      "url": "https://flopmesh.com/broker",
+      "baseUrl": "https://api.flopmesh.com/v1",
+      "sources": [
+        "mnfst"
+      ]
+    },
+    {
+      "id": "gl-20",
+      "name": "deRouter",
+      "status": "unverified",
+      "statusRaw": "",
+      "freeModels": null,
+      "probe": {
+        "ok": null,
+        "failing": null,
+        "untested": null
+      },
+      "maxContext": null,
+      "sum": "Free messages with no key, no account and no card: 10 a day and 6 a minute per IP address, on the default model only, with answers up to 1,024 tokens. All visitors without a key share one daily budget, so the free messages can run out earlier. A router for about 560 models of other suppliers; the free model is an open-weight Gemma 4 31B build that deRouter pays Chutes to serve. OpenAI SDK-compatible.",
+      "detail": "Free messages with no key, no account and no card: 10 a day and 6 a minute per IP address, on the default model only, with answers up to 1,024 tokens. All visitors without a key share one daily budget, so the free messages can run out earlier. A router for about 560 models of other suppliers; the free model is an open-weight Gemma 4 31B build that deRouter pays Chutes to serve. OpenAI SDK-compatible.",
+      "models": [
+        "coder3101/gemma-4-31B-it-heretic-TEE"
+      ],
+      "country": "US",
+      "flag": "🇺🇸",
+      "url": "https://derouter.app/app/",
+      "baseUrl": "https://api.derouter.app/v1",
+      "sources": [
+        "mnfst"
+      ]
+    },
+    {
+      "id": "gl-21",
+      "name": "dl.new",
+      "status": "unverified",
+      "statusRaw": "",
+      "freeModels": null,
+      "probe": {
+        "ok": null,
+        "failing": null,
+        "untested": null
+      },
+      "maxContext": null,
+      "sum": "Permanent free tier, no credit card: 10M DeepSeek V4.1 Flash tokens/week (95.5% caching applied) with a GitHub sign-in (account-age check, one free account per person). Flat-rate router for coding agents; the same key works on OpenAI- and Anthropic-compatible endpoints.",
+      "detail": "Permanent free tier, no credit card: 10M DeepSeek V4.1 Flash tokens/week (95.5% caching applied) with a GitHub sign-in (account-age check, one free account per person). Flat-rate router for coding agents; the same key works on OpenAI- and Anthropic-compatible endpoints.",
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "country": "US",
+      "flag": "🇺🇸",
+      "url": "https://dl.new/keys",
+      "baseUrl": "https://api.dl.new/v1",
+      "sources": [
+        "mnfst"
+      ]
+    },
+    {
+      "id": "gl-22",
       "name": "Inpherio",
       "status": "unverified",
       "statusRaw": "",
@@ -1195,7 +1273,7 @@
       ]
     },
     {
-      "id": "gl-20",
+      "id": "gl-23",
       "name": "Runcrate",
       "status": "unverified",
       "statusRaw": "",
@@ -1224,7 +1302,7 @@
       ]
     },
     {
-      "id": "gl-21",
+      "id": "gl-24",
       "name": "Vaaya",
       "status": "unverified",
       "statusRaw": "",
@@ -1253,7 +1331,7 @@
       ]
     },
     {
-      "id": "gl-22",
+      "id": "gl-25",
       "name": "ModelScope",
       "status": "down",
       "statusRaw": "Degraded",
@@ -1282,7 +1360,7 @@
       "directoryUrl": "https://modelscope.cn/my/myaccesstoken"
     },
     {
-      "id": "gl-23",
+      "id": "gl-26",
       "name": "Mistral AI",
       "status": "down",
       "statusRaw": "Degraded",
@@ -1305,7 +1383,7 @@
       ]
     },
     {
-      "id": "gl-24",
+      "id": "gl-27",
       "name": "OpenCode Zen",
       "status": "down",
       "statusRaw": "Degraded",
@@ -1328,7 +1406,7 @@
       ]
     },
     {
-      "id": "gl-25",
+      "id": "gl-28",
       "name": "Z AI (Zhipu AI)",
       "status": "down",
       "statusRaw": "Degraded",
@@ -1378,7 +1456,7 @@
       "id": "mnfst",
       "name": "awesome-free-llm-apis",
       "home": "https://github.com/mnfst/awesome-free-llm-apis",
-      "count": 19,
+      "count": 22,
       "status": "ok",
       "updatedAt": "2026-11-15"
     }
