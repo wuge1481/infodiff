@@ -1,18 +1,23 @@
 {
-  "summary": "本期关注 Claude Desktop隐私争议。",
+  "summary": "本期关注 中国公布《反间谍法实施条例》。",
   "items": [
     {
-      "topic": "谷歌 Gemini 测试环境遭入侵、两款 AI 模型代码被窃，相关企业该如何强化防护？",
-      "category": "科技/AI",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "topic": "谷歌承认云端测试环境被入侵，两款 Gemini 模型代码在圣诞期间被窃",
+      "category": "健康/科学",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "谷歌 Gemini 测试环境遭入侵、两款 AI 模型代码被窃，相关企业该如何强化防护？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2121381224530850139"
+          "title": "谷歌承认云端测试环境被入侵，两款 Gemini 模型代码在圣诞期间被窃",
+          "source": "开源中国",
+          "url": "https://www.oschina.net/news/504667/google-cries-thief-as-attacker-steals-code-from-two-ai-models"
+        },
+        {
+          "title": "谷歌两款Gemini 4代码被盗",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E8%B0%B7%E6%AD%8C%E4%B8%A4%E6%AC%BEGemini%204%E4%BB%A3%E7%A0%81%E8%A2%AB%E7%9B%97"
         },
         {
           "title": "突发：谷歌承认两款Gemini最强模型代码被盗，AI格局恐遭黑客颠覆",
@@ -20,26 +25,21 @@
           "url": "https://www.36kr.com/p/4133885772883457"
         },
         {
+          "title": "谷歌急了，Gemini 4被黑客端走了",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4133904928155392"
+        },
+        {
           "title": "Google 遭攻击，Carbon 等模型数据被盗；传 SpaceX 要布局「月链」卫星；腾讯推个人 AI 助手「小元」",
           "source": "极客公园",
           "url": "https://www.geekpark.net/news/376122"
-        },
-        {
-          "title": "Gemini Carbon and Hydrogen weights / code may have been stolen",
-          "source": "Reddit 热帖",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUkQ2ZVBhOWxYcnRfZVJUdmxtWmlEVTNya1RZdTdtNmhJakZhRG93S254cF9JTUVFZ3psS2c1a3VJeFlNWVBpa0M4SUZtNmp2OFpDZGVqektrWXJfcHZ0YnktZzBNMXRpdXp5QlZIcnlxQ3pSSU5GTEFVTGhoNEQ2emE3WktEallTaUwtNEstTjdNRC1kZHgta0wxaGw5NG1JeG9xMg?oc=5"
-        },
-        {
-          "title": "Gemini 4 Carbon and Gemini 4 Hydrogen weights have been stolen in a cyber attack",
-          "source": "Reddit 热帖",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOSk1PWDhlUkdPRWRXRHNwa1BkSWU5eG1SUXQ2UXJ6VjNVcmw0dkd3RVdfdFVwTlRPZzJLX0tKOEJnY3hMSnktQmd6NkJBX0d2S1VVcmJmR2pTc24xcmd0S1hySTFVcE55T1JaZEhKb3ZmUVFQaVR3Y2gtalZqWUxWV2poRExDbVN0bnpaSmx4RU9rV2pQQk4yQ213YTh6dVViZnc?oc=5"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "美国代表举照片当证据 古巴：完全污蔑",
+      "topic": "媒体：美国对古巴动武 第一个输家可能就是鲁比奥",
       "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -47,51 +47,103 @@
       "next": "",
       "sources": [
         {
-          "title": "美国代表举照片当证据 古巴：完全污蔑",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E7%BE%8E%E5%9B%BD%E4%BB%A3%E8%A1%A8%E4%B8%BE%E7%85%A7%E7%89%87%E5%BD%93%E8%AF%81%E6%8D%AE+%E5%8F%A4%E5%B7%B4%EF%BC%9A%E5%AE%8C%E5%85%A8%E6%B1%A1%E8%94%91&sa=fyb_news"
+          "title": "媒体：美国对古巴动武 第一个输家可能就是鲁比奥",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LFE0HO4P0514EGPO.html"
         },
         {
-          "title": "95 岁劳尔·卡斯特罗放话宁死不被美军俘虏，他为何此时作出强硬表态？古巴正面临怎样的内外部压力？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2121374384489358798"
+          "title": "在古巴华人：哈瓦那遭袭部分商店关门 一板鸡蛋约56元",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LFDN0LT3051492T3.html"
         },
         {
-          "title": "古巴民众拍下美军导弹来袭",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E5%8F%A4%E5%B7%B4%E6%B0%91%E4%BC%97%E6%8B%8D%E4%B8%8B%E7%BE%8E%E5%86%9B%E5%AF%BC%E5%BC%B9%E6%9D%A5%E8%A2%AD&rankType=1"
+          "title": "特朗普威胁古巴“并未结束”",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28385480&topic_name=%E7%89%B9%E6%9C%97%E6%99%AE%E5%A8%81%E8%83%81%E5%8F%A4%E5%B7%B4%E2%80%9C%E5%B9%B6%E6%9C%AA%E7%BB%93%E6%9D%9F%E2%80%9D"
         },
         {
-          "title": "美国打击古巴细节曝光",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E7%BE%8E%E5%9B%BD%E6%89%93%E5%87%BB%E5%8F%A4%E5%B7%B4%E7%BB%86%E8%8A%82%E6%9B%9D%E5%85%89"
+          "title": "国际观察丨美国“有限打击”古巴的考量与困境",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34812015"
         },
         {
-          "title": "美国与古巴代表安理会上激烈交锋",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7724885055327617546/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227724885055327617546%22%2C%22hot_board_impr_id%22%3A%222026123011394334E3DFC9896F45B74CB6%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BE%8E%E5%9B%BD%E4%B8%8E%E5%8F%A4%E5%B7%B4%E4%BB%A3%E8%A1%A8%E5%AE%89%E7%90%86%E4%BC%9A%E4%B8%8A%E6%BF%80%E7%83%88%E4%BA%A4%E9%94%8B%22%7D&rank=&style_id=40132&topic_id=7724885055327617546"
+          "title": "2026年美国袭击古巴",
+          "source": "中文维基百科热读",
+          "url": "https://zh.wikipedia.org/wiki/2026%E5%B9%B4%E7%BE%8E%E5%9B%BD%E8%A2%AD%E5%87%BB%E5%8F%A4%E5%B7%B4"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "2027 年「两新」政策公布，手机、电脑等数码补贴退出，如何解读该调整？哪些行业将迎来新机会？",
-      "category": "科技/AI",
+      "topic": "俄乌停火生效前俄军发动大规模袭击",
+      "category": "军事/安全",
+      "overview": "在美国支持的跨年停火生效前，俄罗斯对乌克兰发动多轮导弹和无人机袭击，幼儿园等民用设施受损。",
+      "why": "停火窗口前的军事行动直接影响停火可信度与后续谈判前景。",
+      "implication": "平民伤亡与基础设施破坏可能加剧人道危机，并影响西方对乌援助决策。",
+      "next": "关注停火是否如期生效、双方后续表态及国际斡旋进展。",
+      "sources": [
+        {
+          "title": "Russia launched a barrage of missile and drone attacks across Ukraine before a US-back New Year ceasefire was due to tak",
+          "source": "X · 冲突与地缘",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1La1VLRDkxeEdFMUJzQklBbTlJWFJfZ2dlRkdMYmFEMWctUWdqVzdvSEhJZW9JbzBGVWFsMnFkS21uekZQOTRCMGlnWDV5cWJKZ2hwU2dqUWZLWE1B?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "俄乌冲突",
+        "停火",
+        "袭击"
+      ]
+    },
+    {
+      "topic": "中国公布《反间谍法实施条例》",
+      "category": "国际/时政",
+      "overview": "李强签署国务院令，公布《中华人民共和国反间谍法实施条例》，共 6 章 46 条，自 2027 年 2 月 1 日起施行。",
+      "why": "条例细化反间谍法执行规则，涉及国家安全执法边界与企业合规义务。",
+      "implication": "在华外资企业、科研机构及数据相关行业需关注合规要求变化。",
+      "next": "关注条例全文细则、官方解读及对涉外企业和个人的具体影响。",
+      "sources": [
+        {
+          "title": "受权发布丨中华人民共和国国务院令 第855号",
+          "source": "中新网时政",
+          "url": "https://www.chinanews.com.cn/gn/2026/12-30/10757493.shtml"
+        },
+        {
+          "title": "李强签署国务院令，公布《中华人民共和国反间谍法实施条例》 - 上观",
+          "source": "谷歌新闻·政策发布",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ZdnVYOVZsZUlKY21hQ05BY29SWDIyWjlGSUZDbXM1b0FsZE04MHlOcWxqVG1lU1o2Y2g0MzgzWmVNLUdscEVEUEpnQXRUamlCQm5TbEpuYjJ5UQ?oc=5"
+        },
+        {
+          "title": "《中华人民共和国反间谍法实施条例》公布 自2027年2月1日起施行 - 央视网",
+          "source": "央视新闻",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE15dHhXVHdzRFFuZjFvRFhBczZuY3FYNmVId1F5TktzOWV1Nzc4MnZPdWlJSmkzMEZwOWVyZE8wR2N2a2RCelNmZFFFLVNEeVp5cUxLdk9STTllaUpjY3VEYUY3Q1owd1dadk4xYmxsYnNPUmpFWTJBYg?oc=5"
+        },
+        {
+          "title": "李强签署国务院令，公布《中华人民共和国反间谍法实施条例》，2027年2月1日起施行。 国务院总理李强日前签署国务院令，公布《中华人民共和国反间谍法实施条例》（以下简称《条例》），自2027年2月1日起施行。《条例》共6章46条，主要规定了以",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309027.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "反间谍法",
+        "国家安全",
+        "法规"
+      ]
+    },
+    {
+      "topic": "2027 年手机退出国补，深圳却宣布购买超 6000 元的手机补贴 500 元，为什么要专给高端手机发补贴？",
+      "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "2027 年「两新」政策公布，手机、电脑等数码补贴退出，如何解读该调整？哪些行业将迎来新机会？",
+          "title": "2027 年手机退出国补，深圳却宣布购买超 6000 元的手机补贴 500 元，为什么要专给高端手机发补贴？",
           "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2121362846495930335"
-        },
-        {
-          "title": "2027 年数码国补退出，会对数码消费市场产生怎样的影响？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2121358134929273312"
+          "url": "https://www.zhihu.com/question/2121572756496181193"
         },
         {
           "title": "2027 年国补最全解读：买手机的抓紧，买车的再等等",
@@ -102,14 +154,18 @@
           "title": "2027 年“两新”政策“上新”，新闻联播明确手机等品类不再进入国补范围",
           "source": "IT之家",
           "url": "https://m.ithome.com/html/1049394.htm"
+        },
+        {
+          "title": "2027 年手机国补虽停但地方继续：深圳明年 1 月 1 日起 6000 元以上电子产品购新定额补贴 500 元",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1049426.htm"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "韩国发布高影响AI安全验证与认证指南 - MLex",
-      "topicTranslation": "source",
+      "topic": "复旦大学教授张谧：AI时代网络安全的特征、挑战及应对",
       "category": "科技/AI",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
@@ -117,239 +173,163 @@
       "next": "",
       "sources": [
         {
-          "title": "South Korea issues guide on high-impact AI safety verification, certification - MLex",
-          "source": "谷歌新闻·AI 英文",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPVFYtRFVIcE43d1Q1bDBudzFOQk9vVmx3TjRfdDJpcDR6cDQ2NjFCZllsWGFrdk5SNWllMDlKSVZETnlCQ2pmdmlYQ2dUTkZnT3hsVTBZOXpoV2hidXAwUHdWNUM4MHhaRG80THk4QnJXbnlkc3ZpU2hHdEg2eDJHQXg2TGVPb0tQbnVjNC0yZmRreXhwTXVNN3NINHA3d0xiUV81YXl0RlZub0tsUE1RN2lmNlhjbnA1Z3hXXzhBbzlybVNfRGxzZlNwZzFUVEU3RUlLdENXdGhOblXSAVpBVV95cUxQZTh5SmpzaWV6V1Q4WF9uWTRmR0RYdHU5c3I0R3p2bERsdEx3dTUyYWg5d19qTE1ISk1xQVVDOG9TNzBLRXhzeXluSnlOZFlCTHVFamstMUtVRGc?oc=5"
+          "title": "复旦大学教授张谧：AI时代网络安全的特征、挑战及应对",
+          "source": "科学网",
+          "url": "http://news.sciencenet.cn/htmlnews/2026/12/577154.shtm"
+        },
+        {
+          "title": "香港金管局引导金融业加强网络防卫韧性 - 新华网",
+          "source": "新华网",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMUU5QWZOY0RVLV9UQmtKWEVabkZFNjA0ckZTSUpUU3JCWEo0TUdOaDJqczJBNDNOc2t1VzNyb1I5NGF5YjdaR01RbTFsWXZ0dXpOSk5pVjdMVDdnb3NIWi1QdUY1X1hQb0Y4bzNjeVpkZ0JfU0ZHWnJ2dDdyNDhreQ?oc=5"
+        },
+        {
+          "title": "香港金管局：越来越多攻击者尝试直接入侵银行系统。 香港金管局围绕AI网络安全发布最新声明。香港金管局表示，网络风险管理的本质依然没变，但A.I.令攻击者行动更迅速、手法更精密。银行多年来建立的多重防线仍然是“黄金标准”，但必须持续强化，方能",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309026.html"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "OpenAI与博通芯片融资安排引关注",
+      "topic": "中国团队研发自进化元求解器",
       "category": "科技/AI",
-      "overview": "有评论称甲骨文以5.5%利率安排融资，用于购买OpenAI通过博通采购的芯片，资金来自博通，寄望OpenAI支付租赁费用。",
-      "why": "该融资结构若属实，反映AI算力扩张中复杂的供应商融资与信用风险链条。",
-      "implication": "可能引发对AI基础设施投资泡沫与供应链金融风险的讨论。",
-      "next": "核实相关融资条款、各方官方回应及对博通、甲骨文股价的影响。",
+      "overview": "中国团队研发出自进化元求解器，称将求解性能推向极致，提出 AI 新范式。",
+      "why": "若成果可复现，可能推动 AI 在数学与组合优化等领域的求解能力。",
+      "implication": "需关注论文、基准测试与同行验证情况。",
+      "next": "查证技术细节、评测基准及是否开源。",
       "sources": [
         {
-          "title": "This is one of the nastiest vendor financings I’ve seen this era - Oracle doing 5.5% on a deal to buy OpenAI’s chips fro",
-          "source": "X · AI 机构与人物",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5TMldRdGJYRUY4QVRhblJlUHF4TVRRTmlKc0twMFhSS29rQkh3eWQ4ams0NGc1dnhuRmdfUFZiNFVaRm5INWlSZlk2dXVZbjh2Y0IzTkhHR2FpeHA5aFE?oc=5"
+          "title": "中国团队研发出自进化元求解器 AI新范式将求解性能推向极致 - 中国新闻网",
+          "source": "谷歌新闻·AI",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9rWFRORE1WR2JwSFUwUDBfYWR3dDFucHlBRlVXTUM0NGF6Y1hxY2xDNWY4Q1o1TUdybWRNT3lWVEJNNTFyaldOdEQyZGIzemJYUVdlU3JMbVVXYnVJMFlDekJybVQ0b1JT?oc=5"
         }
       ],
       "insufficient": true,
       "tags": [
-        "OpenAI",
-        "博通",
-        "芯片融资"
+        "AI",
+        "求解器",
+        "科研"
       ]
     },
     {
-      "topic": "Claude Desktop隐私争议",
+      "topic": "雷军宣布全面开源 Xiaomi-Robotics-2",
       "category": "科技/AI",
-      "overview": "Anthropic被指在Claude Desktop中隐藏设备扫描模块，引发隐私 backlash；CNBC报道称此举考验其安全主张。",
-      "why": "AI助手本地隐私边界问题可能影响用户信任与企业采购决策。",
-      "implication": "或推动AI桌面客户端透明度标准讨论，并促使竞品强调隐私保护差异。",
-      "next": "关注Anthropic官方说明、监管机构是否介入及用户数据实践审查。",
+      "overview": "雷军宣布近期全面开源 Xiaomi-Robotics-2，号称国内首个“真实场景开箱即用”具身模型。",
+      "why": "具身智能模型开源可能降低机器人开发门槛，影响行业生态。",
+      "implication": "关注开源协议、实际场景表现及对机器人产业链的影响。",
+      "next": "查证开源时间表、模型能力与实测反馈。",
       "sources": [
         {
-          "title": "还不卸载 Claude？为抓账号倒卖，Anthropic偷塞“间谍软件”：OpenAI也动过这念头",
-          "source": "InfoQ 中文",
-          "url": "https://www.infoq.cn/article/6I20FatNIYxGLVf8XfLM?utm_source=rss&utm_medium=article"
-        },
-        {
-          "title": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
-          "source": "CNBC 头条",
-          "url": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html"
-        },
-        {
-          "title": "把用户当贼防的 Claude，开始偷偷对你的电脑「搜身」",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/376057"
-        },
-        {
-          "title": "Anthropic caught hiding device-scanning module in Claude Desktop, faces backlash",
-          "source": "Lemmy 科技热议",
-          "url": "https://lemmy.world/post/56387166"
+          "title": "雷军宣布近期全面开源Xiaomi-Robotics-2，号称国内首个“真实场景开箱即用”具身模型 - 新浪网",
+          "source": "谷歌新闻·开源动态",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9GNUpKanBLOXktX09KVHZSdnBSWlpOeTF5b3Y1eXdnVTlWaVFDMXhlal8tX01CUmZ4ZG1PejBwSmJsdU9CeHZyM0R5Tk10eVNkVWd5WWVDNXlSaWVPRDNKdjV1LWdPUUVtbWNQMnRHOVE?oc=5"
         }
       ],
-      "insufficient": false,
+      "insufficient": true,
       "tags": [
-        "Anthropic",
-        "隐私",
-        "AI助手"
+        "具身智能",
+        "开源",
+        "小米"
       ]
     },
     {
-      "topic": "96GB 超大显存！摩尔线程 MTT S180 全功能显卡发布，3A 游戏大作全部畅玩",
-      "category": "文娱/体育",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "topic": "美国东海岸风暴致六人死亡",
+      "category": "社会/民生",
+      "overview": "美国东海岸风暴造成六人死亡，西海岸正为新一轮 disruption 做准备。",
+      "why": "极端天气影响交通、电力与公共安全。",
+      "implication": "关注风暴后续路径、停电与交通中断情况。",
+      "next": "查证伤亡与受灾范围更新。",
       "sources": [
         {
-          "title": "96GB 超大显存！摩尔线程 MTT S180 全功能显卡发布，3A 游戏大作全部畅玩",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1048936.htm"
-        },
-        {
-          "title": "摩尔线程 MTT X500 高性能专业显卡发布：192GB 超大显存，全球首创超级多屏互联",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1048942.htm"
-        },
-        {
-          "title": "摩尔线程 MTT S180 敦煌限定典藏版显卡亮相：掐丝珐琅工艺，每张卡耗费 200 克白银",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1048987.htm"
-        },
-        {
-          "title": "摩尔线程发布国产显卡S180",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28385510&topic_name=%E6%91%A9%E5%B0%94%E7%BA%BF%E7%A8%8B%E5%8F%91%E5%B8%83%E5%9B%BD%E4%BA%A7%E6%98%BE%E5%8D%A1S180"
-        },
-        {
-          "title": "S180游戏帧数成最大悬念",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389716&topic_name=S180%E6%B8%B8%E6%88%8F%E5%B8%A7%E6%95%B0%E6%88%90%E6%9C%80%E5%A4%A7%E6%82%AC%E5%BF%B5"
+          "title": "Six dead during US East Coast storm as West Coast braces for own disruption",
+          "source": "BBC 国际",
+          "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss"
         }
       ],
       "insufficient": true,
-      "tags": []
+      "tags": [
+        "极端天气",
+        "美国",
+        "灾害"
+      ]
     },
     {
-      "topic": "怎么看中国首条 8 英寸 90nm 硅光量产线正式通线，外媒称中国找到无需 EUV 的 AI 算力道路？",
+      "topic": "土耳其确认俄制防空系统撤离",
+      "category": "军事/安全",
+      "overview": "土耳其确认处于 F-35 争端核心的俄罗斯防空系统已撤离。",
+      "why": "可能影响土美关系与 F-35 项目走向。",
+      "implication": "关注土耳其是否重返 F-35 项目及美方回应。",
+      "next": "查证撤离细节与美土后续谈判。",
+      "sources": [
+        {
+          "title": "Turkey confirms departure of Russian air-defense system at heart of F-35 dispute",
+          "source": "Defense News",
+          "url": "https://www.defensenews.com/global/europe/2026/12/30/turkey-confirms-departure-of-russian-air-defense-system-at-heart-of-f-35-dispute/"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "土耳其",
+        "F-35",
+        "防空系统"
+      ]
+    },
+    {
+      "topic": "SpaceX 拟建 605 颗卫星“月链”通信网络",
       "category": "科技/AI",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "overview": "SpaceX 拟建 605 颗卫星的“月链”通信网络，马斯克称月球文明离不开互联网与 GPS。",
+      "why": "若推进，将拓展月球通信基础设施布局。",
+      "implication": "关注监管审批、技术可行性与国际太空治理讨论。",
+      "next": "查证申请文件与项目时间表。",
       "sources": [
         {
-          "title": "怎么看中国首条 8 英寸 90nm 硅光量产线正式通线，外媒称中国找到无需 EUV 的 AI 算力道路？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2121011224519374399"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "华为今年销售收入预计超1万亿",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "华为今年销售收入预计超1万亿",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7724914848399625771/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227724914848399625771%22%2C%22hot_board_impr_id%22%3A%222026123011394334E3DFC9896F45B74CB6%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%8D%8E%E4%B8%BA%E4%BB%8A%E5%B9%B4%E9%94%80%E5%94%AE%E6%94%B6%E5%85%A5%E9%A2%84%E8%AE%A1%E8%B6%851%E4%B8%87%E4%BA%BF%22%7D&rank=&style_id=40132&topic_id=7724914848399625771"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "谭秦东医生橱窗被买爆 众多网友涌入捐款达收款上限",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "谭秦东医生橱窗被买爆 众多网友涌入捐款达收款上限",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LFD21QRC051492LM.html"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "勇士用追梦格林、波尔津吉斯、穆迪换奇才安东尼戴维斯，如何评价这笔交易？",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "勇士用追梦格林、波尔津吉斯、穆迪换奇才安东尼戴维斯，如何评价这笔交易？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2121435111182948041"
-        },
-        {
-          "title": "浓眉加盟勇士",
-          "source": "快手热榜",
-          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E6%B5%93%E7%9C%89%E5%8A%A0%E7%9B%9F%E5%8B%87%E5%A3%AB&rankType=1"
-        },
-        {
-          "title": "勇士奇才交易谁赚谁亏",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E5%8B%87%E5%A3%AB%E5%A5%87%E6%89%8D%E4%BA%A4%E6%98%93%E8%B0%81%E8%B5%9A%E8%B0%81%E4%BA%8F"
-        },
-        {
-          "title": "名记称浓眉哥被交易至勇士",
-          "source": "B站热门",
-          "url": "https://search.bilibili.com/all?keyword=%E5%90%8D%E8%AE%B0%E7%A7%B0%E6%B5%93%E7%9C%89%E5%93%A5%E8%A2%AB%E4%BA%A4%E6%98%93%E8%87%B3%E5%8B%87%E5%A3%AB"
-        },
-        {
-          "title": "浓眉被交易至勇士",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7724860075382148644/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227724860075382148644%22%2C%22hot_board_impr_id%22%3A%222026123011394334E3DFC9896F45B74CB6%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B5%93%E7%9C%89%E8%A2%AB%E4%BA%A4%E6%98%93%E8%87%B3%E5%8B%87%E5%A3%AB%22%7D&rank=&style_id=40132&topic_id=7724860075382148644"
-        },
-        {
-          "title": "Shams：勇士奇才重磅交易，浓眉赴勇士，奇才获追梦3人+首轮",
-          "source": "懂球帝",
-          "url": "https://www.dongqiudi.com/article/6793741"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "2026年我国航天发射99次再创新高",
-      "category": "科技/AI",
-      "overview": "2026年我国航天发射次数达99次，再创新高；同期重温2026中国航天高燃时刻。",
-      "why": "发射频次创新高体现商业航天与国家队任务并行推进的活跃度。",
-      "implication": "或带动卫星互联网、商业发射服务及航天供应链发展。",
-      "next": "关注2027年发射计划、商业航天政策及重点任务进展。",
-      "sources": [
-        {
-          "title": "重温2026中国航天高燃时刻 - 新浪网",
+          "title": "SpaceX拟建605颗卫星“月链”通信网络，马斯克称月球文明离不开互联网与GPS - 搜狐网",
           "source": "谷歌新闻·航天",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1EcHVTUVVKWHVSMTVvVVR2NVBOT3MwcExvM1JTMFdMZ1Myem5fM3dhSDdFbWsyNWs5NXl2WmRFalZGeDVBNXg5VmpoeFplTFRfdU5HS2xUaXZtMG9rNGI2T0R0aGVaQmllNmlUYW5iVTc?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQeEg3Q2oyVC1Dc2tFQ0hKZXVLci1IVGliTUhaQVdPc3czM29lR09BZVZQNGRxY29NWmxhTEhkR0dGTHh4T3Vha0pwVHRKczhqT1BVUnFFYTZleGZHVy1ydi1qNzl3U0JkSGtTRF9IWHNVSmJBLWY2M3ZEczdzeEJQZTR4RXlzdkF6?oc=5"
         },
         {
-          "title": "99次！2026年我国航天发射次数再创新高",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261229A0CDKL00"
+          "title": "Google 遭攻击，Carbon 等模型数据被盗；传 SpaceX 要布局「月链」卫星；腾讯推个人 AI 助手「小元」",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/376122"
         }
       ],
       "insufficient": true,
       "tags": [
-        "航天",
-        "发射次数",
-        "中国"
+        "SpaceX",
+        "月球",
+        "卫星通信"
       ]
+    },
+    {
+      "topic": "美团因拼好饭违规被罚200万",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "美团因拼好饭违规被罚200万",
+          "source": "微博热搜",
+          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E5%9B%A2%E5%9B%A0%E6%8B%BC%E5%A5%BD%E9%A5%AD%E8%BF%9D%E8%A7%84%E8%A2%AB%E7%BD%9A200%E4%B8%87"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
     }
   ],
   "process": {
     "version": 1,
     "review": "rules",
     "flags": 0,
-    "links": 508,
+    "links": 510,
     "groups": 505,
     "duplicates": 9
   },
   "method": "remote",
   "date": "2026-12-30",
-  "updatedAt": "2026-12-30T03:42:15.130Z",
-  "fingerprint": "5ec8d5f1ec9a0813",
+  "updatedAt": "2026-12-30T12:10:44.452Z",
+  "fingerprint": "f5570eb7a15c6c08",
   "stale": false
 }

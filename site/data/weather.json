@@ -3,10 +3,10 @@
     {
       "name": "北京",
       "current": {
-        "temp": -2,
+        "temp": -1,
         "apparent": -6,
-        "humidity": 40,
-        "wind": 4,
+        "humidity": 47,
+        "wind": 5,
         "code": 3,
         "text": "阴",
         "icon": "☁️"
@@ -14,9 +14,9 @@
       "daily": [
         {
           "date": "2026-12-30",
-          "code": 3,
-          "text": "阴",
-          "icon": "☁️",
+          "code": 85,
+          "text": "阵雪",
+          "icon": "🌨️",
           "tmax": 2,
           "tmin": -6,
           "precipProb": 0
@@ -26,7 +26,7 @@
           "code": 3,
           "text": "阴",
           "icon": "☁️",
-          "tmax": 0,
+          "tmax": 1,
           "tmin": -11,
           "precipProb": 0
         },
@@ -35,17 +35,17 @@
           "code": 0,
           "text": "晴",
           "icon": "☀️",
-          "tmax": -3,
+          "tmax": -2,
           "tmin": -13,
           "precipProb": 0
         },
         {
           "date": "2027-01-02",
-          "code": 2,
-          "text": "多云",
-          "icon": "⛅",
-          "tmax": 3,
-          "tmin": -9,
+          "code": 1,
+          "text": "大部晴",
+          "icon": "🌤️",
+          "tmax": 2,
+          "tmin": -8,
           "precipProb": 0
         },
         {
@@ -53,8 +53,8 @@
           "code": 1,
           "text": "大部晴",
           "icon": "🌤️",
-          "tmax": 5,
-          "tmin": -7,
+          "tmax": 4,
+          "tmin": -5,
           "precipProb": 0
         },
         {
@@ -62,17 +62,17 @@
           "code": 0,
           "text": "晴",
           "icon": "☀️",
-          "tmax": 1,
-          "tmin": -6,
+          "tmax": 2,
+          "tmin": -5,
           "precipProb": 0
         },
         {
           "date": "2027-01-05",
-          "code": 0,
-          "text": "晴",
-          "icon": "☀️",
+          "code": 1,
+          "text": "大部晴",
+          "icon": "🌤️",
           "tmax": 1,
-          "tmin": -7,
+          "tmin": -8,
           "precipProb": 0
         }
       ],
@@ -81,13 +81,13 @@
     {
       "name": "上海",
       "current": {
-        "temp": 11,
-        "apparent": 10,
-        "humidity": 76,
+        "temp": 9,
+        "apparent": 8,
+        "humidity": 89,
         "wind": 4,
-        "code": 3,
-        "text": "阴",
-        "icon": "☁️"
+        "code": 1,
+        "text": "大部晴",
+        "icon": "🌤️"
       },
       "daily": [
         {
@@ -101,12 +101,12 @@
         },
         {
           "date": "2026-12-31",
-          "code": 51,
+          "code": 53,
           "text": "毛毛雨",
           "icon": "🌦️",
-          "tmax": 13,
+          "tmax": 12,
           "tmin": 3,
-          "precipProb": 22
+          "precipProb": 35
         },
         {
           "date": "2027-01-01",
@@ -141,17 +141,17 @@
           "text": "阴",
           "icon": "☁️",
           "tmax": 9,
-          "tmin": 0,
-          "precipProb": 0
+          "tmin": 1,
+          "precipProb": 2
         },
         {
           "date": "2027-01-05",
           "code": 3,
           "text": "阴",
           "icon": "☁️",
-          "tmax": 8,
+          "tmax": 7,
           "tmin": 0,
-          "precipProb": 11
+          "precipProb": 4
         }
       ],
       "stale": false
@@ -159,10 +159,10 @@
     {
       "name": "广州",
       "current": {
-        "temp": 18,
-        "apparent": 19,
-        "humidity": 76,
-        "wind": 3,
+        "temp": 19,
+        "apparent": 21,
+        "humidity": 90,
+        "wind": 10,
         "code": 3,
         "text": "阴",
         "icon": "☁️"
@@ -173,25 +173,25 @@
           "code": 51,
           "text": "毛毛雨",
           "icon": "🌦️",
-          "tmax": 20,
+          "tmax": 21,
           "tmin": 13,
-          "precipProb": 2
+          "precipProb": 27
         },
         {
           "date": "2026-12-31",
           "code": 51,
           "text": "毛毛雨",
           "icon": "🌦️",
-          "tmax": 23,
-          "tmin": 16,
-          "precipProb": 80
+          "tmax": 25,
+          "tmin": 17,
+          "precipProb": 55
         },
         {
           "date": "2027-01-01",
           "code": 3,
           "text": "阴",
           "icon": "☁️",
-          "tmax": 16,
+          "tmax": 17,
           "tmin": 13,
           "precipProb": 0
         },
@@ -200,7 +200,7 @@
           "code": 3,
           "text": "阴",
           "icon": "☁️",
-          "tmax": 17,
+          "tmax": 16,
           "tmin": 11,
           "precipProb": 2
         },
@@ -211,14 +211,14 @@
           "icon": "☁️",
           "tmax": 18,
           "tmin": 9,
-          "precipProb": 2
+          "precipProb": 0
         },
         {
           "date": "2027-01-04",
           "code": 3,
           "text": "阴",
           "icon": "☁️",
-          "tmax": 18,
+          "tmax": 19,
           "tmin": 11,
           "precipProb": 4
         },
@@ -227,9 +227,9 @@
           "code": 3,
           "text": "阴",
           "icon": "☁️",
-          "tmax": 15,
-          "tmin": 9,
-          "precipProb": 15
+          "tmax": 16,
+          "tmin": 10,
+          "precipProb": 5
         }
       ],
       "stale": false
@@ -237,13 +237,13 @@
     {
       "name": "深圳",
       "current": {
-        "temp": 21,
-        "apparent": 21,
-        "humidity": 76,
+        "temp": 18,
+        "apparent": 19,
+        "humidity": 95,
         "wind": 11,
-        "code": 3,
-        "text": "阴",
-        "icon": "☁️"
+        "code": 1,
+        "text": "大部晴",
+        "icon": "🌤️"
       },
       "daily": [
         {
@@ -261,57 +261,57 @@
           "text": "毛毛雨",
           "icon": "🌦️",
           "tmax": 25,
-          "tmin": 18,
-          "precipProb": 22
+          "tmin": 17,
+          "precipProb": 45
         },
         {
           "date": "2027-01-01",
           "code": 3,
           "text": "阴",
           "icon": "☁️",
-          "tmax": 18,
+          "tmax": 17,
           "tmin": 13,
-          "precipProb": 1
+          "precipProb": 4
         },
         {
           "date": "2027-01-02",
           "code": 3,
           "text": "阴",
           "icon": "☁️",
-          "tmax": 18,
+          "tmax": 17,
           "tmin": 11,
-          "precipProb": 0
+          "precipProb": 4
         },
         {
           "date": "2027-01-03",
-          "code": 2,
-          "text": "多云",
-          "icon": "⛅",
+          "code": 1,
+          "text": "大部晴",
+          "icon": "🌤️",
           "tmax": 19,
-          "tmin": 10,
+          "tmin": 9,
           "precipProb": 0
         },
         {
           "date": "2027-01-04",
-          "code": 3,
-          "text": "阴",
-          "icon": "☁️",
-          "tmax": 22,
+          "code": 2,
+          "text": "多云",
+          "icon": "⛅",
+          "tmax": 21,
           "tmin": 12,
           "precipProb": 0
         },
         {
           "date": "2027-01-05",
-          "code": 1,
-          "text": "大部晴",
-          "icon": "🌤️",
+          "code": 2,
+          "text": "多云",
+          "icon": "⛅",
           "tmax": 21,
           "tmin": 11,
-          "precipProb": 8
+          "precipProb": 1
         }
       ],
       "stale": false
     }
   ],
-  "updatedAt": "2026-12-30T03:41:27.944Z"
+  "updatedAt": "2026-12-30T12:10:17.476Z"
 }
