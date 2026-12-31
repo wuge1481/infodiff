@@ -1,0 +1,285 @@
+{
+  "summary": "本期关注 商业航天IPO提速，蓝箭航天等同日恢复审核。",
+  "items": [
+    {
+      "topic": "Anthropic称已阻止系统入侵，Google披露AI模型代码被盗",
+      "category": "科技/AI",
+      "overview": "Anthropic表示已阻止一次针对其系统的入侵尝试，时间在Google披露两款AI模型代码被盗的次日。",
+      "why": "头部AI公司接连遭遇代码与系统安全事件，说明模型资产已成为高价值攻击目标。",
+      "implication": "AI企业可能加强访问控制与安全披露，客户对模型托管与数据隔离的审查将趋严。",
+      "next": "核查Anthropic与Google的官方声明、事件时间线及是否涉及同一攻击方。",
+      "sources": [
+        {
+          "title": "Anthropic says company had blocked attempted hack of its systems, just day after Google disclosed that code from 2 of it",
+          "source": "X · AI 机构与人物",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5rRXNBT3Y2TC1DbGw5RFFtWndZdFFzVHR1ajVBZzVHWm51RTNtUV9Ea3ZCN3F5Z2lMMmU1bERlR2x4Q19uRE9aTUhHa0dXaFVYNjF5RFNDcjMwOFllVmtFeQ?oc=5"
+        },
+        {
+          "title": "Google 遭攻击，Carbon 等模型数据被盗；传 SpaceX 要布局「月链」卫星；腾讯推个人 AI 助手「小元」",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/376122"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "AI安全",
+        "模型窃取"
+      ]
+    },
+    {
+      "topic": "荷兰央行DNB表示，随着人工智能使攻击者更容易利用漏洞，荷兰各银行正面临网络事件数量急剧增加的局面。",
+      "category": "科技/AI",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "荷兰央行DNB表示，随着人工智能使攻击者更容易利用漏洞，荷兰各银行正面临网络事件数量急剧增加的局面。DNB正在监测受影响银行恢复服务所采取的措施，并与欧洲央行、财政部、荷兰金融市场管理局（AFM）及其他相关方保持密切联系。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309315.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "Claude 封号封到了马斯克头上，Grok 秘密蒸馏被抓包？本人紧急回应：我先停的",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "Claude 封号封到了马斯克头上，Grok 秘密蒸馏被抓包？本人紧急回应：我先停的",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4135426735236611"
+        },
+        {
+          "title": "传 Grok「蒸馏」Claude，马斯克炮轰媒体；MiniMax 披露内部 AI 攻防实践，推网络安全解决方案；《变形金刚 8》2027 年开拍",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/376183"
+        },
+        {
+          "title": "马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被永久切断访问权限",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1050061.htm"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "AI检测器一词之差判定反转",
+      "category": "科技/AI",
+      "overview": "报道称仅改动一个词，AI检测器Pangram的判定就从“100% AI”翻转为“完全人类”。",
+      "why": "检测结果对微小改动高度敏感，直接关系到学术与内容审核场景的可靠性。",
+      "implication": "依赖AI检测器做学术诚信或内容审核的机构需谨慎对待单一判定结果。",
+      "next": "核查Pangram的官方回应及可复现测试。",
+      "sources": [
+        {
+          "title": "Changing one word flips AI detector Pangram's verdict from 100 percent AI to fully human",
+          "source": "The Decoder",
+          "url": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "AI检测",
+        "学术诚信"
+      ]
+    },
+    {
+      "topic": "A股2026年收官：三大股指全线收涨，超4700股飘红",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "A股2026年收官：三大股指全线收涨，超4700股飘红",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34823971"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "商业航天IPO提速，蓝箭航天等同日恢复审核",
+      "category": "财经/市场",
+      "overview": "蓝箭航天、中科宇航、微纳星空同日恢复审核，均提及2029年有望盈利；北京中科信半导体科创板IPO获受理。",
+      "why": "商业航天与半导体企业集中推进上市，反映硬科技融资通道活跃。",
+      "implication": "相关赛道估值与融资节奏可能加快，需关注盈利预期兑现。",
+      "next": "跟踪交易所审核进展与招股书财务数据。",
+      "sources": [
+        {
+          "title": "商业航天IPO再提速！蓝箭航天、中科宇航、微纳星空同日恢复审核，均提及2029年有望盈利",
+          "source": "华尔街见闻",
+          "url": "https://wallstreetcn.com/articles/3789333"
+        },
+        {
+          "title": "北京中科信半导体股份有限公司科创板IPO获受理 - 36Kr",
+          "source": "谷歌新闻·芯片",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1nZWNxNG5jM0t3M0JmbkpLYnk1bTdqV0JnVzdrbFNWaENCWlBYNGEtS2xOaDhuWk9KeWdtQUtTbThOTE1jMGg0Tm55djVqZ0MxM2ZfcnotNEhscmV1amc?oc=5"
+        },
+        {
+          "title": "爱科微科技（上海）股份有限公司科创板IPO获受理。 12月31日消息，爱科微科技（上海）股份有限公司科创板IPO获受理，公司拟融资金额15.03亿元。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309316.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "商业航天",
+        "IPO"
+      ]
+    },
+    {
+      "topic": "2027 年「两新」政策公布，手机、电脑等数码补贴退出，如何解读该调整？哪些行业将迎来新机会？",
+      "category": "科技/AI",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "2027 年「两新」政策公布，手机、电脑等数码补贴退出，如何解读该调整？哪些行业将迎来新机会？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2121362846495930335"
+        },
+        {
+          "title": "华为 Mate90 系列降价，最高减一千元，你怎么看手机国补取消后厂家自行降价？其他厂商会跟进降价吗？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2121914420951638864"
+        },
+        {
+          "title": "手机国补取消地方政府消费券、京东平台补贴接力元旦换新机至高立省1800元",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LFGIHU57051191D6.html"
+        },
+        {
+          "title": "至高 1000 元，华为 Mate 90 手机全系限时优惠",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1050084.htm"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "Meta AI 首席执行官 Wang 在“人类是如此愚蠢”泄露后为语言道歉",
+      "topicTranslation": "source",
+      "category": "科技/AI",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "Meta AI chief Wang apologises for language after ‘humans are so stupid’ leak",
+          "source": "Reddit 热帖",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNdTFxdzdnZkhNTmlZeXBDU0RIVHVFVlVWVWtqajQ1Y29LRkY2Ty1oVENYWkpGWlI1dmozSmxFSW9NOUZqTTNfeU9rQ2FlajNEbWN3MkdSTF9lN2JYaG5NRlZYNjEyZVRkWjhJcFRpSHNheE0tM0dlaEduTTFKTnZHWVllOXdzWVVRVEdwMWlmUmtRUWZrOTRzWVFpY180RDJjWUoxOQ?oc=5"
+        },
+        {
+          "title": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
+          "source": "Lemmy 科技热议",
+          "url": "https://lemmy.world/post/56444635"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "美相关法案将禁止中国汽车在美销售，外交部：强烈不满，坚决反对",
+      "category": "国际/时政",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "美相关法案将禁止中国汽车在美销售，外交部：强烈不满，坚决反对",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34823734"
+        },
+        {
+          "title": "特朗普禁止中国汽车进入美国市场",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389891&topic_name=%E7%89%B9%E6%9C%97%E6%99%AE%E7%A6%81%E6%AD%A2%E4%B8%AD%E5%9B%BD%E6%B1%BD%E8%BD%A6%E8%BF%9B%E5%85%A5%E7%BE%8E%E5%9B%BD%E5%B8%82%E5%9C%BA"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "印控克什米尔雪崩致28人死亡",
+      "category": "社会/民生",
+      "overview": "印控克什米尔地区雪崩已造成28人死亡，莫迪发声表示深感悲痛。",
+      "why": "重大自然灾害造成人员伤亡，引发地区救援与防灾关注。",
+      "implication": "冬季高海拔地区灾害预警与救援能力受关注。",
+      "next": "关注伤亡数字更新与救援进展。",
+      "sources": [
+        {
+          "title": "印控克什米尔地区雪崩已造成28人死亡，莫迪发声：深感悲痛 - Huanqiu.com",
+          "source": "环球时报",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1QUVVlLXhIRGtGenJ1YVQ1Q3VEb2x4X3VTVXBLWjZ1dWtlbVlFTzNaRlNhXzBrTVhzR1hFMDVuY2hZY2xhRmZCTHUwVjZNbWpCX045TGRTN3AyZ0tzOXlV?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "自然灾害",
+        "克什米尔"
+      ]
+    },
+    {
+      "topic": "齐齐哈尔火车站设“男士通道”，工作人员回应：主要是应对站内女性安检工作人员不足的情况。",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "齐齐哈尔火车站设“男士通道”，工作人员回应：主要是应对站内女性安检工作人员不足的情况。 据现代快报，近日，有旅客出行时发现，黑龙江齐齐哈尔火车站设有“男士通道”，认为此举比较人性化。2026年12月31日，火车站工作人员回应称，站内偶尔会设",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309310.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "湖南发布2027汽车以旧换新政策，最高补贴2万元。",
+      "category": "社会/民生",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "湖南发布2027汽车以旧换新政策，最高补贴2万元。 刚刚，省商务厅发布湖南2027年汽车以旧换新有关事项公告，明确购买新能源乘用车、新能源皮卡车新车，按新车销售价格（含税）的12%给予补贴，单辆补贴最高2万元。2027年汽车以旧换新政策自2",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309317.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    }
+  ],
+  "process": {
+    "version": 1,
+    "review": "rules",
+    "flags": 0,
+    "links": 511,
+    "groups": 506,
+    "duplicates": 8
+  },
+  "method": "remote",
+  "date": "2026-12-31",
+  "updatedAt": "2026-12-31T12:40:06.016Z",
+  "fingerprint": "e9090164f17dc1d1",
+  "stale": false
+}

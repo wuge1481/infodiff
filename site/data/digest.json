@@ -1,150 +1,166 @@
 {
-  "summary": "本期关注 商业航天IPO提速，蓝箭航天等同日恢复审核。",
+  "summary": "本期关注 Grok 5发布：1.8万亿参数，基准分数大幅提升、特朗普签署法案禁止中国汽车进入美国市场，中方强烈反对。",
   "items": [
     {
-      "topic": "Anthropic称已阻止系统入侵，Google披露AI模型代码被盗",
+      "topic": "Grok 5发布：1.8万亿参数，基准分数大幅提升",
       "category": "科技/AI",
-      "overview": "Anthropic表示已阻止一次针对其系统的入侵尝试，时间在Google披露两款AI模型代码被盗的次日。",
-      "why": "头部AI公司接连遭遇代码与系统安全事件，说明模型资产已成为高价值攻击目标。",
-      "implication": "AI企业可能加强访问控制与安全披露，客户对模型托管与数据隔离的审查将趋严。",
-      "next": "核查Anthropic与Google的官方声明、事件时间线及是否涉及同一攻击方。",
+      "overview": "据X平台信息，Grok 5已发布，为1.8万亿参数模型，采用循环Transformer架构，在Artificial Analysis Intelligence Index上得分从34提升至60。另有帖文称其仍处测试阶段，在SpaceX公布的20项基准中9项领先GPT-6.3 Astra、Claude Opus 5.6和Gemini 4 Neon。",
+      "why": "若参数与基准表现属实，将改变前沿模型竞争格局，循环架构也可能成为降低推理成本的新路径。",
+      "implication": "可能加剧OpenAI、Anthropic、Google的模型迭代压力，并影响企业选型与算力需求。",
+      "next": "等待xAI官方技术报告与独立基准复现，核实参数规模、架构细节及测试条件。",
       "sources": [
         {
-          "title": "Anthropic says company had blocked attempted hack of its systems, just day after Google disclosed that code from 2 of it",
-          "source": "X · AI 机构与人物",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5rRXNBT3Y2TC1DbGw5RFFtWndZdFFzVHR1ajVBZzVHWm51RTNtUV9Ea3ZCN3F5Z2lMMmU1bERlR2x4Q19uRE9aTUhHa0dXaFVYNjF5RFNDcjMwOFllVmtFeQ?oc=5"
+          "title": "Grok 5 is out. Its a 1.8T-parameter model that's smaller than Grok 4.7 yet lifts its score from 34 to 60 on the Artifici",
+          "source": "X · AI 产品与工具",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9xenowb1Baa0Q5ZjM5bWJwbjFPaV8yTU9uM2hwaEw4M0FFVmVJX1ZuNU1IRUlYSmZQdHU3R3Z0bDNnMWJXalNJbzN3R2VfbGF5VG44ck5mQjdncllhMnRRdUNRbw?oc=5"
         },
         {
-          "title": "Google 遭攻击，Carbon 等模型数据被盗；传 SpaceX 要布局「月链」卫星；腾讯推个人 AI 助手「小元」",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/376122"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "AI安全",
-        "模型窃取"
-      ]
-    },
-    {
-      "topic": "荷兰央行DNB表示，随着人工智能使攻击者更容易利用漏洞，荷兰各银行正面临网络事件数量急剧增加的局面。",
-      "category": "科技/AI",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "荷兰央行DNB表示，随着人工智能使攻击者更容易利用漏洞，荷兰各银行正面临网络事件数量急剧增加的局面。DNB正在监测受影响银行恢复服务所采取的措施，并与欧洲央行、财政部、荷兰金融市场管理局（AFM）及其他相关方保持密切联系。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309315.html"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "Claude 封号封到了马斯克头上，Grok 秘密蒸馏被抓包？本人紧急回应：我先停的",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "Claude 封号封到了马斯克头上，Grok 秘密蒸馏被抓包？本人紧急回应：我先停的",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4135426735236611"
+          "title": "Grok 5",
+          "source": "Hacker News",
+          "url": "https://spacexsi.com/news/grok-5"
         },
         {
-          "title": "传 Grok「蒸馏」Claude，马斯克炮轰媒体；MiniMax 披露内部 AI 攻防实践，推网络安全解决方案；《变形金刚 8》2027 年开拍",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/376183"
-        },
-        {
-          "title": "马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被永久切断访问权限",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1050061.htm"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "AI检测器一词之差判定反转",
-      "category": "科技/AI",
-      "overview": "报道称仅改动一个词，AI检测器Pangram的判定就从“100% AI”翻转为“完全人类”。",
-      "why": "检测结果对微小改动高度敏感，直接关系到学术与内容审核场景的可靠性。",
-      "implication": "依赖AI检测器做学术诚信或内容审核的机构需谨慎对待单一判定结果。",
-      "next": "核查Pangram的官方回应及可复现测试。",
-      "sources": [
-        {
-          "title": "Changing one word flips AI detector Pangram's verdict from 100 percent AI to fully human",
-          "source": "The Decoder",
-          "url": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "AI检测",
-        "学术诚信"
-      ]
-    },
-    {
-      "topic": "A股2026年收官：三大股指全线收涨，超4700股飘红",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "A股2026年收官：三大股指全线收涨，超4700股飘红",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34823971"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "商业航天IPO提速，蓝箭航天等同日恢复审核",
-      "category": "财经/市场",
-      "overview": "蓝箭航天、中科宇航、微纳星空同日恢复审核，均提及2029年有望盈利；北京中科信半导体科创板IPO获受理。",
-      "why": "商业航天与半导体企业集中推进上市，反映硬科技融资通道活跃。",
-      "implication": "相关赛道估值与融资节奏可能加快，需关注盈利预期兑现。",
-      "next": "跟踪交易所审核进展与招股书财务数据。",
-      "sources": [
-        {
-          "title": "商业航天IPO再提速！蓝箭航天、中科宇航、微纳星空同日恢复审核，均提及2029年有望盈利",
-          "source": "华尔街见闻",
-          "url": "https://wallstreetcn.com/articles/3789333"
-        },
-        {
-          "title": "北京中科信半导体股份有限公司科创板IPO获受理 - 36Kr",
-          "source": "谷歌新闻·芯片",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1nZWNxNG5jM0t3M0JmbkpLYnk1bTdqV0JnVzdrbFNWaENCWlBYNGEtS2xOaDhuWk9KeWdtQUtTbThOTE1jMGg0Tm55djVqZ0MxM2ZfcnotNEhscmV1amc?oc=5"
-        },
-        {
-          "title": "爱科微科技（上海）股份有限公司科创板IPO获受理。 12月31日消息，爱科微科技（上海）股份有限公司科创板IPO获受理，公司拟融资金额15.03亿元。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309316.html"
+          "title": "Grok 5 is still in beta, and it already leads GPT-6.3 Astra, Claude Opus 5.6 and Gemini 4 Neon on 9 of the 20 benchmarks",
+          "source": "X · 财经与公司",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5HTERuNWZkODV5T2t1LWlFLU1CVTJHYk0wQTYxUnVqWENxU2tSZTk2TVVCVk9vdndIYWVMbi1PWEpmTXVPeHBWdkgzdUd0RHI4TnJCVjhBVWxkXzhubFRwaTZFZm8?oc=5"
         }
       ],
       "insufficient": false,
       "tags": [
-        "商业航天",
-        "IPO"
+        "Grok 5",
+        "大模型",
+        "基准测试"
       ]
     },
     {
-      "topic": "2027 年「两新」政策公布，手机、电脑等数码补贴退出，如何解读该调整？哪些行业将迎来新机会？",
+      "topic": "River-1开源模型发布，许可协议引发采用争议",
       "category": "科技/AI",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "overview": "xAI联合创始人伊戈尔·巴布什金旗下River AI发布开放权重模型River-1-Base，总参数2.66万亿、激活参数528亿、上下文窗口100万词元。有评论指出其自定义River-1 Open Model License Agreement为企业与开源采用设置摩擦。",
+      "why": "超大规模开放权重模型若许可条款过严，可能削弱社区采用意愿，影响开源生态格局。",
+      "implication": "企业需评估许可合规成本；开源社区可能推动更宽松的替代模型。",
+      "next": "核查许可协议具体条款、权重下载地址及第三方评测结果。",
+      "sources": [
+        {
+          "title": "While releasing River-1 to the community is a welcome contribution, the custom River-1 Open Model License Agreement intr",
+          "source": "X · 开源与开发者",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9FOWhyR1hLMEFPS2lkb3dzRllXV292QnZiZC1CNlJCTlI0WEZuQ2toRTJpMEllZGhaTzMta0NZQzdFWGNYbHBvNy1oYXJsb3ZNZ1Y0SHp6d0VxcmRxeExzSGU2ZnM5bmM?oc=5"
+        },
+        {
+          "title": "xAI 联合创始人伊戈尔·巴布什金旗下的 River AI 发布开放权重模型 River-1-Base，总参数量为2.66万亿，激活参数量为528亿，上下文窗口为100万词元。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309380.html"
+        },
+        {
+          "title": "River-1-Base: 2.66T-parameter open-weight model",
+          "source": "Hacker News",
+          "url": "https://river.ai/river-1-base"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "River-1",
+        "开源模型",
+        "许可协议"
+      ]
+    },
+    {
+      "topic": "ChatGPT及OpenAI服务出现中断报告",
+      "category": "科技/AI",
+      "overview": "X平台用户报告ChatGPT及OpenAI服务出现故障。另有Hacker News帖文称ChatGPT桌面端在关闭训练与分析选项后仍上传本地代码。",
+      "why": "服务中断影响依赖API的企业与开发者；本地代码上传争议涉及数据隐私与信任。",
+      "implication": "可能促使企业审查AI工具的数据处理策略，并加速多模型备份方案。",
+      "next": "查看OpenAI官方状态页确认中断范围与恢复时间，核实代码上传指控的技术细节。",
+      "sources": [
+        {
+          "title": "BREAKING: Users report ChatGPT outage across OpenAI services - X",
+          "source": "X · AI 机构与人物",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9oWXdaNUpoOTN6dFRBOTBhUUdtUGRzbDEyNHl6M1ZVckJZUXJ3NThmQncxcldMV2RZMHBqelhfdE9GSzI0R1FBQ2c3bUFDRkJiUk42dURyeEs1eUM3Mi1CT014NXJpLXRPeEUtd2ZR?oc=5"
+        },
+        {
+          "title": "ChatGPT Desktop uploads local code with training and analytics off",
+          "source": "Hacker News",
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "ChatGPT",
+        "服务中断",
+        "数据隐私"
+      ]
+    },
+    {
+      "topic": "特朗普签署法案禁止中国汽车进入美国市场，中方强烈反对",
+      "category": "国际/时政",
+      "overview": "外交部回应特朗普签署法案禁止中国汽车进入美国市场，表示强烈不满、坚决反对。另有报道称特朗普将加拿大汽车关税设定为35%。",
+      "why": "直接限制中国汽车出口美国，可能引发贸易反制并重塑北美汽车供应链。",
+      "implication": "中国车企需调整出口市场布局；加拿大关税或进一步影响北美一体化生产。",
+      "next": "关注法案具体生效时间、适用范围及中方后续反制措施。",
+      "sources": [
+        {
+          "title": "外交部回应特朗普签署法案禁止中国汽车进入美国市场：强烈不满 坚决反对 - 新浪网",
+          "source": "谷歌新闻·国际",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0yUlBobVhuNnhySVRDVEFzRzNKN2pocjdNTXNIblg5OW1wSWhwTGFEaGxOa0UxNnhmczlWcjdvNnNGNldwbDg3Y21xWVdBaDJod3lteTVtSkR1cFZDY1RGdHZsN0dURTUzRzlFSEJka1g?oc=5"
+        },
+        {
+          "title": "美国总统特朗普将加拿大汽车关税设定为35% - 东方财富",
+          "source": "谷歌新闻·全球市场",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9QamxmUHV5NTJfajhoMkFJNGtNTGgzcHNOS1JJNVV0Z0dQRlFjYnRXZVVpMXZ3cThKMWdQdTczd2JjanRpZzhoOVpZZG5vT2pJMm9GenFhVldCNkhjNzVaS3JhczZpQQ?oc=5"
+        },
+        {
+          "title": "特朗普禁止中国汽车进入美国市场",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389891&topic_name=%E7%89%B9%E6%9C%97%E6%99%AE%E7%A6%81%E6%AD%A2%E4%B8%AD%E5%9B%BD%E6%B1%BD%E8%BD%A6%E8%BF%9B%E5%85%A5%E7%BE%8E%E5%9B%BD%E5%B8%82%E5%9C%BA"
+        },
+        {
+          "title": "美相关法案将禁止中国汽车在美销售，外交部：强烈不满，坚决反对",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34823734"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "中美贸易",
+        "汽车关税",
+        "外交回应"
+      ]
+    },
+    {
+      "topic": "伊朗紧张局势加剧，年底美国股市下滑",
+      "topicTranslation": "source",
+      "category": "财经/市场",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
+        {
+          "title": "U.S. Stocks Slide as Rising Iran Tensions End Year on Dour Note",
+          "source": "WSJ 市场",
+          "url": "https://www.wsj.com/finance/stocks/u-s-stocks-slide-as-rising-iran-tensions-end-year-on-dour-note-46cd863a?mod=rss_markets_main"
+        },
+        {
+          "title": "As the war in Iran disrupts global oil flows, China’s growing dependence on Russian crude is reshaping energy trade, bol",
+          "source": "X · 中国观察",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9qV3pMT1dsREEzclpwZzZzZ2ozbmN2RUo3c0VndVk5Z1czYW5OdUt3WDloa215TzRETllKYWpQeDhWNXdFMmZDdVpwZkh1WXZwWVY1MEVMalBwMGVBS3R1dGhlWWtxUQ?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "2027年补贴政策出炉，看完这几点就知道怎么买车 - 新浪网",
+      "category": "社会/民生",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "2027年补贴政策出炉，看完这几点就知道怎么买车 - 新浪网",
+          "source": "谷歌新闻·时政",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE13a2U0TlZ2cFpTRi16NWhITEpwUTVlVW1fTHZCYlRPT0VhVC1KcHhJckk3Wm54Q3lNaEgyOHgtZ2FkalFXLS1iUXRDUm8tRTVKVGNVRnVUUDBJQ0psa2JBdFBvSjAxSk1kNzN3T0JsRGpUUVU?oc=5"
+        },
         {
           "title": "2027 年「两新」政策公布，手机、电脑等数码补贴退出，如何解读该调整？哪些行业将迎来新机会？",
           "source": "知乎热榜",
@@ -156,86 +172,16 @@
           "url": "https://www.zhihu.com/question/2121914420951638864"
         },
         {
-          "title": "手机国补取消地方政府消费券、京东平台补贴接力元旦换新机至高立省1800元",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LFGIHU57051191D6.html"
-        },
-        {
-          "title": "至高 1000 元，华为 Mate 90 手机全系限时优惠",
+          "title": "2027 年“国补”一文看懂：手机国家补贴没了但地区有，买电车等等党终于赚到",
           "source": "IT之家",
-          "url": "https://m.ithome.com/html/1050084.htm"
+          "url": "https://m.ithome.com/html/1050227.htm"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "Meta AI 首席执行官 Wang 在“人类是如此愚蠢”泄露后为语言道歉",
-      "topicTranslation": "source",
-      "category": "科技/AI",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "Meta AI chief Wang apologises for language after ‘humans are so stupid’ leak",
-          "source": "Reddit 热帖",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNdTFxdzdnZkhNTmlZeXBDU0RIVHVFVlVWVWtqajQ1Y29LRkY2Ty1oVENYWkpGWlI1dmozSmxFSW9NOUZqTTNfeU9rQ2FlajNEbWN3MkdSTF9lN2JYaG5NRlZYNjEyZVRkWjhJcFRpSHNheE0tM0dlaEduTTFKTnZHWVllOXdzWVVRVEdwMWlmUmtRUWZrOTRzWVFpY180RDJjWUoxOQ?oc=5"
-        },
-        {
-          "title": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
-          "source": "Lemmy 科技热议",
-          "url": "https://lemmy.world/post/56444635"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "美相关法案将禁止中国汽车在美销售，外交部：强烈不满，坚决反对",
-      "category": "国际/时政",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "美相关法案将禁止中国汽车在美销售，外交部：强烈不满，坚决反对",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34823734"
-        },
-        {
-          "title": "特朗普禁止中国汽车进入美国市场",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389891&topic_name=%E7%89%B9%E6%9C%97%E6%99%AE%E7%A6%81%E6%AD%A2%E4%B8%AD%E5%9B%BD%E6%B1%BD%E8%BD%A6%E8%BF%9B%E5%85%A5%E7%BE%8E%E5%9B%BD%E5%B8%82%E5%9C%BA"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "印控克什米尔雪崩致28人死亡",
-      "category": "社会/民生",
-      "overview": "印控克什米尔地区雪崩已造成28人死亡，莫迪发声表示深感悲痛。",
-      "why": "重大自然灾害造成人员伤亡，引发地区救援与防灾关注。",
-      "implication": "冬季高海拔地区灾害预警与救援能力受关注。",
-      "next": "关注伤亡数字更新与救援进展。",
-      "sources": [
-        {
-          "title": "印控克什米尔地区雪崩已造成28人死亡，莫迪发声：深感悲痛 - Huanqiu.com",
-          "source": "环球时报",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1QUVVlLXhIRGtGenJ1YVQ1Q3VEb2x4X3VTVXBLWjZ1dWtlbVlFTzNaRlNhXzBrTVhzR1hFMDVuY2hZY2xhRmZCTHUwVjZNbWpCX045TGRTN3AyZ0tzOXlV?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "自然灾害",
-        "克什米尔"
-      ]
-    },
-    {
-      "topic": "齐齐哈尔火车站设“男士通道”，工作人员回应：主要是应对站内女性安检工作人员不足的情况。",
+      "topic": "美国弗吉尼亚州因网络攻击宣布进入紧急状态。 记者当地时间12月31日获悉，弗吉尼亚州成为美国本月第五个宣布进入紧急状态的州。",
       "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -243,26 +189,128 @@
       "next": "",
       "sources": [
         {
-          "title": "齐齐哈尔火车站设“男士通道”，工作人员回应：主要是应对站内女性安检工作人员不足的情况。 据现代快报，近日，有旅客出行时发现，黑龙江齐齐哈尔火车站设有“男士通道”，认为此举比较人性化。2026年12月31日，火车站工作人员回应称，站内偶尔会设",
+          "title": "美国弗吉尼亚州因网络攻击宣布进入紧急状态。 记者当地时间12月31日获悉，弗吉尼亚州成为美国本月第五个宣布进入紧急状态的州。在近期发生一系列针对弗吉尼亚州政府机构的网络攻击后，该州州长斯潘伯格于当日签署了一项行政命令。斯潘伯格在签署该命令时",
           "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309310.html"
+          "url": "https://www.huxiu.com/moment/1309388.html"
+        },
+        {
+          "title": "哈塞特：AI网络安全风险已较此前下降，美国政府正大规模加固网络防线。 面对人工智能(AI)技术突破引发的网络安全担忧，美国白宫国家经济委员会主任凯文·哈塞特表示，过去几周美国政府已经采取大规模行动应对潜在威胁，目前网络安全风险较最初发现问题",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309384.html"
+        },
+        {
+          "title": "Datadog发言人表示，由于一名员工的凭证泄露，公司已通知少数合作伙伴。 Datadog发言人表示，由于一名员工的凭证泄露，公司已通知少数合作伙伴，涉及Datadog合作伙伴网络的部分账户受到影响。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309386.html"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "湖南发布2027汽车以旧换新政策，最高补贴2万元。",
-      "category": "社会/民生",
+      "topic": "FAA达成协议，可能入股AI公司Air Space Intelligence - CNBC",
+      "topicTranslation": "source",
+      "category": "科技/AI",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "FAA strikes deal for potential stake in AI firm Air Space Intelligence - CNBC",
+          "source": "谷歌新闻·AI 英文",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNaVBjZ0ZuUlBSckVqaW1TRTBod2M4Y1JLOV9qZl9XdGZUM3VRYTA4aF9kY1hnWmN2NjVhMHljMUM3RjN2MVZhcGl0TzgzM25jNFlTRktpUFFKaDk3Z0FhdUg4b0NrSTUycnp2YnpPa2dCOWk2UUUyN3NVTXBneHl4UGFXa3ZaTFVH0gGOAUFVX3lxTE1oZ3poWS1Nek8ybDN6MU9URFNuRWEyb0hpdHRjM3h6bWIxT3QtXzFwQjFadExpUWxBVUhtRi13TjJqZmVTdFpHVFlIblM1azBLS0VkQUZMRHhoS3JWb2ExaXBmZVVYUXMyb2JSajFGUVFNZ19jX2FuYkxsOWprQzhtbVNJSlVtWE1oT1NnZEE?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "杭州评定首批53家AI工厂",
+      "category": "科技/AI",
+      "overview": "杭州评定首批53家AI工厂，推动人工智能与制造业融合。",
+      "why": "地方层面以“AI工厂”形式推动产业落地，可能形成可复制的智能制造模式。",
+      "implication": "相关企业或获政策与资源倾斜，带动长三角AI工业应用投资。",
+      "next": "核实评定标准、入选企业名单及配套支持政策。",
+      "sources": [
+        {
+          "title": "杭州评定首批53家AI工厂 - 新浪网",
+          "source": "谷歌新闻·AI",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5PZDZFU19YRWhLOU9QdTFmRUg4RzMxYU12UXhEUHkwOUJxX3d2Nk5MUEpHdTYzWVhQUFh5aUxVSGhUbHJGdms0UTJjdnk3Y25yQVNSN1hEMUkyMVFXSUV2TmpPX05CQXBubVN2Y1pidDJHUQ?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "杭州",
+        "AI工厂",
+        "智能制造"
+      ]
+    },
+    {
+      "topic": "Claude Code创始人尝试用AI维护祖传代码遇挫",
+      "category": "科技/AI",
+      "overview": "InfoQ报道称Claude Code创始人想用AI解决祖传代码维护难题，但现实效果不理想。另有报道称Claude被曝暗藏185种“木马”并扫描隐私，以及Claude封号波及马斯克、Grok被指蒸馏Claude等争议。",
+      "why": "AI编程工具在遗留系统维护中的局限性暴露，同时Claude相关隐私与封号争议影响企业信任。",
+      "implication": "企业需审慎评估AI代码工具在关键系统中的适用性，并关注数据合规风险。",
+      "next": "核实Claude Code案例细节与Claude隐私指控的技术证据。",
+      "sources": [
+        {
+          "title": "Claude Code 创始人想用 AI 解决祖传代码维护难题，但现实给了一记重锤",
+          "source": "InfoQ 中文",
+          "url": "https://www.infoq.cn/article/1CCtH8w6FjaAp2PvQeQH?utm_source=rss&utm_medium=article"
+        },
+        {
+          "title": "Claude被曝暗藏185种「木马」，暗藏两套「间谍软件」狂扫78项隐私",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4135325302023938"
+        },
+        {
+          "title": "Claude 封号封到了马斯克头上，Grok 秘密蒸馏被抓包？本人紧急回应：我先停的",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4135426735236611"
+        },
+        {
+          "title": "传 Grok「蒸馏」Claude，马斯克炮轰媒体；MiniMax 披露内部 AI 攻防实践，推网络安全解决方案；《变形金刚 8》2027 年开拍",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/376183"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "Claude Code",
+        "遗留系统",
+        "AI编程"
+      ]
+    },
+    {
+      "topic": "深圳公积金大调整",
+      "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "湖南发布2027汽车以旧换新政策，最高补贴2万元。 刚刚，省商务厅发布湖南2027年汽车以旧换新有关事项公告，明确购买新能源乘用车、新能源皮卡车新车，按新车销售价格（含税）的12%给予补贴，单辆补贴最高2万元。2027年汽车以旧换新政策自2",
+          "title": "深圳公积金大调整",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E6%B7%B1%E5%9C%B3%E5%85%AC%E7%A7%AF%E9%87%91%E5%A4%A7%E8%B0%83%E6%95%B4&sa=fyb_news"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "宁夏固原市原州区发生4.1级地震，震源深度8千米。",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "宁夏固原市原州区发生4.1级地震，震源深度8千米。 中国地震台网正式测定：01月01日03时21分在宁夏固原市原州区（北纬35.98度，东经106.08度）发生4.1级地震，震源深度8千米。",
           "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309317.html"
+          "url": "https://www.huxiu.com/moment/1309382.html"
         }
       ],
       "insufficient": true,
@@ -273,13 +321,13 @@
     "version": 1,
     "review": "rules",
     "flags": 0,
-    "links": 511,
-    "groups": 506,
-    "duplicates": 8
+    "links": 509,
+    "groups": 502,
+    "duplicates": 10
   },
   "method": "remote",
-  "date": "2026-12-31",
-  "updatedAt": "2026-12-31T12:40:06.016Z",
-  "fingerprint": "e9090164f17dc1d1",
+  "date": "2027-01-01",
+  "updatedAt": "2026-12-31T21:33:42.640Z",
+  "fingerprint": "fb850ed7d3aa088e",
   "stale": false
 }
