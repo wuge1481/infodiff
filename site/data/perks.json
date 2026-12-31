@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T03:52:30.677Z",
+  "updatedAt": "2026-12-31T12:40:13.711Z",
   "domestic": [
     {
       "id": "cn-02",
@@ -727,7 +727,8 @@
       "detail": "Free with NVIDIA Developer Program membership. 100+ models. Rate-limited per model.",
       "models": [
         "nvidia/nemotron-3-ultra-550b-a55b",
-        "+ 92 more models"
+        "moonshotai/kimi-k3.1-pro",
+        "+ 31 more models"
       ],
       "country": "US",
       "flag": "🇺🇸",
@@ -737,7 +738,7 @@
         "freellm",
         "mnfst"
       ],
-      "directoryUrl": "https://build.nvidia.com/explore/discover"
+      "directoryUrl": "https://build.nvidia.com/models"
     },
     {
       "id": "gl-04",
@@ -746,8 +747,8 @@
       "statusRaw": "Degraded",
       "freeModels": 25,
       "probe": {
-        "ok": 17,
-        "failing": 7,
+        "ok": 18,
+        "failing": 6,
         "untested": 1
       },
       "maxContext": 1048576,
@@ -778,8 +779,8 @@
       "statusRaw": "Degraded",
       "freeModels": 15,
       "probe": {
-        "ok": 13,
-        "failing": 2,
+        "ok": 14,
+        "failing": 1,
         "untested": 0
       },
       "maxContext": 1048576,
@@ -926,7 +927,6 @@
       "sum": "Coding-optimized API gateway — routes to the best coding model.",
       "detail": "Free models with no credit card and no API key required. kilo-auto/free auto-router dynamically routes to models in the free pool.",
       "models": [
-        "nvidia/nemotron-3-ultra-550b-a55b:free",
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
         "openrouter/free",
         "nvidia/nemotron-3.5-lightning:free",
@@ -1246,6 +1246,31 @@
     },
     {
       "id": "gl-22",
+      "name": "InferDex",
+      "status": "unverified",
+      "statusRaw": "",
+      "freeModels": null,
+      "probe": {
+        "ok": null,
+        "failing": null,
+        "untested": null
+      },
+      "maxContext": null,
+      "sum": "Permanent free models with no credit card required (email verification only). 100M tokens/day and 1 concurrent request on free models (3 concurrent after $5 deposit). OpenAI, Anthropic, and Gemini compatible API.",
+      "detail": "Permanent free models with no credit card required (email verification only). 100M tokens/day and 1 concurrent request on free models (3 concurrent after $5 deposit). OpenAI, Anthropic, and Gemini compatible API.",
+      "models": [
+        "inferdex/muse-ember-1.1:free"
+      ],
+      "country": "US",
+      "flag": "🇺🇸",
+      "url": "https://inferdex.dev/signup",
+      "baseUrl": "https://inferdex.dev/v1",
+      "sources": [
+        "mnfst"
+      ]
+    },
+    {
+      "id": "gl-23",
       "name": "Inpherio",
       "status": "unverified",
       "statusRaw": "",
@@ -1273,7 +1298,7 @@
       ]
     },
     {
-      "id": "gl-23",
+      "id": "gl-24",
       "name": "Runcrate",
       "status": "unverified",
       "statusRaw": "",
@@ -1302,7 +1327,7 @@
       ]
     },
     {
-      "id": "gl-24",
+      "id": "gl-25",
       "name": "Vaaya",
       "status": "unverified",
       "statusRaw": "",
@@ -1331,7 +1356,7 @@
       ]
     },
     {
-      "id": "gl-25",
+      "id": "gl-26",
       "name": "ModelScope",
       "status": "down",
       "statusRaw": "Degraded",
@@ -1360,7 +1385,7 @@
       "directoryUrl": "https://modelscope.cn/my/myaccesstoken"
     },
     {
-      "id": "gl-26",
+      "id": "gl-27",
       "name": "Mistral AI",
       "status": "down",
       "statusRaw": "Degraded",
@@ -1383,15 +1408,15 @@
       ]
     },
     {
-      "id": "gl-27",
+      "id": "gl-28",
       "name": "OpenCode Zen",
       "status": "down",
       "statusRaw": "Degraded",
-      "freeModels": 9,
+      "freeModels": 10,
       "probe": {
         "ok": 0,
         "failing": 2,
-        "untested": 7
+        "untested": 8
       },
       "maxContext": 1048576,
       "sum": "OpenCode Zen provides no-card API access to coding and reasoning models for terminal-first AI workflows.",
@@ -1406,7 +1431,7 @@
       ]
     },
     {
-      "id": "gl-28",
+      "id": "gl-29",
       "name": "Z AI (Zhipu AI)",
       "status": "down",
       "statusRaw": "Degraded",
@@ -1449,16 +1474,16 @@
       "home": "https://github.com/open-free-llm-api/awesome-freellm-apis",
       "count": 20,
       "status": "ok",
-      "updatedAt": "2026-12-30",
+      "updatedAt": "2026-12-31",
       "dashboard": "https://freellm.net/free-llm-api-status"
     },
     {
       "id": "mnfst",
       "name": "awesome-free-llm-apis",
       "home": "https://github.com/mnfst/awesome-free-llm-apis",
-      "count": 22,
+      "count": 23,
       "status": "ok",
-      "updatedAt": "2026-11-15"
+      "updatedAt": "2026-12-31"
     }
   ],
   "note": "活动、额度与探测结果会随时变化；本页为社区资料索引，参与前请打开官方页面核对条款。"
