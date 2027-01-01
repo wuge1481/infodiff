@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T03:58:57.294Z",
+  "updatedAt": "2027-01-01T13:08:45.375Z",
   "domestic": [
     {
       "id": "cn-03",
@@ -718,8 +718,8 @@
       "statusRaw": "Degraded",
       "freeModels": 39,
       "probe": {
-        "ok": 16,
-        "failing": 23,
+        "ok": 17,
+        "failing": 22,
         "untested": 0
       },
       "maxContext": 1048576,
@@ -747,8 +747,8 @@
       "statusRaw": "Degraded",
       "freeModels": 25,
       "probe": {
-        "ok": 18,
-        "failing": 6,
+        "ok": 20,
+        "failing": 4,
         "untested": 1
       },
       "maxContext": 1048576,
@@ -844,9 +844,9 @@
       "name": "Agnes AI",
       "status": "partial",
       "statusRaw": "Degraded",
-      "freeModels": 6,
+      "freeModels": 7,
       "probe": {
-        "ok": 2,
+        "ok": 3,
         "failing": 4,
         "untested": 0
       },
@@ -1474,7 +1474,7 @@
       "home": "https://github.com/open-free-llm-api/awesome-freellm-apis",
       "count": 20,
       "status": "ok",
-      "updatedAt": "2026-12-31",
+      "updatedAt": "2027-01-01",
       "dashboard": "https://freellm.net/free-llm-api-status"
     },
     {

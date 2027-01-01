@@ -1,384 +1,193 @@
 {
-  "summary": "本月信息主线集中在三方面：一是中央经济工作会议及政治局会议定调2027年经济政策，随后财政、货币、楼市、民企、消费税等政策密集落地；二是中美关系出现阶段性缓和信号，习近平赴美出席G20并与特朗普会晤，芯片出口管制与经贸磋商同步博弈；三是AI领域竞争与安全议题集中爆发，GPT-6.3 Astra、DeepSeek新模型密集发布，同时出现加密算法缺陷声明、AI攻击银企直联等安全事件。此外，甘肃会宁5.8级地震、沈海高速隧道火灾、浏阳烟花厂事故等重大公共安全事件，以及南京大屠杀死难者国家公祭日等构成社会面重要议题。",
+  "summary": "本月材料仅覆盖2027年1月1日单日总榜，共6条线索，涉及中美网联汽车安全立法、AI生成内容进入主流晚会、大模型测试与发布、深圳公积金民生新规及欧盟对俄液化天然气禁令生效。多数条目仅有热榜或讨论线索、缺少可核验的新闻原文，事件规模与后续影响需进一步核验。",
   "items": [
     {
-      "topic": "甘肃白银会宁5.8级地震致62人遇难",
-      "importance": 95,
-      "category": "社会/民生",
-      "overview": "甘肃白银市会宁县发生5.8级地震，已造成62人遇难，中国地震局启动四级应急响应，多方救援力量驰援震中，震区全面恢复供电并部署安置点监测；习近平对地震作出重要指示，中共中央政治局常务委员会召开会议研究部署抗震救灾工作。",
-      "why": "这是本月伤亡最严重的自然灾害，直接触发最高层级的应急与政治响应。",
-      "implication": "反映西部地震高风险区防灾减灾与应急体系承压，后续将牵动灾后重建、保险赔付与抗震设防标准讨论。",
-      "next": "关注伤亡与失联人数更新、灾后重建资金安排及抗震设防标准是否调整。",
+      "topic": "美《2026年网联汽车安全法案》成法，中国机电商会表示严重关切",
+      "importance": 82,
+      "category": "国际/时政",
+      "overview": "美国《2026年网联汽车安全法案》正式成为法律，中国机电商会对此表示严重关切并坚决反对。",
+      "why": "该法案直接涉及中国网联汽车及零部件进入美国市场，可能改变中美汽车产业链的准入与合规环境。",
+      "implication": "中国相关出口企业可能面临新增的合规审查或市场准入限制，行业组织已公开表态，后续可能引发双边经贸交涉。",
+      "next": "关注法案具体条款、实施细则及中方是否采取进一步应对措施。",
       "sources": [
         {
-          "title": "习近平对甘肃会宁地震作出重要指示",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%AF%B9%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%81%E5%9C%B0%E9%9C%87%E4%BD%9C%E5%87%BA%E9%87%8D%E8%A6%81%E6%8C%87%E7%A4%BA&sa=fyb_news"
-        },
-        {
-          "title": "三方面原因加重甘肃地震人员伤亡",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%89%E6%96%B9%E9%9D%A2%E5%8E%9F%E5%9B%A0%E5%8A%A0%E9%87%8D%E7%94%98%E8%82%83%E5%9C%B0%E9%9C%87%E4%BA%BA%E5%91%98%E4%BC%A4%E4%BA%A1&sa=fyb_news"
-        },
-        {
-          "title": "中共中央政治局常务委员会召开会议",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%85%B1%E4%B8%AD%E5%A4%AE%E6%94%BF%E6%B2%BB%E5%B1%80%E5%B8%B8%E5%8A%A1%E5%A7%94%E5%91%98%E4%BC%9A%E5%8F%AC%E5%BC%80%E4%BC%9A%E8%AE%AE&sa=fyb_news"
-        },
-        {
-          "title": "中共中央政治局常务委员会召开会议 研究部署甘肃会宁抗震救灾工作 中共中央总书记习近平主持会议",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261222A09OFE00"
+          "title": "美《2026年网联汽车安全法案》成法 中国机电商会：严重关切、坚决反对",
+          "source": "中新网财经",
+          "url": "https://www.chinanews.com.cn/cj/2027/01-01/10758732.shtml"
         }
       ],
       "insufficient": false,
       "tags": [
-        "地震",
-        "应急响应",
-        "甘肃"
+        "中美经贸",
+        "网联汽车",
+        "立法"
       ],
       "rank": 1,
       "tier": "S"
     },
     {
-      "topic": "中美元首G20迈阿密会晤达成重要共识",
-      "importance": 95,
-      "category": "国际/时政",
-      "overview": "习近平赴美出席二十国集团领导人第二十一次峰会，期间同美国总统特朗普在海湖庄园会晤，为2026年第四次面对面会晤，双方达成重要共识；特朗普表示美国愿向中国出口更多芯片，并称不支持台湾地区领导人的想法举动。",
-      "why": "元首会晤为中美关系阶段性定调，直接关联芯片出口、贸易休战与台湾议题。",
-      "implication": "若共识落地，可能缓和芯片管制与经贸摩擦，但具体执行仍受美国国会立法与国内政治制约。",
-      "next": "关注共识的具体文本、芯片出口政策是否松动及贸易休战延期安排。",
+      "topic": "安徽卫视跨年晚会全员AI生成引发热议",
+      "importance": 78,
+      "category": "文娱/体育",
+      "overview": "安徽卫视跨年晚会的主持人、演员、观众均为AI生成，部分画面出现撞脸，引发广泛讨论。",
+      "why": "这是AI生成内容首次大规模进入主流卫视晚会，触及内容真实性、版权与观众接受度等公共议题。",
+      "implication": "可能推动广电行业对AI生成内容的标注、审核与伦理规范讨论，也加剧公众对AI替代真人表演的争议。",
+      "next": "关注监管层是否出台AI生成内容的标识与播出规范，以及晚会收视与口碑反馈。",
       "sources": [
         {
-          "title": "中美元首达成重要共识",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E7%BE%8E%E5%85%83%E9%A6%96%E8%BE%BE%E6%88%90%E9%87%8D%E8%A6%81%E5%85%B1%E8%AF%86"
+          "title": "“安徽卫视跨年晚会主持人、演员、观众都是AI”，引发热议 - 新浪财经",
+          "source": "谷歌新闻·AI",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTmVoWGM4RTVreVlXMW1pNEZ4UWE4VGxNeEsyd0dta2ZXNU5qaTRsQ1Znd1BDY2ttLV9Fa051T2E0dHIwREdmeUZMRlduYXNBX255YU92c3Frb19pN1h5NHNmZG9aM1g3OF9QZUtiUlJYbDI4V0F1XzBwUW9RUFF2STFiWTBIcVI0SHZxVGtJWUtVRnJpaDZ0Vw?oc=5"
         },
         {
-          "title": "习近平继续出席G20峰会",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E7%BB%A7%E7%BB%AD%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A&sa=fyb_news"
+          "title": "主持人、演员、观众都是AI！安徽卫视跨年晚会冲上热搜第一，部分画面还出现撞脸",
+          "source": "经济观察网",
+          "url": "http://www.eeo.com.cn/2027/0101/1149435.shtml"
         },
         {
-          "title": "中美元首达成重要共识",
+          "title": "安徽卫视跨年主持人演员观众都是AI",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E7%BE%8E%E5%85%83%E9%A6%96%E8%BE%BE%E6%88%90%E9%87%8D%E8%A6%81%E5%85%B1%E8%AF%86&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E5%AE%89%E5%BE%BD%E5%8D%AB%E8%A7%86%E8%B7%A8%E5%B9%B4%E4%B8%BB%E6%8C%81%E4%BA%BA%E6%BC%94%E5%91%98%E8%A7%82%E4%BC%97%E9%83%BD%E6%98%AFAI&sa=fyb_news"
         },
         {
-          "title": "习近平会见英国首相伯纳姆",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E4%BC%9A%E8%A7%81%E8%8B%B1%E5%9B%BD%E9%A6%96%E7%9B%B8%E4%BC%AF%E7%BA%B3%E5%A7%86&sa=fyb_news"
+          "title": "安徽卫视跨年晚会全员AI？平台制作，主持人演员观众均为AI生成",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34833005"
         }
       ],
       "insufficient": false,
       "tags": [
-        "中美关系",
-        "G20",
-        "元首外交"
+        "AI生成内容",
+        "文娱",
+        "伦理"
       ],
       "rank": 2,
       "tier": "S"
     },
     {
-      "topic": "沈海高速宁德福鼎隧道火灾致26人死亡",
-      "importance": 94,
-      "category": "社会/民生",
-      "overview": "沈海高速宁德福鼎段吉坑隧道内发生交通事故并起火，货车车轮起火引燃车载编织袋产生大量浓烟，事故造成26人死亡，货车司机已被控制，现场监控画面曝光，亲历大巴司机发声。",
-      "why": "隧道火灾属高危场景，26人死亡使其成为本月最严重交通事故之一。",
-      "implication": "将推动对隧道消防、危化与货运装载管理、事故逃生机制的审查，并引发对司机责任认定的讨论。",
-      "next": "关注事故调查结论、责任认定及隧道安全设施整改措施。",
-      "sources": [
-        {
-          "title": "宁德福鼎隧道事故致26死",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%AE%81%E5%BE%B7%E7%A6%8F%E9%BC%8E%E9%9A%A7%E9%81%93%E4%BA%8B%E6%95%85%E8%87%B426%E6%AD%BB"
-        },
-        {
-          "title": "沈海高速起火货车司机已被控制",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%B2%88%E6%B5%B7%E9%AB%98%E9%80%9F%E8%B5%B7%E7%81%AB%E8%B4%A7%E8%BD%A6%E5%8F%B8%E6%9C%BA%E5%B7%B2%E8%A2%AB%E6%8E%A7%E5%88%B6&sa=fyb_news"
-        },
-        {
-          "title": "沈海高速吉坑隧道车祸，货车车轮起火引燃车载编织袋，造成大量浓烟，轮胎起火可能原因是啥？暴露出哪些问题？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2112573170251329924"
-        },
-        {
-          "title": "沈海高速火灾事故致26人身亡 亲历大巴司机发声",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LDGAD7D00534P59R.html"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "交通事故",
-        "隧道火灾",
-        "公共安全"
-      ],
-      "rank": 3,
-      "tier": "S"
-    },
-    {
-      "topic": "中央经济工作会议与2027年经济政策定调",
-      "importance": 93,
-      "category": "财经/市场",
-      "overview": "中央政治局会议与中央经济工作会议先后定调2027年经济工作，强调扩大内需战略和就业优先战略，释放稳房稳股信号；随后国常会部署落实，财政部表示实施更加积极有效的财政政策，明年适当提高养老金并向待遇较低群体倾斜。",
-      "why": "这是明年宏观政策的总纲，决定财政、货币、楼市与消费政策的走向。",
-      "implication": "政策重心转向扩内需、惠民生与稳预期，养老金、楼市与消费组合拳将逐步落地。",
-      "next": "关注具体财政赤字与专项债规模、货币政策操作及楼市基础制度落地节奏。",
-      "sources": [
-        {
-          "title": "习近平主持党外人士座谈会",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B9%A0%E8%BF%91%E5%B9%B3%E4%B8%BB%E6%8C%81%E5%85%9A%E5%A4%96%E4%BA%BA%E5%A3%AB%E5%BA%A7%E8%B0%88%E4%BC%9A&sa=fyb_news"
-        },
-        {
-          "title": "政治局会议定调2027楼市",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%94%BF%E6%B2%BB%E5%B1%80%E4%BC%9A%E8%AE%AE%E5%AE%9A%E8%B0%832027%E6%A5%BC%E5%B8%82&sa=fyb_news"
-        },
-        {
-          "title": "李强主持召开国务院常务会议\n　　对贯彻落实中央经济工作会议决策部署作出安排\n　　听取要素市场化配置综合改革试点进展情况汇报\n　　审议通过《国务院关于修改和废止部分行政法规的决定（草案）》",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20261211A0EO3W00"
-        },
-        {
-          "title": "26万亿资金流向“六张网”",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=26%E4%B8%87%E4%BA%BF%E8%B5%84%E9%87%91%E6%B5%81%E5%90%91%E2%80%9C%E5%85%AD%E5%BC%A0%E7%BD%91%E2%80%9D&sa=fyb_news"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "中央经济工作会议",
-        "宏观政策",
-        "财政"
-      ],
-      "rank": 4,
-      "tier": "A"
-    },
-    {
-      "topic": "南京大屠杀死难者国家公祭日举行",
-      "importance": 92,
-      "category": "社会/民生",
-      "overview": "12月13日南京举行南京大屠杀死难者国家公祭仪式，纪念馆下半旗，南京为30余万遇难同胞致哀，防空警报响彻全城；报道称幸存者仅剩19人，中日韩民间人士共同发声。",
-      "why": "国家公祭日是年度最高规格历史纪念活动，与当前中日关系紧张形成呼应。",
-      "implication": "幸存者数量逼近归零，历史记忆传承与对日舆论博弈将持续升温。",
-      "next": "关注幸存者口述史抢救、中日民间交流及官方对日表态。",
-      "sources": [
-        {
-          "title": "国家公祭日",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%9B%BD%E5%AE%B6%E5%85%AC%E7%A5%AD%E6%97%A5"
-        },
-        {
-          "title": "南京大屠杀",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%8D%97%E4%BA%AC%E5%A4%A7%E5%B1%A0%E6%9D%80"
-        },
-        {
-          "title": "南京！南京！南京！",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%8D%97%E4%BA%AC%EF%BC%81%E5%8D%97%E4%BA%AC%EF%BC%81%E5%8D%97%E4%BA%AC%EF%BC%81&sa=fyb_news"
-        },
-        {
-          "title": "南京大屠杀惨案 89 周年，12 月 13 日是国家公祭日，我们该如何铭记这段历史？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2115360759978972207"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "国家公祭日",
-        "历史记忆",
-        "中日关系"
-      ],
-      "rank": 5,
-      "tier": "A"
-    },
-    {
-      "topic": "湖南浏阳烟花厂特别重大爆炸事故调查报告公布",
-      "importance": 90,
-      "category": "社会/民生",
-      "overview": "浏阳市华盛烟花制造燃放有限公司“5·4”特别重大爆炸事故调查报告公布，事故致38人死亡，公安机关对37名涉案人员立案侦查，纪检监察机关问责73名公职人员，其中3名为中管干部。",
-      "why": "38人死亡且问责层级高，是本月安全生产领域最重磅的追责事件。",
-      "implication": "显示对重大安全事故追责向中管干部延伸，烟花等传统高危行业监管将趋严。",
-      "next": "关注涉案人员司法进展及烟花行业专项整治措施。",
-      "sources": [
-        {
-          "title": "湖南烟花厂38死爆炸事故调查报告",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E6%B9%96%E5%8D%97%E7%83%9F%E8%8A%B1%E5%8E%8238%E6%AD%BB%E7%88%86%E7%82%B8%E4%BA%8B%E6%95%85%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A&sa=fyb_news"
-        },
-        {
-          "title": "浏阳烟花厂爆炸 73名公职人员被问责",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7722064289913114122/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722064289913114122%22%2C%22hot_board_impr_id%22%3A%2220261222195638B00F6882636B95A8A0EF%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8+73%E5%90%8D%E5%85%AC%E8%81%8C%E4%BA%BA%E5%91%98%E8%A2%AB%E9%97%AE%E8%B4%A3%22%7D&rank=&style_id=40132&topic_id=7722064289913114122"
-        },
-        {
-          "title": "3名中管干部因浏阳烟花厂爆炸被问责",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7722055134393696275/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722055134393696275%22%2C%22hot_board_impr_id%22%3A%2220261222195638B00F6882636B95A8A0EF%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%223%E5%90%8D%E4%B8%AD%E7%AE%A1%E5%B9%B2%E9%83%A8%E5%9B%A0%E6%B5%8F%E9%98%B3%E7%83%9F%E8%8A%B1%E5%8E%82%E7%88%86%E7%82%B8%E8%A2%AB%E9%97%AE%E8%B4%A3%22%7D&rank=&style_id=40132&topic_id=7722055134393696275"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "安全生产",
-        "事故调查",
-        "问责"
-      ],
-      "rank": 6,
-      "tier": "B"
-    },
-    {
-      "topic": "AI模型密集发布与安全争议",
-      "importance": 88,
+      "topic": "Grok 5 开启测试",
+      "importance": 76,
       "category": "科技/AI",
-      "overview": "OpenAI发布GPT-6.3 Astra，主打原生音视频打通、持续思考与成本下降；DeepSeek发布V4.1-Flash-1214并开源权重，华为昇腾参与训练；同期OpenAI与Anthropic联合声明称新模型发现互联网加密算法底层数学弱点，并支持加快转向后量子密码学，谷歌宣布淘汰P-256 CA证书。",
-      "why": "模型能力与成本同步跃升，同时加密安全议题被推至前台，影响面覆盖全行业。",
-      "implication": "AI竞争进入成本与Agent能力比拼阶段，后量子密码迁移与开源安全管控将成为新焦点。",
-      "next": "关注加密算法缺陷声明的独立验证、后量子密码迁移时间表及国产模型追赶进度。",
+      "overview": "Grok 5 开启测试的消息在多个技术社区与热榜出现，但仅有讨论线索，尚无对应新闻标题。",
+      "why": "头部大模型的新一代版本测试通常预示能力与竞争格局变化，但现有材料不足，需核验原文。",
+      "implication": "若测试属实，可能影响大模型竞争节奏与开发者生态选择；现有材料不足，需核验原文。",
+      "next": "关注官方发布、测试范围与基准评测结果。",
       "sources": [
         {
-          "title": "GPT-6.3 Astra 发布，全面升级",
+          "title": "Grok 5 开启测试",
           "source": "V2EX 热榜",
-          "url": "https://www.v2ex.com/t/1264041"
+          "url": "https://www.v2ex.com/t/1269213"
         },
         {
-          "title": "“DeepSeek想要变成人了”",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E2%80%9CDeepSeek%E6%83%B3%E8%A6%81%E5%8F%98%E6%88%90%E4%BA%BA%E4%BA%86%E2%80%9D&sa=fyb_news"
+          "title": "Grok 5 Benchmarks",
+          "source": "Reddit 热帖",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBNS25qdVNHR3NQb0M0MVdTRzNOMUdjS2NuMDJFSzZhODVUQjRWUmdVNmxVdVZ4My1CXzJabnRvUWZHVFBFLXU1aHQtejJ6Q21fSFl3NzRZSmFWcjRWaFBQX2VGbzYwV1p4blhvR0IyaFUzUVF3Qjh1RGF4ZzM?oc=5"
         },
         {
-          "title": "OpenAI、Anthropic再联发声明：新模型发现重大密码学缺陷",
+          "title": "Grok 5",
+          "source": "Hacker News",
+          "url": "https://spacexsi.com/news/grok-5"
+        },
+        {
+          "title": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
           "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4100074339714049"
-        },
-        {
-          "title": "谷歌突然宣布淘汰 P-256 CA 证书，只留下三个多月的迁移时间，为什么会这样？AI 到底发现了什么？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2112199119024427845"
+          "url": "https://www.36kr.com/p/4136868679673609"
         }
       ],
       "insufficient": false,
       "tags": [
         "大模型",
-        "开源",
-        "密码安全"
+        "Grok",
+        "测试"
       ],
-      "rank": 7,
-      "tier": "B"
+      "rank": 3,
+      "tier": "S"
     },
     {
-      "topic": "美国芯片出口管制立法化与中方回应",
-      "importance": 87,
-      "category": "国际/时政",
-      "overview": "美国国会通过《2026年出口管制现代化法案》，特朗普称将签署，后又表示不会签署因其严重损害中美关系；英伟达暂停对华出货L20等四款合规芯片，贝森特称未来更先进芯片或卖给中国；中方外交部回应并强调自主突破，中国半导体行业协会呼吁业界放弃幻想、团结协同。",
-      "why": "芯片管制在立法与行政层面反复，直接决定中美科技博弈的边界。",
-      "implication": "管制立法化与政策松动预期并存，中国半导体自主化与供应链替代压力持续加大。",
-      "next": "",
-      "sources": [
-        {
-          "title": "特朗普称他将签署美芯片出口管制法案 外交部回应",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LF19PC9P00019B3E.html"
-        },
-        {
-          "title": "英伟达暂停对华出货 L20 、 RTX Pro 5000 等四款合规芯片，合规型号为什么也要停？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2116175132351910211"
-        },
-        {
-          "title": "特朗普：我不会签署《出口管制现代化法案》，因为它严重损害中美关系",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1048283.htm"
-        },
-        {
-          "title": "中国半导体行业协会：不要再抱幻想",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E5%9B%BD%E5%8D%8A%E5%AF%BC%E4%BD%93%E8%A1%8C%E4%B8%9A%E5%8D%8F%E4%BC%9A%EF%BC%9A%E4%B8%8D%E8%A6%81%E5%86%8D%E6%8A%B1%E5%B9%BB%E6%83%B3&sa=fyb_news"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "芯片管制",
-        "半导体",
-        "中美博弈"
-      ],
-      "rank": 8,
-      "tier": "B"
-    },
-    {
-      "topic": "美联储三个月内第二次加息25个基点",
-      "importance": 85,
-      "category": "财经/市场",
-      "overview": "美联储宣布加息25个基点，为三个月内第二次加息，主席称美国经济正强劲扩张；现货黄金跌破3800美元/盎司，日内跌1.2%，白银跌破46美元。",
-      "why": "连续加息改变全球流动性预期，直接冲击贵金属与风险资产定价。",
-      "implication": "美元走强与利率上行将影响新兴市场资本流动及国内货币政策空间。",
-      "next": "关注后续加息路径、通胀数据及人民币汇率与资本流动变化。",
-      "sources": [
-        {
-          "title": "美联储加息落地金价跳水",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E8%90%BD%E5%9C%B0%E9%87%91%E4%BB%B7%E8%B7%B3%E6%B0%B4"
-        },
-        {
-          "title": "美联储宣布加息 25 个基点，三月内迎来第二次加息，将会对市场带来哪些影响？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2114253866179093914"
-        },
-        {
-          "title": "美联储再次加息25个基点",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7717437187444182591/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717437187444182591%22%2C%22hot_board_impr_id%22%3A%2220261210094003CF61CEAA83D82FF5D32B%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BE%8E%E8%81%94%E5%82%A8%E5%86%8D%E6%AC%A1%E5%8A%A0%E6%81%AF25%E4%B8%AA%E5%9F%BA%E7%82%B9%22%7D&rank=&style_id=40132&topic_id=7717437187444182591"
-        }
-      ],
-      "insufficient": false,
-      "tags": [
-        "美联储",
-        "加息",
-        "黄金"
-      ],
-      "rank": 9,
-      "tier": "B"
-    },
-    {
-      "topic": "黑龙江濒死病猪事件与食品安全追责",
-      "importance": 84,
+      "topic": "深圳公积金新规：装修与物业费可提取",
+      "importance": 75,
       "category": "社会/民生",
-      "overview": "黑龙江哈尔滨等地曝出濒死病猪被宰杀、销售事件，60人被采取刑事强制措施；哈尔滨市政府被约谈后，黑龙江省召开会议要求严惩违法犯罪并提级调查。",
-      "why": "病死畜禽流入市场直接威胁食品安全，且涉及地方监管失职。",
-      "implication": "将推动畜禽屠宰与流通环节监管收紧，地方问责与行业整顿同步展开。",
-      "next": "关注提级调查结论、涉案链条追查及全国性专项整治是否跟进。",
+      "overview": "深圳公积金新规明确装修最高可提取25万元，交物业费每月最高可提取550元。",
+      "why": "公积金用途从购房向居住消费延伸，直接关系深圳缴存职工的住房支出负担。",
+      "implication": "可能提升公积金资金使用效率，缓解居民装修与物业费支出压力，也可能对其他城市公积金政策形成参考。",
+      "next": "关注新规实施细则、申请条件与资金池可持续性。",
       "sources": [
         {
-          "title": "病猪事件60人被采取刑事强制措施",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E7%97%85%E7%8C%AA%E4%BA%8B%E4%BB%B660%E4%BA%BA%E8%A2%AB%E9%87%87%E5%8F%96%E5%88%91%E4%BA%8B%E5%BC%BA%E5%88%B6%E6%8E%AA%E6%96%BD"
+          "title": "深圳大消息！公积金政策再上新 - 新浪财经",
+          "source": "谷歌新闻·社保就业",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQX1g3cS1rWGhzZFdQT19DWVNBRF9mV1VPcGdoTng4eURvMXJ3ZmYwektZUGFKQ1NCaW9UZ3lrVTRPY1NaSlJjNjJ2YTNVVkdJSnZ2R3pfVHdEelRPalVpNE5fSGMzSmtIaEJKS0cycG5iZW82dkdlY1k5Ry1aTjE4bXVaSFNkTnR2XzVwM0x5TUYxNnFJdjI0bXZuLTVJZi04czc3MmFBb3FiYkNOQzRXLVRlNVJuU2ttdVpneWtVc28tc1F2NVZXVF8wa3RVYTRHSDBEV0lTVmI?oc=5"
         },
         {
-          "title": "哈尔滨病猪事件 60 人被采取刑事强制措施，后续将如何调查？涉事者面临哪些责任？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2118024555562399668"
-        },
-        {
-          "title": "60人涉宰销病猪被采取强制措施",
-          "source": "今日头条",
-          "url": "https://www.toutiao.com/trending/7721304624396766730/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721304624396766730%22%2C%22hot_board_impr_id%22%3A%222026122018180844B18CC63317A7E4D29A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%2260%E4%BA%BA%E6%B6%89%E5%AE%B0%E9%94%80%E7%97%85%E7%8C%AA%E8%A2%AB%E9%87%87%E5%8F%96%E5%BC%BA%E5%88%B6%E6%8E%AA%E6%96%BD%22%7D&rank=&style_id=40132&topic_id=7721304624396766730"
+          "title": "深圳公积金新规：装修最高提取25万元，交物业费每月最高提取550元",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34827672"
         }
       ],
       "insufficient": false,
       "tags": [
-        "食品安全",
-        "病死猪",
-        "追责"
+        "公积金",
+        "深圳",
+        "民生"
       ],
-      "rank": 10,
+      "rank": 4,
+      "tier": "A"
+    },
+    {
+      "topic": "River AI 发布 2.66T 开放式权重基础模型",
+      "importance": 74,
+      "category": "科技/AI",
+      "overview": "River AI 发布 2.66T 开放式权重基础模型，目前仅有社区讨论线索，尚无对应新闻标题。",
+      "why": "超大参数开放式权重模型若属实，将影响开源与闭源模型的能力对比及部署门槛。",
+      "implication": "可能推动开源模型竞争与算力、推理成本讨论；现有材料不足，需核验原文。",
+      "next": "关注模型卡、许可证条款与第三方评测结果。",
+      "sources": [
+        {
+          "title": "River AI released a 2.66T open-weight foundation model",
+          "source": "Reddit 热帖",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUjlzbDN5czlhdGotOC10em9hMERqUWZJUUxYdWlIYW1sMWVEcVBlTVM1UmN6MGFOWWdnM3BibGx1NTdoVUt2bG5QR2tDSldTRkt2MUo4WV85aVBjVUpid3N1UFN0bkJOM2FSWkNjd0NFcTh4a1F5V2dJLUlfLWhUWlIxV1JLMlR6cGhueFd2WWpfQWtOMnBWUjEycUpGaEcycUE?oc=5"
+        },
+        {
+          "title": "River-1-Base: 2.66T-parameter open-weight model",
+          "source": "Hacker News",
+          "url": "https://river.ai/river-1-base"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "开源模型",
+        "基础模型",
+        "River AI"
+      ],
+      "rank": 5,
+      "tier": "A"
+    },
+    {
+      "topic": "欧盟对俄液化天然气进口禁令生效",
+      "importance": 73,
+      "category": "国际/时政",
+      "overview": "2027年1月1日起欧盟针对进口俄罗斯液化天然气的禁令正式生效，管道天然气禁令将于2027年9月30日生效。",
+      "why": "这是欧盟能源脱俄的关键节点，涉及欧洲能源供应结构与对美等其他来源的依赖转移。",
+      "implication": "欧盟可能进一步转向美国等液化天然气来源，能源成本与地缘依赖格局面临调整；现有材料不足，需核验原文。",
+      "next": "关注欧盟液化天然气进口来源变化、价格走势及9月管道气禁令的落地情况。",
+      "sources": [
+        {
+          "title": "从俄气到美气：欧盟只是换了依赖而非赢得自主。 2027年1月1日起，欧盟针对进口俄罗斯液化天然气的禁令正式生效。管道天然气禁令将于2027年9月30日生效。据欧洲媒体报道，这是“欧盟能源复苏计划”的关键一步，该计划旨在帮助欧洲能源市场摆脱对",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309502.html"
+        }
+      ],
+      "insufficient": false,
+      "tags": [
+        "欧盟",
+        "能源",
+        "俄罗斯"
+      ],
+      "rank": 6,
       "tier": "B"
     }
   ],
-  "month": "2026-12",
-  "updatedDay": "2026-12-29",
-  "updatedAt": "2026-12-29T13:01:39.356Z",
+  "month": "2027-01",
+  "updatedDay": "2027-01-01",
+  "updatedAt": "2027-01-01T13:08:31.305Z",
   "stale": false
 }
