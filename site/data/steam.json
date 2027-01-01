@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2026-12-31T21:34:07.429Z",
+  "updatedAt": "2027-01-01T03:58:53.996Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam多款大作特价",
+        "topic": "Steam 多款大作打折",
         "category": "折扣",
-        "overview": "Steam特价活动中，《双人成行》降价80%现价¥39.6（原价¥198），《Red Dead Redemption 2》降价75%现价¥69.75（原价¥279），《赛博朋克2077》降价70%现价¥89.4（原价¥298）。《博德之门3》与《艾尔登法环》均降价35%，现价分别为¥174.2和¥193.7。",
+        "overview": "Steam 特价信息显示，《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《赛博朋克 2077》降价 70% 现价 ¥89.4（原价 ¥298）。另有《博德之门3》《艾尔登法环》降价 35%，《黑神话：悟空》降价 30%。",
         "sources": [
-          {
-            "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1426210/"
-          },
           {
             "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/1086940/"
+          },
+          {
+            "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1426210/"
           },
           {
             "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
@@ -32,93 +32,98 @@
         ]
       },
       {
-        "topic": "Steam新品折扣",
-        "category": "折扣",
-        "overview": "Steam新品中，《Drone Horizon: Force & Effect》降价40%现价¥20.39（原价¥33.99），《Pluck Off》降价22%现价¥11.7（原价¥15），《HiPet!》与《无限循环》均降价15%。",
-        "sources": [
-          {
-            "title": "Pluck Off 降价 22% 现价 ¥11.7 原价 ¥15",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5819260/"
-          },
-          {
-            "title": "无限循环 降价 15% 现价 ¥17 原价 ¥20",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/4733470/"
-          },
-          {
-            "title": "Drone Horizon: Force & Effect 降价 40% 现价 ¥20.39 原价 ¥33.99",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5139400/"
-          },
-          {
-            "title": "HiPet! 降价 15% 现价 ¥18.7 原价 ¥22",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/4132690/"
-          }
-        ]
-      },
-      {
-        "topic": "《七界梦谭》定档1月8日公测",
+        "topic": "Steam 新品上架",
         "category": "新品",
-        "overview": "东方仙诡MMO《七界梦谭》定档1月8日公测，被称为2027开年首作。",
+        "overview": "Steam 新品包括 First Curse（现价 ¥18）、DeadLoot（现价 ¥31）、Cozy Cat Gomoku，以及打折的语义和弦 Semantichords（降价 20% 现价 ¥12）、EVERYONE CHEATS（降价 10% 现价 ¥8.91）、Rocket（降价 20% 现价 ¥14.4）。",
         "sources": [
           {
-            "title": "2027开年首作！东方仙诡MMO《七界梦谭》定档1月8日公测 - 游研社",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1wMDk5dmZsN0F4QlByOUstZWVLeF9LZ1QyUWZhUUZUV1RLNUF4aG55RlZFblRwTUM2TzQxTWQ4cFdMdw?oc=5"
+            "title": "First Curse 现价 ¥18",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/4897820/"
+          },
+          {
+            "title": "语义和弦 Semantichords 降价 20% 现价 ¥12 原价 ¥15",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/3684560/"
+          },
+          {
+            "title": "EVERYONE CHEATS 降价 10% 现价 ¥8.91 原价 ¥9.9",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5696060/"
+          },
+          {
+            "title": "DeadLoot 现价 ¥31",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5808270/"
           }
         ]
       },
       {
-        "topic": "《Ace Combat 8》坚持系列三大基本概念",
+        "topic": "Steam 即将推出作品",
         "category": "新品",
-        "overview": "《Ace Combat 8: Wings of Theve》的成功部分源于坚持对系列至关重要的“三个基本概念”。",
+        "overview": "Steam 即将推出列表包含 Steel Syndicate、介入、Soldier 44 Soundtrack、Suburbia Demo、Technically Heroes 和 The Psyki Files Demo。",
         "sources": [
           {
-            "title": "Ace Combat 8: Wings of Theve succeeds, in part, because it sticks to \"three basic concepts\" that are \"vital to the series\"",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.gamesradar.com/games/action/ace-combat-8-wings-of-theve-succeeds-in-part-because-it-sticks-to-three-basic-concepts-that-are-vital-to-the-series/"
+            "title": "Steel Syndicate",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5687680/"
+          },
+          {
+            "title": "介入",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/4938590/"
+          },
+          {
+            "title": "Soldier 44 Soundtrack",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5237710/"
+          },
+          {
+            "title": "Suburbia Demo",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/4662490/"
           }
         ]
       },
       {
-        "topic": "《Queen's Domain》团队想做生化危机风格新作",
-        "category": "动态",
-        "overview": "《Queen's Domain》开发者一致同意不做续作，但希望接下来制作一款《生化危机》风格的游戏。",
+        "topic": "PlayStation Portal 被刷入 Android 15 模拟器",
+        "category": "瓜",
+        "overview": "有报道称黑客把 PlayStation Portal 刷成 Android 15 模拟器，用于运行掌机内容。",
         "sources": [
           {
-            "title": "Queen's Domain devs agreed on no sequels, but want to make a Resident Evil-style game next",
+            "title": "黑客把PlayStation Portal刷成Android 15模拟器进掌机 - www.itsdw.cn",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.pcgamer.com/games/rpg/queens-domain-devs-agreed-on-no-sequels-but-want-to-make-a-resident-evil-style-game-next/"
+            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5wQnBEeFROaHpCek5FSmNIYmFsRWxCLVVwMmxYdXJTYktaa00zTy1TbVF2R1ZqMTY3S1RhQkxQWnNfOXBoMm1aYko5ZVY?oc=5"
           }
         ]
       },
       {
-        "topic": "《巫师3》总监谈新RPG",
+        "topic": "Icarus 第 265 周更新",
         "category": "动态",
-        "overview": "《巫师3》总监在杰洛特的世界中度过了14年，其新RPG需要脱离该世界。",
+        "overview": "Icarus 发布 Week 265 更新，主题为 Planetary Backpacks。",
         "sources": [
           {
-            "title": "The Witcher 3 Director Spent 14 years in Geralt's World. His New RPG Needed To Get away from It",
+            "title": "Icarus Week 265 Update | Planetary Backpacks",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://www.polygon.com/blood-dawnwalker-director-witcher-3-geralt-interview/"
+            "url": "https://store.steampowered.com/news/app/1149460/view/689776572217952595"
+          }
+        ]
+      },
+      {
+        "topic": "Fortnite 无限赛季 1 中的魔戒与索伦之眼",
+        "category": "动态",
+        "overview": "Fortnite Infinite Season 1 中出现了 Eye of Sauron 和 The One Ring 的位置信息。",
+        "sources": [
+          {
+            "title": "Eye of Sauron and The One Ring location in Fortnite Infinite Season 1",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://www.polygon.com/fortnite-infinite-eye-sauron-one-ring-location-live-event/"
           }
         ]
       }
     ]
   },
   "specials": [
-    {
-      "name": "双人成行",
-      "appid": 1426210,
-      "url": "https://store.steampowered.com/app/1426210/",
-      "discount": 80,
-      "price": 39.6,
-      "original": 198,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
-    },
     {
       "name": "博德之门3",
       "appid": 1086940,
@@ -128,6 +133,16 @@
       "original": 268,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
+    },
+    {
+      "name": "双人成行",
+      "appid": 1426210,
+      "url": "https://store.steampowered.com/app/1426210/",
+      "discount": 80,
+      "price": 39.6,
+      "original": 198,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
     },
     {
       "name": "Grand Theft Auto V 增强版",
@@ -150,16 +165,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
     },
     {
-      "name": "Sons Of The Forest",
-      "appid": 1326470,
-      "url": "https://store.steampowered.com/app/1326470/",
-      "discount": 73,
-      "price": 29.16,
-      "original": 108,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
-    },
-    {
       "name": "Red Dead Redemption 2",
       "appid": 1174180,
       "url": "https://store.steampowered.com/app/1174180/",
@@ -168,16 +173,6 @@
       "original": 279,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
-    },
-    {
-      "name": "Stardew Valley",
-      "appid": 413150,
-      "url": "https://store.steampowered.com/app/413150/",
-      "discount": 40,
-      "price": 28.8,
-      "original": 48,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
     },
     {
       "name": "赛博朋克 2077",
@@ -190,6 +185,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/35f6cb011ffac4df86e325596f0c2a4294dd1633/capsule_616x353_schinese.jpg?t=1794474878"
     },
     {
+      "name": "Stardew Valley",
+      "appid": 413150,
+      "url": "https://store.steampowered.com/app/413150/",
+      "discount": 40,
+      "price": 28.8,
+      "original": 48,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
+    },
+    {
       "name": "双影奇境",
       "appid": 2001120,
       "url": "https://store.steampowered.com/app/2001120/",
@@ -198,313 +203,323 @@
       "original": 198,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
+    },
+    {
+      "name": "黑神话：悟空",
+      "appid": 2358720,
+      "url": "https://store.steampowered.com/app/2358720/",
+      "discount": 30,
+      "price": 187.6,
+      "original": 268,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/8d0f458f0a3cd290c210dd053ae913cd1c7127f0/capsule_616x353_schinese.jpg?t=1760601605"
     }
   ],
   "newReleases": [
     {
-      "name": "Void Frontier",
-      "appid": 5410880,
-      "url": "https://store.steampowered.com/app/5410880/",
-      "discount": null,
-      "price": 0,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5410880/f706787a4991e57e4ad3dcbbab3a1b94094981cf/capsule_616x353.jpg?t=1798746376"
-    },
-    {
-      "name": "Pluck Off",
-      "appid": 5819260,
-      "url": "https://store.steampowered.com/app/5819260/",
-      "discount": 22,
-      "price": 11.7,
-      "original": 15,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5819260/11a16eefb76a3e067f373bdd9b1d66403c56107b/capsule_616x353.jpg?t=1798751270"
-    },
-    {
-      "name": "无限循环",
-      "appid": 4733470,
-      "url": "https://store.steampowered.com/app/4733470/",
-      "discount": 15,
-      "price": 17,
-      "original": 20,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4733470/709c6ea5f01b90da05d459d135dd0f6ef6f05ccb/capsule_616x353_schinese.jpg?t=1798744728"
-    },
-    {
-      "name": "Dubbed",
-      "appid": 5111470,
-      "url": "https://store.steampowered.com/app/5111470/",
-      "discount": null,
-      "price": 0,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5111470/1f62e4dc714ab8d7447909e18adaba042a87ba44/capsule_616x353.jpg?t=1798744134"
-    },
-    {
-      "name": "Drone Horizon: Force & Effect",
-      "appid": 5139400,
-      "url": "https://store.steampowered.com/app/5139400/",
-      "discount": 40,
-      "price": 20.39,
-      "original": 33.99,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5139400/d141ca5fd082e28ef01d55490caeaeaf8ed777ba/capsule_616x353.jpg?t=1798740906"
-    },
-    {
-      "name": "HiPet!",
-      "appid": 4132690,
-      "url": "https://store.steampowered.com/app/4132690/",
-      "discount": 15,
-      "price": 18.7,
-      "original": 22,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4132690/f282ff5cdca82c622f4bb01a35404f4bbf9b8dfd/capsule_616x353.jpg?t=1798740033"
-    },
-    {
-      "name": "Cakebaker",
-      "appid": 5843120,
-      "url": "https://store.steampowered.com/app/5843120/",
-      "discount": 40,
-      "price": 32.4,
-      "original": 54,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5843120/7abda0669e5d36cd3bb48454f2ce6309fa7eac46/capsule_616x353.jpg?t=1798739507"
-    },
-    {
-      "name": "Escape from the Collector",
-      "appid": 2668600,
-      "url": "https://store.steampowered.com/app/2668600/",
-      "discount": null,
-      "price": 0,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2668600/84e5a6f88c8c5bd891bc171d084b8cd9d326212a/capsule_616x353.jpg?t=1798738259"
-    },
-    {
-      "name": "WEAPONS FREE",
-      "appid": 5025360,
-      "url": "https://store.steampowered.com/app/5025360/",
-      "discount": 15,
-      "price": 22.1,
-      "original": 26,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5025360/0c923bf7d3fd93accb18dd15a350130a51cd2a41/capsule_616x353.jpg?t=1798738964"
-    },
-    {
-      "name": "Karnage: The Legend Grows",
-      "appid": 4713320,
-      "url": "https://store.steampowered.com/app/4713320/",
+      "name": "First Curse",
+      "appid": 4897820,
+      "url": "https://store.steampowered.com/app/4897820/",
       "discount": null,
       "price": 18,
       "original": 18,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4713320/85e2aab497296ade710a635201da2a61b6d147d7/capsule_616x353.jpg?t=1798737822"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4897820/d19e01239fc7b2367aa571c722502da20beb149e/capsule_616x353.jpg?t=1798773997"
     },
     {
-      "name": "Digital Hunger",
-      "appid": 5020270,
-      "url": "https://store.steampowered.com/app/5020270/",
-      "discount": 15,
-      "price": 38.25,
-      "original": 45,
+      "name": "语义和弦 Semantichords",
+      "appid": 3684560,
+      "url": "https://store.steampowered.com/app/3684560/",
+      "discount": 20,
+      "price": 12,
+      "original": 15,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5020270/6bf5f9ce357f50006397f55faa8712819d7ed5c3/capsule_616x353.jpg?t=1798736492"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3684560/88c60e04265a99fcf1cd7edfeb4cd9bbe514e9c2/capsule_616x353.jpg?t=1798772715"
     },
     {
-      "name": "Pabilo the Candle",
-      "appid": 5807810,
-      "url": "https://store.steampowered.com/app/5807810/",
-      "discount": null,
-      "price": 22,
-      "original": 22,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5807810/2c1ea7444de1274e113deb11d10c7d46c295cdc5/capsule_616x353.jpg?t=1798735980"
-    },
-    {
-      "name": "鴨浴缸",
-      "appid": 5236150,
-      "url": "https://store.steampowered.com/app/5236150/",
+      "name": "EVERYONE CHEATS",
+      "appid": 5696060,
+      "url": "https://store.steampowered.com/app/5696060/",
       "discount": 10,
-      "price": 9,
-      "original": 10,
+      "price": 8.91,
+      "original": 9.9,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5236150/7564522249ce0e64108eb2ec555dfc8ba2a84b9b/capsule_616x353_schinese.jpg?t=1798734116"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5696060/e47e1dafd9a6d834f53601c8bf1a5aa4b6311bf4/capsule_616x353_schinese.jpg?t=1798766873"
     },
     {
-      "name": "残卷",
-      "appid": 5614180,
-      "url": "https://store.steampowered.com/app/5614180/",
-      "discount": 30,
-      "price": 19.6,
+      "name": "DeadLoot",
+      "appid": 5808270,
+      "url": "https://store.steampowered.com/app/5808270/",
+      "discount": null,
+      "price": 31,
+      "original": 31,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5808270/89bb8e1c4b6b7b85747795f4b1bf5041e0e87797/capsule_616x353.jpg?t=1798766134"
+    },
+    {
+      "name": "Cozy Cat Gomoku",
+      "appid": 5766390,
+      "url": "https://store.steampowered.com/app/5766390/",
+      "discount": null,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5766390/9aa26189e163a8624c63590c033108d1e780804d/capsule_616x353.jpg?t=1798764597"
+    },
+    {
+      "name": "Rocket",
+      "appid": 5080560,
+      "url": "https://store.steampowered.com/app/5080560/",
+      "discount": 20,
+      "price": 14.4,
+      "original": 18,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5080560/f76cfc426577b14b443f627203e13efed300b89f/capsule_616x353.jpg?t=1798761693"
+    },
+    {
+      "name": "TideBox",
+      "appid": 5183070,
+      "url": "https://store.steampowered.com/app/5183070/",
+      "discount": 25,
+      "price": 21,
       "original": 28,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5614180/597a305a5cdc2939e0e16700b43e4cc6920894e3/capsule_616x353.jpg?t=1798733804"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5183070/7879b57ef4950cb13e7933d76887225a1a3b13f4/capsule_616x353.jpg?t=1798759664"
     },
     {
-      "name": "Kittysaurus",
-      "appid": 5594910,
-      "url": "https://store.steampowered.com/app/5594910/",
+      "name": "Robot Vacuum Simulator",
+      "appid": 4981700,
+      "url": "https://store.steampowered.com/app/4981700/",
       "discount": null,
-      "price": 0,
-      "original": null,
+      "price": 42,
+      "original": 42,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5594910/51f9f1f4f6d8eb7c6e76216d4517c4b8c504a40f/capsule_616x353.jpg?t=1798732744"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4981700/467fff87d7113b3a5632048304c07d83f911716b/capsule_616x353.jpg?t=1798759647"
     },
     {
-      "name": "拼了个机",
-      "appid": 5044470,
-      "url": "https://store.steampowered.com/app/5044470/",
-      "discount": null,
-      "price": 19,
-      "original": 19,
+      "name": "Gravemore",
+      "appid": 3814410,
+      "url": "https://store.steampowered.com/app/3814410/",
+      "discount": 20,
+      "price": 33.6,
+      "original": 42,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5044470/99fb64090a6985fc510033fcec4191814438ebaa/capsule_616x353_schinese.jpg?t=1798732100"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3814410/85c5b40794f8af7a32605de373981eef5c41eb06/capsule_616x353.jpg?t=1798760958"
     },
     {
-      "name": "再来一颗蛋",
-      "appid": 5817260,
-      "url": "https://store.steampowered.com/app/5817260/",
-      "discount": 15,
-      "price": 21.25,
-      "original": 25,
+      "name": "Caravans of the Cutting Sands",
+      "appid": 4765690,
+      "url": "https://store.steampowered.com/app/4765690/",
+      "discount": 20,
+      "price": 8.69,
+      "original": 10.87,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5817260/5d17f12976dc8afbcafff71dbaf9ee4299638f17/capsule_616x353.jpg?t=1798730638"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4765690/b1059f20053639b18c4194a9a8d352ee16da169d/capsule_616x353.jpg?t=1798759346"
     },
     {
-      "name": "Spellbuddies",
-      "appid": 5843300,
-      "url": "https://store.steampowered.com/app/5843300/",
-      "discount": null,
-      "price": 0,
-      "original": null,
+      "name": "QUADRATO",
+      "appid": 5684850,
+      "url": "https://store.steampowered.com/app/5684850/",
+      "discount": 40,
+      "price": 6,
+      "original": 10,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5843300/c4f4f9c068fef3dba45d0f4e0b4f54af89c14c02/capsule_616x353.jpg?t=1798729853"
-    },
-    {
-      "name": "CORE SIEGE",
-      "appid": 5773110,
-      "url": "https://store.steampowered.com/app/5773110/",
-      "discount": 15,
-      "price": 21.25,
-      "original": 25,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5773110/120893142fff8771939b9ec6197395f9b73e6edf/capsule_616x353.jpg?t=1798729612"
-    },
-    {
-      "name": "ALKKAGI",
-      "appid": 5629410,
-      "url": "https://store.steampowered.com/app/5629410/",
-      "discount": 10,
-      "price": 17.1,
-      "original": 19,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5629410/582d8b372f9d9c7f3849233b70e0cb7f00ae3346/capsule_616x353.jpg?t=1798729253"
-    }
-  ],
-  "comingSoon": [
-    {
-      "name": "Cheap MIDI Player - Original MIDI file",
-      "appid": 5922760,
-      "url": "https://store.steampowered.com/app/5922760/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5922760/7552d48cd72409af3a4f21a881d5ffa6e9fe75b6/capsule_616x353.jpg?t=1798710871"
-    },
-    {
-      "name": "Frod",
-      "appid": 4820160,
-      "url": "https://store.steampowered.com/app/4820160/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4820160/26a57eb0af5b72611ffaa9b2e123b0067dd0ceda/capsule_616x353.jpg?t=1798751691"
-    },
-    {
-      "name": "Bug City: Antlantis",
-      "appid": 4897380,
-      "url": "https://store.steampowered.com/app/4897380/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4897380/7f63c4c5fa296970dfaf6cfa76855a9a0637889b/capsule_616x353.jpg?t=1798750882"
-    },
-    {
-      "name": "Astra: Your Virtual Assistant",
-      "appid": 3853440,
-      "url": "https://store.steampowered.com/app/3853440/",
-      "discount": 10,
-      "price": 53.1,
-      "original": 59,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3853440/6b23fbc71e6735a9536c23ee184ac2409940ad2c/capsule_616x353.jpg?t=1798750827"
-    },
-    {
-      "name": "Blunder Begone!",
-      "appid": 5794520,
-      "url": "https://store.steampowered.com/app/5794520/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5794520/2c0db6e0d1ac1eb3ef5fd1b32f431838d20c4070/capsule_616x353.jpg?t=1797333080"
-    },
-    {
-      "name": "Tile & Error",
-      "appid": 5041210,
-      "url": "https://store.steampowered.com/app/5041210/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5041210/7939d6b1d55f956b4cafb864e4dc97c4df303470/capsule_616x353.jpg?t=1787209253"
-    },
-    {
-      "name": "Neon Roads 2030",
-      "appid": 5839330,
-      "url": "https://store.steampowered.com/app/5839330/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5839330/551cb6aa855dba4b193e1b93c153c36605c7d809/capsule_616x353.jpg?t=1798212606"
-    },
-    {
-      "name": "Ruckus Wars",
-      "appid": 5731980,
-      "url": "https://store.steampowered.com/app/5731980/",
-      "discount": null,
-      "price": null,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5731980/9353cc17abf3b35b93376e114ff71178b0ddbd4b/capsule_616x353.jpg?t=1797629916"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5684850/ddd55888969d1b31202ccbbef410d24ab7605d51/capsule_616x353.jpg?t=1798759274"
     },
     {
       "name": "The Tower to God",
       "appid": 3223200,
       "url": "https://store.steampowered.com/app/3223200/",
       "discount": null,
-      "price": null,
+      "price": 0,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3223200/6841721d69beeb73426c929e518e056ee30825ed/capsule_616x353.jpg?t=1796898360"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3223200/6841721d69beeb73426c929e518e056ee30825ed/capsule_616x353.jpg?t=1798759103"
     },
     {
-      "name": "Dust & Lead",
-      "appid": 5915830,
-      "url": "https://store.steampowered.com/app/5915830/",
+      "name": "Lootwake",
+      "appid": 5774110,
+      "url": "https://store.steampowered.com/app/5774110/",
+      "discount": null,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5774110/6a5eca684e6bec607e713701b249915504b99371/capsule_616x353.jpg?t=1798758666"
+    },
+    {
+      "name": "Glaring Flaw",
+      "appid": 4672560,
+      "url": "https://store.steampowered.com/app/4672560/",
+      "discount": 20,
+      "price": 12,
+      "original": 15,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4672560/753d754ddad9391b5cf14d56d651bca20d114739/capsule_616x353.jpg?t=1798758521"
+    },
+    {
+      "name": "Spear, Sword & Bow",
+      "appid": 5778760,
+      "url": "https://store.steampowered.com/app/5778760/",
+      "discount": 18,
+      "price": 28.7,
+      "original": 35,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5778760/2072f55e4107968b8626180d27d216725801bfb0/capsule_616x353.jpg?t=1798758112"
+    },
+    {
+      "name": "TerryRun",
+      "appid": 5808670,
+      "url": "https://store.steampowered.com/app/5808670/",
+      "discount": 20,
+      "price": 17.6,
+      "original": 22,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5808670/fd13a4cfb6fedaea0759808c27f775db64a41562/capsule_616x353.jpg?t=1798759196"
+    },
+    {
+      "name": "Frod",
+      "appid": 4820160,
+      "url": "https://store.steampowered.com/app/4820160/",
+      "discount": null,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4820160/26a57eb0af5b72611ffaa9b2e123b0067dd0ceda/capsule_616x353.jpg?t=1798751691"
+    },
+    {
+      "name": "INCORP: GIANT + GNOME DLC",
+      "appid": 5956470,
+      "url": "https://store.steampowered.com/app/5956470/",
+      "discount": 40,
+      "price": 11.4,
+      "original": 19,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5956470/0ff06f2d9eed000c576b27f049b3494eac2bb03d/capsule_616x353.jpg?t=1798751258"
+    },
+    {
+      "name": "Kinblade",
+      "appid": 5504300,
+      "url": "https://store.steampowered.com/app/5504300/",
+      "discount": 20,
+      "price": 28,
+      "original": 35,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5504300/d801381c872fc062da5929570853d206b788996a/capsule_616x353.jpg?t=1798750919"
+    },
+    {
+      "name": "Bug City: Antlantis",
+      "appid": 4897380,
+      "url": "https://store.steampowered.com/app/4897380/",
+      "discount": null,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4897380/7f63c4c5fa296970dfaf6cfa76855a9a0637889b/capsule_616x353.jpg?t=1798750882"
+    }
+  ],
+  "comingSoon": [
+    {
+      "name": "Steel Syndicate",
+      "appid": 5687680,
+      "url": "https://store.steampowered.com/app/5687680/",
       "discount": null,
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5915830/987c90e62c6a807e6836659e30959d387bfce056/capsule_616x353.jpg?t=1797999304"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5687680/e56d70388a3fe847da02272005fd156970628622/capsule_616x353.jpg?t=1798028624"
+    },
+    {
+      "name": "介入",
+      "appid": 4938590,
+      "url": "https://store.steampowered.com/app/4938590/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4938590/e91b3915c3bb2949eb45cb67cf0160a9ca9bf3cd/capsule_616x353.jpg?t=1798008816"
+    },
+    {
+      "name": "Soldier 44 Soundtrack",
+      "appid": 5237710,
+      "url": "https://store.steampowered.com/app/5237710/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5237710/bdf0e9070b5271f161d285e2eea6696fb88b3c58/capsule_616x353.jpg?t=1794807063"
+    },
+    {
+      "name": "Suburbia Demo",
+      "appid": 4662490,
+      "url": "https://store.steampowered.com/app/4662490/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4662490/1ec7bdefac2ffec7afbe8d1eb63cdadb386caf04/capsule_616x353.jpg?t=1798683629"
+    },
+    {
+      "name": "Technically Heroes",
+      "appid": 5163700,
+      "url": "https://store.steampowered.com/app/5163700/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5163700/d5648eb7a08cf03517073fd4214d7eb642e585db/capsule_616x353.jpg?t=1798471864"
+    },
+    {
+      "name": "The Psyki Files Demo",
+      "appid": 5432010,
+      "url": "https://store.steampowered.com/app/5432010/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5432010/22d833f0fa7a0ba3fdbe9436e7c71f91d7d6489f/capsule_616x353.jpg?t=1797403370"
+    },
+    {
+      "name": "Infinite Elo",
+      "appid": 5795380,
+      "url": "https://store.steampowered.com/app/5795380/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5795380/923da3c02ea9832b27d05e7e84ad82e166a43efa/capsule_616x353.jpg?t=1798506347"
+    },
+    {
+      "name": "Ajnabee 2 Demo",
+      "appid": 5444640,
+      "url": "https://store.steampowered.com/app/5444640/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5444640/fcc0277cf9dad3d0274cabff401fe9567054d645/capsule_616x353.jpg?t=1797630439"
+    },
+    {
+      "name": "The Glass of Vaeldimorr",
+      "appid": 5651350,
+      "url": "https://store.steampowered.com/app/5651350/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5651350/57e292d85103cfa6f4186e1a98cedce9a94f9023/capsule_616x353.jpg?t=1798748985"
+    },
+    {
+      "name": "O.M.E.N. | Synthetic Genesis",
+      "appid": 4862910,
+      "url": "https://store.steampowered.com/app/4862910/",
+      "discount": null,
+      "price": null,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4862910/235da8d876c18e5c819eeeff21fdfd48a9f08ab6/capsule_616x353.jpg?t=1784689954"
     }
   ],
   "myGames": null,
-  "fp": "1947cb32b292f443",
+  "fp": "b1ae48048cd4e2bc",
   "note": ""
 }
