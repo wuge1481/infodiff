@@ -1,112 +1,125 @@
 {
-  "summary": "本期关注 安徽卫视跨年晚会全员AI。",
+  "summary": "本期关注 美国拟对古巴发动第二轮打击，以色列进入最高戒备。",
   "items": [
     {
-      "topic": "安徽卫视跨年晚会全员AI",
-      "category": "文娱/体育",
-      "overview": "安徽卫视跨年晚会主持人、演员、观众均为AI生成，相关话题登上热搜，部分画面出现撞脸。",
-      "why": "大型晚会全流程使用AI生成内容，触及演出真实性、版权与观众接受度。",
-      "implication": "可能推动平台探索AI内容标注与制作规范，并引发对真人演艺岗位的讨论。",
-      "next": "核查晚会制作方说明、AI生成画面比例及平台回应。",
+      "topic": "Grok 5 开启测试，工程基准领先",
+      "category": "科技/AI",
+      "overview": "Grok 5 进入 Beta 测试，据称在工程类基准测试中表现领先。",
+      "why": "若基准表现属实，将加剧头部大模型竞争，影响开发者选型。",
+      "implication": "可能推动 OpenAI、Anthropic 等加快迭代，并引发对基准测试独立性的讨论。",
+      "next": "关注官方基准报告、第三方复现及实际工程任务表现。",
       "sources": [
         {
-          "title": "“安徽卫视跨年晚会主持人、演员、观众都是AI”，引发热议 - 新浪财经",
-          "source": "谷歌新闻·AI",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTmVoWGM4RTVreVlXMW1pNEZ4UWE4VGxNeEsyd0dta2ZXNU5qaTRsQ1Znd1BDY2ttLV9Fa051T2E0dHIwREdmeUZMRlduYXNBX255YU92c3Frb19pN1h5NHNmZG9aM1g3OF9QZUtiUlJYbDI4V0F1XzBwUW9RUFF2STFiWTBIcVI0SHZxVGtJWUtVRnJpaDZ0Vw?oc=5"
+          "title": "Grok 5 Launches in Beta with Top Engineering Benchmarks - X",
+          "source": "X · AI 产品与工具",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBhSTFrNlJlelNxdTdXV0JLS2lBT0VsQVVmWVo1WUpOSkZMaGlzanpEWlhKWnRURjJQc3UyQUVfQS1Pa1RzNkU2aFphOXNWcmlFSXM1ak95WQ?oc=5"
         },
         {
-          "title": "主持人、演员、观众都是AI！安徽卫视跨年晚会冲上热搜第一，部分画面还出现撞脸",
-          "source": "经济观察网",
-          "url": "http://www.eeo.com.cn/2027/0101/1149435.shtml"
+          "title": "Grok 5 开启测试",
+          "source": "V2EX 热榜",
+          "url": "https://www.v2ex.com/t/1269213"
         },
         {
-          "title": "安徽卫视跨年主持人演员观众都是AI",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E5%AE%89%E5%BE%BD%E5%8D%AB%E8%A7%86%E8%B7%A8%E5%B9%B4%E4%B8%BB%E6%8C%81%E4%BA%BA%E6%BC%94%E5%91%98%E8%A7%82%E4%BC%97%E9%83%BD%E6%98%AFAI&sa=fyb_news"
+          "title": "Grok 5 Benchmarks",
+          "source": "Reddit 热帖",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBNS25qdVNHR3NQb0M0MVdTRzNOMUdjS2NuMDJFSzZhODVUQjRWUmdVNmxVdVZ4My1CXzJabnRvUWZHVFBFLXU1aHQtejJ6Q21fSFl3NzRZSmFWcjRWaFBQX2VGbzYwV1p4blhvR0IyaFUzUVF3Qjh1RGF4ZzM?oc=5"
         },
         {
-          "title": "安徽卫视跨年晚会全员AI？平台制作，主持人演员观众均为AI生成",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34833005"
+          "title": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4136868679673609"
         },
         {
-          "title": "言短意长｜AI主持人没有夺走婚礼的温度，只是把舞台交给新人",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34826305"
+          "title": "SpaceX 推出 Grok 5，媲美友商旗舰模型；腾讯发全员信：所有业务站上 AI 前线，重启创业；全球 3.5 亿部 iPhone 面临安全威胁",
+          "source": "极客公园",
+          "url": "https://www.geekpark.net/news/376244"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "大模型",
+        "基准测试"
+      ]
+    },
+    {
+      "topic": "OpenAI 有机会赢得那些因 Anthropic 对 Claude 协助 AI 研究的新限制而感到不满的开发者的青睐。",
+      "topicTranslation": "source",
+      "category": "科技/AI",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "OpenAI has a chance to win over developers frustrated by Anthropic’s new restrictions on Claude’s ability to help with A",
+          "source": "X · AI 机构与人物",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE53MDFCdTg3emtVTENQWFQyNDRVb29tczNiS0lKN0VNUE1LVXU0aXdEVmxzaEhjWHNKcEg2bU9PYjhlenZTNUVGNjFTbENVeWNnZVdSNDFEc0s4TW5WNkpObW9ERGh5UQ?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "怎么看待 Anthropic 跨年道歉，Claude 把用户聊天发给第三方长达两年半，企业版也未能幸免？",
+      "category": "财经/市场",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "怎么看待 Anthropic 跨年道歉，Claude 把用户聊天发给第三方长达两年半，企业版也未能幸免？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2122456834690832045"
+        },
+        {
+          "title": "跨年大瓜！OpenAI、Anthropic隐私暴雷，Tibo打脸",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4137149690160896"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "美国拟对古巴发动第二轮打击，以色列进入最高戒备",
+      "category": "国际/时政",
+      "overview": "美官员称进攻性装备已部署，待特朗普下令可对古巴实施第二轮打击；以色列称若美动武将参与。",
+      "why": "加勒比与中东同时紧张，可能引发地区冲突升级。",
+      "implication": "影响能源、航运与地缘风险溢价，并牵动盟友立场。",
+      "next": "关注白宫正式声明、古巴回应及以军部署动态。",
+      "sources": [
+        {
+          "title": "市场消息：美国正在部署进攻性军事装备，以便在美国总统特朗普下令时对古巴实施可能的第二轮打击。 - 新浪网",
+          "source": "谷歌新闻·财经",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5PYmlsQkEyMzh6RnJLVHVoRXRpVmN6VlYzVFM2TmJhS0JMTE5OcFZCNTZETEtNb2dDeTFXN1BFdW9YOTJXU0kyUWRfMA?oc=5"
+        },
+        {
+          "title": "报道：美国准备对古巴发动可能的第二轮打击，重申全面要求。 据美国官员透露，美国正在将进攻性军事装备部署到位，以便在特朗普总统下令时对古巴发动潜在的第二轮打击。与此同时，自周一发动袭击以来，特朗普政府已向该岛领导人传达了一系列全面要求。部分官",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309535.html"
+        },
+        {
+          "title": "消息人士称以色列进入“最高戒备状态”将跟随美方行动。 当地时间1月1日，据以色列方面消息，随着近期美国对伊朗再次发动军事打击的可能性上升，以色列目前处于“最高戒备状态”。以色列安全部门消息人士称，如果美方决定动武，以色列将参与相关军事行动。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309537.html"
+        },
+        {
+          "title": "美国四家情报机构负责人致信国会：古巴无人机能力增强，但项目现状难以评估",
+          "source": "华尔街见闻",
+          "url": "https://wallstreetcn.com/articles/3789382"
         }
       ],
       "insufficient": false,
       "tags": [
-        "AI生成内容",
-        "跨年晚会",
-        "媒体"
+        "古巴",
+        "以色列",
+        "军事部署"
       ]
     },
     {
-      "topic": "韩国芯片出口受AI投资拉动创纪录",
-      "category": "财经/市场",
-      "overview": "受AI投资推动，韩国12月芯片出口增长创纪录，当月出口同比增长逾一倍并超出市场预期，全年表现创53年来最佳。",
-      "why": "显示AI算力投资对半导体贸易的强拉动，是观察全球AI资本开支的先行指标。",
-      "implication": "可能强化市场对存储与AI芯片需求周期的乐观预期，并影响相关供应链预期。",
-      "next": "核查韩国官方出口数据、芯片品类拆分及2027年订单能见度。",
-      "sources": [
-        {
-          "title": "受人工智能（AI）投资推动晶片出口增长创记录，韩国12月出口同比增长逾一倍，超出市场预期，推动全年以53年来最佳表现为2026年画下句点。 https://t.co/4PHuH2D5KA - X",
-          "source": "X · 中文 AI 圈",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE85Tk5NeE5NMmZnbjVJYlpSdXhvQmtlWVdxejU5UGlnYjNyVGpyczNtNW95VmRGQzVvSzctRlVYNThmejkwOHlWcE8wZ0t1cU41QkJnUEJoa3RzbThXaFE?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "半导体",
-        "出口",
-        "AI投资"
-      ]
-    },
-    {
-      "topic": "SpaceX AI卫星供电或翻倍",
-      "category": "科技/AI",
-      "overview": "马斯克称SpaceX AI卫星单颗供电可能升至约300至400千瓦，而Starmind页面仍写210千瓦，未说明原因。",
-      "why": "卫星算力与供电能力直接关系天基AI部署规模。",
-      "implication": "若属实，将提升单星算力与发射经济性，但需与官方页面数据核对。",
-      "next": "核查SpaceX或Starmind官方参数更新及马斯克后续说明。",
-      "sources": [
-        {
-          "title": "SpaceX's AI satellites could get almost twice the solar power! Elon Musk says each one will probably go up to about 300 ",
-          "source": "X · 航天与天文",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5CUFYxOXR5OEF2b3VwUjg2WEwyQ0dQeUd0MmdlZUFnQjNDVlk1ZHI5WDN2dHNYcHB5dUN3aFRrSThEMEVVMnJtUk1zWm1uaVg2dWtOQ2sxMzVVWmtHNUFMcGxzbw?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "卫星",
-        "AI算力",
-        "SpaceX"
-      ]
-    },
-    {
-      "topic": "Voyager 1中断33天后恢复科学数据",
-      "category": "健康/科学",
-      "overview": "Voyager 1在经历33天通信中断后再次发送科学数据。",
-      "why": "深空探测器长期运行中的通信恢复，关系人类最远探测器的科学产出延续。",
-      "implication": "恢复数据有助于继续获取星际空间观测，但需关注后续链路稳定性。",
-      "next": "核查NASA任务团队对中断原因与恢复状态的说明。",
-      "sources": [
-        {
-          "title": "Voyager 1 Sends Science Data Again After 33-Day Blackout",
-          "source": "Universe Today",
-          "url": "https://www.universetoday.com/articles/voyager-1-sends-science-data-again-after-33-day-blackout"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "深空探测",
-        "Voyager 1",
-        "NASA"
-      ]
-    },
-    {
-      "topic": "美《2026年网联汽车安全法案》成法 中国机电商会：严重关切、坚决反对",
+      "topic": "特朗普考虑实施重大军事打击，英国从伊朗撤回使馆工作人员",
+      "topicTranslation": "source",
       "category": "军事/安全",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
@@ -114,88 +127,58 @@
       "next": "",
       "sources": [
         {
-          "title": "美《2026年网联汽车安全法案》成法 中国机电商会：严重关切、坚决反对",
-          "source": "中新网财经",
-          "url": "https://www.chinanews.com.cn/cj/2027/01-01/10758732.shtml"
+          "title": "UK withdraws embassy staff from Iran as Trump weighs major military strikes",
+          "source": "CNBC 头条",
+          "url": "https://www.cnbc.com/2027/01/01/iran-war-uk-embassy-trump-strait-hormuz-oil.html"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "伊朗称两艘超级油轮在霍尔木兹海峡附近发生爆炸。",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "topic": "𝐁𝐢𝐨𝐭𝐞𝐜𝐡 𝐁𝐫𝐢𝐞𝐟：CAR-T 疗法首次被纳入中国基本医疗保险，自今日起生效。",
+      "topicTranslation": "source",
+      "category": "社会/民生",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "伊朗称两艘超级油轮在霍尔木兹海峡附近发生爆炸。 当地时间2027年1月1日，伊朗伊斯兰革命卫队海军表示，有两艘超级油轮在触雷后发生剧烈爆炸，并引发火灾，一艘位于霍尔木兹海峡以东海域，另一艘位于盖奈姆岛以北海域。这两艘超级油轮当时正在进行“船",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309501.html"
+          "title": "𝐁𝐢𝐨𝐭𝐞𝐜𝐡 𝐁𝐫𝐢𝐞𝐟: For the first time, a CAR-T therapy is covered by China's basic medical insurance, starting t",
+          "source": "X · 生物与医学",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBjeEc3NExCMTloVWo3ZmpST2FCWHgxakJNdGZaSmNMUjBubVpWSWRqeWdFYURlTXV1VEFBM2lqbWN5QmxpRldOcDJxMF96ZHp4azRaa05xSXhpZUp2WnNr?oc=5"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "从俄气到美气：欧盟只是换了依赖而非赢得自主。 2027年1月1日起，欧盟针对进口俄罗斯液化天然气的禁令正式生效。管道天然气禁令将于2027年9月30日生效。",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "topic": "看看这个。Google、Meta 和 TikTok 未能阻止加州禁止向 16 岁以下儿童提供成瘾性社交媒体功能的法律 https://t.co/rPjgwUC…",
+      "topicTranslation": "source",
+      "category": "社会/民生",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "从俄气到美气：欧盟只是换了依赖而非赢得自主。 2027年1月1日起，欧盟针对进口俄罗斯液化天然气的禁令正式生效。管道天然气禁令将于2027年9月30日生效。据欧洲媒体报道，这是“欧盟能源复苏计划”的关键一步，该计划旨在帮助欧洲能源市场摆脱对",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309502.html"
+          "title": "Check it. Google, Meta, and TikTok Fail to Block California Law Banning Addictive Social Media Features for Kids Under 1",
+          "source": "X · 科技公司",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5yZzdGV1VRN0NKcWktem9sTFdoUy1Nc25ZeXhJcENDM2JBeU5pU0dra3NEMW1ad3cyd2VETnh6ekp4amdHNWt1clV6RW9DbXdUOFZkQkhvdGR4ekg4aE5V?oc=5"
+        },
+        {
+          "title": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+          "source": "Lemmy 科技热议",
+          "url": "https://lemmy.world/post/56495192"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "NVIDIA开源Warp物理仿真框架",
-      "category": "科技/AI",
-      "overview": "NVIDIA开源Warp，一个让开发者用Python编写GPU加速物理仿真、无需编写CUDA代码的框架。",
-      "why": "降低GPU物理仿真开发门槛，可能扩大AI与机器人仿真生态。",
-      "implication": "有助于更多开发者接入GPU加速仿真，但实际性能与生态 adoption 待观察。",
-      "next": "核查Warp官方文档、支持硬件与社区反馈。",
-      "sources": [
-        {
-          "title": "NVIDIA open-sourced Warp, a Python framework that lets developers write GPU-accelerated physics simulations without writ",
-          "source": "X · 开源与开发者",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9hbkM4V0l4OERNakxoTXBXMUktOFotb0l4OXhSUVBUdmFSVk1pNkxKR1EwS2txWXdkQTVWMXpLV25ZanBsY2U3RWkzdkN5T3lOMGlndGIzaFZwVms4QUE?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "NVIDIA",
-        "开源",
-        "物理仿真"
-      ]
-    },
-    {
-      "topic": "中国移动拟采购1.1万张阿里平头哥加速卡，自筹资金加码，AI 服务器。",
-      "category": "科技/AI",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "中国移动拟采购1.1万张阿里平头哥加速卡，自筹资金加码，AI 服务器。 中国移动2026年12月30日发布2027年至2028年人工智能服务器（类 CUDA 生态）集中采购项目资格预审公告，拟采购1,375台搭载平头哥 PPU1.5加速卡的",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309509.html"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "安全事件发生后，币安钱包暂停加密货币中继服务。",
+      "topic": "特朗普签署立法，至少在 2042 年之前禁止中国汽车进入美国市场 (bbc.com)",
+      "topicTranslation": "source",
       "category": "财经/市场",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -203,55 +186,103 @@
       "next": "",
       "sources": [
         {
-          "title": "安全事件发生后，币安钱包暂停加密货币中继服务。 据报道，币安旗下加密货币钱包服务币安钱包1月1日表示，在发生一起安全事件后，已暂停由第三方“Relay Protocol”所提供的服务。该安全事件导致Relay停止了所有受支持区块链上的运营。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309508.html"
+          "title": "Trump signs legislation to ban Chinese cars from US market until at least 2042 (bbc.com)",
+          "source": "Reddit 热帖",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOYW5tUWlPS1VPaEhqU2JKNlpyTkg0d3h2cEw5UVZ0eDRoTW5PRXJVYVNvaTZSRVp5dkRXTTMzSDkzQzhJUThGQ1dJRG95akUwa2VLeGY1MkNza2VIaVlKWEk4M3ItVUMycHVBVnphRkp4YUZnR0RyRFRYRW9WTUxqMTZ5R1ZhMGgwRUx6a2lUX0lvY09HMnE2ZlhtZWwwZUt4LUJj?oc=5"
+        },
+        {
+          "title": "Trump signs legislation banning Chinese cars through 2042",
+          "source": "Lemmy 科技热议",
+          "url": "https://lemmy.world/post/56508155"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "特斯拉第三代人形机器人亮相，晒出3分钟足球单挑实录",
-      "category": "科技/AI",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "topic": "英国创建“无烟一代”的法律生效",
+      "topicTranslation": "source",
+      "category": "社会/民生",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "特斯拉第三代人形机器人亮相，晒出3分钟足球单挑实录",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34829918"
+          "title": "Law creating 'smoke-free generation' enters into force in UK",
+          "source": "Medical Xpress",
+          "url": "https://medicalxpress.com/news/2027-01-law-free-generation-uk.html"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "深圳公积金新规提高提取额度",
-      "category": "社会/民生",
-      "overview": "深圳公积金新规明确装修最高提取25万元，交物业费每月最高提取550元。",
-      "why": "直接关系缴存职工住房消费与现金流。",
-      "implication": "可能刺激本地装修与物业服务消费，并影响其他城市公积金政策预期。",
-      "next": "核查深圳公积金中心官方细则与执行时间。",
+      "topic": "River-1-Base 2.66T 开放权重模型上线",
+      "category": "科技/AI",
+      "overview": "River-1-Base 开放权重基础模型发布，参数规模2.66万亿，已上线 AI Gateway。",
+      "why": "超大开放权重模型降低前沿模型获取门槛，影响开源与闭源竞争格局。",
+      "implication": "可能推动更多机构基于开放权重进行微调与应用开发。",
+      "next": "关注模型卡、许可证条款及第三方评测结果。",
       "sources": [
         {
-          "title": "深圳大消息！公积金政策再上新 - 新浪财经",
-          "source": "谷歌新闻·社保就业",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQX1g3cS1rWGhzZFdQT19DWVNBRF9mV1VPcGdoTng4eURvMXJ3ZmYwektZUGFKQ1NCaW9UZ3lrVTRPY1NaSlJjNjJ2YTNVVkdJSnZ2R3pfVHdEelRPalVpNE5fSGMzSmtIaEJKS0cycG5iZW82dkdlY1k5Ry1aTjE4bXVaSFNkTnR2XzVwM0x5TUYxNnFJdjI0bXZuLTVJZi04czc3MmFBb3FiYkNOQzRXLVRlNVJuU2ttdVpneWtVc28tc1F2NVZXVF8wa3RVYTRHSDBEV0lTVmI?oc=5"
+          "title": "River-1-Base now available on AI Gateway",
+          "source": "Vercel 更新",
+          "url": "https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway"
         },
         {
-          "title": "深圳公积金新规：装修最高提取25万元，交物业费每月最高提取550元",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34827672"
+          "title": "River AI released a 2.66T open-weight foundation model",
+          "source": "Reddit 热帖",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUjlzbDN5czlhdGotOC10em9hMERqUWZJUUxYdWlIYW1sMWVEcVBlTVM1UmN6MGFOWWdnM3BibGx1NTdoVUt2bG5QR2tDSldTRkt2MUo4WV85aVBjVUpid3N1UFN0bkJOM2FSWkNjd0NFcTh4a1F5V2dJLUlfLWhUWlIxV1JLMlR6cGhueFd2WWpfQWtOMnBWUjEycUpGaEcycUE?oc=5"
+        },
+        {
+          "title": "River-1-Base: 2.66T-parameter open-weight model",
+          "source": "Hacker News",
+          "url": "https://river.ai/river-1-base"
         }
       ],
       "insufficient": true,
       "tags": [
-        "公积金",
-        "深圳",
-        "民生"
+        "开放权重",
+        "大模型"
+      ]
+    },
+    {
+      "topic": "特斯拉发布了两个擎天柱机器人互相踢足球的视频。比分是 4 比 1。特斯拉表示没有人控制他们。他们还展示了其中两个人移动沙发，我可以在我家使用这个帮助。",
+      "topicTranslation": "source",
+      "category": "科技/AI",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "Tesla put out a video of two Optimus robots playing soccer against each other. The score was 4 to 1. Tesla says nobody w",
+          "source": "X · 财经与公司",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5SZnZ4OG1TbnBkT0NWdURRdGplX3RQZXlJaGlOR1hUeHU0RG0zVzVsSVFQY2hHREN4LUQ1YnZsRTlET3A4eThpZ1lianJBcy10OWFBYk1iWHBWRElQU05wN0Nn?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "Plaud 称黑客可能访问用户私人录音与对话",
+      "category": "科技/AI",
+      "overview": "Plaud 表示黑客可能访问了用户的私人录音和对话内容。",
+      "why": "涉及可穿戴录音设备的隐私安全，影响用户信任。",
+      "implication": "可能引发对录音类 AI 硬件数据加密与存储的审查。",
+      "next": "关注官方通知、受影响用户范围及补救措施。",
+      "sources": [
+        {
+          "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "隐私泄露",
+        "AI硬件"
       ]
     }
   ],
@@ -260,12 +291,12 @@
     "review": "rules",
     "flags": 0,
     "links": 510,
-    "groups": 505,
+    "groups": 509,
     "duplicates": 9
   },
   "method": "remote",
-  "date": "2027-01-01",
-  "updatedAt": "2027-01-01T13:08:03.153Z",
-  "fingerprint": "894d8b5d345c4a03",
+  "date": "2027-01-02",
+  "updatedAt": "2027-01-01T21:51:14.356Z",
+  "fingerprint": "2620589682143e79",
   "stale": false
 }

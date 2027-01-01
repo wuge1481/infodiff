@@ -1,7 +1,22 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T13:08:45.375Z",
+  "updatedAt": "2027-01-01T21:51:37.852Z",
   "domestic": [
+    {
+      "id": "cn-44",
+      "name": "Arka API（BuildItOmi）",
+      "url": "https://arka.builditomi.com/",
+      "benefit": "每个账号一次性赠送 1,000 万 Tokens（输入与输出合计），无需绑卡；另提供首充翻倍活动（充 $10 得 $20）",
+      "validity": "不过期，不重置",
+      "expiresAt": "",
+      "status": "active",
+      "referral": "",
+      "student": "",
+      "requirement": "注册账号即可，无需绑卡、无需手机号（单账号最多创建 5 个 API Key）",
+      "note": "印度 BuildItOmi 厂商自有模型（非中转站），OpenAI 兼容，Base URL https://api.builditomi.com/v1；公开 /v1/models 含 arka-1.3-max（上下文 262,144 Tokens，最大输出 65,536 Tokens，支持文本/图片/音频输入）与 arka-1.2-max；官方 limits 与 billing 确认无固定 RPM/并发限制（繁忙排队），免费额度用完后按量计费输入 $0.10 / 输出 $0.40 每百万 Tokens（核实于 2027-01-01）。",
+      "verifiedAt": "2027-01-01",
+      "hasStudent": false
+    },
     {
       "id": "cn-03",
       "name": "智谱AI（GLM）",
@@ -1466,7 +1481,7 @@
       "name": "FreeLLM-API-KeyHub",
       "home": "https://github.com/guihuashaoxiang/FreeLLM-API-KeyHub",
       "status": "ok",
-      "count": 43
+      "count": 44
     },
     {
       "id": "freellm",

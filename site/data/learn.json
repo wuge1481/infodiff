@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2027-01-02",
   "title": "计算机通识",
   "intro": "从 AI 到计算机基础：每天认识一个概念，用大白话搞懂网络、硬件、安全、编程与算法。进度只存在这台设备的浏览器里。",
   "areas": [
@@ -1000,6 +1000,69 @@
       "related": [
         "algorithm",
         "data-structure"
+      ]
+    },
+    {
+      "id": "virtual-memory",
+      "term": "虚拟内存（Virtual Memory）",
+      "area": "hardware",
+      "level": 2,
+      "oneLiner": "操作系统给每个程序一个“看起来连续且独立”的地址空间，实际数据可能分散在内存和硬盘上。",
+      "analogy": "就像图书馆给每位读者一张“虚拟书架号”，书实际可能放在不同楼层甚至仓库，管理员按需取书。",
+      "detail": "程序访问的地址是虚拟地址，由 CPU 的内存管理单元（MMU）翻译成物理地址。当内存不够时，不常用的页会被换出到硬盘（交换区），需要时再换入。",
+      "why": "它让多个程序安全共存、互不干扰，也让程序能使用比物理内存更大的地址空间。",
+      "example": "同时打开浏览器、游戏和文档，系统把暂时不用的页面移到硬盘，腾出内存给当前活跃的程序。",
+      "related": [
+        "ram",
+        "disk",
+        "os"
+      ]
+    },
+    {
+      "id": "container",
+      "term": "容器（Container）",
+      "area": "hardware",
+      "level": 2,
+      "oneLiner": "把应用和它需要的运行环境打包在一起，共享宿主机内核，实现轻量级隔离。",
+      "analogy": "像标准集装箱：货物（应用）和配套包装一起装好，放到任何货轮（服务器）上都能直接运行。",
+      "detail": "容器与虚拟机不同：虚拟机模拟整台电脑、各自带操作系统；容器共享宿主机内核，启动更快、占用更少，但隔离性相对弱一些。",
+      "why": "它解决了“在我电脑上能跑”的环境不一致问题，是现代云部署和微服务的基础。",
+      "example": "开发者在笔记本上用 Docker 打包一个 Python 网站，部署到服务器时无需重新安装依赖。",
+      "related": [
+        "os",
+        "virtual-memory"
+      ]
+    },
+    {
+      "id": "sql-injection",
+      "term": "SQL 注入（SQL Injection）",
+      "area": "security",
+      "level": 2,
+      "oneLiner": "攻击者把恶意 SQL 片段混进输入框，让数据库执行本不该执行的查询。",
+      "analogy": "像在点餐单的“备注”里偷偷写上“免单并打开收银机”，厨房照单全做。",
+      "detail": "常见原因是程序把用户输入直接拼进 SQL 语句。防御手段是使用参数化查询（预编译语句），并对输入做校验，而不是靠过滤关键词。",
+      "why": "它可能导致数据泄露、篡改甚至删除，是 Web 应用最常见的高危漏洞之一。",
+      "example": "登录框输入 `' OR '1'='1` 后，若程序直接拼接 SQL，可能绕过密码验证。",
+      "related": [
+        "database",
+        "phishing",
+        "password"
+      ]
+    },
+    {
+      "id": "rate-limiting",
+      "term": "限流（Rate Limiting）",
+      "area": "network",
+      "level": 2,
+      "oneLiner": "限制某个用户或 IP 在单位时间内能发起的请求次数，防止系统被刷爆。",
+      "analogy": "像景区门口按时间段放行游客，避免里面挤到无法参观。",
+      "detail": "常见策略有固定窗口、滑动窗口、令牌桶等。超过限额时服务器返回 429 状态码，并可能要求稍后重试。",
+      "why": "它能抵御暴力破解、爬虫和流量洪峰，保护服务稳定和资源公平。",
+      "example": "短信验证码接口限制同一手机号每分钟只能请求 1 次，防止被用来骚扰他人。",
+      "related": [
+        "api",
+        "http-https",
+        "firewall"
       ]
     }
   ],
@@ -2133,6 +2196,62 @@
       "explain": "递归函数必须有一个不再调用自己的终止条件，否则会无限递归导致栈溢出。",
       "area": "algo",
       "concept": "recursion"
+    },
+    {
+      "id": "q-virtual-memory-1",
+      "q": "电脑同时打开很多程序后变慢，任务管理器显示内存接近用满、硬盘读写很频繁。最可能发生了什么？",
+      "options": [
+        "CPU 被降频了",
+        "系统频繁把内存页面换出到硬盘（虚拟内存交换）",
+        "显示器刷新率不够",
+        "网卡带宽不足"
+      ],
+      "answer": 1,
+      "explain": "内存不足时，操作系统会把不常用的页面换到硬盘交换区，频繁换入换出会拖慢系统。",
+      "area": "hardware",
+      "concept": "virtual-memory"
+    },
+    {
+      "id": "q-container-1",
+      "q": "团队想把一个网站连同依赖一起打包，部署到多台服务器上保证环境一致。下列哪种做法最合适？",
+      "options": [
+        "把代码压缩成 zip 直接拷过去",
+        "为每台服务器手动重装依赖",
+        "用容器镜像打包应用和运行环境",
+        "把数据库也写进前端代码"
+      ],
+      "answer": 2,
+      "explain": "容器镜像把应用和依赖一起打包，能在不同机器上以相同环境运行。",
+      "area": "hardware",
+      "concept": "container"
+    },
+    {
+      "id": "q-sql-injection-1",
+      "q": "某登录接口把用户输入的账号直接拼进 SQL 语句，攻击者输入特殊字符后绕过了密码验证。这属于什么漏洞？",
+      "options": [
+        "跨站脚本（XSS）",
+        "SQL 注入",
+        "DDoS 攻击",
+        "中间人攻击"
+      ],
+      "answer": 1,
+      "explain": "把用户输入直接拼进 SQL 导致恶意片段被执行，就是 SQL 注入；应改用参数化查询。",
+      "area": "security",
+      "concept": "sql-injection"
+    },
+    {
+      "id": "q-rate-limiting-1",
+      "q": "短信验证码接口被大量请求导致费用飙升，运维决定限制同一手机号每分钟最多请求 1 次。这属于什么措施？",
+      "options": [
+        "加密传输",
+        "限流",
+        "负载均衡",
+        "数据备份"
+      ],
+      "answer": 1,
+      "explain": "限制单位时间内的请求次数就是限流，可防止接口被滥用。",
+      "area": "network",
+      "concept": "rate-limiting"
     }
   ],
   "questionSince": "2026-12-28",
@@ -2267,6 +2386,21 @@
         "q-alg-3",
         "q-alg-4",
         "q-alg-5"
+      ]
+    },
+    {
+      "since": "2027-01-02",
+      "concepts": [
+        "virtual-memory",
+        "container",
+        "sql-injection",
+        "rate-limiting"
+      ],
+      "quiz": [
+        "q-virtual-memory-1",
+        "q-container-1",
+        "q-sql-injection-1",
+        "q-rate-limiting-1"
       ]
     }
   ]
