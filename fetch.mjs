@@ -12,6 +12,7 @@ import {cnItems, cnPlatforms} from "./cn-rank.mjs";
 import { applyTranslation } from "./translation.mjs";
 import { retryHeadings, needsChinese } from "./brief-language.mjs";
 import { labBoards, readingBoards, readingKeys } from "./lab-rank.mjs";
+import { evidenceBoards, evidenceKeys, evidenceWarnings } from "./evidence-rank.mjs";
 import { mediaBoards } from "./media-rank.mjs";
 import { benchBoards } from "./bench-rank.mjs";
 import { fetchTopics, fillJournals, makePapers } from "./papers.mjs";
@@ -65,6 +66,16 @@ async function fetchText(url, { timeoutMs = OPTIONS.fetchTimeoutMs, headers = {}
       const error=new Error(`HTTP ${res.status}`);
       error.retryAfter=res.headers.get('retry-after');
       throw error;
+    }
+    if(encoding==='buffer'){
+      const pieces=[],limit=8*1024*1024;
+      let size=0;
+      for await(const bytes of res.body){
+        size+=bytes.byteLength;
+        if(size>limit)throw Error('压缩数据过大');
+        pieces.push(bytes);
+      }
+      return Buffer.concat(pieces,size);
     }
     const charset=encoding||res.headers.get('content-type')?.match(/charset=["']?([\w-]+)/i)?.[1];
     if(/^gb(?:2312|k|18030)$/i.test(charset)) return new TextDecoder('gb18030').decode(await res.arrayBuffer());
@@ -1382,6 +1393,7 @@ async function fetchAiRank(oldAi, retry = false) {
   }
   const extra = Promise.all([supplement(labKeys,labBoards),supplement(mediaKeys,mediaBoards),supplement(benchExtraKeys,benchBoards),
     supplement(readingKeys,(read,previous,warn)=>readingBoards(read,previous,warn,retry)),
+    supplement(evidenceKeys,(read,previous,warn)=>evidenceBoards(read,previous,warn,retry)),
     supplement(referenceKeys,(read,previous,warn)=>referenceBoards(read,previous,warn,retry))]);
   const out = await fetchModelRank({
     readJSON:fetchJSON, readText:fetchText, previous:oldAi, recover:priorLiveBench, retry,
@@ -1682,7 +1694,7 @@ async function main() {
   const sameDay = oldAi?.schemaVersion === AIRANK_VERSION && oldAi.date === today && !oldAi.stale;
   const needsRetry = sameDay && (
     missingRankSource(oldAi)
-    || [...labKeys,...readingKeys,...mediaKeys,...benchExtraKeys,...referenceKeys,'fresh'].some(k=>missingBoard(oldAi.boards?.[k]))
+    || [...labKeys,...readingKeys,...mediaKeys,...benchExtraKeys,...referenceKeys,...evidenceKeys,'fresh'].some(k=>missingBoard(oldAi.boards?.[k]))
     || ['arenaChinese','summaryConsistency','freeApi'].some(k=>missingBoard(oldAi.boards?.[k]))
     || (generator.enabled && (!(oldAi.landscape?.tiers?.length) || !oldAi.text?.items?.some(r => r.arch)))
   );
@@ -1700,6 +1712,7 @@ async function main() {
       writeFileSync(join(DATA_DIR, "airank.json"), JSON.stringify(ai, null, 2));
       log(health.message);
       for (const message of health.warnings) console.warn('::warning title=AI 总榜::'+message);
+      for (const message of evidenceWarnings(ai)) console.warn('::warning title=AI 同档与专项::'+message);
     } catch (e) {
       console.warn("::warning title=AI 总榜::整期抓取失败，本轮未发布新名次");
       warn("AI 榜抓取失败: " + safeError(e));

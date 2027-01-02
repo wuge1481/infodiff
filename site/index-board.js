@@ -1,16 +1,17 @@
-import {esc,icon,external,matches,prefs} from './ui.js?v=54';
-import {saveFile} from './reader-store.js?v=54';
-import {trendLink,sourceURL,labelTime} from './trend-data.js?v=54';
-import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=54';
+import {esc,icon,external,matches,prefs} from './ui.js?v=55';
+import {saveFile} from './reader-store.js?v=55';
+import {trendLink,sourceURL,labelTime} from './trend-data.js?v=55';
+import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=55';
 
-import {currentV2,snapshotExport,tierWidth} from './consensus-v2.js?v=54';
+import {currentV2,snapshotExport,tierWidth} from './consensus-v2.js?v=55';
 
-import {commonPanel,exportCommon} from './comparable.js?v=54';
-import {commonView,summary,pairCheck,panelURL} from './compare-board.js?v=54';
-import {classicData,classicCommit,classicDigest,originalSources} from './ai-classic.js?v=54';
-import {profiles,currentV3} from './consensus-v3.js?v=54';
-import {initExperience,renderExperience} from './experience-board.js?v=54';
-import {initValue,renderValue} from './ai-value.js?v=54';
+import {commonPanel,exportCommon} from './comparable.js?v=55';
+import {commonView,summary,pairCheck,panelURL} from './compare-board.js?v=55';
+import {classicData,classicCommit,classicDigest,originalSources} from './ai-classic.js?v=55';
+import {profiles,currentV3} from './consensus-v3.js?v=55';
+import {initExperience,renderExperience} from './experience-board.js?v=55';
+import {fairState,renderFair,initFair} from './fair-board.js?v=55';
+import {initValue,renderValue} from './ai-value.js?v=55';
 
 const views={list:'总榜',common:'同源对照',watch:'观察名单',compare:'两两对比',preference:'人类偏好',method:'评分方法'};
 const shortcuts={fresh:'新上架',usage:'Token 用量',arcPrize:'抽象推理',simpleBench:'常识推理',mathArena:'数学竞赛',terminalBench:'终端任务',eqBench:'情境对话',arenaChinese:'中文对话'};
@@ -39,11 +40,12 @@ function indexState(parts=[]) {
   // 旧的 /compare、/watch、/method 和 /list 书签始终按 v1 解读。
   if(!parts[0]){
     const saved=prefs.get('ai-edition');
-    parts=['v1','v2','v2/classic','v2/original','v3','value'].includes(saved)?saved.split('/'):['v3'];
+    parts=['v1','v2','v2/classic','v2/original','v3','value','fair'].includes(saved)?saved.split('/'):['fair'];
   }
-  const explicit=['v1','v2','v3','value'].includes(parts[0]);
+  const explicit=['v1','v2','v3','value','fair'].includes(parts[0]);
   const edition=explicit?parts[0]:'v1';
   if(explicit)parts=parts.slice(1);
+  if(edition==='fair')return fairState(parts);
   if(edition==='v3'||edition==='value')return {edition,view:'list',limit:15,
     profile:Object.hasOwn(profiles,parts[0])?parts[0]:'general'};
   const variant=edition==='v2'&&['original','classic'].includes(parts[0])?parts[0]:'';
@@ -249,7 +251,7 @@ function methodology(index) {
     <p>${external('https://github.com/wuge1481/infodiff/blob/main/site/consensus'+(second?'-v2':'')+'.js','查看算法源码 ↗')}　${external('https://github.com/wuge1481/infodiff/blob/main/docs/MODELS.md','完整说明 ↗')}</p>
   </section>`;
 }
-const liveLink='<a href="./benchlm.html?v=54" target="_blank" rel="noopener noreferrer">BenchLM 实时原榜 ↗</a>';
+const liveLink='<a href="./benchlm.html?v=55" target="_blank" rel="noopener noreferrer">BenchLM 实时原榜 ↗</a>';
 const archiveLink='<a href="#airank/v2/previous">旧六源回看</a>';
 const benchCredit=()=>external('https://benchlm.ai/','Data from BenchLM.ai')+' ('+external('https://creativecommons.org/licenses/by-nc/4.0/','CC BY-NC 4.0')+')';
 const valsCredit=()=>external('https://www.vals.ai/benchmarks/vals_index','Vals AI')+' ('+external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+')';
@@ -292,7 +294,7 @@ const legacyURL=(url,cfg)=>cfg.variant?url.replace(/^#airank\/v2(?=\/|$)/,'#aira
 const classicFile='https://github.com/wuge1481/infodiff/blob/'+classicCommit+'/site/data/airank.json';
 function switcher(cfg){
   const active=cfg.edition+(cfg.variant?'/'+cfg.variant:'');
-  const nav=[['v3','v3','体验总榜'],['value','$','性价比'],['v2/classic','v2','标准分'],['v1','v1','得票率']];
+  const nav=[['fair','≋','同档榜'],['v3','v3','体验总榜'],['value','$','性价比'],['v2/classic','v2','标准分'],['v1','v1','得票率']];
   return `<nav class="rx-nav panel" aria-label="AI 总榜版本">${nav.map(([id,tag,label])=>`<a data-index-edition="${id}" href="#airank/${id}" ${id.split('/')[0]===cfg.edition?'aria-current="page"':''}><b>${tag}</b>${label}</a>`).join('')}</nav>`+
     (cfg.edition==='v2'?`<section class="rx-period"><nav aria-label="v2 数据版本">
       ${[['v2/classic','12 月 28 日原版'],['v2/original','原规则看本期'],['v2','本期 · 替代源']].map(([id,label])=>`<a data-index-edition="${id}" href="#airank/${id}" ${active===id&&cfg.view!=='previous'?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
@@ -301,6 +303,7 @@ function switcher(cfg){
 }
 function renderIndex(data,state,empty) {
   const cfg=state.index||indexState(),nav=switcher(cfg);
+  if(cfg.edition==='fair')return nav+renderFair(data,{...state,index:cfg});
   if(cfg.edition==='v3')return nav+renderExperience(data,{...state,index:cfg},empty);
   if(cfg.edition==='value')return nav+renderValue(currentV3(data),data,state);
   let body=renderLegacy(selectedData(data,cfg),state,empty);
@@ -340,6 +343,7 @@ function renderLegacy(data,state,empty) {
   </div>`;
 }
 function initIndex({main,state,render,notify}) {
+  initFair({main,state,render,notify});
   initExperience({main,state,render,notify});
   initValue({main,state,render,notify});
   main.addEventListener('change',e=>{

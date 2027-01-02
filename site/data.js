@@ -1,4 +1,4 @@
-import {rescueFile} from './rescue-store.js?v=54';
+import {rescueFile} from './rescue-store.js?v=55';
 // 同一路径的并发请求共享一个 Promise。手动刷新开始后，旧响应不再写入新一轮缓存。
 const checks = {
   hardware: d=>d.version===1&&Array.isArray(d.items)&&d.feeds&&d.marks&&typeof d.updatedAt==='string',

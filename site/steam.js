@@ -1,5 +1,5 @@
-import {sourceBrief} from './steam-facts.js?v=54';
-import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=54';
+import {sourceBrief} from './steam-facts.js?v=55';
+import { chip, esc, external, icon, matches, safeUrl, stamp } from './ui.js?v=55';
 
 // While browsing the public board we only request a yes/no access check.
 // The isolated games page is the only place that decrypts the collection.

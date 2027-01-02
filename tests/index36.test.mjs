@@ -98,9 +98,9 @@ test('v2 回算与实时榜逐项一致，历史源的附带分不补缺，趋�
   assert.ok(!replayV2(t.focus).byId.has(weak.id));
 });
 
-test('默认 v2，旧深链固定 v1，版本偏好和显式链接互不覆盖，投票独立且转义配置名',()=>{
+test('默认同档，旧深链固定 v1，版本偏好和显式链接互不覆盖，投票独立且转义配置名',()=>{
   const d=fixture();
-  assert.equal(indexState([]).edition,'v3');
+  assert.equal(indexState([]).edition,'fair');
   assert.equal(indexState(['method']).edition,'v1');
   assert.equal(indexState(['v2','compare','alpha%2F2']).left,'alpha/2');
   assert.match(html(d,['v2']),/metric=v2/);

@@ -203,7 +203,7 @@ test('本机和自托管站点支持旧账号书签，扫码相机只在两个�
   const short=await fetch(base+'/account?from=bookmark');
   assert.equal(short.status,200);
   assert.equal(await short.text(),await (await fetch(base+'/account.html')).text());
-  for(const path of ['/account','/','/plan.html','/screen.html?v=54','/games.html','/pair.html']){
+  for(const path of ['/account','/','/plan.html','/screen.html?v=55','/games.html','/pair.html']){
     const r=await fetch(base+path);
     assert.equal(r.headers.get('x-frame-options'),'DENY');
     assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'none'/);

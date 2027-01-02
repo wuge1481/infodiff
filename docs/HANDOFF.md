@@ -2,6 +2,12 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2027-01-02 · 同档比较、智能体任务与中文能力（资源版本 55）
+
+- 从 `64d91f2` 开启 `codex/v55-ai-evidence`，[在 #4 协调](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8305878476)后开发。已快进同步 `5b6faaf` 的定时数据。未手改发布数据、历史快照或工作流。若仅回退前端，优先使用明确的 `#airank/v3` 或 `#airank/v2/classic`。
+- 新用户默认 [同档比较](https://wuge1481.github.io/infodiff/#airank/fair)，原有偏好、v1、v2、v3、性价比与经典日保留。新接入 [同档原表](https://wuge1481.github.io/infodiff/#airank/fair/raw)、[智能体](https://wuge1481.github.io/infodiff/#airank/fair/agents)、[中文能力](https://wuge1481.github.io/infodiff/#airank/fair/chinese)与[历史回测](https://wuge1481.github.io/infodiff/#airank/fair/history)。请按 [MODELS](MODELS.md) 和[独立维护手册](DEEPSEEK.md)核对任务、档位、工具、日期、来源和数据缺口。
+- 本地用实际公开表复算，并测试三种浏览器引擎、窄屏、导出、中文答卷隐私、资源离线和旧版切换。没有实体手机验证。未能验证不同厂商的实际推理预算完全相同。外部源的同档历史不足以逐日重建新榜。正式合并、抓取和发布结果见 #4 交接。
+
 ## 2027-01-02 · AI 体验总榜、经典版与性价比（资源版本 53）
 
 - 后续显示修正使用 `codex/v53-ai-readability` 和静态资源版本 54。窄屏八维标签沿用对应色块的前景色，等权方案保留 87.5% 等实际覆盖率。两次发布使用相同的 v3 计分规则和回测记录。

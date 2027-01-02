@@ -1,16 +1,16 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {indexState,renderIndex} from '../site/index-board.js?v=54';
-import {prefs} from '../site/ui.js?v=54';
-import {audit} from '../site/ai-audit.js?v=54';
-import {currentV3} from '../site/consensus-v3.js?v=54';
+import {indexState,renderIndex} from '../site/index-board.js?v=55';
+import {prefs} from '../site/ui.js?v=55';
+import {audit} from '../site/ai-audit.js?v=55';
+import {currentV3} from '../site/consensus-v3.js?v=55';
 const data=JSON.parse(readFileSync(new URL('../site/data/airank.json',import.meta.url)));
 const view=(parts,d=data,query='')=>renderIndex(d,{index:indexState(parts),query},()=>'<p>空榜</p>');
 
 test('版本偏好可记住经典期次，显式链接、切换和旧入口彼此独立',()=>{
-  assert.equal(indexState().edition,'v3');
-  for(const edition of ['v1','v2','v2/classic','v2/original','value','v3']){
+  assert.equal(indexState().edition,'fair');
+  for(const edition of ['v1','v2','v2/classic','v2/original','value','v3','fair']){
     prefs.set('ai-edition',edition);
     const actual=indexState();
     assert.equal([actual.edition,actual.variant].filter(Boolean).join('/'),edition);

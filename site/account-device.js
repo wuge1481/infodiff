@@ -1,8 +1,8 @@
 // Profiles are encrypted at rest. The only unlock ticket in web storage is
 // wrapped for one non-extractable device key, which is revoked on sign out.
-import {freshId,resumeProfile,sealProfile,unsealProfile} from './account-crypto.js?v=54';
-import {cleanProfile} from './account-data.js?v=54';
-import {loginSlots,storedLogin} from './account-scope.js?v=54';
+import {freshId,resumeProfile,sealProfile,unsealProfile} from './account-crypto.js?v=55';
+import {cleanProfile} from './account-data.js?v=55';
+import {loginSlots,storedLogin} from './account-scope.js?v=55';
 const dbName='infodiff-accounts-1',storeName='vault';
 export const activeKey=loginSlots.owner,pulseKey='infodiff-account-update';
 let handle;

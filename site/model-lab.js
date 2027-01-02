@@ -1,8 +1,8 @@
-import {esc, icon, external, prefs} from './ui.js?v=54';
+import {esc, icon, external, prefs} from './ui.js?v=55';
 import {
   valid, buildLab, dimensions, media, tracks, presets, readSettings, suggest,
   selectedRows, profileCost, estimate, trackSources
-} from './model-metrics.js?v=54';
+} from './model-metrics.js?v=55';
 
 const storage='model-lab-v1';
 const number=(n,decimals=2)=>valid(n)?n.toLocaleString('zh-CN',{maximumFractionDigits:decimals}):'—';
@@ -230,7 +230,7 @@ export function renderModelLab(data,state) {
   lab.db=db;
   return `<section class="ml" aria-label="AI 模型选型">
     ${hero(db,lab,data)}
-    ${db.boards.has('benchGecko')?`<p class="ml-caption">${external('https://benchgecko.ai/','Source: BenchGecko')} · ${db.boards.get('benchGecko').stale?'本期综合源暂不可用。':'可选「当期综合」使用 BenchGecko、Epoch 与 AA。'}BenchLM 各项保留历史成绩。<a href="./benchlm.html?v=54" target="_blank" rel="noopener noreferrer">实时原榜 ↗</a></p>`:''}
+    ${db.boards.has('benchGecko')?`<p class="ml-caption">${external('https://benchgecko.ai/','Source: BenchGecko')} · ${db.boards.get('benchGecko').stale?'本期综合源暂不可用。':'可选「当期综合」使用 BenchGecko、Epoch 与 AA。'}BenchLM 各项保留历史成绩。<a href="./benchlm.html?v=55" target="_blank" rel="noopener noreferrer">实时原榜 ↗</a></p>`:''}
     <div class="ml-tabs" role="group" aria-label="选型方向">${Object.entries(tracks).map(([k,title])=>button('track',k,title,k===lab.s.track)).join('')}</div>
     <div class="ml-layout">${controls(lab,lab.s)}
       <section class="ml-results" aria-label="模型结果">${results(db,lab,state.query)}</section>

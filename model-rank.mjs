@@ -321,7 +321,7 @@ export function geckoBoard(data,lookup=new Map(),asOf=new Date().toISOString().s
 }
 
 // Epoch 的机构、版本等列可能包含逗号或换行，支持双引号和 CSV 转义。
-function parseCsv(csv) {
+export function parseCsv(csv) {
   const rows = [];
   let cells = [], value = '', quoted = false;
   for (let i=0;i<=csv.length;i++) {
