@@ -74,6 +74,7 @@ node serve.mjs
 ### 新榜单的离线检查
 
 - `node ops/check-weights.mjs` 在本地分卷比较两种权重。标准分与旧版共同对手得票率的回算规则见[总榜说明](MODELS.md)。不要重写旧榜史料或为特定型号调权重。
+- 在 `update` 的抓取日志搜「AI 总榜 v2」。用[计分依据](https://wuge1481.github.io/infodiff/#airank/v2/method)核对计分来源、各源日期、参照与入榜数，并抽查历史回看。即使 workflow 成功也要检查警告。BenchLM 旧综合及八个专题停止更新，保留旧版标识是预期行为。只向 [Source: BenchGecko](https://benchgecko.ai/) 的公开接口读取当前替代综合分，沿用旧版时不计票。若 5 源或更少，查状态码、分页和上游变更，勿强行改日期或权重。切勿将 BenchLM 个人复算的密钥或输出接入公开流程。
 - `node --test tests/common37.test.mjs` 检查 v2 同源对照、共同评测数量、缺测和固定参赛者的名次变化。搜索和切换组合不会改变原 v1、v2。
 - [地区职业与年鉴](PAY.md)由同一更新流程每周检查，用 `python pay/collect.py --due` 查看是否到期。失败时先看[目录](https://wuge1481.github.io/infodiff/#careers/regions)与工作流日志。同年修订、未识别版式和可疑分位数需核实。未安装 Python 或缺少读取器时可继续使用已发布的档案。维护时先运行 `node --test tests/pay37.test.mjs tests/atlas37.test.mjs`。私人计划保持独立。
 - `node ops/audit-history.mjs` 只在可信的本地 Git 副本执行。对命中项私下核实，禁止贴出未脱敏内容。具体限制见[安全说明](../SECURITY.md)。

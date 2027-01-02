@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; frame-src https://benchlm.ai/embed/leaderboard; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>BenchLM 实时原榜 · 每日信息差</title>
+  <link rel="stylesheet" href="./benchlm.css?v=52">
+  <script type="module" src="./benchlm.js?v=52"></script>
+</head>
+<body>
+  <main>
+    <nav><a href="./#airank/v2">← 信息差 AI 总榜</a><a href="./#airank/v2/previous">旧六源回看</a></nav>
+    <header>
+      <div>BENCHLM　 /　 OFFICIAL WIDGET</div>
+      <h1>BenchLM 实时原榜</h1>
+      <p>官方组件直接展示最新发布结果，独立于本站总榜。切换专题可查看不同能力的原榜。</p>
+    </header>
+    <section aria-label="查看官方榜单">
+      <div class="choices">
+        <label>专题 <select id="category"></select></label>
+        <label>显示 <select id="count">
+          <option value="5">前 5 名</option><option value="10" selected>前 10 名</option><option value="15">前 15 名</option><option value="20">前 20 名</option><option value="25">前 25 名</option>
+        </select></label>
+        <a href="https://benchlm.ai/" target="_blank" rel="noopener noreferrer" id="original">完整原榜 ↗</a>
+      </div>
+      <div id="widget"></div>
+      <p class="credit"><a href="https://benchlm.ai/" target="_blank" rel="noopener noreferrer">BenchLM.ai</a></p>
+    </section>
+    <footer><span id="status" role="status"></span>若组件未显示，可打开完整原榜或查看<a href="./#benchmarks/benchlm">本站留存的历史原分</a>。</footer>
+    <noscript>请启用 JavaScript 加载官方组件，或点击「完整原榜」。</noscript>
+  </main>
+</body>
+</html>

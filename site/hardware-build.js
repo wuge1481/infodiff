@@ -1,4 +1,4 @@
-import {available,channels,localDay,marketRow,names,sourceOf} from './hardware-core.js?v=51';
+import {available,channels,localDay,marketRow,names,sourceOf} from './hardware-core.js?v=52';
 
 export const slots=['cpu','mb','gpu','ram','ssd','hdd','cooler','psu','case','monitor','mouse','keyboard','headset','pad'];
 // An external drive may be budgeted as an accessory, but cannot fill the

@@ -1,9 +1,9 @@
-import {cloudOrigin,endpoint} from './account-config.js?v=51';
-import {makeDeviceKey,currentDevice,deviceGeneration} from './account-device.js?v=51';
-import {signInLinked,startSession} from './account-session.js?v=51';
-import {readInvitation,phonePair,leavePair} from './account-pair.js?v=51';
-import {countdown,digits,timePill,safeMessage,icon,spinner} from './pair-ui.js?v=51';
-import {esc} from './ui.js?v=51';
+import {cloudOrigin,endpoint} from './account-config.js?v=52';
+import {makeDeviceKey,currentDevice,deviceGeneration} from './account-device.js?v=52';
+import {signInLinked,startSession} from './account-session.js?v=52';
+import {readInvitation,phonePair,leavePair} from './account-pair.js?v=52';
+import {countdown,digits,timePill,safeMessage,icon,spinner} from './pair-ui.js?v=52';
+import {esc} from './ui.js?v=52';
 
 const mobile=document.querySelector('#mobile'),net=document.querySelector('#mobile-net');
 const button=(step,label,cls='')=>'<button type="button" data-step="'+step+'" class="'+cls+'">'+label+'</button>';
@@ -89,7 +89,7 @@ async function login(camera,trust){
         '<p>把整个二维码放入方框内。识别后会自动向电脑申请登录。</p>'+
         '<div class="pair-actions">'+cancel+'</div>','camera');
       const video=mobile.querySelector('video');
-      const {readCamera}=await import('./pair-camera.js?v=51');
+      const {readCamera}=await import('./pair-camera.js?v=52');
       if(job!==f)return;
       const value=await readCamera(video,f.camera.signal);
       if(job!==f)return;
@@ -146,7 +146,7 @@ async function login(camera,trust){
 mobile.addEventListener('click',e=>{
   const step=e.target.closest('[data-step]')?.dataset.step;
   if(step==='issue'&&ownerSession){
-    import('./account-pair-host.js?v=51').then(m=>m.showPairing(ownerSession)).catch(failed);
+    import('./account-pair-host.js?v=52').then(m=>m.showPairing(ownerSession)).catch(failed);
   }else if(step==='cancel'){stop();landing()}
   else if(step==='camera'||step==='request')login(step==='camera',!!document.querySelector('#pair-trust')?.checked);
 });

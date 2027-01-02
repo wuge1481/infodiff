@@ -1,5 +1,5 @@
 // 抓取与旧备份的单期预览共用同一份投影。只保存身份、数值和核对所需的时间，不复制解读。
-import {ballots,buildIndex} from './consensus.js?v=51';
+import {sourceDefinitions as ballots,buildIndex} from './consensus.js?v=52';
 
 const METHOD='infodiff-ai-v1';
 const LAUNCH=Date.parse('2026-12-26T09:22:18Z'); // 273e90f 在 main 上启用总榜 v1
@@ -148,6 +148,7 @@ function validBook(book) {
       s.digest!==undefined&&(typeof s.digest!=='string'||!/^[0-9a-f]{64}$/.test(s.digest))||
       s.sha!==null&&(!shaOK(s.sha)||commits.has(s.sha))||typeof s.legacy!=='boolean'||s.backcast!==(Date.parse(s.at)<LAUNCH)||
       !object(s.series)||!object(s.sources)||!Array.isArray(s.voters)||!s.voters.every(k=>ballots.some(b=>b.key===k))||
+      new Set(s.voters).size!==s.voters.length||s.voters.includes('benchlm')&&s.voters.includes('benchGecko')||
       !rows(s.prices,(_,a,b,t)=>(quote(a)||a===null)&&(quote(b)||b===null)&&(a!==null||b!==null)&&[-1,0,1].includes(t))||
       !rows(s.ranked,(_,r,v,n,b,w)=>positive(r)&&r<=s.ranked.length&&finite(v)&&v>=0&&v<=100&&positive(n)&&n>=2&&n<s.ranked.length&&
          positive(b)&&positive(w)&&b<=r&&r<=w&&w<=s.ranked.length))return false;

@@ -1,9 +1,9 @@
-import {matches} from './ui.js?v=51';
-import {localModels} from './catalog.js?v=51';
-import {hardware, reference} from './model-cards.js?v=51';
+import {matches} from './ui.js?v=52';
+import {localModels} from './catalog.js?v=52';
+import {hardware, reference} from './model-cards.js?v=52';
 
 export const dimensions={
-  benchlm:'BenchLM 综合',epoch:'Epoch ECI',intelligence:'AA 智能指数',
+  benchlm:'BenchLM 综合',epoch:'Epoch ECI',intelligence:'AA 智能指数',benchGecko:'BenchGecko 综合',
   benchlm_reasoning:'推理',benchlm_math:'数学',benchlm_coding:'编程',benchlm_agentic:'智能体',
   benchlm_instructionFollowing:'指令遵循',benchlm_multimodalGrounded:'多模态理解',benchlm_knowledge:'知识',
 };
@@ -15,6 +15,7 @@ export const tracks={
 };
 export const defaults={benchlm:40,epoch:30,intelligence:30};
 export const presets={
+  current:{name:'当期综合',weights:{benchGecko:40,epoch:30,intelligence:30}},
   balanced:{name:'综合均衡',weights:defaults},
   research:{name:'研究与推理',weights:{benchlm_knowledge:25,benchlm_reasoning:45,benchlm_math:30}},
   develop:{name:'开发与工具',weights:{benchlm_coding:50,benchlm_agentic:35,benchlm_instructionFollowing:15}},

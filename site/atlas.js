@@ -1,8 +1,8 @@
-import { esc, matches, icon, external, stamp, prefs } from './ui.js?v=51';
-import { localModels } from './catalog.js?v=51';
-import { architecture, renderLandscape } from './discover.js?v=51';
+import { esc, matches, icon, external, stamp, prefs } from './ui.js?v=52';
+import { localModels } from './catalog.js?v=52';
+import { architecture, renderLandscape } from './discover.js?v=52';
 
-const TOP_DIFF_BOARDS = ['intelligence', 'arenaText', 'arenaWebdev', 'benchlm'];
+const TOP_DIFF_BOARDS = ['intelligence', 'arenaText', 'arenaWebdev', 'benchGecko', 'benchlm'];
 const DIFF_KEY = 'airank-prev-v1';
 function daysOld(dateStr) {
   if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
@@ -31,9 +31,9 @@ function boardOptionLabel(b) {
   return b.title + flag;
 }
 function renderQuickPicks(all) {
-  const byKey = key => all.find(b => b.key === key && b.items?.length);
+  const byKey = key => all.find(b => b.key === key && b.items?.length && !b.stale);
   const pickOpen = () => {
-    const pool = [byKey('intelligence'), byKey('arenaText'), byKey('benchlm')].filter(Boolean);
+    const pool = [byKey('intelligence'), byKey('arenaText'), byKey('benchGecko'), byKey('benchlm')].filter(Boolean);
     const src = pool[0];
     if (!src) return null;
     const rows = src.items.filter(r => r.open === true).slice(0, 3);
@@ -65,7 +65,7 @@ function renderQuickPicks(all) {
 function renderModelDiff(all, data) {
   const curSnap = { date: data?.date || stamp(data?.updatedAt) || '', boards: {} };
   for (const k of TOP_DIFF_BOARDS) {
-    const b = all.find(x => x.key === k && x.items?.length);
+    const b = all.find(x => x.key === k && x.items?.length && !x.stale);
     if (!b) continue;
     curSnap.boards[k] = { title: b.title, ranks: Object.fromEntries(b.items.slice(0, 30).filter(r => known(r.rank)).map(r => [r.name, r.rank])) };
   }
@@ -116,6 +116,7 @@ const metrics = {score:'分数',elo:'Elo',eci:'ECI',overall:'综合分',intellig
 const links = [
   ['Artificial Analysis','https://artificialanalysis.ai/leaderboards/models','语言模型智能指数、推理速度与成本。本站智能指数经 OpenRouter 获取。'],
   ['BenchLM','https://benchlm.ai/methodology','多项基准聚合。点估计和区间一起看，分数接近不代表有显著差距。'],
+  ['BenchGecko','https://benchgecko.ai/methodology','在各项评测换算到 0–100 后取均值。型号的评测覆盖不同，本站按官方发布名次展示。'],
   ['Arena','https://arena.ai/leaderboard','匿名模型对战，人类偏好与客观任务分开解读。'],
   ['Design Arena','https://www.designarena.ai/','按任务比较设计产物，网页和图像属于不同赛道。'],
   ['OpenRouter','https://openrouter.ai/models','模型版本、模态、上下文和路由报价。'],
@@ -138,7 +139,7 @@ function atlasState() {
 }
 function domainFor(key,b) {
   if (key==='text') return 'code';
-  if (['benchlm','epoch','intelligence','livebench','fresh','usage'].includes(key)) return 'all';
+  if (['benchGecko','benchlm','epoch','intelligence','livebench','fresh','usage'].includes(key)) return 'all';
   if (/^benchlm_/.test(key)) return /coding|agentic/.test(key)?'code':'text';
   if (key==='arcPrize'||key.startsWith('aa_')) return 'research';
   if (key.startsWith('arena_')) return /image|logo|graphicdesign/.test(key)?'image':'code';
@@ -181,6 +182,7 @@ function makeBoards(data) {
     const rows=b.items.filter(r=>(r?.name||r?.model) && (metric==='catalog'||(metric==='created'?/^\d{4}-\d\d-\d\d$/.test(r.created):known(r[metric]))));
     if (!rows.length) continue;
     const board={...b,key,metric,unit:b.unit||(key==='arcPrize'?'%':''),title:b.title||names[key]||b.source,domain:domainFor(key,b)};
+    if(key==='benchlm'||key.startsWith('benchlm_'))delete board.dataUrl;
     board.items=rows.map(r=>{
       const rank=known(r.rank)?r.rank:null;
       const row={...r,profile:undefined,rank,rawName:r.name,name:cleanName(r),tier:tierFor(rank),value:r[metric],purpose:tokens(r.purpose)||labels[board.domain]};
@@ -188,7 +190,7 @@ function makeBoards(data) {
     });
     out.push(board);
   }
-  const leading=['benchlm','intelligence','epoch','livebench','fresh','usage','arcPrize','simpleBench','terminalBench','mathArena','eqBench','arenaText','arenaWebdev','imageGen','imageEdit','textToVideo','imageToVideo','tts','musicGen','valsIndex'];
+  const leading=['benchGecko','benchlm','intelligence','epoch','livebench','fresh','usage','arcPrize','simpleBench','terminalBench','mathArena','eqBench','arenaText','arenaWebdev','imageGen','imageEdit','textToVideo','imageToVideo','tts','musicGen','valsIndex'];
   const priority=b=>leading.includes(b.key)?leading.indexOf(b.key):100;
   out.sort((x,y)=>priority(x)-priority(y));
   const profiles=new Map();
@@ -394,6 +396,8 @@ function renderAtlas(data,state,empty) {
   const next=match.length?`<div class="asearch"><span>其他榜单也有匹配</span>${match.slice(0,a.moreMatches?undefined:5).map(([t,n])=>action('board',t.key,esc(t.title)+' · '+n)).join('')}${match.length>5?action('matches','',a.moreMatches?'收起':'展开全部 '+match.length+' 榜'):''}</div>`:'';
   const detailsOpen=a.filters;
   const refs=[[b.url,'原榜'],[b.methodUrl,'计分方法'],[b.dataUrl,'数据']].filter(([url],i,arr)=>url&&arr.findIndex(([v])=>v===url)===i);
+  const bench=b.key==='benchlm'||b.key.startsWith('benchlm_');
+  const gecko=data.boards?.benchGecko;
   return `<div class="atlas">
     <header class="ahead"><span class="contours" aria-hidden="true"></span><div class="atitle">
       <div class="akicker"><i></i> MODEL ATLAS <span>/</span> ${esc(data.date||stamp(data.updatedAt)||'模型图谱')}</div>
@@ -404,6 +408,12 @@ function renderAtlas(data,state,empty) {
     ${a.board?`<p class="ix-return"><a href="#benchmarks">← 全部原榜与选型速查</a>
       ${a.board!==b.key?'该榜暂不可用，当前显示 '+esc(b.title):''}</p>`:
       renderQuickPicks(all)+renderModelDiff(all,data)+renderLandscape(data,state.query)}
+    ${bench||gecko&&(!a.board||b.key==='benchGecko')?`<section class="ix-supply panel" aria-label="综合原榜">
+      <div>${gecko?external('https://benchgecko.ai/','Source: BenchGecko'):''}
+        <small>${bench?'本站保留 BenchLM 归档成绩，实时数据可在官方组件查看。':'BenchLM 实时榜与本站计分来源独立展示。'}</small></div>
+      <nav>${bench&&gecko?'<a href="#benchmarks/benchGecko">BenchGecko 综合</a>':'<a href="#airank/v2/previous">旧六源回看</a>'}
+        <a target="_blank" rel="noopener noreferrer" href="./benchlm.html?v=52#${bench?encodeURIComponent(b.category||'overall'):'overall'}">BenchLM 实时原榜 ↗</a></nav>
+    </section>`:''}
     <div class="adomains" role="group" aria-label="模型领域">${menu}</div>
     <div class="atable panel">
       <div class="atools">

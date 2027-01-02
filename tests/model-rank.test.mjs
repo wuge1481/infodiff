@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchModelRank, hasRankings, AIRANK_VERSION } from '../model-rank.mjs';
+import { fetchModelRank, hasRankings, AIRANK_VERSION, benchArchive } from '../model-rank.mjs';
 
 const model = {
   name:'Anthropic: Test 2.0', id:'anthropic/test-2.0', canonical_slug:'anthropic/test-2.0-20260314',
@@ -35,12 +35,16 @@ const csv = [
   'Empty,Missing,,,,,Lab,France,API access,Closed weights,',
 ].join('\r\n');
 
-function snapshot({models=[model], bench=benchlm, epoch=csv, live, calls=[], ...options}={}) {
+const gecko={source:'BenchGecko',as_of:new Date().toISOString().slice(0,10),
+  attribution:'Source: BenchGecko',meta:{page:1,limit:200,total:24},data:Array.from({length:24},(_,i)=>({
+    provider:'Anthropic',name:i?'Sample '+i:'Test 2.0',slug:'sample-'+i,avg_score:91-i,rank:i+1
+  }))};
+function snapshot({models=[model], index=gecko, epoch=csv, live, calls=[], ...options}={}) {
   return fetchModelRank({
     async readJSON(url) {
       calls.push(url);
       if (url.includes('openrouter.ai')) return {data:models};
-      if (url.includes('benchlm.ai')) return bench;
+      if (url.includes('benchgecko.ai')) return index;
       if (live && url.includes('api.github.com')) return Object.keys(live).map(name=>({url:name,name}));
       if (live?.[url]) return {content:Buffer.from(live[url]).toString('base64')};
       throw new Error('offline');
@@ -93,8 +97,8 @@ test('按模型版本去重并保留真实报价，免费渠道、开放权重�
   assert.equal(second.priceOut,null);
 });
 
-test('BenchLM 使用原厂商、原名次、分类分、证据与区间，精确跨源匹配价格',async()=>{
-  const board = await snapshot();
+test('BenchLM 授权旧档保留厂商、名次、分类分、证据与区间，精确跨源匹配价格',()=>{
+  const board = benchArchive(benchlm,[model]);
   const [first,pro,other] = board.benchlm.items;
   assert.equal(first.name,sample.model);
   assert.equal(first.company,sample.creator);
@@ -111,9 +115,9 @@ test('BenchLM 使用原厂商、原名次、分类分、证据与区间，精确
   assert.equal(other.priceIn,undefined);
   assert.equal(board.benchlm.date,'2026-11-20');
   assert.equal(board.benchlm.license,'CC BY-NC 4.0');
-  assert.equal(board.boards.benchlm_coding.items[0].score,92.23);
+  assert.equal(board.benchlm_coding.items[0].score,92.23);
   const duplicate = {...model,id:'anthropic/test-variant',canonical_slug:'anthropic/test-variant'};
-  const ambiguous = await snapshot({models:[model,duplicate]});
+  const ambiguous = benchArchive(benchlm,[model,duplicate]);
   assert.equal(ambiguous.benchlm.items[0].priceIn,undefined);
 });
 
@@ -171,18 +175,26 @@ test('LiveBench API 限流时读取官方页面默认版本，精确匹配推理
 
 test('单源失败只沿用该源的原始时间，同日只重试失效项，全失败没有新榜',async()=>{
   const previous = {...await snapshot(),schemaVersion:AIRANK_VERSION};
-  const partial = await snapshot({previous,bench:{}});
+  const archived=benchArchive(benchlm,[model]);
+  previous.benchlm={...archived.benchlm,updatedAt:benchlm.generatedAt};
+  previous.boards.benchlm_coding=archived.benchlm_coding;
+  const partial = await snapshot({previous,index:{}});
+  assert.deepEqual(partial.boards.benchGecko,{...previous.boards.benchGecko,stale:true});
   assert.equal(partial.benchlm.stale,true);
   assert.equal(partial.boards.benchlm_coding.stale,true);
   assert.equal(partial.benchlm.updatedAt,previous.benchlm.updatedAt);
   assert.ok(!partial.text.stale);
   const calls = [];
   const retried = await snapshot({previous:{...partial,schemaVersion:AIRANK_VERSION},retry:true,calls});
-  assert.ok(!retried.benchlm.stale);
-  assert.equal(retried.benchlm.items[0].priceIn,2);
+  assert.ok(retried.benchlm.stale);
+  assert.equal(retried.benchlm.updatedAt,benchlm.generatedAt);
+  assert.ok(!retried.boards.benchGecko.stale);
+  assert.equal(retried.boards.benchGecko.items[0].priceIn,2);
+  assert.equal(calls.filter(url=>url.includes('benchgecko.ai')).length,1);
+  assert.ok(!calls.some(url=>url.includes('benchlm.ai')));
   assert.equal(retried.epoch.updatedAt,partial.epoch.updatedAt);
   assert.ok(!calls.some(url=>url.includes('epoch.ai')));
-  const failed = await snapshot({previous,bench:{},epoch:'',models:[]});
+  const failed = await snapshot({previous,index:{},epoch:'',models:[]});
   assert.equal(hasRankings(failed),false);
   const legacy = await snapshot({previous:{...previous,schemaVersion:4},models:[]});
   assert.equal(legacy.text,null);

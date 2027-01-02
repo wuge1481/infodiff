@@ -1,8 +1,8 @@
-import {esc,icon,matches} from './ui.js?v=51';
-import {ballots} from './consensus.js?v=51';
-import {inspectPanel,matchedPair} from './comparable.js?v=51';
+import {esc,icon,matches} from './ui.js?v=52';
+import {ballots,sourceDefinitions} from './consensus.js?v=52';
+import {inspectPanel,matchedPair} from './comparable.js?v=52';
 
-const label=key=>ballots.find(b=>b.key===key)?.label||key;
+const label=key=>sourceDefinitions.find(b=>b.key===key)?.label||key;
 const sources=keys=>keys.map(label).join(' · ');
 const fmt=s=>Math.abs(s)<.0005?'0.000':(s>0?'+':'')+s.toFixed(3);
 const pairURL=(a,b)=>'#airank/v2/compare/'+encodeURIComponent(a.id)+'/'+encodeURIComponent(b.id);

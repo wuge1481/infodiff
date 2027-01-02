@@ -1,8 +1,8 @@
-import {esc, icon, external, prefs} from './ui.js?v=51';
+import {esc, icon, external, prefs} from './ui.js?v=52';
 import {
   valid, buildLab, dimensions, media, tracks, presets, readSettings, suggest,
   selectedRows, profileCost, estimate, trackSources
-} from './model-metrics.js?v=51';
+} from './model-metrics.js?v=52';
 
 const storage='model-lab-v1';
 const number=(n,decimals=2)=>valid(n)?n.toLocaleString('zh-CN',{maximumFractionDigits:decimals}):'—';
@@ -70,7 +70,7 @@ function hero(db,lab,data) {
 function controls(lab,s) {
   let inner='';
   if (s.track==='mix'||s.track==='value') {
-    inner=`<div class="ml-chips">${Object.entries(presets).map(([k,p])=>button('preset',k,p.name,Object.keys(dimensions).every(d=>(p.weights[d]||0)===(s.weights[d]||0)))).join('')}</div>
+    inner=`<div class="ml-chips">${Object.entries(presets).filter(([k])=>k!=='current'||lab.db.boards.has('benchGecko')&&!lab.db.boards.get('benchGecko').stale).map(([k,p])=>button('preset',k,p.name,Object.keys(dimensions).every(d=>(p.weights[d]||0)===(s.weights[d]||0)))).join('')}</div>
     <details class="ml-weights" ${lab.expanded?'open':''}><summary>调整各项权重 <span>自动归一化 ${icon('down',14)}</span></summary>
     ${Object.entries(dimensions).map(([k,title])=>`<label><span>${title}</span><input type="range" min="0" max="100" step="1" aria-label="${title}权重" data-lab-weight="${k}" value="${s.weights[k]||0}"><output>${s.weights[k]||0}</output></label>`).join('')}</details>
     <div class="ml-pair">${numeric('输入 token','input',s.input,0,1e9)}${numeric('输出 token','output',s.output,0,1e9)}</div>`;
@@ -230,6 +230,7 @@ export function renderModelLab(data,state) {
   lab.db=db;
   return `<section class="ml" aria-label="AI 模型选型">
     ${hero(db,lab,data)}
+    ${db.boards.has('benchGecko')?`<p class="ml-caption">${external('https://benchgecko.ai/','Source: BenchGecko')} · ${db.boards.get('benchGecko').stale?'本期综合源暂不可用。':'可选「当期综合」使用 BenchGecko、Epoch 与 AA。'}BenchLM 各项保留历史成绩。<a href="./benchlm.html?v=52" target="_blank" rel="noopener noreferrer">实时原榜 ↗</a></p>`:''}
     <div class="ml-tabs" role="group" aria-label="选型方向">${Object.entries(tracks).map(([k,title])=>button('track',k,title,k===lab.s.track)).join('')}</div>
     <div class="ml-layout">${controls(lab,lab.s)}
       <section class="ml-results" aria-label="模型结果">${results(db,lab,state.query)}</section>

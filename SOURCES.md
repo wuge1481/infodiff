@@ -70,6 +70,9 @@
 
 ## 模型和其他信息
 
+- [Source: BenchGecko](https://benchgecko.ai/) 提供当前 AI 总榜的一个综合来源。本站从[公开 API](https://benchgecko.ai/api-docs)选取有名次的型号、综合分与名次，自行匹配型号、计算标准分并记录变化。请保留链接和署名，遵循[使用条款](https://benchgecko.ai/terms)。其他评测方的原始数据各有许可。
+- [BenchLM.ai](https://benchlm.ai/) 的[官方组件](https://benchlm.ai/embed)在独立页加载。本站旧授权副本按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 署名展示、筛选、匹配型号并复算历史相对排名。[现行数据条款](https://benchlm.ai/terms#data-access)不允许通过免费内部分析接口向公开站供应新分数。公开总榜和下载不使用这些内部数据。
+
 [模型历史走势](https://wuge1481.github.io/infodiff/#trends) 由本站 [AI 榜历史提交](https://github.com/wuge1481/infodiff/commits/main/site/data/airank.json) 提取。原始成绩、名次和 OpenRouter 报价使用快照当时的数据。历史回算与固定对手是本站衍生统计。各指标的来源、署名、回算规则与缺测限制见[模型说明](docs/MODELS.md#模型历史走势)。[快照索引](https://wuge1481.github.io/infodiff/data/ai-history.json) 与各月分卷随既有抓取流程更新。
 
 [信息差 AI 总榜与模型实验室](docs/MODELS.md) 列出原榜、计分门槛、发布版本匹配和使用限制。v30 增加 [SimpleBench](https://simple-bench.com/)、[MathArena](https://matharena.ai/)、[Terminal-Bench](https://www.tbench.ai/) 与 [EQ-Bench](https://eqbench.com/) 四张公开成绩表。只读取原站的公开榜单字段，不收录考题和回答。总榜仅以其中的 SimpleBench 作为计分项。导出的分值及归属同样遵循各自数据源的条款。历史备用测评记录标有样本和日期，不与新榜拼接。免费文本报价不保证额度和可用性。本地显存按量化和上下文条件估算。

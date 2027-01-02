@@ -1,4 +1,4 @@
-import { chip, esc, external, icon, matches, stamp } from './ui.js?v=51';
+import { chip, esc, external, icon, matches, stamp } from './ui.js?v=52';
 
 const title = {github:'GitHub 热门项目',plugins:'DSH 插件榜',airank:'AI 模型榜'};
 const domains = {
@@ -51,7 +51,7 @@ function rankBoard({key,label,name,tier,rows,source,date,overview,url,descriptio
   if (!body) return '';
   return `<section class="panel block rank-board">
     <h2>${tier?`<span class="rank-tier">${esc(tier)}</span> `:''}${esc(name)}</h2>
-    ${meta?`<small>${esc(meta)}</small>`:''} ${url?external(url,'原榜 ↗','more'):''}
+    ${meta?`<small>${esc(meta)}</small>`:''} ${key==='benchGecko'?external('https://benchgecko.ai/','Source: BenchGecko','more'):url?external(url,'原榜 ↗','more'):''}
     ${description?`<p class="note">${esc(description)}</p>`:''}${body}</section>`;
 }
 
