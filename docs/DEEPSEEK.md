@@ -73,9 +73,16 @@ node serve.mjs
 
 ### 新榜单的离线检查
 
+#### v55 同档比较、智能体与中文
+
+1. 从仓库根目录运行 `node --test tests/fair-index.test.mjs tests/evidence-rank.test.mjs tests/epoch-tasks.test.mjs`，再跑 `node validate.mjs` 与 `node check.mjs`。本地预览看 `#airank/fair`。分享链接里的型号和档位会保留，中文试卷不随链接分享。
+2. 在更新任务中查「AI 同档与专项」以及 `evidence-rank.mjs` 输出。6 个 `fair*` 必须来自同一份 UnifyBench 聚合文件，哈希或评分协议变化先复核。7 个 `eff*` 各自要求同分类、同日、页数及数量完整。`epoch-tasks.mjs` 只取官方包中约定的 10 张 `run*` 内部评测。保持 Node.js 22 最新维护版本，不需安装依赖。5 个 `task*` 使用 Vals 的完整排名表。6 个 `zh*` 与 2 个 `tau*` 取 ReLE 同一提交。未覆盖配置请保留缺测提示。
+3. 页面旧期、样例、来源回退或过期时不参与新对照。通常按数据日期 45 天，ReLE 按 90 天。失败保留最近的原日期与 stale 标记。当天只有新分表缺失时增量补抓，不重算旧榜、不新增模型调用。勿手填数据。来源与授权变化见 [SOURCES](../SOURCES.md)。
+4. `node ops/check-fair.mjs` 需完整 Git 历史与公开 ReLE 源，复算固定的历史样本。前端摘要 `site/fair-audit.js` 与日常抓取独立。更新回测时先审阅输入日期、重复表、缺失项和并列，勿把当前评级套到过去。例行维护不需要 Codex、Gemini、登录或付费密钥。
+
 #### v53 体验榜、性价比与经典版
 
-1. 从仓库根目录运行 `node --test tests/v3-sources.test.mjs tests/consensus-v3.test.mjs tests/ai-value.test.mjs tests/ai-classic.test.mjs`，再运行 `node check.mjs`。用 `node serve.mjs` 预览。先在无偏好的浏览器里打开 `#airank`，核对默认的 `#airank/v3`，再检查 `#airank/v3/daily`、`#airank/v3/dev` 和 `#airank/v3/equal`。日常中文缺中文体验、编程开发缺编程成绩时应进入观察名单。按[总榜说明](MODELS.md)核对来源中位数、维度覆盖与缺测原因。v2 抓取日志不能证明 v3 全部来源可用。
+1. 从仓库根目录运行 `node --test tests/v3-sources.test.mjs tests/consensus-v3.test.mjs tests/ai-value.test.mjs tests/ai-classic.test.mjs`，再运行 `node check.mjs`。用 `node serve.mjs` 预览。直接打开 `#airank/v3` 检查综合体验，再检查 `#airank/v3/daily`、`#airank/v3/dev` 和 `#airank/v3/equal`。日常中文缺中文体验、编程开发缺编程成绩时应进入观察名单。按[总榜说明](MODELS.md)核对来源中位数、维度覆盖与缺测原因。v2 抓取日志不能证明 v3 全部来源可用。
 2. 检查 `site/data/airank.json` 的 `boards`。在 `lab-rank.mjs` 核对 `arenaDocument` 和 `arenaLongQuery`，分别取 [LMArena](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) 的 `document_style_control / overall`、`text_style_control / longer_query`。保留 CC BY 4.0 署名、原日期、推理档、区间及票数。遇到日期倒退或半页响应时，核对该榜是否保留原时间并标为沿用。缺少可用旧表时允许缺项。同日补抓只重试缺失或标旧的阅读榜。
 3. 在 `model-rank.mjs` 核对 OpenRouter 的 `benchmarks.artificial_analysis.coding_agent_index`，入库键为 `aa_coding_agent_index`，数值字段为 `intelligence`。与其他 AA 专题共用模型接口和主路由去重，不能把批量路由重复计分，也不要拿工程指数补缺。仅缺该可选字段且尚无旧记录时，随下次模型接口读取再检查。无需配置新密钥或调用生成模型。
 4. 用 `#airank/value` 切换用量、预算和阶梯价。检查同一路由的输入输出正价、报价采集日及冲突提示。超过 7 天、零价或缺价时不排名。核对导出中的用量、筛选条件和排除原因。能力分与估算月费分别核算。

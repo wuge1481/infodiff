@@ -1,5 +1,5 @@
 // Only these learning keys may be exported. Personal notes, site preferences and credentials stay out.
-import {hasAccountField,profileRead,profileWrite} from './account-scope.js?v=54';
+import {hasAccountField,profileRead,profileWrite} from './account-scope.js?v=55';
 const prefix='infodiff-learn-';
 const volatile=new Map();
 const bad=new Set();

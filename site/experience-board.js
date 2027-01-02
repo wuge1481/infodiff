@@ -1,8 +1,9 @@
-import {esc,external,icon,matches} from './ui.js?v=54';
-import {saveFile} from './reader-store.js?v=54';
-import {trendLink} from './trend-data.js?v=54';
-import {currentV3,axes,exportV3,profiles} from './consensus-v3.js?v=54';
-import {audit} from './ai-audit.js?v=54';
+import {esc,external,icon,matches} from './ui.js?v=55';
+import {saveFile} from './reader-store.js?v=55';
+import {trendLink} from './trend-data.js?v=55';
+import {currentV3,axes,exportV3,profiles} from './consensus-v3.js?v=55';
+import {audit} from './ai-audit.js?v=55';
+import {identity,setting,levels,effortKey} from './fair-core.js?v=55';
 
 const fmt=x=>Number.isFinite(x)?x.toFixed(1):'—';
 const pc=x=>Math.round(x*1000)/10+'%';
@@ -98,6 +99,26 @@ function model(r,board,alternates){
           <small>${t.obs.map(o=>`${esc(o.name)}　原分 ${o.value}${o.votes?' · '+esc(o.votes)+' 票':''}${o.answerRate?' · 作答 '+esc(o.answerRate)+'%':''}`).join('　/　')}</small>`;
       }).join('')}</div>`).join('')}</div></details>`;
 }
+function alignment(data,board,cfg){
+  const rows=board.ranked;
+  if(rows.length<2)return '';
+  const a=rows.find(r=>r.id===cfg.left)||rows[0],b=rows.find(r=>r.id===cfg.right&&r!==a)||rows.find(r=>r!==a);
+  const tags=t=>[...new Set(t?.obs.map(r=>setting(r.name)).filter(Boolean))];
+  const notes=[];
+  for(const t of a.tests){
+    const u=b.tests.find(r=>r.key===t.key);
+    const x=tags(t),y=tags(u);
+    if(!x.length||!y.length)continue;
+    if(!x.some(s=>y.includes(s)))notes.push(t.label+' '+x.join('/')+' 对 '+y.join('/'));
+    else if(t.key==='terminalBench'&&!t.obs.some(x=>u.obs.some(y=>x.agent===y.agent&&setting(x.name)&&setting(x.name)===setting(y.name))))
+      notes.push('终端工具不同');
+  }
+  const pool=levels.flatMap(l=>data.boards?.[effortKey(l)]?.items||[]);
+  const ids=[a,b].map(r=>pool.find(m=>identity(m)===identity(r))?.uid);
+  const link='#airank/fair/raw'+(ids.every(Boolean)?'/max/core/'+ids.map(encodeURIComponent).join('/'):'');
+  return `<aside class="fa-note"><b>跨档综合</b>　v3 汇总同版本的多个配置。${notes.length?'主选与对照的差异包括 '+esc(notes.join('，'))+'。':'部分任务未注明推理档位。'}
+    <a href="${esc(link)}">核对档位与工具 ↗</a></aside>`;
+}
 export function renderExperience(data,state,empty){
   const cfg=state.index,board=currentV3(data,cfg.profile),{profile:p,ranked,watch,sources}=board;
   const usable=sources.filter(s=>!s.reason);
@@ -110,6 +131,7 @@ export function renderExperience(data,state,empty){
       <span>${ranked.length} 款入榜　·　${usable.length} 张表　·　${new Set(usable.map(s=>s.family)).size} 组来源</span></div>
       ${duel(board,cfg)||'<p>本期可比数据不足，暂停排位。你仍可以查看来源状态和历史回测。</p>'}
     </section>
+    ${alignment(data,board,cfg)}
     ${usable.length<sources.length?`<p class="rx-muted">${sources.filter(s=>s.reason).map(s=>s.label).join('、')} 暂未计分，详情见「计分与来源」。</p>`:''}
     <div class="rx-notes">${auditView(p)}${rules(board)}</div>
     <section class="rx-list panel"><div class="rx-head"><h2>${label(p)} <small>${rows.length} 款</small></h2>

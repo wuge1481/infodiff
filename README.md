@@ -88,7 +88,8 @@
 - 点顶栏调色盘即可试用 17 套外观。可以单独改封面、主色、背景纹理、字号、字体、圆角、明暗和信息密度。选择「经典 v10」回到旧版布局。点「保存外观」后在本机生效，自选图片只保存在当前浏览器中。
 - [模型历史](https://wuge1481.github.io/infodiff/#trends) 可从总榜、观察名单和两两对比进入。选择「固定对手排名」观察同一批模型，切换「能力变化」查看同一来源的原始成绩。本站快照始于 2026 年 12 月 11 日，旧榜名次标为历史回算。[覆盖范围与缺测处理](docs/MODELS.md#模型历史走势)。
 - [历年原榜](https://wuge1481.github.io/infodiff/#trends/archive) 可回看 2023 年起的 Arena、SWE-bench 方案、OpenRouter 周报价和附带评测。按半年、一年、整年或自选日期看双线、榜首更替与当期记录。档案自动按周核对，恢复后补抓缺期。「分享此期」保留所选日期，「分享最新」让链接跟随更新。各分榜起止日期不同，详见[档案与来源](docs/MODEL-ARCHIVE.md)。
-- [信息差 AI 总榜](https://wuge1481.github.io/infodiff/#airank) 默认显示 v3，也会记住用户选择的榜单版本。八个维度按场景加权，缺测留空。历史回测展示了与 v2 的差别，原始分、权重和计算门槛见[公开规则](docs/MODELS.md)。
+- [信息差 AI 总榜](https://wuge1481.github.io/infodiff/#airank) 首次默认打开[同档比较](https://wuge1481.github.io/infodiff/#airank/fair)，可切换四项或八项，查看[原表档位](https://wuge1481.github.io/infodiff/#airank/fair/raw)、[智能体实测](https://wuge1481.github.io/infodiff/#airank/fair/agents)、[中文能力与本机短卷](https://wuge1481.github.io/infodiff/#airank/fair/chinese)和[历史回测](https://wuge1481.github.io/infodiff/#airank/fair/history)。同名档位不能保证实际预算相同。
+- [v3 综合体验](https://wuge1481.github.io/infodiff/#airank/v3) 保留原有八维场景和评分，并提示对照型号的档位、工具差异。可记住用户选择的版本。见[计算规则](docs/MODELS.md)和[来源及署名](SOURCES.md)。中文分项引用 [ReLE Benchmark Team 的独立评测](https://github.com/jeinlee1991/chinese-llm-benchmark)，按同一发布重算。
 - v2 可切换 [2026-12-28 原版](https://wuge1481.github.io/infodiff/#airank/v2/classic)、[原规则看本期](https://wuge1481.github.io/infodiff/#airank/v2/original)和[本期含替代源](https://wuge1481.github.io/infodiff/#airank/v2)。v1 保留两两得票率。
 - v1 和 v2 的[当期综合来源](https://wuge1481.github.io/infodiff/#benchmarks/benchGecko)使用 [Source: BenchGecko](https://benchgecko.ai/)。可分别查看 [BenchLM 实时原榜](https://wuge1481.github.io/infodiff/benchlm.html)、[旧六源回看](https://wuge1481.github.io/infodiff/#airank/v2/previous)和[本机个人复算说明](docs/MODELS.md#免费个人复算)。
 - [原始榜单](https://wuge1481.github.io/infodiff/#benchmarks) 按综合、对话、编程、图像、视频、语音、音乐和专业任务区分来源。选择具体分榜后可展开单项、筛选或勾选最多三项对比。「来源与规则」解释梯队、测评口径和原始数据链接。
@@ -113,6 +114,8 @@ infodiff/
 ├── fetch.mjs                # 抓取脚本:新闻 RSS + 天气 + 热搜 + 翻译
 ├── papers.mjs               # 三个 Nature 学科的补查、跨刊筛选和题录校验
 ├── model-history.mjs        # 从历史榜单增量生成月度分卷与目录
+├── evidence-rank.mjs        # 逐档配置、中文与智能体专项
+├── epoch-tasks.mjs          # Epoch AI 自测档位和均分
 ├── reference-rank.mjs       # SimpleBench、MathArena、Terminal-Bench、EQ-Bench
 ├── livebench.mjs            # LiveBench 榜单读取、校验及失败回退
 ├── steam.mjs                # Steam 分栏抓取、失败回退和游戏简报
@@ -135,6 +138,7 @@ infodiff/
 │   ├── consensus.js         # 信息差 AI 总榜 v1
 │   ├── consensus-v2.js      # 标准分、权重对照与历史回算
 │   ├── consensus-v3.js      # 场景权重与版本归组
+│   ├── fair-core.js          # 同档配对与固定分项计分
 │   ├── experience-board.js  # 八维对照、回测与原分
 │   ├── ai-value.js          # 用量、报价与性价比
 │   ├── comparable.js        # 固定评测来源和参赛者的 v2 对照

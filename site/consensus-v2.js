@@ -1,5 +1,5 @@
 // v1 保留为固定参照。v2 使用同一批精确匹配的原始成绩，既不补零，也不改原对象。
-import {ballots,ballotsFor,sourceDefinitions,currentIndex,indexExport} from './consensus.js?v=54';
+import {ballots,ballotsFor,sourceDefinitions,currentIndex,indexExport} from './consensus.js?v=55';
 
 const precision=1e-10;
 export const tierWidth=0.05;

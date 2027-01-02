@@ -1,6 +1,6 @@
-import { esc, matches, icon, external, stamp, prefs } from './ui.js?v=54';
-import { localModels } from './catalog.js?v=54';
-import { architecture, renderLandscape } from './discover.js?v=54';
+import { esc, matches, icon, external, stamp, prefs } from './ui.js?v=55';
+import { localModels } from './catalog.js?v=55';
+import { architecture, renderLandscape } from './discover.js?v=55';
 
 const TOP_DIFF_BOARDS = ['intelligence', 'arenaText', 'arenaWebdev', 'benchGecko', 'benchlm'];
 const DIFF_KEY = 'airank-prev-v1';
@@ -413,7 +413,7 @@ function renderAtlas(data,state,empty) {
       <div>${gecko?external('https://benchgecko.ai/','Source: BenchGecko'):''}
         <small>${bench?'本站保留 BenchLM 归档成绩，实时数据可在官方组件查看。':'BenchLM 实时榜与本站计分来源独立展示。'}</small></div>
       <nav>${bench&&gecko?'<a href="#benchmarks/benchGecko">BenchGecko 综合</a>':'<a href="#airank/v2/previous">旧六源回看</a>'}
-        <a target="_blank" rel="noopener noreferrer" href="./benchlm.html?v=54#${bench?encodeURIComponent(b.category||'overall'):'overall'}">BenchLM 实时原榜 ↗</a></nav>
+        <a target="_blank" rel="noopener noreferrer" href="./benchlm.html?v=55#${bench?encodeURIComponent(b.category||'overall'):'overall'}">BenchLM 实时原榜 ↗</a></nav>
     </section>`:''}
     <div class="adomains" role="group" aria-label="模型领域">${menu}</div>
     <div class="atable panel">

@@ -29,6 +29,7 @@ function isRetryable(err) {
     /timeout|timed out|abort|ECONNRESET|EAI_AGAIN|ETIMEDOUT|fetch failed|502|503|504/i.test(msg);
 }
 
+export {load as readRankSource};
 async function load(read, url, maxBytes, accept = 'text/html') {
   // 数据源偶发 429/5xx/超时时短暂重试(1.5s / 3s)；校验失败或永久 4xx 直接上抛，交给上层沿用旧榜。
   let last;

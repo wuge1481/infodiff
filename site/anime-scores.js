@@ -1,4 +1,4 @@
-import {chip,esc,external} from './ui.js?v=54';
+import {chip,esc,external} from './ui.js?v=55';
 
 const platforms={
   ani:['AniList','https://anilist.co/anime/'],

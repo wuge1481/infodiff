@@ -1,6 +1,6 @@
 /* 场景选择和原版期次共用的切换条 */
 .rx-nav.panel,.rx-mix,.rx-period nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}
-.rx-nav.panel{padding:5px;margin:14px 0 12px}
+.rx-nav.panel{grid-template-columns:repeat(5,minmax(0,1fr));padding:5px;margin:14px 0 12px}
 .rx-nav a,.rx-mix a,.rx-period nav a{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.91rem;font-weight:600;color:var(--soft);border-radius:11px;min-height:43px;padding:6px 2px}
 .rx-nav a b{font-size:.83rem;font-variant-numeric:tabular-nums}
 .rx-nav a:hover,.rx-mix a:hover,.rx-period nav a:hover{background:var(--inset);color:var(--blue)}
