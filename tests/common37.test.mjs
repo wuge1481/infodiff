@@ -88,16 +88,40 @@ test('相同覆盖时偏好更多来源，默认组合不按成绩挑，失效�
   assert.deepEqual(commonPanel({active:[],ranked:[]}).items,[]);
 });
 
+test('来源切换后保留原组合计算规则，旧来源链接不能静默指向新量表',()=>{
+  const old=fixture(),next=structuredClone(old);
+  next.active[0]='benchGecko';
+  for(const {standard:s} of next.ranked)if(Object.hasOwn(s,'benchlm')){
+    s.benchGecko=s.benchlm;
+    delete s.benchlm;
+  }
+  const selection=four.join(','),revised=['benchGecko',...four.slice(1)].join(',');
+  const a=commonPanel(old,selection),b=commonPanel(next,revised);
+  assert.deepEqual(b.keys,revised.split(','));
+  assert.deepEqual(b.items.map(r=>[r.id,r.rank,r.score]),a.items.map(r=>[r.id,r.rank,r.score]));
+  assert.deepEqual(inspectPanel(next).totals,inspectPanel(old).totals);
+  assert.equal(commonPanel(next,selection).missing,true);
+  assert.equal(commonPanel(old,revised).missing,true);
+  assert.match(commonView(next,{},b),/BenchGecko/);
+  assert.doesNotMatch(commonView(next,{},b),/BenchLM/);
+});
+
 test('真实快照逐组合独立验算、链接、缺失解释与搜索稳定性，旧版与过期快照隔离',()=>{
   const data=JSON.parse(readFileSync(new URL('../site/data/airank.json',import.meta.url)));
   const index=currentV2(data);
   const before=JSON.stringify(index.ranked);
   const {options,totals:t}=inspectPanel(index);
+  // 用独立的规则核对真实快照。历史样本的 ballots 仅列出原六源。
+  const primary=new Set(['benchlm','benchGecko','epoch','intelligence']);
+  assert.ok(index.active.length<=6);
+  assert.ok(!(index.active.includes('benchlm')&&index.active.includes('benchGecko')));
   assert.equal(t.pairs,index.ranked.length*(index.ranked.length-1)/2);
   assert.equal(t.pairs,t.eligible+t.missingPrimary+t.thin);
   assert.ok(t.eligible>=t.reversals&&t.reversals>=t.close);
   for(const o of options){
-    assert.ok(o.keys.length>=4&&o.keys.filter(k=>ballots.find(b=>b.key===k).primary).length>=2);
+    assert.ok(o.keys.every(k=>index.active.includes(k)));
+    assert.equal(new Set(o.keys).size,o.keys.length);
+    assert.ok(o.keys.length>=4&&o.keys.filter(k=>primary.has(k)).length>=2);
     const p=commonPanel(index,o.keys.join(','));
     assert.equal(p.items.length,o.n);
     assert.equal(p.items.length+p.excluded.length,index.ranked.length);
