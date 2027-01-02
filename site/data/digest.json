@@ -1,142 +1,78 @@
 {
-  "summary": "本期关注 美国拟对古巴发动第二轮打击，以色列进入最高戒备。",
+  "summary": "本期关注 Anthropic承认误将Claude用户聊天与位置数据分享给供应商。",
   "items": [
     {
-      "topic": "Grok 5 开启测试，工程基准领先",
-      "category": "科技/AI",
-      "overview": "Grok 5 进入 Beta 测试，据称在工程类基准测试中表现领先。",
-      "why": "若基准表现属实，将加剧头部大模型竞争，影响开发者选型。",
-      "implication": "可能推动 OpenAI、Anthropic 等加快迭代，并引发对基准测试独立性的讨论。",
-      "next": "关注官方基准报告、第三方复现及实际工程任务表现。",
-      "sources": [
-        {
-          "title": "Grok 5 Launches in Beta with Top Engineering Benchmarks - X",
-          "source": "X · AI 产品与工具",
-          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBhSTFrNlJlelNxdTdXV0JLS2lBT0VsQVVmWVo1WUpOSkZMaGlzanpEWlhKWnRURjJQc3UyQUVfQS1Pa1RzNkU2aFphOXNWcmlFSXM1ak95WQ?oc=5"
-        },
-        {
-          "title": "Grok 5 开启测试",
-          "source": "V2EX 热榜",
-          "url": "https://www.v2ex.com/t/1269213"
-        },
-        {
-          "title": "Grok 5 Benchmarks",
-          "source": "Reddit 热帖",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBNS25qdVNHR3NQb0M0MVdTRzNOMUdjS2NuMDJFSzZhODVUQjRWUmdVNmxVdVZ4My1CXzJabnRvUWZHVFBFLXU1aHQtejJ6Q21fSFl3NzRZSmFWcjRWaFBQX2VGbzYwV1p4blhvR0IyaFUzUVF3Qjh1RGF4ZzM?oc=5"
-        },
-        {
-          "title": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4136868679673609"
-        },
-        {
-          "title": "SpaceX 推出 Grok 5，媲美友商旗舰模型；腾讯发全员信：所有业务站上 AI 前线，重启创业；全球 3.5 亿部 iPhone 面临安全威胁",
-          "source": "极客公园",
-          "url": "https://www.geekpark.net/news/376244"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "大模型",
-        "基准测试"
-      ]
-    },
-    {
-      "topic": "OpenAI 有机会赢得那些因 Anthropic 对 Claude 协助 AI 研究的新限制而感到不满的开发者的青睐。",
+      "topic": "美国和以色列对伊朗发动新的打击最新消息：福尔多核设施遭到袭击。",
       "topicTranslation": "source",
-      "category": "科技/AI",
+      "category": "其他",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "OpenAI has a chance to win over developers frustrated by Anthropic’s new restrictions on Claude’s ability to help with A",
-          "source": "X · AI 机构与人物",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE53MDFCdTg3emtVTENQWFQyNDRVb29tczNiS0lKN0VNUE1LVXU0aXdEVmxzaEhjWHNKcEg2bU9PYjhlenZTNUVGNjFTbENVeWNnZVdSNDFEc0s4TW5WNkpObW9ERGh5UQ?oc=5"
+          "title": "US-Israel Launch Fresh Strikes On Iran UPDATE: Fordow nuclear site attacked. - Iran reports attack on Fordow facility - ",
+          "source": "X · 冲突与地缘",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE93ZXY2WUZkLVR6NVZwRGhGYS1LU1h6bnpHSkZxbWtQRVBNcndSdHctMmJWOGpwLWNtMjdvbk1YZmUyT0haTVBYWXFBNjNFeWEwb21aX0RTSS1mem8tc0E?oc=5"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "怎么看待 Anthropic 跨年道歉，Claude 把用户聊天发给第三方长达两年半，企业版也未能幸免？",
-      "category": "财经/市场",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "topic": "Anthropic承认误将Claude用户聊天与位置数据分享给供应商",
+      "category": "科技/AI",
+      "overview": "Anthropic就“错误地分享”Claude聊天名称和位置数据给欺诈检测供应商Sift致歉。相关报道称部分Claude用户数据被“无意中”发送给该供应商。",
+      "why": "头部AI公司发生用户隐私数据外泄，涉及聊天内容与位置等敏感信息，直接影响用户对AI服务数据治理的信任。",
+      "implication": "可能引发监管审查与用户诉讼，并推动AI服务商加强第三方数据共享的合规审计；对依赖Claude的企业客户构成合规风险提示。",
+      "next": "关注Anthropic是否披露受影响用户范围、Sift的数据处理与删除安排，以及相关监管机构是否介入。",
       "sources": [
         {
-          "title": "怎么看待 Anthropic 跨年道歉，Claude 把用户聊天发给第三方长达两年半，企业版也未能幸免？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2122456834690832045"
+          "title": "Anthropic apologises for sharing Claude chat, location data with vendor - Business Standard",
+          "source": "谷歌新闻·AI 英文",
+          "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPSFpmVGpVU3UxOGVrSi1DZGFuNXFqTmhXZFNBZUxxcDUzSVduUzBFdTl5WkVVdnkxdkFtRTFuWVQ2Z0pYX1dwaDBLU2kwaHZnQjhGOEZRaFhiaFdoM1MxbmZ1UWNESnY0a0tnM3VrSExJTzNvdDFvWWZPNTV3ejh2cjRSakxiWk1NZERENXgxQkZzX2wtSjJhRnlWNlRKZUw2LWpxU25HdTZRSVMxNHB0WHQxRzJpMVFhLUhqMmNJNW9DUUtOektiYk9Pb1dsLUhFRmRJaHJnR2Y5dHpLSlF3Z2djbjVXelh5UlhxS1NkNWbSAfYBQVVfeXFMTzAtbFdjNWpLT1FpaWZVM3U1bXZYcHNJTzNXZ2RTcmZmOGE2NHFLTWs2X1RQREM4eHFzNkV4R1hhS1dpemQ2bzZCN205Tks2SjA1bko4c3RPbDdMbU1uQXVIV0VnYkhiazFFMVNPZHA0NEc4OWdubXhHcFFQVzJkbEVtTVFzX010MFpTbFZvR01jZzdtejdRczZNLVJpODlOV1l3Vmh3NWxNT3ZXYzdaZ0xtNlZIVUk4R01fZkdKeXUtek1BeXkyeU02dzVRbHg1Mkl2NzhZRFlHUTV0RlJ4OGQwNzBlNDVnQ1ExaHVqeGxUWl90eXhn?oc=5"
         },
         {
-          "title": "跨年大瓜！OpenAI、Anthropic隐私暴雷，Tibo打脸",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4137149690160896"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "美国拟对古巴发动第二轮打击，以色列进入最高戒备",
-      "category": "国际/时政",
-      "overview": "美官员称进攻性装备已部署，待特朗普下令可对古巴实施第二轮打击；以色列称若美动武将参与。",
-      "why": "加勒比与中东同时紧张，可能引发地区冲突升级。",
-      "implication": "影响能源、航运与地缘风险溢价，并牵动盟友立场。",
-      "next": "关注白宫正式声明、古巴回应及以军部署动态。",
-      "sources": [
-        {
-          "title": "市场消息：美国正在部署进攻性军事装备，以便在美国总统特朗普下令时对古巴实施可能的第二轮打击。 - 新浪网",
-          "source": "谷歌新闻·财经",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5PYmlsQkEyMzh6RnJLVHVoRXRpVmN6VlYzVFM2TmJhS0JMTE5OcFZCNTZETEtNb2dDeTFXN1BFdW9YOTJXU0kyUWRfMA?oc=5"
+          "title": "Anthropic claims that it “erroneously shared” Claude chat names and locations with Sift",
+          "source": "XDA",
+          "url": "https://www.xda-developers.com/anthropic-claims-that-it-erroneously-shared-claude-chat-names-and-locations-with-sift/"
         },
         {
-          "title": "报道：美国准备对古巴发动可能的第二轮打击，重申全面要求。 据美国官员透露，美国正在将进攻性军事装备部署到位，以便在特朗普总统下令时对古巴发动潜在的第二轮打击。与此同时，自周一发动袭击以来，特朗普政府已向该岛领导人传达了一系列全面要求。部分官",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309535.html"
-        },
-        {
-          "title": "消息人士称以色列进入“最高戒备状态”将跟随美方行动。 当地时间1月1日，据以色列方面消息，随着近期美国对伊朗再次发动军事打击的可能性上升，以色列目前处于“最高戒备状态”。以色列安全部门消息人士称，如果美方决定动武，以色列将参与相关军事行动。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309537.html"
-        },
-        {
-          "title": "美国四家情报机构负责人致信国会：古巴无人机能力增强，但项目现状难以评估",
-          "source": "华尔街见闻",
-          "url": "https://wallstreetcn.com/articles/3789382"
+          "title": "Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor",
+          "source": "Lemmy 科技热议",
+          "url": "https://lemmy.world/post/56531550"
         }
       ],
       "insufficient": false,
       "tags": [
-        "古巴",
-        "以色列",
-        "军事部署"
+        "Anthropic",
+        "Claude",
+        "数据隐私"
       ]
     },
     {
-      "topic": "特朗普考虑实施重大军事打击，英国从伊朗撤回使馆工作人员",
-      "topicTranslation": "source",
-      "category": "军事/安全",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "topic": "美国纽约州AI安全法正式生效",
+      "category": "科技/AI",
+      "overview": "纽约州AI安全法正式生效，要求开发者公开模型安全架构并定期评估。",
+      "why": "这是美国州层面针对AI模型安全透明度的正式立法落地，可能成为其他州效仿的模板，改变AI开发者的合规成本与披露义务。",
+      "implication": "模型开发者需建立安全架构披露与定期评估机制；对在纽约州运营的AI企业构成新的合规要求，也可能影响联邦层面的立法讨论。",
+      "next": "关注具体实施细则、执法机构与首批合规案例，以及行业对披露范围的反馈。",
       "sources": [
         {
-          "title": "UK withdraws embassy staff from Iran as Trump weighs major military strikes",
-          "source": "CNBC 头条",
-          "url": "https://www.cnbc.com/2027/01/01/iran-war-uk-embassy-trump-strait-hormuz-oil.html"
+          "title": "美国纽约州AI安全法正式生效 开发者需公开模型安全架构并定期评估 - AASTOCKS.com",
+          "source": "谷歌新闻·AI 治理",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQOFZaRzBfdHd4QXVQT3BZQWxtV1lXYnlsamYxRG9YblRhWXdiejJPY1lpUDNmaDU3NGMycnpibHhVMml4UllWazF5TEpkRkIwSHpFR3JZM0ROMy1ZYWV2MEtuSHlMS2Z0S2l0WGNTcFhGeW9zejMxem4tQmZMSnBkUUx5Y1lwVHZGN1E?oc=5"
         }
       ],
       "insufficient": true,
-      "tags": []
+      "tags": [
+        "AI立法",
+        "纽约州",
+        "模型安全"
+      ]
     },
     {
-      "topic": "𝐁𝐢𝐨𝐭𝐞𝐜𝐡 𝐁𝐫𝐢𝐞𝐟：CAR-T 疗法首次被纳入中国基本医疗保险，自今日起生效。",
+      "topic": "𝐁𝐢𝐨𝐭𝐞𝐜𝐡 𝐁𝐫𝐢𝐞𝐟：CAR-T 疗法首次被纳入中国基本医疗保险，今日起生效。",
       "topicTranslation": "source",
       "category": "社会/民生",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
@@ -154,136 +90,170 @@
       "tags": []
     },
     {
-      "topic": "看看这个。Google、Meta 和 TikTok 未能阻止加州禁止向 16 岁以下儿童提供成瘾性社交媒体功能的法律 https://t.co/rPjgwUC…",
-      "topicTranslation": "source",
-      "category": "社会/民生",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "topic": "AI攻击银企直联引发网络安全板块涨停，但订单验证存疑",
+      "category": "财经/市场",
+      "overview": "有报道称AI攻击银企直联系统，带动网络安全概念股涨停潮，但相关订单尚未得到验证。",
+      "why": "AI驱动的网络攻击与金融基础设施安全成为市场热点，但涨停更多反映情绪而非可验证的订单与业绩。",
+      "implication": "若攻击事件与订单得到证实，网络安全需求可能实质性提升；若仅为概念炒作，相关股价存在回调风险。",
+      "next": "关注涉事金融机构或监管部门的正式通报、网络安全公司订单与业绩披露。",
       "sources": [
         {
-          "title": "Check it. Google, Meta, and TikTok Fail to Block California Law Banning Addictive Social Media Features for Kids Under 1",
-          "source": "X · 科技公司",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5yZzdGV1VRN0NKcWktem9sTFdoUy1Nc25ZeXhJcENDM2JBeU5pU0dra3NEMW1ad3cyd2VETnh6ekp4amdHNWt1clV6RW9DbXdUOFZkQkhvdGR4ekg4aE5V?oc=5"
-        },
-        {
-          "title": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
-          "source": "Lemmy 科技热议",
-          "url": "https://lemmy.world/post/56495192"
+          "title": "AI攻击银企直联 网络安全涨停潮缺订单验证 - 同花顺财经",
+          "source": "谷歌新闻·AI",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5hVmx6dUR4NklIYUhHR2ZhekZGQnBqX2RqdHI1QVByc1FZQlZCa1JqSHZxRTNjbHRiUkdMTWpkMTRLQUViOW5OYzRhY3FxdjJ2dnlKeTRUM3NsY2tTV3BLMQ?oc=5"
         }
       ],
       "insufficient": true,
-      "tags": []
+      "tags": [
+        "网络安全",
+        "银企直联",
+        "AI攻击"
+      ]
     },
     {
-      "topic": "特朗普签署立法，至少在 2042 年之前禁止中国汽车进入美国市场 (bbc.com)",
-      "topicTranslation": "source",
+      "topic": "AI硬件股暗盘全线跳水",
       "category": "财经/市场",
+      "overview": "AI硬件股在暗盘市场全线跳水，涉及英特尔、SK海力士、西部数据、美光科技等。",
+      "why": "AI硬件产业链是当前市场核心主线之一，暗盘异动可能反映对需求或估值的担忧。",
+      "implication": "若跌势延续，可能传导至A股算力与存储板块；需辨别是流动性事件还是基本面预期变化。",
+      "next": "关注相关公司正式交易时段表现、存储芯片价格与AI资本开支指引。",
+      "sources": [
+        {
+          "title": "利空突袭，AI硬件股暗盘市场全线跳水！英特尔、SK海力士、西部数据、美光科技 - www.mrjjxw.com",
+          "source": "谷歌新闻·财经",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE95dU9FQXhDYUtONF9fdW5NNTRfRmJLX1BJTFRpS0FmWmlPVFJUU3dMNjBkZzNFZ1E4ZGdPX251dU5hU0ctX1BPRm9UT0dUSkVISzJRV0J0aE9XT1g0OVFkVjFGLXByUQ?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "AI硬件",
+        "存储芯片",
+        "市场波动"
+      ]
+    },
+    {
+      "topic": "英国成为欧洲第一个对2009年出生者实施终身烟草销售禁令的国家",
+      "topicTranslation": "source",
+      "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "Trump signs legislation to ban Chinese cars from US market until at least 2042 (bbc.com)",
+          "title": "UK becomes first in Europe to enforce lifetime tobacco sales ban for those born from 2009",
           "source": "Reddit 热帖",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOYW5tUWlPS1VPaEhqU2JKNlpyTkg0d3h2cEw5UVZ0eDRoTW5PRXJVYVNvaTZSRVp5dkRXTTMzSDkzQzhJUThGQ1dJRG95akUwa2VLeGY1MkNza2VIaVlKWEk4M3ItVUMycHVBVnphRkp4YUZnR0RyRFRYRW9WTUxqMTZ5R1ZhMGgwRUx6a2lUX0lvY09HMnE2ZlhtZWwwZUt4LUJj?oc=5"
-        },
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNM0pKY1hwTFVGSWE5aUd6bC1qSzdPRFMyWkF3d0t2aVBXSzRMYTFnV2RVWDFNcFVyeTRpUUxJNHgweG9NcFUwNVdQUVZzQkMxV0gwQzBEUFhncnlCUFAtUU13ZlIyR09zMXVoSEZxVzRSVUt4SWoyMXE4QjlHUWhybG1kdTJ3d29aMnRSaW1kd2U1eTk3b3FYc0xLMzU1alpk?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "中国航信自主可控离港平台在首都机场顺利启用。",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
         {
-          "title": "Trump signs legislation banning Chinese cars through 2042",
+          "title": "中国航信自主可控离港平台在首都机场顺利启用。 据中国民航报，2027年1月1日零时，中国航信配合北京首都国际机场将全部40家国内、地区及国际航空公司使用的离港平台从原国外系统平稳切换至中国航信自主研发的国产化ASCII离港平台。整个切换过程",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309589.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "OpenAI回应违规上传用户本地代码。",
+      "category": "科技/AI",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "OpenAI回应违规上传用户本地代码。 当地时间1月1日，OpenAI核心产品与平台负责人、Codex早期开发负责人蒂博·索蒂奥（Thibault Sottiaux，网名Tibo）在社交平台X上回应称，团队已确认Codex Desktop存",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309581.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "Apache 软件基金会披露违规行为并重置凭证",
+      "topicTranslation": "source",
+      "category": "科技/AI",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "Apache Software Foundation discloses breach, resets credentials",
           "source": "Lemmy 科技热议",
-          "url": "https://lemmy.world/post/56508155"
+          "url": "https://lemmy.world/post/56503352"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "英国创建“无烟一代”的法律生效",
-      "topicTranslation": "source",
-      "category": "社会/民生",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "topic": "比亚迪 2026 年销量突破 460 万辆，海外销量首次超过 180 万辆，同比增长 76.5%，如何评价这一成绩？",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "Law creating 'smoke-free generation' enters into force in UK",
-          "source": "Medical Xpress",
-          "url": "https://medicalxpress.com/news/2027-01-law-free-generation-uk.html"
+          "title": "比亚迪 2026 年销量突破 460 万辆，海外销量首次超过 180 万辆，同比增长 76.5%，如何评价这一成绩？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2122410158831825050"
+        },
+        {
+          "title": "2026 年汽车销量 / 交付榜出炉：比亚迪 460 万辆再夺冠，零跑狂飙增长 68% 新势力一哥",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1050835.htm"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "River-1-Base 2.66T 开放权重模型上线",
-      "category": "科技/AI",
-      "overview": "River-1-Base 开放权重基础模型发布，参数规模2.66万亿，已上线 AI Gateway。",
-      "why": "超大开放权重模型降低前沿模型获取门槛，影响开源与闭源竞争格局。",
-      "implication": "可能推动更多机构基于开放权重进行微调与应用开发。",
-      "next": "关注模型卡、许可证条款及第三方评测结果。",
-      "sources": [
-        {
-          "title": "River-1-Base now available on AI Gateway",
-          "source": "Vercel 更新",
-          "url": "https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway"
-        },
-        {
-          "title": "River AI released a 2.66T open-weight foundation model",
-          "source": "Reddit 热帖",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUjlzbDN5czlhdGotOC10em9hMERqUWZJUUxYdWlIYW1sMWVEcVBlTVM1UmN6MGFOWWdnM3BibGx1NTdoVUt2bG5QR2tDSldTRkt2MUo4WV85aVBjVUpid3N1UFN0bkJOM2FSWkNjd0NFcTh4a1F5V2dJLUlfLWhUWlIxV1JLMlR6cGhueFd2WWpfQWtOMnBWUjEycUpGaEcycUE?oc=5"
-        },
-        {
-          "title": "River-1-Base: 2.66T-parameter open-weight model",
-          "source": "Hacker News",
-          "url": "https://river.ai/river-1-base"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "开放权重",
-        "大模型"
-      ]
-    },
-    {
-      "topic": "特斯拉发布了两个擎天柱机器人互相踢足球的视频。比分是 4 比 1。特斯拉表示没有人控制他们。他们还展示了其中两个人移动沙发，我可以在我家使用这个帮助。",
-      "topicTranslation": "source",
-      "category": "科技/AI",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "topic": "伊朗反击摧毁以色列国防部建筑。 伊朗媒体报道，伊朗伊斯兰革命卫队2日称，伊朗反击摧毁了以色列国防部建筑。",
+      "category": "军事/安全",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
       "implication": "",
       "next": "",
       "sources": [
         {
-          "title": "Tesla put out a video of two Optimus robots playing soccer against each other. The score was 4 to 1. Tesla says nobody w",
-          "source": "X · 财经与公司",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5SZnZ4OG1TbnBkT0NWdURRdGplX3RQZXlJaGlOR1hUeHU0RG0zVzVsSVFQY2hHREN4LUQ1YnZsRTlET3A4eThpZ1lianJBcy10OWFBYk1iWHBWRElQU05wN0Nn?oc=5"
+          "title": "伊朗反击摧毁以色列国防部建筑。 伊朗媒体报道，伊朗伊斯兰革命卫队2日称，伊朗反击摧毁了以色列国防部建筑。此外，美军位于阿联酋、卡塔尔的空军基地的雷达设施和燃料库等也被摧毁。目前尚无法证实伊朗方面的说法。",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309588.html"
+        },
+        {
+          "title": "伊斯兰革命领袖高级顾问赛义德·贾利利及其家人在美以袭击中死亡。 据伊朗媒体报道，伊斯兰革命领袖高级顾问赛义德·贾利利及其家人在美国和以色列的袭击中死亡。 赛义德·贾利利曾于2007年至2013年期间担任伊朗最高国家安全委员会秘书。曾任伊朗核",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309580.html"
+        },
+        {
+          "title": "伊朗前首席核谈判代表身亡",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7725009888602734632/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227725009888602734632%22%2C%22hot_board_impr_id%22%3A%222027010211381571AF5169B5C86D821E36%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BC%8A%E6%9C%97%E5%89%8D%E9%A6%96%E5%B8%AD%E6%A0%B8%E8%B0%88%E5%88%A4%E4%BB%A3%E8%A1%A8%E8%BA%AB%E4%BA%A1%22%7D&rank=&style_id=40132&topic_id=7725009888602734632"
+        },
+        {
+          "title": "伊朗向以色列发射超30枚弹道导弹",
+          "source": "今日头条",
+          "url": "https://www.toutiao.com/trending/7725579114631528448/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227725579114631528448%22%2C%22hot_board_impr_id%22%3A%222027010211381571AF5169B5C86D821E36%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BC%8A%E6%9C%97%E5%90%91%E4%BB%A5%E8%89%B2%E5%88%97%E5%8F%91%E5%B0%84%E8%B6%8530%E6%9E%9A%E5%BC%B9%E9%81%93%E5%AF%BC%E5%BC%B9%22%7D&rank=&style_id=40132&topic_id=7725579114631528448"
         }
       ],
       "insufficient": true,
       "tags": []
-    },
-    {
-      "topic": "Plaud 称黑客可能访问用户私人录音与对话",
-      "category": "科技/AI",
-      "overview": "Plaud 表示黑客可能访问了用户的私人录音和对话内容。",
-      "why": "涉及可穿戴录音设备的隐私安全，影响用户信任。",
-      "implication": "可能引发对录音类 AI 硬件数据加密与存储的审查。",
-      "next": "关注官方通知、受影响用户范围及补救措施。",
-      "sources": [
-        {
-          "title": "Plaud says a hacker may have accessed your private recordings and conversations",
-          "source": "The Verge",
-          "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "隐私泄露",
-        "AI硬件"
-      ]
     }
   ],
   "process": {
@@ -291,12 +261,12 @@
     "review": "rules",
     "flags": 0,
     "links": 510,
-    "groups": 509,
+    "groups": 506,
     "duplicates": 9
   },
   "method": "remote",
   "date": "2027-01-02",
-  "updatedAt": "2027-01-01T21:51:14.356Z",
-  "fingerprint": "2620589682143e79",
+  "updatedAt": "2027-01-02T03:40:03.112Z",
+  "fingerprint": "0206b42a12e8f36c",
   "stale": false
 }
