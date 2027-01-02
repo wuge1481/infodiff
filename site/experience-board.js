@@ -1,11 +1,11 @@
-import {esc,external,icon,matches} from './ui.js?v=53';
-import {saveFile} from './reader-store.js?v=53';
-import {trendLink} from './trend-data.js?v=53';
-import {currentV3,axes,exportV3,profiles} from './consensus-v3.js?v=53';
-import {audit} from './ai-audit.js?v=53';
+import {esc,external,icon,matches} from './ui.js?v=54';
+import {saveFile} from './reader-store.js?v=54';
+import {trendLink} from './trend-data.js?v=54';
+import {currentV3,axes,exportV3,profiles} from './consensus-v3.js?v=54';
+import {audit} from './ai-audit.js?v=54';
 
 const fmt=x=>Number.isFinite(x)?x.toFixed(1):'—';
-const pc=x=>Math.round(x*100)+'%';
+const pc=x=>Math.round(x*1000)/10+'%';
 const short=['推理','编程','执行','对话','数理','长文','中文','创作'];
 const repo='https://github.com/wuge1481/infodiff/blob/';
 const keys=Object.keys(profiles);

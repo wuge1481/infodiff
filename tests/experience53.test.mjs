@@ -1,10 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {indexState,renderIndex} from '../site/index-board.js?v=53';
-import {prefs} from '../site/ui.js?v=53';
-import {audit} from '../site/ai-audit.js?v=53';
-import {currentV3} from '../site/consensus-v3.js?v=53';
+import {indexState,renderIndex} from '../site/index-board.js?v=54';
+import {prefs} from '../site/ui.js?v=54';
+import {audit} from '../site/ai-audit.js?v=54';
+import {currentV3} from '../site/consensus-v3.js?v=54';
 const data=JSON.parse(readFileSync(new URL('../site/data/airank.json',import.meta.url)));
 const view=(parts,d=data,query='')=>renderIndex(d,{index:indexState(parts),query},()=>'<p>空榜</p>');
 
@@ -36,6 +36,9 @@ test('12 月 28 日可以脱离实时数据进入原版模板，内部比较、�
   assert.doesNotMatch(view(['v2','original','method']),/BenchGecko 综合分/);
 });
 test('缺测时明确说明，性价比页不继承自选场景，搜索不改变名次',()=>{
+  const equal=currentV3(data,'equal');
+  const example=equal.ranked.find(r=>r.count===7);
+  if(example)assert.match(view(['v3','equal'],data,example.name),/87\.5%/);
   assert.match(view(['v3'],{...data,stale:true}),/数据不足，暂停排位/);
   assert.match(view(['value'],{...data,stale:true}),/暂停排名/);
   assert.match(view(['value']),/data-value-form/);

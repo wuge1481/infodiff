@@ -4,6 +4,7 @@
 
 ## 2027-01-02 · AI 体验总榜、经典版与性价比（资源版本 53）
 
+- 后续显示修正使用 `codex/v53-ai-readability` 和静态资源版本 54。窄屏八维标签沿用对应色块的前景色，等权方案保留 87.5% 等实际覆盖率。两次发布使用相同的 v3 计分规则和回测记录。
 - 从 `e55a6b3` 建立 `codex/v53-ai-experience`，已在 [#4 协调](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8304892870)。[v3](https://wuge1481.github.io/infodiff/#airank/v3) 为未保存偏好的默认入口。切换四组权重可查看八维分数、配置、原分、缺测与对照。新增 LMArena 文档、长提问偏好及 OpenRouter 收录的 AA 编程智能体指数。沿用原定时流程，缺测不补分。
 - 选择 v2 直接打开 [2026-12-28 经典版](https://wuge1481.github.io/infodiff/#airank/v2/classic)，从 `77d3266` 提取公开证据并随站点缓存。原版 44 个参照、34 款入榜。运行 `node ops/ai-classic.mjs --check` 对照当日代码。另保留 [原规则看本期](https://wuge1481.github.io/infodiff/#airank/v2/original)、v52 本期链接、最近旧六源与 v1。历史页面独立于当日网络请求。
 - [性价比](https://wuge1481.github.io/infodiff/#airank/value) 按综合体验分和同路由文本 API 估算月费独立排序。用量与预算在当前页面核算。完整 Git 历史中运行 `node ops/check-v3.mjs` 复核静态回测，限制与结果见[榜单文档](MODELS.md#回测如何解读)。v2 在这批留出样本上同序率更高。不要把 20 天的回测外推到全年，也不要把新表灌入旧快照。

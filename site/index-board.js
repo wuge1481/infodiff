@@ -1,16 +1,16 @@
-import {esc,icon,external,matches,prefs} from './ui.js?v=53';
-import {saveFile} from './reader-store.js?v=53';
-import {trendLink,sourceURL,labelTime} from './trend-data.js?v=53';
-import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=53';
+import {esc,icon,external,matches,prefs} from './ui.js?v=54';
+import {saveFile} from './reader-store.js?v=54';
+import {trendLink,sourceURL,labelTime} from './trend-data.js?v=54';
+import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=54';
 
-import {currentV2,snapshotExport,tierWidth} from './consensus-v2.js?v=53';
+import {currentV2,snapshotExport,tierWidth} from './consensus-v2.js?v=54';
 
-import {commonPanel,exportCommon} from './comparable.js?v=53';
-import {commonView,summary,pairCheck,panelURL} from './compare-board.js?v=53';
-import {classicData,classicCommit,classicDigest,originalSources} from './ai-classic.js?v=53';
-import {profiles,currentV3} from './consensus-v3.js?v=53';
-import {initExperience,renderExperience} from './experience-board.js?v=53';
-import {initValue,renderValue} from './ai-value.js?v=53';
+import {commonPanel,exportCommon} from './comparable.js?v=54';
+import {commonView,summary,pairCheck,panelURL} from './compare-board.js?v=54';
+import {classicData,classicCommit,classicDigest,originalSources} from './ai-classic.js?v=54';
+import {profiles,currentV3} from './consensus-v3.js?v=54';
+import {initExperience,renderExperience} from './experience-board.js?v=54';
+import {initValue,renderValue} from './ai-value.js?v=54';
 
 const views={list:'总榜',common:'同源对照',watch:'观察名单',compare:'两两对比',preference:'人类偏好',method:'评分方法'};
 const shortcuts={fresh:'新上架',usage:'Token 用量',arcPrize:'抽象推理',simpleBench:'常识推理',mathArena:'数学竞赛',terminalBench:'终端任务',eqBench:'情境对话',arenaChinese:'中文对话'};
@@ -249,7 +249,7 @@ function methodology(index) {
     <p>${external('https://github.com/wuge1481/infodiff/blob/main/site/consensus'+(second?'-v2':'')+'.js','查看算法源码 ↗')}　${external('https://github.com/wuge1481/infodiff/blob/main/docs/MODELS.md','完整说明 ↗')}</p>
   </section>`;
 }
-const liveLink='<a href="./benchlm.html?v=53" target="_blank" rel="noopener noreferrer">BenchLM 实时原榜 ↗</a>';
+const liveLink='<a href="./benchlm.html?v=54" target="_blank" rel="noopener noreferrer">BenchLM 实时原榜 ↗</a>';
 const archiveLink='<a href="#airank/v2/previous">旧六源回看</a>';
 const benchCredit=()=>external('https://benchlm.ai/','Data from BenchLM.ai')+' ('+external('https://creativecommons.org/licenses/by-nc/4.0/','CC BY-NC 4.0')+')';
 const valsCredit=()=>external('https://www.vals.ai/benchmarks/vals_index','Vals AI')+' ('+external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+')';

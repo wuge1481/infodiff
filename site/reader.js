@@ -1,11 +1,11 @@
-import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=53';
-import {keyOf,entries,cluster,aligned,diff,outside,locate,mapEntries} from './signals.js?v=53';
-import {offlineCopy} from './data.js?v=53';
-import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=53';
-import {validCatalog} from './track-record.js?v=53';
-import {currentV2} from './consensus-v2.js?v=53';
-import {natureSources} from './nature.js?v=53';
-import {community} from './community.js?v=53';
+import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=54';
+import {keyOf,entries,cluster,aligned,diff,outside,locate,mapEntries} from './signals.js?v=54';
+import {offlineCopy} from './data.js?v=54';
+import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=54';
+import {validCatalog} from './track-record.js?v=54';
+import {currentV2} from './consensus-v2.js?v=54';
+import {natureSources} from './nature.js?v=54';
+import {community} from './community.js?v=54';
 
 export const research={pulse:'报道对照',changes:'上次以来',outside:'视野之外',timeline:'追踪',globe:'世界地图',annals:'历史今天'};
 export const personal={desk:'工作台',library:'稍后读',follow:'关注',subscriptions:'订阅',status:'运行状态',community:'共建'};
@@ -445,7 +445,7 @@ function eventCard(g,open=false){
     feedEpoch++;
     let ok=true;
     if('indexedDB' in window){
-      try{const {signOutDevice}=await import('./account-device.js?v=53');await signOutDevice(true)}catch{ok=false}
+      try{const {signOutDevice}=await import('./account-device.js?v=54');await signOutDevice(true)}catch{ok=false}
     }
     try{
       for(const k of Object.keys(localStorage))if(k.startsWith('infodiff-'))localStorage.removeItem(k);

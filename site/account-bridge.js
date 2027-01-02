@@ -1,11 +1,11 @@
-import {prefs} from './ui.js?v=53';
-import {groups,syncLabel,storedLogin,loginSlots} from './account-scope.js?v=53';
+import {prefs} from './ui.js?v=54';
+import {groups,syncLabel,storedLogin,loginSlots} from './account-scope.js?v=54';
 
 const hasTicket=()=>{try{return !!storedLogin()}catch{return false}};
 export async function loadAccount(){
   if(window.top!==window.self||!hasTicket())return null;
   try{
-    const {startSession}=await import('./account-session.js?v=53');
+    const {startSession}=await import('./account-session.js?v=54');
     return await startSession();
   }catch{return {unavailable:true}}
 }

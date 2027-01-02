@@ -1,5 +1,5 @@
-import {esc,external,icon,matches} from './ui.js?v=53';
-import {saveFile} from './reader-store.js?v=53';
+import {esc,external,icon,matches} from './ui.js?v=54';
+import {saveFile} from './reader-store.js?v=54';
 
 export const valuePresets=[
   {name:'轻量问答',input:100000,output:50000},

@@ -1,5 +1,5 @@
-import {natureRecord,natureSources,natureJournals} from './nature.js?v=53';
-import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=53';
+import {natureRecord,natureSources,natureJournals} from './nature.js?v=54';
+import { icon, esc, external, chip, matches, stamp, timeAgo } from './ui.js?v=54';
 
 function weatherIcon(code) {
   const sun = code <= 2;
