@@ -1,6 +1,6 @@
 // Browser and publisher use the same Web Crypto primitives and
 // authenticated envelopes as profiles, with distinct keys and purposes.
-import {sealProfile,unsealProfile} from './account-crypto.js?v=53';
+import {sealProfile,unsealProfile} from './account-crypto.js?v=54';
 
 const text=s=>new TextEncoder().encode(s);
 const encode=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');

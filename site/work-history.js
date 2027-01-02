@@ -1,8 +1,8 @@
-import {esc,external,icon} from './ui.js?v=53';
-import {saveFile} from './reader-store.js?v=53';
-import {careerDetail} from './career-guide.js?v=53';
-import {amount,units,columnLabels,highLow,catalog,wages} from './work-core.js?v=53';
-import {seriesNames,dataset,payView,payState,payLink,olderWuhan,csv} from './pay-history.js?v=53';
+import {esc,external,icon} from './ui.js?v=54';
+import {saveFile} from './reader-store.js?v=54';
+import {careerDetail} from './career-guide.js?v=54';
+import {amount,units,columnLabels,highLow,catalog,wages} from './work-core.js?v=54';
+import {seriesNames,dataset,payView,payState,payLink,olderWuhan,csv} from './pay-history.js?v=54';
 
 const d=(x,n=1)=>Number.isFinite(x)?(x>0?'+':'')+x.toFixed(n)+'%':'—';
 const select=(name,label,items,value)=>`<label class="w-select"><span>${label}</span>

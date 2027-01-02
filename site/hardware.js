@@ -1,9 +1,9 @@
-import {esc,icon} from './ui.js?v=53';
-import {readable,names,channels,metrics,initialMarket,channelsFor,supported,available,marketRow,rank,marketSummary,localDay} from './hardware-core.js?v=53';
-import {fetchQuotes,liveAllowed,overlay,ttl} from './hardware-live.js?v=53';
-import {emptyBuild,totals,suggest,slots,chosen,draftText,decodeBuild,parseOffer,productURL,maxQty} from './hardware-build.js?v=53';
-import {PAGE_SIZE,modes,link,act,top,summary,standings,marketList,rail,compareStrip,comparison,method,detail} from './hardware-view.js?v=53';
-import {pickerOptions,picker,buildPage,budgetSummary,pastePart,editPrice,identified} from './hardware-parts.js?v=53';
+import {esc,icon} from './ui.js?v=54';
+import {readable,names,channels,metrics,initialMarket,channelsFor,supported,available,marketRow,rank,marketSummary,localDay} from './hardware-core.js?v=54';
+import {fetchQuotes,liveAllowed,overlay,ttl} from './hardware-live.js?v=54';
+import {emptyBuild,totals,suggest,slots,chosen,draftText,decodeBuild,parseOffer,productURL,maxQty} from './hardware-build.js?v=54';
+import {PAGE_SIZE,modes,link,act,top,summary,standings,marketList,rail,compareStrip,comparison,method,detail} from './hardware-view.js?v=54';
+import {pickerOptions,picker,buildPage,budgetSummary,pastePart,editPrice,identified} from './hardware-parts.js?v=54';
 
 const filters=()=>({brand:'',socket:'',ddr:'',floor:'',year:'',limit:0,offset:0,priced:false,comparable:false});
 const s={mode:'performance',kind:'gpu',metric:'rasterization',market:'channel',query:'',compare:[],route:'',

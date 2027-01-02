@@ -1,7 +1,7 @@
 // Portable accounts are opt-in snapshots. Only a user-selected, authenticated
 // snapshot can become a live file. Never create, rename or enumerate other files.
-import {accountNumber,profileLimit,freshId,sealProfile,unsealProfile} from './account-crypto.js?v=53';
-import {cleanProfile,mergeProfiles,sameProfile} from './account-data.js?v=53';
+import {accountNumber,profileLimit,freshId,sealProfile,unsealProfile} from './account-crypto.js?v=54';
+import {cleanProfile,mergeProfiles,sameProfile} from './account-data.js?v=54';
 
 const invalid=()=>Error('请选择「账号与同步」导出的加密账号文件。');
 const changed=()=>Error('共用文件刚被改动或换成了旧版。已停止写入，请另存本机备份后核对。');

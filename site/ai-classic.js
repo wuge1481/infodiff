@@ -1,6 +1,6 @@
 // 旧模板只更换评分输入。缓存同一份数据，让 v1、v2 和对照页共用原有评分缓存。
-import {readClassic} from './ai-classic-snapshot.js?v=53';
-export {classicCommit,classicDigest} from './ai-classic-snapshot.js?v=53';
+import {readClassic} from './ai-classic-snapshot.js?v=54';
+export {classicCommit,classicDigest} from './ai-classic-snapshot.js?v=54';
 
 let historical;
 export function classicData() {

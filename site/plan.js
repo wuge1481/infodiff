@@ -1,6 +1,6 @@
-import {slot,cleanPlan,newLock,pack,unpack,idleMs,maxFile} from './plan-store.js?v=53';
-import {tracks,trackIndex,shortlist,estimate} from './plan-guide.js?v=53';
-import {skills,types,rate} from './income-data.js?v=53';
+import {slot,cleanPlan,newLock,pack,unpack,idleMs,maxFile} from './plan-store.js?v=54';
+import {tracks,trackIndex,shortlist,estimate} from './plan-guide.js?v=54';
+import {skills,types,rate} from './income-data.js?v=54';
 
 if(window.self===window.top){
 const $=id=>document.getElementById(id);

@@ -1,6 +1,6 @@
-import {esc} from './ui.js?v=53';
-import {readLearning,viewed,dailyPicks,journal,questionHistory} from './study-log.js?v=53';
-import {chooseLesson,studyDay,scheduleQuestions,dateName,intervals} from './study-schedule.js?v=53';
+import {esc} from './ui.js?v=54';
+import {readLearning,viewed,dailyPicks,journal,questionHistory} from './study-log.js?v=54';
+import {chooseLesson,studyDay,scheduleQuestions,dateName,intervals} from './study-schedule.js?v=54';
 
 export const reviewLink=id=>'#learn/bank/'+encodeURIComponent(id)+'/review';
 export const dueText=(r,today=studyDay())=>r.complete?'已完成本轮复习':r.ready?
