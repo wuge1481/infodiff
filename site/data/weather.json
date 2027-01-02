@@ -7,9 +7,9 @@
         "apparent": -6,
         "humidity": 26,
         "wind": 8,
-        "code": 1,
-        "text": "大部晴",
-        "icon": "🌤️"
+        "code": 0,
+        "text": "晴",
+        "icon": "☀️"
       },
       "daily": [
         {
@@ -83,8 +83,8 @@
       "current": {
         "temp": 2,
         "apparent": -1,
-        "humidity": 57,
-        "wind": 3,
+        "humidity": 59,
+        "wind": 2,
         "code": 1,
         "text": "大部晴",
         "icon": "🌤️"
@@ -162,10 +162,10 @@
         "temp": 12,
         "apparent": 9,
         "humidity": 59,
-        "wind": 10,
-        "code": 3,
-        "text": "阴",
-        "icon": "☁️"
+        "wind": 11,
+        "code": 2,
+        "text": "多云",
+        "icon": "⛅"
       },
       "daily": [
         {
@@ -237,7 +237,7 @@
     {
       "name": "深圳",
       "current": {
-        "temp": 15,
+        "temp": 14,
         "apparent": 12,
         "humidity": 56,
         "wind": 9,
@@ -313,5 +313,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2027-01-02T11:16:29.220Z"
+  "updatedAt": "2027-01-02T11:44:16.728Z"
 }

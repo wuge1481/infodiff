@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-02T11:16:57.358Z",
+  "updatedAt": "2027-01-02T11:44:44.947Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam多款大作限时特价",
+        "topic": "Steam 多款大作限时特价",
         "category": "折扣",
-        "overview": "Steam特价活动中，双人成行降价80%现价¥39.6（原价¥198），Red Dead Redemption 2降价75%现价¥69.75（原价¥279），赛博朋克2077降价70%现价¥89.4（原价¥298）。",
+        "overview": "Steam 特价活动中，《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《赛博朋克 2077》降价 70% 现价 ¥89.4（原价 ¥298）。此外《Sons Of The Forest》降价 73% 现价 ¥29.16（原价 ¥108），《Grand Theft Auto V 增强版》降价 50% 现价 ¥74.5（原价 ¥",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -15,22 +15,59 @@
             "url": "https://store.steampowered.com/app/1426210/"
           },
           {
+            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/3240220/"
+          },
+          {
+            "title": "Sons Of The Forest 降价 73% 现价 ¥29.16 原价 ¥108",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1326470/"
+          },
+          {
             "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/1174180/"
-          },
-          {
-            "title": "赛博朋克 2077 降价 70% 现价 ¥89.4 原价 ¥298",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1091500/"
           }
         ]
       },
       {
-        "topic": "Steam新品上架",
-        "category": "新品",
-        "overview": "Steam新品区上架ZERO TRUST（降价10%现价¥27.9，原价¥31）、Avocado Grapple（现价¥8.7）和The Earth Is a Cube（降价15%现价¥29.75，原价¥35）。",
+        "topic": "Steam 更多折扣游戏",
+        "category": "折扣",
+        "overview": "《Stardew Valley》降价 40% 现价 ¥28.8（原价 ¥48），《双影奇境》降价 40% 现价 ¥118.8（原价 ¥198），《博德之门3》与《艾尔登法环》均降价 35%，现价分别为 ¥174.2（原价 ¥268）和 ¥193.7（原价 ¥298）。",
         "sources": [
+          {
+            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/413150/"
+          },
+          {
+            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1086940/"
+          },
+          {
+            "title": "双影奇境 降价 40% 现价 ¥118.8 原价 ¥198",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/2001120/"
+          },
+          {
+            "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1245620/"
+          }
+        ]
+      },
+      {
+        "topic": "Steam 新品上架",
+        "category": "新品",
+        "overview": "Steam 新品包括《Shotgun Climber》降价 40% 现价 ¥3（原价 ¥5）、《ZERO TRUST》降价 10% 现价 ¥27.9（原价 ¥31）、《The Earth Is a Cube》降价 15% 现价 ¥29.75（原价 ¥35）、《DAYSOWN》降价 20% 现价 ¥38.4（原价 ¥48），以及《Avocado Grapple》现价 ¥8.7 和《Iris Studio》。",
+        "sources": [
+          {
+            "title": "Shotgun Climber 降价 40% 现价 ¥3 原价 ¥5",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5819380/"
+          },
           {
             "title": "ZERO TRUST 降价 10% 现价 ¥27.9 原价 ¥31",
             "source": "Steam 新品",
@@ -42,40 +79,16 @@
             "url": "https://store.steampowered.com/app/5805550/"
           },
           {
-            "title": "The Earth Is a Cube 降价 15% 现价 ¥29.75 原价 ¥35",
+            "title": "Iris Studio",
             "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5830470/"
+            "url": "https://store.steampowered.com/app/5528050/"
           }
         ]
       },
       {
-        "topic": "任天堂疑似再遭数据泄露",
-        "category": "瓜",
-        "overview": "有报道称任天堂疑似再遭25GB数据泄露，涉及Switch早期开发资料。",
-        "sources": [
-          {
-            "title": "任天堂疑似再遭25GB数据泄露 涉Switch早期开发资料 - www.itsdw.cn",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBibC00d3JhcVVmUnp2TmRVT0JRU2VnZEllTm5nRFE4V1hwUmpHejN4dWs0QVV4QmFuLWVDNmk5YkpkOHNuSk9xZGNGMzU?oc=5"
-          }
-        ]
-      },
-      {
-        "topic": "VALORANT新捆绑包爪刀检视动画",
-        "category": "动态",
-        "overview": "VALORANT官方账号展示了新捆绑包的Karambit检视动画。",
-        "sources": [
-          {
-            "title": "New Bundle's Karambit Inspect Animation // #VALORANT - X",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5lbElFVUVuZHMzVzN3aVI3dVQ4NUVVRTh4UXgxc0pEMVpkQzNoRkh6UzRxbDdERTZZNDhuSW50OXFqUVItalJjTzA2TlBRcGJiS1dZa2NwelJ6dTR5UFZzaS0zNGIzSEk?oc=5"
-          }
-        ]
-      },
-      {
-        "topic": "Steam多款游戏即将推出",
+        "topic": "Steam 即将推出作品",
         "category": "新品",
-        "overview": "Steam即将推出Popaholic Demo、战国·与伍同行、Drive Beyond Horizons City及暖暖小天地等作品。",
+        "overview": "Steam 即将推出《Popaholic Demo》《战国·与伍同行》《暖暖小天地》，以及《Drive Beyond Horizons City》及其 AK47、M4 相关条目。",
         "sources": [
           {
             "title": "Popaholic Demo",
@@ -98,6 +111,30 @@
             "url": "https://store.steampowered.com/app/3328160/"
           }
         ]
+      },
+      {
+        "topic": "任天堂疑似再遭数据泄露",
+        "category": "瓜",
+        "overview": "有报道称任天堂疑似再遭 25GB 数据泄露，涉及 Switch 早期开发资料。",
+        "sources": [
+          {
+            "title": "任天堂疑似再遭25GB数据泄露 涉Switch早期开发资料 - www.itsdw.cn",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBibC00d3JhcVVmUnp2TmRVT0JRU2VnZEllTm5nRFE4V1hwUmpHejN4dWs0QVV4QmFuLWVDNmk5YkpkOHNuSk9xZGNGMzU?oc=5"
+          }
+        ]
+      },
+      {
+        "topic": "VALORANT 武器捆绑包信息",
+        "category": "动态",
+        "overview": "VALORANT 武器捆绑包列出武器 2,175VP、近战 5,350VP、玩家卡 375VP、枪友 475VP、喷漆 325VP，捆绑包价格尚未公布。",
+        "sources": [
+          {
+            "title": "New Bundle // #VALORANT Weapons: 2,175VP Melee: 5,350VP Playercard: 375VP Gunbuddy: 475VP Spray: 325VP Bundle Price: ? - X",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE12c3BrTGVwbHpGdXNHTUtNamVqTDBpb1RscEtudml4M0dOLTdRZ0hkVTNQWjFvNWllLXdHaWhyOC1Uc205RW9zVE5kdVpFM3lCb082UllFYnFpa0lScmJqV3FZem9yX0k?oc=5"
+          }
+        ]
       }
     ]
   },
@@ -113,6 +150,16 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
     },
     {
+      "name": "Grand Theft Auto V 增强版",
+      "appid": 3240220,
+      "url": "https://store.steampowered.com/app/3240220/",
+      "discount": 50,
+      "price": 74.5,
+      "original": 149,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
+    },
+    {
       "name": "Stardew Valley",
       "appid": 413150,
       "url": "https://store.steampowered.com/app/413150/",
@@ -123,14 +170,14 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
     },
     {
-      "name": "Grand Theft Auto V 增强版",
-      "appid": 3240220,
-      "url": "https://store.steampowered.com/app/3240220/",
-      "discount": 50,
-      "price": 74.5,
-      "original": 149,
+      "name": "Sons Of The Forest",
+      "appid": 1326470,
+      "url": "https://store.steampowered.com/app/1326470/",
+      "discount": 73,
+      "price": 29.16,
+      "original": 108,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
     },
     {
       "name": "Red Dead Redemption 2",
@@ -153,14 +200,14 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
     },
     {
-      "name": "Sons Of The Forest",
-      "appid": 1326470,
-      "url": "https://store.steampowered.com/app/1326470/",
-      "discount": 73,
-      "price": 29.16,
-      "original": 108,
+      "name": "双影奇境",
+      "appid": 2001120,
+      "url": "https://store.steampowered.com/app/2001120/",
+      "discount": 40,
+      "price": 118.8,
+      "original": 198,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
     },
     {
       "name": "艾尔登法环",
@@ -171,16 +218,6 @@
       "original": 298,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
-    },
-    {
-      "name": "双影奇境",
-      "appid": 2001120,
-      "url": "https://store.steampowered.com/app/2001120/",
-      "discount": 40,
-      "price": 118.8,
-      "original": 198,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
     },
     {
       "name": "赛博朋克 2077",
@@ -194,6 +231,16 @@
     }
   ],
   "newReleases": [
+    {
+      "name": "Shotgun Climber",
+      "appid": 5819380,
+      "url": "https://store.steampowered.com/app/5819380/",
+      "discount": 40,
+      "price": 3,
+      "original": 5,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5819380/1a5f65c2f4cde8ce7572351c34cfb5c1545a7e0b/capsule_616x353.jpg?t=1798887729"
+    },
     {
       "name": "ZERO TRUST",
       "appid": 4981450,
@@ -383,16 +430,6 @@
       "original": 31,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5043370/220bd7d833000a9e7efdf6db84ebca0a20bc7816/capsule_616x353.jpg?t=1798848396"
-    },
-    {
-      "name": "Chains of Vithra",
-      "appid": 4602110,
-      "url": "https://store.steampowered.com/app/4602110/",
-      "discount": null,
-      "price": 178,
-      "original": 178,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4602110/f6e385eb8d59e07e220a44c0975f14606b99c493/capsule_616x353.jpg?t=1798847671"
     }
   ],
   "comingSoon": [
@@ -498,6 +535,6 @@
     }
   ],
   "myGames": null,
-  "fp": "955f88c24fee3a16",
+  "fp": "8649a615bbba3849",
   "note": ""
 }
