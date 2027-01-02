@@ -3,9 +3,9 @@
     {
       "name": "北京",
       "current": {
-        "temp": 0,
+        "temp": -1,
         "apparent": -5,
-        "humidity": 25,
+        "humidity": 26,
         "wind": 8,
         "code": 1,
         "text": "大部晴",
@@ -81,13 +81,13 @@
     {
       "name": "上海",
       "current": {
-        "temp": 3,
-        "apparent": 0,
-        "humidity": 54,
+        "temp": 2,
+        "apparent": -1,
+        "humidity": 56,
         "wind": 3,
-        "code": 2,
-        "text": "多云",
-        "icon": "⛅"
+        "code": 1,
+        "text": "大部晴",
+        "icon": "🌤️"
       },
       "daily": [
         {
@@ -159,10 +159,10 @@
     {
       "name": "广州",
       "current": {
-        "temp": 13,
-        "apparent": 10,
-        "humidity": 58,
-        "wind": 9,
+        "temp": 12,
+        "apparent": 9,
+        "humidity": 59,
+        "wind": 10,
         "code": 3,
         "text": "阴",
         "icon": "☁️"
@@ -175,7 +175,7 @@
           "icon": "☁️",
           "tmax": 13,
           "tmin": 11,
-          "precipProb": 10
+          "precipProb": 20
         },
         {
           "date": "2027-01-03",
@@ -211,7 +211,7 @@
           "icon": "☁️",
           "tmax": 16,
           "tmin": 9,
-          "precipProb": 0
+          "precipProb": 2
         },
         {
           "date": "2027-01-07",
@@ -238,9 +238,9 @@
       "name": "深圳",
       "current": {
         "temp": 15,
-        "apparent": 13,
+        "apparent": 12,
         "humidity": 56,
-        "wind": 9,
+        "wind": 10,
         "code": 3,
         "text": "阴",
         "icon": "☁️"
@@ -253,7 +253,7 @@
           "icon": "☁️",
           "tmax": 16,
           "tmin": 11,
-          "precipProb": 0
+          "precipProb": 4
         },
         {
           "date": "2027-01-03",
@@ -289,7 +289,7 @@
           "icon": "⛅",
           "tmax": 19,
           "tmin": 10,
-          "precipProb": 2
+          "precipProb": 0
         },
         {
           "date": "2027-01-07",
@@ -313,5 +313,5 @@
       "stale": false
     }
   ],
-  "updatedAt": "2027-01-02T10:23:54.759Z"
+  "updatedAt": "2027-01-02T11:09:01.440Z"
 }

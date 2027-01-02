@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-02T10:24:22.809Z",
+  "updatedAt": "2027-01-02T11:09:55.684Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam 多款大作限时特价",
+        "topic": "Steam多款大作限时特惠",
         "category": "折扣",
-        "overview": "Steam 特价列表中，《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《赛博朋克 2077》降价 70% 现价 ¥89.4（原价 ¥298）。",
+        "overview": "Steam开启多款游戏特价：双人成行降价80%现价¥39.6（原价¥198），Red Dead Redemption 2降价75%现价¥69.75（原价¥279），赛博朋克2077降价70%现价¥89.4（原价¥298）。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -27,10 +27,47 @@
         ]
       },
       {
-        "topic": "Steam 新品上架",
-        "category": "新品",
-        "overview": "Steam 新品包括《The Earth Is a Cube》降价 15% 现价 ¥29.75（原价 ¥35）、《DAYSOWN》降价 20% 现价 ¥38.4（原价 ¥48）、《Blackout》现价 ¥35。",
+        "topic": "Steam经典与热门游戏折扣",
+        "category": "折扣",
+        "overview": "Stardew Valley降价40%现价¥28.8（原价¥48），Grand Theft Auto V增强版降价50%现价¥74.5（原价¥149），博德之门3降价35%现价¥174.2（原价¥268），艾尔登法环降价35%现价¥193.7（原价¥298）。",
         "sources": [
+          {
+            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/413150/"
+          },
+          {
+            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/3240220/"
+          },
+          {
+            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1086940/"
+          },
+          {
+            "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1245620/"
+          }
+        ]
+      },
+      {
+        "topic": "Steam新品上架",
+        "category": "新品",
+        "overview": "Steam上架多款新品，包括ZERO TRUST（降价10%现价¥27.9，原价¥31）、The Earth Is a Cube（降价15%现价¥29.75，原价¥35）、DAYSOWN（降价20%现价¥38.4，原价¥48）、Avocado Grapple（现价¥8.7）和Blackout（现价¥35）。",
+        "sources": [
+          {
+            "title": "ZERO TRUST 降价 10% 现价 ¥27.9 原价 ¥31",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/4981450/"
+          },
+          {
+            "title": "Avocado Grapple 现价 ¥8.7",
+            "source": "Steam 新品",
+            "url": "https://store.steampowered.com/app/5805550/"
+          },
           {
             "title": "The Earth Is a Cube 降价 15% 现价 ¥29.75 原价 ¥35",
             "source": "Steam 新品",
@@ -40,18 +77,13 @@
             "title": "DAYSOWN 降价 20% 现价 ¥38.4 原价 ¥48",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/5459930/"
-          },
-          {
-            "title": "Blackout 现价 ¥35",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5763600/"
           }
         ]
       },
       {
-        "topic": "Steam 即将推出作品",
+        "topic": "Steam即将推出游戏",
         "category": "新品",
-        "overview": "Steam 即将推出列表中包含《Popaholic Demo》《战国·与伍同行》《暖暖小天地》等作品。",
+        "overview": "Steam即将推出Popaholic Demo、战国·与伍同行、Drive Beyond Horizons City及暖暖小天地等作品。",
         "sources": [
           {
             "title": "Popaholic Demo",
@@ -64,6 +96,11 @@
             "url": "https://store.steampowered.com/app/5702520/"
           },
           {
+            "title": "Drive Beyond Horizons City",
+            "source": "Steam 即将推出",
+            "url": "https://store.steampowered.com/app/5584340/"
+          },
+          {
             "title": "暖暖小天地",
             "source": "Steam 即将推出",
             "url": "https://store.steampowered.com/app/3328160/"
@@ -71,26 +108,14 @@
         ]
       },
       {
-        "topic": "《Mother 3》获免费高清 PC 重制版",
-        "category": "动态",
-        "overview": "任天堂经典 RPG《Mother 3》获得免费高清 PC 重制版。",
+        "topic": "任天堂疑似再遭数据泄露",
+        "category": "瓜",
+        "overview": "任天堂疑似再遭25GB数据泄露，涉及Switch早期开发资料。",
         "sources": [
           {
-            "title": "任天堂经典RPG《Mother 3》获免费高清PC重制版 - www.itsdw.cn",
+            "title": "任天堂疑似再遭25GB数据泄露 涉Switch早期开发资料 - www.itsdw.cn",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1iY1F1VGpyc1F3YUlmYVd2TnlyV3Fac19BRlJYN2NueUVwQTVfaE96cFQ0MS1kS1RwcUZkQ3hzamliN0xlZkppb1Z4MG8?oc=5"
-          }
-        ]
-      },
-      {
-        "topic": "《怪物猎人》艾露猫收藏 Vol. 1 发售",
-        "category": "动态",
-        "overview": "《怪物猎人》随从艾露猫收藏 Vol. 1 将于 1 月 28 日发售。",
-        "sources": [
-          {
-            "title": "《怪物猎人》随从艾露猫收藏Vol. 1 将于1月28日发售 - 游研社",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5rdl82U3hpNXNwQWVOTjJFdXprdFJBZGNCTk9zNmFYZ0tUbWMtOEd6M3NiRWhWMU1iOE4wbzBTdkJVSWl1?oc=5"
+            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBibC00d3JhcVVmUnp2TmRVT0JRU2VnZEllTm5nRFE4V1hwUmpHejN4dWs0QVV4QmFuLWVDNmk5YkpkOHNuSk9xZGNGMzU?oc=5"
           }
         ]
       }
@@ -118,16 +143,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
     },
     {
-      "name": "博德之门3",
-      "appid": 1086940,
-      "url": "https://store.steampowered.com/app/1086940/",
-      "discount": 35,
-      "price": 174.2,
-      "original": 268,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
-    },
-    {
       "name": "Grand Theft Auto V 增强版",
       "appid": 3240220,
       "url": "https://store.steampowered.com/app/3240220/",
@@ -138,16 +153,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
     },
     {
-      "name": "Sons Of The Forest",
-      "appid": 1326470,
-      "url": "https://store.steampowered.com/app/1326470/",
-      "discount": 73,
-      "price": 29.16,
-      "original": 108,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
-    },
-    {
       "name": "Red Dead Redemption 2",
       "appid": 1174180,
       "url": "https://store.steampowered.com/app/1174180/",
@@ -156,6 +161,26 @@
       "original": 279,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961"
+    },
+    {
+      "name": "博德之门3",
+      "appid": 1086940,
+      "url": "https://store.steampowered.com/app/1086940/",
+      "discount": 35,
+      "price": 174.2,
+      "original": 268,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
+    },
+    {
+      "name": "Sons Of The Forest",
+      "appid": 1326470,
+      "url": "https://store.steampowered.com/app/1326470/",
+      "discount": 73,
+      "price": 29.16,
+      "original": 108,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
     },
     {
       "name": "双影奇境",
@@ -189,6 +214,36 @@
     }
   ],
   "newReleases": [
+    {
+      "name": "ZERO TRUST",
+      "appid": 4981450,
+      "url": "https://store.steampowered.com/app/4981450/",
+      "discount": 10,
+      "price": 27.9,
+      "original": 31,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4981450/31e9c2c725569ce22ad8bfce9a198b64a6fcbf85/capsule_616x353.jpg?t=1798885673"
+    },
+    {
+      "name": "Avocado Grapple",
+      "appid": 5805550,
+      "url": "https://store.steampowered.com/app/5805550/",
+      "discount": null,
+      "price": 8.7,
+      "original": 8.7,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5805550/bce595c18e6cb70dd382ef6cb35bc6c4494bff27/capsule_616x353.jpg?t=1798882629"
+    },
+    {
+      "name": "Iris Studio",
+      "appid": 5528050,
+      "url": "https://store.steampowered.com/app/5528050/",
+      "discount": null,
+      "price": 0,
+      "original": null,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5528050/2965f39fe5f428a8b6565f77db77a2e298ddf0c3/capsule_616x353.jpg?t=1798882305"
+    },
     {
       "name": "The Earth Is a Cube",
       "appid": 5830470,
@@ -267,7 +322,7 @@
       "price": 13,
       "original": 13,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5607920/5cf56263cd8e31701194e47e3beec0e811aee94b/capsule_616x353.jpg?t=1798859926"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5607920/5cf56263cd8e31701194e47e3beec0e811aee94b/capsule_616x353.jpg?t=1798886093"
     },
     {
       "name": "Patodromo Quack To A Billion",
@@ -358,36 +413,6 @@
       "original": 178,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4602110/f6e385eb8d59e07e220a44c0975f14606b99c493/capsule_616x353.jpg?t=1798847671"
-    },
-    {
-      "name": "MK-ULTRA Psychic Defense",
-      "appid": 3121430,
-      "url": "https://store.steampowered.com/app/3121430/",
-      "discount": 50,
-      "price": 14.46,
-      "original": 28.92,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3121430/aeb8109a3d7d04d5691ec7f4ab049d7347b47985/capsule_616x353.jpg?t=1798847322"
-    },
-    {
-      "name": "That Letter",
-      "appid": 4841980,
-      "url": "https://store.steampowered.com/app/4841980/",
-      "discount": 25,
-      "price": 4.99,
-      "original": 6.66,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4841980/e7e495614dbf4319b19c1cb574325cfe5fb6d295/capsule_616x353.jpg?t=1798842941"
-    },
-    {
-      "name": "Wild Magic",
-      "appid": 4783880,
-      "url": "https://store.steampowered.com/app/4783880/",
-      "discount": null,
-      "price": 0,
-      "original": null,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4783880/fbc973a028221c0515a4c07a9de3284f1295c8ad/capsule_616x353.jpg?t=1798841821"
     }
   ],
   "comingSoon": [
@@ -482,17 +507,17 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5632200/f659d7ff239327d466202d2250bbb2f5315dc96a/capsule_616x353.jpg?t=1795559282"
     },
     {
-      "name": "STARSHIP COMMAND 2026",
-      "appid": 5596740,
-      "url": "https://store.steampowered.com/app/5596740/",
+      "name": "Memory Leak",
+      "appid": 5867720,
+      "url": "https://store.steampowered.com/app/5867720/",
       "discount": null,
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5596740/8a806fdcf5ffdfe1d6e03bedaf72c83e1ed11063/capsule_616x353.jpg?t=1797607674"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867720/736ab5924797b666ac99c413b37c9e085e578617/capsule_616x353.jpg?t=1797673931"
     }
   ],
   "myGames": null,
-  "fp": "9ae401b6db0cf1ad",
+  "fp": "f610d7d0732df0ca",
   "note": ""
 }

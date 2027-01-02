@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T10:24:26.280Z",
+  "updatedAt": "2027-01-02T11:09:59.600Z",
   "domestic": [
     {
       "id": "cn-44",
@@ -728,6 +728,29 @@
     },
     {
       "id": "gl-03",
+      "name": "Adaption Labs",
+      "status": "ok",
+      "statusRaw": "Operational",
+      "freeModels": 9,
+      "probe": {
+        "ok": 9,
+        "failing": 0,
+        "untested": 0
+      },
+      "maxContext": 1048576,
+      "sum": "1,000+ never-expiring free welcome credits (no card) for DeepSeek V4.1, GLM-5.3, Qwen4, Gemma 4 & SEA-LION.",
+      "detail": "",
+      "models": [],
+      "country": "",
+      "flag": "",
+      "url": "https://adaptionlabs.ai/",
+      "baseUrl": "https://api.prod.adaptionlabs.ai/api/v1",
+      "sources": [
+        "freellm"
+      ]
+    },
+    {
+      "id": "gl-04",
       "name": "NVIDIA NIM",
       "status": "partial",
       "statusRaw": "Degraded",
@@ -756,7 +779,7 @@
       "directoryUrl": "https://build.nvidia.com/models"
     },
     {
-      "id": "gl-04",
+      "id": "gl-05",
       "name": "OpenRouter",
       "status": "partial",
       "statusRaw": "Degraded",
@@ -788,7 +811,7 @@
       "directoryUrl": "https://openrouter.ai/keys"
     },
     {
-      "id": "gl-05",
+      "id": "gl-06",
       "name": "Google Gemini",
       "status": "partial",
       "statusRaw": "Degraded",
@@ -821,7 +844,7 @@
       "directoryUrl": "https://aistudio.google.com/app/apikey"
     },
     {
-      "id": "gl-06",
+      "id": "gl-07",
       "name": "OVHcloud AI Endpoints",
       "status": "partial",
       "statusRaw": "Operational",
@@ -855,7 +878,7 @@
       "directoryUrl": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/"
     },
     {
-      "id": "gl-07",
+      "id": "gl-08",
       "name": "Agnes AI",
       "status": "partial",
       "statusRaw": "Degraded",
@@ -878,7 +901,7 @@
       ]
     },
     {
-      "id": "gl-08",
+      "id": "gl-09",
       "name": "LLM7.io",
       "status": "partial",
       "statusRaw": "Degraded",
@@ -905,7 +928,7 @@
       "directoryUrl": "https://token.llm7.io/"
     },
     {
-      "id": "gl-09",
+      "id": "gl-10",
       "name": "Glhf.chat",
       "status": "partial",
       "statusRaw": "Operational",
@@ -928,17 +951,17 @@
       ]
     },
     {
-      "id": "gl-10",
+      "id": "gl-11",
       "name": "Kilo Code",
       "status": "unverified",
       "statusRaw": "Unverified",
-      "freeModels": 16,
+      "freeModels": 24,
       "probe": {
         "ok": 0,
         "failing": 0,
-        "untested": 16
+        "untested": 24
       },
-      "maxContext": 1000000,
+      "maxContext": 1048576,
       "sum": "Coding-optimized API gateway — routes to the best coding model.",
       "detail": "Free models with no credit card and no API key required. kilo-auto/free auto-router dynamically routes to models in the free pool.",
       "models": [
@@ -960,7 +983,7 @@
       "directoryUrl": "https://app.kilo.ai/profile"
     },
     {
-      "id": "gl-11",
+      "id": "gl-12",
       "name": "AMD Radeon Cloud",
       "status": "unverified",
       "statusRaw": "Unverified",
@@ -983,7 +1006,7 @@
       ]
     },
     {
-      "id": "gl-12",
+      "id": "gl-13",
       "name": "Cohere",
       "status": "unverified",
       "statusRaw": "Unverified",
@@ -1017,7 +1040,7 @@
       "directoryUrl": "https://dashboard.cohere.com/api-keys"
     },
     {
-      "id": "gl-13",
+      "id": "gl-14",
       "name": "Aion Labs",
       "status": "unverified",
       "statusRaw": "Unverified",
@@ -1047,7 +1070,7 @@
       "directoryUrl": "https://www.aionlabs.ai/app/api-keys/"
     },
     {
-      "id": "gl-14",
+      "id": "gl-15",
       "name": "Gonka Broker",
       "status": "unverified",
       "statusRaw": "Unverified",
@@ -1077,7 +1100,7 @@
       "directoryUrl": "https://app.gonkabroker.com/signup"
     },
     {
-      "id": "gl-15",
+      "id": "gl-16",
       "name": "Chutes.ai",
       "status": "unverified",
       "statusRaw": "Unverified",
@@ -1100,7 +1123,7 @@
       ]
     },
     {
-      "id": "gl-16",
+      "id": "gl-17",
       "name": "SiliconFlow",
       "status": "unverified",
       "statusRaw": "Unverified",
@@ -1127,7 +1150,7 @@
       "directoryUrl": "https://cloud.siliconflow.cn/account/ak"
     },
     {
-      "id": "gl-17",
+      "id": "gl-18",
       "name": "AxForge",
       "status": "unverified",
       "statusRaw": "",
@@ -1155,7 +1178,7 @@
       ]
     },
     {
-      "id": "gl-18",
+      "id": "gl-19",
       "name": "CLōD",
       "status": "unverified",
       "statusRaw": "",
@@ -1182,7 +1205,7 @@
       ]
     },
     {
-      "id": "gl-19",
+      "id": "gl-20",
       "name": "FLOPMesh",
       "status": "unverified",
       "statusRaw": "",
@@ -1210,7 +1233,7 @@
       ]
     },
     {
-      "id": "gl-20",
+      "id": "gl-21",
       "name": "deRouter",
       "status": "unverified",
       "statusRaw": "",
@@ -1235,7 +1258,7 @@
       ]
     },
     {
-      "id": "gl-21",
+      "id": "gl-22",
       "name": "dl.new",
       "status": "unverified",
       "statusRaw": "",
@@ -1260,7 +1283,7 @@
       ]
     },
     {
-      "id": "gl-22",
+      "id": "gl-23",
       "name": "InferDex",
       "status": "unverified",
       "statusRaw": "",
@@ -1285,7 +1308,7 @@
       ]
     },
     {
-      "id": "gl-23",
+      "id": "gl-24",
       "name": "Inpherio",
       "status": "unverified",
       "statusRaw": "",
@@ -1313,7 +1336,7 @@
       ]
     },
     {
-      "id": "gl-24",
+      "id": "gl-25",
       "name": "Runcrate",
       "status": "unverified",
       "statusRaw": "",
@@ -1342,7 +1365,7 @@
       ]
     },
     {
-      "id": "gl-25",
+      "id": "gl-26",
       "name": "Vaaya",
       "status": "unverified",
       "statusRaw": "",
@@ -1371,7 +1394,7 @@
       ]
     },
     {
-      "id": "gl-26",
+      "id": "gl-27",
       "name": "ModelScope",
       "status": "down",
       "statusRaw": "Degraded",
@@ -1400,7 +1423,7 @@
       "directoryUrl": "https://modelscope.cn/my/myaccesstoken"
     },
     {
-      "id": "gl-27",
+      "id": "gl-28",
       "name": "Mistral AI",
       "status": "down",
       "statusRaw": "Degraded",
@@ -1423,7 +1446,7 @@
       ]
     },
     {
-      "id": "gl-28",
+      "id": "gl-29",
       "name": "OpenCode Zen",
       "status": "down",
       "statusRaw": "Degraded",
@@ -1446,7 +1469,7 @@
       ]
     },
     {
-      "id": "gl-29",
+      "id": "gl-30",
       "name": "Z AI (Zhipu AI)",
       "status": "down",
       "statusRaw": "Degraded",
@@ -1487,9 +1510,9 @@
       "id": "freellm",
       "name": "freellm.net 免费 LLM API 状态目录",
       "home": "https://github.com/open-free-llm-api/awesome-freellm-apis",
-      "count": 20,
+      "count": 21,
       "status": "ok",
-      "updatedAt": "2027-01-01",
+      "updatedAt": "2027-01-02",
       "dashboard": "https://freellm.net/free-llm-api-status"
     },
     {

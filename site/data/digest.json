@@ -2,7 +2,162 @@
   "summary": "本期材料有限，请对照各条原始链接阅读。",
   "items": [
     {
-      "topic": "特朗普称美国对伊朗发动新的空袭，德黑兰予以报复",
+      "topic": "伊朗战争因美国和以色列的“密集打击”而重燃",
+      "topicTranslation": "source",
+      "category": "军事/安全",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "The war in Iran reignites with \"very intensive strikes\" by the US and Israel",
+          "source": "France 24",
+          "url": "https://www.france24.com/en/the-war-in-iran-reignites-with-very-intensive-strikes-by-the-us-and-israel"
+        },
+        {
+          "title": "What we know about US and Israel's latest strikes on Iran",
+          "source": "BBC 国际",
+          "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "title": "Iran’s IRGC spokesperson warns the US and Israel, saying all armed forces stand vigilant, “more prepared than ever” to d",
+          "source": "X · 冲突与地缘",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1sTHdiQnlpNXVwdUxaR056MXlaX1pWZGdnMDZVTXdvNUk5WVZKY0oxNVlfVC1ZcGVhVnUyY3Q3Qm4yLUtfMmVhUzF3U2QxbzlfcXVESHZHVEVhcFNwT09DUTIwMEg1cWJKX0lNNw?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "中国公布AI法草案公开征求意见",
+      "category": "科技/AI",
+      "overview": "中国公布人工智能法草案并向社会公开征求意见，要求AI开发者采取措施防范AI脱离人类控制等极端风险。",
+      "why": "这是中国在AI监管立法上的重要进展，回应全球加强AI技术监管的呼声。",
+      "implication": "可能影响AI开发者的合规义务与模型安全要求，为后续立法定调。",
+      "next": "关注征求意见期限、草案全文及监管机构后续解读。",
+      "sources": [
+        {
+          "title": "随着全球加强人工智能（AI）技术监管的呼声日益高涨，中国公布AI法草案并向社会公开征求意见，要求AI开发者采取措施，防范AI脱离人类控制等极端风险。 https://t.co/45EcSB09U9 - X",
+          "source": "X · 中文 AI 圈",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9XbXJ2WjRZcWFFNk1nTC02QWNOQzVaLUt0NTlKS2JvcHBfZktBb3JQZXN0Zk1weEE3ZkV0SzVVQjNEUVZDQUdJQkc4VE1MM1daTC1WcGRpRm5PMjhZNEE?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "AI立法",
+        "监管",
+        "中国"
+      ]
+    },
+    {
+      "topic": "Anthropic因Claude数据外送第三方遭诉讼",
+      "category": "科技/AI",
+      "overview": "Anthropic一周内面临两起诉讼，指控其将Claude数据发送给第三方长达2.5年；另有报道称部分Claude用户数据被“无意”发送给欺诈检测供应商。",
+      "why": "涉及AI用户数据隐私与第三方共享的合规争议，可能影响企业AI服务的信任与监管审查。",
+      "implication": "可能推动AI公司加强数据流向披露与供应商管理，并引发更多隐私诉讼。",
+      "next": "核实诉讼具体指控、数据范围及Anthropic回应。",
+      "sources": [
+        {
+          "title": "2 lawsuits in 1 week: Anthropic sued over Claude data sent to third party for 2.5 yrs https://t.co/LWYND0oYgQ - X",
+          "source": "X · AI 机构与人物",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5XVzlIak1iSEFlZEJNdG5EcHNOU3VROUkwMXg2d2hHbzFKSmxLTHAzcG9TbFpsbGZvR2tzOWlxenp1ckhyU21ZZ19ZUllfWFFpSThlY2F0cnZOWE15bzlxUQ?oc=5"
+        },
+        {
+          "title": "Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor",
+          "source": "Lemmy 科技热议",
+          "url": "https://lemmy.world/post/56531550"
+        },
+        {
+          "title": "跨年大瓜！OpenAI、Anthropic隐私暴雷，Tibo打脸",
+          "source": "36氪24小时榜",
+          "url": "https://www.36kr.com/p/4137149690160896"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "数据隐私"
+      ]
+    },
+    {
+      "topic": "突发，Anthropic新规：今日起未满18岁禁用Claude",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "突发，Anthropic新规：今日起未满18岁禁用Claude",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4138259945448967"
+        },
+        {
+          "title": "Anthropic收紧Claude年龄核验：年满18岁才能使用。 据Anthropic官网消息，近日，Anthropic更新了官方帮助文档，宣布为应对美国加利福尼亚州、科罗拉多州和纽约州的新监管要求，进一步加强年龄验证机制。文档称，用户必须",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309635.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "美国开源模型杀出黑马，前xAI班底初创训出2.66万亿参数基座模型 - 麻省理工科技评论",
+      "category": "科技/AI",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "美国开源模型杀出黑马，前xAI班底初创训出2.66万亿参数基座模型 - 麻省理工科技评论",
+          "source": "谷歌新闻·开源动态",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1lQkF2T3JiZk9TUzROWmpBNEEzTERQekh4cktoMURfWTlmRGh3c01ETmItdWM1RS1FV0IySmRGazI3M3cwYVVYc1VuWXhISy1RaUYteHZFVQ?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "龙芯3B6600首次公开，称十几纳米工艺达7至3纳米性能",
+      "category": "科技/AI",
+      "overview": "龙芯3B6600首次公开，报道称其以十几纳米工艺实现英特尔、AMD 7至3纳米芯片性能，生产设备绝大多数为国产。",
+      "why": "若性能主张成立，将是中国国产CPU的重要突破，涉及先进制程受限下的替代路径。",
+      "implication": "可能影响国产芯片产业信心与供应链自主化讨论，但性能对比需独立验证。",
+      "next": "核实官方规格、基准测试条件与量产时间。",
+      "sources": [
+        {
+          "title": "国产CPU重大突破！龙芯3B6600首次公开：十几纳米工艺实现英特尔、AMD 7至3nm芯片性能 - 新浪网",
+          "source": "谷歌新闻·芯片",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNcnZOOVdjNHc5TU8tRUcxNFNFYzVfR21CMnVtNk5YVVI4N3lTTTEtLTdKNGNjOUtObkVKV0FFMENBZW1DaUIzOTFJZUg5WEt0eUxCQmxzZDM3M0hWSEttd3JtN1FZZENSUGhLMGZGMlJmUVNwYlVXeTJhYUo3N2pTZC1CLUdHY1U?oc=5"
+        },
+        {
+          "title": "龙芯3B6600首次公开",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%BE%99%E8%8A%AF3B6600%E9%A6%96%E6%AC%A1%E5%85%AC%E5%BC%80&sa=fyb_news"
+        },
+        {
+          "title": "中国芯片已有7到3纳米性能",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E4%B8%AD%E5%9B%BD%E8%8A%AF%E7%89%87%E5%B7%B2%E6%9C%897%E5%88%B03%E7%BA%B3%E7%B1%B3%E6%80%A7%E8%83%BD"
+        },
+        {
+          "title": "龙芯 3B6600 首次公开：十几纳米工艺做到英特尔、AMD 七到三纳米芯片性能，生产设备绝大多数是国产",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1050931.htm"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "龙芯",
+        "国产CPU",
+        "芯片"
+      ]
+    },
+    {
+      "topic": "美国和以色列恢复对伊朗的打击后，中东各地的航班中断",
       "topicTranslation": "source",
       "category": "其他",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
@@ -11,9 +166,9 @@
       "next": "",
       "sources": [
         {
-          "title": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
+          "title": "Flights across the Middle East disrupted after U.S. and Israel resume Iran strikes",
           "source": "CNBC 头条",
-          "url": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html"
+          "url": "https://www.cnbc.com/2027/01/02/middle-east-flights-disrupted-as-us-and-israel-resume-iran-strikes-.html"
         }
       ],
       "insufficient": true,
@@ -33,24 +188,9 @@
           "url": "https://www.huxiu.com/moment/1309639.html"
         },
         {
-          "title": "以军称200多架战机对伊朗实施大规模空袭。 以色列国防军1月2日发表声明说，200多架以色列战机对伊朗实施了大规模空袭，袭击目标包括伊朗高级指挥官。声明说，这些空袭是同步进行的，以尽可能减少伊朗的反击火力。打击目标包括伊朗西部和中部地区的导",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309637.html"
-        },
-        {
-          "title": "以色列宣布天然气紧急状态。 据《以色列时报》报道，以色列能源部长奥里特·法尔卡什-哈科亨今天（1月2日）宣布，天然气行业进入紧急状态，“受与伊朗战事影响，以色列部分海上气田暂停运营”。以色列能源部表示，暂停运营的决定依据安全部门评估作出，但",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309636.html"
-        },
-        {
           "title": "沙特谴责伊朗对阿联酋、巴林、卡塔尔、科威特和约旦的袭击，称其公然侵犯主权。沙特表示与这些国家完全团结一致，并支持其为捍卫安全和利益所采取的措施。沙特呼吁立即停止伊朗的袭击，敦促尊重国际法和睦邻原则。",
           "source": "虎嗅24小时",
           "url": "https://www.huxiu.com/moment/1309634.html"
-        },
-        {
-          "title": "伊朗革命卫队公布反击覆盖范围，打击目标覆盖中东多个国家，称将不受任何地理范围限制地对美以作出回击。 据伊朗伊斯兰革命卫队发布声明，今天（1月2日），美以对伊朗发动袭击后，革命卫队航空航天部队、地面部队和海军随即展开代号“明确胜利”大规模协同",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309630.html"
         },
         {
           "title": "伊朗对美以四轮反击成功汇总：美军中东多国基地遭殃",
@@ -62,227 +202,43 @@
       "tags": []
     },
     {
-      "topic": "曝以色列认为伊朗最高领袖穆杰塔巴·哈梅内伊已身亡，随后穆杰塔巴社媒更新但未提及美以打击，具体情况如何？",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
+      "topic": "中国外交部就美以再次打击伊朗答记者问",
+      "category": "国际/时政",
+      "overview": "外交部发言人就美国、以色列再次打击伊朗答记者问，中方就此表态。",
+      "why": "中方立场是观察冲突外交走向与地区斡旋空间的重要信号。",
+      "implication": "可能影响中方在联合国及地区外交中的角色。",
+      "next": "查阅外交部表态全文及后续安理会动向。",
       "sources": [
         {
-          "title": "曝以色列认为伊朗最高领袖穆杰塔巴·哈梅内伊已身亡，随后穆杰塔巴社媒更新但未提及美以打击，具体情况如何？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2122639702310384159"
+          "title": "新华社消息丨外交部发言人就美国、以色列再次打击伊朗答记者问 - 新华网",
+          "source": "谷歌新闻·国际",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbG1pbFNNeGpPUWhLSEN3WERMVjJMZERTYmVwSVNUQUZzMG14UWlZbk9hOE40YXdoSzRIckg0TXZ2VHhqUVdSR0pQS0kxb2ZLZ0RCYTJHblFzVHV4RzhJTnlyLThrTmlOblQ0Zk9QNDJjODZGVTB1QlNKMWRHNG1ZdjNNaGo4YmNqNkUxeEdtVk0zZVVYTmlLcE5n?oc=5"
         },
         {
-          "title": "穆杰塔巴社媒账号发布视频",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LFLH7MQA0001899O.html"
-        },
-        {
-          "title": "以色列认为伊朗最高领袖已身亡",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28390313&topic_name=%E4%BB%A5%E8%89%B2%E5%88%97%E8%AE%A4%E4%B8%BA%E4%BC%8A%E6%9C%97%E6%9C%80%E9%AB%98%E9%A2%86%E8%A2%96%E5%B7%B2%E8%BA%AB%E4%BA%A1"
-        },
-        {
-          "title": "以色列媒体称评估认为伊朗最高领袖遇袭身亡",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34838934"
-        },
-        {
-          "title": "美媒称伊朗最高领袖位于马什哈德的地堡遭袭",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34837605"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "🗞 每日AI简报 — 1月2日 🚨 突发回顾：- 据路透社报道，纽约州AI安全法现要求开发者须在72小时内报告重大AI事件。",
-      "topicTranslation": "source",
-      "category": "科技/AI",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "🗞 DAILY AI BRIEF — Jan 2 🚨 BREAKING RECAP: - New York's AI safety law now requires developers to report critical AI in",
-          "source": "X · AI 机构与人物",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8wVldaSmdQc0FRdGRuRWNyLWZFeml4YzlQeHFibF8zZXBvU1A3WE03M0lBOWVLRHQ1b24yWVlZMVNfdzFlS1plM3QwQVZUeWhSTUNSMkhWOHR6dzY4NHBQbzlkQkYzUQ?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "Anthropic 表示，一些克劳德用户数据被“无意”发送给欺诈检测供应商",
-      "topicTranslation": "source",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor",
-          "source": "Lemmy 科技热议",
-          "url": "https://lemmy.world/post/56531550"
-        },
-        {
-          "title": "跨年大瓜！OpenAI、Anthropic隐私暴雷，Tibo打脸",
-          "source": "36氪24小时榜",
-          "url": "https://www.36kr.com/p/4137149690160896"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "央视关注国产智驾芯片出海，武汉企业自研芯片获全球销售资质 - 新浪网",
-      "category": "科技/AI",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "央视关注国产智驾芯片出海，武汉企业自研芯片获全球销售资质 - 新浪网",
-          "source": "谷歌新闻·芯片",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1uTnU0aEM4RU81Mng0RkVJSXpxUWl3VDFfLVI5SFc4Y2x6LWplMmRTZGp5WUNkQmF0akIyczFTZGZldHg1LXVpT3dOeDJPeHBVY0M4Ynh0MnBLSmNiZnFscEtOZVBBMkVPcG13MDVzNXVqZTg?oc=5"
-        },
-        {
-          "title": "龙芯 3B6600 首次公开：十几纳米工艺做到英特尔、AMD 七到三纳米芯片性能，生产设备绝大多数是国产",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1050931.htm"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "成都先导李进：深耕创新药产业 推动AI融入研发、运营全链路 - 东方财富",
-      "category": "科技/AI",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "成都先导李进：深耕创新药产业 推动AI融入研发、运营全链路 - 东方财富",
-          "source": "谷歌新闻·AI",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1JZzhsUC1sUl9ZOFdJNlI1LXVaaHhBbndndlRnSEJnWV9wZWYtR1R3WERLTk1UaVlrRjlUSGFQa1lvS0RGSFZUakUtS1A2WFM4V3daMFc2SjBKVjNLaFdiSDVpQQ?oc=5"
-        },
-        {
-          "title": "苑东生物王颖：加快创新转型 以存量优势培育增量未来 - 东方财富",
-          "source": "谷歌新闻·生物",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5qT3YybkdqZC1ob3lNZHFlM24xSFJRQ3o1b1pSaEJmTHcyUE1VUEtQT0MzX2xRRUpaaDFsQW54MGJxeGxpU2hKb0tXd2d4QldGaEZyazZuYVpHcDJkT0JNcWIyWQ?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "元旦假期第二天 全国铁路预计发送旅客1251万人次",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "元旦假期第二天 全国铁路预计发送旅客1251万人次",
-          "source": "腾讯新闻热搜",
-          "url": "https://view.inews.qq.com/a/20270102V09WBY00"
-        },
-        {
-          "title": "元旦假期多个热门景点“首日即高峰”，一万余名游客登顶泰山共迎新年第一缕阳光",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34834344"
-        },
-        {
-          "title": "元旦消费市场热力全开",
-          "source": "微博热搜",
-          "url": "https://s.weibo.com/weibo?q=%E5%85%83%E6%97%A6%E6%B6%88%E8%B4%B9%E5%B8%82%E5%9C%BA%E7%83%AD%E5%8A%9B%E5%85%A8%E5%BC%80"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "人力资源社会保障部部署开展2027年全国公共就业招聘专项活动 - 央视网",
-      "category": "社会/民生",
-      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "人力资源社会保障部部署开展2027年全国公共就业招聘专项活动 - 央视网",
-          "source": "央视新闻",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1kYkIxTWh6Rl9adXM2V3VzTnlWQmwzN0NnYlFxeDRocXRERW4yZWtYSnlkclhORkRoUEEyQlJwWlc3ZkIybklYZXJjMlhnTWs2d0M4bk5FcjcyTjlCX3ZTUjFQZ2VGd0FIT0tROFoxY3p1ZE83QWZGUg?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "2026 年汽车销量 / 交付榜出炉：比亚迪 460 万辆再夺冠，零跑狂飙增长 68% 新势力一哥",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "2026 年汽车销量 / 交付榜出炉：比亚迪 460 万辆再夺冠，零跑狂飙增长 68% 新势力一哥",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1050835.htm"
-        },
-        {
-          "title": "新势力2026销量成绩单：零跑跨过百万辆，小鹏、小米、蔚来均创历史新高",
-          "source": "澎湃热榜",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34834341"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "韦东奕论文与 AI 抢发争议",
-      "category": "科技/AI",
-      "overview": "材料称韦东奕 7 年论文差点被 AI 抢发，相关话题在多个平台出现。",
-      "why": "若属实，涉及 AI 辅助科研的优先权与学术规范问题。",
-      "implication": "AI 参与数学研究可能引发学术优先权与同行评审的新讨论。",
-      "next": "核实论文发表时间、AI 相关方及当事人回应。",
-      "sources": [
-        {
-          "title": "韦东奕7年一剑论文差点被AI抢发了 - 风闻",
-          "source": "谷歌新闻·科学",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9VVmttYm1LWXMya3dLdVB5cjJyendGTmVCX0N6Y3ZWWEJQTmdNYVVzTFZIRm9YaEljQmRLd0JEcXNuNUQ1YTVMNU1MeWZCMzFuOW5tQ0NDQWNwcnc?oc=5"
-        },
-        {
-          "title": "韦东奕7年一剑论文差点被AI抢发",
+          "title": "中方回应美以再次打击伊朗",
           "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%9F%A6%E4%B8%9C%E5%A5%957%E5%B9%B4%E4%B8%80%E5%89%91%E8%AE%BA%E6%96%87%E5%B7%AE%E7%82%B9%E8%A2%ABAI%E6%8A%A2%E5%8F%91&sa=fyb_news"
+          "url": "https://m.baidu.com/s?word=%E4%B8%AD%E6%96%B9%E5%9B%9E%E5%BA%94%E7%BE%8E%E4%BB%A5%E5%86%8D%E6%AC%A1%E6%89%93%E5%87%BB%E4%BC%8A%E6%9C%97&sa=fyb_news"
         },
         {
-          "title": "连韦神都被 AI 逼急了，8 年心血 422 页论文紧急交卷，只因有人靠 AI 抢跑",
-          "source": "36氪人气榜",
-          "url": "https://www.36kr.com/p/4138331240392196"
+          "title": "中方表态美以再次打击伊朗",
+          "source": "快手热榜",
+          "url": "https://index.e.kuaishou.com/rank/hotDetail?keyword=%E4%B8%AD%E6%96%B9%E8%A1%A8%E6%80%81%E7%BE%8E%E4%BB%A5%E5%86%8D%E6%AC%A1%E6%89%93%E5%87%BB%E4%BC%8A%E6%9C%97&rankType=1"
+        },
+        {
+          "title": "外交部发言人就美国、以色列再次打击伊朗答记者问",
+          "source": "腾讯新闻热搜",
+          "url": "https://view.inews.qq.com/a/20270102A0CEVN00"
         }
       ],
       "insufficient": true,
       "tags": [
-        "AI科研",
-        "学术优先权",
-        "待核"
+        "中国外交",
+        "伊朗",
+        "美以"
       ]
     },
     {
-      "topic": "英国成为欧洲第一个对2009年出生者实施终身烟草销售禁令的国家",
-      "topicTranslation": "source",
+      "topic": "英国禁向2009年起出生者售烟",
       "category": "其他",
       "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
       "why": "",
@@ -290,13 +246,51 @@
       "next": "",
       "sources": [
         {
-          "title": "UK becomes first in Europe to enforce lifetime tobacco sales ban for those born from 2009",
-          "source": "Reddit 热帖",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNM0pKY1hwTFVGSWE5aUd6bC1qSzdPRFMyWkF3d0t2aVBXSzRMYTFnV2RVWDFNcFVyeTRpUUxJNHgweG9NcFUwNVdQUVZzQkMxV0gwQzBEUFhncnlCUFAtUU13ZlIyR09zMXVoSEZxVzRSVUt4SWoyMXE4QjlHUWhybG1kdTJ3d29aMnRSaW1kd2U1eTk3b3FYc0xLMzU1alpk?oc=5"
+          "title": "英国禁向2009年起出生者售烟",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E8%8B%B1%E5%9B%BD%E7%A6%81%E5%90%912009%E5%B9%B4%E8%B5%B7%E5%87%BA%E7%94%9F%E8%80%85%E5%94%AE%E7%83%9F"
         }
       ],
       "insufficient": true,
       "tags": []
+    },
+    {
+      "topic": "百万“抗癌针”首进国家医保，上海迎来首批获益患者",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "百万“抗癌针”首进国家医保，上海迎来首批获益患者",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34833189"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "未清除用户数据的二手电子产品禁止再销售",
+      "category": "社会/民生",
+      "overview": "报道称未清除用户数据的二手电子产品禁止再销售。",
+      "why": "涉及二手电子交易中的个人信息保护与流通规范。",
+      "implication": "可能提高二手电子产品销售方的数据清除义务，影响回收与转售流程。",
+      "next": "核实规定适用范围、生效时间与执行主体。",
+      "sources": [
+        {
+          "title": "未清除用户数据的二手电子产品禁止再销售 - 21财经",
+          "source": "谷歌新闻·科学",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNd1JodXhGaFBGOWVud1lWZkMteGdDNFJOSjNzZERfMHZ3ZkxYNVVpYmlFWDBHLW1IZkRBbEpmcm1hRURZT2FnS25vcW9XQkU1Nzh6Y0xMUHMydmxOS18wak5VNzhJdGFNamdnUU5Kajl3SlFPZHdTUmFXckFWa3BJNXVQOTQwN0ZTTUdNSQ?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "二手电子",
+        "数据安全",
+        "个人信息"
+      ]
     }
   ],
   "process": {
@@ -304,12 +298,12 @@
     "review": "rules",
     "flags": 0,
     "links": 511,
-    "groups": 506,
+    "groups": 508,
     "duplicates": 8
   },
   "method": "remote",
   "date": "2027-01-02",
-  "updatedAt": "2027-01-02T10:24:22.576Z",
-  "fingerprint": "5cf0754012f688d2",
+  "updatedAt": "2027-01-02T11:09:38.712Z",
+  "fingerprint": "1b45ade0de637bb1",
   "stale": false
 }
