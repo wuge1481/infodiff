@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-02T11:09:55.684Z",
+  "updatedAt": "2027-01-02T11:16:57.358Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam多款大作限时特惠",
+        "topic": "Steam多款大作限时特价",
         "category": "折扣",
-        "overview": "Steam开启多款游戏特价：双人成行降价80%现价¥39.6（原价¥198），Red Dead Redemption 2降价75%现价¥69.75（原价¥279），赛博朋克2077降价70%现价¥89.4（原价¥298）。",
+        "overview": "Steam特价活动中，双人成行降价80%现价¥39.6（原价¥198），Red Dead Redemption 2降价75%现价¥69.75（原价¥279），赛博朋克2077降价70%现价¥89.4（原价¥298）。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -27,36 +27,9 @@
         ]
       },
       {
-        "topic": "Steam经典与热门游戏折扣",
-        "category": "折扣",
-        "overview": "Stardew Valley降价40%现价¥28.8（原价¥48），Grand Theft Auto V增强版降价50%现价¥74.5（原价¥149），博德之门3降价35%现价¥174.2（原价¥268），艾尔登法环降价35%现价¥193.7（原价¥298）。",
-        "sources": [
-          {
-            "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/413150/"
-          },
-          {
-            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
-          },
-          {
-            "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1086940/"
-          },
-          {
-            "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1245620/"
-          }
-        ]
-      },
-      {
         "topic": "Steam新品上架",
         "category": "新品",
-        "overview": "Steam上架多款新品，包括ZERO TRUST（降价10%现价¥27.9，原价¥31）、The Earth Is a Cube（降价15%现价¥29.75，原价¥35）、DAYSOWN（降价20%现价¥38.4，原价¥48）、Avocado Grapple（现价¥8.7）和Blackout（现价¥35）。",
+        "overview": "Steam新品区上架ZERO TRUST（降价10%现价¥27.9，原价¥31）、Avocado Grapple（现价¥8.7）和The Earth Is a Cube（降价15%现价¥29.75，原价¥35）。",
         "sources": [
           {
             "title": "ZERO TRUST 降价 10% 现价 ¥27.9 原价 ¥31",
@@ -72,16 +45,35 @@
             "title": "The Earth Is a Cube 降价 15% 现价 ¥29.75 原价 ¥35",
             "source": "Steam 新品",
             "url": "https://store.steampowered.com/app/5830470/"
-          },
-          {
-            "title": "DAYSOWN 降价 20% 现价 ¥38.4 原价 ¥48",
-            "source": "Steam 新品",
-            "url": "https://store.steampowered.com/app/5459930/"
           }
         ]
       },
       {
-        "topic": "Steam即将推出游戏",
+        "topic": "任天堂疑似再遭数据泄露",
+        "category": "瓜",
+        "overview": "有报道称任天堂疑似再遭25GB数据泄露，涉及Switch早期开发资料。",
+        "sources": [
+          {
+            "title": "任天堂疑似再遭25GB数据泄露 涉Switch早期开发资料 - www.itsdw.cn",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBibC00d3JhcVVmUnp2TmRVT0JRU2VnZEllTm5nRFE4V1hwUmpHejN4dWs0QVV4QmFuLWVDNmk5YkpkOHNuSk9xZGNGMzU?oc=5"
+          }
+        ]
+      },
+      {
+        "topic": "VALORANT新捆绑包爪刀检视动画",
+        "category": "动态",
+        "overview": "VALORANT官方账号展示了新捆绑包的Karambit检视动画。",
+        "sources": [
+          {
+            "title": "New Bundle's Karambit Inspect Animation // #VALORANT - X",
+            "source": "社会学科/赛事 / 新游 / 行业",
+            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5lbElFVUVuZHMzVzN3aVI3dVQ4NUVVRTh4UXgxc0pEMVpkQzNoRkh6UzRxbDdERTZZNDhuSW50OXFqUVItalJjTzA2TlBRcGJiS1dZa2NwelJ6dTR5UFZzaS0zNGIzSEk?oc=5"
+          }
+        ]
+      },
+      {
+        "topic": "Steam多款游戏即将推出",
         "category": "新品",
         "overview": "Steam即将推出Popaholic Demo、战国·与伍同行、Drive Beyond Horizons City及暖暖小天地等作品。",
         "sources": [
@@ -104,18 +96,6 @@
             "title": "暖暖小天地",
             "source": "Steam 即将推出",
             "url": "https://store.steampowered.com/app/3328160/"
-          }
-        ]
-      },
-      {
-        "topic": "任天堂疑似再遭数据泄露",
-        "category": "瓜",
-        "overview": "任天堂疑似再遭25GB数据泄露，涉及Switch早期开发资料。",
-        "sources": [
-          {
-            "title": "任天堂疑似再遭25GB数据泄露 涉Switch早期开发资料 - www.itsdw.cn",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBibC00d3JhcVVmUnp2TmRVT0JRU2VnZEllTm5nRFE4V1hwUmpHejN4dWs0QVV4QmFuLWVDNmk5YkpkOHNuSk9xZGNGMzU?oc=5"
           }
         ]
       }
@@ -183,16 +163,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
     },
     {
-      "name": "双影奇境",
-      "appid": 2001120,
-      "url": "https://store.steampowered.com/app/2001120/",
-      "discount": 40,
-      "price": 118.8,
-      "original": 198,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
-    },
-    {
       "name": "艾尔登法环",
       "appid": 1245620,
       "url": "https://store.steampowered.com/app/1245620/",
@@ -201,6 +171,16 @@
       "original": 298,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
+    },
+    {
+      "name": "双影奇境",
+      "appid": 2001120,
+      "url": "https://store.steampowered.com/app/2001120/",
+      "discount": 40,
+      "price": 118.8,
+      "original": 198,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
     },
     {
       "name": "赛博朋克 2077",
@@ -518,6 +498,6 @@
     }
   ],
   "myGames": null,
-  "fp": "f610d7d0732df0ca",
+  "fp": "955f88c24fee3a16",
   "note": ""
 }
