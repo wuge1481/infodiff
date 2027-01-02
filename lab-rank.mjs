@@ -99,6 +99,30 @@ const arena = {
   },
 };
 
+// 独立补抓两项阅读偏好，保留上游的推理档位、发布日期、票数及区间。
+const reading = {
+  arenaDocument: {
+    config: 'document_style_control', category: 'overall', title: 'LMArena · 文档偏好',
+    url: 'https://arena.ai/leaderboard/chat/document', domain: 'text', purpose: '文档分析偏好',
+    description: '用户对 PDF 等文档分析回答的风格校正偏好。文档长度和任务各异，不能据此推断固定长度的长文理解准确率。',
+  },
+  arenaLongQuery: {
+    config: 'text_style_control', category: 'longer_query', title: 'LMArena · 长提问偏好',
+    url: 'https://arena.ai/leaderboard/chat/text/longer-query', domain: 'text', purpose: '长提问偏好',
+    description: '较长提问下的风格校正回答偏好，样本可能与文本总榜重叠。仅作长输入体验参考，不能据此推断固定长度的长文检索准确率。',
+  },
+};
+export const readingKeys = Object.keys(reading);
+export function readingBoards(read, previous = {}, warn = () => {}, retry = false) {
+  return collectBoards(readingKeys.map(key => [key, async () => {
+    const old = previous[key];
+    if (retry && old?.items?.length && !old.stale) return old;
+    const spec = reading[key];
+    const board = await arenaBoard(read, spec);
+    return { ...board, category: spec.category, attribution: 'LMArena · CC BY 4.0 · 选取前 50 条并四舍五入，字段译为中文' };
+  }]), previous, warn);
+}
+
 const vals = {
   valsIndex: ['vals_index', '专业综合', '金融、编程、法律与税务的智能体任务，按各行业在美国 GDP 中的占比加权。'],
   valsFinance: ['finance_index', '金融', '分析师研究、财务建模和企业税务研究，按相关行业在美国 GDP 中的占比加权。'],

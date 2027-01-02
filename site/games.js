@@ -1,7 +1,7 @@
-import {esc,icon,external,matches} from './ui.js?v=52';
-import {endpoint,cloudOrigin} from './account-config.js?v=52';
-import {pulseKey} from './account-device.js?v=52';
-import {startSession} from './account-session.js?v=52';
+import {esc,icon,external,matches} from './ui.js?v=53';
+import {endpoint,cloudOrigin} from './account-config.js?v=53';
+import {pulseKey} from './account-device.js?v=53';
+import {startSession} from './account-session.js?v=53';
 
 const art=`<svg class="g-art" aria-hidden="true" viewBox="0 0 390 255" fill="none">
   <defs>

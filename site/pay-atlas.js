@@ -1,7 +1,7 @@
-import {esc,external,icon,matches} from './ui.js?v=52';
-import {saveFile} from './reader-store.js?v=52';
-import {catalog,ranked} from './work-core.js?v=52';
-import {national} from './work-data.js?v=52';
+import {esc,external,icon,matches} from './ui.js?v=53';
+import {saveFile} from './reader-store.js?v=53';
+import {catalog,ranked} from './work-core.js?v=53';
+import {national} from './work-data.js?v=53';
 
 const kindLabels={non:'城镇非私营单位',private:'城镇私营单位'};
 const sortLabels={value:'年平均工资',rise:'同比从高到低',drop:'同比从低到高'};

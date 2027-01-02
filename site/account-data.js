@@ -1,7 +1,7 @@
-import {groups,fields} from './account-scope.js?v=52';
-import {cleanBook} from './reader-store.js?v=52';
-import {safeUrl} from './ui.js?v=52';
-import {readSettings} from './model-metrics.js?v=52';
+import {groups,fields} from './account-scope.js?v=53';
+import {cleanBook} from './reader-store.js?v=53';
+import {safeUrl} from './ui.js?v=53';
+import {readSettings} from './model-metrics.js?v=53';
 
 export const label={study:'学习进度',library:'阅读与收藏',settings:'外观与偏好'};
 const asArray=v=>Array.isArray(v)?v:[];
@@ -11,7 +11,7 @@ const isObject=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const unique=arr=>[...new Set(arr)];
 const filter=(v,f)=>Object.fromEntries(Object.entries(isObject(v)?v:{}).filter(([k,x])=>f(k,x)));
 const scalar={edition:['classic','atlas'],theme:['dark','light','system'],mode:['scan','summary','deep'],
-  home:['desk'],refresh:['0','5','10','30','60'],'ai-edition':['v1','v2']};
+  home:['desk'],refresh:['0','5','10','30','60'],'ai-edition':['v1','v2','v2/classic','v2/original','v3','value']};
 const lookFields=['name','accent','font','round','pattern','cover','size','density','season','scheduled','dayStart','nightStart','motion','mode','eco','seasonMotion'];
 const sets=['learn-learned','learn-saved','read','favs'];
 const maps=['learn-stage','learn-viewed','learn-days'];

@@ -1,6 +1,6 @@
-import { esc, matches, icon, external, stamp, prefs } from './ui.js?v=52';
-import { localModels } from './catalog.js?v=52';
-import { architecture, renderLandscape } from './discover.js?v=52';
+import { esc, matches, icon, external, stamp, prefs } from './ui.js?v=53';
+import { localModels } from './catalog.js?v=53';
+import { architecture, renderLandscape } from './discover.js?v=53';
 
 const TOP_DIFF_BOARDS = ['intelligence', 'arenaText', 'arenaWebdev', 'benchGecko', 'benchlm'];
 const DIFF_KEY = 'airank-prev-v1';
@@ -138,7 +138,8 @@ function atlasState() {
   return {board:'',tier:'',region:'',access:'',cost:'',task:'',arch:'',order:'',compare:[],limit:30};
 }
 function domainFor(key,b) {
-  if (key==='text') return 'code';
+  if (key==='text'||key==='aa_coding_agent_index') return 'code';
+  if (key==='arenaDocument'||key==='arenaLongQuery') return 'text';
   if (['benchGecko','benchlm','epoch','intelligence','livebench','fresh','usage'].includes(key)) return 'all';
   if (/^benchlm_/.test(key)) return /coding|agentic/.test(key)?'code':'text';
   if (key==='arcPrize'||key.startsWith('aa_')) return 'research';
@@ -412,7 +413,7 @@ function renderAtlas(data,state,empty) {
       <div>${gecko?external('https://benchgecko.ai/','Source: BenchGecko'):''}
         <small>${bench?'本站保留 BenchLM 归档成绩，实时数据可在官方组件查看。':'BenchLM 实时榜与本站计分来源独立展示。'}</small></div>
       <nav>${bench&&gecko?'<a href="#benchmarks/benchGecko">BenchGecko 综合</a>':'<a href="#airank/v2/previous">旧六源回看</a>'}
-        <a target="_blank" rel="noopener noreferrer" href="./benchlm.html?v=52#${bench?encodeURIComponent(b.category||'overall'):'overall'}">BenchLM 实时原榜 ↗</a></nav>
+        <a target="_blank" rel="noopener noreferrer" href="./benchlm.html?v=53#${bench?encodeURIComponent(b.category||'overall'):'overall'}">BenchLM 实时原榜 ↗</a></nav>
     </section>`:''}
     <div class="adomains" role="group" aria-label="模型领域">${menu}</div>
     <div class="atable panel">

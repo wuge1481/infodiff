@@ -2,6 +2,13 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2027-01-02 · AI 体验总榜、经典版与性价比（资源版本 53）
+
+- 从 `e55a6b3` 建立 `codex/v53-ai-experience`，已在 [#4 协调](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8304892870)。[v3](https://wuge1481.github.io/infodiff/#airank/v3) 为未保存偏好的默认入口。切换四组权重可查看八维分数、配置、原分、缺测与对照。新增 LMArena 文档、长提问偏好及 OpenRouter 收录的 AA 编程智能体指数。沿用原定时流程，缺测不补分。
+- 选择 v2 直接打开 [2026-12-28 经典版](https://wuge1481.github.io/infodiff/#airank/v2/classic)，从 `77d3266` 提取公开证据并随站点缓存。原版 44 个参照、34 款入榜。运行 `node ops/ai-classic.mjs --check` 对照当日代码。另保留 [原规则看本期](https://wuge1481.github.io/infodiff/#airank/v2/original)、v52 本期链接、最近旧六源与 v1。历史页面独立于当日网络请求。
+- [性价比](https://wuge1481.github.io/infodiff/#airank/value) 按综合体验分和同路由文本 API 估算月费独立排序。用量与预算在当前页面核算。完整 Git 历史中运行 `node ops/check-v3.mjs` 复核静态回测，限制与结果见[榜单文档](MODELS.md#回测如何解读)。v2 在这批留出样本上同序率更高。不要把 20 天的回测外推到全年，也不要把新表灌入旧快照。
+- 本地验证包括 `node validate.mjs`、`node check.mjs`、146 个缓存资源、经典版原始分数、跨期对比链接、JSON 下载、断网回看和 Edge、Firefox、WebKit 响应式预演。尚未验证实体手机。线上首轮抓取及发布结果见 #4 交接。
+
 ## 2027-01-02 · AI 总榜与 BenchLM（资源版本 52）
 
 - 从 `780f9a8` 建立 `codex/v52-ai-sources`，已在 [#4 协调](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8303864176)。旧公开导出已返回 410，停止请求并保留原有署名、日期、原分与旧版标记。新版提供[官方嵌入](https://wuge1481.github.io/infodiff/benchlm.html)和[最近完整六源回看](https://wuge1481.github.io/infodiff/#airank/v2/previous)。公开流程不接收个人授权数据。

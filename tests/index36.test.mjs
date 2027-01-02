@@ -100,10 +100,10 @@ test('v2 回算与实时榜逐项一致，历史源的附带分不补缺，趋�
 
 test('默认 v2，旧深链固定 v1，版本偏好和显式链接互不覆盖，投票独立且转义配置名',()=>{
   const d=fixture();
-  assert.equal(indexState([]).edition,'v2');
+  assert.equal(indexState([]).edition,'v3');
   assert.equal(indexState(['method']).edition,'v1');
   assert.equal(indexState(['v2','compare','alpha%2F2']).left,'alpha/2');
-  assert.match(html(d),/metric=v2/);
+  assert.match(html(d,['v2']),/metric=v2/);
   assert.match(html(d,['v2','method']),/总体标准差/);
   assert.match(html(d,['v1','method']),/持平得半票/);
   const reference=currentV2(d).ranked.map(r=>r.score);

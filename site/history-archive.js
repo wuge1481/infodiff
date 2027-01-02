@@ -1,6 +1,6 @@
-import {checkUpdateIndex,supplementName,checkPart,mergeParts} from './series-updates.js?v=52';
-import {byDays,csvCell} from './trend-data.js?v=52';
-import {dateOK} from './track-record.js?v=52';
+import {checkUpdateIndex,supplementName,checkPart,mergeParts} from './series-updates.js?v=53';
+import {byDays,csvCell} from './trend-data.js?v=53';
+import {dateOK} from './track-record.js?v=53';
 
 const periods={ '6m':'半年','1y':'一年',all:'全部',custom:'自选' };
 const sources={arena:'Arena',router:'OpenRouterList',design:'DesignArena',aa:'Artificial Analysis',swe:'SWE-bench'};
@@ -47,7 +47,7 @@ async function offlineArchive(path,load,decode=reply=>reply) {
     try {
       if(!globalThis.navigator?.serviceWorker?.controller)return null;
       const url=new URL(path,location.href);
-      const {rescueFile}=await import('./rescue-store.js?v=52');
+      const {rescueFile}=await import('./rescue-store.js?v=53');
       const version=new URL(import.meta.url).searchParams.get('v');
       const hit=await rescueFile(url)||await caches.match(url,{cacheName:'infodiff-reader-v'+version});
       if(hit?.ok)return await decode(hit);

@@ -14,7 +14,7 @@ const benchCategories = {
   instructionFollowing:['指令遵循','instruction-following'], multimodalGrounded:['多模态理解','multimodal-grounded'],
 };
 const aaIndices = {
-  intelligence_index:'智能指数', coding_index:'编程', agentic_index:'智能体', multilingual_index:'多语言',
+  intelligence_index:'智能指数', coding_index:'编程', agentic_index:'智能体', coding_agent_index:'编程智能体', multilingual_index:'多语言',
   engineering_index:'工程', finance_and_accounting_index:'财务与会计', strategy_and_ops_index:'战略与运营',
   legal_index:'法律', healthcare_and_medical_index:'医疗健康', economics_index:'经济学',
   openness_index:'开放度', decision_index:'决策',
@@ -188,7 +188,9 @@ function routerBoards(json, lookup) {
     boards[general ? 'intelligence' : 'aa_' + index] = {
       title:'AA · ' + aaIndices[index], source:'Artificial Analysis · OpenRouter', metric:'intelligence',
       url:general ? 'https://openrouter.ai/rankings?benchmark=intelligence' : aaUrl, dataUrl:routerUrl, index,
-      description:'按 OpenRouter 收录的 Artificial Analysis 指数在本站排序，同分并列。数值仅在本榜内比较。',
+      description:index === 'coding_agent_index'
+        ? '按 OpenRouter 收录的 Artificial Analysis 编程智能体指数排序，同分并列。反映编程智能体任务，不能直接当作基础模型的代码通过率。'
+        : '按 OpenRouter 收录的 Artificial Analysis 指数在本站排序，同分并列。数值仅在本榜内比较。',
       items:rows.slice(0,general ? 50 : 20).map((row,i)=>{
         if (!i || row.intelligence !== rows[i-1].intelligence) rank = i+1;
         return {...row,rank};
@@ -455,12 +457,21 @@ export async function fetchModelRank({readJSON,readText,previous,recover=()=>nul
   }
   const live = retry && old?.livebench?.items?.length && !old.livebench.stale ? old.livebench :
     loadLiveBench(readJSON, previous?.livebench, recover, warn, readText);
-  const refreshRouter = needs(router,['text','image','intelligence']);
+  const codingAgent = key=>key === 'aa_coding_agent_index';
+  const refreshRouter = needs(key=>router(key) && !codingAgent(key),['text','image','intelligence']);
   const refreshGecko = needs(gecko,['benchGecko']);
   const refreshEpoch = needs(epoch,['epoch']);
   // 重试综合源时读取完整价格映射，避免从已截取的榜单反推唯一匹配。
-  await load('OpenRouter',router,refreshRouter || refreshGecko || refreshEpoch || !existing.freeApi?.items?.length || !existing.fresh?.items?.length,
-    async()=>routerBoards(await readJSON(routerUrl,options),lookup));
+  const refreshRoutes = refreshRouter || refreshGecko || refreshEpoch || !existing.freeApi?.items?.length || !existing.fresh?.items?.length;
+  const readRouter = async()=>routerBoards(await readJSON(routerUrl,options),lookup);
+  await load('OpenRouter',router,refreshRoutes,readRouter);
+  // 同日只缺新专题时保留已发布的主榜和解读，不触发额外的 Epoch 请求或生成调用。
+  if (!refreshRoutes && needs(codingAgent,['aa_coding_agent_index'])) {
+    await load('AA 编程智能体',codingAgent,true,async()=>{
+      const {aa_coding_agent_index} = await readRouter();
+      return aa_coding_agent_index ? {aa_coding_agent_index} : {};
+    });
+  }
   await Promise.all([
     load('Arena 中文',k=>k==='arenaChinese',needs(k=>k==='arenaChinese',['arenaChinese']),async()=>({
       arenaChinese:await arenaBoard(readText,{

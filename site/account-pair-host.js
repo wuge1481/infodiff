@@ -1,6 +1,6 @@
-import {createInvitation} from './account-pair.js?v=52';
-import {countdown,timePill,digits,safeMessage,icon,spinner} from './pair-ui.js?v=52';
-import {esc} from './ui.js?v=52';
+import {createInvitation} from './account-pair.js?v=53';
+import {countdown,timePill,digits,safeMessage,icon,spinner} from './pair-ui.js?v=53';
+import {esc} from './ui.js?v=53';
 
 export const btn=(act,label,cls='')=>`<button type="button" data-pair="`+act+`" class="`+cls+`">`+label+'</button>';
 export const popupTitle=(iconId,title)=>`<div class="pair-heading"><span class="pair-tile">`+icon(iconId)+
@@ -108,7 +108,7 @@ export function showPairing(session,devices=false){
     const f={};job=f;
     show(popupTitle('qr','正在准备二维码')+'<p>核对云端账号与本机进度…</p>'+spinner);
     try{
-      const [api,{default:qr}]=await Promise.all([session.pairing(),import('./vendor/qr-encode.js?v=52')]);
+      const [api,{default:qr}]=await Promise.all([session.pairing(),import('./vendor/qr-encode.js?v=53')]);
       if(!active(f))return;
       f.api=api;
       await session.sync();
