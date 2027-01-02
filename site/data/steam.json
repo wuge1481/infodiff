@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-02T11:44:44.947Z",
+  "updatedAt": "2027-01-02T12:28:51.259Z",
   "stale": false,
   "brief": {
     "summary": "游戏圈速览",
     "items": [
       {
-        "topic": "Steam 多款大作限时特价",
+        "topic": "Steam 多款大作特价",
         "category": "折扣",
-        "overview": "Steam 特价活动中，《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《赛博朋克 2077》降价 70% 现价 ¥89.4（原价 ¥298）。此外《Sons Of The Forest》降价 73% 现价 ¥29.16（原价 ¥108），《Grand Theft Auto V 增强版》降价 50% 现价 ¥74.5（原价 ¥",
+        "overview": "Steam 特价列表中，《双人成行》降价 80% 现价 ¥39.6（原价 ¥198），《Red Dead Redemption 2》降价 75% 现价 ¥69.75（原价 ¥279），《赛博朋克 2077》降价 70% 现价 ¥89.4（原价 ¥298）。",
         "sources": [
           {
             "title": "双人成行 降价 80% 现价 ¥39.6 原价 ¥198",
@@ -15,53 +15,65 @@
             "url": "https://store.steampowered.com/app/1426210/"
           },
           {
-            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
+            "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
             "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/3240220/"
+            "url": "https://store.steampowered.com/app/1174180/"
           },
+          {
+            "title": "赛博朋克 2077 降价 70% 现价 ¥89.4 原价 ¥298",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/1091500/"
+          }
+        ]
+      },
+      {
+        "topic": "Steam 特价其他热门游戏",
+        "category": "折扣",
+        "overview": "《Sons Of The Forest》降价 73% 现价 ¥29.16（原价 ¥108），《Grand Theft Auto V 增强版》降价 50% 现价 ¥74.5（原价 ¥149），《Stardew Valley》降价 40% 现价 ¥28.8（原价 ¥48）。",
+        "sources": [
           {
             "title": "Sons Of The Forest 降价 73% 现价 ¥29.16 原价 ¥108",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/1326470/"
           },
           {
-            "title": "Red Dead Redemption 2 降价 75% 现价 ¥69.75 原价 ¥279",
+            "title": "Grand Theft Auto V 增强版 降价 50% 现价 ¥74.5 原价 ¥149",
             "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/1174180/"
-          }
-        ]
-      },
-      {
-        "topic": "Steam 更多折扣游戏",
-        "category": "折扣",
-        "overview": "《Stardew Valley》降价 40% 现价 ¥28.8（原价 ¥48），《双影奇境》降价 40% 现价 ¥118.8（原价 ¥198），《博德之门3》与《艾尔登法环》均降价 35%，现价分别为 ¥174.2（原价 ¥268）和 ¥193.7（原价 ¥298）。",
-        "sources": [
+            "url": "https://store.steampowered.com/app/3240220/"
+          },
           {
             "title": "Stardew Valley 降价 40% 现价 ¥28.8 原价 ¥48",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/413150/"
-          },
+          }
+        ]
+      },
+      {
+        "topic": "Steam 特价：博德之门3、艾尔登法环、双影奇境",
+        "category": "折扣",
+        "overview": "《博德之门3》降价 35% 现价 ¥174.2（原价 ¥268），《艾尔登法环》降价 35% 现价 ¥193.7（原价 ¥298），《双影奇境》降价 40% 现价 ¥118.8（原价 ¥198）。",
+        "sources": [
           {
             "title": "博德之门3 降价 35% 现价 ¥174.2 原价 ¥268",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/1086940/"
           },
           {
-            "title": "双影奇境 降价 40% 现价 ¥118.8 原价 ¥198",
-            "source": "Steam 特价",
-            "url": "https://store.steampowered.com/app/2001120/"
-          },
-          {
             "title": "艾尔登法环 降价 35% 现价 ¥193.7 原价 ¥298",
             "source": "Steam 特价",
             "url": "https://store.steampowered.com/app/1245620/"
+          },
+          {
+            "title": "双影奇境 降价 40% 现价 ¥118.8 原价 ¥198",
+            "source": "Steam 特价",
+            "url": "https://store.steampowered.com/app/2001120/"
           }
         ]
       },
       {
         "topic": "Steam 新品上架",
         "category": "新品",
-        "overview": "Steam 新品包括《Shotgun Climber》降价 40% 现价 ¥3（原价 ¥5）、《ZERO TRUST》降价 10% 现价 ¥27.9（原价 ¥31）、《The Earth Is a Cube》降价 15% 现价 ¥29.75（原价 ¥35）、《DAYSOWN》降价 20% 现价 ¥38.4（原价 ¥48），以及《Avocado Grapple》现价 ¥8.7 和《Iris Studio》。",
+        "overview": "Steam 新品包括《Shotgun Climber》降价 40% 现价 ¥3（原价 ¥5）、《ZERO TRUST》降价 10% 现价 ¥27.9（原价 ¥31）、《The Earth Is a Cube》降价 15% 现价 ¥29.75（原价 ¥35）、《DAYSOWN》降价 20% 现价 ¥38.4（原价 ¥48），另有《Avocado Grapple》现价 ¥8.7 和《Iris Studio》。",
         "sources": [
           {
             "title": "Shotgun Climber 降价 40% 现价 ¥3 原价 ¥5",
@@ -86,9 +98,9 @@
         ]
       },
       {
-        "topic": "Steam 即将推出作品",
+        "topic": "Steam 即将推出",
         "category": "新品",
-        "overview": "Steam 即将推出《Popaholic Demo》《战国·与伍同行》《暖暖小天地》，以及《Drive Beyond Horizons City》及其 AK47、M4 相关条目。",
+        "overview": "Steam 即将推出《Popaholic Demo》、《战国·与伍同行》、《Drive Beyond Horizons City》、《暖暖小天地》以及《Drive Beyond Horizons City AK47》《Drive Beyond Horizons City M4》。",
         "sources": [
           {
             "title": "Popaholic Demo",
@@ -113,26 +125,14 @@
         ]
       },
       {
-        "topic": "任天堂疑似再遭数据泄露",
-        "category": "瓜",
-        "overview": "有报道称任天堂疑似再遭 25GB 数据泄露，涉及 Switch 早期开发资料。",
-        "sources": [
-          {
-            "title": "任天堂疑似再遭25GB数据泄露 涉Switch早期开发资料 - www.itsdw.cn",
-            "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBibC00d3JhcVVmUnp2TmRVT0JRU2VnZEllTm5nRFE4V1hwUmpHejN4dWs0QVV4QmFuLWVDNmk5YkpkOHNuSk9xZGNGMzU?oc=5"
-          }
-        ]
-      },
-      {
-        "topic": "VALORANT 武器捆绑包信息",
+        "topic": "PlayStation Plus 2027年1月游戏",
         "category": "动态",
-        "overview": "VALORANT 武器捆绑包列出武器 2,175VP、近战 5,350VP、玩家卡 375VP、枪友 475VP、喷漆 325VP，捆绑包价格尚未公布。",
+        "overview": "PlayStation Plus January 2027 games include Ghost of Yōtei Legends and Kena: Bridge of Spirits。",
         "sources": [
           {
-            "title": "New Bundle // #VALORANT Weapons: 2,175VP Melee: 5,350VP Playercard: 375VP Gunbuddy: 475VP Spray: 325VP Bundle Price: ? - X",
+            "title": "PlayStation Plus January 2027 games include Ghost of Yōtei Legends and Kena: Bridge of Spirits",
             "source": "社会学科/赛事 / 新游 / 行业",
-            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE12c3BrTGVwbHpGdXNHTUtNamVqTDBpb1RscEtudml4M0dOLTdRZ0hkVTNQWjFvNWllLXdHaWhyOC1Uc205RW9zVE5kdVpFM3lCb082UllFYnFpa0lScmJqV3FZem9yX0k?oc=5"
+            "url": "https://www.eurogamer.net/playstation-plus-january-2027-ghost-of-yotei-legends-kena-party-animals"
           }
         ]
       }
@@ -150,26 +150,6 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535"
     },
     {
-      "name": "Grand Theft Auto V 增强版",
-      "appid": 3240220,
-      "url": "https://store.steampowered.com/app/3240220/",
-      "discount": 50,
-      "price": 74.5,
-      "original": 149,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
-    },
-    {
-      "name": "Stardew Valley",
-      "appid": 413150,
-      "url": "https://store.steampowered.com/app/413150/",
-      "discount": 40,
-      "price": 28.8,
-      "original": 48,
-      "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
-    },
-    {
       "name": "Sons Of The Forest",
       "appid": 1326470,
       "url": "https://store.steampowered.com/app/1326470/",
@@ -178,6 +158,16 @@
       "original": 108,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856"
+    },
+    {
+      "name": "Grand Theft Auto V 增强版",
+      "appid": 3240220,
+      "url": "https://store.steampowered.com/app/3240220/",
+      "discount": 50,
+      "price": 74.5,
+      "original": 149,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782"
     },
     {
       "name": "Red Dead Redemption 2",
@@ -200,14 +190,14 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384"
     },
     {
-      "name": "双影奇境",
-      "appid": 2001120,
-      "url": "https://store.steampowered.com/app/2001120/",
+      "name": "Stardew Valley",
+      "appid": 413150,
+      "url": "https://store.steampowered.com/app/413150/",
       "discount": 40,
-      "price": 118.8,
-      "original": 198,
+      "price": 28.8,
+      "original": 48,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg?t=1786554168"
     },
     {
       "name": "艾尔登法环",
@@ -218,6 +208,16 @@
       "original": 298,
       "release": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043"
+    },
+    {
+      "name": "双影奇境",
+      "appid": 2001120,
+      "url": "https://store.steampowered.com/app/2001120/",
+      "discount": 40,
+      "price": 118.8,
+      "original": 198,
+      "release": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg?t=1763484567"
     },
     {
       "name": "赛博朋克 2077",
@@ -239,7 +239,7 @@
       "price": 3,
       "original": 5,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5819380/1a5f65c2f4cde8ce7572351c34cfb5c1545a7e0b/capsule_616x353.jpg?t=1798887729"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5819380/2e6fe93a58251fa932f8c52057e0fdd4bc981e49/capsule_616x353.jpg?t=1798891630"
     },
     {
       "name": "ZERO TRUST",
@@ -524,17 +524,17 @@
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5632200/f659d7ff239327d466202d2250bbb2f5315dc96a/capsule_616x353.jpg?t=1795559282"
     },
     {
-      "name": "Memory Leak",
-      "appid": 5867720,
-      "url": "https://store.steampowered.com/app/5867720/",
+      "name": "STARSHIP COMMAND 2026",
+      "appid": 5596740,
+      "url": "https://store.steampowered.com/app/5596740/",
       "discount": null,
       "price": null,
       "original": null,
       "release": "",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867720/736ab5924797b666ac99c413b37c9e085e578617/capsule_616x353.jpg?t=1797673931"
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5596740/8a806fdcf5ffdfe1d6e03bedaf72c83e1ed11063/capsule_616x353.jpg?t=1797607674"
     }
   ],
   "myGames": null,
-  "fp": "8649a615bbba3849",
+  "fp": "2aca68a916d999bc",
   "note": ""
 }

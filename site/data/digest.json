@@ -1,8 +1,8 @@
 {
-  "summary": "本期材料有限，请对照各条原始链接阅读。",
+  "summary": "本期关注 Grok 5发布，多方评价其性能。",
   "items": [
     {
-      "topic": "🔴直播：伊朗卫生部称，美国和以色列的袭击造成97人死亡、389人受伤",
+      "topic": "俄罗斯谴责美国和以色列再次对伊朗发动袭击",
       "topicTranslation": "source",
       "category": "其他",
       "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
@@ -11,62 +11,21 @@
       "next": "",
       "sources": [
         {
-          "title": "🔴 Live: 97 people killed, 389 wounded in US and Israeli strikes, Iran’s health ministry says",
-          "source": "France 24",
-          "url": "https://www.france24.com/en/middle-east/20270102-live-the-us-and-israel-strike-iran-with-mother-of-all-bombs-tehran-responds"
+          "title": "Russia Condemns Renewed U.S.-Israeli Strikes on Iran",
+          "source": "The Moscow Times",
+          "url": "https://www.themoscowtimes.com/2027/01/02/russia-condemns-renewed-us-israeli-strikes-on-iran-a812652"
         }
       ],
       "insufficient": true,
       "tags": []
     },
     {
-      "topic": "伊朗反击与核设施安全",
-      "category": "国际/时政",
-      "overview": "伊朗对美以发动多轮反击，称击落以色列无人机；阿巴丹炼油厂遭袭；伊朗卫生部称福尔多和纳坦兹设施未发生辐射污染。",
-      "why": "冲突外溢至能源设施与核设施，核安全风险受关注。",
-      "implication": "若霍尔木兹海峡未完全切断，油价冲击有限，但局势升级可能改变能源供应。",
-      "next": "核查炼油厂受损程度、核设施持续监测数据及伊朗反击规模。",
-      "sources": [
-        {
-          "title": "能源专家解读伊朗局势影响：若没完全切断霍尔木兹海峡，不会对油价有很大冲击｜宅男财经",
-          "source": "经济观察网",
-          "url": "http://www.eeo.com.cn/2027/0102/1150392.shtml"
-        },
-        {
-          "title": "伊朗对美以四轮反击成功汇总：美军中东多国基地遭殃",
-          "source": "网易新闻热点",
-          "url": "https://www.163.com/dy/article/LFL9NK0E05561G0D.html"
-        },
-        {
-          "title": "伊朗西南部阿巴丹炼油厂遭美以袭击。 当地时间1月2日14时许，伊朗胡齐斯坦省副省长表示，该省阿巴丹炼油厂遭到美以敌对势力袭击。袭击发生后，记者第一时间向当地民众求证。阿巴丹市民表示，其在该市听到若干声爆炸。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309646.html"
-        },
-        {
-          "title": "伊朗伊斯兰革命卫队当天再次击落一架以色列“赫尔墨斯-450”无人机。此外，伊朗胡齐斯坦省港口城市阿巴丹的一座炼油厂遭到袭击。（新华社）。",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309645.html"
-        },
-        {
-          "title": "伊朗卫生部官员：福尔多和纳坦兹设施未发生辐射污染。 当地时间2日，伊朗卫生部副部长莱希表示，对福尔多和纳坦兹两处设施进行的初步剂量评估显示，辐射水平未见异常，卫生部的专业团队目前正持续开展进一步的监测工作。他指出，福尔多和纳坦兹设施的运作主",
-          "source": "虎嗅24小时",
-          "url": "https://www.huxiu.com/moment/1309644.html"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "伊朗反击",
-        "核设施",
-        "能源"
-      ]
-    },
-    {
-      "topic": "中国拟立法保护开源AI开发者",
+      "topic": "中国拟议AI法律保护开源开发者免责",
       "category": "科技/AI",
-      "overview": "中国拟议的AI法律将保护开源开发者免受责任追究。",
-      "why": "为开源AI生态提供法律确定性，可能影响全球AI监管路径。",
-      "implication": "降低开源模型开发合规风险，吸引开发者，但具体条款待明确。",
-      "next": "关注立法草案全文、责任豁免范围及与现有网络安全法的衔接。",
+      "overview": "The Decoder报道，中国拟议的AI法律将保护开源开发者免受责任追究。",
+      "why": "若通过，将降低开源AI模型开发者的法律风险，可能影响全球开源AI生态。",
+      "implication": "可能鼓励更多开源模型发布，与欧盟AI法案形成监管路径差异。",
+      "next": "关注法律草案全文、适用范围及立法进程。",
       "sources": [
         {
           "title": "China's proposed AI law would protect open-source developers from liability",
@@ -77,147 +36,38 @@
       "insufficient": true,
       "tags": [
         "AI立法",
-        "开源",
-        "中国"
+        "开源"
       ]
     },
     {
-      "topic": "Anthropic遭两起诉讼：Claude数据外泄",
+      "topic": "Grok 5发布，多方评价其性能",
       "category": "科技/AI",
-      "overview": "Anthropic一周内面临两起诉讼，指控Claude用户数据被发送给第三方长达2.5年；另有报道称部分数据“无意中”发送给欺诈检测供应商。",
-      "why": "AI公司数据隐私合规问题凸显，可能引发监管审查。",
-      "implication": "用户信任受损，或推动AI行业数据治理标准收紧。",
-      "next": "关注诉讼进展、Anthropic官方回应及是否涉及更多用户数据。",
+      "overview": "X平台消息称Grok 5达到新水平；Epic Games CEO Tim Sweeney称其比Neon更可靠，智能水平与Opus 5.6和Astra 6.3相当但速度约3倍。",
+      "why": "Grok 5若性能属实，将加剧前沿AI模型竞争，影响开发者选型。",
+      "implication": "可能推动AI模型价格与速度竞争，但评价来自个人体验，需独立基准验证。",
+      "next": "关注第三方基准测试结果及实际可用性。",
       "sources": [
         {
-          "title": "2 lawsuits in 1 week: Anthropic sued over Claude data sent to third party for 2.5 yrs https://t.co/LWYND0oYgQ - X",
-          "source": "X · AI 机构与人物",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5XVzlIak1iSEFlZEJNdG5EcHNOU3VROUkwMXg2d2hHbzFKSmxLTHAzcG9TbFpsbGZvR2tzOWlxenp1ckhyU21ZZ19ZUllfWFFpSThlY2F0cnZOWE15bzlxUQ?oc=5"
+          "title": "Grok 5 takes things to a new level - X",
+          "source": "X · AI 产品与工具",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBZbGlBWndKRDB2RHpzNm1HeThnVDNpcDMza3o0LWJBa0poUUJteTJLVmk3ZXVULWJ6X3hYYlNydkI1dW9PcVBtS1QyVkJHZnVDSklxZ2FOTjhzNjVDTkE?oc=5"
         },
         {
-          "title": "Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor",
-          "source": "Lemmy 科技热议",
-          "url": "https://lemmy.world/post/56531550"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "Anthropic",
-        "数据隐私",
-        "诉讼"
-      ]
-    },
-    {
-      "topic": "微软高管：不适应AI转型可另谋出路",
-      "category": "科技/AI",
-      "overview": "微软高管表示不喜欢新工作方式的员工可以另谋出路，没人能保证十年后还有多少工作岗位。",
-      "why": "科技巨头对AI替代就业的强硬表态，反映职场转型压力。",
-      "implication": "可能加剧员工焦虑，推动技能重塑与职业规划调整。",
-      "next": "关注微软内部AI转型政策及员工反馈。",
-      "sources": [
-        {
-          "title": "微软高管谈 AI 转型：不喜欢新工作方式的员工可以另谋出路，没人能保证十年后还有多少工作岗位",
-          "source": "IT之家",
-          "url": "https://www.ithome.com/1/050/989.htm"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "微软",
-        "AI就业",
-        "职场"
-      ]
-    },
-    {
-      "topic": "PewDiePie发布本地运行AI模型",
-      "category": "科技/AI",
-      "overview": "PewDiePie发布其在家训练的“无审查”AI模型，可免费在个人电脑上运行，并称被OpenAI封禁至少十几次。",
-      "why": "名人推动本地开源模型普及，挑战中心化AI服务。",
-      "implication": "降低AI使用门槛，但内容安全与合规争议并存。",
-      "next": "关注模型下载量、社区反馈及平台政策反应。",
-      "sources": [
-        {
-          "title": "PewDiePie releases ‘uncensored’ AI model he trained at home, free to run on your own PC — YouTuber says OpenAI banned hi",
-          "source": "Tom’s Hardware",
-          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/pewdiepie-releases-uncensored-ai-model-he-trained-at-home-free-to-run-on-your-own-pc-youtuber-says-openai-banned-him-at-least-a-dozen-more-times"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "开源模型",
-        "本地AI",
-        "PewDiePie"
-      ]
-    },
-    {
-      "topic": "开源工具WCLab因“强开”微信功能下架",
-      "category": "科技/AI",
-      "overview": "开源工具WCLab无需越狱即可开启微信灰度功能，因“强开”WeChat云备份收到腾讯通知而下架。",
-      "why": "平台与开源工具冲突，涉及用户数据控制权。",
-      "implication": "可能引发对微信功能限制与第三方工具合法性的讨论。",
-      "next": "关注腾讯官方声明及WCLab后续是否恢复。",
-      "sources": [
-        {
-          "title": "无需越狱就能开启微信灰度功能：开源工具WCLab因“强开”WeChat云备份收到腾讯通知而下架 - 凤凰网科技",
-          "source": "谷歌新闻·开源动态",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE54d0pYN3ZDRko1dWRPY2ZZOHdKdlVDblJndVNLcVVsYU9nQXBBNno3ZlZCZThhcDRiQzhQTk8tXzdYZlFDWThxVUwxQnE?oc=5"
-        }
-      ],
-      "insufficient": true,
-      "tags": [
-        "微信",
-        "开源工具",
-        "腾讯"
-      ]
-    },
-    {
-      "topic": "龙芯3B6600首次公开",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "龙芯3B6600首次公开",
-          "source": "百度热搜",
-          "url": "https://m.baidu.com/s?word=%E9%BE%99%E8%8A%AF3B6600%E9%A6%96%E6%AC%A1%E5%85%AC%E5%BC%80&sa=fyb_news"
+          "title": "Epic Games CEO Tim Sweeney after trying Grok 5: \"way more reliable than Neon,\" and comparable in intelligence to Opus 5.",
+          "source": "X · 财经与公司",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ick9xeHNraFZCX1hQQUJVcUxFamRteVNWN1REM1BQYUZPMUllUktleFJsdHhSRURQR0xQVU5IclI1MkxHSnVjSW5QSlp1ckFxU1FBWkZYb1hDekd3Snd3RFZJZWQ?oc=5"
         },
         {
-          "title": "龙芯 3B6600 首次公开：十几纳米工艺做到英特尔、AMD 七到三纳米芯片性能，生产设备绝大多数是国产",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1050931.htm"
+          "title": "Grok 5 Benchmarks",
+          "source": "Reddit 热帖",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBNS25qdVNHR3NQb0M0MVdTRzNOMUdjS2NuMDJFSzZhODVUQjRWUmdVNmxVdVZ4My1CXzJabnRvUWZHVFBFLXU1aHQtejJ6Q21fSFl3NzRZSmFWcjRWaFBQX2VGbzYwV1p4blhvR0IyaFUzUVF3Qjh1RGF4ZzM?oc=5"
         }
       ],
-      "insufficient": true,
-      "tags": []
-    },
-    {
-      "topic": "曝《复联 5》4K 完整版网络泄露，是真的吗？这类泄露会对票房和发行造成多大影响？",
-      "category": "其他",
-      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
-      "why": "",
-      "implication": "",
-      "next": "",
-      "sources": [
-        {
-          "title": "曝《复联 5》4K 完整版网络泄露，是真的吗？这类泄露会对票房和发行造成多大影响？",
-          "source": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2122400191169028657"
-        },
-        {
-          "title": "漫威电影《复仇者联盟 5》上映仅 17 天高清片源遭泄露：30GB 无压缩 + 中文字幕",
-          "source": "IT之家",
-          "url": "https://m.ithome.com/html/1050974.htm"
-        },
-        {
-          "title": "复仇者联盟5片源泄露",
-          "source": "百度贴吧热议",
-          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28390067&topic_name=%E5%A4%8D%E4%BB%87%E8%80%85%E8%81%94%E7%9B%9F5%E7%89%87%E6%BA%90%E6%B3%84%E9%9C%B2"
-        }
-      ],
-      "insufficient": true,
-      "tags": []
+      "insufficient": false,
+      "tags": [
+        "Grok 5",
+        "大模型"
+      ]
     },
     {
       "topic": "2026 年汽车销量 / 交付榜出炉：比亚迪 460 万辆再夺冠，零跑狂飙增长 68% 新势力一哥",
@@ -236,6 +86,75 @@
           "title": "新势力2026销量成绩单：零跑跨过百万辆，小鹏、小米、蔚来均创历史新高",
           "source": "澎湃热榜",
           "url": "https://www.thepaper.cn/newsDetail_forward_34834341"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "十大券商把脉2027年A股：结构性机会增多，下半年震荡向上概率更大",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "十大券商把脉2027年A股：结构性机会增多，下半年震荡向上概率更大",
+          "source": "澎湃热榜",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34829481"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "OpenAI跨年夜研究：或存在多元宇宙",
+      "category": "科技/AI",
+      "overview": "36氪报道OpenAI跨年夜发布最新研究，称或许真的存在多元宇宙；另有X平台讨论OpenAI关于裸奇点的论文。",
+      "why": "若研究经得起检验，可能对基础物理认知产生重大影响。",
+      "implication": "目前仅为初步研究，需同行评审验证，不宜过度解读。",
+      "next": "关注论文正式发表及学界同行评审意见。",
+      "sources": [
+        {
+          "title": "The recently dropped OpenAI paper on naked singularities seems like a big historic moment for two reasons. If it survive",
+          "source": "X · AI 机构与人物",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5KMTBKX3FYSUlVZ3V2UG9WYnlIclRoY041SlZBN1pFN2RqQjRmMXNuSVljemcyNVY5bGM0Ni1QaXE5anlPY0V5NW51eElGM1JlWVkyWEJYZHdESUNnQmhKdmx3?oc=5"
+        },
+        {
+          "title": "OpenAI 跨年夜最新研究：或许真的存在多元宇宙",
+          "source": "36氪人气榜",
+          "url": "https://www.36kr.com/p/4138399774434050"
+        }
+      ],
+      "insufficient": true,
+      "tags": [
+        "OpenAI",
+        "基础物理"
+      ]
+    },
+    {
+      "topic": "龙芯 3B6600 首次公开：十几纳米工艺做到英特尔、AMD 七到三纳米芯片性能，生产设备绝大多数是国产",
+      "category": "科技/AI",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "龙芯 3B6600 首次公开：十几纳米工艺做到英特尔、AMD 七到三纳米芯片性能，生产设备绝大多数是国产",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1050931.htm"
+        },
+        {
+          "title": "龙芯3B6600首次公开",
+          "source": "百度热搜",
+          "url": "https://m.baidu.com/s?word=%E9%BE%99%E8%8A%AF3B6600%E9%A6%96%E6%AC%A1%E5%85%AC%E5%BC%80&sa=fyb_news"
+        },
+        {
+          "title": "中国芯片已有7到3纳米性能",
+          "source": "B站热门",
+          "url": "https://search.bilibili.com/all?keyword=%E4%B8%AD%E5%9B%BD%E8%8A%AF%E7%89%87%E5%B7%B2%E6%9C%897%E5%88%B03%E7%BA%B3%E7%B1%B3%E6%80%A7%E8%83%BD"
         }
       ],
       "insufficient": true,
@@ -284,19 +203,91 @@
       ],
       "insufficient": true,
       "tags": []
+    },
+    {
+      "topic": "中国国家铁路集团有限公司（以下简称“中国铁路”）周六表示，1月1日，元旦假期第一天，全国铁路网发送旅客1724万人次。 #新华社新闻-X",
+      "topicTranslation": "source",
+      "category": "其他",
+      "overview": "部分标题无法相互对照，已移除存疑引用。请核对原文。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "China's national railway network handled 17.24 million passenger trips on Jan. 1, the first day of the New Year holiday,",
+          "source": "X · 中国观察",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBUbm51SFJZTFlkbnVxeTBxeGVid3FGNGtCMndyNGFKRUFIR1M5VTg4SjdBUFp2YUlFX3ZIUmZUQ0V6aVRSdkhzZldUZXVncGVJdXMyVm82TGk4bVU?oc=5"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "漫威电影《复仇者联盟 5》上映仅 17 天高清片源遭泄露：30GB 无压缩 + 中文字幕",
+      "category": "文娱/体育",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "漫威电影《复仇者联盟 5》上映仅 17 天高清片源遭泄露：30GB 无压缩 + 中文字幕",
+          "source": "IT之家",
+          "url": "https://m.ithome.com/html/1050974.htm"
+        },
+        {
+          "title": "曝《复联 5》4K 完整版网络泄露，是真的吗？这类泄露会对票房和发行造成多大影响？",
+          "source": "知乎热榜",
+          "url": "https://www.zhihu.com/question/2122400191169028657"
+        },
+        {
+          "title": "复仇者联盟5片源泄露",
+          "source": "百度贴吧热议",
+          "url": "http://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28390067&topic_name=%E5%A4%8D%E4%BB%87%E8%80%85%E8%81%94%E7%9B%9F5%E7%89%87%E6%BA%90%E6%B3%84%E9%9C%B2"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
+    },
+    {
+      "topic": "知名博主称\"南大碎尸案嫌疑人已经交代\" 南京警方回应",
+      "category": "其他",
+      "overview": "仅有热榜或讨论线索，尚无对应新闻标题。",
+      "why": "",
+      "implication": "",
+      "next": "",
+      "sources": [
+        {
+          "title": "知名博主称\"南大碎尸案嫌疑人已经交代\" 南京警方回应",
+          "source": "网易新闻热点",
+          "url": "https://www.163.com/dy/article/LFLC6160051492LM.html"
+        },
+        {
+          "title": "律师辟谣网传南大外地车辆与案件无关，律师称南大碎尸案定罪需完整证据链。 1月2日晚，晨视频记者从“南大碎尸案”被害人刁某某家属委托的代理律师周兆成处获悉，最近，网上接连传出“南大碎尸案告破”“嫌疑人已经交代”“外地警车赶赴南大附近”这类说法",
+          "source": "虎嗅24小时",
+          "url": "https://www.huxiu.com/moment/1309656.html"
+        },
+        {
+          "title": "南大案最新消息！！！！",
+          "source": "虎扑热帖",
+          "url": "https://bbs.hupu.com/645044116.html"
+        }
+      ],
+      "insufficient": true,
+      "tags": []
     }
   ],
   "process": {
     "version": 1,
     "review": "rules",
     "flags": 0,
-    "links": 509,
-    "groups": 505,
-    "duplicates": 10
+    "links": 510,
+    "groups": 506,
+    "duplicates": 9
   },
   "method": "remote",
   "date": "2027-01-02",
-  "updatedAt": "2027-01-02T11:44:44.677Z",
-  "fingerprint": "df3bce526d9138e6",
+  "updatedAt": "2027-01-02T12:28:48.742Z",
+  "fingerprint": "243473fdf3c1c5fa",
   "stale": false
 }
