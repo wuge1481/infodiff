@@ -1,6 +1,6 @@
-import {replayV2} from './consensus-v2.js?v=51';
-import {ballots,rankPool} from './consensus.js?v=51';
-import {newBook,takeSnapshot,validCatalog,validBook,summarize,dateOK,shaOK} from './track-record.js?v=51';
+import {replayV2} from './consensus-v2.js?v=52';
+import {sourceDefinitions as ballots,rankPool,geckoCredit} from './consensus.js?v=52';
+import {newBook,takeSnapshot,validCatalog,validBook,summarize,dateOK,shaOK} from './track-record.js?v=52';
 
 const modes={rank:'排名变化',score:'能力变化',price:'价格走势',compare:'版本对比'};
 const periods={7:'7 天',30:'30 天',90:'90 天',all:'全部',custom:'自选'};
@@ -68,6 +68,35 @@ async function loadTrends(load,cfg,previous) {
   }
 }
 const cache=new WeakMap();
+// 按实际采集时刻倒序查找 BenchLM 六源快照。仅这个视图按需取分卷。
+export async function lastBenchSnapshot(load,data) {
+  const catalog=await load('ai-history');
+  if(!validCatalog(catalog))throw Error('历史目录缺失');
+  const at=Date.parse(data.benchlm?.updatedAt);
+  const end=Number.isFinite(at)&&data.benchlm?.stale?
+    new Date(at+8*3600000).toISOString().slice(0,10):data.date;
+  let partial=false;
+  for(const month of [...catalog.months].reverse()){
+    if(month.start>end||!month.rankDays)continue;
+    let book;
+    try {
+      book=await load('ai-history-'+month.key);
+      if(!validBook(book)||book.month!==month.key)throw Error('分卷无效');
+      if(Object.entries(summarize(book)).some(([k,v])=>month[k]!==v))partial=true;
+    } catch {partial=true;continue;}
+    const {groups,ids}=unpack({books:[book]});
+    for(const [date,entries] of [...groups].reverse()){
+      if(date>end)continue;
+      for(const s of [...entries].reverse()){
+        if(s.backcast||!s.voters.includes('benchlm')||s.voters.length!==6||
+           s.v2.active.length!==6||!s.v2.size)continue;
+        const items=Array.from(s.v2.byId.values(),r=>({...r,...ids.get(r.id)}));
+        return {snapshot:s,items,partial};
+      }
+    }
+  }
+  return {items:[],partial};
+}
 function unpack(data) {
   if(cache.has(data))return cache.get(data);
   const ids=new Map(),metrics=new Map(),groups=new Map();
@@ -139,7 +168,7 @@ function choicesFor(mode,ids,observations,metrics) {
   const items=[{key:'index',name:mode==='rank'?'信息差总榜 v1':'本站相对得分 v1',unit:''},
     {key:'v2',name:mode==='rank'?'信息差总榜 v2':'v2 标准分',unit:''},
     {key:'fixed',name:mode==='rank'?'固定对手排名 v1':'固定对手得分 v1',unit:''}];
-  const sorted=[...new Set(['intelligence','benchlm','epoch','valsIndex','simpleBench','arcPrize',
+  const sorted=[...new Set(['intelligence','benchGecko','benchlm','epoch','valsIndex','simpleBench','arcPrize',
     ...[...metrics.keys()].sort((a,b)=>a.localeCompare(b,'en'))])];
   for(const key of sorted) {
     if(!metrics.has(key))continue;
@@ -173,7 +202,8 @@ function buildTrend(data,options={}) {
   Object.assign(cfg,{a,b});
   const choices=choicesFor(cfg.mode,selected,observations,metrics);
   const choice=choices.find(x=>x.key===cfg.metric)||(!cfg.metric&&cfg.mode==='score'?
-    choices.find(x=>x.key==='benchlm'&&x.n===selected.length)||choices.find(x=>x.n===selected.length)||choices.find(x=>x.n):null)||choices[0];
+    choices.find(x=>['benchGecko','benchlm'].includes(x.key)&&latest.voters.includes(x.key)&&x.n===selected.length)||
+    choices.find(x=>x.n===selected.length)||choices.find(x=>x.n):null)||choices[0];
   const unavailable=!!(choice&&cfg.metric&&cfg.metric!==choice.key);
   cfg.metric=choice?.key||'';
   const cohort=cfg.metric==='fixed'?commonPool(days,selected):null;
@@ -263,8 +293,9 @@ function trendCSV(view) {
       const price=mode==='price';
       const basis=key==='v2'?'v2 标准分回算':key==='fixed'?'固定样本回算':calc?(s.backcast?'v1 历史回算':'v1 总榜'):
         price?'OpenRouter 估价':r?.values.get(key)?.extra?'OpenRouter 附带 AA 原分':'原榜';
-      const credit=calc?'BenchLM.ai · CC BY-NC 4.0 / Vals AI · CC BY 4.0':
-        key.startsWith('benchlm')?'BenchLM.ai · CC BY-NC 4.0':key==='valsIndex'?'Vals AI · CC BY 4.0':'';
+      const credit=calc?[s.voters.includes('benchGecko')?geckoCredit:s.voters.includes('benchlm')?'BenchLM.ai · CC BY-NC 4.0':'',
+        s.voters.includes('valsIndex')?'Vals AI · CC BY 4.0':''].filter(Boolean).join(' / '):
+        key==='benchGecko'?geckoCredit:key.startsWith('benchlm')?'BenchLM.ai · CC BY-NC 4.0':key==='valsIndex'?'Vals AI · CC BY 4.0':'';
       rows.push([s.date,s.at,view.groups.get(s.date).at(-1)===s?'是':'否',id,name,modes[mode],item.name,item.values[i],
         mode==='rank'?'名次':price?(key==='mix'?'美元':'美元 / 百万 Token'):unit||'分',basis,
         key==='v2'?s.v2.size:calc?cohort?.size??s.ranked.length:'',calc&&key!=='v2'?(cohort?fixed?.n:r?.n):'',

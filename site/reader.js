@@ -1,11 +1,11 @@
-import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=51';
-import {keyOf,entries,cluster,aligned,diff,outside,locate,mapEntries} from './signals.js?v=51';
-import {offlineCopy} from './data.js?v=51';
-import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=51';
-import {validCatalog} from './track-record.js?v=51';
-import {currentIndex} from './consensus.js?v=51';
-import {natureSources} from './nature.js?v=51';
-import {community} from './community.js?v=51';
+import {icon,esc,external,matches,stamp,prefs,safeUrl} from './ui.js?v=52';
+import {keyOf,entries,cluster,aligned,diff,outside,locate,mapEntries} from './signals.js?v=52';
+import {offlineCopy} from './data.js?v=52';
+import {loadBook,cleanBook,text,feedRows,feedUrl,readFeed,parseFeed,hitFollow,saveFile,buildExport,parseExport} from './reader-store.js?v=52';
+import {validCatalog} from './track-record.js?v=52';
+import {currentV2} from './consensus-v2.js?v=52';
+import {natureSources} from './nature.js?v=52';
+import {community} from './community.js?v=52';
 
 export const research={pulse:'报道对照',changes:'上次以来',outside:'视野之外',timeline:'追踪',globe:'世界地图',annals:'历史今天'};
 export const personal={desk:'工作台',library:'稍后读',follow:'关注',subscriptions:'订阅',status:'运行状态',community:'共建'};
@@ -300,11 +300,11 @@ function eventCard(g,open=false){
         info:`${months[0].start} 至 ${last.end} · 共 ${sum('days')} 天 · 总榜 ${sum('rankDays')} 天 · 报价 ${sum('priceDays')} 天`});
     }
     if(d.airank) {
-      const index=currentIndex(d.airank);
+      const index=currentV2(d.airank);
       for(const source of index.sources) {
-        records.push({key:'benchmark/'+source.key,name:'总榜 · '+source.label,count:source.rows.length,
-          reason:source.reason||(!source.used?'无入榜匹配':''),href:source.rows.length?'#benchmarks/'+source.key:'#airank/method',
-          info:(source.fetchedOnly?'采集日 ':'原榜日期 ')+(source.date||'未知')+' · 匹配 '+source.used+' 个入榜模型'});
+        records.push({key:'benchmark/'+source.key,name:'总榜 v2 · '+source.label,count:source.rows.length,
+          reason:source.reason||(!source.used?'无入榜匹配':''),href:source.rows.length?'#benchmarks/'+source.key:'#airank/v2/method',
+          info:(source.fetchedOnly?'采集日 ':'原榜日期 ')+(source.date||'未知')+' · '+source.stats.n+' 个参照 · 匹配 '+source.used+' 个入榜模型'});
       }
       for(const [key,title] of Object.entries({fresh:'新上架',usage:'Token 用量',mathArena:'MathArena',terminalBench:'Terminal-Bench',eqBench:'EQ-Bench'})) {
         const board=d.airank.boards?.[key],count=board?.items?.length||0;
@@ -328,6 +328,7 @@ function eventCard(g,open=false){
     }
     return mast('我的  /  运行','站点运行状态','快照时间 '+(stamp(d.meta?.updatedAt)||'未知')+' · 北京时间。新闻和热搜参考近 13 轮数量。论文库和 AI 榜显示各入口本期状态。',stat(records.length,'检查项'))+
       '<div class="fx-tabs"><a class="fx-link" href="./account.html#offline">离线包与应急恢复 ↗</a></div>'+
+      (d.airank?.boards?.benchGecko?`<p class="fx-source-note">${external('https://benchgecko.ai/','Source: BenchGecko')} · <a href="#airank/v2/method">核对总榜计分来源</a></p>`:'')+
       (age>12?none('数据超过 12 小时未更新，请检查网络或自动任务。'):'')+
       alertGroups.join('')+
       `<div class="fx-pair"><section class="panel fx-box"><h2>数据新鲜度</h2>
@@ -444,7 +445,7 @@ function eventCard(g,open=false){
     feedEpoch++;
     let ok=true;
     if('indexedDB' in window){
-      try{const {signOutDevice}=await import('./account-device.js?v=51');await signOutDevice(true)}catch{ok=false}
+      try{const {signOutDevice}=await import('./account-device.js?v=52');await signOutDevice(true)}catch{ok=false}
     }
     try{
       for(const k of Object.keys(localStorage))if(k.startsWith('infodiff-'))localStorage.removeItem(k);

@@ -4,7 +4,7 @@ import { arenaBoard } from './lab-rank.mjs';
 
 export const AIRANK_VERSION = 6;
 const routerUrl = 'https://openrouter.ai/api/v1/models';
-const benchUrl = 'https://benchlm.ai/data/leaderboard.json';
+const geckoUrl = 'https://benchgecko.ai/api/v1/models?sort=avg_score&limit=200';
 const epochUrl = 'https://epoch.ai/data/eci_scores.csv';
 const aaUrl = 'https://artificialanalysis.ai/leaderboards/models';
 
@@ -238,7 +238,10 @@ function addRouter(row, lookup, track) {
     purpose:purposes(fields, track),
   };
 }
-function benchBoards(data, lookup) {
+// 只在离线核对历史授权副本时调用。旧接口已撤下，线上不再请求或续期。
+export function benchArchive(data, models=[]) {
+  const lookup=new Map();
+  routerBoards({data:models},lookup);
   const boards = {};
   const groups = [['', data.items], ...Object.keys(benchCategories).map(id=>[id,data.categories?.[id]])];
   for (const [category, list] of groups) {
@@ -267,13 +270,52 @@ function benchBoards(data, lookup) {
     boards[category ? 'benchlm_' + category : 'benchlm'] = {
       title:'BenchLM · ' + label, source:'BenchLM · BenchAlign', metric:'score', category,
       description:'按 BenchLM 发布的顺序展示。分数为聚合估计，90% 区间表示分数的不确定性，不能据此确定名次。',
-      url:'https://benchlm.ai/' + path, dataUrl:benchUrl, methodUrl:'https://benchlm.ai/methodology',
+      url:'https://benchlm.ai/' + path, methodUrl:'https://benchlm.ai/methodology',
       attribution:'Data from BenchLM.ai', license:data.license, licenseUrl:data.licenseUrl,
       rankingMode:data.rankingMode, date:data.generatedAt?.slice(0,10), generatedAt:data.generatedAt,
       items:items.sort((a,b)=>a.rank-b.rank).slice(0,category ? 30 : 60),
     };
   }
   return boards;
+}
+
+// 只存 BenchGecko 自行计算的综合分和名次，不复制 scores 里的第三方单项。
+// 同分仍保留上游公布的名次。无名次项的 avg_score 可能是占位的 0。
+export function geckoBoard(data,lookup=new Map(),asOf=new Date().toISOString().slice(0,10)) {
+  const date=data?.as_of;
+  const age=(Date.parse(asOf)-Date.parse(date))/86400000;
+  if(data?.source!=='BenchGecko'||!Array.isArray(data.data)||data.meta?.page!==1||
+     data.meta.limit!==200||!Number.isSafeInteger(data.meta.total)||
+     data.data.length!==Math.min(data.meta.total,data.meta.limit)||
+     !/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(age)||age< -1||age>45||
+     new Date(date).toISOString().slice(0,10)!==date||
+     typeof data.attribution!=='string'||!data.attribution.includes('Source: BenchGecko'))throw Error('来源、日期、分页或署名无效');
+  const items=[],seen=new Set(),slugs=new Set();
+  for(const r of data.data) {
+    if(r&&r.rank===null)continue;
+    if(!r)throw Error('综合榜条目缺失');
+    const name=typeof r.name==='string'?r.name.trim():'';
+    const vendor=typeof r.provider==='string'?r.provider.trim():'';
+    const score=r.avg_score,slug=r.slug;
+    if(!positiveRank(r.rank)||!Number.isFinite(score)||score<0||score>100||
+       !name||name.length>180||!vendor||vendor.length>90||typeof slug!=='string'||
+       !/^[a-z0-9][a-z0-9._-]{0,119}$/.test(slug))throw Error('综合分条目无效');
+    const meta=vendorMeta(vendor==='Alibaba Qwen'&&r.provider_slug==='alibaba'?'Alibaba':vendor);
+    const key=matchKey(meta.company,name);
+    if(seen.has(key)||slugs.has(slug))throw Error('型号重复');
+    seen.add(key);slugs.add(slug);
+    items.push(addRouter({name,vendor,...meta,rank:r.rank,score,model:slug,
+      url:'https://benchgecko.ai/model/'+slug},lookup,'综合评测'));
+  }
+  items.sort((a,b)=>a.rank-b.rank);
+  // 防止只收到截断页、空壳页或 API 改换排序列时误发布。
+  if(items.length<20||items[0].rank!==1||
+     items.some((x,i)=>i&&(x.score>items[i-1].score||x.rank===items[i-1].rank&&x.score!==items[i-1].score))||
+     items[0].score===items.at(-1).score)throw Error('综合榜覆盖或顺序异常');
+  return {title:'BenchGecko 综合',source:'BenchGecko',metric:'score',date,
+    description:'BenchGecko 将各项评测缩放到 0–100 后取均值。模型参测项目不同，综合分可能与其他来源共享底层评测。仅收录官方接口首页有名次的型号。',
+    attribution:'Source: BenchGecko',url:'https://benchgecko.ai/',methodUrl:'https://benchgecko.ai/methodology',
+    dataUrl:geckoUrl,license:'API 使用条款',licenseUrl:'https://benchgecko.ai/terms',items};
 }
 
 // Epoch 的机构、版本等列可能包含逗号或换行，支持双引号和 CSV 转义。
@@ -360,6 +402,10 @@ export function summaryBoard(raw) {
 }
 
 const top = ['text','image','intelligence','benchlm','epoch','livebench','video','music'];
+export const archivedBenchKey=key=>key==='benchlm'||key.startsWith('benchlm_');
+export const missingRankSource=ai=>['text','image','intelligence','epoch','livebench'].some(k=>!ai[k]?.items?.length||ai[k].stale)
+  || !ai.boards?.benchGecko?.items?.length
+  || Object.entries(ai.boards||{}).some(([key,b])=>!archivedBenchKey(key)&&b?.stale);
 export function hasRankings(data) {
   return [...top.map(key=>data?.[key]), ...Object.values(data?.boards || {})].some(b=>b?.items?.length && !b.stale);
 }
@@ -381,7 +427,11 @@ export async function fetchModelRank({readJSON,readText,previous,recover=()=>nul
     else out.boards[key] = board;
   }
   const router = key=>['text','image','intelligence','freeApi','fresh'].includes(key) || key.startsWith('arena_') || key.startsWith('aa_');
-  const bench = key=>key === 'benchlm' || key.startsWith('benchlm_');
+  const gecko = key=>key === 'benchGecko';
+  // 2026-12-31 后仅保留先前下载的授权副本，不改其原始日期、原分和署名。
+  for (const [key,board] of Object.entries(existing)) {
+    if (archivedBenchKey(key)) save(key,{...board,stale:true});
+  }
   const epoch = key=>key === 'epoch';
   // 每个来源单独保留日期。若只缺一组，同日重试不会改写可用榜单的抓取时间。
   const needs = (accepts, required) => !retry || required.some(key=>!existing[key]?.items?.length)
@@ -406,10 +456,10 @@ export async function fetchModelRank({readJSON,readText,previous,recover=()=>nul
   const live = retry && old?.livebench?.items?.length && !old.livebench.stale ? old.livebench :
     loadLiveBench(readJSON, previous?.livebench, recover, warn, readText);
   const refreshRouter = needs(router,['text','image','intelligence']);
-  const refreshBench = needs(bench,['benchlm']);
+  const refreshGecko = needs(gecko,['benchGecko']);
   const refreshEpoch = needs(epoch,['epoch']);
-  // 只重试 BenchLM 或 ECI 时也要重新读取完整的价格映射，避免从已截取的榜单反推唯一匹配。
-  await load('OpenRouter',router,refreshRouter || refreshBench || refreshEpoch || !existing.freeApi?.items?.length || !existing.fresh?.items?.length,
+  // 重试综合源时读取完整价格映射，避免从已截取的榜单反推唯一匹配。
+  await load('OpenRouter',router,refreshRouter || refreshGecko || refreshEpoch || !existing.freeApi?.items?.length || !existing.fresh?.items?.length,
     async()=>routerBoards(await readJSON(routerUrl,options),lookup));
   await Promise.all([
     load('Arena 中文',k=>k==='arenaChinese',needs(k=>k==='arenaChinese',['arenaChinese']),async()=>({
@@ -422,7 +472,12 @@ export async function fetchModelRank({readJSON,readText,previous,recover=()=>nul
     load('Vectara',k=>k==='summaryConsistency',needs(k=>k==='summaryConsistency',['summaryConsistency']),async()=>({
       summaryConsistency:summaryBoard(await readText(hhemRaw,{timeoutMs:15000,headers:{Accept:'text/plain'}})),
     })),
-    load('BenchLM',bench,refreshBench || refreshRouter,async()=>benchBoards(await readJSON(benchUrl,options),lookup)),
+    load('BenchGecko',gecko,refreshGecko || (refreshRouter && lookup.size>0 &&
+      !existing.benchGecko?.items?.some(item=>item.openRouterId)),async()=>{
+      const board=geckoBoard(await readJSON(geckoUrl,options),lookup);
+      if(existing.benchGecko?.date>board.date)throw Error('日期早于上次成功快照');
+      return {benchGecko:board};
+    }),
     load('Epoch',epoch,refreshEpoch || refreshRouter,async()=>epochBoards(await readText(epochUrl,options),lookup)),
   ]);
   const board = await live;

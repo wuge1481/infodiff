@@ -88,6 +88,7 @@
 - [模型历史](https://wuge1481.github.io/infodiff/#trends) 可从总榜、观察名单和两两对比进入。选择「固定对手排名」观察同一批模型，切换「能力变化」查看同一来源的原始成绩。本站快照始于 2026 年 12 月 11 日，旧榜名次标为历史回算。[覆盖范围与缺测处理](docs/MODELS.md#模型历史走势)。
 - [历年原榜](https://wuge1481.github.io/infodiff/#trends/archive) 可回看 2023 年起的 Arena、SWE-bench 方案、OpenRouter 周报价和附带评测。按半年、一年、整年或自选日期看双线、榜首更替与当期记录。档案自动按周核对，恢复后补抓缺期。「分享此期」保留所选日期，「分享最新」让链接跟随更新。各分榜起止日期不同，详见[档案与来源](docs/MODEL-ARCHIVE.md)。
 - [信息差 AI 总榜](https://wuge1481.github.io/infodiff/#airank) 默认按 v2 各来源标准分等权汇总，至少四项，缺测留空。可切回 v1 查看双方共同评测的平均得票率。分差小的模型按档展示，快照、权重对照、原始分与计算门槛见[公开规则](docs/MODELS.md)。
+- [当期综合来源](https://wuge1481.github.io/infodiff/#benchmarks/benchGecko)使用 [Source: BenchGecko](https://benchgecko.ai/)。可分别查看 [BenchLM 实时原榜](https://wuge1481.github.io/infodiff/benchlm.html)、[旧六源回看](https://wuge1481.github.io/infodiff/#airank/v2/previous)和[本机个人复算说明](docs/MODELS.md#免费个人复算)。
 - [原始榜单](https://wuge1481.github.io/infodiff/#benchmarks) 按综合、对话、编程、图像、视频、语音、音乐和专业任务区分来源。选择具体分榜后可展开单项、筛选或勾选最多三项对比。「来源与规则」解释梯队、测评口径和原始数据链接。
 - 展开「全球格局」可查看 AI 解读、分组与原始参考指标。架构推断有单独标记。
 - 梯队按分榜原始名次标注，筛选不会改写名次。不同任务的分数不能直接横比。报价按每百万输入和输出 token 分列，免费接口、开放权重和本地运行分别标识。「本地模型」提供带许可与出处的模型卡片。

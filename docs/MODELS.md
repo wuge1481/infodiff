@@ -6,10 +6,24 @@
 
 [标准分 v2](https://wuge1481.github.io/infodiff/#airank/v2) 和[原版得票率 v1](https://wuge1481.github.io/infodiff/#airank/v1) 共用同一份公开快照。无偏好时从 v2 打开。主动切换会在本浏览器记住版本。只打开别人分享的版本链接不会改写偏好。旧的 `#airank/method`、`#airank/watch`、`#airank/compare/…` 仍走 v1。
 
+### 2027 年 1 月起的来源调整
+
+- [BenchLM 公开数据导出](https://benchlm.ai/terms#data-access)已退役。[实时原榜](https://wuge1481.github.io/infodiff/benchlm.html)直接加载官方嵌入组件，保留署名。综合榜及八个专题各可选前 5 至 25 名。本站不读取组件成绩，不把免费内部分析接口的返回值放入公开快照。
+- [旧六源回看](https://wuge1481.github.io/infodiff/#airank/v2/previous)按采集时间查找最近一次包含 BenchLM 的完整六源快照，并从当时的参照池和原分复算。榜单日期与北京时间采集日可能不同。旧授权副本保留原时间和许可，停止更新后仅用于回看。
+- 本期综合来源中的一个名额改用 [Source: BenchGecko](https://benchgecko.ai/)。[公开接口](https://benchgecko.ai/api-docs)按 `avg_score` 排序，本站读取首页最多 200 个型号，只收有官方名次的记录。只取本站所需的型号标识、综合分和名次，不复制其余原始评测。综合分使用上游计算值，评测覆盖随型号变化，底层试题可能与其他榜重合。详见[计算方法](https://benchgecko.ai/methodology)与[使用条款](https://benchgecko.ai/terms)。
+- `benchlm` 和 `benchGecko` 各自保留标识、日期、量表和曲线。当期 BenchLM 有效时优先使用原来源，否则只用有效的 BenchGecko。两者不同时投票，不补旧分。两者均不可用时，页头标明实际来源和参照数量，按原门槛决定能否排名。同一模型跨期分数变化也可能来自参照池或评测集合调整。
+- 「模型实验室」保留旧权重和已保存的个人方案。选择「当期综合」可对 BenchGecko、Epoch 和 AA 按 40、30、30 试算。这一选择不会影响公开总榜。
+
+### 免费个人复算
+
+需要本机 Node.js 22.18 或更新版本，另备自己的 [BenchLM Data](https://data.benchlm.ai/account) 免费只读密钥。若只看网站的原榜或旧版回放，无需密钥。
+
+在项目根目录的交互终端运行 `node ops/benchlm-personal.mjs`。程序先检查公开快照的日期，再提示输入密钥，输入不回显。每次只向固定的 BenchLM Data 接口请求一次当期综合前 60 名。它在内存中排除替代源，按原六源的 v2 计算并在终端显示结果，附 v1 得分。数据不齐时终止。工具不写文件、不接受命令行密钥，不接入网站或 CI。请勿公开输出、提交密钥或将终端内容转发到日志。免费额度与使用范围以[官方说明](https://benchlm.ai/data/access)为准。
+
 ### 如何读 v2
 
 - 先用 v1 的精确版本匹配、时效检查、综合来源和共同对手门槛，得到当期参照池。每个来源只取池中有该项有效原分的模型。对同一来源，以总体标准差计算 `z = (原分 − 当期均值) / 总体标准差`。至少两个有效样本且标准差大于零才计入。
-- 参照池中至少有四项有效成绩、其中至少两项来自 BenchLM、Epoch ECI、AA 才可入榜。其余留在[观察名单](https://wuge1481.github.io/infodiff/#airank/v2/watch)。少于两个模型达标时暂停排名。缺项显示横线，不补 0、均值、旧版本或另一种推理配置。来源中没有匹配记录也不能据此断言开发者从未评测。
+- 参照池中至少有四项有效成绩、其中至少两项来自本期三个综合来源（BenchGecko 或历史 BenchLM、Epoch ECI、AA） 才可入榜。其余留在[观察名单](https://wuge1481.github.io/infodiff/#airank/v2/watch)。少于两个模型达标时暂停排名。缺项显示横线，不补 0、均值、旧版本或另一种推理配置。来源中没有匹配记录也不能据此断言开发者从未评测。
 - 六项固定等权，每项权重 1，仅以已测项权重之和为分母。先标准化再求平均，可以保留分差。低于参照平均的分数可以为负。分数及各自的参照样本随快照变化，模型缺项组合不同，结果不能当作绝对能力或正确率。
 - 按未舍入得分降序，差距不超过 `1e-10` 视为同分并列。显示三位小数。以当档最高分为界，差距不超过 0.05 属于同档，不沿相邻小步无限延伸。分档是阅读约定，不能解释为统计显著性或等效性检验。
 - 固定这期入榜池、各源均值和标准差，每次对所有型号移除一个来源再排名。展示的范围包括原名次，仅说明对来源选择的敏感度。 [直接交手](https://wuge1481.github.io/infodiff/#airank/v2/compare)仍展示共同成绩和胜负，让读者看清两种算法的差异。
@@ -19,7 +33,7 @@
 
 [同源对照](https://wuge1481.github.io/infodiff/#airank/v2/common)用于检查不同的缺项组合会怎样影响先后。原 v1 和 v2 都保留。选定的来源、参考模型和榜单日期可从 v2 的 JSON 导出复核。[实现](../site/comparable.js)和[测试](../tests/common37.test.mjs)均可离线运行。
 
-1. 枚举当期有效的来源组合，至少四项且其中至少两项来自 BenchLM、Epoch ECI、AA。每组至少两个已入榜模型完整参测。默认选覆盖模型最多的组合，数量相同时优先更多来源，再按固定顺序选择。配置失效时明确提示。
+1. 枚举当期有效的来源组合，至少四项且其中至少两项来自本期三个综合来源。每组至少两个已入榜模型完整参测。默认选覆盖模型最多的组合，数量相同时优先更多来源，再按固定顺序选择。配置失效时明确提示。
 2. 固定各来源在原 v2 参照池算好的均值和总体标准差，仅保留所选各项均有有效值的型号。所选标准分等权平均。缺项型号可展开看原因，搜索不会让名次或分母改变。按 v2 的同分和分档规则展示。
 3. 先在相同参赛者中按原 v2 分重排，再计算与同源分名次的差。因此移除未完整参测的型号本身不会制造名次上升。完整样本可能偏向资料较多的型号，不能从中推断未入选模型的相对实力。
 4. 两两复算取两款型号的全部共同有效项，也要求四项且其中两项综合评测。原分和同源分严格反向才记入次序互换。近分单列。每对的共同项可能不同，不能把各对的先后拼接成全局名次。共同覆盖不足时只列原始成绩。
@@ -40,7 +54,8 @@
 
 | 公开来源 | 使用的值 | 本站处理 |
 | --- | --- | --- |
-| [BenchLM](https://benchlm.ai/methodology) | 综合成绩 | 综合来源。Data from BenchLM.ai，遵循 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| [Source: BenchGecko](https://benchgecko.ai/) | avg_score | 当前综合来源，保留[上游名次](https://benchgecko.ai/methodology) |
+| [BenchLM](https://benchlm.ai/methodology) | 综合成绩 | 旧版综合来源，限此前获许可的历史副本。Data from BenchLM.ai，遵循 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | [Epoch AI](https://epoch.ai/eci) | ECI 点估计 | 综合来源，另可在原榜查看区间 |
 | [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) | 智能指数 | 综合来源，经 [OpenRouter](https://openrouter.ai/rankings?benchmark=intelligence) 获取 |
 | [Vals AI](https://www.vals.ai/benchmarks/vals_index) | Vals Index | 专业任务，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

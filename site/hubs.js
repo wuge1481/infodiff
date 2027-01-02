@@ -1,4 +1,4 @@
-import {esc,icon,matches} from './ui.js?v=51';
+import {esc,icon,matches} from './ui.js?v=52';
 
 export const shortSections=[['digest','今日'],['news','资讯'],['rankings','榜单'],['tools','工具'],['desk','我的']];
 export const hubGroups={

@@ -1,10 +1,16 @@
 // v1 保留为固定参照。v2 使用同一批精确匹配的原始成绩，既不补零，也不改原对象。
-import {ballots,currentIndex,indexExport} from './consensus.js?v=51';
+import {ballots,ballotsFor,sourceDefinitions,currentIndex,indexExport} from './consensus.js?v=52';
 
 const precision=1e-10;
 export const tierWidth=0.05;
 export const weights=Object.freeze(Object.fromEntries(ballots.map(b=>[b.key,1])));
 export const trialWeights=Object.freeze({...weights,intelligence:0.5,simpleBench:0.5});
+// 用当期来源名称导出六项权重。替代来源仍只占原来的一份。
+function forKeys(keys,rule){
+  if(!keys.includes('benchGecko'))return rule;
+  const {benchlm,...others}=rule;
+  return {benchGecko:benchlm,...others};
+}
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const real=n=>Number.isFinite(n);
 const mapped=new WeakMap();
@@ -33,8 +39,8 @@ function order(rows,omit,rule=weights) {
 }
 
 // 计分和历史回算共用。pool 必须是当时最终的 v1 样本，voters 只含该快照的有效来源。
-export function standardPanel(pool,voters) {
-  const sources=ballots.map(b=>{
+export function standardPanel(pool,voters,definitions=ballotsFor(voters)) {
+  const sources=definitions.map(b=>{
     const vals=voters.includes(b.key)?pool.map(r=>r.results.get(b.key)?.score).filter(real):[];
     const n=vals.length,center=n?mean(vals):null;
     const sd=n>1?Math.sqrt(mean(vals.map(x=>(x-center)**2))):null;
@@ -56,8 +62,9 @@ export function standardPanel(pool,voters) {
     return {...rest,v1,previous,standard,keys,count:keys.length,primary,without:{},best:null,worst:null};
   });
   const admitted=prepared.filter(r=>r.count>=4&&r.primary>=2);
-  const ranked=admitted.length<2?[]:order(admitted);
-  for(const {key} of usable)order(ranked,key);
+  const rule=forKeys(voters,weights);
+  const ranked=admitted.length<2?[]:order(admitted,null,rule);
+  for(const {key} of usable)order(ranked,key,rule);
   for(const r of ranked){
     const ranks=[r.rank,...Object.values(r.without)];
     r.best=Math.min(...ranks);r.worst=Math.max(...ranks);
@@ -68,8 +75,9 @@ export function standardPanel(pool,voters) {
 
 // 使用同样的样本和原分对照另一组固定权重。副本上的变动不会影响当期主榜或原始快照。
 function sensitivity(rows,active) {
-  const alternative=order(rows.map(r=>({id:r.id,name:r.name,standard:r.standard,without:{}})),null,trialWeights);
-  for(const key of active)order(alternative,key,trialWeights);
+  const rule=forKeys(active,trialWeights);
+  const alternative=order(rows.map(r=>({id:r.id,name:r.name,standard:r.standard,without:{}})),null,rule);
+  for(const key of active)order(alternative,key,rule);
   const byId=new Map(alternative.map(({id,rank,score,tier,without})=>[id,{rank,score,tier,without}]));
   const moved=rows.filter(r=>r.rank!==byId.get(r.id).rank);
   return {byId,changed:moved.length,topChanged:moved.some(r=>r.rank<=3||byId.get(r.id).rank<=3)};
@@ -91,13 +99,13 @@ export {sensitivity};
 export function currentV2(data){
   if(mapped.has(data))return mapped.get(data);
   const base=currentIndex(data);
-  const p=standardPanel(base.ranked,base.sources.filter(s=>!s.reason).map(s=>s.key));
+  const p=standardPanel(base.ranked,base.sources.filter(s=>!s.reason).map(s=>s.key),base.sources);
   const sources=base.sources.map((s,i)=>({...s,stats:p.sources[i],
     reason:s.reason||(!p.sources[i].valid?(p.sources[i].n<2?'可比样本不足':'原分无区分度'):''),
     used:p.ranked.filter(r=>r.keys.includes(s.key)).length}));
   const pending=base.watch.map(row=>{
     const keys=p.active.filter(key=>row.results.has(key));
-    const primary=keys.filter(key=>ballots.find(b=>b.key===key).primary).length;
+    const primary=keys.filter(key=>sourceDefinitions.find(b=>b.key===key).primary).length;
     return {...row,keys,count:keys.length,primary};
   });
   const watch=[...p.hold,...pending].sort((a,b)=>b.count-a.count||
@@ -111,9 +119,10 @@ export function currentV2(data){
 export function exportV2(data) {
   const base=indexExport(currentIndex(data));
   const v=currentV2(data);
+  const keys=base.sources.map(s=>s.key);
   return {method:'infodiff-ai-v2',date:v.asOf,rules:base.rules,threshold:4,tierWidth,
-    reference:'infodiff-ai-v1',normalization:'population-z',weight:'equal-observed',weights,
-    snapshot:{...v.snapshot},trial:{weights:trialWeights,changed:v.trial.changed,topChanged:v.trial.topChanged},
+    reference:'infodiff-ai-v1',normalization:'population-z',weight:'equal-observed',weights:forKeys(keys,weights),
+    snapshot:{...v.snapshot},trial:{weights:forKeys(keys,trialWeights),changed:v.trial.changed,topChanged:v.trial.topChanged},
     sources:base.sources.map((s,i)=>{
       const b=v.sources[i];
       const {n,center,sd}=b.stats;
@@ -153,7 +162,7 @@ export function replayV2(snapshot) {
   for(const [id,r] of snapshot.rows){
     if(!r.rank)continue;
     const results=new Map();
-    for(const b of ballots) {
+    for(const b of ballotsFor(snapshot.voters||[])) {
       const evidence=r.values.get(b.key);
       if(evidence&&!evidence.extra)results.set(b.key,{score:evidence.value});
     }

@@ -7,6 +7,13 @@ export const ballots=[
   {key:'simpleBench',label:'SimpleBench',metric:'score',unit:'%'},
   {key:'arcPrize',label:'ARC-AGI-2',metric:'score',unit:'%'}
 ];
+// 同一综合席位只接受一个来源。原始快照及历史回算都以实际来源键为准，
+// 不把另一套量表拼进 benchlm，也不对一条记录重复投票。
+const gecko={key:'benchGecko',label:'BenchGecko',metric:'score',primary:true};
+const withGecko=[gecko,...ballots.slice(1)];
+export const sourceDefinitions=[gecko,...ballots];
+export const ballotsFor=keys=>keys.includes('benchGecko')&&!keys.includes('benchlm')?withGecko:ballots;
+export const geckoCredit='Source: BenchGecko · https://benchgecko.ai/';
 const days=86400000;
 const text=v=>typeof v==='string'?v.trim():'';
 const norm=v=>text(v).normalize('NFKC').toLowerCase().replace(/[\s‐‑–—_-]+/g,' ').trim();
@@ -21,15 +28,17 @@ function label(row) {
 }
 const items=b=>Array.isArray(b?.items)?b.items.filter(row=>row&&text(row.name)&&!row.agent&&!row.effort):[];
 function status(data,def,asOf) {
-  const board=(def.primary?data:data.boards)?.[def.key];
+  const board=(def.primary&&def.key!=='benchGecko'?data:data.boards)?.[def.key];
   const date=day(board?.date),fetched=day(board?.updatedAt),basis=date||fetched;
   const age=(Date.parse(asOf)-Date.parse(basis))/days;
   const rows=items(board).filter(row=>{
     const n=row[def.metric];
-    return Number.isFinite(n)&&(!def.unit||(n>=0&&n<=100));
+    return Number.isFinite(n)&&(!def.unit||(n>=0&&n<=100))&&
+      (def.key!=='benchGecko'||(n>=0&&n<=100&&Number.isSafeInteger(row.rank)&&row.rank>0));
   });
   const reason=data.stale||board?.stale?'沿用旧版':!rows.length?'暂无数据':
-    board.metric!==def.metric?'指标变化':!Number.isFinite(age)?'日期缺失':age< -1?'日期异常':age>45?'超过 45 天':'';
+    board.metric!==def.metric?'指标变化':def.key==='benchGecko'&&(board.source!=='BenchGecko'||!date)?'来源或日期异常':
+    !Number.isFinite(age)?'日期缺失':age< -1?'日期异常':age>45?'超过 45 天':'';
   return {...def,board,rows,date:basis,fetchedOnly:!date,reason};
 }
 
@@ -84,7 +93,7 @@ function registry(sources,fresh) {
     }
   }
   return [...byId.values()].map(r=>{
-    r.primary=ballots.filter(b=>b.primary&&r.results.has(b.key)).length;
+    r.primary=sources.filter(b=>b.primary&&r.results.has(b.key)).length;
     r.count=r.results.size;
     return r;
   });
@@ -92,7 +101,7 @@ function registry(sources,fresh) {
 
 export function faceOff(a,b) {
   const rows=[],wins=[0,0];
-  for(const {key} of ballots) {
+  for(const {key} of sourceDefinitions) {
     const first=a.results.get(key)?.score,second=b.results.get(key)?.score;
     if(first===undefined||second===undefined)continue;
     const value=first>second?1:first<second?0:0.5;
@@ -126,6 +135,7 @@ function fraction(r,omit) {
 export function buildIndex(data) {
   const asOf=day(data.date)||day(data.updatedAt);
   const sources=ballots.map(def=>status(data,def,asOf));
+  if(sources[0].reason&&data.boards?.benchGecko)sources[0]=status(data,gecko,asOf);
   const listing=data.boards?.fresh;
   const fresh=listing&&!data.stale&&!listing.stale?{...listing,items:items(listing).filter(r=>{
     const age=(Date.parse(asOf)-Date.parse(day(r.created)))/days;
@@ -189,7 +199,7 @@ export function indexExport(index) {
     sources:sources.map(s=>({key:s.key,name:s.label,metric:s.metric,unit:s.unit||null,
       primary:!!s.primary,date:s.date,dateType:s.fetchedOnly?'collected':'source',excluded:s.reason||null,matched:s.used,
       url:typeof s.board?.url==='string'&&s.board.url.startsWith('https://')?s.board.url:null,
-      ...(s.key==='benchlm'?{credit:'Data from BenchLM.ai · CC BY-NC 4.0'}:s.key==='valsIndex'?{credit:'Vals AI · CC BY 4.0'}:{})})),
+      ...(s.key==='benchGecko'?{credit:geckoCredit}:s.key==='benchlm'?{credit:'Data from BenchLM.ai · CC BY-NC 4.0'}:s.key==='valsIndex'?{credit:'Vals AI · CC BY 4.0'}:{})})),
     items:ranked.map(r=>({
       id:r.id,name:r.name,company:r.company,rank:r.rank,score:r.score,opponents:r.pairs.size,
       evidence:Object.fromEntries([...r.results].map(([key,v])=>[key,{score:v.score,rank:v.rank??null}])),

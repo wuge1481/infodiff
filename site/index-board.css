@@ -1,4 +1,25 @@
 /* 两种外观共用的总榜和论文库，沿用阅读器的字号、间距和主题色。 */
+.ix-supply,.ix-history-nav,.ix-supply nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.ix-supply.panel{padding:14px var(--ix-pad,18px);margin:12px 0;font-size:.91rem;border-left:3px solid var(--blue)}
+.ix-supply small,.ix-then small{display:block;color:var(--soft);font-size:.8rem;font-weight:450;line-height:1.55}
+.ix-supply small{margin-top:3px}
+.ix-supply nav{gap:6px}
+.ix-supply nav a,.ix-history-nav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--inset);color:var(--blue);text-decoration:none;font-weight:600;font-size:.86rem}
+.ix-supply nav a:hover,.ix-history-nav a:hover{background:var(--tint)}
+.ix-history-nav{margin:14px 0}
+.ix-then{margin-top:16px;padding:var(--ix-pad)}
+.ix-then h2{display:flex;gap:12px;align-items:baseline}
+.ix-then .ix-model summary{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(100px,18%) 18px;gap:10px;align-items:center;padding:15px 8px;cursor:pointer}
+.ix-then .ix-score{text-align:right}
+.ix-then .ix-who{overflow-wrap:anywhere}
+@media(max-width:640px){
+  .ix-supply nav{width:100%;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .ix-supply nav a,.ix-history-nav a{padding:7px;justify-content:center;font-size:.8rem}
+  .ix-then .ix-model summary{grid-template-columns:22px minmax(0,1fr) 83px 14px;gap:6px;padding:13px 0}
+  .ix-then .ix-model summary>*{grid-area:auto}
+  .ix-then .ix-who strong{font-size:.92rem}
+  .ix-then .ix-score small{font-size:.71rem}
+}
 .ix,.pl {min-width:0;font-variant-numeric:tabular-nums;--ix-pad:clamp(14px,2vw,25px)}
 .ix-cover,.pl-cover {position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius,21px);padding:clamp(20px,3.4vw,44px);color:#fff;display:grid;align-items:center;gap:22px}
 .ix-cover {grid-template-columns:1fr minmax(350px,42%);background:radial-gradient(ellipse at 65% 0%,#286358 0,transparent 70%),linear-gradient(110deg,#0d3133,#104339 65%,#062725)}

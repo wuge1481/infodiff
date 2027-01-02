@@ -1,17 +1,17 @@
-import {careerEntry,careerDetail,careerDirectory,careerMethod,gates,matchCareers} from './career-guide.js?v=51';
-import {payState,payLink,payView} from './pay-history.js?v=51';
-import {hourView,hourAction} from './work-hours.js?v=51';
-export {offerInput} from './work-hours.js?v=51';
-import {historyView,historyAction,payHeader} from './work-history.js?v=51';
-import {esc,external,icon,matches} from './ui.js?v=51';
-import {atlasView,atlasAction} from './pay-atlas.js?v=51';
-import {regionView,sourceGuide} from './pay-regions.js?v=51';
-import {referenceAction} from './pay-reference.js?v=51';
-import {nationalRows as national} from './work-core.js?v=51';
-import {axes,describe,labels} from './work-paths.js?v=51';
-import {evidence,skills,types,routes,unitText,rate,incomeOrder} from './income-data.js?v=51';
+import {careerEntry,careerDetail,careerDirectory,careerMethod,gates,matchCareers} from './career-guide.js?v=52';
+import {payState,payLink,payView} from './pay-history.js?v=52';
+import {hourView,hourAction} from './work-hours.js?v=52';
+export {offerInput} from './work-hours.js?v=52';
+import {historyView,historyAction,payHeader} from './work-history.js?v=52';
+import {esc,external,icon,matches} from './ui.js?v=52';
+import {atlasView,atlasAction} from './pay-atlas.js?v=52';
+import {regionView,sourceGuide} from './pay-regions.js?v=52';
+import {referenceAction} from './pay-reference.js?v=52';
+import {nationalRows as national} from './work-core.js?v=52';
+import {axes,describe,labels} from './work-paths.js?v=52';
+import {evidence,skills,types,routes,unitText,rate,incomeOrder} from './income-data.js?v=52';
 import {surveys,pdf,nationalURL,groups,facets,measures,careerMeasures,costs,sectors,units,
-  totalCount,pathCount,amount,cap,columnLabels,highLow,catalog,reportError,latestYear,wages,boardState,ranked,salaryRows,benefitRows,industryRows,industryValue} from './work-core.js?v=51';
+  totalCount,pathCount,amount,cap,columnLabels,highLow,catalog,reportError,latestYear,wages,boardState,ranked,salaryRows,benefitRows,industryRows,industryValue} from './work-core.js?v=52';
 
 
 const ncss='https://www.ncss.cn/';
@@ -382,6 +382,6 @@ function workAction(el,{state,render,notify,main,search}) {
   }
 }
 
-export {installReports} from './pay-history.js?v=51';
+export {installReports} from './pay-history.js?v=52';
 export const reportFailure=()=>reportError;
 export {workPage,workAction,workSearch};

@@ -16,7 +16,8 @@ import { mediaBoards } from "./media-rank.mjs";
 import { benchBoards } from "./bench-rank.mjs";
 import { fetchTopics, fillJournals, makePapers } from "./papers.mjs";
 import { referenceBoards, referenceKeys } from "./reference-rank.mjs";
-import { AIRANK_VERSION, fetchModelRank, hasRankings, vendorMeta, exactModel } from "./model-rank.mjs";
+import { AIRANK_VERSION, fetchModelRank, hasRankings, missingRankSource, vendorMeta, exactModel } from "./model-rank.mjs";
+import { rankHealth, rankWarning } from "./rank-health.mjs";
 import { refreshHistory } from "./model-history.mjs";
 import { fetchSteam, gameWriter } from "./steam.mjs";
 import { assertPublicSite, safeError, sourceScreen } from "./public-safety.mjs";
@@ -1383,8 +1384,7 @@ async function fetchAiRank(oldAi, retry = false) {
     supplement(referenceKeys,(read,previous,warn)=>referenceBoards(read,previous,warn,retry))]);
   const out = await fetchModelRank({
     readJSON:fetchJSON, readText:fetchText, previous:oldAi, recover:priorLiveBench, retry,
-    // 只保留模块提供的榜单名与回退状态，省略后缀中的第三方错误。
-    warn: message => warn(message.split("，", 1)[0]),
+    warn: message => warn(rankWarning(message)),
   });
   Object.assign(out.boards, ...await extra);
   // 仅补抓独立分榜时沿用同一批次的解读，不重复消耗每日 AI 额度。
@@ -1680,10 +1680,9 @@ async function main() {
   const oldAi = readJson("airank.json");
   const sameDay = oldAi?.schemaVersion === AIRANK_VERSION && oldAi.date === today && !oldAi.stale;
   const needsRetry = sameDay && (
-    ["text","image","intelligence","benchlm","epoch","livebench"].some(k => !oldAi[k]?.items?.length || oldAi[k].stale)
+    missingRankSource(oldAi)
     || [...labKeys,...mediaKeys,...benchExtraKeys,...referenceKeys,'fresh'].some(k=>missingBoard(oldAi.boards?.[k]))
     || ['arenaChinese','summaryConsistency','freeApi'].some(k=>missingBoard(oldAi.boards?.[k]))
-    || Object.values(oldAi.boards || {}).some(board => board.stale)
     || (generator.enabled && (!(oldAi.landscape?.tiers?.length) || !oldAi.text?.items?.some(r => r.arch)))
   );
   if (sameDay && !needsRetry) {
@@ -1696,9 +1695,12 @@ async function main() {
       ai.date = today;
       ai.updatedAt = new Date().toISOString();
       ai.stale = false;
+      const health = rankHealth(ai,oldAi);
       writeFileSync(join(DATA_DIR, "airank.json"), JSON.stringify(ai, null, 2));
-      log("AI 榜更新，BenchLM " + (ai.benchlm?.items.length || 0) + " 条，专题 " + Object.keys(ai.boards).length + " 个");
+      log(health.message);
+      for (const message of health.warnings) console.warn('::warning title=AI 总榜::'+message);
     } catch (e) {
+      console.warn("::warning title=AI 总榜::整期抓取失败，本轮未发布新名次");
       warn("AI 榜抓取失败: " + safeError(e));
       if (hasRankings(oldAi) || oldAi?.livebench?.items?.length) {
         oldAi.stale = true;

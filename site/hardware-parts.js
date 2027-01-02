@@ -1,7 +1,7 @@
-import {esc,icon} from './ui.js?v=51';
-import {names,channels,available,marketRow,sourceOf,channelsFor,matchesOffer,metrics,metricInfo,rank} from './hardware-core.js?v=51';
-import {slots,essentials,maxQty,totals,externalDrive,missingPart} from './hardware-build.js?v=51';
-import {money,fmt,partTitle,priceTag,jump,act,glyph,specs,select,finder,link,addButton,queryLinks} from './hardware-view.js?v=51';
+import {esc,icon} from './ui.js?v=52';
+import {names,channels,available,marketRow,sourceOf,channelsFor,matchesOffer,metrics,metricInfo,rank} from './hardware-core.js?v=52';
+import {slots,essentials,maxQty,totals,externalDrive,missingPart} from './hardware-build.js?v=52';
+import {money,fmt,partTitle,priceTag,jump,act,glyph,specs,select,finder,link,addButton,queryLinks} from './hardware-view.js?v=52';
 
 export const presets={games:'游戏优先',work:'多核创作',study:'办公学习'};
 export const limitNum=(field,label,v)=>`<label class="hw-number">${label}<input data-hw-field="${field}" type="number" min="0.01" max="999999" inputmode="decimal" step=".01" required value="${v||''}"></label>`;

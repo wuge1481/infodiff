@@ -1,12 +1,12 @@
-import {esc,icon,external,matches,prefs} from './ui.js?v=51';
-import {saveFile} from './reader-store.js?v=51';
-import {trendLink} from './trend-data.js?v=51';
-import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=51';
+import {esc,icon,external,matches,prefs} from './ui.js?v=52';
+import {saveFile} from './reader-store.js?v=52';
+import {trendLink,sourceURL,labelTime} from './trend-data.js?v=52';
+import {currentIndex,indexExport,faceOff,ballots} from './consensus.js?v=52';
 
-import {currentV2,snapshotExport,tierWidth} from './consensus-v2.js?v=51';
+import {currentV2,snapshotExport,tierWidth} from './consensus-v2.js?v=52';
 
-import {commonPanel,exportCommon} from './comparable.js?v=51';
-import {commonView,summary,pairCheck,panelURL} from './compare-board.js?v=51';
+import {commonPanel,exportCommon} from './comparable.js?v=52';
+import {commonView,summary,pairCheck,panelURL} from './compare-board.js?v=52';
 
 const views={list:'总榜',common:'同源对照',watch:'观察名单',compare:'两两对比',preference:'人类偏好',method:'评分方法'};
 const shortcuts={fresh:'新上架',usage:'Token 用量',arcPrize:'抽象推理',simpleBench:'常识推理',mathArena:'数学竞赛',terminalBench:'终端任务',eqBench:'情境对话',arenaChinese:'中文对话'};
@@ -43,7 +43,8 @@ function indexState(parts=[]) {
     right=decodeURIComponent(parts[2]||'').slice(0,290);
   } catch { /* 无效分享链接使用当前榜前两项 */ }
   const common=edition==='v2'&&parts[0]==='common';
-  const view=Object.hasOwn(views,parts[0])&&(parts[0]!=='common'||common)?parts[0]:'list';
+  const view=edition==='v2'&&parts[0]==='previous'?'previous':
+    Object.hasOwn(views,parts[0])&&(parts[0]!=='common'||common)?parts[0]:'list';
   return {edition,arena,view,filter:'all',limit:15,left,right,...(common?{selection:left}:{})};
 }
 
@@ -99,7 +100,7 @@ function row(r,index,watch,cfg) {
       ${watch?`<span class="ix-why">${why}</span>`:
         v2?`<span class="ix-score"><b>${scoreText(r)}</b><small>第 ${r.tier} 档</small></span>`:
         `<span class="ix-score"><b>${scoreText(r)}</b><span><i style="width:${scoreText(r)}%"></i></span></span>`}
-      <span class="ix-dots" title="已匹配 ${r.count} 个计分来源">${ballots.map(b=>
+      <span class="ix-dots" title="已匹配 ${r.count} 个计分来源">${index.sources.map(b=>
         `<i aria-hidden="true" class="${(r.keys?r.keys.includes(b.key):r.results.has(b.key))?'yes':'no'}" title="${esc(b.label)}"></i>`).join('')}<b>${r.count}/6${v2?' 源':''}</b></span>
       <span class="ix-range">${watch?esc(r.listed||'—'):spread(r)}</span>
       ${icon('down',15)}
@@ -117,11 +118,12 @@ function row(r,index,watch,cfg) {
 function list(index,state,cfg,empty) {
   const watch=cfg.view==='watch';
   const visible=watch?index.watch:index.ranked;
-  const filters=[['all','全部模型'],['open','开放权重'],['cn','中国机构'],watch?['recent','近期上架']:['complete','六源齐全']];
+  const available=index.sources.filter(s=>!s.reason).length;
+  const filters=[['all','全部模型'],['open','开放权重'],['cn','中国机构'],watch?['recent','近期上架']:['complete',available===6?'六源齐全':`本期 ${available} 源齐全`]];
   const found=r=>matches(state.query,r.name,r.company,r.country,r.id,r.open===true?'开放权重 开源':'');
   const more=state.query&&cfg.filter==='all'?(watch?index.ranked:index.watch).filter(found):[];
   const rows=visible.filter(r=>found(r)&&
-    ({open:r.open===true,cn:r.country==='中国',complete:r.count===6,recent:!!r.listed,all:true})[cfg.filter]);
+    ({open:r.open===true,cn:r.country==='中国',complete:r.count===available,recent:!!r.listed,all:true})[cfg.filter]);
   const hint=watch?'尚未满足总榜门槛的型号。未匹配的成绩留空，日期为 OpenRouter 上架日。':
     cfg.edition==='v2'?'0 代表各项参照均值。名次按未舍入得分排，近分同档。展开可核对原分和移除单项后的名次。':
     '展开模型核对原分。名次范围表示逐个移除来源后的变化。筛选不重排。';
@@ -194,7 +196,7 @@ function weightNote(index) {
   const status=ranked.length<3?'样本少于三个':trial.topChanged?'前三名次有变化':'前三顺序不变';
   return `<details class="ix-sensitivity">
     <summary><span><b>权重对照</b>　AA 与 SimpleBench 各减半，${status}，${trial.changed} 个模型换位</span>${icon('down',16)}</summary>
-    <p>主榜固定等权。试算仅将这两项权重由 1 调为 0.5，其余四项仍为 1。两版使用同一参照样本，按各自有成绩的权重之和归一。差值为试算相对主榜的名次变化。</p>
+    <p>主榜固定等权。试算仅将这两项权重由 1 调为 0.5，其余有效项仍为 1。两版使用同一参照样本，按各自有成绩的权重之和归一。差值为试算相对主榜的名次变化。</p>
     <div class="ix-weight-row ix-weight-head"><span>模型</span><span>主榜 · 等权</span><span>试算 · 半权</span><span>变化</span></div>
     ${ranked.map(r=>{
       const alt=trial.byId.get(r.id),delta=r.rank-alt.rank;
@@ -208,15 +210,17 @@ function weightNote(index) {
 
 function methodology(index) {
   const second=index.version===2;
-  return `<section class="ix-method panel"><h2>六个来源，一套公开规则</h2>
+  const primary=index.sources.filter(s=>s.primary).map(s=>s.label).join('、');
+  return `<section class="ix-method panel"><h2>计分规则与来源</h2>
+    ${index.sources.some(s=>s.key==='benchGecko')?`<p>${external('https://benchgecko.ai/methodology','BenchGecko 综合分')}将各项成绩缩放到 0–100 后取平均，可能与其他来源共用部分评测。它与 BenchLM 在同一期最多计入一项，原分及趋势分别展示。</p>`:''}
     ${second?`<ol>
       <li>以同日 v1 入榜的 ${index.reference} 个模型为参照，沿用其版本匹配、来源时效和覆盖审查。每一项只用有原分的模型。缺测不补零，不把相似名称或不同推理档拼在一起。</li>
       <li>每项标准分 =（原分 − 该项均值）÷ 总体标准差。例如原分 85、均值 75、标准差 10，该项得 +1。样本不足两个或标准差为零的来源跳过。</li>
-      <li>至少 4 个有效来源，且 BenchLM、Epoch ECI、Artificial Analysis 至少占 2 个。对有成绩的各项等权求平均。分数可为负，零表示平均水平。各模型的实测科目可能不同。</li>
+      <li>至少 4 个有效来源，且 ${esc(primary)} 至少占 2 个。对有成绩的各项等权求平均。分数可为负，零表示平均水平。各模型的实测科目可能不同。</li>
       <li>按未舍入的均分排名，显示三位小数。与当前档最高分相差不超过 ${tierWidth} 归为同档。档位提示分差很小，不代表统计显著性。</li>
       <li>固定参照样本和入榜名单，逐个去掉一个来源，重算所有模型的均分和名次。范围含完整结果，仅表示对来源选择的敏感度。</li>
     </ol>`:`<ol>
-      <li>至少 3 个计分来源，其中至少 2 个来自 BenchLM、Epoch ECI、Artificial Analysis。后者经 OpenRouter 收录。其余三项分别考查专业任务、常识推理和抽象推理。</li>
+      <li>至少 3 个计分来源，其中至少 2 个来自 ${esc(primary)}。AA 智能指数经 OpenRouter 收录。其余三项分别考查专业任务、常识推理和抽象推理。</li>
       <li>优先按精确路由 ID 核对。缺少 ID 时匹配唯一的厂商与完整型号。未注明厂商的 ARC 只认全局唯一的完整型号。不同推理档、日期后缀不强行合并。</li>
       <li>两两比较时，只用双方共有的评测，每项等权，领先得 1 票，持平得半票，落后得 0 票。至少两项共同评测才计入。每个模型至少能与其他模型的三分之二比较，且不少于两个对手，迭代剔除覆盖不足者。</li>
       <li>每对取所得票数占比，再对所有可比对手等权平均并乘以 100。保留一位小数，同分并列。例如赢两项、平一项、输一项，对这名对手的得分为 62.5。</li>
@@ -224,7 +228,7 @@ function methodology(index) {
     </ol>`}
     <p>这是信息差按公开成绩计算的相对排名。不同来源可能共用测试题，原榜覆盖、区间和版本差异会影响结果。用量、价格、偏好投票、AI 解读和工具配置不同的终端任务不参与计分。</p>
     ${second?`<p>算法 ${index.snapshot.formula} · 快照 ${esc(index.snapshot.date)} · ${esc(utc(index.snapshot.at))} · 数据格式 v${index.snapshot.schema??'未知'}。各站没有公布版本号时，以来源日期、采集时间和导出的数据摘要定位，不臆造版本。按下载按钮可取原始分、各项标准分、试算结果及可用的 SHA-256 摘要。</p>
-    <p>六项各占 1 份权重。部分测验的题目与能力有重叠，尚无充分证据精确量化每一项的独立贡献。保留一组 AA 和 SimpleBench 各占半份的对照，便于观察排序是否受权重影响。</p>`:''}
+    <p>有效项各占 1 份权重。部分测验的题目与能力有重叠，尚无充分证据精确量化每一项的独立贡献。保留一组 AA 和 SimpleBench 各占半份的对照，便于观察排序是否受权重影响。</p>`:''}
     <div class="ix-sources">${index.sources.map((s,i)=>`<div><strong>${esc(s.label)}</strong><span>${esc(s.reason||'入榜匹配 '+s.used+' 项')}</span>
       ${second&&s.stats.valid?`<small>参照 ${s.stats.n} 项 · 均值 ${s.stats.center.toFixed(2)}<br>标准差 ${s.stats.sd.toFixed(2)}</small>`:''}
       <small>${s.fetchedOnly?'采集':'来源'} ${esc(s.date||'无日期')}</small>
@@ -233,8 +237,47 @@ function methodology(index) {
     <p>${external('https://github.com/wuge1481/infodiff/blob/main/site/consensus'+(second?'-v2':'')+'.js','查看算法源码 ↗')}　${external('https://github.com/wuge1481/infodiff/blob/main/docs/MODELS.md','完整说明 ↗')}</p>
   </section>`;
 }
+const liveLink='<a href="./benchlm.html?v=52" target="_blank" rel="noopener noreferrer">BenchLM 实时原榜 ↗</a>';
+const archiveLink='<a href="#airank/v2/previous">旧六源回看</a>';
+const benchCredit=()=>external('https://benchlm.ai/','Data from BenchLM.ai')+' ('+external('https://creativecommons.org/licenses/by-nc/4.0/','CC BY-NC 4.0')+')';
+const valsCredit=()=>external('https://www.vals.ai/benchmarks/vals_index','Vals AI')+' ('+external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+')';
+function sourceBar(index) {
+  const gecko=index.sources.find(s=>s.key==='benchGecko');
+  const size=index.reference??index.ranked.length;
+  const link=gecko&&!gecko.reason?'<a href="#benchmarks/benchGecko">BenchGecko 综合分</a>':'';
+  return `<section class="ix-supply panel" aria-label="本期来源与旧榜">
+    <div><strong>${link||'本期来源'}</strong> · ${size} 个参照模型
+    <small>${link?'本期由 BenchGecko 接替 BenchLM。两者量表不同，请分期比较。':'BenchLM 公开导出已停用，原榜仍可查看。'}</small></div>
+    <nav aria-label="BenchLM 榜单">${archiveLink}${liveLink}</nav></section>`;
+}
+
+// 按当期真实的 v1 参照、有效原分和来源回看，不沿用今天的排名或报价。
+function previousView(cfg,query) {
+  const {snapshot:s,items=[],partial}=cfg.previous||{};
+  const nav=`<nav class="ix-history-nav"><a href="#airank/v2">← 返回本期总榜</a>${liveLink}</nav>`;
+  if(!s)return `<div class="ix">${nav}<p class="panel ix-brief" role="status">${!cfg.previous?'正在读取六源历史…':partial?'部分历史分卷不可用，请联网后重试。':'未收录使用 BenchLM 的完整六源快照。'}</p></div>`;
+  const filtered=items.filter(r=>matches(query,r.name,r.company,r.id));
+  return `<div class="ix ix-previous">${nav}
+    <header class="ix-cover"><div class="ix-title"><div class="ix-eyebrow">HISTORY　/　V2　·　${esc(s.date)}</div>
+    <h1>BenchLM 六源回看</h1><p>${s.ranked.length} 个参照模型 · ${items.length} 个入榜模型<br>北京时间 ${esc(labelTime(s.at))}</p>
+    <p>按该期六个来源的成绩回算。历史分数仅用于当期比较。</p>
+    ${sourceURL(s)?external(sourceURL(s),'核对这期快照 ↗'):''}</div>
+    <div class="ix-leaders">${items.slice(0,3).map(r=>`<a href="${esc(trendLink({a:r.id,b:'solo',metric:'v2',mode:'score',on:s.date,to:s.date}))}"><em>${String(r.rank).padStart(2,'0')}</em><strong>${esc(r.name)}</strong><b>${scoreText(r)}</b>${icon('right',15)}</a>`).join('')}</div></header>
+    ${partial?'<p class="warn">有历史分卷缺失，展示已核实的最近完整一期。</p>':''}
+    <section class="panel ix-then"><h2>历史排名 <small>${filtered.length} / ${items.length}</small></h2>
+    <p class="ix-hint">展开查看该期原分和原榜名次。缺项留空。</p>
+    ${filtered.map(r=>`<details class="ix-model"><summary><span class="ix-rank">${r.rank}</span>
+      <span class="ix-who"><strong>${esc(r.name)}</strong><small>${esc(r.company)} · v1 第 ${s.rows.get(r.id).rank} 名</small></span>
+      <span class="ix-score"><b>${scoreText(r)}</b><small>第 ${r.tier} 档 · ${r.count} 源</small></span>${icon('down',15)}</summary>
+      <div class="ix-expand"><div class="ix-cells">${ballots.map(b=>{
+        const cell=r.results.get(b.key),point=s.rows.get(r.id).values.get(b.key);
+        return `<div><span>${esc(b.label)}</span><strong>${cell?esc(cell.score)+(b.unit||''):'—'}</strong><small>${cell&&point?.rank?'原榜 #'+point.rank:'—'}</small></div>`;
+      }).join('')}</div></div></details>`).join('')||'<p>本期未找到该型号。</p>'}</section>
+      <p class="ix-credit">${benchCredit()} · ${valsCredit()}</p></div>`;
+}
 function renderIndex(data,state,empty) {
   const cfg=state.index||indexState(),second=cfg.edition==='v2';
+  if(cfg.view==='previous')return previousView(cfg,state.query);
   const index=second?currentV2(data):currentIndex(data);
   const v=cfg.view;
   const panel=second&&v==='common'?commonPanel(index,cfg.selection):null;
@@ -243,7 +286,8 @@ function renderIndex(data,state,empty) {
     <nav class="ix-tabs" aria-label="总榜视图">${Object.entries(views).filter(([id])=>second||id!=='common').map(([id,title])=>
        `<a href="${id==='common'&&panel?panelURL(panel.keys):route(id,cfg)}" ${v===id?'aria-current="page"':''}>${title}${id==='watch'?`<small>${index.watch.length}</small>`:''}</a>`).join('')}</nav>
     ${data.stale?'<p class="warn">当前整体沿用旧数据，暂停排名。可查看原始榜单。</p>':
-      index.sources.some(s=>s.reason)?`<p class="warn">有不符合时效或数据要求的来源，已暂停计入。<a href="${route('method',cfg)}">核查来源</a></p>`:''}
+      index.sources.some(s=>s.reason)?`<p class="warn">${esc(index.sources.filter(s=>s.reason).map(s=>s.label).join('、'))} 本期未计分，剩余 ${index.sources.filter(s=>!s.reason).length} 源。<a href="${route('method',cfg)}">核查来源</a></p>`:''}
+    ${['list','method'].includes(v)&&(data.benchlm?.stale||data.boards?.benchGecko||!data.benchlm)?sourceBar(index):''}
     ${second&&v==='list'?summary(index):''}
     ${second&&['list','method'].includes(v)?weightNote(index):''}
     ${second&&!index.ranked.length&&index.reference&&v==='list'?`<section class="ix-brief panel"><h2>本期 v2 可比样本不足</h2><a href="#airank/v1">改看 v1 的 ${index.reference} 个入榜模型 ↗</a>
@@ -255,7 +299,7 @@ function renderIndex(data,state,empty) {
         <section class="ix-brief panel"><h2>读懂分数</h2><p>${second?'各项先换成相对均值的标准分。+1 表示平均领先一个标准差。至少四项入榜，缺测留空。':'先按共同评测两两比较，再平均得票占比。缺项留空，报价、用量和 AI 解读均不参与排名。'}</p><a href="${route('method',cfg)}">查看规则与数据来源 ↗</a></section></aside>
       </div>`}
     ${v!=='preference'&&(panel?panel.items.length:index.ranked.length)?`<div class="ix-export"><button type="button" data-index-export>${icon('copy',16)} 下载${panel?'同源对照':'本期总榜'}</button><small>JSON · ${panel?panel.items.length+' 个入选模型、同源分与 v2 参照数据':'全部 '+index.ranked.length+' 个入榜模型、计分依据和名次变化范围'}</small></div>`:''}
-    <p class="ix-credit">信息差 AI 总榜 ${cfg.edition} · 公开评测再计算 · ${external('https://benchlm.ai/','Data from BenchLM.ai')} (${external('https://creativecommons.org/licenses/by-nc/4.0/','CC BY-NC 4.0')}) · ${external('https://www.vals.ai/benchmarks/vals_index','Vals AI')} (${external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')})</p>
+    <p class="ix-credit">信息差 AI 总榜 ${cfg.edition} · 公开评测再计算 · ${index.sources.some(s=>s.key==='benchGecko')?external('https://benchgecko.ai/','Source: BenchGecko'):benchCredit()} · ${valsCredit()}</p>
   </div>`;
 }
 function initIndex({main,state,render,notify}) {

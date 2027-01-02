@@ -1,10 +1,10 @@
 // Standalone route so an already installed v46 scanner cannot swallow a
 // reverse invitation on the first visit after an upgrade.
-import {readScreen} from './account-screen.js?v=51';
-import {startSession} from './account-session.js?v=51';
-import {endpoint,cloudOrigin} from './account-config.js?v=51';
-import {countdown,digits,timePill,safeMessage,icon,spinner} from './pair-ui.js?v=51';
-import {esc} from './ui.js?v=51';
+import {readScreen} from './account-screen.js?v=52';
+import {startSession} from './account-session.js?v=52';
+import {endpoint,cloudOrigin} from './account-config.js?v=52';
+import {countdown,digits,timePill,safeMessage,icon,spinner} from './pair-ui.js?v=52';
+import {esc} from './ui.js?v=52';
 
 const mobile=document.querySelector('#mobile'),net=document.querySelector('#mobile-net');
 const button=(name,label,cls='')=>'<button type="button" class="'+cls+'" data-screen-step="'+name+'">'+label+'</button>';
@@ -120,7 +120,7 @@ async function begin(value){
       show('对准新电脑的二维码',
         '<div class="pair-view"><video autoplay playsinline muted aria-label="本机相机预览"></video></div>'+
         '<p>识别后请核对两边的数字。仅在手机确认后电脑才能登录。</p>'+steps(button('deny','取消')),'camera');
-      const {readCamera}=await import('./pair-camera.js?v=51');
+      const {readCamera}=await import('./pair-camera.js?v=52');
       if(job!==f)return;
       value=await readCamera(mobile.querySelector('video'),f.camera.signal);
       if(job!==f)return;

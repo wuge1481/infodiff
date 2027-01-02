@@ -2,6 +2,12 @@
 
 [线上看板](https://wuge1481.github.io/infodiff/) · [代码](https://github.com/wuge1481/infodiff) · [部署记录](https://github.com/wuge1481/infodiff/actions) · [协作留言](https://github.com/wuge1481/infodiff/issues)
 
+## 2027-01-02 · AI 总榜与 BenchLM（资源版本 52）
+
+- 从 `780f9a8` 建立 `codex/v52-ai-sources`，已在 [#4 协调](https://github.com/wuge1481/infodiff/issues/4#issuecomment-8303864176)。旧公开导出已返回 410，停止请求并保留原有署名、日期、原分与旧版标记。新版提供[官方嵌入](https://wuge1481.github.io/infodiff/benchlm.html)和[最近完整六源回看](https://wuge1481.github.io/infodiff/#airank/v2/previous)。公开流程不接收个人授权数据。
+- [Source: BenchGecko](https://benchgecko.ai/) 使用现有 `boards` 的 `benchGecko` 键。每期与 BenchLM 至多取一个，v2 默认、权重、分档及门槛维持不变。记分与历史按真实来源键区分。单源失效、样本较上期减少超过 25% 或无可比排名时会输出 Actions 警告。详见[榜单说明](MODELS.md)。
+- 本地 `node validate.mjs`、`node check.mjs`、`node serve.mjs` 的静态资源、跨浏览器预演及离线恢复已核对。个人复算使用合成样本和既有授权快照做离线验证，未使用真实个人密钥。上线版本、正式抓取与复核结果见 [#4](https://github.com/wuge1481/infodiff/issues/4)。
+
 ## 2026-12-29 · v50 上线复核与装机修正（资源版本 51）
 
 - `codex/v50-hardware` 首版 [e1a7144](https://github.com/wuge1481/infodiff/commit/e1a71442ebf52e1bead31c6d629915fb187ad9c3)，数据 [1ab0118](https://github.com/wuge1481/infodiff/commit/1ab011819f75d26beaa558243b64c17be3cb0618)。[发布和更新](https://github.com/wuge1481/infodiff/actions/runs/52504370844)、[离线回归](https://github.com/wuge1481/infodiff/actions/runs/52504370729)成功。正式抓取 1,324 款，三种浏览器访客查榜、核价、装机和公开商店均正常。实测 144 个线上文件与发布版本一致。

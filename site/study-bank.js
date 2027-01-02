@@ -1,8 +1,8 @@
-import {esc,matches} from './ui.js?v=51';
-import {dailyPicks,startOfWeek,hasProblem} from './study-log.js?v=51';
-import {reviewLink,dueText} from './study-today.js?v=51';
-import {signedIn} from './account-scope.js?v=51';
-import {dateName,intervals} from './study-schedule.js?v=51';
+import {esc,matches} from './ui.js?v=52';
+import {dailyPicks,startOfWeek,hasProblem} from './study-log.js?v=52';
+import {reviewLink,dueText} from './study-today.js?v=52';
+import {signedIn} from './account-scope.js?v=52';
+import {dateName,intervals} from './study-schedule.js?v=52';
 
 const status={new:'未做',right:'已答对',wrong:'答错待练',draft:'有草稿'};
 const date=ms=>new Date(ms+8*3600000).toISOString().slice(0,10);

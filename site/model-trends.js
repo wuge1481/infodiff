@@ -1,11 +1,11 @@
-import {esc,external,icon,matches} from './ui.js?v=51';
-import {saveFile} from './reader-store.js?v=51';
-import {ballots} from './consensus.js?v=51';
-import {modes,periods,trendLink,buildTrend,format,variation,compareRows,changeEvents,trendCSV,labelTime,sourceURL} from './trend-data.js?v=51';
-import {plot,cursor,pointTitle,xAt} from './trend-chart.js?v=51';
+import {esc,external,icon,matches} from './ui.js?v=52';
+import {saveFile} from './reader-store.js?v=52';
+import {sourceDefinitions as ballots} from './consensus.js?v=52';
+import {modes,periods,trendLink,buildTrend,format,variation,compareRows,changeEvents,trendCSV,labelTime,sourceURL} from './trend-data.js?v=52';
+import {plot,cursor,pointTitle,xAt} from './trend-chart.js?v=52';
 
-import {archiveLink,archiveCSV,periods as archivePeriods,buildArchive} from './history-archive.js?v=51';
-import {historyTabs,archiveHead,yearMenu,chartCaption,archiveTip,archivePoint,archiveFacts,archiveTable,archiveNotes} from './history-panel.js?v=51';
+import {archiveLink,archiveCSV,periods as archivePeriods,buildArchive} from './history-archive.js?v=52';
+import {historyTabs,archiveHead,yearMenu,chartCaption,archiveTip,archivePoint,archiveFacts,archiveTable,archiveNotes} from './history-panel.js?v=52';
 
 const finite=Number.isFinite;
 const short=d=>d.slice(5).replace('-','/');
@@ -238,7 +238,7 @@ function renderTrends(data,state) {
         <aside><div data-tr-daily>${datePanel(v)}</div>${changes(v)}</aside></div>
     </div>
     ${records(v)}${methodology()}
-    <div class="tr-end"><span>Data from BenchLM.ai · CC BY-NC 4.0　/　Vals AI · CC BY 4.0</span><a href="#airank">返回信息差总榜 ${icon('right',14)}</a></div>
+    <div class="tr-end"><span>${v.metrics.has('benchGecko')?external('https://benchgecko.ai/','Source: BenchGecko')+'　/　':''}Data from BenchLM.ai · CC BY-NC 4.0　/　Vals AI · CC BY 4.0</span><a href="#airank">返回信息差总榜 ${icon('right',14)}</a></div>
   </div>`;
 }
 
