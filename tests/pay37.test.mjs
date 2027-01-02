@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {official,readCatalog} from '../site/pay-catalog.js?v=52';
-import {wages as legacy,national} from '../site/work-data.js?v=52';
+import {official,readCatalog} from '../site/pay-catalog.js?v=53';
+import {wages as legacy,national} from '../site/work-data.js?v=53';
 import {catalog,reportError,boardState,surveys,latestYear,columnLabels,wages,totalCount,
-  salaryRows,industryRows,ranked} from '../site/work-core.js?v=52';
-import {installReports,payState,payLink,payView,dataset,csv} from '../site/pay-history.js?v=52';
-import {historyView} from '../site/work-history.js?v=52';
-import {inventory,regionView} from '../site/pay-regions.js?v=52';
+  salaryRows,industryRows,ranked} from '../site/work-core.js?v=53';
+import {installReports,payState,payLink,payView,dataset,csv} from '../site/pay-history.js?v=53';
+import {historyView} from '../site/work-history.js?v=53';
+import {inventory,regionView} from '../site/pay-regions.js?v=53';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url)));

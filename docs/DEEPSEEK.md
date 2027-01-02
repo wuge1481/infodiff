@@ -73,6 +73,17 @@ node serve.mjs
 
 ### 新榜单的离线检查
 
+#### v53 体验榜、性价比与经典版
+
+1. 从仓库根目录运行 `node --test tests/v3-sources.test.mjs tests/consensus-v3.test.mjs tests/ai-value.test.mjs tests/ai-classic.test.mjs`，再运行 `node check.mjs`。用 `node serve.mjs` 预览。先在无偏好的浏览器里打开 `#airank`，核对默认的 `#airank/v3`，再检查 `#airank/v3/daily`、`#airank/v3/dev` 和 `#airank/v3/equal`。日常中文缺中文体验、编程开发缺编程成绩时应进入观察名单。按[总榜说明](MODELS.md)核对来源中位数、维度覆盖与缺测原因。v2 抓取日志不能证明 v3 全部来源可用。
+2. 检查 `site/data/airank.json` 的 `boards`。在 `lab-rank.mjs` 核对 `arenaDocument` 和 `arenaLongQuery`，分别取 [LMArena](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) 的 `document_style_control / overall`、`text_style_control / longer_query`。保留 CC BY 4.0 署名、原日期、推理档、区间及票数。遇到日期倒退或半页响应时，核对该榜是否保留原时间并标为沿用。缺少可用旧表时允许缺项。同日补抓只重试缺失或标旧的阅读榜。
+3. 在 `model-rank.mjs` 核对 OpenRouter 的 `benchmarks.artificial_analysis.coding_agent_index`，入库键为 `aa_coding_agent_index`，数值字段为 `intelligence`。与其他 AA 专题共用模型接口和主路由去重，不能把批量路由重复计分，也不要拿工程指数补缺。仅缺该可选字段且尚无旧记录时，随下次模型接口读取再检查。无需配置新密钥或调用生成模型。
+4. 用 `#airank/value` 切换用量、预算和阶梯价。检查同一路由的输入输出正价、报价采集日及冲突提示。超过 7 天、零价或缺价时不排名。核对导出中的用量、筛选条件和排除原因。能力分与估算月费分别核算。
+5. 区分 `#airank/v2/classic` 的固定原版、`#airank/v2/original` 的当期原规则、`#airank/v2` 的 v52 口径和 `#airank/v1` 的共同对手得票率。经典版只从 [77d3266](https://github.com/wuge1481/infodiff/commit/77d326681dbfe798227870b4453a566c8e6afa7d) 提取 2026-12-28 的公开快照。在包含该提交的副本中运行 `node ops/ai-classic.mjs --check`，核对精简副本的复算结果。日常抓取不要覆盖固定快照。当期原规则移除替代来源，缺少有效 BenchLM 时保持缺项。
+6. 回测为静态版本快照。在完整 Git 历史中用 `node ops/check-v3.mjs` 复算，默认截至 [e55a6b3](https://github.com/wuge1481/infodiff/commit/e55a6b34f0a0bf0c79bd6101b95ee92a92807ec0)。仅查看后续结果时可用 `node ops/check-v3.mjs --through=HEAD`。核对日期、共同型号、目标机构剔除和整表去重。不要把之后采集的成绩补入历史，也不要据此把某组权重称作最佳。
+
+#### 旧版与其他数据
+
 - `node ops/check-weights.mjs` 在本地分卷比较两种权重。标准分与旧版共同对手得票率的回算规则见[总榜说明](MODELS.md)。不要重写旧榜史料或为特定型号调权重。
 - 在 `update` 的抓取日志搜「AI 总榜 v2」。用[计分依据](https://wuge1481.github.io/infodiff/#airank/v2/method)核对计分来源、各源日期、参照与入榜数，并抽查历史回看。即使 workflow 成功也要检查警告。BenchLM 旧综合及八个专题停止更新，保留旧版标识是预期行为。只向 [Source: BenchGecko](https://benchgecko.ai/) 的公开接口读取当前替代综合分，沿用旧版时不计票。若 5 源或更少，查状态码、分页和上游变更，勿强行改日期或权重。切勿将 BenchLM 个人复算的密钥或输出接入公开流程。
 - `node --test tests/common37.test.mjs` 检查 v2 同源对照、共同评测数量、缺测和固定参赛者的名次变化。搜索和切换组合不会改变原 v1、v2。

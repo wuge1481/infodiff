@@ -1,8 +1,8 @@
-import {careerEntry} from './career-guide.js?v=52';
-import {readCatalog} from './pay-catalog.js?v=52';
-import {wages as original,benefits,national} from './work-data.js?v=52';
-import {describe,profiles} from './work-paths.js?v=52';
-import {matches} from './ui.js?v=52';
+import {careerEntry} from './career-guide.js?v=53';
+import {readCatalog} from './pay-catalog.js?v=53';
+import {wages as original,benefits,national} from './work-data.js?v=53';
+import {describe,profiles} from './work-paths.js?v=53';
+import {matches} from './ui.js?v=53';
 
 export const pdf='https://imgbdb3.bendibao.com/szbdb/202611/06/20261106104431_76998.pdf';
 export const nationalURL='https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html';

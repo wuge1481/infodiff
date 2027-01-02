@@ -1,6 +1,6 @@
-import {esc,icon,matches} from './ui.js?v=52';
-import {article} from './feeds.js?v=52';
-import {natureSources,natureRecord,natureJournals,multidisciplinary} from './nature.js?v=52';
+import {esc,icon,matches} from './ui.js?v=53';
+import {article} from './feeds.js?v=53';
+import {natureSources,natureRecord,natureJournals,multidisciplinary} from './nature.js?v=53';
 
 const topics=Object.entries(natureSources);
  const sections=[['all','全部'],...topics.filter(([,v])=>v.key).map(([name,v])=>[v.key,name.replace('Nature ','')]),['journals','单刊'],['cross','跨刊']];

@@ -1,4 +1,4 @@
-import {esc,icon,matches} from './ui.js?v=52';
+import {esc,icon,matches} from './ui.js?v=53';
 
 export const shortSections=[['digest','今日'],['news','资讯'],['rankings','榜单'],['tools','工具'],['desk','我的']];
 export const hubGroups={
@@ -7,7 +7,8 @@ export const hubGroups={
       ['hardware','硬件性能榜','显卡、处理器、手机与外设'],['hardware/value','性价比榜','同一指标，每百元能换来多少性能'],
       ['hardware/market','价格行情','看同款涨跌、历史中位价与大盘'],['hardware/build','模拟装机','按预算选件，核对接口与尺寸']]],
     ['人工智能','sparkle',[
-      ['airank','AI 模型总榜','总榜 v2、旧版与多维能力'],['trends','模型走势','版本、价格与历史名次'],['benchmarks','原始榜单','按来源查看评测']]],
+      ['airank','AI 模型总榜','v3 八维体验、v2 经典版与 v1 得票率'],['airank/value','AI 性价比','按用量、月预算与能力要求选模型'],
+      ['trends','模型走势','版本、价格与历史名次'],['benchmarks','原始榜单','按来源查看评测']]],
     ['职业与收入','list',[
       ['careers','职业薪酬','工资分位、工时、门槛与晋升'],['income','赚钱榜','按技能和时间找起步机会']]],
     ['资讯与娱乐','flame',[

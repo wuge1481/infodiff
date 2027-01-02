@@ -1,4 +1,4 @@
-import {localDay,daysBetween,supported} from './hardware-core.js?v=52';
+import {localDay,daysBetween,supported} from './hardware-core.js?v=53';
 
 // Only an explicit visitor action on the official project sends a request.
 // Forks and local previews use the public snapshot unless their owner opts in.

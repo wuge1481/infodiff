@@ -11,7 +11,7 @@ import {communityItems, communityPlatforms} from "./community-rank.mjs";
 import {cnItems, cnPlatforms} from "./cn-rank.mjs";
 import { applyTranslation } from "./translation.mjs";
 import { retryHeadings, needsChinese } from "./brief-language.mjs";
-import { labBoards } from "./lab-rank.mjs";
+import { labBoards, readingBoards, readingKeys } from "./lab-rank.mjs";
 import { mediaBoards } from "./media-rank.mjs";
 import { benchBoards } from "./bench-rank.mjs";
 import { fetchTopics, fillJournals, makePapers } from "./papers.mjs";
@@ -1381,6 +1381,7 @@ async function fetchAiRank(oldAi, retry = false) {
     }
   }
   const extra = Promise.all([supplement(labKeys,labBoards),supplement(mediaKeys,mediaBoards),supplement(benchExtraKeys,benchBoards),
+    supplement(readingKeys,(read,previous,warn)=>readingBoards(read,previous,warn,retry)),
     supplement(referenceKeys,(read,previous,warn)=>referenceBoards(read,previous,warn,retry))]);
   const out = await fetchModelRank({
     readJSON:fetchJSON, readText:fetchText, previous:oldAi, recover:priorLiveBench, retry,
@@ -1681,7 +1682,7 @@ async function main() {
   const sameDay = oldAi?.schemaVersion === AIRANK_VERSION && oldAi.date === today && !oldAi.stale;
   const needsRetry = sameDay && (
     missingRankSource(oldAi)
-    || [...labKeys,...mediaKeys,...benchExtraKeys,...referenceKeys,'fresh'].some(k=>missingBoard(oldAi.boards?.[k]))
+    || [...labKeys,...readingKeys,...mediaKeys,...benchExtraKeys,...referenceKeys,'fresh'].some(k=>missingBoard(oldAi.boards?.[k]))
     || ['arenaChinese','summaryConsistency','freeApi'].some(k=>missingBoard(oldAi.boards?.[k]))
     || (generator.enabled && (!(oldAi.landscape?.tiers?.length) || !oldAi.text?.items?.some(r => r.arch)))
   );

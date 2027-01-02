@@ -1,10 +1,88 @@
 # 信息差 AI 总榜与模型实验室
 
-在 AI 榜的「模型实验室」打开，或访问 [#models](https://wuge1481.github.io/infodiff/#models)。[原始榜单](https://wuge1481.github.io/infodiff/#benchmarks) 继续保留各任务的原始分数、样本范围和方法说明。
+没有保存版本偏好时，AI 总榜默认打开 [v3 综合体验](https://wuge1481.github.io/infodiff/#airank/v3)。主动切换榜单版本会在本浏览器记住选择，仅打开分享链接不会改变偏好。可到[原始榜单](https://wuge1481.github.io/infodiff/#benchmarks)核对任务、原分和样本，或在[模型实验室](https://wuge1481.github.io/infodiff/#models)自行设定权重。
+
+## 选择榜单
+
+| 入口 | 适合回答的问题 |
+| --- | --- |
+| [v3 综合体验](https://wuge1481.github.io/infodiff/#airank/v3) | 同一产品版本在多种任务与公开配置中的相对表现如何？ |
+| [性价比](https://wuge1481.github.io/infodiff/#airank/value) | 按自己的文本用量和预算，哪些入榜型号值得比较？ |
+| [v2 标准分](https://wuge1481.github.io/infodiff/#airank/v2) | 继续用 v52 的来源和算法看本期，BenchLM 无效时可用 BenchGecko 替代。 |
+| [v2 原规则看本期](https://wuge1481.github.io/infodiff/#airank/v2/original) | 本期撤去 BenchGecko 后，用原来的来源和门槛能排出哪些型号？ |
+| [v2 经典版](https://wuge1481.github.io/infodiff/#airank/v2/classic) | 固定在 2026-12-28，按那期原始六源重算成绩。 |
+| [v1 得票率](https://wuge1481.github.io/infodiff/#airank/v1) | 在共同评测中，一个型号平均能赢得多少票？ |
+
+## v3 综合体验
+
+### 八个维度与使用场景
+
+表中为原始权重，单位为百分比。切换到[日常中文](https://wuge1481.github.io/infodiff/#airank/v3/daily)、[编程开发](https://wuge1481.github.io/infodiff/#airank/v3/dev)或[八维等权](https://wuge1481.github.io/infodiff/#airank/v3/equal)时，使用同一期原始成绩，重新检查覆盖度和入榜条件。
+
+| 维度 | 综合体验 | 日常中文 | 编程开发 | 八维等权 | 计分依据 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 通用推理 | 20 | 15 | 15 | 12.5 | AA 智能指数、ARC-AGI-2、SimpleBench 常识推理 |
+| 编程开发 | 20 | 10 | 30 | 12.5 | LMArena 网页开发、AA 编程智能体指数、DesignArena 全栈开发 |
+| 智能体 | 15 | 10 | 25 | 12.5 | Terminal-Bench 终端任务、DesignArena 电子表格与移动应用 |
+| 对话偏好 | 15 | 25 | 5 | 12.5 | LMArena 文本对话 |
+| 数学科学 | 10 | 5 | 10 | 12.5 | MathArena 数学竞赛预期表现、Vals AI 科学任务 |
+| 长文信息 | 10 | 10 | 5 | 12.5 | Vectara 摘要一致性、LMArena 文档与长提问偏好 |
+| 中文体验 | 5 | 20 | 5 | 12.5 | LMArena 中文对话 |
+| 视觉创作 | 5 | 5 | 5 | 12.5 | DesignArena 的 SVG 与 3D 设计 |
+
+这些数据反映公开任务中的表现。终端成绩受执行工具与推理预算影响，数学预期表现含上游对未测题的估计。网页作品偏好无法说明程序能否通过测试，SVG 和 3D 作品只覆盖部分视觉创作任务。文档与长提问没有统一的输入长度，上下文容量不计分。中文、长提问和文本总榜的投票可能重叠，综合指数与专项也可能共用试题。现有汇总数据无法逐题去重。
+
+### 从原分到名次
+
+1. **检查当期证据。** 对照快照日，优先使用原榜日期，未提供时取采集日。排除沿用旧榜、备用样本、指标变化、无有效日期、超前超过一天或相隔超过 45 天的来源。LMArena 每项至少 50 票，Vectara 摘要任务回答率至少 90%。每张表至少需要 5 个可比产品版本，且分数有差异。
+2. **识别版本与配置。** 优先采用精确的 OpenRouter 路由，排除无效路由及 `:free`。无路由时核对厂商和完整型号，保留产品名里的 Max、版本号、日期和预览后缀。对应多条路由时不猜测。ARC 缺厂商时依赖全局唯一的完整型号，Vectara 的型号标识须与已知路由完全相符。Terminal-Bench 保留工具和配置，排除多模型路由。
+3. **每个版本在一张表中只占一个位置。** 对 LMArena、MathArena 和 SimpleBench 在名称末尾用括号明示的推理档、Terminal-Bench 明示的工具组合，保留各条原名和原分。相同配置重复出现时剔除该配置。对同一发布版本在同一张表的有效配置取中位数，偶数条时取中间两项的平均值。该值概括公开配置，不能当作某个特定档位或裸模型的实测值。比较具体配置时请查原榜。
+4. **换到同一相对尺度。** 在该表的有效版本中计算 `100 ×（分数更低的版本数 + 同分版本数 ÷ 2）÷ 有效版本总数`，同分版本包含自己。参照池在总榜筛选前确定。ARC 与 Vectara 通过质量筛选但未匹配到产品的记录，仅保留作同表百分位参照，不跨榜计分或补报价。只收录上游前列的榜单会影响相对位置。分值不表示答题正确率。
+5. **先算维度，再算总分。** 同一维度内先平均同一机构的各张表，再对有成绩的机构等权平均。例如文档和长提问先合成一项 LMArena 分数，再与 Vectara 平均。最终用 `各有效维度的分数与权重乘积之和 ÷ 有效权重之和`。缺测不补零、不借用其他版本，也不沿用旧成绩。
+6. **检查能否排名。** 至少覆盖 5 维、所选方案原权重的 70% 和 3 组评测机构。通用推理与数学科学至少有一项，编程开发与智能体也至少有一项。日常中文还要求有中文体验成绩，编程开发方案还要求有编程开发成绩。其余列入观察名单。达标版本少于两个时暂停排名。按未舍入分数降序排列，分差小于 `1e-10` 视为同分并列。
+
+可按[计算代码](../site/consensus-v3.js)和[来源说明](../SOURCES.md#模型和其他信息)复核。覆盖率相同的型号可能缺少不同任务。特别关注一项任务时，优先比较该项的原始成绩和配置。价格、使用量和 AI 生成的点评均不改变能力分。
+
+### 回测如何解读
+
+[回测脚本](../ops/check-v3.mjs)用当前 v3 规则复算 Git 中的历史原榜。配套回测是静态版本快照，默认截止 [e55a6b3](https://github.com/wuge1481/infodiff/commit/e55a6b34f0a0bf0c79bd6101b95ee92a92807ec0)。在有完整历史的开发副本中运行 `node ops/check-v3.mjs` 可复核，使用 `--through=HEAD` 可以另看后续记录。每个榜单日期取最后一次能排出综合体验名次的快照。历史缺项保持为空，不能用之后接入的新榜回填。
+
+回测分别以文本、中文、网页开发和终端任务为目标。计算 v3 预测分前移除目标所在机构的所有表，再与同一期 v2 及目标榜都有记录的型号比较。为了在移除整组后仍可比较，验证样本只要求其余至少 3 维、2 组机构，每组至少 5 个共同型号。这是回测用的条件，日常入榜门槛见上文。
+
+在每组内逐对比较次序，目标原分相同的对跳过，预测同分计半次一致。同一目标榜的整表配置名与原分均相同时只取首次符合条件的记录，最后对各组的同序比例等权平均。重叠样本、短期数据与跨机构共用题目仍会影响结果。回测只说明与这些历史目标的次序吻合程度，无法据此证明某套权重普遍最佳。
+
+本轮 43 份快照中 33 份可以排榜，覆盖 2026-12-14 至 2027-01-02 的 20 天。20 张不同目标表共有 2,015 次有效配对，其中的型号会重复出现。
+
+| 验证口径 | 跨组平均同序率 |
+| --- | --- |
+| v2 本期标准分规则 | 79.52% |
+| v3 综合体验 | 68.95% |
+| v3 八维等权 | 72.41% |
+| v3 日常中文权重 | 70.77% |
+| v3 编程开发权重 | 63.16% |
+| v3 综合体验只移除目标表，保留同机构其他榜 | 73.68% |
+
+v2 在这批样本上更接近目标榜。19 张目标表来自 LMArena，唯一一张终端任务表上开发权重为 84.81%，综合体验为 82.23%。剔除 LMArena 后，中文这一维也随之缺测，因此上述日常中文的结果只检验其余维度的权重。样本不足以用来拟合全局权重，本站保留原定综合方案作为场景入口，同时提供等权对照和 v2。
+
+## v3 性价比
+
+[性价比榜](https://wuge1481.github.io/infodiff/#airank/value)使用当期 v3 综合体验的入榜型号和分数。默认按每月 100 万输入和 25 万输出 Token 估算，可改用量、最低能力分、美元月预算及是否接受阶梯起价。输入与输出量至少一项大于零。
+
+- **预计月费**按 `（月输入量 × 每百万输入价 + 月输出量 × 每百万输出价）÷ 1,000,000` 计算，单位为美元。用能力分除以预计月费得到每美元分数。先按最低分、预算及阶梯价条件筛选，再降序排列，同值并列。低价会放大比值，可先设一个符合任务需要的最低分。
+- **核价**只接受同一 OpenRouter 路由的正数输入和输出单价。按快照日对照各榜的北京时间采集日，跳过沿用、备用样本、日期异常或相隔超过 7 天的记录。缺少完整报价、零价、免费路由或同路由有效报价及阶梯标记冲突时不排名。付费路由附带的免费链接不能用作免费报价。
+- **价格与能力前沿**保留当前条件下找不到更便宜且分数不低、也找不到同价且分数更高的型号。搜索和只看前沿不改变名次。导出包含本次用量、预算、筛选条件、完整排名和排除原因。
+
+这里估算的是文本 API 牌价。阶梯按起价，实际费用可能超出预算。未单列缓存折扣、额外推理消耗、工具、订阅、代理、多模态和税费。能力分是相对位置，分数翻倍不保证任务效果翻倍。详见[测算代码](../site/ai-value.js)。
 
 ## 信息差 AI 总榜 v2.0
 
-[标准分 v2](https://wuge1481.github.io/infodiff/#airank/v2) 和[原版得票率 v1](https://wuge1481.github.io/infodiff/#airank/v1) 共用同一份公开快照。无偏好时从 v2 打开。主动切换会在本浏览器记住版本。只打开别人分享的版本链接不会改写偏好。旧的 `#airank/method`、`#airank/watch`、`#airank/compare/…` 仍走 v1。
+[标准分 v2](https://wuge1481.github.io/infodiff/#airank/v2) 和[原版得票率 v1](https://wuge1481.github.io/infodiff/#airank/v1) 共用同一份当期公开快照。旧的 `#airank/method`、`#airank/watch`、`#airank/compare/…` 仍走 v1。
+
+### 经典版与原规则看本期
+
+- [经典版](https://wuge1481.github.io/infodiff/#airank/v2/classic)固定使用 [2026-12-28 的原始快照 77d3266](https://github.com/wuge1481/infodiff/blob/77d326681dbfe798227870b4453a566c8e6afa7d/site/data/airank.json)。从当期 BenchLM、Epoch ECI、AA 智能指数、Vals Index、SimpleBench、ARC-AGI-2 重算名次。价格、观察名单和偏好数据也来自该期，不能用来估算当下费用。随站保存的是复算所需字段，精简副本的文件摘要与完整原件不同。
+- [原规则看本期](https://wuge1481.github.io/infodiff/#airank/v2/original)从本期快照撤去 BenchGecko。BenchLM 缺失、沿用或过期时保持缺测，仍按 v2 原门槛判断能否排名。没有将经典版的成绩带到本期。
+- [最近完整六源回看](https://wuge1481.github.io/infodiff/#airank/v2/previous)按历史记录找最近一次完整六源，日期可能与固定经典版不同。
 
 ### 2027 年 1 月起的来源调整
 
@@ -27,7 +105,7 @@
 - 六项固定等权，每项权重 1，仅以已测项权重之和为分母。先标准化再求平均，可以保留分差。低于参照平均的分数可以为负。分数及各自的参照样本随快照变化，模型缺项组合不同，结果不能当作绝对能力或正确率。
 - 按未舍入得分降序，差距不超过 `1e-10` 视为同分并列。显示三位小数。以当档最高分为界，差距不超过 0.05 属于同档，不沿相邻小步无限延伸。分档是阅读约定，不能解释为统计显著性或等效性检验。
 - 固定这期入榜池、各源均值和标准差，每次对所有型号移除一个来源再排名。展示的范围包括原名次，仅说明对来源选择的敏感度。 [直接交手](https://wuge1481.github.io/infodiff/#airank/v2/compare)仍展示共同成绩和胜负，让读者看清两种算法的差异。
-- [人类偏好](https://wuge1481.github.io/infodiff/#airank/v2/preference/arenaChinese)提供文本、中文、网页开发三条 LMArena 赛道，保留原配置、分数区间、名次、票数与出处。同一型号的不同推理档单列。投票、价格、用量和生成式解读均不参与两版总分。
+- [人类偏好](https://wuge1481.github.io/infodiff/#airank/v2/preference/arenaChinese)提供文本、中文、网页开发三条 LMArena 赛道，保留原配置、分数区间、名次、票数与出处。同一型号的不同推理档单列。偏好、价格、用量和生成式解读均不参与 v1 和 v2 总分。
 
 ### 同一组来源下，顺序会变吗
 
@@ -84,7 +162,7 @@ node --input-type=module -e "import {readFileSync} from 'node:fs'; import {build
 - [MathArena](https://matharena.ai/) 采用原站预期表现，含项目反应理论补估。记录的模型发布日期与榜单更新时间分开显示。
 - [Terminal-Bench](https://www.tbench.ai/) 采用原站当前展示版本、名次和解决率。保留模型、工具、推理档位、试验次数和区间半宽，避免把智能体系统的成绩算到基础模型上。
 - [EQ-Bench 4](https://eqbench.com/) 展示多轮情境对话 Elo、区间及模拟情境数。留意原榜的生成日期和评审偏好。
-- 上述三项、[新模型上架](https://wuge1481.github.io/infodiff/#benchmarks/fresh)、[Token 用量](https://wuge1481.github.io/infodiff/#benchmarks/usage)、价格、偏好榜及 AI 解读均不参与总榜投票。上述四个新站的原始表由 [reference-rank.mjs](../reference-rank.mjs) 独立获取和回退。
+- 上述三项、[新模型上架](https://wuge1481.github.io/infodiff/#benchmarks/fresh)、[Token 用量](https://wuge1481.github.io/infodiff/#benchmarks/usage)、价格、偏好榜及 AI 解读均不参与 v1 或 v2 计分。v3 将 MathArena、Terminal-Bench 和所列偏好榜用于对应维度。上述三项与 SimpleBench 的原始表由 [reference-rank.mjs](../reference-rank.mjs) 独立获取和回退。
 
 ## 模型历史走势
 
@@ -137,7 +215,7 @@ node --test tests/model-history31.test.mjs tests/trends31.test.mjs tests/consens
 
 跨来源综合计算限精确的 OpenRouter ID。同一份 BenchLM 内按厂商和型号关联专项。不同推理档位、版本后缀和工具配置可能独立占一行。相同测试集可能在多个来源出现，得分和参与者会随来源覆盖范围变化。综合分代表这批候选的相对位置，无法替代实际验证。
 
-性价比榜采用综合分除以用户指定用量的估计美元总费用。费用按输入、输出各自的 token 数与每百万 token 的报价相乘后相加，除以一百万。零价、报价不完整和没有交集的型号不参与此比值。按量阶梯、工具、缓存与多模态附加费均可能改变账单。免费 API 榜另按有零文本报价的实际路由上下文排序，[提供方限额](https://openrouter.ai/docs/api-reference/limits) 与可用性需要另行确认。免费路由的上限与主路由分别读取。
+模型实验室内的性价比采用自定义综合分除以用户指定用量的估计美元总费用。独立的[性价比榜](https://wuge1481.github.io/infodiff/#airank/value)使用 v3 分数。费用按输入、输出各自的 token 数与每百万 token 的报价相乘后相加，除以一百万。零价、报价不完整和没有交集的型号不参与此比值。按量阶梯、工具、缓存与多模态附加费均可能改变账单。免费 API 榜另按有零文本报价的实际路由上下文排序，[提供方限额](https://openrouter.ai/docs/api-reference/limits) 与可用性需要另行确认。免费路由的上限与主路由分别读取。
 
 进步速度榜按同厂商同系列，在同一份 [Epoch ECI 数据集](https://epoch.ai/data/eci_scores.csv) 中找到相邻且日期唯一的两个收录版本，计算 `(新 ECI - 前一版 ECI) × 30 / 日期间隔`。系列匹配规则见 `site/model-metrics.js`。只纳入有明确标识的系列，日期相同的多条记录先排除。展开可查样本数、发布日期、各次分数和当前估计区间。收录范围有限，可能遗漏中间版本。短期比较及不确定区间重叠的结果应谨慎解读。
 
@@ -147,7 +225,8 @@ node --test tests/model-history31.test.mjs tests/trends31.test.mjs tests/consens
 | --- | --- |
 | 中文对话 | [LMArena 中文分类](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest)，使用 text_style_control 下的 chinese，展示匿名偏好及票数。数据按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名，本站选取部分行、四舍五入并翻译字段。 |
 | 可靠性 | [Vectara HHEM](https://github.com/vectara/hallucination-leaderboard) 按摘要与原文一致率排名，附幻觉率、回答率与摘要平均词数。[Apache-2.0](https://github.com/vectara/hallucination-leaderboard/blob/main/LICENSE)。仅反映这批摘要任务。 |
-| 编程与智能体 | [BenchLM](https://benchlm.ai/) 分类原分。原榜的许可与更新日期见站内来源详情。 |
+| 文档与长提问 | [LMArena 文档](https://arena.ai/leaderboard/chat/document)取 `document_style_control / overall`，[长提问](https://arena.ai/leaderboard/chat/text/longer-query)取 `text_style_control / longer_query`。采用[公开数据集](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。每榜最多取前 50 条，保留原配置、日期、票数与区间，四舍五入并翻译字段。 |
+| 编程与智能体 | v3 通过 [OpenRouter](https://openrouter.ai/api/v1/models) 读取 AA 编程智能体指数 `coding_agent_index`，从主路由取前 20 条。另结合 [DesignArena](https://intelligence.ai/leaderboard)、[LMArena](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) 和 [Terminal-Bench](https://www.tbench.ai/) 的对应任务。实验室的 [BenchLM](https://benchlm.ai/) 分类原分沿用历史授权副本。 |
 | 影音 | 文生图、单图编辑、多图编辑、文生视频、图生视频、视频编辑分别使用 Arena 相应赛道，英语语音合成与歌曲生成沿用原站 TTS Arena 和 WildSongBench。 |
 | 价格与上限 | [OpenRouter 模型接口](https://openrouter.ai/api/v1/models)。输出上限采用 top_provider.max_completion_tokens，未填写时不根据上下文反推。 |
 | 本地部署 | [Qwen3 官方发布说明](https://qwenlm.github.io/blog/qwen3/) 和各卡片中的官方 Hugging Face 文件树。收录 6 个稠密文本模型。创作模型在全部档案中单列。 |

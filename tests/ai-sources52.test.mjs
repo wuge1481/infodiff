@@ -139,7 +139,7 @@ test('月度存档按来源键分离，旧六源回看、单日多版、历史�
 test('展示最新榜、历史对照与原始分榜，首页不连接第三方组件，原有权限隔离不变',()=>{
   const d=sample();
   d.benchlm.dataUrl='https://benchlm.ai/data/leaderboard.json';
-  const html=renderIndex(d,{index:indexState(),query:''},()=>'-');
+  const html=renderIndex(d,{index:indexState(['v2']),query:''},()=>'-');
   assert.match(html,/Source: BenchGecko/);
   assert.match(html,/6 个计分来源/);
   assert.match(html,/旧六源回看/);

@@ -43,6 +43,7 @@
 | 建自己的阅读清单 | 在新闻或来源旁点「稍后读」。到 [稍后读](https://wuge1481.github.io/infodiff/#library) 写笔记、标记已读、分组。可保存 400 条，站内只保留标题和部分摘要 |
 | 自定关注、订阅与首页 | 在 [关注](https://wuge1481.github.io/infodiff/#follow) 加关键词或关注事件，去 [订阅](https://wuge1481.github.io/infodiff/#subscriptions) 读取公开 HTTPS RSS/Atom 或导入 XML。浏览器需来源允许跨域。手动更新，每个来源保留 16 条。到 [工作台](https://wuge1481.github.io/infodiff/#desk) 拖动或移动卡片，设为首页，导出布局或阅读备份 |
 | 查模型的历史变化 | [历史走势](https://wuge1481.github.io/infodiff/#trends) 查看排名、原始成绩和输入输出报价，选择同系列版本或任意型号，按日期核对原始提交。支持固定对手回算、分享和 CSV。 |
+| 按用途选模型 | [v3 体验总榜](https://wuge1481.github.io/infodiff/#airank/v3) 可切换综合、中文、开发和等权。用[性价比榜](https://wuge1481.github.io/infodiff/#airank/value)按输入输出量、能力门槛和预算测算 API 月费 |
 | 看信息差自己的 AI 排名 | [标准分 v2](https://wuge1481.github.io/infodiff/#airank/v2) 和[得票率 v1](https://wuge1481.github.io/infodiff/#airank/v1) 可切换。展开核对覆盖、原分与权重影响，也可[两两对比](https://wuge1481.github.io/infodiff/#airank/v2/compare)、看[观察名单](https://wuge1481.github.io/infodiff/#airank/v2/watch)和[人类偏好](https://wuge1481.github.io/infodiff/#airank/v2/preference) |
 | 找公开论文题录 | [Nature 论文库](https://wuge1481.github.io/infodiff/#papers) 按生命科学、材料科学、化学研究或期刊筛选。可搜标题、主题或 DOI，保存到稍后读 |
 | 在设备上选适合的模型 | 打开 [模型实验室](https://wuge1481.github.io/infodiff/#models)，尝试「16GB 中文写作」，调整权重和输入输出量，展开资料或勾选对比。[算法与局限](docs/MODELS.md) |
@@ -87,8 +88,9 @@
 - 点顶栏调色盘即可试用 17 套外观。可以单独改封面、主色、背景纹理、字号、字体、圆角、明暗和信息密度。选择「经典 v10」回到旧版布局。点「保存外观」后在本机生效，自选图片只保存在当前浏览器中。
 - [模型历史](https://wuge1481.github.io/infodiff/#trends) 可从总榜、观察名单和两两对比进入。选择「固定对手排名」观察同一批模型，切换「能力变化」查看同一来源的原始成绩。本站快照始于 2026 年 12 月 11 日，旧榜名次标为历史回算。[覆盖范围与缺测处理](docs/MODELS.md#模型历史走势)。
 - [历年原榜](https://wuge1481.github.io/infodiff/#trends/archive) 可回看 2023 年起的 Arena、SWE-bench 方案、OpenRouter 周报价和附带评测。按半年、一年、整年或自选日期看双线、榜首更替与当期记录。档案自动按周核对，恢复后补抓缺期。「分享此期」保留所选日期，「分享最新」让链接跟随更新。各分榜起止日期不同，详见[档案与来源](docs/MODEL-ARCHIVE.md)。
-- [信息差 AI 总榜](https://wuge1481.github.io/infodiff/#airank) 默认按 v2 各来源标准分等权汇总，至少四项，缺测留空。可切回 v1 查看双方共同评测的平均得票率。分差小的模型按档展示，快照、权重对照、原始分与计算门槛见[公开规则](docs/MODELS.md)。
-- [当期综合来源](https://wuge1481.github.io/infodiff/#benchmarks/benchGecko)使用 [Source: BenchGecko](https://benchgecko.ai/)。可分别查看 [BenchLM 实时原榜](https://wuge1481.github.io/infodiff/benchlm.html)、[旧六源回看](https://wuge1481.github.io/infodiff/#airank/v2/previous)和[本机个人复算说明](docs/MODELS.md#免费个人复算)。
+- [信息差 AI 总榜](https://wuge1481.github.io/infodiff/#airank) 默认显示 v3，也会记住用户选择的榜单版本。八个维度按场景加权，缺测留空。历史回测展示了与 v2 的差别，原始分、权重和计算门槛见[公开规则](docs/MODELS.md)。
+- v2 可切换 [2026-12-28 原版](https://wuge1481.github.io/infodiff/#airank/v2/classic)、[原规则看本期](https://wuge1481.github.io/infodiff/#airank/v2/original)和[本期含替代源](https://wuge1481.github.io/infodiff/#airank/v2)。v1 保留两两得票率。
+- v1 和 v2 的[当期综合来源](https://wuge1481.github.io/infodiff/#benchmarks/benchGecko)使用 [Source: BenchGecko](https://benchgecko.ai/)。可分别查看 [BenchLM 实时原榜](https://wuge1481.github.io/infodiff/benchlm.html)、[旧六源回看](https://wuge1481.github.io/infodiff/#airank/v2/previous)和[本机个人复算说明](docs/MODELS.md#免费个人复算)。
 - [原始榜单](https://wuge1481.github.io/infodiff/#benchmarks) 按综合、对话、编程、图像、视频、语音、音乐和专业任务区分来源。选择具体分榜后可展开单项、筛选或勾选最多三项对比。「来源与规则」解释梯队、测评口径和原始数据链接。
 - 展开「全球格局」可查看 AI 解读、分组与原始参考指标。架构推断有单独标记。
 - 梯队按分榜原始名次标注，筛选不会改写名次。不同任务的分数不能直接横比。报价按每百万输入和输出 token 分列，免费接口、开放权重和本地运行分别标识。「本地模型」提供带许可与出处的模型卡片。
@@ -132,6 +134,9 @@ infodiff/
 │   ├── feeds.js             # 新闻、天气、热搜和侧栏
 │   ├── consensus.js         # 信息差 AI 总榜 v1
 │   ├── consensus-v2.js      # 标准分、权重对照与历史回算
+│   ├── consensus-v3.js      # 场景权重与版本归组
+│   ├── experience-board.js  # 八维对照、回测与原分
+│   ├── ai-value.js          # 用量、报价与性价比
 │   ├── comparable.js        # 固定评测来源和参赛者的 v2 对照
 │   ├── pay-atlas.js         # 分地区、分行业工资比较与历年曲线
 │   ├── pay-regions.js       # 公告目录、收录范围与最近检查

@@ -1,5 +1,5 @@
-import {createInvitation,joinInvitation,readInvitation,pairingAPI} from './account-pair.js?v=52';
-import {accessProof,openOnPhone,unlockProfile,wrapForPhone} from './account-crypto.js?v=52';
+import {createInvitation,joinInvitation,readInvitation,pairingAPI} from './account-pair.js?v=53';
+import {accessProof,openOnPhone,unlockProfile,wrapForPhone} from './account-crypto.js?v=53';
 
 const screenURL=()=>new URL('./screen.html',location.href).href;
 const randomToken=()=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))

@@ -156,9 +156,9 @@ test('首次连接回包丢失后可安全重试，核对原账号并合并，�
 });
 
 import {backup,readFile,openFile,reconcileFile} from '../site/account-file.js';
-import {bindProfile,fields} from '../site/account-scope.js?v=52';
-import {readList,readLearning,writeLearning,journal} from '../site/study-log.js?v=52';
-import {prefs} from '../site/ui.js?v=52';
+import {bindProfile,fields} from '../site/account-scope.js?v=53';
+import {readList,readLearning,writeLearning,journal} from '../site/study-log.js?v=53';
+import {prefs} from '../site/ui.js?v=53';
 import {readFileSync} from 'node:fs';
 import {newLock,pack} from '../site/plan-store.js';
 import {endpoint} from '../site/account-config.js';
@@ -353,7 +353,7 @@ test('正式 Pages 入口只转发指定网站的账号请求，预览和其他�
 });
 
 import {loginRead,temporaryFailure,acceptReceipt} from '../site/account-api.js';
-import {syncLabel} from '../site/account-scope.js?v=52';
+import {syncLabel} from '../site/account-scope.js?v=53';
 
 test('弱网登录只重试一次只读检查，认证失败、限流或超出容量不重试',async()=>{
   const sentinel={},events=[];

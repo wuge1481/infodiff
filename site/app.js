@@ -1,27 +1,28 @@
-import {hubPage} from './hubs.js?v=52';
-import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=52';
-import { renderTrends, initTrends } from './model-trends.js?v=52';
-import {archiveState,loadArchive} from './history-archive.js?v=52';
-import { trendState, loadTrends, lastBenchSnapshot } from './trend-data.js?v=52';
-import { renderIndex, initIndex, indexState } from './index-board.js?v=52';
-import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=52';
-import { initModelLab, renderModelLab } from './model-lab.js?v=52';
-import { icon, esc, prefs } from './ui.js?v=52';
-import { initUpdates } from './updates.js?v=52';
-import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=52';
-import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=52';
-import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=52';
-import { renderDiscover } from './discover.js?v=52';
-import { renderSteam, privateEntrance } from './steam.js?v=52';
-import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=52';
-import { initStudio } from './appearance.js?v=52';
-import { initAssistant } from './assistant.js?v=52';
-import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=52';
-import { renderPerks } from './perks.js?v=52';
-import { initDirectory } from './directory.js?v=52';
-import { renderAnime } from './anime.js?v=52';
+import {hubPage} from './hubs.js?v=53';
+import { createReader, research, personal, deskViews, dependencies } from './reader.js?v=53';
+import { renderTrends, initTrends } from './model-trends.js?v=53';
+import {archiveState,loadArchive} from './history-archive.js?v=53';
+import { trendState, loadTrends, lastBenchSnapshot } from './trend-data.js?v=53';
+import { renderIndex, initIndex, indexState } from './index-board.js?v=53';
+import {classicData} from './ai-classic.js?v=53';
+import { renderPapers, initPapers, paperState, newsPapers } from './paper-library.js?v=53';
+import { initModelLab, renderModelLab } from './model-lab.js?v=53';
+import { icon, esc, prefs } from './ui.js?v=53';
+import { initUpdates } from './updates.js?v=53';
+import { createLoader, readJson, setRevision, usedOffline } from './data.js?v=53';
+import { renderBrief, copyText, archive, archiveNavigation } from './brief.js?v=53';
+import { initNewsReport, renderNews, renderWeather, renderHot, sideRail } from './feeds.js?v=53';
+import { renderDiscover } from './discover.js?v=53';
+import { renderSteam, privateEntrance } from './steam.js?v=53';
+import { renderAtlas, atlasAction, atlasState, atlasSelect } from './atlas.js?v=53';
+import { initStudio } from './appearance.js?v=53';
+import { initAssistant } from './assistant.js?v=53';
+import { renderLearn, initLearn, learnAnchor, focusLearn } from './learn.js?v=53';
+import { renderPerks } from './perks.js?v=53';
+import { initDirectory } from './directory.js?v=53';
+import { renderAnime } from './anime.js?v=53';
 
-import {loadAccount,bindAccountPage} from './account-bridge.js?v=52';
+import {loadAccount,bindAccountPage} from './account-bridge.js?v=53';
 if(window.self===window.top){
 const account=await loadAccount();
 const steamEntrance=privateEntrance(account);
@@ -55,6 +56,7 @@ let ticket=0, cycle=0, toastTimer;
 const updates=initUpdates({prefs,refresh,setRevision,usedOffline,notify});
 const currentKey = ()=>state.long?'trends-archive':state.date?state.view+'/'+state.date:state.view;
 const current = ()=>{
+  if(state.view==='airank'&&state.index?.variant==='classic')return classicData();
   const data=state.data[currentKey()];
   return state.long&&data?.requested!==state.long.track?null:data;
 };
@@ -203,11 +205,18 @@ async function show(refresh=false,ready=null) {
     if (ticket===n && history!==state.data.history) updateArchive();
   });
   try {
+    // 经典期次只读取随站点缓存的证据，不依赖本期的网络请求，也不写进当期缓存。
+    if(key==='airank'&&state.index.variant==='classic'){
+      render();
+      extras();
+      if(refresh&&!ready)notify('已重读 2026-12-28 的固定快照');
+      return true;
+    }
     const readerView=Object.hasOwn(deskViews,state.view);
     if(readerView)await loadData(dependencies(state.view));
-    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=52'),
+    const work=Object.hasOwn(workViews,key)?await Promise.all([import('./work-board.js?v=53'),
       key==='careers'?loader.load('pay-reports').catch(()=>null):null]):null;
-    const hardware=key==='hardware'?await Promise.all([import('./hardware.js?v=52'),loader.load('hardware')]):null;
+    const hardware=key==='hardware'?await Promise.all([import('./hardware.js?v=53'),loader.load('hardware')]):null;
     const data=hardware?{module:hardware[0],book:hardware[1]}:hubs.includes(key)?{}:work?work[0]:readerView?{}:state.long?await loadArchive(state.long,readJson,state.data[key],refresh):key==='trends'?await loadTrends(loader.load,state.trends,state.data.trends):key==='papers'?await loader.load(key).catch(error=>{
       if (state.data.papers && !state.data.papers.partial) throw error;
       return loader.load('news').then(newsPapers);
@@ -512,8 +521,9 @@ search.addEventListener('input',e=>{
     state.query=search.value.trim().slice(0,160);
     if(state.view==='benchmarks'&&location.hash.split('/').length>2)setBenchmark(state.atlas.board);
     if (state.query&&state.view==='airank'&&['compare','method'].includes(state.index.view)) {
-      state.index=indexState([state.index.edition]);
-      history.replaceState(null,'','#airank/'+state.index.edition);
+      const path=[state.index.edition,state.index.variant].filter(Boolean);
+      state.index=indexState(path);
+      history.replaceState(null,'','#airank/'+path.join('/'));
     }
     if(state.view==='papers') state.papers.limit=15;
     if(state.work)current()?.workSearch(state);

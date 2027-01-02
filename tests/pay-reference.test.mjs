@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {checkPayUpdate} from '../pay-update.mjs';
-import {readCatalog} from '../site/pay-catalog.js?v=52';
-import {installReports} from '../site/pay-history.js?v=52';
-import {boardState,catalog,totalCount} from '../site/work-core.js?v=52';
-import {inventory,regionView} from '../site/pay-regions.js?v=52';
-import {referenceRows,referenceCSV,referenceView} from '../site/pay-reference.js?v=52';
+import {readCatalog} from '../site/pay-catalog.js?v=53';
+import {installReports} from '../site/pay-history.js?v=53';
+import {boardState,catalog,totalCount} from '../site/work-core.js?v=53';
+import {inventory,regionView} from '../site/pay-regions.js?v=53';
+import {referenceRows,referenceCSV,referenceView} from '../site/pay-reference.js?v=53';
 
 const raw=JSON.parse(readFileSync(new URL('../site/data/pay-reports.json',import.meta.url)));
 const strip=structuredClone(raw);

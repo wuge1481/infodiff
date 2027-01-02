@@ -143,7 +143,7 @@ test('月度加载只请求选定日期范围，断网展示部分月份，刷�
 test('总榜展开和两两对比可带着准确型号直达历史页',()=>{
   const data=daily();
   const render=parts=>renderIndex(data,{index:indexState(parts)},()=>'-');
-  assert.match(render([]),/#trends\/a=moon%2Fm1/);
+  assert.match(render(['v2']),/#trends\/a=moon%2Fm1/);
   assert.match(render(['compare','moon%2Fm2','moon%2Fm1']),/#trends\/a=moon%2Fm2&amp;b=moon%2Fm1&amp;mode=compare/);
 });
 
